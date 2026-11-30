@@ -4,7 +4,7 @@ import manifest from "../../data/manifest.json";
 import AppHeader from "../../components/AppHeader";
 import SearchModal from "../../components/SearchModal";
 import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
-import RutaNiveles from "../../components/InglesRutaNiveles";
+import RutaNiveles from "./InglesRutaNiveles";
 import NivelView from "../../components/InglesNivelView";
 import {
   cargarProgreso,

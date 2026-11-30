@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useAutoHideHeader } from "../../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../../lib/musicaFondo";
-import { useTema } from "../../lib/tema";
 import AjustesMenu from "../../components/AjustesMenu";
 import { Cronometro } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
@@ -60,7 +59,6 @@ export default function TopBar({
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
   useAutoHideHeader(menuMobileOpen);
   const { musicaOn, alternarMusica } = useMusicaFondo();
-  const { esOscuro, alternarTema } = useTema();
   const [pantallaCompleta, setPantallaCompleta] = useState(
     () => !!document.fullscreenElement
   );
@@ -100,13 +98,6 @@ export default function TopBar({
         ? "fa-solid fa-volume-high"
         : "fa-solid fa-volume-xmark",
       onClick: alternarMusica
-    },
-    {
-      key: "tema",
-      label: esOscuro ? "Modo claro" : "Modo oscuro",
-      atajo: null,
-      icon: esOscuro ? "fa-solid fa-sun" : "fa-solid fa-moon",
-      onClick: alternarTema
     }
   ];
   const topbarRef = useRef(null);
