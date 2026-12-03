@@ -55,6 +55,21 @@
 /* ============================================================
    Buscador
    ============================================================ */
+.levels-modal__ayuda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+}
+
 .levels-modal__search-row {
   position: sticky;
   top: 0;
@@ -612,6 +627,39 @@
   position: relative;
 }
 
+/* Tema seleccionado: su nombre aparece en una burbuja sobre el botón. */
+.level-cell--armado {
+  z-index: 3;
+}
+
+.level-cell__nombre {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(calc(-50% + var(--nombre-dx, 0px)));
+  z-index: 10;
+  width: max-content;
+  max-width: 14rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+}
+
+/* Cuando no cabe arriba, la burbuja va debajo del botón. */
+.level-cell__nombre--abajo {
+  bottom: auto;
+  top: calc(100% + 0.5rem);
+}
+
 /* ============================================================
    Estrellas de cada nivel
    ============================================================ */
@@ -857,6 +905,11 @@
 .level-btn.is-current,
 .level-btn.is-armado {
   transform: translateY(-6px);
+}
+
+/* Tema seleccionado: solo cambia el borde de abajo a azul claro; la cara sigue igual. */
+.level-btn.is-armado {
+  --canto: var(--primary-light);
 }
 
 .level-cell:has(.level-btn.is-current, .level-btn.is-armado) .level-cell__estrellas {
@@ -1301,6 +1354,13 @@
   .levels-modal__volver,
   .levels-modal__cerrar {
     min-height: 44px;
+  }
+
+  .levels-modal__cerrar {
+    font-size: var(--fs-md);
+  }
+
+  .levels-modal__volver {
     font-size: 15px;
   }
 

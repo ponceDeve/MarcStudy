@@ -6,6 +6,7 @@ export default function EditarNombreModal({
   fotoActual = null,
   onGuardar,
   onCancelar,
+  onAyuda,
 }) {
   const [nombre, setNombre] = useState(nombreActual);
   const [foto, setFoto] = useState(fotoActual);
@@ -67,6 +68,17 @@ export default function EditarNombreModal({
             onClick={() => setFoto(null)}
           >
             Quitar foto
+          </button>
+        )}
+        {onAyuda && (
+          <button
+            type="button"
+            className="editar-nombre-ayuda"
+            onClick={onAyuda}
+            aria-label="Ayuda para editar tu perfil"
+            title="Ayuda"
+          >
+            <i className="fa-solid fa-circle-question" />
           </button>
         )}
         <h2 className="welcome-titulo">Editar nombre</h2>

@@ -829,6 +829,19 @@
 .mi-estudio__nav--entrega {
   max-width: 100%;
   justify-content: space-between;
+  // En celular, si no caben Ant./Sig. y Entregar en una fila, Entregar baja a la siguiente.
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  box-sizing: border-box;
+}
+
+.mi-estudio__nav--entrega .mi-estudio__nav-grupo {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.mi-estudio__nav--entrega .mi-estudio__entregar-btn {
+  white-space: nowrap;
 }
 
 .mi-estudio__nav-grupo {
@@ -4155,4 +4168,17 @@ span.teoria-busqueda-resaltado {
 .teoria-chat .theory-search__sugerencia.chat-ficha {
   border-radius: 14px;
   padding: 8px 12px 8px 14px;
+}
+
+// Celular: la barra de Ant./Sig./Entregar usa letra más chica para que quepa en una fila.
+@media (max-width: 600px) {
+  .mi-estudio__nav--entrega .mi-estudio__nav-btn--texto {
+    font-size: var(--fs-xs);
+    padding: 0 var(--space-2);
+  }
+
+  .mi-estudio__nav--entrega .mi-estudio__entregar-btn {
+    font-size: var(--fs-sm);
+    padding: var(--space-2) var(--space-3);
+  }
 }

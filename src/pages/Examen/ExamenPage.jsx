@@ -12,6 +12,7 @@ import ResultadosExamenPage from "./ResultadosExamenPage";
 import AbandonarSimulacroModal from "../../components/AbandonarSimulacroModal";
 import { RelojRegresivo } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
+import TutorialModal from "../../components/TutorialModal";
 const DURACION_SEGUNDOS = 3 * 60 * 60;
 const STORAGE_KEY = "examen_simulacro_estado";
 const ICONO_CURSO = {
@@ -260,6 +261,9 @@ export default function ExamenPage() {
     useState(DURACION_SEGUNDOS);
   const [modal, setModal] =
     useState(null);
+  // Tutorial del simulacro (el reloj del examen NO se pausa mientras está abierto).
+  const [tutorialAbierto, setTutorialAbierto] =
+    useState(false);
   const [resultados, setResultados] =
     useState(null);
   /*
@@ -515,7 +519,8 @@ export default function ExamenPage() {
     preguntas.map((p) => p.curso)
   ).size;
   useEffect(() => {
-    if (etapa !== "en_curso") return;
+    // Con el tutorial abierto, Enter no debe abrir ni confirmar la entrega.
+    if (etapa !== "en_curso" || tutorialAbierto) return;
     function onKeyDown(e) {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = document.activeElement;
@@ -553,7 +558,7 @@ export default function ExamenPage() {
     window.addEventListener("keydown", onKeyDown);
     return () =>
       window.removeEventListener("keydown", onKeyDown);
-  }, [etapa, modal, totalCursos]);
+  }, [etapa, modal, totalCursos, tutorialAbierto]);
   /*
    * ============================================================
    * CARGANDO
@@ -928,6 +933,15 @@ export default function ExamenPage() {
           {totalRespondidas}{" "}
           respondidas
         </span>
+        <button
+          type="button"
+          className="tutorial__btn tutorial__btn--suave tutorial__btn--icono"
+          onClick={() => setTutorialAbierto(true)}
+          title="Ver tutorial"
+          aria-label="Ver tutorial del simulacro"
+        >
+          <i className="fa-solid fa-circle-question" />
+        </button>
       </div>
       {/* ======================================================
           BODY
@@ -1037,6 +1051,12 @@ export default function ExamenPage() {
         }
         onConfirmar={entregarExamen}
       />
+      {tutorialAbierto && (
+        <TutorialModal
+          id="simulacro"
+          onCerrar={() => setTutorialAbierto(false)}
+        />
+      )}
     </div>
   );
 }

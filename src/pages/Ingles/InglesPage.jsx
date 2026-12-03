@@ -59,7 +59,7 @@ export default function InglesPage() {
   return (
     <main className="container__ingles">
       <AppHeader
-        section="ingles"
+        section={nivelAbierto ? "inglesNivel" : "ingles"}
         onAbrirBuscador={() => setSearchOpen(true)}
       />
       <div className="ingles-page">

@@ -6,6 +6,8 @@ import { useMusicaFondo } from "../../lib/musicaFondo";
 import AjustesMenu from "../../components/AjustesMenu";
 import { Cronometro } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
+import TutorialModal from "../../components/TutorialModal";
+import { tutorialDeEtapa } from "../../data/tutoriales";
 function SideDrawer({ title, isOpen, onClose, children }) {
   return createPortal(
     <>
@@ -57,6 +59,9 @@ export default function TopBar({
   cronometroPausado = false,
 }) {
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
+  const [tutorialAbierto, setTutorialAbierto] = useState(false);
+  // Cada etapa (teoría, práctica, examen) tiene su tutorial; en resultados no hay.
+  const idTutorial = tutorialDeEtapa(stage);
   useAutoHideHeader(menuMobileOpen);
   const { musicaOn, alternarMusica } = useMusicaFondo();
   const [pantallaCompleta, setPantallaCompleta] = useState(
@@ -98,7 +103,18 @@ export default function TopBar({
         ? "fa-solid fa-volume-high"
         : "fa-solid fa-volume-xmark",
       onClick: alternarMusica
-    }
+    },
+    // El tutorial de la etapa actual vive en Ajustes (igual que en AppHeader).
+    ...(idTutorial
+      ? [
+          {
+            key: "tutorial",
+            label: "Ver tutorial",
+            icon: "fa-solid fa-circle-question",
+            onClick: () => setTutorialAbierto(true),
+          },
+        ]
+      : []),
   ];
   const topbarRef = useRef(null);
   const esPregunta =
@@ -436,6 +452,14 @@ export default function TopBar({
           */}
         </SideDrawer>
       </div>
+      {tutorialAbierto && idTutorial && (
+        <TutorialModal
+          // key: si cambia la etapa con el tutorial abierto, se reinicia con el que toca.
+          key={idTutorial}
+          id={idTutorial}
+          onCerrar={() => setTutorialAbierto(false)}
+        />
+      )}
     </div>
   );
 }

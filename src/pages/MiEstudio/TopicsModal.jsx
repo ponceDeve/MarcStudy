@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { puntajeDeTexto } from "../../lib/buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import TheorySearchBar, { ResaltarCoincidencia } from "./TheorySearchBar";
+import TutorialModal from "../../components/TutorialModal";
 
 const NIVELES_POR_PAGINA = 18;
 const COLUMNAS = 3;
@@ -129,6 +130,33 @@ function armarPaginacion(total, actual, anchoDisponible, medidas) {
   return construirPaginas(total, actual, actual);
 }
 
+/*
+  Coloca la burbuja del tema seleccionado para que quede dentro de la pantalla:
+  si no cabe arriba, va abajo del botón, y si se sale por un costado, se corre.
+*/
+function colocarBurbujaNombre(raiz) {
+  const el = raiz?.querySelector(".level-cell__nombre");
+  if (!el) return;
+
+  const margen = 8;
+
+  el.classList.remove("level-cell__nombre--abajo");
+  el.style.setProperty("--nombre-dx", "0px");
+
+  let r = el.getBoundingClientRect();
+  if (r.top < margen) {
+    el.classList.add("level-cell__nombre--abajo");
+    r = el.getBoundingClientRect();
+  }
+
+  const vw = window.innerWidth;
+  let dx = 0;
+  if (r.left < margen) dx = margen - r.left;
+  else if (r.right > vw - margen) dx = vw - margen - r.right;
+
+  el.style.setProperty("--nombre-dx", `${dx}px`);
+}
+
 export default function TopicsModal({
   open,
   onClose,
@@ -139,6 +167,7 @@ export default function TopicsModal({
   onCargarPuntos,
   onSelectContenido,
 }) {
+  const [ayudaAbierta, setAyudaAbierta] = useState(false);
   const [activeIndex, setActiveIndex] = useState(null);
   const [busqueda, setBusqueda] = useState("");
   const [textoInput, setTextoInput] = useState("");
@@ -152,7 +181,6 @@ export default function TopicsModal({
   const [modoTeoria, setModoTeoria] = useState(false);
   const [mostrarNombreTema, setMostrarNombreTema] = useState(false);
   const [aviso, setAviso] = useState(null);
-  const [nombreBloqueado, setNombreBloqueado] = useState(null);
   const [botando, setBotando] = useState(false);
 
   const timeoutBasura = useRef(null);
@@ -172,19 +200,12 @@ export default function TopicsModal({
 
   const UMBRAL_ESTRELLAS = 3;
 
-  const esCursoIngles =
-    String(curso || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim() === "ingles";
-
   function estrellasDe(item) {
     return estrellasPorTema[`${curso}_${item.tema}`]?.estrellas || 0;
   }
 
   function estaBloqueado(index) {
-    if (esCursoIngles || index === 0) return false;
+    if (index === 0) return false;
     if (estrellasDe(listaTemas[index]) > 0) return false;
     return estrellasDe(listaTemas[index - 1]) < UMBRAL_ESTRELLAS;
   }
@@ -201,7 +222,6 @@ export default function TopicsModal({
       setDireccion(null);
       setModoTeoria(false);
       setMostrarNombreTema(false);
-      setNombreBloqueado(null);
       return;
     }
 
@@ -251,9 +271,44 @@ export default function TopicsModal({
     };
   }, [avisoActivo]);
 
+  // La primera vez que se selecciona un tema, se abre sola la ayuda de ese
+  // estado, porque ahí aparecen opciones que no se ven en el mapa normal.
+  useEffect(() => {
+    if (!open || !itemActivo) return;
+
+    try {
+      if (localStorage.getItem("mapaTemas_ayudaTemaVista")) return;
+      localStorage.setItem("mapaTemas_ayudaTemaVista", "1");
+    } catch {
+      return;
+    }
+
+    setAyudaAbierta(true);
+  }, [activeIndex, open]);
+
+  // Mantiene la burbuja del tema seleccionado dentro de la pantalla.
+  useLayoutEffect(() => {
+    colocarBurbujaNombre(modalRef.current);
+  });
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const recolocar = () => colocarBurbujaNombre(modalRef.current);
+    const modal = modalRef.current;
+
+    modal?.addEventListener("scroll", recolocar, { passive: true });
+    window.addEventListener("resize", recolocar);
+
+    return () => {
+      modal?.removeEventListener("scroll", recolocar);
+      window.removeEventListener("resize", recolocar);
+    };
+  }, [open]);
+
   useEffect(() => {
     setPuntosTema([]);
-    setModoTeoria(false);
+    setModoTeoria(itemActivo !== null);
 
     if (!open || !itemActivo || !onCargarPuntos) {
       setCargandoPuntos(false);
@@ -315,12 +370,9 @@ export default function TopicsModal({
 
   function manejarClickTema(item, index, elemento) {
     if (estaBloqueado(index)) {
-      setNombreBloqueado(listaTemas[index].tema);
       mostrarAviso(elemento, index);
       return;
     }
-
-    setNombreBloqueado(null);
 
     if (activeIndex === index) {
       onSelectTema(item);
@@ -329,7 +381,7 @@ export default function TopicsModal({
       return;
     }
 
-    setModoTeoria(false);
+    setModoTeoria(true);
     setMostrarNombreTema(true);
     setActiveIndex(index);
   }
@@ -525,6 +577,12 @@ export default function TopicsModal({
       onClick={() => setActiveIndex(null)}
       aria-hidden={!open}
     >
+      {ayudaAbierta && (
+        <TutorialModal
+          id={itemActivo ? "mapaTemasTema" : "mapaTemas"}
+          onCerrar={() => setAyudaAbierta(false)}
+        />
+      )}
       <div
         className="levels-modal__inner"
         onClick={(e) => e.stopPropagation()}
@@ -541,7 +599,7 @@ export default function TopicsModal({
                 key={itemActivo.archivo}
                 ref={barraTemaRef}
                 flatPuntos={puntosTema}
-                placeholder={itemActivo.tema}
+                placeholder="Buscar dentro de este tema..."
                 onSelect={(sel) => {
                   onSelectContenido?.(itemActivo, sel);
                   onClose();
@@ -554,14 +612,9 @@ export default function TopicsModal({
                   type="search"
                   name="buscar-tema"
                   value={
-                    nombreBloqueado !== null
-                      ? nombreBloqueado
-                      : mostrarNombreTema && itemActivo
-                        ? itemActivo.tema
-                        : textoInput
+                    textoInput
                   }
                   onChange={(e) => {
-                    setNombreBloqueado(null);
                     setMostrarNombreTema(false);
                     setTextoInput(e.target.value);
                     setBusqueda(e.target.value);
@@ -569,7 +622,6 @@ export default function TopicsModal({
                     setDireccion(null);
                   }}
                   onFocus={() => {
-                    setNombreBloqueado(null);
                     setInputEnfocado(true);
                     setMostrarNombreTema(false);
                     setTextoInput("");
@@ -594,41 +646,6 @@ export default function TopicsModal({
                   className="home-search-input"
                 />
 
-                <button
-                  type="button"
-                  className="levels-modal__buscar"
-                  disabled={
-                    !itemActivo ||
-                    cargandoPuntos ||
-                    estaBloqueado(activeIndex)
-                  }
-                  title={
-                    itemActivo
-                      ? modoTeoria
-                        ? "Buscar dentro de este tema"
-                        : "Buscar dentro de este tema (pulsa para activar)"
-                      : "Toca un tema del mapa para buscar dentro de él"
-                  }
-                  aria-label={
-                    modoTeoria
-                      ? "Buscar dentro de este tema"
-                      : "Activar búsqueda dentro del tema"
-                  }
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    if (!modoTeoria) {
-                      setModoTeoria(true);
-                      return;
-                    }
-
-                    barraTemaRef.current?.buscar?.();
-                  }}
-                >
-                  <i
-                    className="fa-solid fa-magnifying-glass"
-                    aria-hidden="true"
-                  />
-                </button>
 
                 {inputEnfocado && (
                   <div className="home-search-results">
@@ -723,7 +740,7 @@ export default function TopicsModal({
                       conectaFila ? "level-cell--h" : ""
                     } ${conectaArriba ? "level-cell--v" : ""} ${
                       bloqueado ? "level-cell--bloqueado" : ""
-                    }`}
+                    } ${esArmado ? "level-cell--armado" : ""}`}
                   >
                     {estrellasTema > 0 && (
                       <div
@@ -741,6 +758,10 @@ export default function TopicsModal({
                           </span>
                         ))}
                       </div>
+                    )}
+
+                    {esArmado && (
+                      <span className="level-cell__nombre">{item.tema}</span>
                     )}
 
                     <button
@@ -871,6 +892,15 @@ export default function TopicsModal({
         )}
 
         <div className="levels-modal__acciones">
+          <button
+            type="button"
+            className="levels-modal__ayuda"
+            onClick={() => setAyudaAbierta(true)}
+            aria-label="Ayuda del mapa de temas"
+            title="Ayuda"
+          >
+            <i className="fa-solid fa-circle-question" />
+          </button>
           <button
             type="button"
             className={`levels-modal__volver ${

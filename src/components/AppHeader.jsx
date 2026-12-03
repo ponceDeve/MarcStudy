@@ -6,6 +6,8 @@ import { useAutoHideHeader } from "../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../lib/musicaFondo";
 import AjustesMenu from "./AjustesMenu";
 import EditarNombreModal from "./EditarNombreModal";
+import TutorialModal from "./TutorialModal";
+import { tutorialDeSeccion } from "../data/tutoriales";
 function SideDrawer({ title, isOpen, onClose, children }) {
   return createPortal(
     <>
@@ -58,6 +60,9 @@ export default function AppHeader({
     null
   );
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
+  const [tutorialAbierto, setTutorialAbierto] = useState(false);
+  const [tutorialPerfilAbierto, setTutorialPerfilAbierto] = useState(false);
+  const idTutorial = tutorialDeSeccion(section);
   const [editarPerfilAbierto, setEditarPerfilAbierto] = useState(() => {
     if (nombreUsuario) return false;
     try {
@@ -107,7 +112,18 @@ export default function AppHeader({
         ? "fa-solid fa-volume-high"
         : "fa-solid fa-volume-xmark",
       onClick: alternarMusica
-    }
+    },
+    // El tutorial de la sección actual vive en Ajustes (solo si la sección tiene uno).
+    ...(idTutorial
+      ? [
+        {
+          key: "tutorial",
+          label: "Ver tutorial",
+          icon: "fa-solid fa-circle-question",
+          onClick: () => setTutorialAbierto(true),
+        },
+      ]
+      : []),
   ];
   const location = useLocation();
   useAutoHideHeader(menuMobileOpen);
@@ -274,6 +290,7 @@ export default function AppHeader({
           : []),
       ]),
   ];
+  // El botón de tutorial ya no va aquí: está dentro de Ajustes (ver controlesMedia).
   // ============================================================
   // RUTA ACTIVA
   // ============================================================
@@ -549,6 +566,7 @@ export default function AppHeader({
           open={editarPerfilAbierto}
           nombreActual={nombreUsuario || ""}
           fotoActual={fotoUsuario}
+          onAyuda={() => setTutorialPerfilAbierto(true)}
           onGuardar={(n, f) => {
             setNombreUsuario(n);
             setFotoUsuario(f);
@@ -566,6 +584,18 @@ export default function AppHeader({
           }}
         />,
         document.body
+      )}
+      {tutorialPerfilAbierto && (
+        <TutorialModal
+          id="perfil"
+          onCerrar={() => setTutorialPerfilAbierto(false)}
+        />
+      )}
+      {tutorialAbierto && idTutorial && (
+        <TutorialModal
+          id={idTutorial}
+          onCerrar={() => setTutorialAbierto(false)}
+        />
       )}
     </div>
   );

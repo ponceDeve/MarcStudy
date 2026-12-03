@@ -884,7 +884,7 @@ export default function HorarioPage() {
   return (
     <div className="horario">
       <AppHeader
-        section="pomodoro"
+        section={activeCourse ? "pomodoroCurso" : "pomodoro"}
         onAbrirBuscador={() => setSearchOpen(true)}
       />
       <main className="horario__main">
