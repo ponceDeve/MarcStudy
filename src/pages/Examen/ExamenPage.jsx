@@ -10,6 +10,7 @@ import { AREAS_UNMSM } from "../../data/distribucionExamenUNMSM";
 import PreguntaSimulacro from "./PreguntaSimulacro";
 import ResultadosExamenPage from "./ResultadosExamenPage";
 import AbandonarSimulacroModal from "../../components/AbandonarSimulacroModal";
+import { useBotonAtras } from "../../lib/botonAtras";
 import { RelojRegresivo } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
 import TutorialModal from "../../components/TutorialModal";
@@ -564,6 +565,12 @@ export default function ExamenPage() {
    * CARGANDO
    * ============================================================
    */
+  // Botón "atrás": pregunta antes de salir del simulacro
+  useBotonAtras(() => {
+    if (etapa !== "en_curso") return false;
+    setModal((m) => (m ? null : "entregar"));
+    return true;
+  });
   if (etapa === "cargando") {
     return (
       <div className="examen-page examen-page--cargando">

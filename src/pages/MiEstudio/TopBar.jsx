@@ -49,6 +49,7 @@ export default function TopBar({
   tema,
   curso,
   stage,
+  esIngles = false,
   onAbrirBuscador,
   onAbrirTemas,
   onAbandonarPregunta,
@@ -61,7 +62,8 @@ export default function TopBar({
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
   const [tutorialAbierto, setTutorialAbierto] = useState(false);
   // Cada etapa (teoría, práctica, examen) tiene su tutorial; en resultados no hay.
-  const idTutorial = tutorialDeEtapa(stage);
+  // Los temas de inglés siempre usan el tutorial de inglés, sin importar la etapa.
+  const idTutorial = esIngles ? "inglesNivel" : tutorialDeEtapa(stage);
   useAutoHideHeader(menuMobileOpen);
   const { musicaOn, alternarMusica } = useMusicaFondo();
   const [pantallaCompleta, setPantallaCompleta] = useState(
@@ -431,7 +433,7 @@ export default function TopBar({
                 setMenuMobileOpen(false)
             )
           )}
-          {/* Filas anteriores del menú lateral (ahora van dentro de AjustesMenu):
+          <div className="topbar__drawer-seccion">Ajustes</div>
           {controlesMedia.map((c) => (
             <button
               key={c.key}
@@ -442,14 +444,10 @@ export default function TopBar({
                 setMenuMobileOpen(false);
               }}
             >
-              <span className="topbar__drawer-item-label">
-                {c.label}
-                <kbd className="topbar__atajo">{c.atajo}</kbd>
-              </span>
+              <span className="topbar__drawer-item-label">{c.label}</span>
               <i className={`${c.icon} topbar__drawer-item-icon`} />
             </button>
           ))}
-          */}
         </SideDrawer>
       </div>
       {tutorialAbierto && idTutorial && (

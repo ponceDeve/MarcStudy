@@ -30,7 +30,9 @@ import ModoEstudioModal from "./ModoEstudioModal";
 import PomodoroAlarmModal from "./PomodoroAlarmModal";
 import TopicsModal from "./TopicsModal";
 import ExercisesSection from "./ExercisesSection";
+import DueloModal from "../../components/DueloModal";
 import ConfirmacionSalida from "../../components/ConfirmacionSalida";
+import { useBotonAtras } from "../../lib/botonAtras";
 import CongratulationsAlert from "../../components/CongratulationsAlert";
 import RendirseModal from "../../components/RendirseModal";
 import {
@@ -139,6 +141,7 @@ export default function MiEstudioPage() {
   const [progresoIngles, setProgresoIngles] = useState(cargarProgresoIngles);
   const [cursoSeleccionado, setCursoSeleccionado] = useState(null);
   const [, setLoading] = useState(false);
+  const [dueloInicioAbierto, setDueloInicioAbierto] = useState(false);
   const [, setError] = useState("");
   const [flatPuntos, setFlatPuntos] = useState([]);
   const puntosBuscables = useMemo(
@@ -2139,6 +2142,13 @@ ${bloques.join("\n\n\n")}`;
     setCountdown(0);
     setMostrarModalRendirse(false);
   }
+  // Botón "atrás" del celular
+  useBotonAtras(() => {
+    if (!topicData) return false;
+    if (stage === "question") setConfirmAbandonarPregunta((v) => !v);
+    else irAInicio();
+    return true;
+  });
   const current = isLevelMode
     ? examenPreguntas[nivelIndex]
     : flatPuntos[cardIndex];
@@ -2751,6 +2761,7 @@ ${bloques.join("\n\n\n")}`;
                 : "exam"
               : stage
           }
+          esIngles={!!(topicData.secciones || topicData.leccion)}
           tema={topicData.tema}
           curso={topicData.curso}
           claveCronometro={claveCronometro}
@@ -3256,6 +3267,23 @@ ${bloques.join("\n\n\n")}`;
                 </div>
               </div>
             )}
+            <div className="mi-estudio__unirse">
+              <p className="mi-estudio__unirse-texto">
+                ¿Tu rival te pasó un código?
+              </p>
+              <button
+                type="button"
+                className="duelo-btn duelo-btn--destacado"
+                onClick={() => setDueloInicioAbierto(true)}
+              >
+                <i className="bi bi-people" /> Unirme a una partida
+              </button>
+            </div>
+            <DueloModal
+              open={dueloInicioAbierto}
+              onClose={() => setDueloInicioAbierto(false)}
+              vistaInicial="unirse"
+            />
             <div className="mi-estudio__below">
               <WelcomeSection
                 onSelectTema={seleccionarItem}
@@ -3730,6 +3758,7 @@ ${bloques.join("\n\n\n")}`;
                         </button>
                       </div>
                       <ExercisesSection
+                        temaDuelo={{ curso: topicData?.curso, tema: topicData?.tema, archivo: topicData?.archivo }}
                         examenPreguntas={(
                           topicData?.examen ||
                           []

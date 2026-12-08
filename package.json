@@ -2,32 +2,68 @@
   "name": "study-app",
   "private": true,
   "version": "0.0.0",
+  "description": "MarcStudy · Pomodoro",
+  "author": "Junior",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "python actualizar_manifest.py && vite build && node copiar_404.mjs",  
+    "build": "python actualizar_manifest.py && vite build && node copiar_404.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "deploy": "node deploy.mjs"
+    "build:apk": "python actualizar_manifest.py && vite build --mode android",
+    "deploy": "node deploy.mjs",
+    "electron": "electron .",
+    "exe": "npm run build && electron-builder --win portable"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@fontsource/baloo-2": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fortawesome/fontawesome-free": "6.5.1",
     "@huggingface/transformers": "^4.2.0",
     "bootstrap": "^5.3.8",
+    "bootstrap-icons": "1.13.1",
+    "firebase": "^13.4.0",
     "katex": "^0.18.3",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.1"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.0.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "concurrently": "^9.1.0",
+    "electron": "latest",
+    "electron-builder": "latest",
     "gh-pages": "^6.3.0",
     "oxlint": "^1.71.0",
     "sass": "^1.101.6",
     "vite": "^8.1.1",
     "vite-plugin-pwa": "^1.3.0"
+  },
+  "build": {
+    "appId": "com.junior.estudio",
+    "productName": "MarcStudy",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "icon": "public/icon.png",
+      "target": "portable"
+    }
   }
 }

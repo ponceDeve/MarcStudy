@@ -6,6 +6,7 @@ import { useAutoHideHeader } from "../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../lib/musicaFondo";
 import AjustesMenu from "./AjustesMenu";
 import EditarNombreModal from "./EditarNombreModal";
+import { resolverFoto } from "../lib/avatares";
 import TutorialModal from "./TutorialModal";
 import { tutorialDeSeccion } from "../data/tutoriales";
 function SideDrawer({ title, isOpen, onClose, children }) {
@@ -421,7 +422,7 @@ export default function AppHeader({
           >
             <img
               src={
-                fotoUsuario ||
+                resolverFoto(fotoUsuario) ||
                 `${import.meta.env.BASE_URL}icon.png`
               }
               alt="Mi Estudio"
@@ -537,7 +538,7 @@ export default function AppHeader({
                 }
               )
             )}
-          {/* Filas anteriores del menú lateral (ahora van dentro de AjustesMenu):
+          <div className="topbar__drawer-seccion">Ajustes</div>
           {controlesMedia.map((c) => (
             <button
               key={c.key}
@@ -548,14 +549,10 @@ export default function AppHeader({
                 setMenuMobileOpen(false);
               }}
             >
-              <span className="topbar__drawer-item-label">
-                {c.label}
-                {c.atajo && <kbd className="topbar__atajo">{c.atajo}</kbd>}
-              </span>
+              <span className="topbar__drawer-item-label">{c.label}</span>
               <i className={`${c.icon} topbar__drawer-item-icon`} />
             </button>
           ))}
-          */}
         </SideDrawer>
       </div>
       {/* ======================================================

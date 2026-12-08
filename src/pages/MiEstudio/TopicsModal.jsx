@@ -194,6 +194,13 @@ export default function TopicsModal({
 
   const UMBRAL_ARRASTRE = 10;
   const itemActivo = activeIndex !== null ? listaTemas[activeIndex] : null;
+  // El curso de Inglés siempre usa el tutorial de inglés en su mapa.
+  const esCursoIngles =
+    (curso || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim()
+      .toLowerCase() === "ingles";
 
   const hayBusqueda = busqueda.trim() !== "";
   const puedeVolver = hayBusqueda || itemActivo !== null;
@@ -579,7 +586,13 @@ export default function TopicsModal({
     >
       {ayudaAbierta && (
         <TutorialModal
-          id={itemActivo ? "mapaTemasTema" : "mapaTemas"}
+          id={
+            esCursoIngles
+              ? "ingles"
+              : itemActivo
+                ? "mapaTemasTema"
+                : "mapaTemas"
+          }
           onCerrar={() => setAyudaAbierta(false)}
         />
       )}

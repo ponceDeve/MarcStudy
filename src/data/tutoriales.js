@@ -81,13 +81,6 @@ export const TUTORIALES = {
       },
       {
         pose: "senala",
-        audio: "inicio-11",
-        destino: ".welcome-section__carousel-dots",
-        texto:
-          "Los cursos se agrupan en Letras, Ciencias y Matemática. Desliza o usa los puntos para cambiar de categoría.",
-      },
-      {
-        pose: "senala",
         audio: "inicio-12",
         destino: ".welcome-section__curso",
         texto:
@@ -105,6 +98,13 @@ export const TUTORIALES = {
         destino: ".welcome-section__empezar",
         texto:
           "Este botón cambia con tu avance: Empezar al comienzo, Continuar si ya avanzaste y Repasar cuando terminas el curso.",
+      },
+      {
+        pose: "senala",
+        audio: "inicio-11",
+        destino: ".welcome-section__carousel-dots",
+        texto:
+          "Los cursos se agrupan en Letras, Ciencias y Matemática. Desliza o usa los puntos para cambiar de categoría.",
       },
       {
         pose: "celebra",

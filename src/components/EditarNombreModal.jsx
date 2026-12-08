@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { comprimirFotoUsuario } from "../utils/imagen";
+import {
+  listaAvatares,
+  resolverFoto,
+  urlAvatar,
+  valorAvatar,
+} from "../lib/avatares";
 export default function EditarNombreModal({
   open,
   nombreActual = "",
@@ -10,11 +16,13 @@ export default function EditarNombreModal({
 }) {
   const [nombre, setNombre] = useState(nombreActual);
   const [foto, setFoto] = useState(fotoActual);
+  const [verAvatares, setVerAvatares] = useState(false);
   const inputFotoRef = useRef(null);
   useEffect(() => {
     if (open) {
       setNombre(nombreActual);
       setFoto(fotoActual);
+      setVerAvatares(false);
     }
   }, [open, nombreActual, fotoActual]);
   if (!open) return null;
@@ -30,6 +38,7 @@ export default function EditarNombreModal({
     try {
       const comprimida = await comprimirFotoUsuario(file);
       setFoto(comprimida);
+      setVerAvatares(false);
     } catch {
       // Si falla la compresión (imagen corrupta, etc.), no se cambia la foto.
     }
@@ -37,23 +46,6 @@ export default function EditarNombreModal({
   return (
     <div className="welcome-overlay editar-nombre-overlay">
       <div className="welcome-card editar-nombre-card">
-        <button
-          type="button"
-          className="editar-nombre-foto"
-          onClick={() => inputFotoRef.current?.click()}
-          title="Cambiar foto"
-        >
-          <span className="editar-nombre-foto__mask">
-            {foto ? (
-              <img src={foto} alt="Tu foto" className="editar-nombre-foto__img" />
-            ) : (
-              <i className="fa-solid fa-user" />
-            )}
-          </span>
-          <span className="editar-nombre-foto__lapiz">
-            <i className="fa-solid fa-plus" />
-          </span>
-        </button>
         <input
           ref={inputFotoRef}
           type="file"
@@ -61,65 +53,142 @@ export default function EditarNombreModal({
           onChange={elegirFoto}
           style={{ display: "none" }}
         />
-        {foto && (
+        {verAvatares ? (
+        <div className="avatar-vista">
           <button
             type="button"
-            className="editar-nombre-foto__quitar"
-            onClick={() => setFoto(null)}
+            className="avatar-vista__atras"
+            onClick={() => setVerAvatares(false)}
+            aria-label="Volver"
+            title="Volver"
           >
-            Quitar foto
+            <i className="fa-solid fa-arrow-left" />
           </button>
-        )}
-        {onAyuda && (
-          <button
-            type="button"
-            className="editar-nombre-ayuda"
-            onClick={onAyuda}
-            aria-label="Ayuda para editar tu perfil"
-            title="Ayuda"
+          <div
+            className="avatar-picker"
+            role="radiogroup"
+            aria-label="Elige un avatar"
           >
-            <i className="fa-solid fa-circle-question" />
-          </button>
-        )}
-        <h2 className="welcome-titulo">Editar nombre</h2>
-        <input
-          type="text"
-          name="apodo-jugador-marcstudy"
-          id="apodo-jugador-marcstudy"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-          data-lpignore="true"
-          data-1p-ignore="true"
-          data-form-type="other"
-          autoFocus
-          maxLength={30}
-          value={nombre}
-          onChange={(e) => {
-            const valor = e.target.value
-              .replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, "")
-              .toUpperCase();
-            setNombre(valor);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") guardar();
-          }}
-          placeholder="TU NOMBRE..."
-          className="welcome-input"
-        />
-        <div className="welcome-nav">
-          <button className="welcome-btn is-back" onClick={onCancelar}>
-            Cancelar
-          </button>
-          <button
-            className="welcome-btn is-next btn-primary"
-            onClick={guardar}
-            disabled={!nombre.trim()}
-          >
-            Guardar
-          </button>
+            <button
+              type="button"
+              className="avatar-picker__item avatar-picker__item--subir"
+              onClick={() => inputFotoRef.current?.click()}
+              aria-label="Subir mi propia foto"
+              title="Subir mi propia foto"
+            >
+              <i className="fa-solid fa-plus" />
+            </button>
+            {listaAvatares().map((id) => {
+              const valor = valorAvatar(id);
+              const activo = foto === valor;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={activo}
+                  className={`avatar-picker__item${activo ? " is-active" : ""}`}
+                  onClick={() => {
+                    setFoto(valor);
+                    setVerAvatares(false);
+                  }}
+                >
+                  <img
+                    src={urlAvatar(id)}
+                    alt={`Avatar ${id}`}
+                    loading="lazy"
+                    draggable={false}
+                  />
+                </button>
+              );
+            })}
+          </div>
         </div>
+        ) : (
+          <>
+          <button
+            type="button"
+            className="editar-nombre-foto"
+            onClick={() => setVerAvatares((v) => !v)}
+            aria-expanded={verAvatares}
+            title="Elegir foto o avatar"
+          >
+            <span className="editar-nombre-foto__mask">
+              {foto ? (
+                <img
+                  src={resolverFoto(foto)}
+                  alt="Tu foto"
+                  className="editar-nombre-foto__img"
+                />
+              ) : (
+                <i className="fa-solid fa-user" />
+              )}
+            </span>
+            <span className="editar-nombre-foto__lapiz">
+              <i className="fa-solid fa-plus" />
+            </span>
+          </button>
+          {foto && (
+            <button
+              type="button"
+              className="editar-nombre-foto__quitar"
+              onClick={() => setFoto(null)}
+            >
+              Quitar foto
+            </button>
+          )}
+          {onAyuda && (
+            <button
+              type="button"
+              className="editar-nombre-ayuda"
+              onClick={onAyuda}
+              aria-label="Ayuda para editar tu perfil"
+              title="Ayuda"
+            >
+              <i className="fa-solid fa-circle-question" />
+            </button>
+          )}
+          <h2 className="welcome-titulo">Editar nombre</h2>
+          <input
+            type="text"
+            name="apodo-jugador-marcstudy"
+            id="apodo-jugador-marcstudy"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            data-lpignore="true"
+            data-1p-ignore="true"
+            data-form-type="other"
+            autoFocus
+            maxLength={30}
+            value={nombre}
+            onChange={(e) => {
+              const valor = e.target.value
+                .replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, "")
+                .toUpperCase();
+              setNombre(valor);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") guardar();
+            }}
+            placeholder="TU NOMBRE..."
+            className="welcome-input"
+          />
+          <div className="welcome-nav">
+            <button className="welcome-btn is-back" onClick={onCancelar}>
+              Cancelar
+            </button>
+            <button
+              className="welcome-btn is-next btn-primary"
+              onClick={guardar}
+              disabled={!nombre.trim()}
+            >
+              Guardar
+            </button>
+          </div>
+          </>
+        )}
       </div>
     </div>
   );

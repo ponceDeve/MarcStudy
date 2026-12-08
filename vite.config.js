@@ -18,12 +18,16 @@ function redirigirRaizABase() {
     },
   };
 }
-export default defineConfig({
-  base: "/MarcStudy/",
+export default defineConfig(({ mode }) => {
+  // "android" = compilación para el APK; lo demás sigue igual (web y Electron)
+  const esApk = mode === "android";
+  return {
+  base: esApk ? "/" : "/MarcStudy/",
   plugins: [
     redirigirRaizABase(),
     react(),
     VitePWA({
+      disable: esApk,
       strategies: "injectManifest",
       srcDir: "src",
       filename: "sw.js",
@@ -66,4 +70,5 @@ export default defineConfig({
     port: 3000,
     open: true,
   },
+};
 });

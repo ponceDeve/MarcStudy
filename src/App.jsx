@@ -23,7 +23,7 @@ function AtajosGlobales() {
 }
 export default function App() {
   return (
-    <BrowserRouter basename="/MarcStudy">
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || "/"}>
       <AtajosGlobales />
       <PomodoroProvider>
         <FooterVisibilityProvider>

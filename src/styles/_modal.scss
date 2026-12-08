@@ -608,6 +608,63 @@ body.modal-open {
 .editar-nombre-foto__quitar:hover {
   color: var(--ink);
 }
+.avatar-vista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.avatar-vista__atras {
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-height: min(60vh, 360px);
+  margin: 0;
+  padding: 6px 5px;
+  overflow-y: auto;
+}
+.avatar-picker__item {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--surface-soft, #f3f4f6);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.avatar-picker__item--subir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+.avatar-picker__item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.avatar-picker__item:hover {
+  transform: scale(1.04);
+}
+.avatar-picker__item.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+}
 /* =========================================================
    MOBILE
    ========================================================= */
