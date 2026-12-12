@@ -349,3 +349,32 @@
     background: var(--surface-hover);
   }
 }
+
+.duelo-partida__numeros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.duelo-partida__numero {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+  cursor: pointer;
+
+  &.is-respondida {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+  }
+
+  &.is-actual {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}

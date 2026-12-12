@@ -661,3 +661,83 @@
 .mi-estudio:has(.welcome-section) .mi-estudio__wrap {
   flex: 0 0 auto;
 }
+/* ============================================================
+   AVISO DE DESCARGA (debajo de los cursos)
+   ============================================================ */
+.aviso-descarga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% - 16px);
+  max-width: 48rem;
+  margin: var(--space-6) auto;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.aviso-descarga__icono {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 1.4rem;
+}
+
+.aviso-descarga__info {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.aviso-descarga__titulo {
+  margin: 0;
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+}
+
+.aviso-descarga__texto {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.aviso-descarga__boton {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--primary-dark);
+    color: var(--ink-on-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 640px) {
+  .aviso-descarga__boton {
+    flex-grow: 0;
+  }
+}

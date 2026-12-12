@@ -10,6 +10,14 @@ import {
   uidActual,
 } from "../lib/duelo";
 import { resolverFoto } from "../lib/avatares";
+import {
+  hayCupo,
+  yaContada,
+  registrarPartida,
+  partidasRestantes,
+  LIMITE_WEB,
+  opcionDescarga,
+} from "../lib/limiteDuelo";
 
 // Perfil del jugador: mismos datos que usa la app (nombre y foto de Mi Estudio).
 function leerPerfil() {
@@ -84,11 +92,19 @@ export default function DueloModal({
   }, [codigo]);
 
   // Cuando el creador empieza, ambos pasan a la pantalla del duelo
+  // También se cuenta la partida para el límite de la versión web.
   useEffect(() => {
-    if (sala?.estado === "jugando") setEnPartida(true);
-  }, [sala]);
+    if (sala?.estado === "jugando") {
+      registrarPartida(codigo);
+      setEnPartida(true);
+    }
+  }, [sala, codigo]);
 
   async function crear() {
+    if (!hayCupo()) {
+      setVista("limite");
+      return;
+    }
     setOcupado(true);
     setError("");
     try {
@@ -112,6 +128,11 @@ export default function DueloModal({
     const c = entrada.trim().toUpperCase();
     if (c.length !== 6) {
       setError("El código tiene 6 letras.");
+      return;
+    }
+    // Volver a entrar a una partida ya contada no gasta cupo.
+    if (!hayCupo() && !yaContada(c)) {
+      setVista("limite");
       return;
     }
     setOcupado(true);
@@ -184,6 +205,8 @@ export default function DueloModal({
   const perfilCreador = creadorUid ? jugadores[creadorUid] : null;
   const perfilInvitado = sala?.invitado ? jugadores[sala.invitado] : null;
   const salaCerrada = sala?.estado === "terminada";
+  const restantes = partidasRestantes();
+  const descarga = opcionDescarga();
 
   let ayuda = "";
   if (salaCerrada) ayuda = "Esta sala ya no está disponible.";
@@ -210,6 +233,11 @@ export default function DueloModal({
         {vista === "menu" && (
           <>
             <h3 className="duelo-titulo">Multijugador</h3>
+            {restantes !== Infinity && (
+              <p className="duelo-ayuda">
+                Partidas que te quedan en la web: {restantes} de {LIMITE_WEB}
+              </p>
+            )}
             <div className="duelo-opciones">
               <button type="button" className="duelo-btn duelo-btn--primary" onClick={crear} disabled={ocupado}>
                 Crear sala
@@ -279,6 +307,35 @@ export default function DueloModal({
                   Volver
                 </button>
               )}
+            </div>
+          </>
+        )}
+
+        {vista === "limite" && (
+          <>
+            <h3 className="duelo-titulo">Llegaste al límite</h3>
+            <p className="duelo-ayuda">
+              En la web puedes jugar {LIMITE_WEB} partidas multijugador.
+              {descarga && " Descarga la app para jugar sin límite."}
+            </p>
+            <div className="duelo-opciones">
+              {descarga && (
+                <a
+                  className="duelo-btn duelo-btn--primary"
+                  href={descarga.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {descarga.texto}
+                </a>
+              )}
+              <button
+                type="button"
+                className="duelo-btn duelo-btn--volver"
+                onClick={() => setVista("elegir")}
+              >
+                Volver
+              </button>
             </div>
           </>
         )}

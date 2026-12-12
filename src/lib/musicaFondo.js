@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { puedeUsarFuncion } from "./limitesWeb";
 // Música de fondo global: vive fuera de React, así que sigue sonando
 // al cambiar de página (Pomodoro, Repaso, etc.) sin reiniciarse.
 let audio = null;
@@ -16,6 +17,8 @@ function avisar() {
   oyentes.forEach((fn) => fn());
 }
 export function alternarMusica() {
+  // Encender la música es una función reservada a la app; apagarla siempre se puede.
+  if (!encendida && !puedeUsarFuncion("musica")) return;
   const a = obtenerAudio();
   encendida = !encendida;
   if (encendida) {

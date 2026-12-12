@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import AvisoDescarga from "./AvisoDescarga";
 import QuestionCard from "../pages/MiEstudio/QuestionCard";
 import {
   actualizarProgreso,
@@ -61,6 +62,7 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
   const [miParteEnviada, setMiParteEnviada] = useState(false);
   const [resultados, setResultados] = useState(null);
   const [reintentos, setReintentos] = useState(0);
+  const [confirmando, setConfirmando] = useState(false);
   const enviando = useRef(false);
   const cerrando = useRef(false);
 
@@ -128,23 +130,38 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sala, restante, enCuenta]);
 
-  // Partida cerrada: leer ambos resultados. Si el rival aún no envió, reintenta unos segundos.
+  // Partida cerrada: enviar lo mío si falta y juntar ambos resultados.
+  // Si el del rival aún no llega, reintenta unos segundos.
   useEffect(() => {
     if (sala.estado !== "terminada" || resultados) return;
-    const ids = [uidCreador, uidInvitado].filter(Boolean);
-    Promise.all(ids.map((id) => leerResultado(codigo, id).then((r) => [id, r])))
-      .then((pares) => {
-        const mapa = Object.fromEntries(pares);
-        const faltaRival = !sala.abandono && uidRival && !mapa[uidRival];
-        if (faltaRival && reintentos < 10) {
-          setTimeout(() => setReintentos((r) => r + 1), 1500);
-          return;
-        }
-        setResultados({ mapa, ganador: calcularGanador(sala, mapa) });
-      })
-      .catch((e) => setError(`No se pudieron leer los resultados: ${e?.code || e?.message || "error desconocido"}`));
+    if (!enviando.current) entregar();
+
+    let vivo = true;
+    const espera = setTimeout(async () => {
+      const ids = [uidCreador, uidInvitado].filter(Boolean);
+      const pares = await Promise.all(
+        ids.map(async (id) => {
+          const j = sala.jugadores?.[id];
+          if (typeof j?.aciertos === "number") return [id, j];
+          return [id, await leerResultado(codigo, id).catch(() => null)];
+        })
+      );
+      if (!vivo) return;
+      const mapa = Object.fromEntries(pares);
+      const falta = !sala.abandono && ids.some((id) => !mapa[id]);
+      if (falta && reintentos < 8) {
+        setReintentos((r) => r + 1);
+        return;
+      }
+      setResultados({ mapa, falta, ganador: calcularGanador(sala, mapa) });
+    }, reintentos ? 1500 : 300);
+
+    return () => {
+      vivo = false;
+      clearTimeout(espera);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sala.estado, resultados, reintentos]);
+  }, [sala, resultados, reintentos]);
 
   async function salir() {
     try {
@@ -162,7 +179,7 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
 
   let contenido;
 
-  if (error && !resultados) {
+  if (error && sala.estado !== "terminada") {
     contenido = (
       <>
         <p className="duelo-error">{error}</p>
@@ -177,6 +194,8 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
     if (resultados) {
       if (sala.abandono) {
         titulo = sala.abandono === uid ? "Saliste de la partida" : "Tu rival salió. ¡Ganaste!";
+      } else if (resultados.falta) {
+        titulo = "No llegaron todos los resultados";
       } else if (ganador === null) {
         titulo = "Empate";
       } else {
@@ -185,25 +204,24 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
     }
     const envio = (r) =>
       r?.terminadoEn && sala.inicio ? formatear(r.terminadoEn - sala.inicio) : "—";
-    const yo = uid === uidCreador ? miRes : rivalRes;
-    const rival = uid === uidCreador ? rivalRes : miRes;
     contenido = (
       <div className="duelo-resultado">
         <h2 className="duelo-titulo">{titulo}</h2>
         <div className="duelo-resultado__filas">
           <div className="duelo-resultado__fila duelo-perfil--naranja">
             <span className="duelo-perfil__nombre">{sala.jugadores?.[uidCreador]?.nombre || "—"}</span>
-            <strong>{(uid === uidCreador ? miRes : rivalRes)?.aciertos ?? 0} aciertos</strong>
+            <strong>{(uid === uidCreador ? miRes : rivalRes)?.aciertos ?? "—"} aciertos</strong>
             <small>Envió a los {envio(uid === uidCreador ? miRes : rivalRes)}</small>
           </div>
           <div className="duelo-resultado__fila duelo-perfil--morado">
             <span className="duelo-perfil__nombre">
               {uidInvitado ? sala.jugadores?.[uidInvitado]?.nombre || "—" : "—"}
             </span>
-            <strong>{(uid === uidCreador ? rivalRes : miRes)?.aciertos ?? 0} aciertos</strong>
+            <strong>{(uid === uidCreador ? rivalRes : miRes)?.aciertos ?? "—"} aciertos</strong>
             <small>Envió a los {envio(uid === uidCreador ? rivalRes : miRes)}</small>
           </div>
         </div>
+        <AvisoDescarga />
         <button type="button" className="duelo-btn duelo-btn--primary" onClick={onCerrar}>
           Cerrar
         </button>
@@ -231,10 +249,48 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
         </div>
         <div className="duelo-partida__tiempo">Tiempo: {formatear(restante ?? 0)}</div>
         <div className="duelo-partida__cuerpo">
-          <QuestionCard key={indice} pregunta={pregunta} onRespondido={alResponder} />
+          <QuestionCard key={indice} pregunta={pregunta} onRespondido={alResponder} ocultarResultado />
+          {respuestas[indice] && !miParteEnviada && (
+            <p className="duelo-partida__espera">Respuesta guardada. Puedes cambiarla volviendo a esta pregunta.</p>
+          )}
         </div>
+        {!miParteEnviada && (
+          <div className="duelo-partida__numeros">
+            {preguntas.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`duelo-partida__numero${respuestas[i] ? " is-respondida" : ""}${i === indice ? " is-actual" : ""}`}
+                aria-label={`Pregunta ${i + 1}${respuestas[i] ? ", respondida" : ", sin responder"}`}
+                onClick={() => {
+                  setIndice(i);
+                  setConfirmando(false);
+                }}
+              >
+                {i + 1}
+              </button>
+            ))}
+          </div>
+        )}
         {miParteEnviada ? (
           <p className="duelo-partida__espera">Enviaste tus respuestas. Esperando a tu rival…</p>
+        ) : confirmando ? (
+          <div className="duelo-partida__confirmar">
+            <p className="duelo-partida__espera">
+              {contestadas < total
+                ? `Te faltan ${total - contestadas} preguntas sin responder.`
+                : "Respondiste todas."}{" "}
+              Después de enviar ya no podrás cambiar nada.
+            </p>
+            <div className="duelo-partida__nav">
+              <button type="button" className="duelo-btn duelo-btn--destacado" onClick={() => setConfirmando(false)}>
+                Seguir revisando
+              </button>
+              <button type="button" className="duelo-btn duelo-btn--primary" onClick={entregar}>
+                Enviar
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="duelo-partida__nav">
             <button
@@ -246,7 +302,7 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
               Anterior
             </button>
             {esUltima ? (
-              <button type="button" className="duelo-btn duelo-btn--primary" onClick={entregar}>
+              <button type="button" className="duelo-btn duelo-btn--primary" onClick={() => setConfirmando(true)}>
                 Terminar
               </button>
             ) : (

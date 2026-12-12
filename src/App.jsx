@@ -11,6 +11,7 @@ import {
   useFooterVisibility,
 } from "./context/FooterVisibilityContext";
 import AppFooter from "./components/AppFooter";
+import AvisoAppGlobal from "./components/AvisoAppGlobal";
 import { PreguntaAgregarPomodoroGlobal } from "./components/PreguntaAgregarPomodoro";
 import { useAtajosGlobales } from "./hooks/useAtajosGlobales";
 function AppFooterGate() {
@@ -38,6 +39,7 @@ export default function App() {
           </Suspense>
           <AppFooterGate />
           <PreguntaAgregarPomodoroGlobal />
+          <AvisoAppGlobal />
         </FooterVisibilityProvider>
       </PomodoroProvider>
     </BrowserRouter>

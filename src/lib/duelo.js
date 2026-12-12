@@ -101,18 +101,20 @@ export async function actualizarProgreso(codigo, uid, progreso) {
   await update(ref(db, `salas/${codigo}/jugadores/${uid}`), { progreso });
 }
 
-// Cada jugador envía solo su resultado final. Solo el dueño puede escribirlo.
+// El resultado final va en el nodo del jugador (la sala ya se puede leer).
+// La copia en "respuestas" queda como respaldo.
 export async function enviarMiResultado(codigo, { aciertos, total }) {
   const uid = await uidActual();
-  await set(ref(db, `respuestas/${codigo}/${uid}`), {
-    aciertos,
-    total,
-    terminadoEn: ahoraServidor(),
-  });
-  await update(ref(db, `salas/${codigo}/jugadores/${uid}`), {
-    terminado: true,
-    progreso: total,
-  });
+  const final = { aciertos, total, terminadoEn: ahoraServidor() };
+  await set(ref(db, `respuestas/${codigo}/${uid}`), final).catch(() => {});
+
+  const nodo = ref(db, `salas/${codigo}/jugadores/${uid}`);
+  try {
+    await update(nodo, { terminado: true, progreso: total, ...final });
+  } catch {
+    // Si las reglas no aceptan los campos extra, al menos se marca como terminado
+    await update(nodo, { terminado: true, progreso: total });
+  }
 }
 
 // Lee el resultado de un jugador. Solo se puede leer el propio, o cualquiera si la partida terminó.
