@@ -1,7 +1,7 @@
 {
   "name": "study-app",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "MarcStudy · Pomodoro",
   "author": "Junior",
   "type": "module",
@@ -15,7 +15,8 @@
     "build:apk": "python actualizar_manifest.py && vite build --mode android",
     "deploy": "node deploy.mjs",
     "electron": "electron .",
-    "exe": "npm run build && electron-builder --win portable"
+    "exe": "npm run build && electron-builder --win portable",
+    "appx": "npm run build && electron-builder --win appx"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^8.0.0",
@@ -63,7 +64,13 @@
     ],
     "win": {
       "icon": "public/icon.png",
-      "target": "portable"
+      "target": ["portable", "appx"]
+    },
+    "appx": {
+      "identityName": "juniorponce.MarcStudy",
+      "publisher": "CN=AA7D6D67-EA1E-4CB2-B933-E3246FE1EFA9",
+      "publisherDisplayName": "junior ponce",
+      "displayName": "MarcStudy"
     }
   }
 }

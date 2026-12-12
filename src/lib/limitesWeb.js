@@ -1,30 +1,35 @@
-// Límites de la versión web. El APK (Android) y el EXE (Windows) no tienen
-// ninguno: ahí todo es ilimitado.
+// Qué se puede usar y qué no.
 //
-// Son límites "blandos": se guardan en el navegador, así que quien borra los
+// - Web: tiene límites (5 partidas de multijugador) y algunas funciones solo
+//   están en la app (por ahora, la música de fondo).
+// - APK y EXE sin licencia: se comportan como la web.
+// - APK y EXE con licencia activada: todo ilimitado.
+//
+// Son límites "blandos": se guardan en el dispositivo, así que quien borra los
 // datos del sitio o usa incógnito los reinicia. Sirven para empujar a la
-// mayoría de la gente a instalar la app, no para frenar a todos.
+// mayoría de la gente a comprar la licencia, no para frenar a todos.
 import { useSyncExternalStore } from "react";
 import { Capacitor } from "@capacitor/core";
+import { URL_APK, URL_EXE } from "./configTienda";
+import { tieneLicencia } from "./licencia";
 
-// Pon aquí los enlaces de descarga cuando los tengas. Si uno está vacío, el
-// aviso sale sin botón para ese dispositivo.
-export const URL_APK = "https://github.com/poncedeve/MarcStudy/releases/latest/download/MarcStudy.apk"; // para celulares Android
-export const URL_EXE = "https://github.com/poncedeve/MarcStudy/releases/latest/download/MarcStudy.exe"; // para computadoras con Windows
-
-// Cuántas veces se puede usar en la web una función que sí está disponible.
+// Cuántas veces se puede usar una función que sí está disponible.
 export const LIMITES = {
   duelo: 5, // partidas multijugador
 };
 
-// Funciones que en la web NO están y solo existen en el APK y el EXE.
-// Para reservar otra función a la app: agrégala aquí y, en el lugar donde se
-// activa, empieza con:  if (!puedeUsarFuncion("nombre")) return;
+// Funciones que solo existen en la app con licencia.
+// Para reservar otra función: agrégala aquí y, en el lugar donde se activa,
+// empieza con:  if (!puedeUsarFuncion("nombre")) return;
 const TEXTOS_SOLO_APP = {
-  musica: "La música de fondo solo está disponible en la app.",
+  musica: "La música de fondo solo está disponible en la app con licencia.",
+  inglesAudio: "Escuchar la pronunciación de la teoría de inglés solo está disponible en la app con licencia.",
 };
 
-// true en el APK (Capacitor) y en el EXE (Electron).
+// Funciones que se reservan sin avisar: en la web simplemente no están
+// (la búsqueda inteligente, por ejemplo, cae al buscador normal).
+
+// true en el APK (Capacitor) y en el EXE (Electron). No dice si pagó.
 export function esAppInstalada() {
   try {
     if (Capacitor.isNativePlatform()) return true;
@@ -32,6 +37,11 @@ export function esAppInstalada() {
   } catch {
     return false;
   }
+}
+
+// true solo en el APK o EXE con una licencia activada: aquí no hay límites.
+export function accesoCompleto() {
+  return esAppInstalada() && tieneLicencia();
 }
 
 // Qué descarga ofrecer según el dispositivo que abre la web:
@@ -66,7 +76,7 @@ export function yaContada(funcion, id) {
 }
 
 export function restantes(funcion) {
-  if (esAppInstalada()) return Infinity;
+  if (accesoCompleto()) return Infinity;
   return Math.max(0, LIMITES[funcion] - leer(funcion).length);
 }
 
@@ -75,7 +85,7 @@ export function hayCupo(funcion) {
 }
 
 export function registrar(funcion, id) {
-  if (!id || esAppInstalada()) return;
+  if (!id || accesoCompleto()) return;
   const lista = leer(funcion);
   if (lista.includes(id)) return;
   try {
@@ -85,7 +95,7 @@ export function registrar(funcion, id) {
   }
 }
 
-// ---------- Aviso de "solo en la app" ----------
+// ---------- Aviso de "solo en la app con licencia" ----------
 // El aviso vive fuera de React para poder pedirlo desde cualquier archivo
 // (por ejemplo desde la música, que tampoco es un componente). Lo dibuja
 // AvisoAppGlobal.jsx, que está una sola vez en App.jsx.
@@ -96,11 +106,11 @@ function avisarCambio() {
   oyentesAviso.forEach((fn) => fn());
 }
 
-// true si la función se puede usar. En la web devuelve false y abre el aviso.
+// true si la función se puede usar. Si no, devuelve false y abre el aviso.
 export function puedeUsarFuncion(funcion) {
-  if (esAppInstalada()) return true;
+  if (accesoCompleto()) return true;
   textoAviso =
-    TEXTOS_SOLO_APP[funcion] || "Esta función solo está disponible en la app.";
+    TEXTOS_SOLO_APP[funcion] || "Esta función solo está disponible en la app con licencia.";
   avisarCambio();
   return false;
 }
@@ -117,5 +127,33 @@ export function useAvisoApp() {
       return () => oyentesAviso.delete(fn);
     },
     () => textoAviso
+  );
+}
+
+// ---------- Pantalla para escribir la clave de licencia ----------
+let activacionAbierta = false;
+const oyentesActivacion = new Set();
+
+function avisarActivacion() {
+  oyentesActivacion.forEach((fn) => fn());
+}
+
+export function abrirActivacion() {
+  activacionAbierta = true;
+  avisarActivacion();
+}
+
+export function cerrarActivacion() {
+  activacionAbierta = false;
+  avisarActivacion();
+}
+
+export function useActivacionAbierta() {
+  return useSyncExternalStore(
+    (fn) => {
+      oyentesActivacion.add(fn);
+      return () => oyentesActivacion.delete(fn);
+    },
+    () => activacionAbierta
   );
 }

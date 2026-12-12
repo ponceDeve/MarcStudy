@@ -5,6 +5,7 @@ const HorarioPage = lazy(() => import("./pages/Horario/HorarioPage"));
 const RepasoPage = lazy(() => import("./pages/Repaso/RepasoPage"));
 const ExamenPage = lazy(() => import("./pages/Examen/ExamenPage"));
 const InglesPage = lazy(() => import("./pages/Ingles/InglesPage"));
+const LicenciaPage = lazy(() => import("./pages/Licencia/LicenciaPage"));
 import { PomodoroProvider } from "./context/PomodoroContext";
 import {
   FooterVisibilityProvider,
@@ -35,6 +36,7 @@ export default function App() {
               <Route path="/repaso" element={<RepasoPage />} />
               <Route path="/examen" element={<ExamenPage />} />
               <Route path="/ingles" element={<InglesPage />} />
+              <Route path="/licencia" element={<LicenciaPage />} />
             </Routes>
           </Suspense>
           <AppFooterGate />

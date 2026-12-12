@@ -16,8 +16,9 @@ import {
   registrarPartida,
   partidasRestantes,
   LIMITE_WEB,
-  opcionDescarga,
 } from "../lib/limiteDuelo";
+import { esAppInstalada } from "../lib/limitesWeb";
+import AccionesApp, { hayCaminoApp, fraseInvitacion } from "./AccionesApp";
 
 // Perfil del jugador: mismos datos que usa la app (nombre y foto de Mi Estudio).
 function leerPerfil() {
@@ -206,7 +207,6 @@ export default function DueloModal({
   const perfilInvitado = sala?.invitado ? jugadores[sala.invitado] : null;
   const salaCerrada = sala?.estado === "terminada";
   const restantes = partidasRestantes();
-  const descarga = opcionDescarga();
 
   let ayuda = "";
   if (salaCerrada) ayuda = "Esta sala ya no está disponible.";
@@ -235,7 +235,7 @@ export default function DueloModal({
             <h3 className="duelo-titulo">Multijugador</h3>
             {restantes !== Infinity && (
               <p className="duelo-ayuda">
-                Partidas que te quedan en la web: {restantes} de {LIMITE_WEB}
+                Partidas que te quedan: {restantes} de {LIMITE_WEB}
               </p>
             )}
             <div className="duelo-opciones">
@@ -315,28 +315,11 @@ export default function DueloModal({
           <>
             <h3 className="duelo-titulo">Llegaste al límite</h3>
             <p className="duelo-ayuda">
-              En la web puedes jugar {LIMITE_WEB} partidas multijugador.
-              {descarga && " Descarga la app para jugar sin límite."}
+              {esAppInstalada() ? "Sin licencia" : "En la web"} puedes jugar{" "}
+              {LIMITE_WEB} partidas multijugador.
+              {hayCaminoApp() && fraseInvitacion()}
             </p>
-            <div className="duelo-opciones">
-              {descarga && (
-                <a
-                  className="duelo-btn duelo-btn--primary"
-                  href={descarga.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {descarga.texto}
-                </a>
-              )}
-              <button
-                type="button"
-                className="duelo-btn duelo-btn--volver"
-                onClick={() => setVista("elegir")}
-              >
-                Volver
-              </button>
-            </div>
+            <AccionesApp onVolver={() => setVista("elegir")} />
           </>
         )}
 

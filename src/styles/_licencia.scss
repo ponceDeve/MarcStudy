@@ -1,0 +1,341 @@
+/* ============================================================
+   LICENCIA (pantalla de venta)
+   Parcial de estilos: se importa desde src/index.scss.
+   ============================================================ */
+
+@keyframes lic-flota {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes lic-brillo {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes lic-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lic-pulso {
+
+  0%,
+  100% {
+    box-shadow: 0 10px 26px -8px rgba(233, 185, 73, .95);
+  }
+
+  50% {
+    box-shadow: 0 10px 40px -4px rgba(233, 185, 73, 1);
+  }
+}
+
+.licencia {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 36px) 1rem 3rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #1f2a37;
+  animation: lic-entra .5s ease both;
+}
+
+.licencia__hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2.5rem;
+  padding: 2.75rem 1.5rem 2.25rem;
+  text-align: center;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(120deg, #1f5a83, #2a6f9e, #3d8fc4, #e9b949, #2a6f9e);
+  background-size: 300% 300%;
+  animation: lic-brillo 9s linear infinite;
+  box-shadow: 0 18px 40px -18px rgba(31, 90, 131, .7);
+}
+
+.licencia__flotante {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  font-size: 1.1rem;
+  animation: lic-flota 5s ease-in-out infinite;
+}
+
+.licencia__flotante--1 {
+  top: 18px;
+  left: 16px;
+  color: #ffd966;
+}
+
+.licencia__flotante--2 {
+  top: 26px;
+  right: 22px;
+  animation-delay: -1.5s;
+}
+
+.licencia__flotante--3 {
+  bottom: 20px;
+  left: 26px;
+  color: #ffd966;
+  animation-delay: -3s;
+}
+
+.licencia__logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+}
+
+.licencia__etiqueta {
+  display: inline-block;
+  margin: 1rem 0 .5rem;
+  padding: .35rem .9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.licencia__titulo {
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 .8rem;
+}
+
+.licencia__intro {
+  max-width: 34rem;
+  margin: 0 auto;
+  opacity: .95;
+  line-height: 1.55;
+}
+
+.licencia__precio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .3rem;
+  margin-top: 1.5rem;
+  padding: .6rem 1.6rem;
+  border-radius: 18px;
+  background: #e9b949;
+  color: #3b2b00;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .45);
+  transform: rotate(-2deg);
+}
+
+.licencia__moneda {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-top: .5rem;
+}
+
+.licencia__valor {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.licencia__seccion {
+  margin-bottom: 2.25rem;
+}
+
+.licencia__subtitulo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+  color: #1f5a83;
+}
+
+.licencia__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.licencia__card {
+  padding: 1.15rem 1.15rem 1.25rem;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid #d3e3ee;
+  box-shadow: 0 8px 18px -12px rgba(31, 42, 55, .45);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.licencia__card:hover {
+  transform: translateY(-4px);
+  border-color: #2a6f9e;
+  box-shadow: 0 16px 28px -14px rgba(42, 111, 158, .6);
+}
+
+.licencia__card-icono {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: .7rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2a6f9e, #3d8fc4);
+  color: #fff;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 14px -6px rgba(42, 111, 158, .8);
+}
+
+.licencia__card.is-proximo {
+  background: #f6f8fa;
+  border-style: dashed;
+}
+
+.licencia__card.is-proximo .licencia__card-icono {
+  background: #9fb1bf;
+  box-shadow: none;
+}
+
+.licencia__card-titulo {
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin: 0 0 .35rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.licencia__card-texto {
+  margin: 0;
+  font-size: .93rem;
+  line-height: 1.45;
+  color: #44525f;
+}
+
+.licencia__badge {
+  padding: .12rem .55rem;
+  border-radius: 999px;
+  background: #e9b949;
+  color: #3b2b00;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.licencia__gratis {
+  padding: 1.2rem 1.3rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e6f2ea, #eef6fb);
+  border: 2px solid #c7e3d0;
+}
+
+.licencia__gratis .licencia__subtitulo {
+  font-size: 1.15rem;
+  margin-bottom: .7rem;
+  color: #23663f;
+}
+
+.licencia__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .5rem;
+}
+
+.licencia__lista li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 600;
+}
+
+.licencia__lista .fa-circle-check {
+  color: #2a9d5b;
+  font-size: 1.1rem;
+}
+
+.licencia__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+  text-align: center;
+  padding-top: .5rem;
+}
+
+.licencia__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: 1rem 1.9rem;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform .14s ease, filter .14s ease;
+}
+
+.licencia__btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.05);
+}
+
+.licencia__btn--primary {
+  background: linear-gradient(90deg, #e9b949, #f5cf6b, #e9b949);
+  background-size: 200% 100%;
+  color: #3b2b00;
+  animation: lic-pulso 2.4s ease-in-out infinite;
+}
+
+.licencia__btn--secundario {
+  background: #2a6f9e;
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgba(31, 90, 131, .95);
+}
+
+.licencia__volver {
+  color: #2a6f9e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.licencia__volver:hover {
+  text-decoration: underline;
+}
+
+.licencia__nota {
+  color: #44525f;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .licencia,
+  .licencia__hero,
+  .licencia__flotante,
+  .licencia__btn--primary {
+    animation: none;
+  }
+}

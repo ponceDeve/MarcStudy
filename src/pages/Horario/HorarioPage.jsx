@@ -170,6 +170,7 @@ export default function HorarioPage() {
     return diaSegunRecomendacion(diaReal);
   });
   const [activeCourseIdx, setActiveCourseIdx] = useState(null);
+  const [cursoTemporal, setCursoTemporal] = useState(null);
   const [progress, setProgress] = useLocalStorage(
     "horario_task_progress_v1",
     {}
@@ -219,7 +220,8 @@ export default function HorarioPage() {
     [selectedDay, pares, completados]
   );
   const activeCourse =
-    activeCourseIdx !== null ? courses[activeCourseIdx] : null;
+    cursoTemporal ||
+    (activeCourseIdx !== null ? courses[activeCourseIdx] : null);
   useEffect(() => {
     const guardado = leerCursoActivo();
     if (guardado && guardado.day === selectedDay) {
@@ -840,6 +842,7 @@ export default function HorarioPage() {
       diaPreferido,
       ...DIAS_SEMANA.filter((d) => d !== diaPreferido),
     ];
+    let encontrado = false;
     for (const dia of diasOrdenados) {
       const lista = cursosDelDia(dia);
       const idx = lista.findIndex(
@@ -850,6 +853,8 @@ export default function HorarioPage() {
       if (idx !== -1) {
         setSelectedDay(dia);
         setActiveCourseIdx(idx);
+        encontrado = true;
+        setCursoTemporal(null);
         if (cursoParam) {
           setTemaDesdeLink({
             curso: cursoParam,
@@ -879,6 +884,15 @@ export default function HorarioPage() {
         }
         break;
       }
+    }
+    if (!encontrado && cursoParam) {
+      // Curso del tema que no está en el plan: se estudia como sesión
+      // temporal de hoy. No se añade al plan ni a los cursos recomendados.
+      const temporal = { subject: cursoParam, pomodoros: 1 };
+      setActiveCourseIdx(null);
+      setCursoTemporal(temporal);
+      const tareas = buildCourseTasks(temporal);
+      if (tareas.length) resetConSync(tareas[0].duration);
     }
   }, []);
   return (
