@@ -3,6 +3,7 @@ import { puntajeDeTexto } from "../../lib/buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import TheorySearchBar, { ResaltarCoincidencia } from "./TheorySearchBar";
 import TutorialModal from "../../components/TutorialModal";
+import { APP_PAGO } from "../../lib/plataforma";
 
 const NIVELES_POR_PAGINA = 18;
 const COLUMNAS = 3;
@@ -205,16 +206,14 @@ export default function TopicsModal({
   const hayBusqueda = busqueda.trim() !== "";
   const puedeVolver = hayBusqueda || itemActivo !== null;
 
-  const UMBRAL_ESTRELLAS = 3;
 
   function estrellasDe(item) {
     return estrellasPorTema[`${curso}_${item.tema}`]?.estrellas || 0;
   }
 
-  function estaBloqueado(index) {
-    if (index === 0) return false;
-    if (estrellasDe(listaTemas[index]) > 0) return false;
-    return estrellasDe(listaTemas[index - 1]) < UMBRAL_ESTRELLAS;
+  // Los temas están siempre abiertos: no hay candados en ninguna versión.
+  function estaBloqueado() {
+    return false;
   }
 
   useEffect(() => {
@@ -755,7 +754,7 @@ export default function TopicsModal({
                       bloqueado ? "level-cell--bloqueado" : ""
                     } ${esArmado ? "level-cell--armado" : ""}`}
                   >
-                    {estrellasTema > 0 && (
+                    {APP_PAGO && estrellasTema > 0 && (
                       <div
                         className="level-cell__estrellas"
                         aria-hidden="true"

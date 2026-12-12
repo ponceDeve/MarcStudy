@@ -21,8 +21,13 @@ function redirigirRaizABase() {
 export default defineConfig(({ mode }) => {
   // "android" = compilación para el APK; lo demás sigue igual (web y Electron)
   const esApk = mode === "android";
+  // "android" (APK) y "exe" (Electron) incluyen las funciones de pago; la web no.
+  const esPago = mode === "android" || mode === "exe";
   return {
   base: esApk ? "/" : "/MarcStudy/",
+  define: {
+    __APP_PAGO__: JSON.stringify(esPago),
+  },
   plugins: [
     redirigirRaizABase(),
     react(),

@@ -15,6 +15,7 @@ import {
 } from "../../lib/verdaderoFalso";
 import LatexText from "../../components/LatexText";
 import { useAvisoBloqueo } from "../../hooks/useAvisoBloqueo";
+import { APP_PAGO } from "../../lib/plataforma";
 // ============================================================================
 // UTILIDADES
 // ============================================================================
@@ -1469,6 +1470,7 @@ export function LeccionInglesa({
         <h2 className="leccion__titulo">
           ¡Lección completada!
         </h2>
+        {APP_PAGO && (
         <div className="leccion__estrellas">
           {[1, 2, 3].map(
             (n) => (
@@ -1483,6 +1485,7 @@ export function LeccionInglesa({
             )
           )}
         </div>
+        )}
         <p className="leccion__regla">
           Precisión:{" "}
           {Math.round(

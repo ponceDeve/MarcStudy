@@ -1,5 +1,5 @@
+import { Link } from "react-router-dom";
 import { esAppInstalada, opcionDescarga } from "../lib/limitesWeb";
-import { BASE_URL_LICENCIA } from "../lib/configTienda";
 
 // Invitación a instalar la app. Solo sale en la web, desde Android o Windows
 // (los enlaces están en lib/limitesWeb.js).
@@ -21,10 +21,10 @@ export default function AvisoDescarga() {
           educativo sigue gratis en la web.
         </p>
       </div>
-      <a className="aviso-descarga__boton" href={BASE_URL_LICENCIA}>
+      <Link className="aviso-descarga__boton" to="/licencia">
         <i className="bi bi-download" aria-hidden="true" />
         Ver licencia
-      </a>
+      </Link>
     </aside>
   );
 }

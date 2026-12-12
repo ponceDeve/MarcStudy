@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useAutoHideHeader } from "../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../lib/musicaFondo";
+import { APP_PAGO } from "../lib/plataforma";
 import AjustesMenu from "./AjustesMenu";
 import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
@@ -105,15 +106,19 @@ export default function AppHeader({
         : "fa-solid fa-expand",
       onClick: alternarPantallaCompleta
     },
-    {
-      key: "musica",
-      label: musicaOn ? "Silenciar música" : "Activar música",
-      atajo: "M",
-      icon: musicaOn
-        ? "fa-solid fa-volume-high"
-        : "fa-solid fa-volume-xmark",
-      onClick: alternarMusica
-    },
+    ...(APP_PAGO
+      ? [
+        {
+          key: "musica",
+          label: musicaOn ? "Silenciar música" : "Activar música",
+          atajo: "M",
+          icon: musicaOn
+            ? "fa-solid fa-volume-high"
+            : "fa-solid fa-volume-xmark",
+          onClick: alternarMusica
+        }
+      ]
+      : []),
     // El tutorial de la sección actual vive en Ajustes (solo si la sección tiene uno).
     ...(idTutorial
       ? [
@@ -198,7 +203,7 @@ export default function AppHeader({
         // ========================================================
         // IR A INICIO
         // ========================================================
-        ...(!esInicio
+        ...(!esInicio || section === "licencia"
           ? [
             {
               title: "Ir a Inicio",
@@ -229,7 +234,7 @@ export default function AppHeader({
         // 2. Repaso
         // 3. Perfil
         // ========================================================
-        ...(esInicio
+        ...(esInicio || section === "licencia"
           ? [
             {
               title: "Ir al Pomodoro",

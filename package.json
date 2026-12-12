@@ -15,8 +15,8 @@
     "build:apk": "python actualizar_manifest.py && vite build --mode android",
     "deploy": "node deploy.mjs",
     "electron": "electron .",
-    "exe": "npm run build && electron-builder --win portable",
-    "appx": "npm run build && electron-builder --win appx"
+    "exe": "python actualizar_manifest.py && vite build --mode exe && node copiar_404.mjs && electron-builder --win portable",
+    "appx": "python actualizar_manifest.py && vite build --mode exe && node copiar_404.mjs && electron-builder --win appx"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^8.0.0",
@@ -64,7 +64,10 @@
     ],
     "win": {
       "icon": "public/icon.png",
-      "target": ["portable", "appx"]
+      "target": [
+        "portable",
+        "appx"
+      ]
     },
     "appx": {
       "identityName": "juniorponce.MarcStudy",

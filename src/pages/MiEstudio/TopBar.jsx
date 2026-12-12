@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useAutoHideHeader } from "../../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../../lib/musicaFondo";
+import { APP_PAGO } from "../../lib/plataforma";
 import AjustesMenu from "../../components/AjustesMenu";
 import { Cronometro } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
@@ -97,15 +98,19 @@ export default function TopBar({
         : "fa-solid fa-expand",
       onClick: alternarPantallaCompleta
     },
-    {
-      key: "musica",
-      label: musicaOn ? "Silenciar música" : "Activar música",
-      atajo: "M",
-      icon: musicaOn
-        ? "fa-solid fa-volume-high"
-        : "fa-solid fa-volume-xmark",
-      onClick: alternarMusica
-    },
+    ...(APP_PAGO
+      ? [
+        {
+          key: "musica",
+          label: musicaOn ? "Silenciar música" : "Activar música",
+          atajo: "M",
+          icon: musicaOn
+            ? "fa-solid fa-volume-high"
+            : "fa-solid fa-volume-xmark",
+          onClick: alternarMusica
+        }
+      ]
+      : []),
     // El tutorial de la etapa actual vive en Ajustes (igual que en AppHeader).
     ...(idTutorial
       ? [

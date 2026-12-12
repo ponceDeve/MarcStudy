@@ -1,5 +1,8 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
+import SearchModal from "../../components/SearchModal";
+import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
 import { URL_APK, URL_EXE, URL_COMPRA } from "../../lib/configTienda";
 import { esAppInstalada } from "../../lib/limitesWeb";
 
@@ -24,6 +27,13 @@ const GRATIS = [
 ];
 
 export default function LicenciaPage() {
+  // Al entrar desde otra pantalla, empieza arriba (sin animación de desplazamiento).
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+  const navigate = useNavigate();
+  const [searchOpen, setSearchOpen] = useState(false);
+  useAtajoBuscador(() => setSearchOpen(true));
   const enApp = esAppInstalada();
   const dispositivo = /Android/i.test(navigator.userAgent)
     ? { url: URL_APK, texto: "Descargar para Android", icono: "fa-brands fa-android" }
@@ -34,7 +44,7 @@ export default function LicenciaPage() {
 
   return (
     <>
-    <AppHeader onAbrirBuscador={() => {}} />
+    <AppHeader section="licencia" onAbrirBuscador={() => setSearchOpen(true)} />
     <main className="licencia">
       <section className="licencia__hero">
         <img className="licencia__logo" src={`${base}icon.png`} alt="" />
@@ -100,6 +110,18 @@ export default function LicenciaPage() {
         <Link className="licencia__volver" to="/">Seguir estudiando en la web</Link>
       </section>
     </main>
+    <SearchModal
+      open={searchOpen}
+      onClose={() => setSearchOpen(false)}
+      onSelect={(item) => {
+        setSearchOpen(false);
+        navigate(
+          `/?q=${encodeURIComponent(
+            item.type === "curso" ? item.nombre : item.tema
+          )}`
+        );
+      }}
+    />
     </>
   );
 }
