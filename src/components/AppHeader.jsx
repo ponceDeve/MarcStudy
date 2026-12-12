@@ -425,7 +425,7 @@ export default function AppHeader({
                 resolverFoto(fotoUsuario) ||
                 `${import.meta.env.BASE_URL}icon.png`
               }
-              alt="Mi Estudio"
+              alt="MarcStudy"
               className={`topbar__brand-logo${fotoUsuario
                   ? " topbar__brand-logo--foto"
                   : ""
@@ -433,9 +433,9 @@ export default function AppHeader({
             />
             <span
               className="topbar__brand-name"
-              title={nombreUsuario || "Mi Estudio"}
+              title={nombreUsuario || "MarcStudy"}
             >
-              {nombreUsuario || "Mi Estudio"}
+              {nombreUsuario || "MarcStudy"}
             </span>
           </button>
           {/* ==================================================

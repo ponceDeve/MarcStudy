@@ -6,6 +6,7 @@ import {
   urlAvatar,
   valorAvatar,
 } from "../lib/avatares";
+import { ApoyoBoton } from "./ApoyoModal";
 export default function EditarNombreModal({
   open,
   nombreActual = "",
@@ -186,6 +187,11 @@ export default function EditarNombreModal({
             >
               Guardar
             </button>
+          </div>
+          <div className="editar-nombre-apoyo">
+            <ApoyoBoton className="apoyo-link">
+              <i className="fa-solid fa-heart" /> Apoya el proyecto
+            </ApoyoBoton>
           </div>
           </>
         )}

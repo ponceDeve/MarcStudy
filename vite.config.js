@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
         injectionPoint: undefined,
       },
       manifest: {
-        name: "MarcStudy · Pomodoro",
+        name: "MarcStudy",
         short_name: "MarcStudy",
         description:
           "Aplicación de estudio para preparar el examen de admisión de la UNMSM",

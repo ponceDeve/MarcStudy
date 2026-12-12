@@ -434,7 +434,7 @@ export default function WelcomeSection({
           <div className="mi-estudio__intro-background">
             <div className="mi-estudio__intro-container">
               <h2 className="welcome-section__title">
-                Qué encontrarás en Mi Estudio
+                Qué encontrarás en MarcStudy
               </h2>
 
               <div className="welcome-section__logros">

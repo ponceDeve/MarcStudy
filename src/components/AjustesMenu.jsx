@@ -3,22 +3,28 @@ import { useState, useRef, useEffect } from "react";
 // Desplegable de ajustes secundarios (pantalla completa, música, tema).
 // Recibe la lista `controles` con { key, label, atajo, icon, onClick } y se
 // usa igual en AppHeader.jsx y en TopBar.jsx.
+// "Apoya el proyecto" ya no vive aquí: ahora está en el perfil y en el footer
+// (ver ApoyoModal.jsx).
 export default function AjustesMenu({ controles }) {
   const [abierto, setAbierto] = useState(false);
   const refRaiz = useRef(null);
 
   useEffect(() => {
     if (!abierto) return;
+
     function alClicFuera(e) {
       if (refRaiz.current && !refRaiz.current.contains(e.target)) {
         setAbierto(false);
       }
     }
+
     function alTecla(e) {
       if (e.key === "Escape") setAbierto(false);
     }
+
     document.addEventListener("pointerdown", alClicFuera);
     document.addEventListener("keydown", alTecla);
+
     return () => {
       document.removeEventListener("pointerdown", alClicFuera);
       document.removeEventListener("keydown", alTecla);
@@ -39,6 +45,7 @@ export default function AjustesMenu({ controles }) {
         <i className="fa-solid fa-sliders topbar__btn-icon" />
         <span className="topbar__btn-title">Ajustes</span>
       </button>
+
       {abierto && (
         <div className="ajustes-menu__panel" role="menu">
           {controles.map((c) => (
@@ -54,7 +61,9 @@ export default function AjustesMenu({ controles }) {
             >
               <i className={`${c.icon} ajustes-menu__icon`} />
               <span className="ajustes-menu__label">{c.label}</span>
-              {c.atajo && <kbd className="topbar__atajo">({c.atajo})</kbd>}
+              {c.atajo && (
+                <kbd className="topbar__atajo">({c.atajo})</kbd>
+              )}
             </button>
           ))}
         </div>
