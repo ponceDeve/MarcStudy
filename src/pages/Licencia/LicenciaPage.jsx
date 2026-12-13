@@ -155,7 +155,7 @@ export default function LicenciaPage() {
 
         {/* ACCIONES */}
         <section className="licencia__cta">
-          {!enApp && (URL_COMPRA || dispositivo) && (
+          {(URL_COMPRA || (!enApp && dispositivo)) && (
             <div className="licencia__botones">
 
               {URL_COMPRA && (
@@ -172,7 +172,7 @@ export default function LicenciaPage() {
                 </button>
               )}
 
-              {dispositivo && (
+              {!enApp && dispositivo && (
                 <button
                   type="button"
                   className="licencia__btn licencia__btn--secundario"

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Modal from "./Modal";
 import { activarLicencia } from "../lib/licencia";
 import { URL_COMPRA } from "../lib/configTienda";
@@ -88,14 +89,9 @@ export default function ActivarLicenciaModal({ open, onClose }) {
                 {estado === "validando" ? "Comprobando…" : "Activar"}
               </button>
               {URL_COMPRA && (
-                <a
-                  className="duelo-btn"
-                  href={URL_COMPRA}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <Link className="duelo-btn" to="/licencia" onClick={cerrar}>
                   Comprar licencia
-                </a>
+                </Link>
               )}
               <button
                 type="button"

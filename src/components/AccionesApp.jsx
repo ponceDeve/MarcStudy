@@ -3,6 +3,7 @@ import {
   opcionDescarga,
   abrirActivacion,
 } from "../lib/limitesWeb";
+import { Link } from "react-router-dom";
 import { URL_COMPRA } from "../lib/configTienda";
 
 // ¿Hay algo que ofrecerle a esta persona? (activar, comprar o descargar)
@@ -42,14 +43,13 @@ export default function AccionesApp({ onVolver }) {
       )}
 
       {puedeComprar && (
-        <a
+        <Link
           className={`duelo-btn${enApp ? "" : " duelo-btn--primary"}`}
-          href={URL_COMPRA}
-          target="_blank"
-          rel="noopener noreferrer"
+          to="/licencia"
+          onClick={() => onVolver?.()}
         >
           Comprar licencia
-        </a>
+        </Link>
       )}
 
       {!enApp && descarga && (
