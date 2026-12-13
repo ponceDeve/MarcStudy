@@ -12,7 +12,7 @@ const MENSAJES = {
   error: "No se pudo activar. Intenta de nuevo en un momento.",
 };
 
-// Pantalla para escribir la clave que entrega Whop al comprar.
+// Pantalla para escribir la clave que se entrega al comprar.
 export default function ActivarLicenciaModal({ open, onClose }) {
   const [clave, setClave] = useState("");
   const [estado, setEstado] = useState("libre"); // libre | validando | listo

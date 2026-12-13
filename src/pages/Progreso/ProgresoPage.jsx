@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import AppHeader from "../../components/AppHeader";
+import { GraficoCursos, GraficoPuntajes } from "../../components/GraficosProgreso";
 import { calcularEstadisticas, formatearMinutos } from "../../lib/estadisticas";
+import { leerHistorial } from "../../lib/historialSimulacros";
 import { exportarProgreso, leerRespaldo, aplicarRespaldo } from "../../lib/respaldo";
 import {
   leerRecordatorios,
@@ -13,15 +15,18 @@ import {
 function Dato({ icono, valor, nombre }) {
   return (
     <li className="progreso__dato">
-      <i className={`fa-solid ${icono} ficha-icono`} aria-hidden="true" />
-      <strong>{valor}</strong>
-      <span>{nombre}</span>
+      <i className={`fa-solid ${icono}`} aria-hidden="true" />
+      <div>
+        <strong>{valor}</strong>
+        <span>{nombre}</span>
+      </div>
     </li>
   );
 }
 
 export default function ProgresoPage() {
   const [e] = useState(calcularEstadisticas);
+  const [simulacros] = useState(leerHistorial);
   const [ajustes, setAjustes] = useState(leerRecordatorios);
   const [pendiente, setPendiente] = useState(null);
   const [mensaje, setMensaje] = useState("");
@@ -82,7 +87,7 @@ export default function ProgresoPage() {
     <>
       <AppHeader section="progreso" />
       <main className="progreso">
-        <h1 className="progreso__titulo">Mi progreso</h1>
+        <h1 className="progreso__subtitulo">Mi progreso</h1>
 
         <section className="progreso__panel">
           <h2>Estadísticas de estudio</h2>
@@ -100,7 +105,19 @@ export default function ProgresoPage() {
             />
           </ul>
 
-          <h3>Últimos 7 días: {formatearMinutos(e.totalSemana)}</h3>
+          <div className="progreso__bloque">
+            <h3>Temas completados por curso</h3>
+            <GraficoCursos porCurso={e.porCurso} />
+          </div>
+
+          <div className="progreso__bloque">
+            <h3>Evolución de puntajes</h3>
+            <GraficoPuntajes simulacros={simulacros} />
+          </div>
+        </section>
+
+        <section className="progreso__panel">
+          <h2>Últimos 7 días: {formatearMinutos(e.totalSemana)}</h2>
           <ol className="progreso__semana">
             {e.semana.map((d) => (
               <li key={d.fecha} aria-label={`${d.dia}: ${formatearMinutos(d.minutos)}`}>
@@ -113,22 +130,9 @@ export default function ProgresoPage() {
             ))}
           </ol>
           <p className="progreso__nota">
-            En total: {formatearMinutos(e.total)}. Se cuentan los pomodoros terminados, sin los descansos.
+            En total: {formatearMinutos(e.total)}. Solo suma el tiempo de pomodoros terminados, sin
+            los descansos. Entrar a la app o abrir temas no suma minutos.
           </p>
-
-          {e.porCurso.length > 0 && (
-            <>
-              <h3>Temas completados por curso</h3>
-              <ul className="progreso__cursos">
-                {e.porCurso.map(([curso, n]) => (
-                  <li key={curso}>
-                    <span>{curso}</span>
-                    <strong>{n}</strong>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
         </section>
 
         <section className="progreso__panel">
@@ -174,7 +178,7 @@ export default function ProgresoPage() {
         <section className="progreso__panel">
           <h2>Exporta tu progreso</h2>
           <p className="progreso__nota">
-            Crea un archivo y ábrelo en otro equipo con Importar. La licencia no se copia.
+            Crea un archivo .html con gráficos que se abre en cualquier navegador y que también puedes importar en otro equipo. La licencia no se copia.
           </p>
           <div className="progreso__acciones">
             <button type="button" className="progreso__btn progreso__btn--primario" onClick={exportar}>
@@ -183,8 +187,8 @@ export default function ProgresoPage() {
             <button type="button" className="progreso__btn" onClick={() => inputRef.current.click()}>
               <i className="fa-solid fa-file-import" aria-hidden="true" /> Importar
             </button>
-            <input ref={inputRef} type="file" accept=".json,application/json" hidden onChange={elegirArchivo} />
           </div>
+          <input ref={inputRef} type="file" accept=".html,.json,text/html,application/json" hidden onChange={elegirArchivo} />
 
           {pendiente && (
             <div className="progreso__confirmar" role="alertdialog" aria-label="Confirmar importación">

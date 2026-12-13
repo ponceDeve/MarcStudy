@@ -194,28 +194,40 @@
   padding: 0 2px;
 }
 
-.welcome-section__category-title {
-  text-transform: uppercase;
+/* ============================================================
+   SUBTÍTULOS DE SECCIÓN
+   "Temas recomendados", los títulos de curso (Letras, Ciencias, Matemática),
+   "Estadísticas de estudio" y el título del historial comparten este único
+   estilo: mismo color, misma línea decorativa y mismo tamaño en todos los
+   dispositivos. No hay reglas por tamaño de pantalla.
+   ============================================================ */
+.mi-estudio__recomendados-title,
+.welcome-section__category-title,
+.progreso__subtitulo,
+.historial__subtitulo {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 14px;
   width: fit-content;
   margin: 0 auto 40px;
   padding: var(--space-3) var(--space-4) var(--space-4);
   color: var(--secondary-dark);
   font-family: var(--font);
-  /* Mismo estilo que "temas recomendados" */
   font-size: var(--fs-xl);
   font-weight: var(--fw-extrabold);
   letter-spacing: 0.04em;
-  gap: 14px;
+  text-transform: uppercase;
   text-align: center;
   border-radius: var(--radius-full);
 }
 
-/* Línea decorativa del título */
-.welcome-section__category-title::after {
+/* Línea decorativa debajo del título */
+.mi-estudio__recomendados-title::after,
+.welcome-section__category-title::after,
+.progreso__subtitulo::after,
+.historial__subtitulo::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -225,14 +237,6 @@
   transform: translateX(-50%);
   background: var(--secondary-dark);
   border-radius: var(--radius-full);
-}
-
-@media (min-width: 640px) {
-  .welcome-section__category-title {
-    margin-bottom: 46px;
-    padding: var(--space-4) var(--space-5) var(--space-4);
-    gap: 18px;
-  }
 }
 
 /* ============================================================
@@ -566,12 +570,6 @@
 
   .welcome-section__carousel-arrow {
     display: none;
-  }
-
-  .welcome-section__category-title {
-    margin-bottom: 24px;
-    padding: var(--space-3) var(--space-4) var(--space-4);
-    gap: 14px;
   }
 
   .welcome-section__carousel-row {

@@ -1,6 +1,6 @@
-// Licencia de la app (APK y EXE). La clave la entrega Whop al comprar y la
-// valida tu servidor de licencias; aquí solo se guarda lo que ya se validó.
-import { URL_SERVIDOR } from "./configTienda";
+// Licencia de la app (APK y EXE). La clave se entrega al comprar y la valida
+// un servidor de licencias; aquí solo se guarda lo que ya se validó.
+import { URL_SERVIDOR, EXIGIR_LICENCIA } from "./configTienda";
 
 const CLAVE_DATOS = "licencia_datos";
 const CLAVE_ID = "licencia_idDispositivo";
@@ -50,6 +50,8 @@ export function idDispositivo() {
 }
 
 export function tieneLicencia() {
+  // En modo de prueba (EXIGIR_LICENCIA = false) no se pide clave.
+  if (!EXIGIR_LICENCIA) return true;
   return !!leerDatos();
 }
 
@@ -81,7 +83,7 @@ export async function activarLicencia(clave) {
 }
 
 // Al abrir la app: si pasó una semana desde la última revisión, vuelve a
-// preguntar. Si Whop dice que ya no vale (por ejemplo, reembolso), la quita.
+// preguntar. Si el servidor dice que ya no vale (por ejemplo, reembolso), la quita.
 // Sin internet o con el servidor caído no se quita nada.
 export async function revalidarLicencia() {
   const datos = leerDatos();

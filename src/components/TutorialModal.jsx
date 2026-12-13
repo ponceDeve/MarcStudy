@@ -5,7 +5,7 @@ import { TUTORIALES } from "../data/tutoriales";
 
 const MARGEN_FOCO = 6;
 const DURACION_SEGUIMIENTO = 900;
-const PAUSA_ENTRE_PASOS = 600;
+const PAUSA_ENTRE_PASOS = 1500;
 
 const urlAudio = (nombre) => `${import.meta.env.BASE_URL}sonidos/tutorial/${nombre}.mp3`;
 
@@ -174,6 +174,8 @@ export default function TutorialModal({ id, onCerrar }) {
     setReproduciendo(false);
     if (!paso?.audio) return undefined;
     if (esEmpezar) return undefined;
+    // El botón ▶ se ve aunque el navegador bloquee la reproducción automática.
+    setConAudio(true);
     if (!audioRef.current) audioRef.current = new Audio();
     const audio = audioRef.current;
     const ctrl = new AbortController();
@@ -280,7 +282,16 @@ export default function TutorialModal({ id, onCerrar }) {
                 ref={siguienteRef}
                 className="tutorial__btn tutorial__btn--primario"
                 onClick={() => {
-                  if (esEmpezar) setIniciado(true);
+                  if (esEmpezar) {
+                    // El primer audio se lanza dentro del clic: así el navegador
+                    // (sobre todo en iPhone) deja sonar este y los siguientes.
+                    if (paso.audio) {
+                      if (!audioRef.current) audioRef.current = new Audio();
+                      audioRef.current.src = urlAudio(paso.audio);
+                      audioRef.current.play().catch(() => {});
+                    }
+                    setIniciado(true);
+                  }
                   else if (esUltimo) onCerrar();
                   else setIndice((i) => i + 1);
                 }}

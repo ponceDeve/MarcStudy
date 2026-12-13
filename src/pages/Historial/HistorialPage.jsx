@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
 import { AREAS_UNMSM } from "../../data/distribucionExamenUNMSM";
 import { leerHistorial } from "../../lib/historialSimulacros";
+import { BarraApilada, GraficoPuntajes } from "../../components/GraficosProgreso";
 
 const fecha = (ms) =>
   new Date(ms).toLocaleString("es-PE", {
@@ -17,12 +17,21 @@ export default function HistorialPage() {
     <>
       <AppHeader section="historial" />
       <main className="historial">
-        <h1 className="historial__titulo">Historial de simulacros</h1>
+        <h1 className="historial__subtitulo">Historial de simulacros</h1>
+        {intentos.length > 0 && (
+          <section className="historial__evolucion">
+            <h2 className="historial__subtitulo">Evolución de puntajes</h2>
+            <GraficoPuntajes simulacros={intentos} />
+          </section>
+        )}
         {intentos.length === 0 ? (
-          <p className="historial__vacio">
-            Aún no tienes simulacros guardados. Entrega uno y aparecerá aquí.{" "}
-            <Link to="/?inicio=1">Ir a Inicio</Link>
-          </p>
+          <div className="historial__vacio">
+            <div className="historial__vacio-emoji">📝</div>
+            <p className="historial__vacio-titulo">Aún no tienes simulacros guardados</p>
+            <p className="historial__vacio-sub">
+              Entrega un simulacro y aparecerá aquí
+            </p>
+          </div>
         ) : (
           <ul className="historial__lista">
             {intentos.map((i) => (
@@ -40,6 +49,12 @@ export default function HistorialPage() {
                   {i.correctas} correctas, {i.incorrectas} incorrectas y{" "}
                   {i.blanco} en blanco de {i.total}
                 </p>
+                <BarraApilada
+                  correctas={i.correctas}
+                  incorrectas={i.incorrectas}
+                  blanco={i.blanco}
+                  total={i.total}
+                />
                 <details>
                   <summary>Ver por curso</summary>
                   <ul className="historial__cursos">

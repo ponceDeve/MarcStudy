@@ -16,7 +16,7 @@ export const TUTORIALES = {
       {
         pose: "saluda",
         audio: "inicio-01",
-        texto: "¡Hola! Soy el búho de Temario - UNMSM. Te muestro la pantalla de inicio paso a paso.",
+        texto: "¡Hola! Soy el búho de MarcStudy. Te muestro la pantalla de inicio paso a paso.",
       },
       {
         pose: "senala",
@@ -200,6 +200,7 @@ export const TUTORIALES = {
         texto: "En Próximos ves los repasos de los días que vienen.",
       },
       {
+        audio: "repaso-04",
         pose: "habla",
         destino: ".repaso__item",
         texto: "Cada tarjeta es un repaso de un tema. Si ya pasó su día, dice Vencido.",
@@ -217,6 +218,7 @@ export const TUTORIALES = {
         texto: "Cuando termines, marca el check. Se activa solo después de pulsar Repasar.",
       },
       {
+        audio: "repaso-07",
         pose: "senala",
         destino: ".repaso__trash",
         texto: "La papelera elimina el repaso, pero antes te pedirá confirmar.",
@@ -654,40 +656,48 @@ export const TUTORIALES = {
     titulo: "Pomodoros del curso",
     pasos: [
       {
+        audio: "pomodoro-curso-01",
         pose: "saluda",
         texto: "¡Hola! Estás dentro de un curso. Aquí controlas sus pomodoros.",
       },
       {
+        audio: "pomodoro-curso-02",
         pose: "senala",
         destino: ".horario__btn-volver-tema",
         texto: "Si entraste desde un tema, este botón te regresa a él.",
       },
       {
+        audio: "pomodoro-curso-03",
         pose: "senala",
         destino: ".horario__task-list",
         texto: "Cada fila es un pomodoro del curso. Se marcan a medida que los terminas.",
       },
       {
+        audio: "pomodoro-curso-04",
         pose: "senala",
         destino: ".horario__reset-pomodoros-btn",
         texto: "Reiniciar borra los pomodoros de este curso. Te pedirá confirmar.",
       },
       {
+        audio: "pomodoro-curso-05",
         pose: "senala",
         destino: ".horario__add-pomodoro-btn",
         texto: "El botón + añade otro pomodoro. Se activa cuando terminas los actuales.",
       },
       {
+        audio: "pomodoro-curso-06",
         pose: "senala",
         destino: ".horario__course-complete-btn",
         texto: "El check marca el curso como completado. Te pedirá confirmar.",
       },
       {
+        audio: "pomodoro-curso-07",
         pose: "senala",
         destino: ".horario__back-course",
         texto: "La flecha te devuelve a la lista de cursos.",
       },
       {
+        audio: "pomodoro-curso-08",
         pose: "celebra",
         texto: "¡Listo! Elige un pomodoro y empieza.",
       },
@@ -702,45 +712,54 @@ export const TUTORIALES = {
     titulo: "Mapa de temas",
     pasos: [
       {
+        audio: "mapa-temas-01",
         pose: "saluda",
         texto: "¡Hola! Aquí eliges el tema que quieres estudiar.",
       },
       {
+        audio: "mapa-temas-02",
         pose: "senala",
         destino: ".levels-modal__search",
         texto: "Escribe aquí para buscar un tema por su nombre. Las coincidencias aparecen debajo.",
       },
       {
+        audio: "mapa-temas-03",
         pose: "senala",
         destino: ".levels-nav",
         texto: "Las flechas y los números cambian de página para ver los demás temas.",
       },
       {
+        audio: "mapa-temas-04",
         pose: "senala",
         destino: ".level-cell:not(.level-cell--empty):not(.level-cell--bloqueado) .level-btn",
         texto: "Toca un tema una vez para seleccionarlo. Si lo tocas otra vez, se abre.",
       },
       {
+        audio: "mapa-temas-05",
         pose: "senala",
         destino: ".level-cell__estrellas",
         texto: "Las estrellas muestran tu avance en cada tema. Con 3 estrellas se desbloquea el siguiente.",
       },
       {
+        audio: "mapa-temas-06",
         pose: "senala",
         destino: ".level-cell--bloqueado .level-btn",
         texto: "El candado indica un tema bloqueado. Completa el anterior con 3 estrellas para abrirlo.",
       },
       {
+        audio: "mapa-temas-07",
         pose: "senala",
         destino: ".levels-modal__volver",
         texto: "El tacho limpia la búsqueda y el tema elegido, y vuelve al mapa completo.",
       },
       {
+        audio: "mapa-temas-08",
         pose: "senala",
         destino: ".levels-modal__cerrar",
         texto: "Cerrar cierra el mapa sin abrir ningún tema.",
       },
       {
+        audio: "mapa-temas-09",
         pose: "celebra",
         texto: "¡Listo! Elige un tema y empieza a estudiar.",
       },
@@ -755,40 +774,48 @@ export const TUTORIALES = {
     titulo: "Tema seleccionado",
     pasos: [
       {
+        audio: "mapa-temas-tema-01",
         pose: "saluda",
         texto: "¡Hola! Este es el tema que seleccionaste.",
       },
       {
+        audio: "mapa-temas-tema-02",
         pose: "senala",
         destino: ".level-cell__nombre",
         texto: "El nombre del tema aparece en una burbuja sobre el tema marcado.",
       },
       {
+        audio: "mapa-temas-tema-03",
         pose: "senala",
         destino: ".levels-modal__search",
         texto: "Esta caja busca dentro del tema. Escribe al menos 2 letras y pulsa Enter.",
       },
       {
+        audio: "mapa-temas-tema-04",
         pose: "senala",
         destino: ".theory-search__dropdown",
         texto: "Cada resultado muestra su sección y un fragmento con la palabra resaltada. Tócalo para abrir el tema en ese punto.",
       },
       {
+        audio: "mapa-temas-tema-05",
         pose: "senala",
         destino: ".levels-modal__search",
         texto: "Si la palabra no está en el tema, puede aparecer el punto más parecido en significado. Si no hay nada parecido, dice que no hay coincidencias.",
       },
       {
+        audio: "mapa-temas-tema-06",
         pose: "senala",
         destino: ".level-btn.is-armado",
         texto: "El tema seleccionado queda marcado. Si lo tocas otra vez, se abre.",
       },
       {
+        audio: "mapa-temas-tema-07",
         pose: "senala",
         destino: ".levels-modal__volver",
         texto: "El tacho quita la selección y vuelve a buscar temas en el mapa.",
       },
       {
+        audio: "mapa-temas-tema-08",
         pose: "celebra",
         texto: "¡Listo! Busca dentro del tema o tócalo otra vez para abrirlo.",
       },
@@ -804,30 +831,36 @@ export const TUTORIALES = {
     titulo: "Tu perfil",
     pasos: [
       {
+        audio: "perfil-01",
         pose: "saluda",
         texto: "¡Hola! Aquí cambias tu nombre y tu foto.",
       },
       {
+        audio: "perfil-02",
         pose: "senala",
         destino: ".editar-nombre-foto",
         texto: "Toca la foto para elegir una imagen. Si quieres quitarla, usa Quitar foto.",
       },
       {
+        audio: "perfil-03",
         pose: "senala",
         destino: ".welcome-input",
         texto: "Escribe tu nombre. Puede tener hasta 30 letras.",
       },
       {
+        audio: "perfil-04",
         pose: "senala",
         destino: ".editar-nombre-card .is-back",
         texto: "Cancelar cierra sin guardar los cambios.",
       },
       {
+        audio: "perfil-05",
         pose: "senala",
         destino: ".editar-nombre-card .is-next",
         texto: "Guardar aplica los cambios. Para guardar, el nombre no puede estar vacío.",
       },
       {
+        audio: "perfil-06",
         pose: "celebra",
         texto: "¡Listo! Cuando termines, pulsa Guardar.",
       },
@@ -841,35 +874,42 @@ export const TUTORIALES = {
     titulo: "Mi progreso",
     pasos: [
       {
+        audio: "progreso-01",
         pose: "saluda",
         texto: "¡Hola! Aquí ves cómo va tu estudio.",
       },
       {
+        audio: "progreso-02",
         pose: "senala",
         destino: '.progreso__datos',
         texto: "Este resumen muestra lo estudiado hoy, tus días seguidos, temas, repasos y tu mejor simulacro.",
       },
       {
+        audio: "progreso-03",
         pose: "senala",
         destino: '.progreso__semana',
         texto: "Las barras muestran tu tiempo de los últimos 7 días. Solo cuentan los pomodoros terminados.",
       },
       {
+        audio: "progreso-04",
         pose: "senala",
         destino: '.progreso__cursos',
         texto: "Aquí ves cuántos temas completaste en cada curso.",
       },
       {
+        audio: "progreso-05",
         pose: "senala",
         destino: '.progreso__panel:nth-of-type(2)',
         texto: "Aquí se ven los recordatorios de repaso. En Android eliges las horas; en Windows son fijas.",
       },
       {
+        audio: "progreso-06",
         pose: "senala",
         destino: '.progreso__panel:nth-of-type(3) .progreso__acciones',
         texto: "Exportar crea un archivo con tu progreso. Importar lo carga y reemplaza el de este equipo. La licencia no se copia.",
       },
       {
+        audio: "progreso-07",
         pose: "celebra",
         texto: "¡Listo! Vuelve cuando quieras para ver cuánto avanzaste.",
       },
@@ -880,35 +920,42 @@ export const TUTORIALES = {
     titulo: "Historial de simulacros",
     pasos: [
       {
+        audio: "historial-01",
         pose: "saluda",
         texto: "¡Hola! Aquí se guardan tus simulacros entregados.",
       },
       {
+        audio: "historial-02",
         pose: "habla",
         destino: '.historial__vacio',
         texto: "Todavía no hay intentos. Entrega un simulacro y aparecerá aquí.",
       },
       {
+        audio: "historial-03",
         pose: "senala",
         destino: '.historial__item',
         texto: "Cada tarjeta es un intento, con su área y su fecha.",
       },
       {
+        audio: "historial-04",
         pose: "senala",
         destino: '.historial__puntaje',
         texto: "Este es el puntaje que obtuviste.",
       },
       {
+        audio: "historial-05",
         pose: "senala",
         destino: '.historial__resumen',
         texto: "Aquí ves cuántas fueron correctas, incorrectas y en blanco.",
       },
       {
+        audio: "historial-06",
         pose: "senala",
         destino: '.historial__item summary',
         texto: "Toca Ver por curso para saber en cuáles te fue mejor.",
       },
       {
+        audio: "historial-07",
         pose: "celebra",
         texto: "¡Eso es todo! Compara tus intentos y refuerza lo que más te cueste.",
       },
@@ -919,30 +966,36 @@ export const TUTORIALES = {
     titulo: "Licencia",
     pasos: [
       {
+        audio: "licencia-01",
         pose: "saluda",
         texto: "¡Hola! Aquí conoces lo que suma la licencia.",
       },
       {
+        audio: "licencia-02",
         pose: "senala",
         destino: '.licencia__precio',
         texto: "Este es el precio de la licencia.",
       },
       {
+        audio: "licencia-03",
         pose: "senala",
         destino: '.licencia__grid',
         texto: "Estas son las funciones que incluye.",
       },
       {
+        audio: "licencia-04",
         pose: "senala",
         destino: '.licencia__gratis',
         texto: "Y esto sigue siendo gratis para todos.",
       },
       {
+        audio: "licencia-05",
         pose: "senala",
         destino: '.licencia__botones',
         texto: "Desde estos botones compras la licencia o descargas la app. Antes verás una confirmación.",
       },
       {
+        audio: "licencia-06",
         pose: "celebra",
         texto: "¡Listo! Decide con calma.",
       },
@@ -953,35 +1006,42 @@ export const TUTORIALES = {
     titulo: "Resultados del tema",
     pasos: [
       {
+        audio: "resultados-tema-01",
         pose: "saluda",
         texto: "¡Hola! Te explico el resultado de tu examen del tema.",
       },
       {
+        audio: "resultados-tema-02",
         pose: "senala",
         destino: '.resultados-examen__marcador-texto',
         texto: "Aquí ves tu resultado general.",
       },
       {
+        audio: "resultados-tema-03",
         pose: "senala",
         destino: '.resultados-examen__marcador .level-cell__estrellas',
         texto: "Las estrellas resumen qué tan bien te fue.",
       },
       {
+        audio: "resultados-tema-04",
         pose: "senala",
         destino: '.resultados-examen__bloque-header',
         texto: "Las preguntas se agrupan por sección, cada una con su puntaje.",
       },
       {
+        audio: "resultados-tema-05",
         pose: "senala",
         destino: '.resultados-examen__lista',
         texto: "Toca una pregunta para ver tu respuesta y la explicación.",
       },
       {
+        audio: "resultados-tema-06",
         pose: "senala",
         destino: '.topbar__volver-btn',
         texto: "Con este botón regresas a la teoría.",
       },
       {
+        audio: "resultados-tema-07",
         pose: "celebra",
         texto: "¡Listo! Revisa tus errores y vuelve a intentarlo.",
       },
@@ -992,39 +1052,47 @@ export const TUTORIALES = {
     titulo: "Duelo",
     pasos: [
       {
+        audio: "duelo-01",
         pose: "saluda",
         texto: "¡Hola! Te explico cómo funciona el duelo.",
       },
       {
+        audio: "duelo-02",
         pose: "senala",
         destino: '.duelo-btn--solo',
         texto: "Con Solo practicas las preguntas por tu cuenta.",
       },
       {
+        audio: "duelo-03",
         pose: "senala",
         destino: '.duelo-btn--multi',
         texto: "Multijugador te deja retar a otra persona.",
       },
       {
+        audio: "duelo-04",
         pose: "senala",
         destino: '.duelo-input',
         texto: "Escribe aquí el código de 6 letras que te pasaron y pulsa Entrar.",
       },
       {
+        audio: "duelo-05",
         pose: "senala",
         destino: '.duelo-codigo',
         texto: "Este es el código de tu sala. Tócalo para copiarlo y envíaselo a tu rival.",
       },
       {
+        audio: "duelo-06",
         pose: "senala",
         destino: '.duelo-lobby',
         texto: "Aquí aparecen los dos jugadores. El creador empieza cuando el rival ya entró.",
       },
       {
+        audio: "duelo-07",
         pose: "habla",
         texto: "En la partida, ambos responden las mismas preguntas contra el reloj. Puedes cambiar respuestas hasta enviarlas.",
       },
       {
+        audio: "duelo-08",
         pose: "celebra",
         texto: "¡Listo! Que gane quien más haya estudiado.",
       },

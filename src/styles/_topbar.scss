@@ -1148,7 +1148,7 @@ body.is-header-oculto .topbar-wrapper {
       }
     }
     &__hamburger {
-      display: none !important;
+      display: flex !important;
     }
   }
 }
@@ -1396,6 +1396,19 @@ body.is-header-oculto .topbar-wrapper {
     display: none;
   }
 }
+/* En pantallas grandes la barra muestra solo Menú y Ajustes. Inicio, Pomodoro,
+   Repaso, Historial y Progreso están dentro del menú hamburguesa. */
+@media (min-width: 768px) {
+  .topbar:not(.topbar--sin-menu) .topbar__nav > .topbar__nav-btn:not(.topbar__hamburger) {
+    display: none !important;
+  }
+}
+/* En escritorio Ajustes ya tiene su propio botón en la barra: no se repite en el menú. */
+@media (min-width: 768px) {
+  .topbar__drawer-ajustes {
+    display: none !important;
+  }
+}
 .topbar__drawer-seccion {
   padding: 14px 16px 6px;
   border-top: 1px solid var(--border);
@@ -1404,4 +1417,20 @@ body.is-header-oculto .topbar-wrapper {
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Flecha para volver del panel Ajustes, a la izquierda del título */
+.topbar__drawer-titulo-grupo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.topbar__drawer-atras {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
 }

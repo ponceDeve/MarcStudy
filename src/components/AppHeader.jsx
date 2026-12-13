@@ -11,7 +11,7 @@ import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
 import TutorialModal from "./TutorialModal";
 import { tutorialDeSeccion } from "../data/tutoriales";
-function SideDrawer({ title, isOpen, onClose, children }) {
+function SideDrawer({ title, isOpen, onClose, onBack, children }) {
   return createPortal(
     <>
       {isOpen && (
@@ -27,9 +27,22 @@ function SideDrawer({ title, isOpen, onClose, children }) {
         aria-hidden={!isOpen}
       >
         <div className="offcanvas-header topbar__drawer-header">
-          <h3 className="offcanvas-title topbar__drawer-title">
-            {title}
-          </h3>
+          <div className="topbar__drawer-titulo-grupo">
+            {onBack && (
+              <button
+                type="button"
+                className="topbar__drawer-atras"
+                onClick={onBack}
+                aria-label="Volver"
+                title="Volver"
+              >
+                <i className="fa-solid fa-arrow-left" />
+              </button>
+            )}
+            <h3 className="offcanvas-title topbar__drawer-title">
+              {title}
+            </h3>
+          </div>
           <button
             type="button"
             className="topbar__drawer-close"
@@ -63,6 +76,12 @@ export default function AppHeader({
     null
   );
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
+  // En el celular, "Ajustes" abre un panel dentro del menú (con flecha para volver).
+  const [ajustesMovil, setAjustesMovil] = useState(false);
+  const cerrarMenu = () => {
+    setMenuMobileOpen(false);
+    setAjustesMovil(false);
+  };
   const [tutorialAbierto, setTutorialAbierto] = useState(false);
   const [tutorialPerfilAbierto, setTutorialPerfilAbierto] = useState(false);
   const idTutorial = tutorialDeSeccion(section);
@@ -154,169 +173,76 @@ export default function AppHeader({
   // ============================================================
   // SECCIONES
   // ============================================================
-  const esInicio = section === "inicio";
   const esResultados = section === "resultados";
   // En la web un avatar guardado no se muestra (resolverFoto devuelve null).
   const fotoVisible = resolverFoto(fotoUsuario);
   // ============================================================
   // BOTONES DEL HEADER
   // ============================================================
-  const botones = [
-    // ==========================================================
-    // RESULTADOS
-    // En resultados deben existir exactamente:
-    // Inicio, Pomodoro, Repaso y Buscador.
-    // ==========================================================
-    ...(esResultados
-      ? [
-        {
-          title: "Ir a Inicio",
-          label: "Inicio",
-          fullLabel: "Ir a Inicio",
-          icon: "fa-solid fa-house",
-          to: "/?inicio=1",
-        },
-        ...(onAbrirBuscador
-          ? [
-            {
-              title: "Buscar curso o tema",
-              label: "Buscar",
-              fullLabel: "Buscar curso o tema",
-              icon: "fa-solid fa-magnifying-glass",
-              onClick: onAbrirBuscador,
-            },
-          ]
-          : []),
-        {
-          title: "Ir al Pomodoro",
-          label: "Pomodoro",
-          fullLabel: "Pomodoro",
-          icon: "fa-solid fa-hourglass-half",
-          to: "/pomodoro",
-        },
-        {
-          title: "Ir a Mis Repasos",
-          label: "Repaso",
-          fullLabel: "Mis Repasos",
-          icon: "fa-solid fa-calendar-check",
-          to: "/repaso",
-        },
-      ]
-      : [
-        // ========================================================
-        // IR A INICIO
-        // ========================================================
-        ...(!esInicio || section === "licencia"
-          ? [
-            {
-              title: "Ir a Inicio",
-              label: "Inicio",
-              fullLabel: "Ir a Inicio",
-              icon: "fa-solid fa-house",
-              to: "/?inicio=1",
-            },
-          ]
-          : []),
-        // ========================================================
-        // BUSCADOR
-        // ========================================================
-        ...(onAbrirBuscador
-          ? [
-            {
-              title: "Buscar curso o tema",
-              label: "Buscar",
-              fullLabel: "Buscar curso o tema",
-              icon: "fa-solid fa-magnifying-glass",
-              onClick: onAbrirBuscador,
-            },
-          ]
-          : []),
-        // ========================================================
-        // INICIO
-        // 1. Pomodoro
-        // 2. Repaso
-        // 3. Perfil
-        // ========================================================
-        ...(esInicio || section === "licencia"
-          ? [
-            {
-              title: "Ir al Pomodoro",
-              label: "Pomodoro",
-              fullLabel: "Pomodoro",
-              icon: "fa-solid fa-hourglass-half",
-              to: "/pomodoro",
-            },
-            {
-              title: "Ir a Mis Repasos",
-              label: "Repaso",
-              fullLabel: "Mis Repasos",
-              icon: "fa-solid fa-calendar-check",
-              to: "/repaso",
-            },
-            ...((APP_PAGO && tieneLicencia())
-              ? [
-                {
-                  title: "Ver historial de simulacros",
-                  label: "Historial",
-                  fullLabel: "Historial de simulacros",
-                  icon: "fa-solid fa-clock-rotate-left",
-                  to: "/historial",
-                },
-                {
-                  title: "Ver mi progreso",
-                  label: "Progreso",
-                  fullLabel: "Mi progreso",
-                  icon: "fa-solid fa-chart-line",
-                  to: "/progreso",
-                },
-              ]
-              : []),
-          ]
-          : []),
-        // ========================================================
-        // REPASO → POMODORO
-        // ========================================================
-        ...(section === "repaso"
-          ? [
-            {
-              title: "Ir al Pomodoro",
-              label: "Pomodoro",
-              fullLabel: "Pomodoro",
-              icon: "fa-solid fa-hourglass-half",
-              to: "/pomodoro",
-            },
-          ]
-          : []),
-        // ========================================================
-        // POMODORO → REPASO + EDITAR HORARIO
-        // ========================================================
-        ...(section === "pomodoro"
-          ? [
-            {
-              title: "Ir a Mis Repasos",
-              label: "Repaso",
-              fullLabel: "Mis Repasos",
-              icon: "fa-solid fa-calendar-check",
-              to: "/repaso",
-            },
-          ]
-          : []),
-        // ========================================================
-        // EDITAR HORARIO → POMODORO
-        // ========================================================
-        ...(section === "editar"
-          ? [
-            {
-              title: "Ir al Pomodoro",
-              label: "Pomodoro",
-              fullLabel: "Pomodoro",
-              icon: "fa-solid fa-hourglass-half",
-              to: "/pomodoro",
-            },
-          ]
-          : []),
-      ]),
-  ];
+  // Los mismos botones en todas las secciones. La sección actual se marca
+  // con is-active (ver esActivo). En el examen solo queda Inicio (sinHamburguesa).
+  const botones = sinHamburguesa
+    ? [
+      {
+        title: "Ir a Inicio",
+        label: "Inicio",
+        fullLabel: "Ir a Inicio",
+        icon: "fa-solid fa-house",
+        to: "/?inicio=1",
+      },
+    ]
+    : [
+      {
+        title: "Ir a Inicio",
+        label: "Inicio",
+        fullLabel: "Ir a Inicio",
+        icon: "fa-solid fa-house",
+        to: "/?inicio=1",
+      },
+      {
+        title: "Ir al Pomodoro",
+        label: "Pomodoro",
+        fullLabel: "Pomodoro",
+        icon: "fa-solid fa-hourglass-half",
+        to: "/pomodoro",
+      },
+      {
+        title: "Ir a Mis Repasos",
+        label: "Repaso",
+        fullLabel: "Mis Repasos",
+        icon: "fa-solid fa-calendar-check",
+        to: "/repaso",
+      },
+      ...(onAbrirBuscador
+        ? [
+          {
+            title: "Buscar curso o tema",
+            label: "Buscar",
+            fullLabel: "Buscar curso o tema",
+            icon: "fa-solid fa-magnifying-glass",
+            onClick: onAbrirBuscador,
+          },
+        ]
+        : []),
+      ...((APP_PAGO && tieneLicencia())
+        ? [
+          {
+            title: "Ver mi progreso",
+            label: "Progreso",
+            fullLabel: "Mi progreso",
+            icon: "fa-solid fa-chart-line",
+            to: "/progreso",
+          },
+          {
+            title: "Ver historial de simulacros",
+            label: "Historial",
+            fullLabel: "Historial de simulacros",
+            icon: "fa-solid fa-clock-rotate-left",
+            to: "/historial",
+          },
+        ]
+        : []),
+    ];
   // El botón de tutorial ya no va aquí: está dentro de Ajustes (ver controlesMedia).
   // ============================================================
   // RUTA ACTIVA
@@ -541,44 +467,50 @@ export default function AppHeader({
             MENÚ LATERAL
             ==================================================== */}
         <SideDrawer
-          title="Menú"
+          title={ajustesMovil ? "Ajustes" : "Menú"}
           isOpen={menuMobileOpen}
-          onClose={() => {
-            setMenuMobileOpen(false);
-          }}
+          onClose={cerrarMenu}
+          onBack={ajustesMovil ? () => setAjustesMovil(false) : undefined}
         >
-          {botones
-            .filter((b) => {
-              // En resultados el drawer debe contener:
-              // Inicio, Pomodoro, Repaso y Buscador.
-              if (esResultados) return true;
-              // En las demás secciones se conserva
-              // exactamente el comportamiento anterior.
-              return b.label !== "Buscar";
-            })
-            .map((b) =>
-              renderFila(
-                b,
-                () => {
-                  setMenuMobileOpen(false);
-                }
-              )
-            )}
-          <div className="topbar__drawer-seccion">Ajustes</div>
-          {controlesMedia.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              className="topbar__drawer-item"
-              onClick={() => {
-                c.onClick();
-                setMenuMobileOpen(false);
-              }}
-            >
-              <span className="topbar__drawer-item-label">{c.label}</span>
-              <i className={`${c.icon} topbar__drawer-item-icon`} />
-            </button>
-          ))}
+          {ajustesMovil ? (
+            <>
+              {controlesMedia.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  className="topbar__drawer-item"
+                  onClick={() => {
+                    c.onClick();
+                    cerrarMenu();
+                  }}
+                >
+                  <span className="topbar__drawer-item-label">{c.label}</span>
+                  <i className={`${c.icon} topbar__drawer-item-icon`} />
+                </button>
+              ))}
+            </>
+          ) : (
+            <>
+              {botones
+                .filter((b) => {
+                  // En resultados el drawer debe contener:
+                  // Inicio, Pomodoro, Repaso y Buscador.
+                  if (esResultados) return true;
+                  // En las demás secciones se conserva
+                  // exactamente el comportamiento anterior.
+                  return b.label !== "Buscar";
+                })
+                .map((b) => renderFila(b, cerrarMenu))}
+              <button
+                type="button"
+                className="topbar__drawer-item topbar__drawer-ajustes"
+                onClick={() => setAjustesMovil(true)}
+              >
+                <span className="topbar__drawer-item-label">Ajustes</span>
+                <i className="fa-solid fa-sliders topbar__drawer-item-icon" />
+              </button>
+            </>
+          )}
         </SideDrawer>
       </div>
       {/* ======================================================

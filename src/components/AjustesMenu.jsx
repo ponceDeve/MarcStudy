@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { esAppInstalada, abrirActivacion } from "../lib/limitesWeb";
 import { tieneLicencia } from "../lib/licencia";
+import { EXIGIR_LICENCIA } from "../lib/configTienda";
 
 // Desplegable de ajustes secundarios (pantalla completa, música, tema).
 // Recibe la lista `controles` con { key, label, atajo, icon, onClick } y se
@@ -69,7 +70,7 @@ export default function AjustesMenu({ controles }) {
             </button>
           ))}
 
-          {esAppInstalada() && (
+          {EXIGIR_LICENCIA && esAppInstalada() && (
             <button
               type="button"
               role="menuitem"
