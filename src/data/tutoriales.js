@@ -833,6 +833,203 @@ export const TUTORIALES = {
       },
     ],
   },
+  // ============================================================
+  // FASE 3 · Progreso, Historial, Licencia, Resultados del tema y Duelo.
+  // Sin audio todavía: se leen en texto.
+  // ============================================================
+  progreso: {
+    titulo: "Mi progreso",
+    pasos: [
+      {
+        pose: "saluda",
+        texto: "¡Hola! Aquí ves cómo va tu estudio.",
+      },
+      {
+        pose: "senala",
+        destino: '.progreso__datos',
+        texto: "Este resumen muestra lo estudiado hoy, tus días seguidos, temas, repasos y tu mejor simulacro.",
+      },
+      {
+        pose: "senala",
+        destino: '.progreso__semana',
+        texto: "Las barras muestran tu tiempo de los últimos 7 días. Solo cuentan los pomodoros terminados.",
+      },
+      {
+        pose: "senala",
+        destino: '.progreso__cursos',
+        texto: "Aquí ves cuántos temas completaste en cada curso.",
+      },
+      {
+        pose: "senala",
+        destino: '.progreso__panel:nth-of-type(2)',
+        texto: "Aquí se ven los recordatorios de repaso. En Android eliges las horas; en Windows son fijas.",
+      },
+      {
+        pose: "senala",
+        destino: '.progreso__panel:nth-of-type(3) .progreso__acciones',
+        texto: "Exportar crea un archivo con tu progreso. Importar lo carga y reemplaza el de este equipo. La licencia no se copia.",
+      },
+      {
+        pose: "celebra",
+        texto: "¡Listo! Vuelve cuando quieras para ver cuánto avanzaste.",
+      },
+    ],
+  },
+
+  historial: {
+    titulo: "Historial de simulacros",
+    pasos: [
+      {
+        pose: "saluda",
+        texto: "¡Hola! Aquí se guardan tus simulacros entregados.",
+      },
+      {
+        pose: "habla",
+        destino: '.historial__vacio',
+        texto: "Todavía no hay intentos. Entrega un simulacro y aparecerá aquí.",
+      },
+      {
+        pose: "senala",
+        destino: '.historial__item',
+        texto: "Cada tarjeta es un intento, con su área y su fecha.",
+      },
+      {
+        pose: "senala",
+        destino: '.historial__puntaje',
+        texto: "Este es el puntaje que obtuviste.",
+      },
+      {
+        pose: "senala",
+        destino: '.historial__resumen',
+        texto: "Aquí ves cuántas fueron correctas, incorrectas y en blanco.",
+      },
+      {
+        pose: "senala",
+        destino: '.historial__item summary',
+        texto: "Toca Ver por curso para saber en cuáles te fue mejor.",
+      },
+      {
+        pose: "celebra",
+        texto: "¡Eso es todo! Compara tus intentos y refuerza lo que más te cueste.",
+      },
+    ],
+  },
+
+  licencia: {
+    titulo: "Licencia",
+    pasos: [
+      {
+        pose: "saluda",
+        texto: "¡Hola! Aquí conoces lo que suma la licencia.",
+      },
+      {
+        pose: "senala",
+        destino: '.licencia__precio',
+        texto: "Este es el precio de la licencia.",
+      },
+      {
+        pose: "senala",
+        destino: '.licencia__grid',
+        texto: "Estas son las funciones que incluye.",
+      },
+      {
+        pose: "senala",
+        destino: '.licencia__gratis',
+        texto: "Y esto sigue siendo gratis para todos.",
+      },
+      {
+        pose: "senala",
+        destino: '.licencia__botones',
+        texto: "Desde estos botones compras la licencia o descargas la app. Antes verás una confirmación.",
+      },
+      {
+        pose: "celebra",
+        texto: "¡Listo! Decide con calma.",
+      },
+    ],
+  },
+
+  resultadosTema: {
+    titulo: "Resultados del tema",
+    pasos: [
+      {
+        pose: "saluda",
+        texto: "¡Hola! Te explico el resultado de tu examen del tema.",
+      },
+      {
+        pose: "senala",
+        destino: '.resultados-examen__marcador-texto',
+        texto: "Aquí ves tu resultado general.",
+      },
+      {
+        pose: "senala",
+        destino: '.resultados-examen__marcador .level-cell__estrellas',
+        texto: "Las estrellas resumen qué tan bien te fue.",
+      },
+      {
+        pose: "senala",
+        destino: '.resultados-examen__bloque-header',
+        texto: "Las preguntas se agrupan por sección, cada una con su puntaje.",
+      },
+      {
+        pose: "senala",
+        destino: '.resultados-examen__lista',
+        texto: "Toca una pregunta para ver tu respuesta y la explicación.",
+      },
+      {
+        pose: "senala",
+        destino: '.topbar__volver-btn',
+        texto: "Con este botón regresas a la teoría.",
+      },
+      {
+        pose: "celebra",
+        texto: "¡Listo! Revisa tus errores y vuelve a intentarlo.",
+      },
+    ],
+  },
+
+  duelo: {
+    titulo: "Duelo",
+    pasos: [
+      {
+        pose: "saluda",
+        texto: "¡Hola! Te explico cómo funciona el duelo.",
+      },
+      {
+        pose: "senala",
+        destino: '.duelo-btn--solo',
+        texto: "Con Solo practicas las preguntas por tu cuenta.",
+      },
+      {
+        pose: "senala",
+        destino: '.duelo-btn--multi',
+        texto: "Multijugador te deja retar a otra persona.",
+      },
+      {
+        pose: "senala",
+        destino: '.duelo-input',
+        texto: "Escribe aquí el código de 6 letras que te pasaron y pulsa Entrar.",
+      },
+      {
+        pose: "senala",
+        destino: '.duelo-codigo',
+        texto: "Este es el código de tu sala. Tócalo para copiarlo y envíaselo a tu rival.",
+      },
+      {
+        pose: "senala",
+        destino: '.duelo-lobby',
+        texto: "Aquí aparecen los dos jugadores. El creador empieza cuando el rival ya entró.",
+      },
+      {
+        pose: "habla",
+        texto: "En la partida, ambos responden las mismas preguntas contra el reloj. Puedes cambiar respuestas hasta enviarlas.",
+      },
+      {
+        pose: "celebra",
+        texto: "¡Listo! Que gane quien más haya estudiado.",
+      },
+    ],
+  },
 };
 
 // Qué tutorial corresponde a cada sección del AppHeader.
@@ -846,6 +1043,9 @@ const TUTORIAL_POR_SECCION = {
   // InglesPage usa "inglesNivel" cuando hay un nivel abierto.
   inglesNivel: "inglesNivel",
   examen: "examen",
+  progreso: "progreso",
+  historial: "historial",
+  licencia: "licencia",
 };
 
 export function tutorialDeSeccion(section) {
@@ -854,11 +1054,12 @@ export function tutorialDeSeccion(section) {
 
 // Fase 2: qué tutorial corresponde a cada etapa de las pantallas de estudio de Mi Estudio.
 // Son los valores del prop `stage` que MiEstudioPage le pasa a TopBar.
-// En "results" (resultados del examen del tema) no hay tutorial.
+// "results" son los resultados del examen del tema.
 const TUTORIAL_POR_ETAPA = {
   theory: "teoria",
   question: "practica",
   exam: "examenTema",
+  results: "resultadosTema",
 };
 
 export function tutorialDeEtapa(stage) {

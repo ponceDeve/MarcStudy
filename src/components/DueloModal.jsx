@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Modal from "./Modal";
+import TutorialModal from "./TutorialModal";
 import DueloPartida from "./DueloPartida";
 import {
   crearSala,
@@ -71,6 +72,7 @@ export default function DueloModal({
   const [ocupado, setOcupado] = useState(false);
   const [copiado, setCopiado] = useState(false);
   const [enPartida, setEnPartida] = useState(false);
+  const [tutorialAbierto, setTutorialAbierto] = useState(false);
 
   // Al cerrar el modal (sin partida), vuelve al inicio
   useEffect(() => {
@@ -217,14 +219,29 @@ export default function DueloModal({
   return (
     <Modal open={open} onClose={onClose}>
       <div className="duelo-modal">
+        {vista !== "limite" && (
+          <button
+            type="button"
+            className="duelo-tutorial-btn"
+            onClick={() => setTutorialAbierto(true)}
+            aria-label="Ver tutorial del duelo"
+            title="Ayuda"
+          >
+            <i className="bi bi-question-circle" />
+          </button>
+        )}
+        {tutorialAbierto && (
+          <TutorialModal id="duelo" onCerrar={() => setTutorialAbierto(false)} />
+        )}
+
         {vista === "elegir" && (
           <>
             <h3 className="duelo-titulo">¿Cómo quieres jugar?</h3>
             <div className="duelo-opciones">
-              <button type="button" className="duelo-btn" onClick={onSolo}>
+              <button type="button" className="duelo-btn duelo-btn--solo" onClick={onSolo}>
                 <i className="bi bi-person" /> Solo
               </button>
-              <button type="button" className="duelo-btn duelo-btn--primary" onClick={() => setVista("menu")}>
+              <button type="button" className="duelo-btn duelo-btn--primary duelo-btn--multi" onClick={() => setVista("menu")}>
                 <i className="bi bi-people" /> Multijugador
               </button>
             </div>

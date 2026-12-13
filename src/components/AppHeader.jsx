@@ -262,6 +262,13 @@ export default function AppHeader({
                   icon: "fa-solid fa-clock-rotate-left",
                   to: "/historial",
                 },
+                {
+                  title: "Ver mi progreso",
+                  label: "Progreso",
+                  fullLabel: "Mi progreso",
+                  icon: "fa-solid fa-chart-line",
+                  to: "/progreso",
+                },
               ]
               : []),
           ]

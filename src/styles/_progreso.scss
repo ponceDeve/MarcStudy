@@ -1,0 +1,171 @@
+/* MI PROGRESO (estadísticas, recordatorios y respaldo) */
+.progreso {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 36px) var(--space-3) var(--space-6);
+  color: var(--ink);
+
+  &__titulo {
+    font-size: var(--fs-title);
+    font-weight: var(--fw-extrabold);
+    margin-bottom: var(--space-4);
+  }
+
+  &__panel {
+    padding: var(--space-4) var(--space-3);
+    margin-bottom: var(--space-4);
+    border-radius: 22px;
+    background: var(--relieve-fondo);
+    box-shadow: var(--relieve);
+
+    h2 {
+      font-size: var(--fs-lg);
+      font-weight: var(--fw-extrabold);
+      color: var(--ink);
+      margin-bottom: var(--space-3);
+    }
+
+    h3 {
+      font-size: var(--fs-body);
+      font-weight: var(--fw-bold);
+      margin: var(--space-4) 0 var(--space-2);
+    }
+  }
+
+  ul,
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+
+  &__datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--space-3);
+  }
+
+  &__dato {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    strong {
+      margin-top: var(--space-2);
+      font-size: var(--fs-xl);
+      font-weight: var(--fw-extrabold);
+      line-height: 1.2;
+    }
+
+    span {
+      font-size: var(--fs-sm);
+      color: var(--ink-soft);
+    }
+  }
+
+  &__semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--space-2);
+    text-align: center;
+    font-size: var(--fs-xs);
+
+    li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+    }
+  }
+
+  &__minutos {
+    min-height: 1.2em;
+    color: var(--ink-soft);
+  }
+
+  &__barra {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 34px;
+    height: 110px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    box-shadow: inset 0 2px 5px color-mix(in srgb, var(--ink) 14%, transparent);
+    overflow: hidden;
+
+    span {
+      width: 100%;
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+      box-shadow: inset 0 2px 0 color-mix(in srgb, var(--ink-on-primary) 40%, transparent);
+    }
+  }
+
+  &__nota {
+    margin: var(--space-2) 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-soft);
+  }
+
+  &__cursos li {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &__interruptor {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--fw-semibold);
+
+    input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent-dark);
+    }
+  }
+
+  &__horas,
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  &__horas button,
+  &__btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--relieve-fondo);
+    box-shadow: 0 3px 0 var(--border-strong);
+    font-weight: var(--fw-bold);
+
+    &:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+  }
+
+  &__horas button[aria-pressed="true"],
+  &__btn--primario {
+    border-color: var(--accent-dark);
+    background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 3px 0 var(--accent-dark), inset 0 1px 0 color-mix(in srgb, var(--ink-on-primary) 35%, transparent);
+    color: var(--warning-text);
+  }
+
+  &__confirmar {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--warning-bg);
+
+    p {
+      margin-bottom: var(--space-2);
+    }
+  }
+}

@@ -13,6 +13,9 @@ const LicenciaPage = lazy(() => import("./pages/Licencia/LicenciaPage"));
 const HistorialPage = __APP_PAGO__
   ? lazy(() => import("./pages/Historial/HistorialPage"))
   : null;
+const ProgresoPage = __APP_PAGO__
+  ? lazy(() => import("./pages/Progreso/ProgresoPage"))
+  : null;
 import { PomodoroProvider } from "./context/PomodoroContext";
 import {
   FooterVisibilityProvider,
@@ -46,6 +49,9 @@ export default function App() {
               <Route path="/licencia" element={<LicenciaPage />} />
               {APP_PAGO && tieneLicencia() && (
                 <Route path="/historial" element={<HistorialPage />} />
+              )}
+              {APP_PAGO && tieneLicencia() && (
+                <Route path="/progreso" element={<ProgresoPage />} />
               )}
             </Routes>
           </Suspense>

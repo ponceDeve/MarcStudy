@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
@@ -8,15 +7,15 @@ import { URL_APK, URL_EXE, URL_COMPRA } from "../../lib/configTienda";
 import { esAppInstalada } from "../../lib/limitesWeb";
 
 // Pantalla de venta
-const PRECIO = "00";
+const PRECIO = "7";
 
 const INCLUYE = [
   { icono: "fa-user-group", titulo: "Duelos sin límite", texto: "Reta a tus amigos cuantas veces quieras.", listo: true },
   { icono: "fa-music", titulo: "Música de fondo", texto: "Estudia con música suave mientras repasas.", listo: true },
   { icono: "fa-clock-rotate-left", titulo: "Historial de simulacros", texto: "Guarda cada intento en tu dispositivo.", listo: true },
-  { icono: "fa-chart-line", titulo: "Estadísticas de estudio", texto: "Mira tu avance y tu tiempo de estudio.", listo: false },
-  { icono: "fa-file-export", titulo: "Exporta tu progreso", texto: "Pásalo a otro equipo con un archivo.", listo: false },
-  { icono: "fa-bell", titulo: "Recordatorios de repaso", texto: "Avisos para no olvidar lo que ya estudiaste.", listo: false },
+  { icono: "fa-chart-line", titulo: "Estadísticas de estudio", texto: "Mira tu avance y tu tiempo de estudio.", listo: true },
+  { icono: "fa-file-export", titulo: "Exporta tu progreso", texto: "Pásalo a otro equipo con un archivo.", listo: true },
+  { icono: "fa-bell", titulo: "Recordatorios de repaso", texto: "Avisos para no olvidar lo que ya estudiaste.", listo: true },
 ];
 
 const GRATIS = [
@@ -54,8 +53,6 @@ export default function LicenciaPage() {
         }
       : null;
 
-  const base = import.meta.env.BASE_URL;
-
   const cerrarConfirmacion = () => {
     setConfirmacion(null);
   };
@@ -71,12 +68,6 @@ export default function LicenciaPage() {
 
         {/* HERO */}
         <section className="licencia__hero">
-          <img
-            className="licencia__logo"
-            src={`${base}icon.png`}
-            alt=""
-          />
-
           <span className="licencia__flotante licencia__flotante--1">
             <i className="fa-solid fa-trophy" />
           </span>
@@ -241,7 +232,7 @@ export default function LicenciaPage() {
 
             <p>
               {confirmacion === "compra"
-                ? "Serás dirigido a la página de compra para adquirir tu licencia y acceder a las funciones incluidas."
+                ? `La licencia cuesta S/ ${PRECIO}. Serás dirigido a la página de compra para adquirirla y acceder a las funciones incluidas.`
                 : "Vas a instalar MarcStudy como una aplicación en tu dispositivo. Ten en cuenta que la descarga no desbloquea funciones adicionales ni beneficios de pago. Tendrás prácticamente la misma experiencia que en la versión web."}
             </p>
 

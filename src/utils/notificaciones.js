@@ -5,11 +5,12 @@ import { App } from "@capacitor/app";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { leerPomodoroCompartido } from "../lib/pomodoroShared";
 import { leerLog, proximoRepaso, fechaHoy, fechaMasN } from "../lib/repasoStorage";
+import { leerRecordatorios } from "../lib/recordatorios";
+import { accesoCompleto } from "../lib/limitesWeb";
 
 const ID_POMODORO = 1001;
-const ID_REPASOS_BASE = 2000; // 2000..2005
-const TOTAL_IDS_REPASOS = 6;
-const HORAS_AVISO_REPASOS = [8, 14, 19]; // igual que en electron/main.cjs
+const ID_REPASOS_BASE = 2000; // 2000..2020
+const TOTAL_IDS_REPASOS = 21; // 7 días x 3 horas
 const CANAL = "marcstudy";
 const CLAVE_PERMISO_ALARMAS = "marcstudy_permiso_alarmas_pedido";
 
@@ -110,17 +111,20 @@ function notificacionPomodoro() {
   ];
 }
 
-// Mismo texto y horas que vigilarRepasos() en electron/main.cjs.
-// Programa las próximas horas de aviso (hoy y mañana) con los repasos
-// que estarán pendientes en cada una de esas fechas.
+// Mismo texto que vigilarRepasos() en electron/main.cjs.
+// Programa las próximas horas de aviso (hoy y mañana; 7 días con licencia)
+// con los repasos que estarán pendientes en cada una de esas fechas.
 function notificacionesRepasos() {
+  const { activo, horas } = leerRecordatorios();
+  if (!activo) return [];
+  const dias = accesoCompleto() ? 7 : 2;
   const hoy = fechaHoy();
   const ahora = new Date();
   const log = leerLog();
   const salida = [];
   let k = 0;
 
-  for (let d = 0; d < 2; d++) {
+  for (let d = 0; d < dias; d++) {
     const fechaDia = fechaMasN(hoy, d);
     const pendientes = log.filter((entrada) => {
       const prox = proximoRepaso(entrada);
@@ -139,7 +143,7 @@ function notificacionesRepasos() {
         : `Tienes ${pendientes.length} repasos pendientes`;
 
     const [y, m, dd] = fechaDia.split("-").map(Number);
-    for (const h of HORAS_AVISO_REPASOS) {
+    for (const h of horas) {
       const at = new Date(y, m - 1, dd, h, 0, 0);
       if (at <= ahora || k >= TOTAL_IDS_REPASOS) continue;
       salida.push({

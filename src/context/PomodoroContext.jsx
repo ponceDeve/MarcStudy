@@ -12,6 +12,7 @@ import {
   limpiarPomodoroCompartido,
 } from "../lib/pomodoroShared";
 import { avanzarProgresoPomodoro } from "../lib/horarioProgress";
+import { registrarTiempoEstudio } from "../lib/estadisticas";
 const PomodoroContext = createContext(null);
 const UMBRAL_ABANDONO_MS = 2 * 60 * 60 * 1000;
 // Fecha local actual.
@@ -42,6 +43,12 @@ export function PomodoroProvider({ children }) {
   const subjectRef = useRef("");
   const dayRef = useRef("");
   const fechaRef = useRef("");
+  const labelRef = useRef("");
+  const totalRef = useRef(25 * 60);
+  useEffect(() => {
+    labelRef.current = label;
+    totalRef.current = totalSeconds;
+  }, [label, totalSeconds]);
   useEffect(() => {
     subjectRef.current = subject;
   }, [subject]);
@@ -86,6 +93,10 @@ export function PomodoroProvider({ children }) {
         setEndTimestamp(null);
         setFecha("");
         limpiarPomodoroCompartido();
+        // Solo cuenta como estudio si no era un descanso.
+        if (!/descanso/i.test(labelRef.current)) {
+          registrarTiempoEstudio(totalRef.current);
+        }
         const resultado = subjectRef.current
           ? avanzarProgresoPomodoro({
               day: dayRef.current,
@@ -131,6 +142,7 @@ export function PomodoroProvider({ children }) {
       return;
     }
     setEndTimestamp(guardado.endTimestamp);
+    if (guardado.total) setTotalSeconds(guardado.total);
     setLabel(guardado.label || "");
     setSubject(guardado.subject || "");
     setDay(guardado.day || "");
@@ -219,13 +231,14 @@ export function PomodoroProvider({ children }) {
       guardarPomodoroCompartido({
         endTimestamp: nuevoEnd,
         running: true,
+        total: minutos != null ? seg : totalSeconds,
         label: labelFinal,
         subject: subjectFinal,
         day: dayFinal,
         fecha: fechaActual,
       });
     },
-    [secondsLeft, label, subject, day]
+    [secondsLeft, totalSeconds, label, subject, day]
   );
   const pausar = useCallback(() => {
     setEndTimestamp(null);
