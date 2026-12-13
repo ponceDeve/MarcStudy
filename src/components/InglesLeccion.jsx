@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Texto from "./InglesTexto";
 import { revisar } from "../lib/inglesRespuestas";
 import { decir } from "../lib/inglesAudio";
-import { accesoCompleto, puedeUsarFuncion } from "../lib/limitesWeb";
 const ESPERA_SEG = 15; // hueco entre leer la teoría y la primera pregunta
 // Mensaje "Correcto" / "Incorrecto" debajo de la pregunta (apagado).
 const MOSTRAR_FEEDBACK = false;
@@ -29,7 +28,7 @@ function Teoria({ seccion }) {
                   type="button"
                   className="ing-audio"
                   onClick={() => {
-                    if (puedeUsarFuncion("inglesAudio")) decir(x.en);
+                    decir(x.en);
                   }}
                   aria-label="Escuchar"
                 >
@@ -53,7 +52,7 @@ function Teoria({ seccion }) {
               type="button"
               className="ing-btn ing-btn--suave"
               onClick={() => {
-                if (puedeUsarFuncion("inglesAudio")) decir(seccion.texto.en);
+                decir(seccion.texto.en);
               }}
               aria-label="Escuchar"
             >
@@ -149,8 +148,7 @@ function Frase({ partes, hueco }) {
           abierta === k ? "abierta" : ""
         }`}
         onClick={() => {
-          // Ver la traducción es libre; escuchar la frase es de la app.
-          if (accesoCompleto()) decir(p.en);
+          decir(p.en);
           setAbierta(abierta === k ? null : k);
         }}
       >

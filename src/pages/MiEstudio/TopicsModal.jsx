@@ -4,6 +4,7 @@ import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import TheorySearchBar, { ResaltarCoincidencia } from "./TheorySearchBar";
 import TutorialModal from "../../components/TutorialModal";
 import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
 
 const NIVELES_POR_PAGINA = 18;
 const COLUMNAS = 3;
@@ -754,7 +755,7 @@ export default function TopicsModal({
                       bloqueado ? "level-cell--bloqueado" : ""
                     } ${esArmado ? "level-cell--armado" : ""}`}
                   >
-                    {APP_PAGO && estrellasTema > 0 && (
+                    {(APP_PAGO && tieneLicencia()) && estrellasTema > 0 && (
                       <div
                         className="level-cell__estrellas"
                         aria-hidden="true"

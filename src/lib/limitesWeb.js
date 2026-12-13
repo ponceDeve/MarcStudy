@@ -12,6 +12,7 @@ import { useSyncExternalStore } from "react";
 import { Capacitor } from "@capacitor/core";
 import { URL_APK, URL_EXE } from "./configTienda";
 import { tieneLicencia } from "./licencia";
+import { APP_PAGO } from "./plataforma";
 
 // Cuántas veces se puede usar una función que sí está disponible.
 export const LIMITES = {
@@ -39,9 +40,9 @@ export function esAppInstalada() {
   }
 }
 
-// true solo en el APK o EXE con una licencia activada: aquí no hay límites.
+// true solo en el APK o EXE (compilado con APP_PAGO) con una licencia activada.
 export function accesoCompleto() {
-  return esAppInstalada() && tieneLicencia();
+  return APP_PAGO && tieneLicencia();
 }
 
 // Qué descarga ofrecer según el dispositivo que abre la web:

@@ -1,5 +1,8 @@
 // Avatares del perfil. Las imágenes viven en public/avatares/ y se llaman
 // 01.png, 02.png ... (cambia la extensión aquí si las tuyas son .webp o .jpg).
+import { APP_PAGO } from "./plataforma";
+import { tieneLicencia } from "./licencia";
+
 export const AVATARES_TOTAL = 30;
 export const AVATARES_EXT = "png";
 
@@ -20,7 +23,13 @@ export const urlAvatar = (id) =>
 
 // Convierte lo guardado en el perfil ("avatar:07" o una foto subida en base64)
 // en algo que se puede poner en <img src>.
+// En la web los avatares no existen: si el perfil trae uno (guardado antes o
+// enviado por un rival de la app) devuelve null y se muestra el ícono genérico.
+// La foto propia subida por el usuario se muestra en todas las versiones.
 export function resolverFoto(foto) {
   if (!foto) return null;
-  return esAvatar(foto) ? urlAvatar(foto.slice(PREFIJO.length)) : foto;
+  if (esAvatar(foto)) {
+    return (APP_PAGO && tieneLicencia()) ? urlAvatar(foto.slice(PREFIJO.length)) : null;
+  }
+  return foto;
 }

@@ -9,7 +9,6 @@
 // expone funciones normales (con Promise) y maneja la comunicación con
 // el worker por debajo, así el resto del código no necesita saber que
 // existe un worker.
-import { accesoCompleto } from "./limitesWeb";
 let worker = null;
 let siguienteId = 1;
 const pendientes = new Map();
@@ -43,11 +42,6 @@ function obtenerWorker() {
 // de números, en el mismo orden que "textos".
 export function embeberTextos(textos) {
   if (!textos || textos.length === 0) return Promise.resolve([]);
-  // La búsqueda inteligente es solo de la app con licencia. En la web se
-  // rechaza (sin cargar el modelo) y los buscadores usan la búsqueda normal.
-  if (!accesoCompleto()) {
-    return Promise.reject(new Error("Búsqueda inteligente solo en la app"));
-  }
   return new Promise((resolve, reject) => {
     const id = siguienteId++;
     pendientes.set(id, { resolve, reject });

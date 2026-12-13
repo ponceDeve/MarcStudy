@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useAutoHideHeader } from "../../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../../lib/musicaFondo";
 import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
 import AjustesMenu from "../../components/AjustesMenu";
 import { Cronometro } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
@@ -98,7 +99,7 @@ export default function TopBar({
         : "fa-solid fa-expand",
       onClick: alternarPantallaCompleta
     },
-    ...(APP_PAGO
+    ...((APP_PAGO && tieneLicencia())
       ? [
         {
           key: "musica",

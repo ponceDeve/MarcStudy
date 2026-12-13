@@ -37,6 +37,8 @@ import { shuffle } from "../../lib/shuffle";
 import { puntosDeEstado } from "../../lib/simulacroExamen";
 import { calcularEstrellas } from "../../lib/estrellasJuego";
 import { EstrellasHud } from "./Hud";
+import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
 const LETRAS_ALTERNATIVAS = ["A", "B", "C", "D", "E"];
 // Cantidad de letras que se pueden asignar en Relacionar: una por cada
 // elemento de la columna B (máximo A–E).
@@ -1778,7 +1780,11 @@ const TemaExamenView = forwardRef(
       return (
         <div className="resultados-examen">
           <div className="resultados-examen__resumen preguntas-normales">
-            <div className="resultados-examen__marcador">
+            <div
+              className={`resultados-examen__marcador${
+                (APP_PAGO && tieneLicencia()) ? "" : " resultados-examen__marcador--sin-estrellas"
+              }`}
+            >
               <div className="resultados-examen__marcador-texto">
                 <h1 className="resultados-examen__puntaje">
                   {puntajeTotal.toFixed(2)}
@@ -1788,6 +1794,7 @@ const TemaExamenView = forwardRef(
                   {total} correctas
                 </p>
               </div>
+              {(APP_PAGO && tieneLicencia()) && (
               <div
                 className="level-cell__estrellas"
                 role="img"
@@ -1806,6 +1813,7 @@ const TemaExamenView = forwardRef(
                   </span>
                 ))}
               </div>
+              )}
             </div>
           </div>
           {grupoSeleccionado && (
@@ -1898,6 +1906,7 @@ const TemaExamenView = forwardRef(
               {indice + 1}/{total}
             </span>
           </span>
+          {(APP_PAGO && tieneLicencia()) && (
           <EstrellasHud
             estrellas={calcularEstrellas(
               Object.values(
@@ -1909,6 +1918,7 @@ const TemaExamenView = forwardRef(
               total
             )}
           />
+          )}
           {!rendido && (
             <button
               type="button"

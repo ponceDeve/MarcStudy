@@ -7,6 +7,8 @@ import {
   valorAvatar,
 } from "../lib/avatares";
 import { ApoyoBoton } from "./ApoyoModal";
+import { APP_PAGO } from "../lib/plataforma";
+import { tieneLicencia } from "../lib/licencia";
 export default function EditarNombreModal({
   open,
   nombreActual = "",
@@ -44,6 +46,8 @@ export default function EditarNombreModal({
       // Si falla la compresión (imagen corrupta, etc.), no se cambia la foto.
     }
   }
+  // En la web un avatar guardado no se muestra (resolverFoto devuelve null).
+  const fotoVisible = resolverFoto(foto);
   return (
     <div className="welcome-overlay editar-nombre-overlay">
       <div className="welcome-card editar-nombre-card">
@@ -54,7 +58,7 @@ export default function EditarNombreModal({
           onChange={elegirFoto}
           style={{ display: "none" }}
         />
-        {verAvatares ? (
+        {(APP_PAGO && tieneLicencia()) && verAvatares ? (
         <div className="avatar-vista">
           <button
             type="button"
@@ -110,14 +114,18 @@ export default function EditarNombreModal({
           <button
             type="button"
             className="editar-nombre-foto"
-            onClick={() => setVerAvatares((v) => !v)}
-            aria-expanded={verAvatares}
-            title="Elegir foto o avatar"
+            onClick={() =>
+              (APP_PAGO && tieneLicencia())
+                ? setVerAvatares((v) => !v)
+                : inputFotoRef.current?.click()
+            }
+            aria-expanded={(APP_PAGO && tieneLicencia()) ? verAvatares : undefined}
+            title={(APP_PAGO && tieneLicencia()) ? "Elegir foto o avatar" : "Elegir foto"}
           >
             <span className="editar-nombre-foto__mask">
-              {foto ? (
+              {fotoVisible ? (
                 <img
-                  src={resolverFoto(foto)}
+                  src={fotoVisible}
                   alt="Tu foto"
                   className="editar-nombre-foto__img"
                 />
@@ -129,7 +137,7 @@ export default function EditarNombreModal({
               <i className="fa-solid fa-plus" />
             </span>
           </button>
-          {foto && (
+          {fotoVisible && (
             <button
               type="button"
               className="editar-nombre-foto__quitar"

@@ -42,6 +42,8 @@ import {
 } from "../../lib/pomodoroShared";
 import { usePomodoro } from "../../context/PomodoroContext";
 import { shuffle } from "../../lib/shuffle";
+import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
 import {
   calcularEstrellas,
   leerRegistroJuego,
@@ -3368,6 +3370,11 @@ ${bloques.join("\n\n\n")}`;
                       correct={score}
                       wrong={wrongCount}
                       vidas={vidas}
+                      estrellas={
+                        (APP_PAGO && tieneLicencia())
+                          ? estrellasJuegoActuales
+                          : undefined
+                      }
                       onRendirse={() =>
                         setMostrarModalRendirse(
                           true

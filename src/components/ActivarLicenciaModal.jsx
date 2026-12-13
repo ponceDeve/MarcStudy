@@ -56,7 +56,7 @@ export default function ActivarLicenciaModal({ open, onClose }) {
               <button
                 type="button"
                 className="duelo-btn duelo-btn--primary"
-                onClick={cerrar}
+                onClick={() => window.location.reload()}
               >
                 Listo
               </button>

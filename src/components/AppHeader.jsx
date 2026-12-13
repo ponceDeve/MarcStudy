@@ -5,6 +5,7 @@ import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useAutoHideHeader } from "../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../lib/musicaFondo";
 import { APP_PAGO } from "../lib/plataforma";
+import { tieneLicencia } from "../lib/licencia";
 import AjustesMenu from "./AjustesMenu";
 import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
@@ -106,7 +107,7 @@ export default function AppHeader({
         : "fa-solid fa-expand",
       onClick: alternarPantallaCompleta
     },
-    ...(APP_PAGO
+    ...((APP_PAGO && tieneLicencia())
       ? [
         {
           key: "musica",
@@ -155,6 +156,8 @@ export default function AppHeader({
   // ============================================================
   const esInicio = section === "inicio";
   const esResultados = section === "resultados";
+  // En la web un avatar guardado no se muestra (resolverFoto devuelve null).
+  const fotoVisible = resolverFoto(fotoUsuario);
   // ============================================================
   // BOTONES DEL HEADER
   // ============================================================
@@ -250,6 +253,17 @@ export default function AppHeader({
               icon: "fa-solid fa-calendar-check",
               to: "/repaso",
             },
+            ...((APP_PAGO && tieneLicencia())
+              ? [
+                {
+                  title: "Ver historial de simulacros",
+                  label: "Historial",
+                  fullLabel: "Historial de simulacros",
+                  icon: "fa-solid fa-clock-rotate-left",
+                  to: "/historial",
+                },
+              ]
+              : []),
           ]
           : []),
         // ========================================================
@@ -427,11 +441,11 @@ export default function AppHeader({
           >
             <img
               src={
-                resolverFoto(fotoUsuario) ||
+                fotoVisible ||
                 `${import.meta.env.BASE_URL}icon.png`
               }
               alt="MarcStudy"
-              className={`topbar__brand-logo${fotoUsuario
+              className={`topbar__brand-logo${fotoVisible
                   ? " topbar__brand-logo--foto"
                   : ""
                 }`}

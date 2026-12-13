@@ -8,13 +8,10 @@ import {
   opcionDescarga,
 } from "./limitesWeb";
 
-import { APP_PAGO } from "./plataforma";
-
 export const LIMITE_WEB = LIMITES.duelo;
 export { opcionDescarga };
 
-export const partidasRestantes = () =>
-  APP_PAGO ? Infinity : restantes("duelo");
-export const hayCupo = () => APP_PAGO || hayCupoWeb("duelo");
+export const partidasRestantes = () => restantes("duelo");
+export const hayCupo = () => hayCupoWeb("duelo");
 export const yaContada = (codigo) => yaContadaWeb("duelo", codigo);
 export const registrarPartida = (codigo) => registrar("duelo", codigo);

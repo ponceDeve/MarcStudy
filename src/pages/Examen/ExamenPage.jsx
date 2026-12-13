@@ -7,6 +7,7 @@ import {
   calcularResultados,
 } from "../../lib/simulacroExamen";
 import { AREAS_UNMSM } from "../../data/distribucionExamenUNMSM";
+import { guardarSimulacro } from "../../lib/historialSimulacros";
 import PreguntaSimulacro from "./PreguntaSimulacro";
 import ResultadosExamenPage from "./ResultadosExamenPage";
 import AbandonarSimulacroModal from "../../components/AbandonarSimulacroModal";
@@ -504,6 +505,7 @@ export default function ExamenPage() {
         preguntas,
         respuestasRef.current
       );
+    guardarSimulacro(horaFin, area, res);
     setResultados(res);
     setEtapa("resultados");
     setModal(null);

@@ -1,0 +1,77 @@
+.historial {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 36px) var(--space-3) var(--space-5);
+  color: var(--ink);
+
+  &__titulo {
+    font-size: var(--fs-title);
+    font-weight: var(--fw-bold);
+    margin-bottom: var(--space-4);
+  }
+
+  &__vacio,
+  &__fecha,
+  &__resumen {
+    color: var(--ink-soft);
+  }
+
+  &__lista,
+  &__cursos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__lista {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  &__item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-3);
+  }
+
+  &__cabecera,
+  &__cursos li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  &__cabecera p {
+    margin: 0;
+  }
+
+  &__area {
+    font-weight: var(--fw-semibold);
+  }
+
+  &__fecha {
+    font-size: var(--fs-sm);
+  }
+
+  &__puntaje {
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-extrabold);
+    color: var(--brand);
+  }
+
+  &__resumen {
+    margin: var(--space-2) 0;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--primary);
+  }
+
+  &__cursos li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--border);
+  }
+}

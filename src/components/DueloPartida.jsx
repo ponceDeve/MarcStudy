@@ -30,11 +30,12 @@ async function cargarPreguntas(archivo) {
 }
 
 function Perfil({ jugador, color, progreso, total }) {
+  const foto = jugador?.foto ? resolverFoto(jugador.foto) : null;
   return (
     <div className={`duelo-hud__jugador duelo-hud__jugador--${color}`}>
       <div className="duelo-avatar">
-        {jugador?.foto ? (
-          <img src={resolverFoto(jugador.foto)} alt="" />
+        {foto ? (
+          <img src={foto} alt="" />
         ) : (
           <i className="fa-solid fa-user" />
         )}

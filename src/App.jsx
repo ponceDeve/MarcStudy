@@ -1,11 +1,18 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { APP_PAGO } from "./lib/plataforma";
+import { tieneLicencia } from "./lib/licencia";
 import MiEstudioPage from "./pages/MiEstudio/MiEstudioPage";
 const HorarioPage = lazy(() => import("./pages/Horario/HorarioPage"));
 const RepasoPage = lazy(() => import("./pages/Repaso/RepasoPage"));
 const ExamenPage = lazy(() => import("./pages/Examen/ExamenPage"));
 const InglesPage = lazy(() => import("./pages/Ingles/InglesPage"));
 const LicenciaPage = lazy(() => import("./pages/Licencia/LicenciaPage"));
+// Solo APK y EXE. Aquí se usa __APP_PAGO__ directamente: con APP_PAGO
+// (importado) la web igual generaría el archivo de esta pantalla.
+const HistorialPage = __APP_PAGO__
+  ? lazy(() => import("./pages/Historial/HistorialPage"))
+  : null;
 import { PomodoroProvider } from "./context/PomodoroContext";
 import {
   FooterVisibilityProvider,
@@ -37,6 +44,9 @@ export default function App() {
               <Route path="/examen" element={<ExamenPage />} />
               <Route path="/ingles" element={<InglesPage />} />
               <Route path="/licencia" element={<LicenciaPage />} />
+              {APP_PAGO && tieneLicencia() && (
+                <Route path="/historial" element={<HistorialPage />} />
+              )}
             </Routes>
           </Suspense>
           <AppFooterGate />

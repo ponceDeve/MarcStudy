@@ -16,6 +16,7 @@ import {
 import LatexText from "../../components/LatexText";
 import { useAvisoBloqueo } from "../../hooks/useAvisoBloqueo";
 import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
 // ============================================================================
 // UTILIDADES
 // ============================================================================
@@ -1470,7 +1471,7 @@ export function LeccionInglesa({
         <h2 className="leccion__titulo">
           ¡Lección completada!
         </h2>
-        {APP_PAGO && (
+        {(APP_PAGO && tieneLicencia()) && (
         <div className="leccion__estrellas">
           {[1, 2, 3].map(
             (n) => (

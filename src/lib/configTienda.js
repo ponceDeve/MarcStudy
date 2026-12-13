@@ -6,7 +6,7 @@ export const URL_APK = "https://github.com/poncedeve/MarcStudy/releases/latest/d
 export const URL_EXE = "https://github.com/poncedeve/MarcStudy/releases/latest/download/MarcStudy.exe";
 
 // Enlace de pago (checkout) de tu producto en Whop.
-export const URL_COMPRA = "";
+export const URL_COMPRA = "https://whop.com/marcstudy/marcstudy-02";
 
 // Dirección de tu servidor de licencias, sin la barra final. Por ejemplo:
 // "https://marcstudy-licencias.tu-usuario.workers.dev"
