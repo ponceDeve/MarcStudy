@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { APP_PAGO } from "./lib/plataforma";
 import { tieneLicencia } from "./lib/licencia";
+import { EXIGIR_LICENCIA } from "./lib/configTienda";
 import MiEstudioPage from "./pages/MiEstudio/MiEstudioPage";
 const HorarioPage = lazy(() => import("./pages/Horario/HorarioPage"));
 const RepasoPage = lazy(() => import("./pages/Repaso/RepasoPage"));
@@ -46,7 +47,10 @@ export default function App() {
               <Route path="/repaso" element={<RepasoPage />} />
               <Route path="/examen" element={<ExamenPage />} />
               <Route path="/ingles" element={<InglesPage />} />
-              <Route path="/licencia" element={<LicenciaPage />} />
+              <Route
+                path="/licencia"
+                element={EXIGIR_LICENCIA ? <LicenciaPage /> : <Navigate to="/" replace />}
+              />
               {APP_PAGO && tieneLicencia() && (
                 <Route path="/historial" element={<HistorialPage />} />
               )}

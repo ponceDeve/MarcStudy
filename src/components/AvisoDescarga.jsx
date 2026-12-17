@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { esAppInstalada, opcionDescarga } from "../lib/limitesWeb";
+import { EXIGIR_LICENCIA } from "../lib/configTienda";
 
 // Invitación a instalar la app. Solo sale en la web, desde Android o Windows
 // (los enlaces están en lib/limitesWeb.js).
 export default function AvisoDescarga() {
   const descarga = opcionDescarga();
-  if (esAppInstalada() || !descarga) return null;
+  // Sin cobro no hay nada que ofrecer: todo está abierto en la web.
+  if (!EXIGIR_LICENCIA || esAppInstalada() || !descarga) return null;
 
   const esAndroid = /Android/i.test(navigator.userAgent);
 

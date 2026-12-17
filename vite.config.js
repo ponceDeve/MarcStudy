@@ -21,8 +21,10 @@ function redirigirRaizABase() {
 export default defineConfig(({ mode }) => {
   // "android" = compilación para el APK; lo demás sigue igual (web y Electron)
   const esApk = mode === "android";
-  // "android" (APK) y "exe" (Electron) incluyen las funciones de pago; la web no.
-  const esPago = mode === "android" || mode === "exe";
+  // TODO ABIERTO (por ahora): la web también incluye las funciones de pago.
+  // Para cobrar, vuelve a:  const esPago = mode === "android" || mode === "exe";
+  // y pon EXIGIR_LICENCIA = true en src/lib/configTienda.js.
+  const esPago = true;
   return {
   base: esApk ? "/" : "/MarcStudy/",
   define: {

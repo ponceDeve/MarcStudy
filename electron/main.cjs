@@ -1,7 +1,9 @@
-const { app, BrowserWindow, Tray, Menu, Notification, nativeImage, screen, globalShortcut, shell } = require("electron");
+const { app, BrowserWindow, Tray, Menu, Notification, nativeImage, screen, globalShortcut, shell, ipcMain } = require("electron");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
+const { execFile } = require("node:child_process");
 
 const BASE = "/MarcStudy/";
 const DIST = path.resolve(__dirname, "..", "dist");
@@ -70,11 +72,32 @@ const MIME = {
   ".ttf": "font/ttf", ".wasm": "application/wasm", ".pdf": "application/pdf",
 };
 
+// Página que ve la persona en el navegador al terminar el inicio de sesión con Google.
+// Es estática (no muestra nada de lo que llega en la URL) y borra los parámetros de la barra.
+const AUTH_HTML = `<!doctype html><html lang="es"><meta charset="utf-8"><title>MarcStudy</title><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui,sans-serif;text-align:center;padding:3rem"><h2>Listo</h2><p>Puedes cerrar esta pestaña y volver a MarcStudy.</p><script>history.replaceState(null,"",location.pathname)</script></body></html>`;
+
 const servidor = http.createServer((req, res) => {
   let ruta;
   try { ruta = decodeURIComponent(req.url.split("?")[0]); }
   catch { res.writeHead(400); return res.end(); }
   if (!ruta.startsWith(BASE)) { res.writeHead(302, { Location: BASE }); return res.end(); }
+
+  // Retorno del inicio de sesión con Google: el navegador del sistema vuelve aquí con un
+  // código de un solo uso. Se entrega a la ventana, que solo lo acepta si el "state"
+  // coincide con el que ella misma generó; además el código no sirve sin el verificador
+  // PKCE, que nunca sale de la app.
+  if (req.method === "GET" && ruta === BASE + "auth-callback") {
+    const q = new URL(req.url, "http://127.0.0.1").searchParams;
+    const dato = (k, max) => String(q.get(k) || "").slice(0, max);
+    if (ventana && !ventana.isDestroyed()) {
+      ventana.webContents.send("auth-callback", {
+        code: dato("code", 200), state: dato("state", 200), error: dato("error", 50),
+      });
+      mostrarVentana();
+    }
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" });
+    return res.end(AUTH_HTML);
+  }
 
   // Acciones del mini reloj (el header personalizado impide que otras webs las disparen)
   if (req.method === "POST" && ruta.startsWith(BASE + "__api/")) {
@@ -122,6 +145,31 @@ function iniciar(p, intentos = 0) {
     servidor.listen(p, "127.0.0.1", () => resolve(p));
   });
 }
+
+// ───────────── Identificador del equipo (para la licencia) ─────────────
+// Windows guarda un GUID único de la instalación en el registro. No cambia al
+// borrar o volver a descargar el .exe, así que sirve para reconocer el equipo.
+// No se manda el valor real: solo un hash.
+function leerMachineGuid() {
+  return new Promise((resolve) => {
+    const reg = path.join(process.env.windir || "C:\\Windows", "System32", "reg.exe");
+    execFile(
+      reg,
+      ["query", "HKLM\\SOFTWARE\\Microsoft\\Cryptography", "/v", "MachineGuid"],
+      { windowsHide: true, timeout: 5000 },
+      (error, salida) => {
+        if (error) return resolve(null);
+        const m = /MachineGuid\s+REG_SZ\s+(\S+)/i.exec(String(salida));
+        resolve(m ? m[1] : null);
+      }
+    );
+  });
+}
+ipcMain.handle("id-maquina", async () => {
+  const guid = await leerMachineGuid();
+  if (!guid) return null;
+  return "win-" + crypto.createHash("sha256").update("marcstudy:" + guid).digest("hex").slice(0, 32);
+});
 
 // ───────────── Ventanas ─────────────
 function mostrarVentana() {
@@ -278,7 +326,7 @@ async function iniciarApp() {
     show: !INICIO_OCULTO,
     autoHideMenuBar: true, title: "MarcStudy", icon: ICONO,
     // Sin esto Windows "duerme" los temporizadores cuando la ventana está minimizada u oculta
-    webPreferences: { backgroundThrottling: false },
+    webPreferences: { backgroundThrottling: false, preload: path.join(__dirname, "preload.cjs") },
   });
   ventana.setMenuBarVisibility(false);
   ventana.webContents.setWindowOpenHandler(({ url }) => {

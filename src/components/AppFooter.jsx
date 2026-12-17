@@ -29,7 +29,7 @@ export default function AppFooter() {
         MarcStudy — Plataforma de aprendizaje
       </p>
       <p className="app-footer__copyright">
-        © {anio} Junior Niño Ponce. Todos los derechos reservados.
+        © {anio} JNP 2005. Todos los derechos reservados.
       </p>
       <ApoyoBoton className="apoyo-link">
         <i className="fa-solid fa-heart" /> Apoya el proyecto

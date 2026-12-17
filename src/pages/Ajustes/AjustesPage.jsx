@@ -4,8 +4,6 @@ import AppHeader from "../../components/AppHeader";
 import { useMusicaFondo } from "../../lib/musicaFondo";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
-import { EXIGIR_LICENCIA } from "../../lib/configTienda";
-import { esAppInstalada, abrirActivacion } from "../../lib/limitesWeb";
 
 // Pantalla de Ajustes para el celular. En escritorio se usa el desplegable del encabezado.
 export default function AjustesPage() {
@@ -62,14 +60,6 @@ export default function AjustesPage() {
                   aria-hidden="true"
                 />
                 <span>{musicaOn ? "Silenciar música" : "Activar música"}</span>
-              </button>
-            </li>
-          )}
-          {EXIGIR_LICENCIA && esAppInstalada() && (
-            <li>
-              <button type="button" className="ajustes-page__item" onClick={abrirActivacion}>
-                <i className="fa-solid fa-key" aria-hidden="true" />
-                <span>{tieneLicencia() ? "Licencia activa" : "Activar licencia"}</span>
               </button>
             </li>
           )}

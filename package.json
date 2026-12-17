@@ -1,3 +1,4 @@
+
 {
   "name": "study-app",
   "private": true,
@@ -11,6 +12,7 @@
     "start": "vite",
     "dev:app": "vite --mode exe",
     "build": "python actualizar_manifest.py && vite build && node copiar_404.mjs",
+    "build:cloudflare": "python3 actualizar_manifest.py && vite build && node copiar_404.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "build:apk": "python actualizar_manifest.py && vite build --mode android",
@@ -23,6 +25,7 @@
     "@capacitor-community/text-to-speech": "^8.0.0",
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
     "@capacitor/core": "^8.0.0",
     "@capacitor/filesystem": "^8.0.0",
     "@capacitor/local-notifications": "^8.3.1",
@@ -32,7 +35,7 @@
     "@fortawesome/fontawesome-free": "6.5.1",
     "@huggingface/transformers": "^4.2.0",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "1.13.1",
+    "bootstrap-icons": "1.13.0",
     "firebase": "^13.4.0",
     "katex": "^0.18.3",
     "react": "^19.2.7",

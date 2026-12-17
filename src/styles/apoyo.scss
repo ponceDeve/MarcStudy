@@ -1,148 +1,65 @@
 
-// Ventana "Apoya el proyecto" (donación opcional por Yape).
-// Se importa desde ApoyoModal.jsx; solo usa variables CSS de _tokens.scss.
-// Se abre desde el perfil (EditarNombreModal) y desde el footer (AppFooter).
-.apoyo {
-  // Morado de Yape (aproximado), para que se asocie con la app de pago.
-  --yape: #742284;
-  --yape-dark: #5a1a67;
-  --yape-bg: rgba(116, 34, 132, 0.08);
-  --yape-borde: rgba(116, 34, 132, 0.28);
-
+// Botones de cuenta y licencia dentro del perfil.
+.editar-nombre-apoyo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  padding: 0 var(--space-2);
+  gap: var(--space-2);
+  margin-top: var(--space-5);
   width: 100%;
+}
+
+// Campo de nombre: mismo ancho que los botones.
+.editar-nombre-apoyo input {
+  width: 260px;
+  max-width: 100%;
   box-sizing: border-box;
 }
 
-// Imagen PNG del personaje de Yape.
-.apoyo__logo {
-  display: block;
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  object-position: center;
-  flex-shrink: 0;
-}
-
-.apoyo__titulo {
-  margin: 0;
-  font-size: var(--fs-lg, 1.25rem);
-  font-weight: var(--fw-bold, 700);
-  color: var(--ink);
-}
-
-.apoyo__texto {
-  margin: 0;
-  width: 100%;
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  text-align: justify;
-  hyphens: auto;
-  color: var(--ink-soft);
-}
-
-.apoyo__numero {
-  display: flex;
-  flex-direction: column;
+// Botón Comprar licencia: neutro, con borde y ancho uniforme.
+.editar-nombre-apoyo .apoyo-link {
+  display: inline-flex;
   align-items: center;
-  gap: 2px;
-  width: 100%;
-  padding: var(--space-3) var(--space-2);
+  justify-content: center;
+  width: 260px;
+  max-width: 100%;
+  min-height: 40px;
   box-sizing: border-box;
-  background: var(--yape-bg);
-  border: 1px solid var(--yape-borde);
-  border-radius: var(--radius-md);
-}
-
-.apoyo__numero-etiqueta {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--yape);
-}
-
-.apoyo__numero-valor {
-  font-size: clamp(1.15rem, 7vw, 1.6rem);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  user-select: all;
-}
-
-.apoyo__copiar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 16px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: var(--yape);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  cursor: url("/cursor_pointer.webp"), pointer !important;
-  transition: background 0.2s linear;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--yape-dark);
-    outline: none;
-  }
-}
-
-.apoyo__pasos {
-  margin: 0;
-  max-width: 34ch;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--ink-faint);
-}
-
-// Enlace "Apoya el proyecto" que abre el modal. Se usa en el perfil y en el
-// footer (por eso lleva su propio morado y no depende de .apoyo).
-.apoyo-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
   padding: 6px 10px;
-  border: none;
+  border: 1px solid var(--ink-faint);
+  border-radius: 20px;
   background: transparent;
-  font-family: inherit;
+  color: var(--ink-soft);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #742284;
-  cursor: pointer;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
 
   &:hover,
   &:focus-visible {
-    color: #5a1a67;
-    text-decoration: underline;
+    color: var(--ink);
+    border-color: var(--ink);
+    text-decoration: none;
     outline: none;
   }
 }
 
-// En el footer todo se pinta con --ink-faint; aquí se mantiene el morado.
-.app-footer .apoyo-link {
-  margin-top: var(--space-3);
-  color: #742284;
-}
-
-.app-footer .apoyo-link:hover,
-.app-footer .apoyo-link:focus-visible {
-  color: #5a1a67;
-}
-
-// Espacio del enlace dentro de la tarjeta del perfil.
-.editar-nombre-apoyo {
+// Separa Cancelar y Guardar de los botones anteriores.
+.editar-nombre-apoyo + .welcome-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
   margin-top: var(--space-5);
+}
+
+// Cancelar y Guardar: 126 px cada uno.
+.editar-nombre-apoyo + .welcome-nav button {
+  flex: 0 0 126px !important;
+  width: 126px !important;
+  min-width: 126px !important;
+  max-width: 126px !important;
+  box-sizing: border-box;
 }
