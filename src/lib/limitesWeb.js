@@ -10,7 +10,7 @@
 // mayoría de la gente a comprar la licencia, no para frenar a todos.
 import { useSyncExternalStore } from "react";
 import { Capacitor } from "@capacitor/core";
-import { URL_APK, URL_EXE } from "./configTienda";
+import { URL_APK, URL_EXE, EXIGIR_LICENCIA } from "./configTienda";
 import { tieneLicencia } from "./licencia";
 import { APP_PAGO } from "./plataforma";
 
@@ -22,9 +22,10 @@ export const LIMITES = {
 // Funciones que solo existen en la app con licencia.
 // Para reservar otra función: agrégala aquí y, en el lugar donde se activa,
 // empieza con:  if (!puedeUsarFuncion("nombre")) return;
+const CON_LICENCIA = EXIGIR_LICENCIA ? " con licencia" : "";
 const TEXTOS_SOLO_APP = {
-  musica: "La música de fondo solo está disponible en la app con licencia.",
-  inglesAudio: "Escuchar la pronunciación de la teoría de inglés solo está disponible en la app con licencia.",
+  musica: `La música de fondo solo está disponible en la app${CON_LICENCIA}.`,
+  inglesAudio: `Escuchar la pronunciación de la teoría de inglés solo está disponible en la app${CON_LICENCIA}.`,
 };
 
 // Funciones que se reservan sin avisar: en la web simplemente no están
@@ -111,7 +112,7 @@ function avisarCambio() {
 export function puedeUsarFuncion(funcion) {
   if (accesoCompleto()) return true;
   textoAviso =
-    TEXTOS_SOLO_APP[funcion] || "Esta función solo está disponible en la app con licencia.";
+    TEXTOS_SOLO_APP[funcion] || `Esta función solo está disponible en la app${CON_LICENCIA}.`;
   avisarCambio();
   return false;
 }

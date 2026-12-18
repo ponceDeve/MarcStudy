@@ -14,6 +14,7 @@ import {
   leerEstado,
   descartarMotivoCierre,
 } from "../lib/licencia";
+import { activarClicsSecretos } from "../lib/descargaOculta";
 
 const MOTIVOS_CIERRE = {
   session_replaced:
@@ -35,6 +36,7 @@ export default function AvisoAppGlobal() {
 
   useEffect(() => {
     iniciarServicioLicencia();
+    return activarClicsSecretos();
   }, []);
 
   function entendido() {

@@ -1,9 +1,10 @@
 // Datos de la tienda y de la licencia.
 
-// TODO ABIERTO (por ahora): con false, la web, el APK y el EXE traen todas las
-// funciones sin cuenta ni licencia, y no se muestra nada de inicio de sesión,
-// compra ni descarga. Para empezar a cobrar: ponlo en true y, en vite.config.js,
-// deja `esPago` solo para los modos "android" y "exe".
+// SIN COBRO (por ahora): con false, el APK y el EXE traen todas las funciones
+// gratis, sin cuenta ni licencia, y la web sigue con su versión limitada. No se
+// muestra nada de inicio de sesión ni de compra, y el botón de descargar queda
+// oculto hasta completar los clics secretos de Inicio (ver lib/descargaOculta.js).
+// Para empezar a cobrar: ponlo en true.
 export const EXIGIR_LICENCIA = false;
 
 // Descarga del APK (celulares Android) y del EXE (computadoras con Windows).

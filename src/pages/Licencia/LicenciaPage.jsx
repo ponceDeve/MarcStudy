@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
 import SearchModal from "../../components/SearchModal";
 import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
 import { URL_APK, URL_EXE, URL_COMPRA, EXIGIR_LICENCIA } from "../../lib/configTienda";
+import { useDescargaOculta } from "../../lib/descargaOculta";
 import { esAppInstalada } from "../../lib/limitesWeb";
 
 // Pantalla de venta
@@ -38,7 +39,8 @@ export default function LicenciaPage() {
   }, []);
 
   const enApp = esAppInstalada();
-  // Con todo abierto (EXIGIR_LICENCIA = false) la página es solo de descarga: sin precio ni funciones de pago.
+  const oculta = useDescargaOculta();
+  // Sin cobro (EXIGIR_LICENCIA = false) la página es solo de descarga: sin precio.
   const cobrando = EXIGIR_LICENCIA;
 
   const dispositivo = /Android/i.test(navigator.userAgent)
@@ -58,6 +60,9 @@ export default function LicenciaPage() {
   const cerrarConfirmacion = () => {
     setConfirmacion(null);
   };
+
+  // Mientras la descarga esté oculta (clics secretos de Inicio), esta página no se muestra.
+  if (oculta) return <Navigate to="/" replace />;
 
   return (
     <>
@@ -83,7 +88,7 @@ export default function LicenciaPage() {
           </span>
 
           <p className="licencia__etiqueta">
-            {cobrando ? "MarcStudy con licencia" : "MarcStudy en tu dispositivo"}
+            {cobrando ? "MarcStudy con licencia" : "MarcStudy App"}
           </p>
 
           <h1 className="licencia__titulo">
@@ -93,7 +98,7 @@ export default function LicenciaPage() {
           <p className="licencia__intro">
             {cobrando
               ? "Lo que aprendes sigue gratis en la web. La licencia suma funciones para tu celular o tu computadora."
-              : "Instala MarcStudy en tu celular o tu computadora. Es gratis y tiene todas las funciones."}
+              : "Instala MarcStudy en tu celular o tu computadora y usa funciones que la web no tiene. Es gratis."}
           </p>
 
           {cobrando && (
@@ -104,12 +109,10 @@ export default function LicenciaPage() {
           )}
         </section>
 
-        {cobrando && (
-        <>
         {/* FUNCIONES DE LA LICENCIA */}
         <section className="licencia__seccion">
           <h2 className="licencia__subtitulo">
-            Lo que incluye
+            {cobrando ? "Lo que incluye" : "Lo que trae la app"}
           </h2>
 
           <div className="licencia__grid">
@@ -159,8 +162,6 @@ export default function LicenciaPage() {
             ))}
           </ul>
         </section>
-        </>
-        )}
 
         {/* ACCIONES */}
         <section className="licencia__cta">
@@ -244,7 +245,7 @@ export default function LicenciaPage() {
                 ? `La licencia cuesta S/ ${PRECIO}. Serás dirigido a la página de compra para adquirirla y acceder a las funciones incluidas.`
                 : cobrando
                   ? "Vas a instalar MarcStudy como una aplicación en tu dispositivo. Ten en cuenta que la descarga no desbloquea funciones adicionales ni beneficios de pago. Tendrás prácticamente la misma experiencia que en la versión web."
-                  : "Vas a instalar MarcStudy como una aplicación en tu dispositivo. Es gratis."}
+                  : "Vas a instalar MarcStudy como una aplicación en tu dispositivo. Es gratis e incluye funciones que la web no tiene."}
             </p>
 
             <div className="licencia__modal-botones">

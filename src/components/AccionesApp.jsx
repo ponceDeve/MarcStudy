@@ -4,15 +4,17 @@ import {
   abrirActivacion,
 } from "../lib/limitesWeb";
 import { Link } from "react-router-dom";
-import { URL_COMPRA } from "../lib/configTienda";
+import { URL_COMPRA, EXIGIR_LICENCIA } from "../lib/configTienda";
+import { descargaOculta, useDescargaOculta } from "../lib/descargaOculta";
 
 // ¿Hay algo que ofrecerle a esta persona? (activar, comprar o descargar)
 export function hayCaminoApp() {
-  return esAppInstalada() || !!opcionDescarga();
+  return esAppInstalada() || (!!opcionDescarga() && !descargaOculta());
 }
 
 // Frase que se agrega al final de los avisos.
 export function fraseInvitacion() {
+  if (!EXIGIR_LICENCIA) return esAppInstalada() ? "" : " Instala la app para usarlo sin límite.";
   return esAppInstalada()
     ? " Activa tu licencia para usarlo sin límite."
     : " Instala la app y activa tu licencia para usarlo sin límite.";
@@ -25,6 +27,7 @@ export function fraseInvitacion() {
 export default function AccionesApp({ onVolver }) {
   const enApp = esAppInstalada();
   const descarga = opcionDescarga();
+  const oculta = useDescargaOculta();
   const puedeComprar = !!URL_COMPRA && (enApp || !!descarga);
 
   return (
@@ -52,7 +55,7 @@ export default function AccionesApp({ onVolver }) {
         </Link>
       )}
 
-      {!enApp && descarga && (
+      {!enApp && descarga && !oculta && (
         <a
           className="duelo-btn"
           href={descarga.url}
