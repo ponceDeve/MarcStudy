@@ -2,8 +2,14 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useAutoHideHeader } from "../../hooks/useAutoHideHeader";
+import { useMusicaFondo } from "../../lib/musicaFondo";
+import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
+import AjustesMenu from "../../components/AjustesMenu";
 import { Cronometro } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
+import TutorialModal from "../../components/TutorialModal";
+import { tutorialDeEtapa } from "../../data/tutoriales";
 function SideDrawer({ title, isOpen, onClose, children }) {
   return createPortal(
     <>
@@ -45,6 +51,7 @@ export default function TopBar({
   tema,
   curso,
   stage,
+  esIngles = false,
   onAbrirBuscador,
   onAbrirTemas,
   onAbandonarPregunta,
@@ -55,8 +62,68 @@ export default function TopBar({
   cronometroPausado = false,
 }) {
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
+  const [tutorialAbierto, setTutorialAbierto] = useState(false);
+  // Cada etapa (teoría, práctica, examen) tiene su tutorial; en resultados no hay.
+  // Los temas de inglés siempre usan el tutorial de inglés, sin importar la etapa.
+  const idTutorial = esIngles ? "inglesNivel" : tutorialDeEtapa(stage);
   useAutoHideHeader(menuMobileOpen);
-
+  const { musicaOn, alternarMusica } = useMusicaFondo();
+  const [pantallaCompleta, setPantallaCompleta] = useState(
+    () => !!document.fullscreenElement
+  );
+  useEffect(() => {
+    const onCambio = () =>
+      setPantallaCompleta(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onCambio);
+    return () =>
+      document.removeEventListener("fullscreenchange", onCambio);
+  }, []);
+  function alternarPantallaCompleta() {
+    if (!document.fullscreenElement) {
+      document.documentElement
+        .requestFullscreen?.()
+        .catch(() => {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+  // Mismos controles que en el encabezado de Inicio: el atajo se
+  // muestra para que el usuario sepa qué tecla usar.
+  const controlesMedia = [
+    {
+      key: "pantalla",
+      label: pantallaCompleta ? "Minimizar" : "Maximizar",
+      atajo: "F",
+      icon: pantallaCompleta
+        ? "fa-solid fa-compress"
+        : "fa-solid fa-expand",
+      onClick: alternarPantallaCompleta
+    },
+    ...((APP_PAGO && tieneLicencia())
+      ? [
+        {
+          key: "musica",
+          label: musicaOn ? "Silenciar música" : "Activar música",
+          atajo: "M",
+          icon: musicaOn
+            ? "fa-solid fa-volume-high"
+            : "fa-solid fa-volume-xmark",
+          onClick: alternarMusica
+        }
+      ]
+      : []),
+    // El tutorial de la etapa actual vive en Ajustes (igual que en AppHeader).
+    ...(idTutorial
+      ? [
+          {
+            key: "tutorial",
+            label: "Ver tutorial",
+            icon: "fa-solid fa-circle-question",
+            onClick: () => setTutorialAbierto(true),
+          },
+        ]
+      : []),
+  ];
   const topbarRef = useRef(null);
   const esPregunta =
     stage === "question" || stage === "exam";
@@ -136,17 +203,9 @@ export default function TopBar({
       to: pomodoroTo,
     },
   ];
-  const botonAbandonar = {
-    title: "Abandonar pregunta",
-    label: "Abandonar",
-    fullLabel: "Abandonar pregunta",
-    icon: "fas fa-door-open",
-    onClick: onAbandonarPregunta,
-    className: "topbar__nav-btn--abandonar",
-  };
-  const botonesVisibles = esPregunta
-    ? [botonAbandonar]
-    : [...botonesPrincipales];
+  // Preguntas y examen del tema: sin Abandonar en la barra. La entrega
+  // y Ant./Sig. van abajo (en el examen, dentro de TemaExamenView).
+  const botonesVisibles = esPregunta ? [] : [...botonesPrincipales];
   // En "pregunta" el botón Abandonar ya se muestra
   // directo en el nav; no hace falta el menú de hamburguesa duplicándolo.
   const botonesMenu = esPregunta
@@ -336,38 +395,75 @@ export default function TopBar({
                 )}
               </div>
             )}
-            {botonesMenu.length > 0 && (
+            <AjustesMenu controles={controlesMedia} />
+            {/* Botones sueltos anteriores (ahora van dentro de AjustesMenu):
+            {controlesMedia.map((c) => (
+              <button
+                key={c.key}
+                type="button"
+                className="topbar__control-btn topbar__control-btn--media"
+                onClick={c.onClick}
+                title={`${c.label} (tecla ${c.atajo})`}
+                aria-label={`${c.label} (tecla ${c.atajo})`}
+              >
+                <i className={c.icon} />
+              </button>
+            ))}
+            */}
+            {(
               <button
                 type="button"
                 onClick={() =>
                   setMenuMobileOpen(true)
                 }
                 title="Menú"
-                className="topbar__control-btn topbar__control-btn--menu topbar__hamburger"
+                className="topbar__nav-btn topbar__hamburger"
               >
-                <i className="fa-solid fa-gear" />
+                <i className="fa-solid fa-gear topbar__btn-icon" />
+                <span className="topbar__btn-title">Menú</span>
               </button>
             )}
           </div>
         </div>
-        {botonesMenu.length > 0 && (
-          <SideDrawer
-            title="Menú"
-            isOpen={menuMobileOpen}
-            onClose={() =>
-              setMenuMobileOpen(false)
-            }
-          >
-            {botonesMenu.map((b) =>
-              renderFila(
-                b,
-                () =>
-                  setMenuMobileOpen(false)
-              )
-            )}
-          </SideDrawer>
-        )}
+        <SideDrawer
+          title="Menú"
+          isOpen={menuMobileOpen}
+          onClose={() =>
+            setMenuMobileOpen(false)
+          }
+        >
+          {botonesMenu.map((b) =>
+            renderFila(
+              b,
+              () =>
+                setMenuMobileOpen(false)
+            )
+          )}
+          <div className="topbar__drawer-seccion">Ajustes</div>
+          {controlesMedia.map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              className="topbar__drawer-item"
+              onClick={() => {
+                c.onClick();
+                setMenuMobileOpen(false);
+              }}
+            >
+              <span className="topbar__drawer-item-label">{c.label}</span>
+              <i className={`${c.icon} topbar__drawer-item-icon`} />
+            </button>
+          ))}
+        </SideDrawer>
       </div>
+      {tutorialAbierto && idTutorial && (
+        <TutorialModal
+          // key: si cambia la etapa con el tutorial abierto, se reinicia con el que toca.
+          key={idTutorial}
+          id={idTutorial}
+          onCerrar={() => setTutorialAbierto(false)}
+        />
+      )}
     </div>
   );
 }

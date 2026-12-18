@@ -1,0 +1,728 @@
+/* ============================================================
+   WELCOME SECTION
+   ============================================================ */
+.welcome-section {
+  width: 100%;
+  max-width: 100%;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+/* ============================================================
+   CURSOS
+   ============================================================ */
+.welcome-section__courses {
+  width: 100%;
+}
+
+.welcome-section__intro {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.mi-estudio__intro-background {   
+  background-color: var(--surface);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-5) 10px;
+  box-sizing: border-box;
+}
+
+.mi-estudio__intro-container {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ============================================================
+   LOGROS GENERALES
+   ============================================================ */
+.welcome-section__logros {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.welcome-section__logros-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.welcome-section__logros-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.welcome-section__logros-num {
+  font-size: 1.15rem;
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+.welcome-section__logros-label {
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   TÍTULO
+   ============================================================ */
+.welcome-section__title {
+  font-size: 1.35rem;
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+@media (min-width: 640px) {
+  .welcome-section__title {
+    font-size: 1.55rem;
+  }
+}
+
+/* ============================================================
+   TEXTO INTRODUCTORIO
+   ============================================================ */
+.welcome-section__lead {
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.welcome-section__lead strong {
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .welcome-section__lead {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    max-width: 700px;
+  }
+}
+
+/* ============================================================
+   CARRUSEL DE CATEGORÍAS
+   Una categoría visible a la vez.
+   ============================================================ */
+.welcome-section__carousel {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  margin: 50px auto 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.welcome-section__carousel:active {
+  cursor: grabbing;
+}
+
+.welcome-section__stage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Ventana: oculta por completo las categorías vecinas */
+.welcome-section__viewport {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 6px 14px;
+  margin: -8px 0 -14px;
+  box-sizing: border-box;
+  isolation: isolate;
+  /* Recorta a los lados justo en el contenido: el padding de 6px dejaba
+     asomar el borde de la tarjeta de la categoría vecina. */
+  clip-path: inset(0 6px);
+  transition: height 0.45s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+/* Pista horizontal */
+.welcome-section__track {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.welcome-section__track--arrastrando {
+  transition: none;
+}
+
+/* ============================================================
+   CATEGORÍA (DIAPOSITIVA)
+   Cada categoría ocupa exactamente el ancho de la ventana.
+   ============================================================ */
+.welcome-section__category {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 2px;
+}
+
+/* ============================================================
+   SUBTÍTULOS DE SECCIÓN
+   "Temas recomendados", los títulos de curso (Letras, Ciencias, Matemática),
+   "Estadísticas de estudio" y el título del historial comparten este único
+   estilo: mismo color, misma línea decorativa y mismo tamaño en todos los
+   dispositivos. No hay reglas por tamaño de pantalla.
+   ============================================================ */
+.mi-estudio__recomendados-title,
+.welcome-section__category-title,
+.progreso__subtitulo,
+.historial__subtitulo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  margin: 0 auto 40px;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  color: var(--secondary-dark);
+  font-family: var(--font);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: var(--radius-full);
+}
+
+/* Línea decorativa debajo del título */
+.mi-estudio__recomendados-title::after,
+.welcome-section__category-title::after,
+.progreso__subtitulo::after,
+.historial__subtitulo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 24px);
+  width: 50%;
+  height: 5px;
+  transform: translateX(-50%);
+  background: var(--secondary-dark);
+  border-radius: var(--radius-full);
+}
+
+/* ============================================================
+   FILA DE CURSOS DE LA CATEGORÍA
+   ============================================================ */
+.welcome-section__carousel-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   TARJETA DE CURSO
+   ============================================================ */
+.welcome-section__curso {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-top: 3px solid color-mix(in srgb, var(--success), transparent 65%);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 16px;
+  transition: background 0.2s linear, box-shadow 0.2s linear, transform 0.2s linear !important;
+  z-index: 1;
+}
+
+.welcome-section__curso:hover {
+  border: 1px solid var(--success);
+  border-top-width: 3px;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+
+.welcome-section__curso-top {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.welcome-section__curso-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.box-nombre-logros {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+.welcome-section__curso-nombre {
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .welcome-section__curso-nombre {
+    font-size: 1.18rem;
+  }
+}
+
+.welcome-section__curso-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--primary);
+  border: var(--nested-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.welcome-section__curso-logros {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--ink-soft);
+  border: var(--nested-border);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+.welcome-section__trophy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.welcome-section__trophy svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.welcome-section__curso-desc {
+  margin: 6px 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   BARRA DE PROGRESO
+   ============================================================ */
+.welcome-section__progreso {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.welcome-section__progreso-barra {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--secondary);
+  transition: width 0.3s ease;
+}
+
+/* ============================================================
+   ACCIONES: VER TEMAS + EMPEZAR
+   ============================================================ */
+.welcome-section__curso-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.welcome-section__ver-temas {
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-align: left;
+  cursor: url("/cursor_pointer.webp"), pointer !important;
+  transition: color 0.15s linear;
+}
+
+.welcome-section__ver-temas:hover {
+  color: var(--primary);
+}
+
+.welcome-section__ver-temas:focus-visible,
+.welcome-section__empezar:focus-visible {
+  outline: 2px solid var(--brand-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.welcome-section__empezar {
+  padding: 8px 22px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  cursor: url("/cursor_pointer.webp"), pointer !important;
+  transition: background 0.15s linear, transform 0.15s linear;
+}
+
+.welcome-section__empezar:hover {
+  background: var(--primary-dark);
+}
+
+.welcome-section__empezar:active {
+  transform: translateY(1px);
+}
+
+.welcome-section__empezar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+/* ============================================================
+   FLECHAS DEL CARRUSEL
+   ============================================================ */
+.welcome-section__carousel-arrow {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--nested-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: url("/cursor_pointer.webp"), pointer !important;
+  box-shadow: var(--shadow-sm);
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.welcome-section__carousel-arrow:hover {
+  color: var(--primary);
+  background: var(--surface-hover);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.05);
+}
+
+.welcome-section__carousel-arrow:active {
+  transform: scale(0.96);
+}
+
+.welcome-section__carousel-arrow svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* ============================================================
+   PUNTOS (CATEGORÍAS)
+   ============================================================ */
+.welcome-section__carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: var(--space-6);
+}
+
+.welcome-section__carousel-dot {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  opacity: 0.45;
+  cursor: url("/cursor_pointer.webp"), pointer !important;
+  transition: all 0.2s linear !important;
+}
+
+.welcome-section__carousel-dot:hover {
+  background-color: var(--primary-dark);
+}
+
+.welcome-section__carousel-dot--active {
+  width: 36px;
+  border-radius: var(--radius-full);
+  opacity: 1;
+  background-color: var(--primary-dark);
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+@media (max-width: 991px) {
+  .welcome-section__stage {
+    gap: 8px;
+  }
+
+  .welcome-section__carousel-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .welcome-section__carousel-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .welcome-section__carousel-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .welcome-section__curso {
+    padding: 16px 13px;
+  }
+
+  .welcome-section__curso-nombre {
+    font-size: var(--fs-body);
+  }
+
+  .welcome-section__curso-desc {
+    font-size: 0.84rem;
+  }
+}
+
+/* ============================================================
+   MÓVIL: SIN FLECHAS, SOLO PUNTOS Y ARRASTRE
+   ============================================================ */
+@media (max-width: 639px) {
+  .welcome-section__lead {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .welcome-section__carousel {
+    margin-top: 34px;
+  }
+
+  .welcome-section__stage {
+    gap: 0;
+  }
+
+  .welcome-section__carousel-arrow {
+    display: none;
+  }
+
+  .welcome-section__carousel-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .welcome-section__curso {
+    padding: 14px 12px;
+    border-radius: 10px;
+  }
+
+  .welcome-section__curso-nombre {
+    font-size: 1.02rem;
+  }
+
+  .welcome-section__curso-info {
+    gap: 6px;
+  }
+
+  .welcome-section__curso-count,
+  .welcome-section__curso-logros {
+    font-size: 0.8rem;
+    padding: 4px 9px;
+  }
+
+  .welcome-section__curso-desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 6px 0 10px;
+  }
+
+  .welcome-section__carousel-dots {
+    margin-top: var(--space-4);
+  }
+}
+
+/* ============================================================
+   MÓVILES MUY PEQUEÑOS
+   ============================================================ */
+@media (max-width: 380px) {
+  .welcome-section__lead {
+    font-size: 0.92rem;
+  }
+
+  .welcome-section__curso {
+    padding: 12px 9px;
+  }
+
+  .welcome-section__curso-nombre {
+    font-size: 0.96rem;
+  }
+
+  .welcome-section__curso-count,
+  .welcome-section__curso-logros {
+    font-size: 0.76rem;
+  }
+
+  .welcome-section__curso-desc {
+    font-size: 0.85rem;
+  }
+
+  .welcome-section__empezar {
+    padding: 8px 18px;
+  }
+}
+
+/* ============================================================
+   VISTA DE BIENVENIDA
+   ============================================================ */
+.mi-estudio:has(.welcome-section) {
+  min-height: 0;
+}
+
+.mi-estudio:has(.welcome-section) .mi-estudio__wrap {
+  flex: 0 0 auto;
+}
+/* ============================================================
+   AVISO DE DESCARGA (debajo de los cursos)
+   ============================================================ */
+.aviso-descarga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% - 16px);
+  max-width: 48rem;
+  margin: var(--space-6) auto;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.aviso-descarga__icono {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 1.4rem;
+}
+
+.aviso-descarga__info {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.aviso-descarga__titulo {
+  margin: 0;
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+}
+
+.aviso-descarga__texto {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.aviso-descarga__boton {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--primary-dark);
+    color: var(--ink-on-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 640px) {
+  .aviso-descarga__boton {
+    flex-grow: 0;
+  }
+}

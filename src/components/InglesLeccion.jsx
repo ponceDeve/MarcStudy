@@ -27,7 +27,9 @@ function Teoria({ seccion }) {
                 <button
                   type="button"
                   className="ing-audio"
-                  onClick={() => decir(x.en)}
+                  onClick={() => {
+                    decir(x.en);
+                  }}
                   aria-label="Escuchar"
                 >
                   <i
@@ -49,7 +51,9 @@ function Teoria({ seccion }) {
             <button
               type="button"
               className="ing-btn ing-btn--suave"
-              onClick={() => decir(seccion.texto.en)}
+              onClick={() => {
+                decir(seccion.texto.en);
+              }}
               aria-label="Escuchar"
             >
               <i

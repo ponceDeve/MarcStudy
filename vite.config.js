@@ -18,12 +18,23 @@ function redirigirRaizABase() {
     },
   };
 }
-export default defineConfig({
-  base: "/MarcStudy/",
+export default defineConfig(({ mode }) => {
+  // "android" = compilación para el APK; lo demás sigue igual (web y Electron)
+  const esApk = mode === "android";
+  // TODO ABIERTO (por ahora): la web también incluye las funciones de pago.
+  // Para cobrar, vuelve a:  const esPago = mode === "android" || mode === "exe";
+  // y pon EXIGIR_LICENCIA = true en src/lib/configTienda.js.
+  const esPago = true;
+  return {
+  base: esApk ? "/" : "/MarcStudy/",
+  define: {
+    __APP_PAGO__: JSON.stringify(esPago),
+  },
   plugins: [
     redirigirRaizABase(),
     react(),
     VitePWA({
+      disable: esApk,
       strategies: "injectManifest",
       srcDir: "src",
       filename: "sw.js",
@@ -32,12 +43,12 @@ export default defineConfig({
         injectionPoint: undefined,
       },
       manifest: {
-        name: "MarcStudy · Pomodoro",
+        name: "MarcStudy",
         short_name: "MarcStudy",
         description:
           "Aplicación de estudio para preparar el examen de admisión de la UNMSM",
-        theme_color: "#1a1815",
-        background_color: "#1a1815",
+        theme_color: "#F3F4F1",
+        background_color: "#F3F4F1",
         display: "standalone",
         start_url: "/MarcStudy/",
         scope: "/MarcStudy/",
@@ -66,4 +77,5 @@ export default defineConfig({
     port: 3000,
     open: true,
   },
+};
 });

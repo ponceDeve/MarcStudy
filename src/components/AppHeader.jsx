@@ -3,8 +3,15 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useAutoHideHeader } from "../hooks/useAutoHideHeader";
+import { useMusicaFondo } from "../lib/musicaFondo";
+import { APP_PAGO } from "../lib/plataforma";
+import { tieneLicencia } from "../lib/licencia";
+import AjustesMenu from "./AjustesMenu";
 import EditarNombreModal from "./EditarNombreModal";
-function SideDrawer({ title, isOpen, onClose, children }) {
+import { resolverFoto } from "../lib/avatares";
+import TutorialModal from "./TutorialModal";
+import { tutorialDeSeccion } from "../data/tutoriales";
+function SideDrawer({ title, isOpen, onClose, onBack, children }) {
   return createPortal(
     <>
       {isOpen && (
@@ -20,9 +27,22 @@ function SideDrawer({ title, isOpen, onClose, children }) {
         aria-hidden={!isOpen}
       >
         <div className="offcanvas-header topbar__drawer-header">
-          <h3 className="offcanvas-title topbar__drawer-title">
-            {title}
-          </h3>
+          <div className="topbar__drawer-titulo-grupo">
+            {onBack && (
+              <button
+                type="button"
+                className="topbar__drawer-atras"
+                onClick={onBack}
+                aria-label="Volver"
+                title="Volver"
+              >
+                <i className="fa-solid fa-arrow-left" />
+              </button>
+            )}
+            <h3 className="offcanvas-title topbar__drawer-title">
+              {title}
+            </h3>
+          </div>
           <button
             type="button"
             className="topbar__drawer-close"
@@ -56,6 +76,15 @@ export default function AppHeader({
     null
   );
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
+  // En el celular, "Ajustes" abre un panel dentro del menú (con flecha para volver).
+  const [ajustesMovil, setAjustesMovil] = useState(false);
+  const cerrarMenu = () => {
+    setMenuMobileOpen(false);
+    setAjustesMovil(false);
+  };
+  const [tutorialAbierto, setTutorialAbierto] = useState(false);
+  const [tutorialPerfilAbierto, setTutorialPerfilAbierto] = useState(false);
+  const idTutorial = tutorialDeSeccion(section);
   const [editarPerfilAbierto, setEditarPerfilAbierto] = useState(() => {
     if (nombreUsuario) return false;
     try {
@@ -65,6 +94,63 @@ export default function AppHeader({
     }
   });
   const headerRef = useRef(null);
+  const { musicaOn, alternarMusica } = useMusicaFondo();
+  const [pantallaCompleta, setPantallaCompleta] = useState(
+    () => !!document.fullscreenElement
+  );
+  useEffect(() => {
+    const onCambio = () =>
+      setPantallaCompleta(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onCambio);
+    return () =>
+      document.removeEventListener("fullscreenchange", onCambio);
+  }, []);
+  function alternarPantallaCompleta() {
+    if (!document.fullscreenElement) {
+      document.documentElement
+        .requestFullscreen?.()
+        .catch(() => {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+  // Controles visibles (no dependen solo de atajos de teclado). El
+  // atajo se muestra en el texto para que el usuario sepa qué tecla usar.
+  const controlesMedia = [
+    {
+      key: "pantalla",
+      label: pantallaCompleta ? "Minimizar" : "Maximizar",
+      atajo: "F",
+      icon: pantallaCompleta
+        ? "fa-solid fa-compress"
+        : "fa-solid fa-expand",
+      onClick: alternarPantallaCompleta
+    },
+    ...((APP_PAGO && tieneLicencia())
+      ? [
+        {
+          key: "musica",
+          label: musicaOn ? "Silenciar música" : "Activar música",
+          atajo: "M",
+          icon: musicaOn
+            ? "fa-solid fa-volume-high"
+            : "fa-solid fa-volume-xmark",
+          onClick: alternarMusica
+        }
+      ]
+      : []),
+    // El tutorial de la sección actual vive en Ajustes (solo si la sección tiene uno).
+    ...(idTutorial
+      ? [
+        {
+          key: "tutorial",
+          label: "Ver tutorial",
+          icon: "fa-solid fa-circle-question",
+          onClick: () => setTutorialAbierto(true),
+        },
+      ]
+      : []),
+  ];
   const location = useLocation();
   useAutoHideHeader(menuMobileOpen);
   // ============================================================
@@ -87,155 +173,83 @@ export default function AppHeader({
   // ============================================================
   // SECCIONES
   // ============================================================
-  const esInicio = section === "inicio";
   const esResultados = section === "resultados";
+  // En la web un avatar guardado no se muestra (resolverFoto devuelve null).
+  const fotoVisible = resolverFoto(fotoUsuario);
   // ============================================================
   // BOTONES DEL HEADER
   // ============================================================
-  const botones = [
-    // ==========================================================
-    // RESULTADOS
-    // En resultados deben existir exactamente:
-    // Inicio, Pomodoro, Repaso y Buscador.
-    // ==========================================================
-    ...(esResultados
-      ? [
-        {
-          title: "Ir a Inicio",
-          label: "Inicio",
-          fullLabel: "Ir a Inicio",
-          icon: "fa-solid fa-house",
-          to: "/",
-        },
-        ...(onAbrirBuscador
-          ? [
-            {
-              title: "Buscar curso o tema",
-              label: "Buscar",
-              fullLabel: "Buscar curso o tema",
-              icon: "fa-solid fa-magnifying-glass",
-              onClick: onAbrirBuscador,
-            },
-          ]
-          : []),
-        {
-          title: "Ir al Pomodoro",
-          label: "Pomodoro",
-          fullLabel: "Pomodoro",
-          icon: "fa-solid fa-hourglass-half",
-          to: "/pomodoro",
-        },
-        {
-          title: "Ir a Mis Repasos",
-          label: "Repaso",
-          fullLabel: "Mis Repasos",
-          icon: "fa-solid fa-calendar-check",
-          to: "/repaso",
-        },
-      ]
-      : [
-        // ========================================================
-        // IR A INICIO
-        // ========================================================
-        ...(!esInicio
-          ? [
-            {
-              title: "Ir a Inicio",
-              label: "Inicio",
-              fullLabel: "Ir a Inicio",
-              icon: "fa-solid fa-house",
-              to: "/",
-            },
-          ]
-          : []),
-        // ========================================================
-        // BUSCADOR
-        // ========================================================
-        ...(onAbrirBuscador
-          ? [
-            {
-              title: "Buscar curso o tema",
-              label: "Buscar",
-              fullLabel: "Buscar curso o tema",
-              icon: "fa-solid fa-magnifying-glass",
-              onClick: onAbrirBuscador,
-            },
-          ]
-          : []),
-        // ========================================================
-        // INICIO
-        // 1. Pomodoro
-        // 2. Repaso
-        // 3. Perfil
-        // ========================================================
-        ...(esInicio
-          ? [
-            {
-              title: "Ir al Pomodoro",
-              label: "Pomodoro",
-              fullLabel: "Pomodoro",
-              icon: "fa-solid fa-hourglass-half",
-              to: "/pomodoro",
-            },
-            {
-              title: "Ir a Mis Repasos",
-              label: "Repaso",
-              fullLabel: "Mis Repasos",
-              icon: "fa-solid fa-calendar-check",
-              to: "/repaso",
-            },
-          ]
-          : []),
-        // ========================================================
-        // REPASO → POMODORO
-        // ========================================================
-        ...(section === "repaso"
-          ? [
-            {
-              title: "Ir al Pomodoro",
-              label: "Pomodoro",
-              fullLabel: "Pomodoro",
-              icon: "fa-solid fa-hourglass-half",
-              to: "/pomodoro",
-            },
-          ]
-          : []),
-        // ========================================================
-        // POMODORO → REPASO + EDITAR HORARIO
-        // ========================================================
-        ...(section === "pomodoro"
-          ? [
-            {
-              title: "Ir a Mis Repasos",
-              label: "Repaso",
-              fullLabel: "Mis Repasos",
-              icon: "fa-solid fa-calendar-check",
-              to: "/repaso",
-            },
-          ]
-          : []),
-        // ========================================================
-        // EDITAR HORARIO → POMODORO
-        // ========================================================
-        ...(section === "editar"
-          ? [
-            {
-              title: "Ir al Pomodoro",
-              label: "Pomodoro",
-              fullLabel: "Pomodoro",
-              icon: "fa-solid fa-hourglass-half",
-              to: "/pomodoro",
-            },
-          ]
-          : []),
-      ]),
-  ];
+  // Los mismos botones en todas las secciones. La sección actual se marca
+  // con is-active (ver esActivo). En el examen solo queda Inicio (sinHamburguesa).
+  const botones = sinHamburguesa
+    ? [
+      {
+        title: "Ir a Inicio",
+        label: "Inicio",
+        fullLabel: "Ir a Inicio",
+        icon: "fa-solid fa-house",
+        to: "/?inicio=1",
+      },
+    ]
+    : [
+      {
+        title: "Ir a Inicio",
+        label: "Inicio",
+        fullLabel: "Ir a Inicio",
+        icon: "fa-solid fa-house",
+        to: "/?inicio=1",
+      },
+      {
+        title: "Ir al Pomodoro",
+        label: "Pomodoro",
+        fullLabel: "Pomodoro",
+        icon: "fa-solid fa-hourglass-half",
+        to: "/pomodoro",
+      },
+      {
+        title: "Ir a Mis Repasos",
+        label: "Repaso",
+        fullLabel: "Mis Repasos",
+        icon: "fa-solid fa-calendar-check",
+        to: "/repaso",
+      },
+      ...(onAbrirBuscador
+        ? [
+          {
+            title: "Buscar curso o tema",
+            label: "Buscar",
+            fullLabel: "Buscar curso o tema",
+            icon: "fa-solid fa-magnifying-glass",
+            onClick: onAbrirBuscador,
+          },
+        ]
+        : []),
+      ...((APP_PAGO && tieneLicencia())
+        ? [
+          {
+            title: "Ver mi progreso",
+            label: "Progreso",
+            fullLabel: "Mi progreso",
+            icon: "fa-solid fa-chart-line",
+            to: "/progreso",
+          },
+          {
+            title: "Ver historial de simulacros",
+            label: "Historial",
+            fullLabel: "Historial de simulacros",
+            icon: "fa-solid fa-clock-rotate-left",
+            to: "/historial",
+          },
+        ]
+        : []),
+    ];
+  // El botón de tutorial ya no va aquí: está dentro de Ajustes (ver controlesMedia).
   // ============================================================
   // RUTA ACTIVA
   // ============================================================
   const esActivo = (b) => {
     if (!b.to) return false;
-    if (b.to === "/") {
+    if (b.to === "/" || b.to === "/?inicio=1") {
       return location.pathname === "/";
     }
     return (
@@ -360,20 +374,20 @@ export default function AppHeader({
           >
             <img
               src={
-                fotoUsuario ||
+                fotoVisible ||
                 `${import.meta.env.BASE_URL}icon.png`
               }
-              alt="Mi Estudio"
-              className={`topbar__brand-logo${fotoUsuario
+              alt="MarcStudy"
+              className={`topbar__brand-logo${fotoVisible
                   ? " topbar__brand-logo--foto"
                   : ""
                 }`}
             />
             <span
               className="topbar__brand-name"
-              title={nombreUsuario || "Mi Estudio"}
+              title={nombreUsuario || "MarcStudy"}
             >
-              {nombreUsuario || "Mi Estudio"}
+              {nombreUsuario || "MarcStudy"}
             </span>
           </button>
           {/* ==================================================
@@ -418,6 +432,21 @@ export default function AppHeader({
                   "topbar__nav-btn topbar__nav-btn--resultados-buscar"
                 )}
             </div>
+            <AjustesMenu controles={controlesMedia} />
+            {/* Botones sueltos anteriores (ahora van dentro de AjustesMenu):
+            {controlesMedia.map((c) => (
+              <button
+                key={c.key}
+                type="button"
+                className="topbar__control-btn topbar__control-btn--media"
+                onClick={c.onClick}
+                title={c.atajo ? `${c.label} (tecla ${c.atajo})` : c.label}
+                aria-label={c.atajo ? `${c.label} (tecla ${c.atajo})` : c.label}
+              >
+                <i className={c.icon} />
+              </button>
+            ))}
+            */}
             {/* =================================================
                 MENÚ HAMBURGUESA
                 ================================================= */}
@@ -427,9 +456,10 @@ export default function AppHeader({
                 setMenuMobileOpen(true);
               }}
               title="Menú"
-              className="topbar__control-btn topbar__control-btn--menu topbar__hamburger"
+              className="topbar__nav-btn topbar__hamburger"
             >
-              <i className="fa-solid fa-bars" />
+              <i className="fa-solid fa-gear topbar__btn-icon" />
+              <span className="topbar__btn-title">Menú</span>
             </button>
           </div>
         </div>
@@ -437,29 +467,50 @@ export default function AppHeader({
             MENÚ LATERAL
             ==================================================== */}
         <SideDrawer
-          title="Menú"
+          title={ajustesMovil ? "Ajustes" : "Menú"}
           isOpen={menuMobileOpen}
-          onClose={() => {
-            setMenuMobileOpen(false);
-          }}
+          onClose={cerrarMenu}
+          onBack={ajustesMovil ? () => setAjustesMovil(false) : undefined}
         >
-          {botones
-            .filter((b) => {
-              // En resultados el drawer debe contener:
-              // Inicio, Pomodoro, Repaso y Buscador.
-              if (esResultados) return true;
-              // En las demás secciones se conserva
-              // exactamente el comportamiento anterior.
-              return b.label !== "Buscar";
-            })
-            .map((b) =>
-              renderFila(
-                b,
-                () => {
-                  setMenuMobileOpen(false);
-                }
-              )
-            )}
+          {ajustesMovil ? (
+            <>
+              {controlesMedia.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  className="topbar__drawer-item"
+                  onClick={() => {
+                    c.onClick();
+                    cerrarMenu();
+                  }}
+                >
+                  <span className="topbar__drawer-item-label">{c.label}</span>
+                  <i className={`${c.icon} topbar__drawer-item-icon`} />
+                </button>
+              ))}
+            </>
+          ) : (
+            <>
+              {botones
+                .filter((b) => {
+                  // En resultados el drawer debe contener:
+                  // Inicio, Pomodoro, Repaso y Buscador.
+                  if (esResultados) return true;
+                  // En las demás secciones se conserva
+                  // exactamente el comportamiento anterior.
+                  return b.label !== "Buscar";
+                })
+                .map((b) => renderFila(b, cerrarMenu))}
+              <button
+                type="button"
+                className="topbar__drawer-item topbar__drawer-ajustes"
+                onClick={() => setAjustesMovil(true)}
+              >
+                <span className="topbar__drawer-item-label">Ajustes</span>
+                <i className="fa-solid fa-sliders topbar__drawer-item-icon" />
+              </button>
+            </>
+          )}
         </SideDrawer>
       </div>
       {/* ======================================================
@@ -470,6 +521,7 @@ export default function AppHeader({
           open={editarPerfilAbierto}
           nombreActual={nombreUsuario || ""}
           fotoActual={fotoUsuario}
+          onAyuda={() => setTutorialPerfilAbierto(true)}
           onGuardar={(n, f) => {
             setNombreUsuario(n);
             setFotoUsuario(f);
@@ -487,6 +539,18 @@ export default function AppHeader({
           }}
         />,
         document.body
+      )}
+      {tutorialPerfilAbierto && (
+        <TutorialModal
+          id="perfil"
+          onCerrar={() => setTutorialPerfilAbierto(false)}
+        />
+      )}
+      {tutorialAbierto && idTutorial && (
+        <TutorialModal
+          id={idTutorial}
+          onCerrar={() => setTutorialAbierto(false)}
+        />
       )}
     </div>
   );

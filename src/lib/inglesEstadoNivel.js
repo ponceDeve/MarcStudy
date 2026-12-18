@@ -5,13 +5,12 @@ export const ETIQUETA = {
   completado: "Completado",
 };
 export const SIMBOLO = { bloqueado: "⊘", disponible: "○", progreso: "◐", completado: "✓" };
-// Un nivel se desbloquea cuando el anterior está completado.
+// Los niveles están siempre abiertos: no hay candados en ninguna versión.
 export function calcularEstado(lista, i) {
   const n = lista[i];
   if (n.hechas >= n.total) return "completado";
   if (n.hechas > 0) return "progreso";
-  if (i === 0 || lista[i - 1].hechas >= lista[i - 1].total) return "disponible";
-  return "bloqueado";
+  return "disponible";
 }
 export const calcularPorcentaje = (n) => Math.round((n.hechas / n.total) * 100);
 export function columnasSegunAncho(ancho) {

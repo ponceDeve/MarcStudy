@@ -1,9 +1,43 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState
+} from "react";
 import { createPortal } from "react-dom";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { useFloatingTooltip } from "../../hooks/useFloatingTooltip";
 import { SIMBOLOS_NOTACION } from "../../lib/simbolosNotacion";
+/* ============================================================
+   AJUSTES DEL GLOSARIO (cambia aquí los tiempos)
+   ============================================================ */
+// Segundos que la nube se queda visible antes de empezar a desvanecerse.
+const MS_VISIBLE = 6000;
+// Duración del desvanecimiento (el CSS lo toma de --glossary-fade).
+const MS_DESVANECER = 400;
+// Tras el autocierre no se puede volver a abrir durante este tiempo.
+const MS_BLOQUEO = 800;
+// Clics seguidos sobre la misma palabra para mandarla a ChatGPT...
+const CLICS_PARA_CHATGPT = 5;
+// ...y tiempo máximo entre un clic y el siguiente para que cuenten juntos.
+const MS_ENTRE_CLICS = 500;
+// Abrir la nube al pasar el mouse (desactivado: solo se abre con clic).
+const ABRIR_POR_HOVER = false;
+// Un clic extra sobre la palabra ya abierta la cierra (desactivado).
+const CLIC_REPETIDO_CIERRA = false;
+function preguntarAChatGPT(palabra, significado) {
+  const base = `Explícame qué significa «${palabra}» de forma clara y breve, con un ejemplo corto. Estoy preparando el examen de admisión a la universidad. Que no me quede con dudas, pero sin rodeos.`;
+  const contexto = significado
+    ? ` En mi glosario aparece así: ${significado}`
+    : "";
+  window.open(
+    `https://chatgpt.com/?q=${encodeURIComponent(base + contexto)}`,
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
 function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -351,12 +385,21 @@ function construirPartes(texto, glosarioCombinado) {
 }
 export default function GlossaryText({
   text,
-  glosario = {}
+  glosario = {},
+  // false: solo muestra el texto (íconos/palabras sin clic ni nube).
+  interactivo = true
 }) {
   const [activo, setActivo] = useState(null);
+  // fijado: abierta con clic/toque (no se cierra al salir con el mouse).
+  const [fijado, setFijado] = useState(false);
+  // saliendo: la nube ya empezó a desvanecerse (autocierre).
+  const [saliendo, setSaliendo] = useState(false);
+  // Hasta cuándo no se deja abrir (bloqueo posterior al autocierre).
+  const bloqueoHasta = useRef(0);
+  // Conteo de clics rápidos sobre una misma palabra.
+  const clics = useRef({ i: null, n: 0, t: 0 });
   const triggerRefs = useRef({});
   const tooltipRefs = useRef({});
-
   const {
     visible,
     pos,
@@ -364,7 +407,6 @@ export default function GlossaryText({
     ocultar,
     ajustarPosicion
   } = useFloatingTooltip();
-
   const glosarioCombinado = useMemo(
     () => ({
       ...SIMBOLOS_NOTACION,
@@ -372,28 +414,55 @@ export default function GlossaryText({
     }),
     [glosario]
   );
-
   const partes = useMemo(
     () => construirPartes(text, glosarioCombinado),
     [text, glosarioCombinado]
   );
-
-  const mostrarTooltip = (i) => {
+  const mostrarTooltip = (i, porClic) => {
+    // Si la nube ya está abierta para esta palabra (por hover), solo se
+    // fija. Volver a "mostrarla" la dejaría sin medir y oculta.
+    if (activo === i) {
+      setFijado(porClic);
+      return;
+    }
+    setSaliendo(false);
     setActivo(i);
+    setFijado(porClic);
     mostrarEn();
-    requestAnimationFrame(() => {
-      ajustarPosicion(
-        triggerRefs.current[i],
-        tooltipRefs.current[i]
-      );
-    });
   };
-
   const ocultarTooltip = () => {
     setActivo(null);
+    setFijado(false);
+    setSaliendo(false);
     ocultar();
   };
-
+  // Se posiciona DESPUÉS de que la nube existe en el DOM (antes se
+  // hacía en un requestAnimationFrame que a veces corría antes, y la
+  // nube quedaba oculta hasta volver a tocar la palabra).
+  // Se mide también cada vez que la nube se muestra (visible), no solo
+  // cuando cambia la palabra. Así siempre queda con su posición real.
+  useLayoutEffect(() => {
+    if (activo === null || !visible) return;
+    ajustarPosicion(
+      triggerRefs.current[activo],
+      tooltipRefs.current[activo]
+    );
+  }, [activo, visible, ajustarPosicion]);
+  // Con la nube abierta por clic, tocar en cualquier otro lugar la cierra.
+  useEffect(() => {
+    if (activo === null) return;
+    const alPresionar = (e) => {
+      if (e.target.closest && e.target.closest(".glossary-term-wrap")) {
+        return;
+      }
+      setActivo(null);
+      setFijado(false);
+      ocultar();
+    };
+    document.addEventListener("pointerdown", alPresionar);
+    return () =>
+      document.removeEventListener("pointerdown", alPresionar);
+  }, [activo, ocultar]);
   // Mientras la nube está abierta: recolocarla si cambia la pantalla
   // y cerrarla al hacer scroll (está fija en pantalla, no sigue a la palabra).
   useEffect(() => {
@@ -403,9 +472,23 @@ export default function GlossaryText({
         triggerRefs.current[activo],
         tooltipRefs.current[activo]
       );
+    // Solo se cierra si la palabra de verdad se movió en la pantalla.
+    // Un evento de scroll sin movimiento (p. ej. el que dispara el
+    // propio toque en celular) no debe cerrar la nube recién abierta.
+    const trigger = triggerRefs.current[activo];
+    const posInicial = trigger?.getBoundingClientRect();
     const alScroll = () => {
-      setActivo(null);
-      ocultar();
+      const actual = triggerRefs.current[activo];
+      if (!actual || !posInicial) return;
+      const r = actual.getBoundingClientRect();
+      if (
+        Math.abs(r.top - posInicial.top) > 6 ||
+        Math.abs(r.left - posInicial.left) > 6
+      ) {
+        setActivo(null);
+        setFijado(false);
+        ocultar();
+      }
     };
     window.addEventListener("resize", alResize);
     window.addEventListener("scroll", alScroll, true);
@@ -414,11 +497,29 @@ export default function GlossaryText({
       window.removeEventListener("scroll", alScroll, true);
     };
   }, [activo, ajustarPosicion, ocultar]);
-
+  // Autocierre: pasado MS_VISIBLE empieza el desvanecimiento.
+  useEffect(() => {
+    if (activo === null) return;
+    const t = setTimeout(() => setSaliendo(true), MS_VISIBLE);
+    return () => clearTimeout(t);
+  }, [activo]);
+  // Al terminar el desvanecimiento se cierra y se bloquea un momento.
+  useEffect(() => {
+    if (activo === null || !saliendo) return;
+    const t = setTimeout(() => {
+      bloqueoHasta.current = Date.now() + MS_BLOQUEO;
+      clics.current = { i: null, n: 0, t: 0 };
+      setActivo(null);
+      setFijado(false);
+      setSaliendo(false);
+      ocultar();
+    }, MS_DESVANECER);
+    return () => clearTimeout(t);
+  }, [activo, saliendo, ocultar]);
   return (
     <span
       onClick={() => {
-        ocultarTooltip();
+        if (interactivo) ocultarTooltip();
       }}
     >
       {partes.map((parte, i) => {
@@ -434,27 +535,76 @@ export default function GlossaryText({
             <span key={i}>{renderLatex(parte.valor)}</span>
           );
         }
-
+        if (!interactivo) {
+          return (
+            <span key={i}>{renderLatex(parte.valor)}</span>
+          );
+        }
         const esVisible = visible && activo === i;
         const simbolo = esSimbolo(parte.valor);
-
+        // Hover: se conserva el código, pero solo se conecta si
+        // ABRIR_POR_HOVER es true.
+        const eventosHover = ABRIR_POR_HOVER
+          ? {
+              onMouseEnter: () => {
+                // Pasar el mouse muestra la nube, también si antes se dejó
+                // otra abierta con clic.
+                if (!(fijado && activo === i)) {
+                  mostrarTooltip(i, false);
+                }
+              },
+              onMouseOver: () => {
+                // Respaldo: si el navegador no envía "entrar", el movimiento
+                // sobre la palabra también la muestra.
+                if (activo !== i && !(fijado && activo === i)) {
+                  mostrarTooltip(i, false);
+                }
+              },
+              onMouseLeave: () => {
+                if (activo === i && !fijado) {
+                  ocultarTooltip();
+                }
+              }
+            }
+          : {};
         return (
           <span
             key={i}
             className="glossary-term-wrap"
-            onMouseEnter={() => {
-              mostrarTooltip(i);
-            }}
-            onMouseLeave={() => {
-              ocultarTooltip();
-            }}
+            {...eventosHover}
             onClick={(e) => {
               e.stopPropagation();
-              if (activo === i) {
-                ocultarTooltip();
+              // En la teoría la palabra está dentro de un <label>: sin esto,
+              // el clic marca el checkbox del punto y vuelve a dibujarlo.
+              e.preventDefault();
+              const ahora = Date.now();
+              // Justo después del autocierre no se deja abrir de nuevo.
+              if (ahora < bloqueoHasta.current) return;
+              // Cuenta de clics rápidos sobre la misma palabra.
+              const c = clics.current;
+              if (c.i === i && ahora - c.t <= MS_ENTRE_CLICS) {
+                c.n += 1;
               } else {
-                mostrarTooltip(i);
+                c.i = i;
+                c.n = 1;
               }
+              c.t = ahora;
+              if (c.n >= CLICS_PARA_CHATGPT) {
+                clics.current = { i: null, n: 0, t: 0 };
+                ocultarTooltip();
+                preguntarAChatGPT(
+                  parte.valor,
+                  glosarioCombinado[parte.key]
+                );
+                return;
+              }
+              // Si ya está abierta no se cierra ni se reabre:
+              // el clic solo suma al conteo.
+              if (activo === i) {
+                if (CLIC_REPETIDO_CIERRA && fijado) ocultarTooltip();
+                return;
+              }
+              mostrarTooltip(i, true);
             }}
           >
             <span
@@ -475,12 +625,12 @@ export default function GlossaryText({
                   }}
                   className={`glossary-tooltip${
                     pos.below ? " glossary-tooltip--below" : ""
-                  }`}
+                  }${saliendo ? " glossary-tooltip--saliendo" : ""}`}
                   style={{
                     left: `${pos.left}px`,
                     top: `${pos.top}px`,
                     "--tt-arrow": `${pos.arrow}px`,
-                    visibility: pos.ready ? "visible" : "hidden"
+                    "--glossary-fade": `${MS_DESVANECER}ms`
                   }}
                 >
                   <span className="glossary-tooltip__arrow" />

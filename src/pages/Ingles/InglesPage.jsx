@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import manifest from "../../data/manifest.json";
 import AppHeader from "../../components/AppHeader";
 import SearchModal from "../../components/SearchModal";
-import RutaNiveles from "../../components/InglesRutaNiveles";
+import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
+import RutaNiveles from "./InglesRutaNiveles";
 import NivelView from "../../components/InglesNivelView";
 import {
   cargarProgreso,
@@ -26,6 +27,7 @@ export default function InglesPage() {
   const [progreso, setProgreso] = useState(cargarProgreso);
   const [nivelAbierto, setNivelAbierto] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  useAtajoBuscador(() => setSearchOpen(true));
   const niveles = indice.map((n) => ({
     id: n.id,
     nombre: n.nombre,
@@ -57,7 +59,7 @@ export default function InglesPage() {
   return (
     <main className="container__ingles">
       <AppHeader
-        section="ingles"
+        section={nivelAbierto ? "inglesNivel" : "ingles"}
         onAbrirBuscador={() => setSearchOpen(true)}
       />
       <div className="ingles-page">

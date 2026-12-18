@@ -15,6 +15,8 @@ import {
 } from "../../lib/verdaderoFalso";
 import LatexText from "../../components/LatexText";
 import { useAvisoBloqueo } from "../../hooks/useAvisoBloqueo";
+import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
 // ============================================================================
 // UTILIDADES
 // ============================================================================
@@ -85,6 +87,7 @@ function OpcionMultiple({
   pregunta,
   onRespondido,
   onReintentar,
+  ocultarResultado,
 }) {
   const [answered, setAnswered] = useState(false);
   const [chosenIdx, setChosenIdx] = useState(null);
@@ -119,7 +122,7 @@ function OpcionMultiple({
       pregunta.correct;
     setWasCorrect(correct);
     setAnswered(true);
-    if (correct && hurraRef.current) {
+    if (correct && hurraRef.current && !ocultarResultado) {
       hurraRef.current.currentTime = 0;
       hurraRef.current
         .play()
@@ -165,7 +168,9 @@ function OpcionMultiple({
             opt.originalIndex ===
               pregunta.correct;
           let cls = "";
-          if (answered) {
+          if (answered && ocultarResultado) {
+            cls = isChosen ? "is-selected" : "is-muted";
+          } else if (answered) {
             if (isTheCorrectOne) {
               cls = "is-correct";
             } else if (isChosen) {
@@ -249,6 +254,7 @@ function VerdaderoFalso({
   pregunta,
   onRespondido,
   onReintentar,
+  ocultarResultado,
 }) {
   const proposiciones =
     pregunta.proposiciones || [];
@@ -311,7 +317,7 @@ function VerdaderoFalso({
       );
     setWasCorrect(correcto);
     setAnswered(true);
-    if (correcto && hurraRef.current) {
+    if (correcto && hurraRef.current && !ocultarResultado) {
       hurraRef.current.currentTime = 0;
       hurraRef.current
         .play()
@@ -367,7 +373,9 @@ function VerdaderoFalso({
                 combinacionCorrecta
               );
             let cls = "";
-            if (answered) {
+            if (answered && ocultarResultado) {
+              cls = isChosen ? "is-selected" : "is-muted";
+            } else if (answered) {
               if (isCorrect) {
                 cls = "is-correct";
               } else if (isChosen) {
@@ -452,6 +460,7 @@ function Completar({
   pregunta,
   onRespondido,
   onReintentar,
+  ocultarResultado,
 }) {
   const partes = useMemo(
     () =>
@@ -497,7 +506,7 @@ function Completar({
       pregunta.correct;
     setWasCorrect(correct);
     setAnswered(true);
-    if (correct && hurraRef.current) {
+    if (correct && hurraRef.current && !ocultarResultado) {
       hurraRef.current.currentTime = 0;
       hurraRef.current
         .play()
@@ -537,7 +546,7 @@ function Completar({
               ? palabrasElegidas[idx]
               : "";
           let statusClass = "";
-          if (answered) {
+          if (answered && !ocultarResultado) {
             statusClass = wasCorrect
               ? "is-correct"
               : "is-wrong";
@@ -570,7 +579,9 @@ function Completar({
             opt.originalIndex ===
               pregunta.correct;
           let cls = "";
-          if (answered) {
+          if (answered && ocultarResultado) {
+            cls = isChosen ? "is-selected" : "is-muted";
+          } else if (answered) {
             if (isTheCorrectOne) {
               cls = "is-correct";
             } else if (isChosen) {
@@ -654,6 +665,7 @@ function Relacionar({
   pregunta,
   onRespondido,
   onReintentar,
+  ocultarResultado,
 }) {
   const [answered, setAnswered] =
     useState(false);
@@ -730,7 +742,7 @@ function Relacionar({
       pregunta.correct;
     setWasCorrect(correct);
     setAnswered(true);
-    if (correct && hurraRef.current) {
+    if (correct && hurraRef.current && !ocultarResultado) {
       hurraRef.current.currentTime = 0;
       hurraRef.current
         .play()
@@ -820,7 +832,9 @@ function Relacionar({
             opt.originalIndex ===
               pregunta.correct;
           let cls = "";
-          if (answered) {
+          if (answered && ocultarResultado) {
+            cls = isChosen ? "is-selected" : "is-muted";
+          } else if (answered) {
             if (isTheCorrectOne) {
               cls = "is-correct";
             } else if (isChosen) {
@@ -975,6 +989,7 @@ function Escribir({
   pregunta,
   onRespondido,
   onReintentar,
+  ocultarResultado,
 }) {
   const [texto, setTexto] =
     useState("");
@@ -1025,6 +1040,7 @@ function Escribir({
     setAnswered(true);
     if (
       correct &&
+      !ocultarResultado &&
       hurraRef.current
     ) {
       hurraRef.current.currentTime = 0;
@@ -1036,6 +1052,7 @@ function Escribir({
   }
   const mostrarRespuesta =
     answered &&
+    !ocultarResultado &&
     !wasCorrect &&
     (pregunta.respuestas || [])[0];
   return (
@@ -1077,7 +1094,7 @@ function Escribir({
           spellCheck={false}
           placeholder="Escribe tu respuesta"
           className={`question-card__input ${
-            answered
+            answered && !ocultarResultado
               ? wasCorrect
                 ? "is-correct"
                 : "is-wrong"
@@ -1136,6 +1153,7 @@ export default function QuestionCard({
   pregunta,
   onRespondido,
   onReintentar,
+  ocultarResultado,
   vidas,
   corazones,
   lives,
@@ -1214,6 +1232,7 @@ export default function QuestionCard({
           onReintentar={
             onReintentar
           }
+          ocultarResultado={ocultarResultado}
         />
       </div>
     </div>
@@ -1452,6 +1471,7 @@ export function LeccionInglesa({
         <h2 className="leccion__titulo">
           ¡Lección completada!
         </h2>
+        {(APP_PAGO && tieneLicencia()) && (
         <div className="leccion__estrellas">
           {[1, 2, 3].map(
             (n) => (
@@ -1466,6 +1486,7 @@ export function LeccionInglesa({
             )
           )}
         </div>
+        )}
         <p className="leccion__regla">
           Precisión:{" "}
           {Math.round(

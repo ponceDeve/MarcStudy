@@ -61,7 +61,7 @@ body.modal-open {
   border-radius: 50%;
   background: transparent;
   color: var(--danger);
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   cursor: pointer;
   z-index: 2;
   display: flex;
@@ -87,8 +87,8 @@ body.modal-open {
 .tema-modal-title {
   margin: 0;
   color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-extrabold);
 }
 .tema-modal-skull-icon {
   width: 54px;
@@ -125,7 +125,7 @@ body.modal-open {
 }
 .tema-modal-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+  box-shadow: 0 0 0 3px rgb(82 122 155 / 10%);
 }
 .tema-modal-actions {
   display: flex;
@@ -140,7 +140,7 @@ body.modal-open {
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   cursor: pointer;
   transition:
     background 0.2s,
@@ -158,7 +158,7 @@ body.modal-open {
 }
 .btn-solid {
   background: var(--primary);
-  color: #fff;
+  color: var(--ink-on-primary);
   border: 1px solid var(--primary);
 }
 .btn-solid:hover {
@@ -234,7 +234,7 @@ body.modal-open {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgb(37 99 235 / 10%);
+  background: rgb(82 122 155 / 10%);
   color: var(--primary);
   font-size: 1.8rem;
 }
@@ -242,7 +242,7 @@ body.modal-open {
   margin: 0;
   color: var(--ink);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: var(--fw-extrabold);
   line-height: 1.25;
   margin: var(--space-3) 0;
 }
@@ -256,7 +256,7 @@ body.modal-open {
 .welcome-texto--sutil {
   margin-top: var(--space-2);
   font-size: 0.8rem;
-  opacity: 0.75;
+  opacity: 1;
 }
 .welcome-nav {
   display: flex;
@@ -274,7 +274,7 @@ body.modal-open {
   color: var(--ink);
   font-family: inherit;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   cursor: pointer;
   transition:
     background 0.2s,
@@ -293,14 +293,14 @@ body.modal-open {
 }
 .welcome-btn.is-next {
   background: var(--primary);
-  color: #fff;
+  color: var(--ink-on-primary);
   border-color: var(--primary);
 }
 .welcome-btn.is-next:hover {
   filter: brightness(0.96);
 }
 .welcome-btn.is-next:disabled {
-  opacity: 0.45;
+  opacity: 0.7;
   cursor: not-allowed;
   filter: none;
 }
@@ -339,7 +339,7 @@ body.modal-open {
 }
 .welcome-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+  box-shadow: 0 0 0 3px rgb(82 122 155 / 10%);
 }
 /* =========================================================
    POMODORO ALARM
@@ -393,7 +393,7 @@ body.modal-open {
   margin: 0 0 var(--space-4);
   color: var(--ink);
   font-size: 1.3rem;
-  font-weight: 800;
+  font-weight: var(--fw-extrabold);
 }
 .pomo-alarm-label {
   margin: 0 0 var(--space-3);
@@ -406,10 +406,10 @@ body.modal-open {
   border: 1px solid var(--primary);
   border-radius: var(--radius-md);
   background: var(--primary);
-  color: #fff;
+  color: var(--ink-on-primary);
   font-family: inherit;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   cursor: pointer;
   transition:
     background 0.2s,
@@ -469,7 +469,13 @@ body.modal-open {
   margin: 0;
   color: var(--ink);
   font-size: 1.3rem;
-  font-weight: 800;
+  font-weight: var(--fw-extrabold);
+}
+.modo-estudio-texto {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 .modo-estudio-nav {
   display: flex;
@@ -483,10 +489,10 @@ body.modal-open {
   border: 1px solid var(--primary);
   border-radius: var(--radius-md);
   background: var(--primary);
-  color: #fff;
+  color: var(--ink-on-primary);
   font-family: inherit;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   cursor: pointer;
 }
 .modo-estudio-btn.is-omitir {
@@ -513,6 +519,7 @@ body.modal-open {
   overflow: visible;
 }
 .editar-nombre-card {
+  position: relative;
   width: 100%;
   max-width: 380px;
   max-height: calc(100vh - (var(--space-5) * 2));
@@ -523,6 +530,22 @@ body.modal-open {
   text-align: center;
   box-sizing: border-box;
   overflow-y: auto;
+}
+.editar-nombre-ayuda {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
 }
 .editar-nombre-foto {
   position: relative;
@@ -568,8 +591,8 @@ body.modal-open {
   justify-content: center;
   border-radius: 50%;
   background: var(--primary);
-  color: #fff;
-  font-size: 0.75rem;
+  color: var(--ink-on-primary);
+  font-size: var(--fs-xs);
   border: 2px solid var(--surface);
 }
 .editar-nombre-foto__quitar {
@@ -579,11 +602,68 @@ body.modal-open {
   background: transparent;
   color: var(--muted);
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 .editar-nombre-foto__quitar:hover {
   color: var(--ink);
+}
+.avatar-vista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.avatar-vista__atras {
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-height: min(60vh, 360px);
+  margin: 0;
+  padding: 6px 5px;
+  overflow-y: auto;
+}
+.avatar-picker__item {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--surface-soft, #f3f4f6);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.avatar-picker__item--subir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+.avatar-picker__item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.avatar-picker__item:hover {
+  transform: scale(1.04);
+}
+.avatar-picker__item.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
 }
 /* =========================================================
    MOBILE

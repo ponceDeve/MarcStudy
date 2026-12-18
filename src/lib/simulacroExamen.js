@@ -100,7 +100,7 @@ function nuevoId() {
 // ============================================================
 // PREPARAR PREGUNTA
 // ============================================================
-function prepararPregunta(
+export function prepararPregunta(
   preguntaOriginal,
   curso,
   cursoNombre
@@ -621,4 +621,4 @@ export function calcularResultados(
         porCurso.values()
       ),
   };
-}
+}

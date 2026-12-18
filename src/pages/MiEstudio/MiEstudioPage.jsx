@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import manifest from "../../data/manifest.json";
 import { registrarCursoCompletado } from "../../lib/repasoStorage";
+import { obtenerRecomendacionesHoy } from "../../lib/repasoRecomendado";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useMusicaFondo } from "../../lib/musicaFondo";
 import AppHeader from "../../components/AppHeader";
@@ -15,17 +16,23 @@ import {
 import TemaExamenView from "./TemaExamenView";
 import ExplanationPanel from "./ExplanationPanel";
 import GlossaryText from "./GlossaryText";
+import { construirPromptExamen } from "../../lib/promptsRepaso";
 import TopBar from "./TopBar";
+import WelcomeSection from "./WelcomeSection";
 import TheorySearchBar from "./TheorySearchBar";
+import BuscadorTemaFlotante from "./BuscadorTemaFlotante";
 import Hud from "./Hud";
 import SeenQuestionsModal from "./SeenQuestionsModal";
 import SearchModal from "../../components/SearchModal";
+import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
 import Modal from "../../components/Modal";
 import ModoEstudioModal from "./ModoEstudioModal";
 import PomodoroAlarmModal from "./PomodoroAlarmModal";
 import TopicsModal from "./TopicsModal";
 import ExercisesSection from "./ExercisesSection";
+import DueloModal from "../../components/DueloModal";
 import ConfirmacionSalida from "../../components/ConfirmacionSalida";
+import { useBotonAtras } from "../../lib/botonAtras";
 import CongratulationsAlert from "../../components/CongratulationsAlert";
 import RendirseModal from "../../components/RendirseModal";
 import {
@@ -35,6 +42,8 @@ import {
 } from "../../lib/pomodoroShared";
 import { usePomodoro } from "../../context/PomodoroContext";
 import { shuffle } from "../../lib/shuffle";
+import { APP_PAGO } from "../../lib/plataforma";
+import { tieneLicencia } from "../../lib/licencia";
 import {
   calcularEstrellas,
   leerRegistroJuego,
@@ -60,6 +69,20 @@ function normalizarTexto(texto) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+// Busca en el manifest el tema recomendado (por curso y nombre, sin
+// importar mayúsculas ni tildes) para poder abrirlo desde el inicio.
+function buscarTemaRecomendado(curso, tema) {
+  const limpiar = (t) => normalizarTexto(t).replace(/\s+/g, " ");
+  const objetivo = limpiar(tema);
+  return (
+    OPCIONES_BUSQUEDA.find(
+      (o) =>
+        o.type === "tema" &&
+        o.curso === curso &&
+        limpiar(o.tema) === objetivo
+    ) || null
+  );
 }
 function adaptarEjerciciosAparte(data) {
   if (!data || !Array.isArray(data.ejercicios) || data.ejercicios.length === 0) {
@@ -92,6 +115,18 @@ function adaptarEjerciciosAparte(data) {
     examen: [...examenTeoria, ...ejercicios]
   };
 }
+// Temas de inglés: su contenido está en data.secciones (teoria + ejemplos),
+// no en data.theory. Solo para el buscador: un punto por sección.
+function aplanarSeccionesIngles(data) {
+  return (data?.secciones || []).map((sec, i) => ({
+    id: `${i}-0`,
+    seccionTitulo: sec.titulo,
+    texto: String(sec.teoria || "").replace(/\*\*/g, ""),
+    explicacion: (sec.ejemplos || [])
+      .map((e) => `${e.en} — ${e.es}`)
+      .join(" · ")
+  }));
+}
 // Convierte data.theory en una lista plana de puntos con id estable
 // "idxSeccion-idxPunto" y el título de su sección.
 function aplanarTeoria(data) {
@@ -108,6 +143,7 @@ export default function MiEstudioPage() {
   const [progresoIngles, setProgresoIngles] = useState(cargarProgresoIngles);
   const [cursoSeleccionado, setCursoSeleccionado] = useState(null);
   const [, setLoading] = useState(false);
+  const [dueloInicioAbierto, setDueloInicioAbierto] = useState(false);
   const [, setError] = useState("");
   const [flatPuntos, setFlatPuntos] = useState([]);
   const puntosBuscables = useMemo(
@@ -115,6 +151,18 @@ export default function MiEstudioPage() {
     [flatPuntos]
   );
   const puntosTeoria = puntosBuscables;
+  const temasDelCursoActual = useMemo(() => {
+    const curso = manifest.cursos.find(
+      (c) => c.nombre === topicData?.curso
+    );
+    return curso
+      ? curso.temas.map((t) => ({
+        curso: curso.nombre,
+        tema: t.tema,
+        archivo: t.archivo
+      }))
+      : null;
+  }, [topicData?.curso]);
   const [teoriaVistaIndex, setTeoriaVistaIndex] = useState(0);
   const seccionesAgrupadas = useMemo(() => {
     const grupos = [];
@@ -161,6 +209,8 @@ export default function MiEstudioPage() {
   const [temaProximoSalida, setTemaProximoSalida] = useState(null);
   const [destinoSalida, setDestinoSalida] = useState("tema");
   const [mostrarBarraTeoria, setMostrarBarraTeoria] = useState(false);
+  // Función del botón "volver" de la cabecera del chat (null = no se muestra).
+  const [volverChat, setVolverChat] = useState(null);
   const barraTeoriaRef = useRef(null);
   const { setFooterHidden } = useFooterVisibility();
   useEffect(() => {
@@ -311,11 +361,10 @@ export default function MiEstudioPage() {
             return (
               <i
                 key={i}
-                className={`vidas-fullscreen__heart ${
-                  corazonRoto
+                className={`vidas-fullscreen__heart ${corazonRoto
                     ? "bi bi-heartbreak is-roto"
                     : "bi bi-heart-fill is-a-punto"
-                }`}
+                  }`}
               />
             );
           }
@@ -373,6 +422,9 @@ export default function MiEstudioPage() {
     null
   );
   const [preguntaModoAbierta, setPreguntaModoAbierta] = useState(false);
+  // Se activa cuando el tema se abre desde fuera (p. ej. "regresar"
+  // desde Pomodoro): en ese caso no se pregunta si ver la teoría.
+  const omitirModoEstudioRef = useRef(false);
   const [modoEstudio, setModoEstudio] = useState("completo");
   const [esModoAdicionales, setEsModoAdicionales] = useState(false);
   const [pomodoroAlarmaAbierta, setPomodoroAlarmaAbierta] = useState(false);
@@ -393,11 +445,32 @@ export default function MiEstudioPage() {
     }
     pomodoroEstuvoCorriendoRef.current = false;
   }, [pomodoro.isRunning, pomodoro.secondsLeft, pomodoro.label]);
+  // Mientras este aviso está abierto, la pregunta "¿añadir otro pomodoro?"
+  // espera; sale cuando lo cierras (u omites, o vas al Pomodoro).
+  useEffect(() => {
+    pomodoro.setAvisoFinAbierto(pomodoroAlarmaAbierta);
+    return () => pomodoro.setAvisoFinAbierto(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pomodoroAlarmaAbierta]);
   function irAPomodoroDesdeAlarma() {
     setPomodoroAlarmaAbierta(false);
     limpiarPomodoroCompartido();
     if (topicData?.tema) guardarRetorno(topicData.tema);
     navigate("/pomodoro");
+  }
+  function irAPomodoroDesdeModoEstudio() {
+    setPreguntaModoAbierta(false);
+    pomodoro.reiniciar(25);
+    if (topicData?.tema) guardarRetorno(topicData.tema);
+    // Mismo enlace que usa el menú de la TopBar: Pomodoro entra directo al
+    // curso del tema para poder iniciar.
+    navigate(
+      topicData?.curso
+        ? `/pomodoro?curso=${encodeURIComponent(
+            topicData.curso
+          )}&tema=${encodeURIComponent(topicData.tema || "")}`
+        : "/pomodoro"
+    );
   }
   const [repasoGuardadoMsg, setRepasoGuardadoMsg] = useState(false);
   const [repasoGuardadoSaliendo, setRepasoGuardadoSaliendo] =
@@ -525,7 +598,22 @@ export default function MiEstudioPage() {
       return nuevo;
     });
   }
+  async function cargarPuntosTema(item) {
+    const res = await fetch(import.meta.env.BASE_URL + item.archivo);
+    if (!res.ok) {
+      throw new Error("No se encontró el archivo del tema");
+    }
+    const data = adaptarEjerciciosAparte(await res.json());
+    if (data?.secciones && !data?.theory) {
+      return aplanarSeccionesIngles(data);
+    }
+    return aplanarTeoria(data).filter(
+      (p) => p.seccionTitulo !== "Ejercicios"
+    );
+  }
   async function abrirTema(item) {
+    const omitirModoEstudio = omitirModoEstudioRef.current;
+    omitirModoEstudioRef.current = false;
     window.scrollTo(0, 0);
     // Quita el foco de cualquier botón/input para que las flechas funcionen sin hacer clic
     document.activeElement?.blur?.();
@@ -634,8 +722,16 @@ export default function MiEstudioPage() {
       setMostrarModalRendirse(false);
       setAlertaVidas(null);
       setSinPreguntaAlerta(false);
-      // Inglés (niveles con secciones/leccion) no pregunta si mostrar la teoría
-      setPreguntaModoAbierta(!(data.secciones || data.leccion));
+      // Inglés (niveles con secciones/leccion) no pregunta si mostrar la teoría.
+      // Sin examen ni ejercicios tampoco hay nada que elegir: se muestra la teoría.
+      const tienePreguntas =
+        (data.examen?.length ?? 0) > 0 ||
+        (data.ejercicios?.length ?? 0) > 0;
+      setPreguntaModoAbierta(
+        !omitirModoEstudio &&
+        !(data.secciones || data.leccion) &&
+        tienePreguntas
+      );
     } catch (e) {
       console.error("Error en abrirTema:", e);
       setError(`No pude cargar "${item.tema}". (${e.message})`);
@@ -643,44 +739,30 @@ export default function MiEstudioPage() {
       setLoading(false);
     }
   }
-  async function generarCuestionarioDECO() {
-    if (!topicData) return;
-    const teoria = (topicData.theory || [])
-      .map((seccion) => {
-        const titulo = seccion?.titulo || "";
-        const puntos = (seccion?.puntos || [])
-          .map((punto) => {
-            const texto = punto?.texto || "";
-            return texto;
-          })
-          .filter(Boolean)
-          .join("\n\n");
-        return [titulo, puntos]
-          .filter(Boolean)
-          .join("\n\n");
-      })
-      .filter(Boolean)
-      .join("\n\n");
-    const prompt = `Actúa como profesor experto en admisión UNMSM.
-Genera 20 preguntas de opción múltiple con estilo DECO utilizando EXCLUSIVAMENTE la teoría proporcionada.
-REGLAS:
-- 20 preguntas.
-- Cada pregunta debe tener 5 alternativas: A, B, C, D y E.
-- Prioriza situaciones, aplicación, análisis, relaciones, causa-efecto, interpretación y comparación.
-- Evita preguntas de definición directa cuando sea posible.
-- Los distractores deben ser plausibles.
-- Distribuye las preguntas por todo el contenido.
-- No repitas innecesariamente un mismo concepto.
-- Nivel preuniversitario.
-- Enfoque tipo examen de admisión UNMSM.
-- Indica la respuesta correcta y una explicación breve después de cada pregunta.
-- No agregues información que no esté respaldada por la teoría.
-CURSO:
-${topicData.curso || ""}
-TEMA:
-${topicData.tema || ""}
-TEORÍA:
-${teoria}`;
+  // Prompt de examen/ejercicios del curso (letras, matemática o ciencias),
+  // con el JSON de teoría del tema como entrada.
+  // tipo: "examen" | "ejercicio" | "ambos"
+  function construirPromptChatGpt(tipo) {
+    const base = construirPromptExamen({
+      curso: topicData?.curso || "",
+      tema: topicData?.tema || ""
+    });
+    let solicitud = "";
+    if (tipo === "examen") {
+      solicitud =
+        "\nSOLICITUD: en el segundo mensaje entrega únicamente la clave «examen» (Bloque A).";
+    } else if (tipo === "ejercicio") {
+      solicitud =
+        "\nSOLICITUD: en el segundo mensaje entrega únicamente la clave «ejercicios» (Bloque B).";
+    }
+    const teoriaJson = JSON.stringify({
+      curso: topicData?.curso || "",
+      tema: topicData?.tema || "",
+      theory: topicData?.theory || []
+    });
+    return `${base}${solicitud}\n\nJSON DE TEORÍA (entrada):\n${teoriaJson}`;
+  }
+  async function abrirChatGptConPrompt(prompt) {
     try {
       await navigator.clipboard.writeText(prompt);
       window.open(
@@ -690,7 +772,7 @@ ${teoria}`;
       );
     } catch (error) {
       console.error(
-        "No se pudo copiar el cuestionario:",
+        "No se pudo copiar el prompt:",
         error
       );
       window.open(
@@ -699,6 +781,41 @@ ${teoria}`;
         "noopener,noreferrer"
       );
     }
+  }
+  async function generarCuestionarioDECO() {
+    if (!topicData) return;
+    await abrirChatGptConPrompt(
+      construirPromptChatGpt("examen")
+    );
+  }
+  // Desde el chat de la teoría: "examen", "ejercicio" o ambos.
+  function pedirExamenChatGpt(tipo) {
+    if (!topicData) return;
+    abrirChatGptConPrompt(
+      construirPromptChatGpt(tipo)
+    );
+  }
+  // Junta toda la teoría del tema (textos y explicaciones) en texto normal,
+  // la copia junto con un pedido y abre ChatGPT para ordenarla en el cuaderno.
+  function copiarTeoriaParaCuaderno() {
+    if (!topicData) return;
+    const bloques = seccionesAgrupadas
+      .filter((sec) => sec.titulo !== "Ejercicios")
+      .map((sec) => {
+        const lineas = sec.puntos.map((p) =>
+          [p.texto, p.explicacion].filter(Boolean).join("\n")
+        );
+        return `${sec.titulo}\n${lineas.join("\n\n")}`;
+      });
+    const prompt = `Ayúdame a ordenar la siguiente teoría para escribirla en mi cuaderno. Organízala por secciones, con títulos claros y las ideas principales en orden, sin inventar información ni quitar contenido importante.
+
+CURSO: ${topicData.curso || ""}
+TEMA: ${topicData.tema || ""}
+
+TEORÍA:
+
+${bloques.join("\n\n\n")}`;
+    abrirChatGptConPrompt(prompt);
   }
   function pedirAbrirTema(item) {
     const hayCambiosSinGuardar =
@@ -717,6 +834,7 @@ ${teoria}`;
   function irADestinoSalida() {
     if (destinoSalida === "inicio") {
       setTopicData(null);
+      setFlatPuntos([]);
       setStage("theory");
     } else if (temaProximoSalida) {
       abrirTema(temaProximoSalida);
@@ -815,9 +933,12 @@ ${teoria}`;
       throw new Error("No se encontró el archivo del tema");
     }
     const data = adaptarEjerciciosAparte(await res.json());
-    const puntos = aplanarTeoria(data).filter(
-      (p) => p.seccionTitulo !== "Ejercicios"
-    );
+    const puntos =
+      data?.secciones && !data?.theory
+        ? aplanarSeccionesIngles(data)
+        : aplanarTeoria(data).filter(
+          (p) => p.seccionTitulo !== "Ejercicios"
+        );
     cache.set(item.archivo, puntos);
     return puntos;
   }
@@ -914,7 +1035,7 @@ ${teoria}`;
             (x) =>
               x.pregunta &&
               x.punto?.seccionTitulo ===
-                "Ejercicios"
+              "Ejercicios"
           );
         preguntasFinales = itemsFinales.map(
           (x) => x.pregunta
@@ -982,8 +1103,10 @@ ${teoria}`;
           itemsVinculadosTeoria.length > 0
             ? itemsVinculadosTeoria
             : itemsPuntos.filter(
-                (p) => p.pregunta
-              );
+              (p) =>
+                p.pregunta &&
+                p.titulo !== "Ejercicios"
+            );
         preguntasFinales = itemsFinales.map(
           (p) => p.pregunta
         );
@@ -1000,7 +1123,11 @@ ${teoria}`;
             pregunta: originalExamen[i],
             titulo: p.seccionTitulo
           }))
-          .filter((p) => p.pregunta);
+          .filter(
+            (p) =>
+              p.pregunta &&
+              p.titulo !== "Ejercicios"
+          );
         preguntasFinales = itemsFinales.map(
           (p) => p.pregunta
         );
@@ -1094,6 +1221,11 @@ ${teoria}`;
     useState(false);
   useEffect(() => {
     let q = searchParams.get("q");
+    if (!q && searchParams.get("inicio")) {
+      // Se pidió ir a Inicio de verdad: no reabrir el tema guardado de Pomodoro.
+      guardarRetorno("");
+      return;
+    }
     if (!q) {
       const temaPendiente =
         leerYLimpiarRetorno();
@@ -1112,6 +1244,7 @@ ${teoria}`;
         normalizarTexto(item.nombre) === qNorm
     );
     if (temaMatch) {
+      omitirModoEstudioRef.current = true;
       seleccionarItem(temaMatch);
     } else if (cursoMatch) {
       seleccionarItem(cursoMatch);
@@ -1213,6 +1346,16 @@ ${teoria}`;
       finalizarTema();
     }
   }
+  // Primera pregunta del recorrido actual (según el modo en que se estudia).
+  const esPrimeraPregunta = repasoQuizActivo
+    ? repasoQuizPos === 0
+    : isLevelMode
+      ? nivelIndex === 0
+      : isFlipQuiz
+        ? quizPos === 0
+        : modoEstudio === "solo_preguntas"
+          ? posOrden === 0
+          : cardIndex === 0;
   function retrocederCard() {
     if (stage === "theory") return;
     if (repasoQuizActivo) {
@@ -1375,7 +1518,7 @@ ${teoria}`;
       .map(
         ([indice]) =>
           preguntasFinalesIds[
-            Number(indice)
+          Number(indice)
           ]
       )
       .filter(Boolean)
@@ -1386,7 +1529,7 @@ ${teoria}`;
         return (
           punto &&
           punto.seccionTitulo !==
-            "Ejercicios"
+          "Ejercicios"
         );
       });
     if (idsAcertados.length > 0) {
@@ -1632,7 +1775,7 @@ ${teoria}`;
         juegoTitulo &&
         topicData &&
         modoEstudio ===
-          "solo_preguntas" &&
+        "solo_preguntas" &&
         !isFlipQuiz &&
         !isLevelMode &&
         !repasoQuizActivo
@@ -1658,7 +1801,7 @@ ${teoria}`;
       let puntoIdRespondido = null;
       if (
         modoEstudio ===
-          "solo_preguntas" &&
+        "solo_preguntas" &&
         preguntasFinalesIds[cardIndex]
       ) {
         puntoIdRespondido =
@@ -1668,8 +1811,8 @@ ${teoria}`;
           quizBatch[quizPos];
         puntoIdRespondido = item
           ? flatPuntos[
-              item.puntoIndex
-            ]?.id || null
+            item.puntoIndex
+          ]?.id || null
           : null;
       } else if (!isLevelMode) {
         puntoIdRespondido =
@@ -1679,15 +1822,15 @@ ${teoria}`;
       const puntoRespondido =
         puntoIdRespondido
           ? flatPuntos.find(
-              (p) =>
-                p.id ===
-                puntoIdRespondido
-            )
+            (p) =>
+              p.id ===
+              puntoIdRespondido
+          )
           : null;
       if (
         puntoIdRespondido &&
         puntoRespondido?.seccionTitulo !==
-          "Ejercicios"
+        "Ejercicios"
       ) {
         huboCambiosSinGuardarRef.current =
           true;
@@ -1698,9 +1841,9 @@ ${teoria}`;
             )
               ? prev
               : [
-                  ...prev,
-                  puntoIdRespondido
-                ]
+                ...prev,
+                puntoIdRespondido
+              ]
         );
         setTextosSeleccionados(
           (prev) => {
@@ -1725,7 +1868,7 @@ ${teoria}`;
                 .map((p) => p.id);
             if (
               idsTeoriaNormal.length >
-                0 &&
+              0 &&
               idsTeoriaNormal.every(
                 (id) =>
                   newSelection.includes(
@@ -1831,7 +1974,7 @@ ${teoria}`;
             ceroVidasRef.current.currentTime = 0;
             ceroVidasRef.current
               .play()
-              .catch(() => {});
+              .catch(() => { });
           }
           gameOver();
         }
@@ -1842,7 +1985,7 @@ ${teoria}`;
           vidaPerderRef.current.currentTime = 0;
           vidaPerderRef.current
             .play()
-            .catch(() => {});
+            .catch(() => { });
         }
         return nuevasVidas;
       });
@@ -1986,6 +2129,7 @@ ${teoria}`;
       return;
     }
     setTopicData(null);
+    setFlatPuntos([]);
     setStage("theory");
   }
   function abandonarJuego() {
@@ -2000,6 +2144,13 @@ ${teoria}`;
     setCountdown(0);
     setMostrarModalRendirse(false);
   }
+  // Botón "atrás" del celular
+  useBotonAtras(() => {
+    if (!topicData) return false;
+    if (stage === "question") setConfirmAbandonarPregunta((v) => !v);
+    else irAInicio();
+    return true;
+  });
   const current = isLevelMode
     ? examenPreguntas[nivelIndex]
     : flatPuntos[cardIndex];
@@ -2026,17 +2177,17 @@ ${teoria}`;
   }
   const preguntaActual = repasoQuizActivo
     ? repasoQuizBatch[repasoQuizPos]
-        ?.pregunta || null
+      ?.pregunta || null
     : isLevelMode
       ? current
       : isFlipQuiz
         ? quizBatch[quizPos]
-            ?.pregunta || null
+          ?.pregunta || null
         : modoEstudio ===
-            "solo_preguntas"
+          "solo_preguntas"
           ? examenPreguntas[
-              cardIndex
-            ] || null
+          cardIndex
+          ] || null
           : null;
   const [
     modoPruebaAvance,
@@ -2091,6 +2242,9 @@ ${teoria}`;
         2000
       );
   }
+  useAtajoBuscador(() => {
+    if (!temasOpen && !configOpen) setSearchOpen(true);
+  });
   useEffect(() => {
     function onKeyDown(e) {
       const tecla =
@@ -2159,7 +2313,7 @@ ${teoria}`;
             (i) =>
               Math.min(
                 seccionesAgrupadas.length -
-                  1,
+                1,
                 i + 1
               )
           );
@@ -2324,7 +2478,7 @@ ${teoria}`;
             (i) =>
               Math.min(
                 seccionesAgrupadas.length -
-                  1,
+                1,
                 i + 1
               )
           );
@@ -2361,8 +2515,8 @@ ${teoria}`;
           }
           return;
         }
-        // M → ejercicios
-        if (tecla === "m") {
+        // E → ejercicios (la M ahora es la música global)
+        if (tecla === "e") {
           e.preventDefault();
           const idsEjercicios =
             flatPuntos
@@ -2466,6 +2620,10 @@ ${teoria}`;
     seccionActual,
     flatPuntos
   ]);
+  const recomendacionesHoyInicio = useMemo(
+    () => obtenerRecomendacionesHoy(),
+    []
+  );
   let ultimoTemaInicio = null;
   try {
     ultimoTemaInicio = JSON.parse(
@@ -2487,72 +2645,71 @@ ${teoria}`;
   const progresoPregunta =
     repasoQuizActivo
       ? {
-          current:
-            repasoQuizPos + 1,
-          total:
-            repasoQuizBatch.length
-        }
+        current:
+          repasoQuizPos + 1,
+        total:
+          repasoQuizBatch.length
+      }
       : isLevelMode
         ? {
-            current:
-              nivelIndex + 1,
-            total:
-              examenPreguntas.length
-          }
+          current:
+            nivelIndex + 1,
+          total:
+            examenPreguntas.length
+        }
         : isFlipQuiz
           ? {
-              current:
-                quizPos + 1,
-              total:
-                quizBatch.length
-            }
+            current:
+              quizPos + 1,
+            total:
+              quizBatch.length
+          }
           : modoEstudio ===
-              "solo_preguntas"
+            "solo_preguntas"
             ? {
-                current:
-                  posOrden + 1,
-                total:
-                  ordenPreguntas.length
-              }
+              current:
+                posOrden + 1,
+              total:
+                ordenPreguntas.length
+            }
             : {
-                current:
-                  cardIndex + 1,
-                total:
-                  flatPuntos.length
-              };
+              current:
+                cardIndex + 1,
+              total:
+                flatPuntos.length
+            };
   // Cronómetro del header: se reinicia con cada pregunta y se congela
   // cuando ya respondiste (o mientras corre la cuenta 3-2-1 del juego).
   const claveCronometro = modoExamenTema
     ? `examen-${indiceExamenTema}`
-    : `${
-        repasoQuizActivo
-          ? "repaso-" + repasoQuizPos
-          : isLevelMode
-            ? "nivel-" + nivelIndex
-            : isFlipQuiz
-              ? "flip-" + cardIndex + "-" + quizPos
-              : "teoria-" + cardIndex
-      }-${attemptKey}`;
+    : `${repasoQuizActivo
+      ? "repaso-" + repasoQuizPos
+      : isLevelMode
+        ? "nivel-" + nivelIndex
+        : isFlipQuiz
+          ? "flip-" + cardIndex + "-" + quizPos
+          : "teoria-" + cardIndex
+    }-${attemptKey}`;
   const cronometroPausado =
     !modoExamenTema &&
     (countdown > 0 || questionResult !== null);
   const juegoConEstrellas =
     Boolean(juegoTitulo) &&
     modoEstudio ===
-      "solo_preguntas" &&
+    "solo_preguntas" &&
     !modoExamenTema &&
     !repasoQuizActivo &&
     !isFlipQuiz &&
     !isLevelMode &&
     preguntasFinalesIds.length >
-      0;
+    0;
   // undefined = el HUD no muestra estrellas (repaso, etc.)
   const estrellasJuegoActuales =
     juegoConEstrellas
       ? calcularEstrellas(
-          juegoAcertadas.length,
-          preguntasFinalesIds.length
-        )
+        juegoAcertadas.length,
+        preguntasFinalesIds.length
+      )
       : undefined;
   const nombreCursoActivo =
     cursoSeleccionado ||
@@ -2571,9 +2728,17 @@ ${teoria}`;
       : [];
   return (
     <div className="mi-estudio">
+      {!(stage === "theory" && flatPuntos.length > 0) && (
+        <BuscadorTemaFlotante
+          cargarPuntos={cargarPuntosTema}
+          onAbrirTema={pedirAbrirTema}
+        />
+      )}
       <ModoEstudioModal
         open={preguntaModoAbierta}
         onElegir={elegirModoEstudio}
+        onCerrar={() => elegirModoEstudio("teoria")}
+        onIrAPomodoro={irAPomodoroDesdeModoEstudio}
       />
       <PomodoroAlarmModal
         open={pomodoroAlarmaAbierta}
@@ -2598,6 +2763,7 @@ ${teoria}`;
                 : "exam"
               : stage
           }
+          esIngles={!!(topicData.secciones || topicData.leccion)}
           tema={topicData.tema}
           curso={topicData.curso}
           claveCronometro={claveCronometro}
@@ -2631,7 +2797,7 @@ ${teoria}`;
           onIrInicio={irAInicio}
           onVolverTeoria={
             modoExamenTema &&
-            faseExamenTema ===
+              faseExamenTema ===
               "resultados"
               ? volverATeoriaDesdeExamenTema
               : undefined
@@ -2651,11 +2817,10 @@ ${teoria}`;
       {false &&
         pantallaToastVisible && (
           <div
-            className={`repaso-toast is-top mi-estudio__pantalla-toast${
-              pantallaToastSaliendo
+            className={`repaso-toast is-top mi-estudio__pantalla-toast${pantallaToastSaliendo
                 ? " is-saliendo"
                 : ""
-            }`}
+              }`}
           >
             <div className="mi-estudio__pantalla-toast-contenido">
               <i className="fas fa-expand" />
@@ -2690,11 +2855,10 @@ ${teoria}`;
         )}
       {repasoGuardadoMsg && (
         <div
-          className={`repaso-toast is-success${
-            repasoGuardadoSaliendo
+          className={`repaso-toast is-success${repasoGuardadoSaliendo
               ? " is-saliendo"
               : ""
-          }`}
+            }`}
         >
           <i className="fas fa-bookmark" />{" "}
           Guardado para repasar
@@ -2702,11 +2866,10 @@ ${teoria}`;
       )}
       {sinPreguntaAlerta && (
         <div
-          className={`repaso-toast is-top sin-pregunta-alerta${
-            sinPreguntaSaliendo
+          className={`repaso-toast is-top sin-pregunta-alerta${sinPreguntaSaliendo
               ? " is-saliendo"
               : ""
-          }`}
+            }`}
         >
           <div className="sin-pregunta-alerta__contenido">
             <i className="fas fa-circle-info" />
@@ -2824,9 +2987,8 @@ ${teoria}`;
         }}
       />
       <div
-        className={`config-overlay ${
-          configOpen ? "" : "is-closed"
-        }`}
+        className={`config-overlay ${configOpen ? "" : "is-closed"
+          }`}
         aria-hidden={!configOpen}
       >
         <div className="config-overlay__panel">
@@ -2852,21 +3014,20 @@ ${teoria}`;
                     }
                   )
                 }
-                className={`config-overlay__btn ${
-                  botonArmado ===
-                  "continuar"
+                className={`config-overlay__btn ${botonArmado ===
+                    "continuar"
                     ? "is-armado"
                     : ""
-                }`}
+                  }`}
               >
                 <i className="fas fa-play" />
               </button>
               {botonArmado ===
                 "continuar" && (
-                <span className="config-overlay__label">
-                  Continuar
-                </span>
-              )}
+                  <span className="config-overlay__label">
+                    Continuar
+                  </span>
+                )}
             </div>
             <div className="config-overlay__item">
               <button
@@ -2876,29 +3037,27 @@ ${teoria}`;
                     toggleFullscreen
                   )
                 }
-                className={`config-overlay__btn ${
-                  botonArmado ===
-                  "pantalla"
+                className={`config-overlay__btn ${botonArmado ===
+                    "pantalla"
                     ? "is-armado"
                     : ""
-                }`}
+                  }`}
               >
                 <i
-                  className={`fas ${
-                    isFullscreen
+                  className={`fas ${isFullscreen
                       ? "fa-compress"
                       : "fa-expand"
-                  }`}
+                    }`}
                 />
               </button>
               {botonArmado ===
                 "pantalla" && (
-                <span className="config-overlay__label">
-                  {isFullscreen
-                    ? "Minimizar"
-                    : "Pantalla Completa"}
-                </span>
-              )}
+                  <span className="config-overlay__label">
+                    {isFullscreen
+                      ? "Minimizar"
+                      : "Pantalla Completa"}
+                  </span>
+                )}
             </div>
             <div className="config-overlay__item">
               <button
@@ -2908,21 +3067,20 @@ ${teoria}`;
                     verPreguntasVistas
                   )
                 }
-                className={`config-overlay__btn ${
-                  botonArmado ===
-                  "repasar"
+                className={`config-overlay__btn ${botonArmado ===
+                    "repasar"
                     ? "is-armado"
                     : ""
-                }`}
+                  }`}
               >
                 <i className="fas fa-list-check" />
               </button>
               {botonArmado ===
                 "repasar" && (
-                <span className="config-overlay__label">
-                  Repasar
-                </span>
-              )}
+                  <span className="config-overlay__label">
+                    Repasar
+                  </span>
+                )}
             </div>
             <div className="config-overlay__item">
               <button
@@ -2934,11 +3092,10 @@ ${teoria}`;
                       true
                     );
                 }}
-                className={`config-overlay__btn ${
-                  confirmLeave
+                className={`config-overlay__btn ${confirmLeave
                     ? "is-armado"
                     : ""
-                }`}
+                  }`}
               >
                 <i className="fas fa-door-open" />
               </button>
@@ -2956,21 +3113,20 @@ ${teoria}`;
                     reiniciarTarjetas
                   )
                 }
-                className={`config-overlay__btn ${
-                  botonArmado ===
-                  "reiniciar"
+                className={`config-overlay__btn ${botonArmado ===
+                    "reiniciar"
                     ? "is-armado"
                     : ""
-                }`}
+                  }`}
               >
                 <i className="fas fa-rotate-left" />
               </button>
               {botonArmado ===
                 "reiniciar" && (
-                <span className="config-overlay__label">
-                  Reiniciar
-                </span>
-              )}
+                  <span className="config-overlay__label">
+                    Reiniciar
+                  </span>
+                )}
             </div>
           </div>
         </div>
@@ -2984,40 +3140,12 @@ ${teoria}`;
                 setSearchOpen(true)
               }
             />
-            <div className="mi-estudio__home-screen container">
+            <div className="mi-estudio__home-screen">
               <section className="mi-estudio__intro">
                 <div className="mi-estudio__intro-content">
                   <h1 className="mi-estudio__intro-title">
                     Aprende y domina{" "}
-                    <span
-                      className="mi-estudio__intro-highlight mi-estudio__intro-highlight--continuar"
-                      role="button"
-                      title="Continuar con el ultimo tema"
-                      tabIndex={0}
-                      onClick={() => {
-                        if (!ultimoTemaInicio) {
-                          mostrarAvisoContinuarVacio();
-                          return;
-                        }
-                        seleccionarItem({
-                          type: "tema",
-                          curso:
-                            ultimoTemaInicio.curso,
-                          tema:
-                            ultimoTemaInicio.tema,
-                          archivo:
-                            ultimoTemaInicio.archivo
-                        });
-                      }}
-                      onKeyDown={(e) => {
-                        if (
-                          e.key === "Enter" ||
-                          e.key === " "
-                        ) {
-                          e.currentTarget.click();
-                        }
-                      }}
-                    >
+                    <span className="mi-estudio__intro-highlight">
                       cada tema
                     </span>
                   </h1>
@@ -3029,6 +3157,32 @@ ${teoria}`;
                     )}
                     <button
                       type="button"
+                      className="welcome-section__continuar-btn"
+                      onClick={() => {
+                        if (!ultimoTemaInicio) {
+                          mostrarAvisoContinuarVacio();
+                          return;
+                        }
+                        seleccionarItem({
+                          type: "tema",
+                          curso: ultimoTemaInicio.curso,
+                          tema: ultimoTemaInicio.tema,
+                          archivo: ultimoTemaInicio.archivo
+                        });
+                      }}
+                    >
+                      <span className="welcome-section__continuar-label">
+                        Continuar:
+                      </span>
+                      <span className="welcome-section__continuar-tema">
+                        {ultimoTemaInicio
+                          ? ultimoTemaInicio.tema
+                          : "..."}
+                      </span>
+                      <i className="fa-solid fa-arrow-right welcome-section__continuar-arrow" />
+                    </button>
+                    <button
+                      type="button"
                       className="welcome-section__simulacro-panel"
                       onClick={() =>
                         setSimulacroModalOpen(
@@ -3037,6 +3191,9 @@ ${teoria}`;
                       }
                       aria-label="Rendir simulacro"
                     >
+                      <span className="welcome-section__simulacro-icon">
+                        <i className="bi bi-bullseye"></i>
+                      </span>
                       <span className="welcome-section__simulacro-info">
                         <strong>
                           Rendir simulacro
@@ -3064,6 +3221,83 @@ ${teoria}`;
                     `/examen?area=${area}`
                   );
                 }}
+              />
+            </div>
+            {recomendacionesHoyInicio.length > 0 && (
+              <div className="mi-estudio__recomendados">
+                <div className="">
+                  <h3 className="mi-estudio__recomendados-title">
+                    temas recomendados 
+                  </h3>
+                  <div className="mi-estudio__recomendados-grid">
+                    {recomendacionesHoyInicio.map((r) => (
+                      <div
+                        key={`${r.curso}-Turno${r.turno}`}
+                        className="mi-estudio__recomendados-curso"
+                      >
+                        <span className="mi-estudio__recomendados-curso-nombre">
+                          {r.curso}
+                        </span>
+                        <ul className="mi-estudio__recomendados-temas">
+                          {r.temas.map((tema, i) => {
+                            const itemTema = buscarTemaRecomendado(
+                              r.curso,
+                              tema
+                            );
+                            return (
+                              <li key={`${tema}-${i}`}>
+                                {itemTema ? (
+                                  <button
+                                    type="button"
+                                    className="mi-estudio__recomendados-tema-btn"
+                                    onClick={() =>
+                                      seleccionarItem(itemTema)
+                                    }
+                                  >
+                                    {tema}
+                                  </button>
+                                ) : (
+                                  tema
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+            <div className="mi-estudio__unirse">
+              <p className="mi-estudio__unirse-texto">
+                ¿Tu rival te pasó un código?
+              </p>
+              <button
+                type="button"
+                className="duelo-btn duelo-btn--destacado"
+                onClick={() => setDueloInicioAbierto(true)}
+              >
+                <i className="bi bi-people" /> Unirme a una partida
+              </button>
+            </div>
+            <DueloModal
+              open={dueloInicioAbierto}
+              onClose={() => setDueloInicioAbierto(false)}
+              vistaInicial="unirse"
+            />
+            <div className="mi-estudio__below">
+              <WelcomeSection
+                onSelectTema={seleccionarItem}
+                temasCompletadosLista={(() => {
+                  try {
+                    return JSON.parse(
+                      localStorage.getItem("temasCompletados") || "[]"
+                    );
+                  } catch {
+                    return [];
+                  }
+                })()}
               />
             </div>
           </>
@@ -3106,13 +3340,13 @@ ${teoria}`;
                 temasDelCurso[pos + 1];
               return sig
                 ? () =>
-                    abrirTema({
-                      curso:
-                        topicData.curso,
-                      tema: sig.tema,
-                      archivo:
-                        sig.archivo
-                    })
+                  abrirTema({
+                    curso:
+                      topicData.curso,
+                    tema: sig.tema,
+                    archivo:
+                      sig.archivo
+                  })
                 : null;
             })()}
           />
@@ -3137,7 +3371,9 @@ ${teoria}`;
                       wrong={wrongCount}
                       vidas={vidas}
                       estrellas={
-                        estrellasJuegoActuales
+                        (APP_PAGO && tieneLicencia())
+                          ? estrellasJuegoActuales
+                          : undefined
                       }
                       onRendirse={() =>
                         setMostrarModalRendirse(
@@ -3161,6 +3397,17 @@ ${teoria}`;
                           aria-label="Buscar en la teoría"
                         >
                           <div className="teoria-chat__head">
+                            {volverChat && (
+                              <button
+                                type="button"
+                                className="teoria-chat__close"
+                                onClick={volverChat}
+                                aria-label="Volver"
+                                title="Volver"
+                              >
+                                <i className="fa-solid fa-arrow-left" />
+                              </button>
+                            )}
                             <span className="teoria-chat__title">
                               Buscar en la teoría
                             </span>
@@ -3181,18 +3428,45 @@ ${teoria}`;
                           <div className="teoria-chat__body">
                             <TheorySearchBar
                               modoChat
+                              ayudaInicial
+                              animarEntrada
+                              onVolverDisponible={(fn) =>
+                                setVolverChat(() => fn)
+                              }
+                              onPedirExamen={
+                                pedirExamenChatGpt
+                              }
                               placeholder="Escribe lo que buscas..."
                               flatPuntos={
                                 puntosTeoria
                               }
+                              temasDelCurso={
+                                temasDelCursoActual
+                              }
+                              temaActual={
+                                topicData?.tema || ""
+                              }
+                              onCargarTema={
+                                cargarPuntosTema
+                              }
                               onSelect={(sel) => {
+                                setMostrarBarraTeoria(
+                                  false
+                                );
+                                if (
+                                  sel.temaTemporal &&
+                                  sel.temaTemporal.archivo !==
+                                  topicData?.archivo
+                                ) {
+                                  pedirAbrirTema(
+                                    sel.temaTemporal
+                                  );
+                                  return;
+                                }
                                 seleccionarItem({
                                   type: "contenido",
                                   ...sel
                                 });
-                                setMostrarBarraTeoria(
-                                  false
-                                );
                               }}
                             />
                           </div>
@@ -3210,7 +3484,7 @@ ${teoria}`;
                           aria-label="Abrir buscador"
                           title="Abrir buscador"
                         >
-                          <i className="fa-solid fa-magnifying-glass" />
+                          <i className="fa-solid fa-robot" />
                         </button>
                       )}
                     </div>
@@ -3238,13 +3512,12 @@ ${teoria}`;
                                       <input
                                         type="checkbox"
                                         id={`checkbox-${punto.id}`}
-                                        className={`teoria-etiqueta-checkbox${
-                                          textosCompletados.includes(
-                                            punto.id
-                                          )
+                                        className={`teoria-etiqueta-checkbox${textosCompletados.includes(
+                                          punto.id
+                                        )
                                             ? " is-completado"
                                             : ""
-                                        }`}
+                                          }`}
                                         checked={textosSeleccionados.includes(
                                           punto.id
                                         )}
@@ -3265,16 +3538,16 @@ ${teoria}`;
                                                   puntoId
                                                 )
                                                   ? prev.filter(
-                                                      (
-                                                        t
-                                                      ) =>
-                                                        t !==
-                                                        puntoId
-                                                    )
-                                                  : [
-                                                      ...prev,
+                                                    (
+                                                      t
+                                                    ) =>
+                                                      t !==
                                                       puntoId
-                                                    ];
+                                                  )
+                                                  : [
+                                                    ...prev,
+                                                    puntoId
+                                                  ];
                                               const idsTeoriaNormal =
                                                 flatPuntos
                                                   .filter(
@@ -3292,7 +3565,7 @@ ${teoria}`;
                                                   );
                                               if (
                                                 idsTeoriaNormal.length >
-                                                  0 &&
+                                                0 &&
                                                 idsTeoriaNormal.every(
                                                   (
                                                     id
@@ -3352,11 +3625,11 @@ ${teoria}`;
                                           )
                                             ? punto.imagen
                                             : `${import.meta.env.BASE_URL}${String(
-                                                punto.imagen
-                                              ).replace(
-                                                /^\/+/,
-                                                ""
-                                              )}`
+                                              punto.imagen
+                                            ).replace(
+                                              /^\/+/,
+                                              ""
+                                            )}`
                                         }
                                         alt={
                                           punto.texto ||
@@ -3437,7 +3710,7 @@ ${teoria}`;
                                   (i) =>
                                     Math.min(
                                       seccionesAgrupadas.length -
-                                        1,
+                                      1,
                                       i + 1
                                     )
                                 )
@@ -3445,7 +3718,7 @@ ${teoria}`;
                               disabled={
                                 teoriaVistaIndex ===
                                 seccionesAgrupadas.length -
-                                  1
+                                1
                               }
                               title="Siguiente"
                               aria-label="Sección siguiente"
@@ -3457,15 +3730,14 @@ ${teoria}`;
                       )}
                       <div className="teoria-acciones-final">
                         <button
-                          className={`teoria-boton-examen${
-                            examenPreguntas.length >
-                            0
+                          className={`teoria-boton-examen${examenPreguntas.length >
+                              0
                               ? ""
                               : " is-bloqueado"
-                          }`}
+                            }`}
                           onClick={() =>
                             examenPreguntas.length >
-                              0 &&
+                            0 &&
                             elegirModoEstudio(
                               "solo_preguntas"
                             )
@@ -3478,11 +3750,10 @@ ${teoria}`;
                           Examen
                         </button>
                         <button
-                          className={`teoria-boton-examen teoria-boton-completar${
-                            teoriaCompleta
+                          className={`teoria-boton-examen teoria-boton-completar${teoriaCompleta
                               ? ""
                               : " is-bloqueado"
-                          }`}
+                            }`}
                           onClick={
                             intentarCompletarTema
                           }
@@ -3494,6 +3765,7 @@ ${teoria}`;
                         </button>
                       </div>
                       <ExercisesSection
+                        temaDuelo={{ curso: topicData?.curso, tema: topicData?.tema, archivo: topicData?.archivo }}
                         examenPreguntas={(
                           topicData?.examen ||
                           []
@@ -3564,17 +3836,17 @@ ${teoria}`;
                         <QuestionCard
                           key={`${repasoQuizActivo
                             ? "repaso-" +
-                              repasoQuizPos
+                            repasoQuizPos
                             : isLevelMode
                               ? "nivel-" +
-                                nivelIndex
+                              nivelIndex
                               : isFlipQuiz
                                 ? "flip-" +
-                                  cardIndex +
-                                  "-" +
-                                  quizPos
+                                cardIndex +
+                                "-" +
+                                quizPos
                                 : "teoria-" +
-                                  cardIndex
+                                cardIndex
                             }-${attemptKey}`}
                           pregunta={
                             preguntaActual
@@ -3595,98 +3867,84 @@ ${teoria}`;
                 )}
               {stage === "question" &&
                 !modoExamenTema && (
-                  <div className="mi-estudio__nav">
-                    <button
-                      onClick={
-                        retrocederCard
-                      }
-                      disabled={
-                        isLevelMode
-                          ? nivelIndex ===
-                            0
-                          : isFlipQuiz
-                            ? quizPos === 0
-                            : cardIndex ===
-                              0
-                      }
-                      className={`mi-estudio__nav-btn ${
-                        (
-                          isLevelMode
-                            ? nivelIndex ===
-                              0
-                            : isFlipQuiz
-                              ? quizPos ===
-                                0
-                              : cardIndex ===
-                                0
-                        )
-                          ? ""
-                          : "is-active"
-                      }`}
-                      title="Anterior"
-                    >
-                      <i className="fas fa-caret-left" />
-                    </button>
-                    <div className="mi-estudio__nav-right">
-                      {(() => {
-                        const esUltimo =
-                          repasoQuizActivo
-                            ? repasoQuizPos ===
+                  <div className="mi-estudio__nav mi-estudio__nav--entrega">
+                    <div className="mi-estudio__nav-grupo">
+                      <button
+                        type="button"
+                        onClick={retrocederCard}
+                        disabled={esPrimeraPregunta}
+                        className={`mi-estudio__nav-btn mi-estudio__nav-btn--texto ${esPrimeraPregunta ? "" : "is-active"
+                          }`}
+                        title="Anterior"
+                      >
+                        <i className="fas fa-arrow-left" />
+                        Ant.
+                      </button>
+                      <div className="mi-estudio__nav-right">
+                        {(() => {
+                          const esUltimo =
+                            repasoQuizActivo
+                              ? repasoQuizPos ===
                               repasoQuizBatch.length -
-                                1
-                            : isLevelMode
-                              ? nivelIndex ===
+                              1
+                              : isLevelMode
+                                ? nivelIndex ===
                                 examenPreguntas.length -
-                                  1
-                              : isFlipQuiz
-                                ? quizPos ===
+                                1
+                                : isFlipQuiz
+                                  ? quizPos ===
                                   quizBatch.length -
-                                    1
-                                : cardIndex ===
+                                  1
+                                  : cardIndex ===
                                   flatPuntos.length -
-                                    1;
-                        const bloqueado =
-                          !canAdvance;
-                        return (
-                          <>
-                            <button
-                              onClick={() => {
-                                if (
+                                  1;
+                          const bloqueado =
+                            !canAdvance;
+                          return (
+                            <>
+                              <button
+                                onClick={() => {
+                                  if (
+                                    bloqueado
+                                  ) {
+                                    mostrarHintBloqueo();
+                                    return;
+                                  }
+                                  avanzarCard();
+                                }}
+                                aria-disabled={
                                   bloqueado
-                                ) {
-                                  mostrarHintBloqueo();
-                                  return;
                                 }
-                                avanzarCard();
-                              }}
-                              aria-disabled={
-                                bloqueado
-                              }
-                              className={`mi-estudio__nav-btn ${
-                                bloqueado
-                                  ? ""
-                                  : "is-active"
-                              }`}
-                              title="Siguiente"
-                            >
-                              {esUltimo &&
-                              canAdvance ? (
-                                <i className="fas fa-flag-checkered" />
-                              ) : (
-                                <i className="fas fa-caret-right" />
-                              )}
-                            </button>
-                            {!canAdvance &&
-                              !esUltimo &&
-                              hintBloqueoVisible && (
-                                <span className="aviso-bloqueo aviso-bloqueo--wrap">
-                                  ¡Supera la pregunta para avanzar!
-                                </span>
-                              )}
-                          </>
-                        );
-                      })()}
+                                className={`mi-estudio__nav-btn mi-estudio__nav-btn--texto ${bloqueado ? "" : "is-active"}`}
+                                title="Siguiente"
+                              >
+                                Sig.
+                                {esUltimo &&
+                                  canAdvance ? (
+                                  <i className="fas fa-flag-checkered" />
+                                ) : (
+                                  <i className="fas fa-arrow-right" />
+                                )}
+                              </button>
+                              {!canAdvance &&
+                                !esUltimo &&
+                                hintBloqueoVisible && (
+                                  <span className="aviso-bloqueo aviso-bloqueo--wrap">
+                                    ¡Supera la pregunta para avanzar!
+                                  </span>
+                                )}
+                            </>
+                          );
+                        })()}
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      className="mi-estudio__entregar-btn"
+                      onClick={pedirAbandonarPregunta}
+                    >
+                      Entregar
+                    </button>
                   </div>
                 )}
               {stage === "question" &&

@@ -7,11 +7,14 @@ import {
   calcularResultados,
 } from "../../lib/simulacroExamen";
 import { AREAS_UNMSM } from "../../data/distribucionExamenUNMSM";
+import { guardarSimulacro } from "../../lib/historialSimulacros";
 import PreguntaSimulacro from "./PreguntaSimulacro";
 import ResultadosExamenPage from "./ResultadosExamenPage";
 import AbandonarSimulacroModal from "../../components/AbandonarSimulacroModal";
+import { useBotonAtras } from "../../lib/botonAtras";
 import { RelojRegresivo } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
+import TutorialModal from "../../components/TutorialModal";
 const DURACION_SEGUNDOS = 3 * 60 * 60;
 const STORAGE_KEY = "examen_simulacro_estado";
 const ICONO_CURSO = {
@@ -260,6 +263,9 @@ export default function ExamenPage() {
     useState(DURACION_SEGUNDOS);
   const [modal, setModal] =
     useState(null);
+  // Tutorial del simulacro (el reloj del examen NO se pausa mientras está abierto).
+  const [tutorialAbierto, setTutorialAbierto] =
+    useState(false);
   const [resultados, setResultados] =
     useState(null);
   /*
@@ -499,6 +505,7 @@ export default function ExamenPage() {
         preguntas,
         respuestasRef.current
       );
+    guardarSimulacro(horaFin, area, res);
     setResultados(res);
     setEtapa("resultados");
     setModal(null);
@@ -506,17 +513,66 @@ export default function ExamenPage() {
   }
   /*
    * ============================================================
-   * ABANDONAR EXAMEN
+   * TECLADO
+   * Flechas ← → cambian de curso. Enter abre la confirmación de
+   * entrega; si ya está abierta, Enter entrega el examen.
    * ============================================================
    */
-  function abandonarExamen() {
-    entregarExamen();
-  }
+  const totalCursos = new Set(
+    preguntas.map((p) => p.curso)
+  ).size;
+  useEffect(() => {
+    // Con el tutorial abierto, Enter no debe abrir ni confirmar la entrega.
+    if (etapa !== "en_curso" || tutorialAbierto) return;
+    function onKeyDown(e) {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = document.activeElement;
+      const tag = el?.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        el?.isContentEditable
+      ) {
+        return;
+      }
+      if (e.key === "Enter") {
+        // Sobre un botón enfocado, Enter ya lo activa solo.
+        if (tag === "BUTTON" || tag === "A") return;
+        e.preventDefault();
+        if (modal === "entregar") {
+          entregarExamen();
+        } else {
+          setModal("entregar");
+        }
+        return;
+      }
+      if (modal) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setIndiceCurso((i) => Math.max(0, i - 1));
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setIndiceCurso((i) =>
+          Math.min(totalCursos - 1, i + 1)
+        );
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () =>
+      window.removeEventListener("keydown", onKeyDown);
+  }, [etapa, modal, totalCursos, tutorialAbierto]);
   /*
    * ============================================================
    * CARGANDO
    * ============================================================
    */
+  // Botón "atrás": pregunta antes de salir del simulacro
+  useBotonAtras(() => {
+    if (etapa !== "en_curso") return false;
+    setModal((m) => (m ? null : "entregar"));
+    return true;
+  });
   if (etapa === "cargando") {
     return (
       <div className="examen-page examen-page--cargando">
@@ -888,13 +944,12 @@ export default function ExamenPage() {
         </span>
         <button
           type="button"
-          className="examen-page__abandonar-btn"
-          onClick={() =>
-            setModal("abandonar")
-          }
+          className="tutorial__btn tutorial__btn--suave tutorial__btn--icono"
+          onClick={() => setTutorialAbierto(true)}
+          title="Ver tutorial"
+          aria-label="Ver tutorial del simulacro"
         >
-          Abandonar
-          <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <i className="fa-solid fa-circle-question" />
         </button>
       </div>
       {/* ======================================================
@@ -999,18 +1054,18 @@ export default function ExamenPage() {
           ====================================================== */}
       <AbandonarSimulacroModal
         abierto={modal !== null}
-        modo={
-          modal || "abandonar"
-        }
+        modo="entregar"
         onContinuar={() =>
           setModal(null)
         }
-        onConfirmar={
-          modal === "entregar"
-            ? entregarExamen
-            : abandonarExamen
-        }
+        onConfirmar={entregarExamen}
       />
+      {tutorialAbierto && (
+        <TutorialModal
+          id="simulacro"
+          onCerrar={() => setTutorialAbierto(false)}
+        />
+      )}
     </div>
   );
 }
