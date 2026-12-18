@@ -16,17 +16,20 @@ El manifest se reconstruye desde cero:
 - No se conservan temas que ya no existan en los archivos JSON.
 """
 import json
+import re
 import sys
 from pathlib import Path
 RAIZ_PROYECTO = Path(__file__).resolve().parent
 MANIFEST_PATH = RAIZ_PROYECTO / "src" / "data" / "manifest.json"
 TEMAS_PATH = RAIZ_PROYECTO / "public" / "temas"
+def clave_natural(path):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", str(path))]
 def encontrar_archivos_json(rutas):
     archivos = []
     for ruta in rutas:
         p = Path(ruta)
         if p.is_dir():
-            archivos.extend(sorted(p.rglob("*.json")))
+            archivos.extend(sorted(p.rglob("*.json"), key=clave_natural))
         elif p.is_file():
             archivos.append(p)
         else:

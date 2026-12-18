@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temario · Generador de prompts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Temario</h1>
+    <p class="sub">Elige un tema y copia el paso que necesites.</p>
+
+    <section class="barra">
+      <select id="curso" aria-label="Curso"></select>
+      <select id="semana" aria-label="Semana"></select>
+      <input id="buscar" type="search" placeholder="Buscar tema en todos los cursos…" autocomplete="off">
+    </section>
+
+    <div class="acciones-top">
+      <button id="limpiar" type="button" class="link">Limpiar marcas ✓</button>
+    </div>
+
+    <section id="lista" class="lista"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Orden importante: datos → prompts → lógica -->
+  <script src="data.js"></script>
+  <script src="prompts_teoria.js"></script>
+  <script src="prompts_examen.js"></script>
+  <script src="prompts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
