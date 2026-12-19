@@ -15,7 +15,7 @@ import {
 } from "../../lib/inglesProgreso";
 import TemaExamenView from "./TemaExamenView";
 import ExplanationPanel from "./ExplanationPanel";
-import GlossaryText from "./GlossaryText";
+import GlossaryText from "./Glossarytext";
 import { construirPromptExamen } from "../../lib/promptsRepaso";
 import TopBar from "./TopBar";
 import WelcomeSection from "./WelcomeSection";

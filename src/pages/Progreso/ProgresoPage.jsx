@@ -5,6 +5,7 @@ import { GraficoCursos, GraficoPuntajes } from "../../components/GraficosProgres
 import { calcularEstadisticas, formatearMinutos } from "../../lib/estadisticas";
 import { leerHistorial } from "../../lib/historialSimulacros";
 import { exportarProgreso, leerRespaldo, aplicarRespaldo } from "../../lib/respaldo";
+import { sincronizarAvisosEscritorio } from "../../utils/notificacionesEscritorio";
 import {
   leerRecordatorios,
   guardarRecordatorios,
@@ -38,6 +39,7 @@ export default function ProgresoPage() {
   const cambiarAjustes = (nuevos) => {
     setAjustes(nuevos);
     guardarRecordatorios(nuevos);
+    sincronizarAvisosEscritorio(); // EXE: actualiza los avisos de Windows
   };
 
   const alternarHora = (h) => {
@@ -137,7 +139,7 @@ export default function ProgresoPage() {
 
         <section className="progreso__panel">
           <h2>Recordatorios de repaso</h2>
-          {esApk ? (
+          {(
             <>
               <label className="progreso__interruptor">
                 <input
@@ -163,15 +165,13 @@ export default function ProgresoPage() {
                     ))}
                   </div>
                   <p className="progreso__nota">
-                    Los avisos quedan programados para los próximos 7 días al salir de la app.
+                    {esApk
+                      ? "Los avisos quedan programados para los próximos 7 días al salir de la app."
+                      : "Los avisos llegan a esas horas mientras MarcStudy esté abierta."}
                   </p>
                 </>
               )}
             </>
-          ) : (
-            <p className="progreso__nota">
-              En Windows los avisos llegan a las 8:00, 14:00 y 19:00. La hora se puede elegir en la app de Android.
-            </p>
           )}
         </section>
 

@@ -161,6 +161,11 @@
     gap: var(--space-2);
   }
 
+  &__horas button {
+    min-width: 96px;
+    text-align: center;
+  }
+
   &__horas button,
   &__btn {
     min-height: 44px;
@@ -177,12 +182,20 @@
     }
   }
 
-  &__horas button[aria-pressed="true"],
+  // Bloque de texto (no afecta a los botones de horas).
   &__bloque {
     margin-top: var(--space-5);
     padding: var(--space-4) var(--space-3);
     border-radius: var(--radius-md);
     background: var(--surface-soft);
+  }
+
+  // Hora elegida: mismo tamaño que las demás, solo cambia el color.
+  &__horas button[aria-pressed="true"] {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    box-shadow: 0 3px 0 var(--primary);
+    color: var(--primary);
   }
 
   &__dato {
@@ -311,4 +324,3 @@
   .mal { background: var(--danger); }
   .blanco { background: var(--border-strong); }
 }
-

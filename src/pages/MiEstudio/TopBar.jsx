@@ -452,21 +452,6 @@ export default function TopBar({
                 setMenuMobileOpen(false)
             )
           )}
-          <div className="topbar__drawer-seccion">Ajustes</div>
-          {controlesMedia.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              className="topbar__drawer-item"
-              onClick={() => {
-                c.onClick();
-                setMenuMobileOpen(false);
-              }}
-            >
-              <span className="topbar__drawer-item-label">{c.label}</span>
-              <i className={`${c.icon} topbar__drawer-item-icon`} />
-            </button>
-          ))}
         </SideDrawer>
       </div>
       {tutorialAbierto && idTutorial && (

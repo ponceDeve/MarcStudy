@@ -20,7 +20,7 @@ import {
 } from "../../lib/semantico";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import useEntradaChat from "../../hooks/useEntradaChat";
-import GlossaryText from "./GlossaryText";
+import GlossaryText from "./Glossarytext";
 const MIN_LARGO_QUERY_TEXTO = 2;
 // Detecta si el texto pide examen, ejercicios o ambos.
 function tipoPedidoExamen(texto) {

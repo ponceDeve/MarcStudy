@@ -56,17 +56,17 @@ export default defineConfig(({ mode }) => {
         scope: "/MarcStudy/",
         icons: [
           {
-            src: "/MarcStudy/icon.png",
+            src: "/MarcStudy/imagenes/icono/icon.png",
             sizes: "192x192",
             type: "image/png",
           },
           {
-            src: "/MarcStudy/icon.png",
+            src: "/MarcStudy/imagenes/icono/icon.png",
             sizes: "512x512",
             type: "image/png",
           },
           {
-            src: "/MarcStudy/icon.png",
+            src: "/MarcStudy/imagenes/icono/icon.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",

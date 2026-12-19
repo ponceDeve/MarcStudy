@@ -9,6 +9,7 @@ import { tieneLicencia } from "../lib/licencia";
 import { esAppInstalada } from "../lib/limitesWeb";
 import { buscarActualizacion } from "../lib/version";
 import AjustesMenu from "./AjustesMenu";
+import ApoyoModal from "./ApoyoModal";
 import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
 import TutorialModal from "./TutorialModal";
@@ -80,6 +81,7 @@ export default function AppHeader({
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
   // En el celular, "Ajustes" abre un panel dentro del menú (con flecha para volver).
   const [ajustesMovil, setAjustesMovil] = useState(false);
+  const [apoyoAbierto, setApoyoAbierto] = useState(false);
   const cerrarMenu = () => {
     setMenuMobileOpen(false);
     setAjustesMovil(false);
@@ -388,7 +390,7 @@ export default function AppHeader({
             <img
               src={
                 fotoVisible ||
-                `${import.meta.env.BASE_URL}icon.png`
+                `${import.meta.env.BASE_URL}imagenes/icono/icon.png`
               }
               alt="MarcStudy"
               className={`topbar__brand-logo${fotoVisible
@@ -501,6 +503,17 @@ export default function AppHeader({
                   <i className={`${c.icon} topbar__drawer-item-icon`} />
                 </button>
               ))}
+              <button
+                type="button"
+                className="topbar__drawer-item"
+                onClick={() => {
+                  cerrarMenu();
+                  setApoyoAbierto(true);
+                }}
+              >
+                <span className="topbar__drawer-item-label">Apoya el proyecto</span>
+                <i className="fa-solid fa-heart topbar__drawer-item-icon" />
+              </button>
             </>
           ) : (
             <>
@@ -526,6 +539,7 @@ export default function AppHeader({
           )}
         </SideDrawer>
       </div>
+      <ApoyoModal open={apoyoAbierto} onClose={() => setApoyoAbierto(false)} />
       {/* ======================================================
           MODAL DE PERFIL
           ====================================================== */}

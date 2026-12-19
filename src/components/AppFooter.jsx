@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { ApoyoBoton } from "./ApoyoModal";
 export default function AppFooter() {
   const anio = new Date().getFullYear();
   // Gesto secreto: tocar "MarcStudy" 7 veces seguidas (en menos de
@@ -31,9 +30,6 @@ export default function AppFooter() {
       <p className="app-footer__copyright">
         © {anio} JNP 2005. Todos los derechos reservados.
       </p>
-      <ApoyoBoton className="apoyo-link">
-        <i className="fa-solid fa-heart" /> Apoya el proyecto
-      </ApoyoBoton>
     </footer>
   );
 }

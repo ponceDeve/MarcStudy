@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { iniciarAvisosEscritorio } from "../utils/notificacionesEscritorio";
 import AvisoApp from "./AvisoApp";
 import ActivarLicenciaModal from "./ActivarLicenciaModal";
 import Modal from "./Modal";
@@ -14,7 +15,6 @@ import {
   leerEstado,
   descartarMotivoCierre,
 } from "../lib/licencia";
-import { activarClicsSecretos } from "../lib/descargaOculta";
 
 const MOTIVOS_CIERRE = {
   session_replaced:
@@ -36,7 +36,7 @@ export default function AvisoAppGlobal() {
 
   useEffect(() => {
     iniciarServicioLicencia();
-    return activarClicsSecretos();
+    return iniciarAvisosEscritorio();
   }, []);
 
   function entendido() {

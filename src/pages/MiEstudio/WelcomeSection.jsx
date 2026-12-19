@@ -1,6 +1,5 @@
 import { useMemo, useState, useRef, useEffect, useLayoutEffect } from "react";
 import manifest from "../../data/manifest.json";
-import AvisoDescarga from "../../components/AvisoDescarga";
 
 // Cada categoría es una diapositiva del carrusel: título, íconos y cursos.
 const CATEGORIAS = [
@@ -527,7 +526,6 @@ export default function WelcomeSection({
           </div>
         </div>
 
-        <AvisoDescarga />
 
       </section>
     </div>

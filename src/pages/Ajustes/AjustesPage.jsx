@@ -6,10 +6,12 @@ import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
 import { esAppInstalada } from "../../lib/limitesWeb";
 import { buscarActualizacion } from "../../lib/version";
+import ApoyoModal from "../../components/ApoyoModal";
 
 // Pantalla de Ajustes para el celular. En escritorio se usa el desplegable del encabezado.
 export default function AjustesPage() {
   const navigate = useNavigate();
+  const [apoyoAbierto, setApoyoAbierto] = useState(false);
   const { musicaOn, alternarMusica } = useMusicaFondo();
   const [pantallaCompleta, setPantallaCompleta] = useState(() => !!document.fullscreenElement);
 
@@ -73,7 +75,14 @@ export default function AjustesPage() {
               </button>
             </li>
           )}
+          <li>
+            <button type="button" className="ajustes-page__item" onClick={() => setApoyoAbierto(true)}>
+              <i className="fa-solid fa-heart" aria-hidden="true" />
+              <span>Apoya el proyecto</span>
+            </button>
+          </li>
         </ul>
+        <ApoyoModal open={apoyoAbierto} onClose={() => setApoyoAbierto(false)} />
       </main>
     </>
   );
