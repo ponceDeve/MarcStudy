@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 function redirigirRaizABase() {
@@ -23,10 +24,13 @@ export default defineConfig(({ mode }) => {
   const esApk = mode === "android";
   // "android" (APK) y "exe" (Electron) incluyen las funciones de pago; la web no.
   const esPago = mode === "android" || mode === "exe";
+  // Versión de package.json: la app la manda a la web desde «Buscar actualización».
+  const version = JSON.parse(readFileSync("package.json", "utf8")).version;
   return {
   base: esApk ? "/" : "/MarcStudy/",
   define: {
     __APP_PAGO__: JSON.stringify(esPago),
+    __APP_VERSION__: JSON.stringify(version),
   },
   plugins: [
     redirigirRaizABase(),

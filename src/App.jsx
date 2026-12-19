@@ -8,6 +8,7 @@ const RepasoPage = lazy(() => import("./pages/Repaso/RepasoPage"));
 const ExamenPage = lazy(() => import("./pages/Examen/ExamenPage"));
 const InglesPage = lazy(() => import("./pages/Ingles/InglesPage"));
 const LicenciaPage = lazy(() => import("./pages/Licencia/LicenciaPage"));
+const ActualizarPage = lazy(() => import("./pages/Actualizar/ActualizarPage"));
 // Solo APK y EXE. Aquí se usa __APP_PAGO__ directamente: con APP_PAGO
 // (importado) la web igual generaría el archivo de esta pantalla.
 const HistorialPage = __APP_PAGO__
@@ -47,6 +48,7 @@ export default function App() {
               <Route path="/examen" element={<ExamenPage />} />
               <Route path="/ingles" element={<InglesPage />} />
               <Route path="/licencia" element={<LicenciaPage />} />
+              <Route path="/actualizar" element={<ActualizarPage />} />
               {APP_PAGO && tieneLicencia() && (
                 <Route path="/historial" element={<HistorialPage />} />
               )}

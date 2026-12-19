@@ -4,6 +4,8 @@ import AppHeader from "../../components/AppHeader";
 import { useMusicaFondo } from "../../lib/musicaFondo";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
+import { esAppInstalada } from "../../lib/limitesWeb";
+import { buscarActualizacion } from "../../lib/version";
 
 // Pantalla de Ajustes para el celular. En escritorio se usa el desplegable del encabezado.
 export default function AjustesPage() {
@@ -60,6 +62,14 @@ export default function AjustesPage() {
                   aria-hidden="true"
                 />
                 <span>{musicaOn ? "Silenciar música" : "Activar música"}</span>
+              </button>
+            </li>
+          )}
+          {esAppInstalada() && (
+            <li>
+              <button type="button" className="ajustes-page__item" onClick={buscarActualizacion}>
+                <i className="fa-solid fa-cloud-arrow-down" aria-hidden="true" />
+                <span>Buscar actualización</span>
               </button>
             </li>
           )}
