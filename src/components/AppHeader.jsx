@@ -6,6 +6,8 @@ import { useAutoHideHeader } from "../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../lib/musicaFondo";
 import { APP_PAGO } from "../lib/plataforma";
 import { tieneLicencia } from "../lib/licencia";
+import { esAppInstalada } from "../lib/limitesWeb";
+import { buscarActualizacion } from "../lib/version";
 import AjustesMenu from "./AjustesMenu";
 import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
@@ -147,6 +149,17 @@ export default function AppHeader({
           label: "Ver tutorial",
           icon: "fa-solid fa-circle-question",
           onClick: () => setTutorialAbierto(true),
+        },
+      ]
+      : []),
+    // Solo en el APK y el EXE: abre la web para ver si hay una versión nueva.
+    ...(esAppInstalada()
+      ? [
+        {
+          key: "actualizar",
+          label: "Buscar actualización",
+          icon: "fa-solid fa-cloud-arrow-down",
+          onClick: buscarActualizacion,
         },
       ]
       : []),

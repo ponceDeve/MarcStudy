@@ -5,6 +5,8 @@ import { useAutoHideHeader } from "../../hooks/useAutoHideHeader";
 import { useMusicaFondo } from "../../lib/musicaFondo";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
+import { esAppInstalada } from "../../lib/limitesWeb";
+import { buscarActualizacion } from "../../lib/version";
 import AjustesMenu from "../../components/AjustesMenu";
 import { Cronometro } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
@@ -122,6 +124,17 @@ export default function TopBar({
             onClick: () => setTutorialAbierto(true),
           },
         ]
+      : []),
+    // Solo en el APK y el EXE: abre la web para ver si hay una versión nueva.
+    ...(esAppInstalada()
+      ? [
+        {
+          key: "actualizar",
+          label: "Buscar actualización",
+          icon: "fa-solid fa-cloud-arrow-down",
+          onClick: buscarActualizacion,
+        },
+      ]
       : []),
   ];
   const topbarRef = useRef(null);
