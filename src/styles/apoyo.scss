@@ -65,6 +65,7 @@
 
 // ===========================================================
 // Modal de Yape (ApoyoModal.jsx)
+// Jerarquía: título > explicación > QR > instrucción > cierre.
 // Color de marca de Yape: morado #742284.
 // ===========================================================
 .modal-box:has(.apoyo) {
@@ -73,21 +74,25 @@
 
 .apoyo {
   --yape: #742284;
-  --yape-dark: #5c1a6a;
-  --yape-bg: rgba(116, 34, 132, 0.08);
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   width: 100%;
   max-width: 300px;
   margin: 0 auto;
-  padding: 0;
   box-sizing: border-box;
   font-family: var(--font);
   color: var(--ink);
   text-align: center;
+}
+
+.apoyo__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .apoyo__titulo {
@@ -98,10 +103,24 @@
   line-height: 1.2;
 }
 
+.apoyo__intro {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+// Zona de pago: el QR es lo que más se mira.
+.apoyo__pago {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .apoyo__qr {
   display: block;
-  width: 200px;
-  max-width: 100%;
+  width: min(220px, 100%);
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
@@ -112,65 +131,28 @@
   border-radius: var(--radius-md);
 }
 
-.apoyo__numero {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--space-2);
-  font-size: var(--fs-md);
-}
-
-.apoyo__numero-etiqueta {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--yape);
-  color: #ffffff;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-}
-
-.apoyo__numero-valor {
-  color: var(--ink);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-extrabold);
-  letter-spacing: 0.02em;
-}
-
-.apoyo__copiar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 40px;
-  padding: 8px 18px;
-  border: 1px solid var(--yape);
-  border-radius: 20px;
-  background: var(--yape);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  cursor: pointer;
-  transition: background 0.2s linear, transform 0.15s linear;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--yape-dark);
-    outline: none;
-  }
-
-  &:active {
-    transform: scale(0.97);
-  }
-}
-
-.apoyo__copiar-icono {
-  font-size: var(--fs-sm);
-}
-
-.apoyo__texto {
+.apoyo__instruccion {
   margin: 0;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: var(--fs-sm);
-  line-height: 1.45;
+  font-weight: var(--fw-bold);
+}
+
+.apoyo__cierre {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+// Pantallas bajas (celular en horizontal o ventana pequeña): se achica el QR
+// en vez de cortar el contenido o mostrar scroll.
+@media (max-height: 700px) {
+  .apoyo {
+    gap: var(--space-2);
+  }
+
+  .apoyo__qr {
+    width: min(190px, 100%);
+  }
 }

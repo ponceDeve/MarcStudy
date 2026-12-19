@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import AvisoDescarga from "./AvisoDescarga";
 import QuestionCard from "../pages/MiEstudio/QuestionCard";
 import {
   actualizarProgreso,
@@ -221,6 +222,7 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
             <small>Envió a los {envio(uid === uidCreador ? rivalRes : miRes)}</small>
           </div>
         </div>
+        <AvisoDescarga />
         <button type="button" className="duelo-btn duelo-btn--primary" onClick={onCerrar}>
           Cerrar
         </button>
