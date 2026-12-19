@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-CAEmXn6f.js","assets/dist-BIPmunUn.js"])))=>i.map(i=>d[i]);
+import{$ as e}from"./AppHeader-DEPqQgyb.js";import{r as t}from"./dist-BIPmunUn.js";import{t as n}from"./preload-helper-C5sq6cPW.js";var r=e({App:()=>i}),i=t(`App`,{web:()=>n(()=>import(`./web-CAEmXn6f.js`).then(e=>new e.AppWeb),__vite__mapDeps([0,1]))});export{r as n,i as t};
