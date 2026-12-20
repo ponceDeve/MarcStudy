@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import Modal from "./Modal";
+import "../styles/musica.scss";
 import {
   MAX_PISTAS_GUARDADAS,
   MAX_BYTES_GUARDADAS,
@@ -36,6 +37,9 @@ export default function MusicaModal() {
   const fijas = pistas.filter((p) => !p.propia);
   const guardadasLista = pistas.filter((p) => p.propia && !p.temporal);
   const temporal = pistas.find((p) => p.temporal);
+
+  // El aviso de espacio solo aparece cuando ya está lleno o casi lleno.
+  const casiLleno = cantidad >= MAX_PISTAS_GUARDADAS || bytes >= MAX_BYTES_GUARDADAS * 0.9;
 
   async function alElegirArchivo(e) {
     const file = e.target.files?.[0];
@@ -101,7 +105,22 @@ export default function MusicaModal() {
     }
   }
 
-  const claseBoton = (p) => `duelo-btn${musicaOn && p.id === pistaActiva ? " duelo-btn--primary" : ""}`;
+  const esActiva = (p) => musicaOn && p.id === pistaActiva;
+
+  // Una pista de la lista: nombre a la izquierda y ✓ si es la que suena.
+  const fila = (p) => (
+    <button
+      key={p.id}
+      type="button"
+      className={`musica-pista${esActiva(p) ? " musica-pista--activa" : ""}`}
+      onClick={() => elegirPista(p.id)}
+    >
+      <span className="musica-pista__nombre">
+        {p.temporal ? `${p.nombre} (solo ahora)` : p.nombre}
+      </span>
+      {esActiva(p) && <i className="fa-solid fa-check musica-pista__check" aria-hidden="true" />}
+    </button>
+  );
 
   return (
     <Modal
@@ -113,16 +132,11 @@ export default function MusicaModal() {
     >
       <div className="duelo-modal">
         <h3 className="duelo-titulo">Música de estudio</h3>
-        <p className="duelo-ayuda">Elige una pista. Suena en bucle mientras estudias.</p>
+        <p className="duelo-ayuda">Elige una pista para estudiar</p>
 
         {mensaje && (
-          <div className="duelo-opciones">
-            <p
-              className="duelo-ayuda"
-              style={{ color: mensaje.tipo === "error" ? "var(--danger)" : "var(--success)" }}
-            >
-              {mensaje.texto}
-            </p>
+          <div className="musica-acciones">
+            <p className={`musica-aviso musica-aviso--${mensaje.tipo}`}>{mensaje.texto}</p>
             {mensaje.tipo === "error" && (
               <button type="button" className="duelo-btn duelo-btn--volver" onClick={cerrarMensaje}>
                 Entendido
@@ -131,39 +145,24 @@ export default function MusicaModal() {
           </div>
         )}
 
-        <div className="duelo-opciones">
-          {fijas.map((p) => (
-            <button key={p.id} type="button" className={claseBoton(p)} onClick={() => elegirPista(p.id)}>
-              {p.nombre}
-            </button>
-          ))}
+        <div className="musica-lista">
+          {fijas.map(fila)}
 
           {guardadasLista.map((p) => (
-            <div key={p.id} style={{ display: "flex", gap: "var(--space-2)" }}>
-              <button
-                type="button"
-                className={claseBoton(p)}
-                style={{ flex: 1 }}
-                onClick={() => elegirPista(p.id)}
-              >
-                {p.nombre}
-              </button>
-              <button type="button" className="duelo-btn duelo-btn--volver" onClick={() => borrar(p.id)}>
+            <div key={p.id} className="musica-fila">
+              {fila(p)}
+              <button type="button" className="musica-borrar" onClick={() => borrar(p.id)}>
                 Borrar
               </button>
             </div>
           ))}
 
-          {temporal && (
-            <button type="button" className={claseBoton(temporal)} onClick={() => elegirPista(temporal.id)}>
-              {temporal.nombre} (solo ahora)
-            </button>
-          )}
+          {temporal && fila(temporal)}
         </div>
 
         {pendiente ? (
-          <div className="duelo-opciones">
-            <p className="duelo-ayuda">¿Cómo quieres usar “{pendiente.nombre}”?</p>
+          <div className="musica-acciones">
+            <p className="musica-aviso">¿Cómo quieres usar “{pendiente.nombre}”?</p>
             <button type="button" className="duelo-btn" onClick={usarAhora}>
               Usar solo ahora
             </button>
@@ -173,28 +172,41 @@ export default function MusicaModal() {
               onClick={guardarAhora}
               disabled={ocupado}
             >
-              Guardar en este dispositivo
+              Guardar
             </button>
             <button type="button" className="duelo-btn duelo-btn--volver" onClick={() => setPendiente(null)}>
               Cancelar
             </button>
           </div>
         ) : (
-          <div className="duelo-opciones">
+          <div className="musica-acciones musica-acciones--inicio">
             <button type="button" className="duelo-btn" onClick={() => inputRef.current?.click()}>
+              <i className="fa-solid fa-folder-open" aria-hidden="true" />
               Agregar mi música
             </button>
             {musicaOn && (
-              <button type="button" className="duelo-btn duelo-btn--volver" onClick={alternarMusica}>
+              <button type="button" className="duelo-btn" onClick={alternarMusica}>
+                <i className="fa-solid fa-volume-xmark" aria-hidden="true" />
                 Silenciar
               </button>
             )}
           </div>
         )}
 
-        <p className="duelo-ayuda">
-          Guardadas: {cantidad} de {MAX_PISTAS_GUARDADAS} · {MB(bytes)} MB de {MB(MAX_BYTES_GUARDADAS)} MB
-        </p>
+        {!pendiente && (
+          <div className="musica-acciones">
+            <button type="button" className="duelo-btn duelo-btn--primary" onClick={cerrarListaMusica}>
+              <i className="fa-solid fa-check" aria-hidden="true" />
+              Confirmar música
+            </button>
+          </div>
+        )}
+
+        {casiLleno && !pendiente && (
+          <p className="duelo-ayuda">
+            Guardadas: {cantidad} de {MAX_PISTAS_GUARDADAS} · {MB(bytes)} MB de {MB(MAX_BYTES_GUARDADAS)} MB
+          </p>
+        )}
 
         <input
           ref={inputRef}

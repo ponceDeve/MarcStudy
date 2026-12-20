@@ -1,0 +1,109 @@
+// Modal de música de estudio (MusicaModal.jsx).
+// Usa las variables y componentes ya existentes; solo define la lista de pistas.
+
+.musica-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+// Fila de una pista guardada: la pista ocupa el ancho y a la derecha va "Borrar".
+.musica-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.musica-pista {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+
+  // El hover no aplica a la pista que suena, para que no cambie su verde.
+  &:hover:not(.musica-pista--activa) {
+    background: var(--surface-hover);
+  }
+
+  // Pista que suena: verde oscuro del root (secundario), con ✓ a la derecha.
+  &--activa {
+    border-color: var(--secondary-dark);
+    background: var(--secondary-dark);
+    color: var(--ink-on-primary);
+  }
+
+  &__nombre {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__check {
+    flex: none;
+    color: var(--ink-on-primary);
+  }
+}
+
+// Acción secundaria dentro de una fila (Borrar).
+.musica-borrar {
+  flex: none;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--danger);
+    text-decoration: underline;
+  }
+}
+
+// Botones secundarios (Agregar, Silenciar), centrados y del mismo tamaño.
+.musica-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+// Acciones de la izquierda (Agregar mi música, Silenciar).
+.musica-acciones--inicio {
+  justify-content: flex-start;
+}
+
+// Avisos contextuales: solo aparecen cuando hacen falta.
+.musica-aviso {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+
+  &--error {
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  &--ok {
+    color: var(--success);
+    font-weight: 600;
+  }
+}
