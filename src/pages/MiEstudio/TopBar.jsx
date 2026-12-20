@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useAutoHideHeader } from "../../hooks/useAutoHideHeader";
-import { useMusicaFondo } from "../../lib/musicaFondo";
+import { useMusicaFondo, abrirListaMusica } from "../../lib/musicaFondo";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
 import { esAppInstalada } from "../../lib/limitesWeb";
@@ -69,7 +69,7 @@ export default function TopBar({
   // Los temas de inglés siempre usan el tutorial de inglés, sin importar la etapa.
   const idTutorial = esIngles ? "inglesNivel" : tutorialDeEtapa(stage);
   useAutoHideHeader(menuMobileOpen);
-  const { musicaOn, alternarMusica } = useMusicaFondo();
+  const { musicaOn } = useMusicaFondo();
   const [pantallaCompleta, setPantallaCompleta] = useState(
     () => !!document.fullscreenElement
   );
@@ -105,12 +105,12 @@ export default function TopBar({
       ? [
         {
           key: "musica",
-          label: musicaOn ? "Silenciar música" : "Activar música",
+          label: "Música de fondo",
           atajo: "M",
           icon: musicaOn
             ? "fa-solid fa-volume-high"
             : "fa-solid fa-volume-xmark",
-          onClick: alternarMusica
+          onClick: abrirListaMusica
         }
       ]
       : []),

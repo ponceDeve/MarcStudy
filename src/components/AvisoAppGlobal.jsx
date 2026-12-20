@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { iniciarAvisosEscritorio } from "../utils/notificacionesEscritorio";
 import AvisoApp from "./AvisoApp";
 import ActivarLicenciaModal from "./ActivarLicenciaModal";
+import MusicaModal from "./MusicaModal";
 import Modal from "./Modal";
 import {
   useAvisoApp,
@@ -59,6 +60,7 @@ export default function AvisoAppGlobal() {
         texto={texto || ""}
       />
       <ActivarLicenciaModal open={activacion} onClose={cerrarActivacion} />
+      <MusicaModal />
       <Modal open={!!MOTIVOS_CIERRE[motivoCierre]} onClose={entendido}>
         <div className="duelo-modal">
           <h3 className="duelo-titulo">Sesión cerrada</h3>

@@ -3,13 +3,12 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useAutoHideHeader } from "../hooks/useAutoHideHeader";
-import { useMusicaFondo } from "../lib/musicaFondo";
+import { useMusicaFondo, abrirListaMusica } from "../lib/musicaFondo";
 import { APP_PAGO } from "../lib/plataforma";
 import { tieneLicencia } from "../lib/licencia";
 import { esAppInstalada } from "../lib/limitesWeb";
 import { buscarActualizacion } from "../lib/version";
 import AjustesMenu from "./AjustesMenu";
-import ApoyoModal from "./ApoyoModal";
 import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
 import TutorialModal from "./TutorialModal";
@@ -81,7 +80,6 @@ export default function AppHeader({
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
   // En el celular, "Ajustes" abre un panel dentro del menú (con flecha para volver).
   const [ajustesMovil, setAjustesMovil] = useState(false);
-  const [apoyoAbierto, setApoyoAbierto] = useState(false);
   const cerrarMenu = () => {
     setMenuMobileOpen(false);
     setAjustesMovil(false);
@@ -98,7 +96,7 @@ export default function AppHeader({
     }
   });
   const headerRef = useRef(null);
-  const { musicaOn, alternarMusica } = useMusicaFondo();
+  const { musicaOn } = useMusicaFondo();
   const [pantallaCompleta, setPantallaCompleta] = useState(
     () => !!document.fullscreenElement
   );
@@ -134,12 +132,12 @@ export default function AppHeader({
       ? [
         {
           key: "musica",
-          label: musicaOn ? "Silenciar música" : "Activar música",
+          label: "Música de fondo",
           atajo: "M",
           icon: musicaOn
             ? "fa-solid fa-volume-high"
             : "fa-solid fa-volume-xmark",
-          onClick: alternarMusica
+          onClick: abrirListaMusica
         }
       ]
       : []),
@@ -503,17 +501,6 @@ export default function AppHeader({
                   <i className={`${c.icon} topbar__drawer-item-icon`} />
                 </button>
               ))}
-              <button
-                type="button"
-                className="topbar__drawer-item"
-                onClick={() => {
-                  cerrarMenu();
-                  setApoyoAbierto(true);
-                }}
-              >
-                <span className="topbar__drawer-item-label">Apoya el proyecto</span>
-                <i className="fa-solid fa-heart topbar__drawer-item-icon" />
-              </button>
             </>
           ) : (
             <>
@@ -539,7 +526,6 @@ export default function AppHeader({
           )}
         </SideDrawer>
       </div>
-      <ApoyoModal open={apoyoAbierto} onClose={() => setApoyoAbierto(false)} />
       {/* ======================================================
           MODAL DE PERFIL
           ====================================================== */}

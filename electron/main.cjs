@@ -8,7 +8,7 @@ const { iniciarRecordatorios } = require("./recordatorios.cjs");
 
 const BASE = "/MarcStudy/";
 const DIST = path.resolve(__dirname, "..", "dist");
-const ICONO = path.join(DIST, "icon.png");
+const ICONO = path.join(DIST, "imagenes", "icono", "icon.png");
 const CLAVE_POMODORO = "mi_estudio_pomodoro_compartido";
 const INICIO_OCULTO = process.argv.includes("--oculto");
 
