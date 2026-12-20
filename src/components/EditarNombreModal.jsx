@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { comprimirFotoUsuario } from "../utils/imagen";
@@ -13,8 +12,9 @@ import {
   tieneLicencia,
   suscribir,
   leerEstado,
+  puedeComprarConCulqi,
 } from "../lib/licencia";
-import { EXIGIR_LICENCIA } from "../lib/configTienda";
+import { MOSTRAR_LOGIN } from "../lib/configTienda";
 import BotonGoogle from "./BotonGoogle";
 
 export default function EditarNombreModal({
@@ -217,20 +217,22 @@ export default function EditarNombreModal({
             />
 
             {/* ACCIONES DE CUENTA Y LICENCIA (ocultas mientras todo está abierto) */}
-            {EXIGIR_LICENCIA && (
+            {MOSTRAR_LOGIN && (
               <div className="editar-nombre-apoyo">
                 <div>
                   <BotonGoogle />
                 </div>
 
                 <div>
-                  <Link
-                    className="apoyo-link"
-                    to="/licencia"
-                    onClick={onCancelar}
-                  >
-                    <i className="fa-solid fa-lock-open" /> Comprar licencia
-                  </Link>
+                  {puedeComprarConCulqi() && (
+                    <Link
+                      className="apoyo-link"
+                      to="/licencia"
+                      onClick={onCancelar}
+                    >
+                      <i className="fa-solid fa-lock-open" /> Comprar licencia
+                    </Link>
+                  )}
                 </div>
               </div>
             )}

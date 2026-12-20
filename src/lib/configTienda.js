@@ -7,6 +7,14 @@
 // Para empezar a cobrar: ponlo en true.
 export const EXIGIR_LICENCIA = false;
 
+// LOGIN DE PRUEBA: muestra el inicio de sesión con Google y arranca el servicio
+// de cuentas, pero NO bloquea funciones. Sirve para probar la compra mientras
+// todo sigue abierto. Con EXIGIR_LICENCIA = true, el login se muestra igual.
+export const LOGIN_ACTIVO = true;
+
+// ¿Se muestran las cuentas (login, compra, licencia)?
+export const MOSTRAR_LOGIN = EXIGIR_LICENCIA || LOGIN_ACTIVO;
+
 // Descarga del APK (celulares Android) y del EXE (computadoras con Windows).
 export const URL_APK = "https://github.com/poncedeve/MarcStudy/releases/latest/download/MarcStudy.apk";
 export const URL_EXE = "https://github.com/poncedeve/MarcStudy/releases/latest/download/MarcStudy.exe";

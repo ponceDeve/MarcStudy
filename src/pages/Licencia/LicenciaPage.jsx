@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
 import SearchModal from "../../components/SearchModal";
 import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
-import { URL_APK, URL_EXE, URL_COMPRA, EXIGIR_LICENCIA } from "../../lib/configTienda";
+import { URL_APK, URL_EXE, URL_COMPRA, EXIGIR_LICENCIA, MOSTRAR_LOGIN } from "../../lib/configTienda";
+import { comprarLicencia, puedeComprarConCulqi } from "../../lib/licencia";
 import { useDescargaOculta } from "../../lib/descargaOculta";
 import { esAppInstalada } from "../../lib/limitesWeb";
 
@@ -40,8 +41,9 @@ export default function LicenciaPage() {
 
   const enApp = esAppInstalada();
   const oculta = useDescargaOculta();
-  // Sin cobro (EXIGIR_LICENCIA = false) la página es solo de descarga: sin precio.
-  const cobrando = EXIGIR_LICENCIA;
+  // Con la compra disponible (login de prueba o cobro) se muestran beneficios y precio.
+  // La compra con Culqi solo existe en el APK. En el EXE y la web la página sigue siendo de descarga.
+  const cobrando = MOSTRAR_LOGIN && puedeComprarConCulqi();
 
   const dispositivo = /Android/i.test(navigator.userAgent)
     ? {
@@ -60,9 +62,6 @@ export default function LicenciaPage() {
   const cerrarConfirmacion = () => {
     setConfirmacion(null);
   };
-
-  // Mientras la descarga esté oculta (clics secretos de Inicio), esta página no se muestra.
-  if (oculta) return <Navigate to="/" replace />;
 
   return (
     <>
@@ -165,14 +164,17 @@ export default function LicenciaPage() {
 
         {/* ACCIONES */}
         <section className="licencia__cta">
-          {(URL_COMPRA || (!enApp && dispositivo)) && (
+          {(cobrando || (!enApp && dispositivo && !oculta)) && (
             <div className="licencia__botones">
 
-              {URL_COMPRA && (
+              {cobrando && (
                 <button
                   type="button"
                   className="licencia__btn licencia__btn--primary"
-                  onClick={() => setConfirmacion("compra")}
+                  onClick={async () => {
+                    const r = await comprarLicencia();
+                    if (!r.ok) window.alert("No se pudo abrir la compra. Inténtalo de nuevo.");
+                  }}
                 >
                   <i
                     className="fa-solid fa-lock-open"
@@ -182,7 +184,7 @@ export default function LicenciaPage() {
                 </button>
               )}
 
-              {!enApp && dispositivo && (
+              {!enApp && dispositivo && !oculta && (
                 <button
                   type="button"
                   className="licencia__btn licencia__btn--secundario"

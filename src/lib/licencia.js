@@ -14,6 +14,7 @@
 import {
   URL_SERVIDOR,
   EXIGIR_LICENCIA,
+  MOSTRAR_LOGIN,
   PERMITIR_LICENCIA_ANTIGUA,
 } from "./configTienda";
 
@@ -683,8 +684,8 @@ async function comprobarSiToca(forzar = false) {
 }
 
 export function iniciarServicioLicencia() {
-  // Con todo abierto no hay cuentas ni comprobaciones: no se llama al servidor.
-  if (!EXIGIR_LICENCIA) return;
+  // Con todo abierto y sin login de prueba no hay cuentas: no se llama al servidor.
+  if (!MOSTRAR_LOGIN) return;
   if (servicioIniciado) return;
 
   servicioIniciado = true;
@@ -726,4 +727,51 @@ export function iniciarServicioLicencia() {
       if (document.visibilityState === "visible") comprobarSiToca();
     });
   }
+}
+// Compra con Culqi: el servidor crea la compra para la sesión actual y devuelve
+// la página de pago (checkout_url). La abrimos en el navegador del sistema.
+// La compra con Culqi es solo para el APK. En el EXE (Microsoft Store) la compra
+// será con la tienda, y en la web no se vende.
+export function puedeComprarConCulqi() {
+  return esAndroidNativo();
+}
+
+export async function comprarLicencia() {
+  if (!puedeComprarConCulqi()) return { ok: false, motivo: "solo_apk" };
+
+  const nativo = !esElectron() && !!globalThis.Capacitor?.isNativePlatform?.();
+  // En la web, el navegador bloquea las ventanas que se abren después de esperar
+  // al servidor. Por eso se abre una ventana vacía primero y luego se le pone la URL.
+  const ventana = !esElectron() && !nativo ? window.open("", "_blank") : null;
+
+  const r = await conSesion("/purchase/create", {
+    metodo: "POST",
+    cuerpo: { provider: "culqi" },
+  });
+
+  if (!r.ok) {
+    ventana?.close();
+    return { ok: false, motivo: r.error === "sin_sesion" ? "no_sesion" : r.error };
+  }
+
+  const url = r.datos?.checkout_url;
+  if (!url) {
+    ventana?.close();
+    return { ok: false, motivo: "sin_url" };
+  }
+
+  try {
+    if (nativo) {
+      const { Browser } = await import("@capacitor/browser");
+      await Browser.open({ url });
+    } else if (ventana) {
+      ventana.location.href = url;
+    } else {
+      window.open(url, "_blank");
+    }
+  } catch {
+    return { ok: false, motivo: "no_abre" };
+  }
+
+  return { ok: true };
 }

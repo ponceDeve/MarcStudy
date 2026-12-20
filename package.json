@@ -1,8 +1,9 @@
+
 {
   "name": "study-app",
   "private": true,
   "version": "1.0.0",
-  "description": "MarcStudy · Pomodoro",
+  "description": "MarcStudy - Pomodoro",
   "author": "Junior",
   "type": "module",
   "main": "electron/main.cjs",
@@ -17,6 +18,7 @@
     "deploy": "node deploy.mjs",
     "electron": "electron .",
     "exe": "python actualizar_manifest.py && vite build --mode exe && node copiar_404.mjs && electron-builder --win portable",
+    "exe:setup": "python actualizar_manifest.py && vite build --mode exe && node copiar_404.mjs && electron-builder --win nsis",
     "appx": "python actualizar_manifest.py && vite build --mode exe && node copiar_404.mjs && electron-builder --win appx"
   },
   "dependencies": {
@@ -58,7 +60,7 @@
   "build": {
     "appId": "com.junior.estudio",
     "productName": "MarcStudy",
-    "artifactName": "MarcStudy.${ext}",
+    "artifactName": "MarcStudy-${version}-${arch}.${ext}",
     "directories": {
       "output": "release"
     },
@@ -71,8 +73,14 @@
       "icon": "public/imagenes/icono/icon.png",
       "target": [
         "portable",
-        "appx"
+        "appx",
+        "nsis"
       ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
     },
     "appx": {
       "identityName": "juniorponce.MarcStudy",

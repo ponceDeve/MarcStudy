@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Link } from "react-router-dom";
 import Modal from "./Modal";
 import BotonGoogle from "./BotonGoogle";
 import {
   activarLicencia,
+  comprarLicencia,
+  puedeComprarConCulqi,
   cerrarSesion,
   cancelarInicioNativo,
   limpiarError,
   suscribir,
   leerEstado,
 } from "../lib/licencia";
-import { URL_COMPRA } from "../lib/configTienda";
 
 const MENSAJES = {
+  no_sesion: "Inicia sesión con Google para comprar.",
+  sin_url: "No se pudo preparar el pago. Inténtalo de nuevo.",
+  no_abre: "No se pudo abrir la página de pago.",
   invalid_key: "No encontramos esa clave. Revisa que esté completa.",
   membership_inactive: "Esa licencia ya no está activa.",
   key_already_claimed: "Esa clave ya está vinculada a otra cuenta.",
@@ -67,6 +70,14 @@ export default function ActivarLicenciaModal({ open, onClose }) {
     setOcupado(true);
     setError("");
     const resultado = await activarLicencia(limpia);
+    setOcupado(false);
+    if (!resultado.ok) setError(MENSAJES[resultado.motivo] || MENSAJES.error);
+  }
+
+  async function comprar() {
+    setOcupado(true);
+    setError("");
+    const resultado = await comprarLicencia();
     setOcupado(false);
     if (!resultado.ok) setError(MENSAJES[resultado.motivo] || MENSAJES.error);
   }
@@ -180,10 +191,10 @@ export default function ActivarLicenciaModal({ open, onClose }) {
           <button type="button" className="duelo-btn duelo-btn--primary" onClick={vincular}>
             Vincular clave
           </button>
-          {URL_COMPRA && (
-            <Link className="duelo-btn" to="/licencia" onClick={cerrar}>
+          {puedeComprarConCulqi() && (
+            <button type="button" className="duelo-btn" onClick={comprar}>
               Comprar licencia
-            </Link>
+            </button>
           )}
           <button type="button" className="duelo-btn" onClick={salir}>
             Cerrar sesión

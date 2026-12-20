@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import ApoyoModal from "./ApoyoModal";
+import { APP_PAGO } from "../lib/plataforma";
 
 // Ajustes: abre el mismo panel lateral que el menú (topbar__drawer), para que
 // se vea igual en la barra de escritorio y en la de celular.
@@ -76,17 +77,20 @@ export default function AjustesMenu({ controles }) {
                   <i className={`${c.icon} topbar__drawer-item-icon`} />
                 </button>
               ))}
-              <button
-                type="button"
-                className="topbar__drawer-item"
-                onClick={() => {
-                  cerrar();
-                  setApoyoAbierto(true);
-                }}
-              >
-                <span className="topbar__drawer-item-label">Apoya el proyecto</span>
-                <i className="fa-solid fa-heart topbar__drawer-item-icon" />
-              </button>
+              {/* Donación con Yape solo en la web. En Microsoft Store y Google Play no se permite. */}
+              {!APP_PAGO && (
+                <button
+                  type="button"
+                  className="topbar__drawer-item"
+                  onClick={() => {
+                    cerrar();
+                    setApoyoAbierto(true);
+                  }}
+                >
+                  <span className="topbar__drawer-item-label">Apoya el proyecto</span>
+                  <i className="fa-solid fa-heart topbar__drawer-item-icon" />
+                </button>
+              )}
             </div>
           </div>
         </>,
