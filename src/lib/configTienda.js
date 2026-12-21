@@ -1,11 +1,10 @@
 // Datos de la tienda y de la licencia.
 
-// SIN COBRO (por ahora): con false, el APK y el EXE traen todas las funciones
-// gratis, sin cuenta ni licencia, y la web sigue con su versión limitada. No se
-// muestra nada de inicio de sesión ni de compra, y el botón de descargar queda
-// oculto hasta completar los clics secretos de Inicio (ver lib/descargaOculta.js).
-// Para empezar a cobrar: ponlo en true.
-export const EXIGIR_LICENCIA = false;
+// COBRO ACTIVO: con true, las funciones de la app (APK y EXE) requieren una
+// licencia activada con la cuenta de Google. La web sigue con su versión limitada.
+// Con false, el APK y el EXE traen todas las funciones gratis, sin cuenta ni licencia.
+// El botón de ver beneficios se muestra siempre.
+export const EXIGIR_LICENCIA = true;
 
 // LOGIN DE PRUEBA: muestra el inicio de sesión con Google y arranca el servicio
 // de cuentas, pero NO bloquea funciones. Sirve para probar la compra mientras

@@ -1,23 +1,22 @@
 import { Link } from "react-router-dom";
 import { esAppInstalada, opcionDescarga } from "../lib/limitesWeb";
 import { EXIGIR_LICENCIA } from "../lib/configTienda";
-import { useDescargaOculta } from "../lib/descargaOculta";
 
-// Invitación a instalar la app. Solo sale en la web, desde Android o Windows
-// (los enlaces están en lib/limitesWeb.js).
+// Invitación a instalar la app y ver sus beneficios. Sale siempre en la web
+// (los enlaces de descarga están en lib/limitesWeb.js; la página /licencia
+// explica qué hacer si el dispositivo no es Android ni Windows).
 export default function AvisoDescarga() {
-  const oculta = useDescargaOculta();
   const descarga = opcionDescarga();
-  if (oculta || esAppInstalada() || !descarga) return null;
+  if (esAppInstalada()) return null;
 
   const esAndroid = /Android/i.test(navigator.userAgent);
 
   return (
     <aside className="aviso-descarga" aria-label="Descargar la app">
-      <i className={`bi ${esAndroid ? "bi-android2" : "bi-windows"} aviso-descarga__icono`} aria-hidden="true" />
+      <i className={`bi ${descarga ? (esAndroid ? "bi-android2" : "bi-windows") : "bi-phone"} aviso-descarga__icono`} aria-hidden="true" />
       <div className="aviso-descarga__info">
         <p className="aviso-descarga__titulo">
-          MarcStudy para {esAndroid ? "tu celular" : "tu computadora"}
+          {descarga ? `MarcStudy para ${esAndroid ? "tu celular" : "tu computadora"}` : "MarcStudy App"}
         </p>
         <p className="aviso-descarga__texto">
           {EXIGIR_LICENCIA
@@ -27,7 +26,7 @@ export default function AvisoDescarga() {
       </div>
       <Link className="aviso-descarga__boton" to="/licencia">
         <i className="bi bi-download" aria-hidden="true" />
-        {EXIGIR_LICENCIA ? "Ver licencia" : "Descargar"}
+        Ver beneficios
       </Link>
     </aside>
   );
