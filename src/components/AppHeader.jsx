@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
@@ -13,6 +14,7 @@ import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
 import TutorialModal from "./TutorialModal";
 import { tutorialDeSeccion } from "../data/tutoriales";
+
 function SideDrawer({ title, isOpen, onClose, onBack, children }) {
   return createPortal(
     <>
@@ -23,8 +25,7 @@ function SideDrawer({ title, isOpen, onClose, onBack, children }) {
         />
       )}
       <div
-        className={`offcanvas offcanvas-end topbar__drawer ${isOpen ? "show" : ""
-          }`}
+        className={`offcanvas offcanvas-end topbar__drawer ${isOpen ? "show" : ""}`}
         tabIndex="-1"
         aria-hidden={!isOpen}
       >
@@ -62,11 +63,10 @@ function SideDrawer({ title, isOpen, onClose, onBack, children }) {
     document.body
   );
 }
+
 export default function AppHeader({
   onAbrirBuscador,
   section = "inicio",
-  // Si es true, en pantallas angostas se muestran los botones del header
-  // directamente en vez del menú hamburguesa (útil cuando hay uno solo).
   sinHamburguesa = false,
 }) {
   const [nombreUsuario, setNombreUsuario] = useLocalStorage(
@@ -78,15 +78,17 @@ export default function AppHeader({
     null
   );
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
-  // En el celular, "Ajustes" abre un panel dentro del menú (con flecha para volver).
   const [ajustesMovil, setAjustesMovil] = useState(false);
+
   const cerrarMenu = () => {
     setMenuMobileOpen(false);
     setAjustesMovil(false);
   };
+
   const [tutorialAbierto, setTutorialAbierto] = useState(false);
   const [tutorialPerfilAbierto, setTutorialPerfilAbierto] = useState(false);
   const idTutorial = tutorialDeSeccion(section);
+
   const [editarPerfilAbierto, setEditarPerfilAbierto] = useState(() => {
     if (nombreUsuario) return false;
     try {
@@ -95,18 +97,23 @@ export default function AppHeader({
       return true;
     }
   });
+
   const headerRef = useRef(null);
   const { musicaOn } = useMusicaFondo();
+
   const [pantallaCompleta, setPantallaCompleta] = useState(
     () => !!document.fullscreenElement
   );
+
   useEffect(() => {
     const onCambio = () =>
       setPantallaCompleta(!!document.fullscreenElement);
+
     document.addEventListener("fullscreenchange", onCambio);
     return () =>
       document.removeEventListener("fullscreenchange", onCambio);
   }, []);
+
   function alternarPantallaCompleta() {
     if (!document.fullscreenElement) {
       document.documentElement
@@ -116,8 +123,7 @@ export default function AppHeader({
       document.exitFullscreen();
     }
   }
-  // Controles visibles (no dependen solo de atajos de teclado). El
-  // atajo se muestra en el texto para que el usuario sepa qué tecla usar.
+
   const controlesMedia = [
     {
       key: "pantalla",
@@ -141,7 +147,6 @@ export default function AppHeader({
         }
       ]
       : []),
-    // El tutorial de la sección actual vive en Ajustes (solo si la sección tiene uno).
     ...(idTutorial
       ? [
         {
@@ -152,7 +157,6 @@ export default function AppHeader({
         },
       ]
       : []),
-    // Solo en el APK y el EXE: abre la web para ver si hay una versión nueva.
     ...(esAppInstalada()
       ? [
         {
@@ -164,36 +168,41 @@ export default function AppHeader({
       ]
       : []),
   ];
+
   const location = useLocation();
   useAutoHideHeader(menuMobileOpen);
+
   // ============================================================
   // ALTURA DEL HEADER
   // ============================================================
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
+
     const setHeaderVar = () => {
       document.documentElement.style.setProperty(
         "--app-header-h",
         `${el.offsetHeight}px`
       );
     };
+
     setHeaderVar();
+
     const ro = new ResizeObserver(setHeaderVar);
     ro.observe(el);
+
     return () => ro.disconnect();
   }, []);
+
   // ============================================================
   // SECCIONES
   // ============================================================
   const esResultados = section === "resultados";
-  // En la web un avatar guardado no se muestra (resolverFoto devuelve null).
   const fotoVisible = resolverFoto(fotoUsuario);
+
   // ============================================================
   // BOTONES DEL HEADER
   // ============================================================
-  // Los mismos botones en todas las secciones. La sección actual se marca
-  // con is-active (ver esActivo). En el examen solo queda Inicio (sinHamburguesa).
   const botones = sinHamburguesa
     ? [
       {
@@ -256,20 +265,23 @@ export default function AppHeader({
         ]
         : []),
     ];
-  // El botón de tutorial ya no va aquí: está dentro de Ajustes (ver controlesMedia).
+
   // ============================================================
   // RUTA ACTIVA
   // ============================================================
   const esActivo = (b) => {
     if (!b.to) return false;
+
     if (b.to === "/" || b.to === "/?inicio=1") {
       return location.pathname === "/";
     }
+
     return (
       location.pathname === b.to ||
       location.pathname.startsWith(`${b.to}/`)
     );
   };
+
   // ============================================================
   // BOTÓN NORMAL DEL TOPBAR
   // ============================================================
@@ -282,14 +294,15 @@ export default function AppHeader({
         </span>
       </>
     );
-    const activeClass = esActivo(b)
-      ? " is-active"
-      : "";
+
+    const activeClass = esActivo(b) ? " is-active" : "";
+
     const handleClick = () => {
       if (b.onClick) {
         b.onClick();
       }
     };
+
     if (b.to) {
       return (
         <Link
@@ -303,6 +316,7 @@ export default function AppHeader({
         </Link>
       );
     }
+
     return (
       <button
         key={b.title || b.label}
@@ -315,32 +329,32 @@ export default function AppHeader({
       </button>
     );
   };
+
   // ============================================================
   // FILA NORMAL DEL MENÚ LATERAL
   // ============================================================
   const renderFila = (
     b,
-    closeFn = () => { }
+    closeFn = () => {}
   ) => {
     const content = (
       <>
         <span className="topbar__drawer-item-label">
           {b.fullLabel || b.label}
         </span>
-        <i
-          className={`${b.icon} topbar__drawer-item-icon`}
-        />
+        <i className={`${b.icon} topbar__drawer-item-icon`} />
       </>
     );
-    const activeClass = esActivo(b)
-      ? " is-active"
-      : "";
+
+    const activeClass = esActivo(b) ? " is-active" : "";
+
     const handleClick = () => {
       if (b.onClick) {
         b.onClick();
       }
       closeFn();
     };
+
     if (b.to) {
       return (
         <Link
@@ -354,6 +368,7 @@ export default function AppHeader({
         </Link>
       );
     }
+
     return (
       <button
         key={b.title || b.label}
@@ -366,6 +381,7 @@ export default function AppHeader({
       </button>
     );
   };
+
   // ============================================================
   // HEADER
   // ============================================================
@@ -376,26 +392,25 @@ export default function AppHeader({
         ref={headerRef}
       >
         <div className="topbar__inner">
-          {/* ==================================================
-              LOGO + NOMBRE DEL USUARIO
-              ================================================== */}
+          {/* LOGO + NOMBRE DEL USUARIO */}
           <button
             type="button"
             className="topbar__brand btn__inicio"
             onClick={() => setEditarPerfilAbierto(true)}
             title="Editar perfil"
           >
-            <img
-              src={
-                fotoVisible ||
-                `${import.meta.env.BASE_URL}imagenes/icono/icon.png`
-              }
-              alt="MarcStudy"
-              className={`topbar__brand-logo${fotoVisible
-                  ? " topbar__brand-logo--foto"
-                  : ""
-                }`}
-            />
+            <span className="topbar__brand-avatar">
+              {fotoVisible ? (
+                <img
+                  src={fotoVisible}
+                  alt="Avatar"
+                  className="topbar__brand-logo topbar__brand-logo--foto"
+                />
+              ) : (
+                <i className="fa-solid fa-user topbar__brand-icon" aria-hidden="true" />
+              )}
+            </span>
+
             <span
               className="topbar__brand-name"
               title={nombreUsuario || "MarcStudy"}
@@ -403,9 +418,8 @@ export default function AppHeader({
               {nombreUsuario || "MarcStudy"}
             </span>
           </button>
-          {/* ==================================================
-              BUSCADOR
-              ================================================== */}
+
+          {/* BUSCADOR */}
           {onAbrirBuscador && (
             <button
               type="button"
@@ -419,50 +433,27 @@ export default function AppHeader({
               </span>
             </button>
           )}
-          {/* ==================================================
-              CONTROLES
-              ================================================== */}
+
+          {/* CONTROLES */}
           <div className="topbar__controls">
             <div className="topbar__nav">
               {botones
-                .filter(
-                  (b) => b.label !== "Buscar"
-                )
+                .filter((b) => b.label !== "Buscar")
                 .map((b) =>
-                  renderBoton(
-                    b,
-                    "topbar__nav-btn"
-                  )
+                  renderBoton(b, "topbar__nav-btn")
                 )}
-              {/* Buscador visible como botón del header.
-                  Se mantiene separado del search-bar existente. */}
+
               {esResultados &&
                 onAbrirBuscador &&
                 renderBoton(
-                  botones.find(
-                    (b) => b.label === "Buscar"
-                  ),
+                  botones.find((b) => b.label === "Buscar"),
                   "topbar__nav-btn topbar__nav-btn--resultados-buscar"
                 )}
             </div>
+
             <AjustesMenu controles={controlesMedia} />
-            {/* Botones sueltos anteriores (ahora van dentro de AjustesMenu):
-            {controlesMedia.map((c) => (
-              <button
-                key={c.key}
-                type="button"
-                className="topbar__control-btn topbar__control-btn--media"
-                onClick={c.onClick}
-                title={c.atajo ? `${c.label} (tecla ${c.atajo})` : c.label}
-                aria-label={c.atajo ? `${c.label} (tecla ${c.atajo})` : c.label}
-              >
-                <i className={c.icon} />
-              </button>
-            ))}
-            */}
-            {/* =================================================
-                MENÚ HAMBURGUESA
-                ================================================= */}
+
+            {/* MENÚ HAMBURGUESA */}
             <button
               type="button"
               onClick={() => {
@@ -476,9 +467,8 @@ export default function AppHeader({
             </button>
           </div>
         </div>
-        {/* ====================================================
-            MENÚ LATERAL
-            ==================================================== */}
+
+        {/* MENÚ LATERAL */}
         <SideDrawer
           title={ajustesMovil ? "Ajustes" : "Menú"}
           isOpen={menuMobileOpen}
@@ -506,14 +496,11 @@ export default function AppHeader({
             <>
               {botones
                 .filter((b) => {
-                  // En resultados el drawer debe contener:
-                  // Inicio, Pomodoro, Repaso y Buscador.
                   if (esResultados) return true;
-                  // En las demás secciones se conserva
-                  // exactamente el comportamiento anterior.
                   return b.label !== "Buscar";
                 })
                 .map((b) => renderFila(b, cerrarMenu))}
+
               <button
                 type="button"
                 className="topbar__drawer-item topbar__drawer-ajustes"
@@ -526,9 +513,8 @@ export default function AppHeader({
           )}
         </SideDrawer>
       </div>
-      {/* ======================================================
-          MODAL DE PERFIL
-          ====================================================== */}
+
+      {/* MODAL DE PERFIL */}
       {createPortal(
         <EditarNombreModal
           open={editarPerfilAbierto}
@@ -553,12 +539,14 @@ export default function AppHeader({
         />,
         document.body
       )}
+
       {tutorialPerfilAbierto && (
         <TutorialModal
           id="perfil"
           onCerrar={() => setTutorialPerfilAbierto(false)}
         />
       )}
+
       {tutorialAbierto && idTutorial && (
         <TutorialModal
           id={idTutorial}

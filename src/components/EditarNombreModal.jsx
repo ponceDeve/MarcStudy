@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { comprimirFotoUsuario } from "../utils/imagen";
@@ -29,6 +30,8 @@ export default function EditarNombreModal({
   const [nombre, setNombre] = useState(nombreActual);
   const [foto, setFoto] = useState(fotoActual);
   const [verAvatares, setVerAvatares] = useState(false);
+  const [nombreModificado, setNombreModificado] = useState(false);
+
   const inputFotoRef = useRef(null);
   const cardRef = useRef(null);
   const inputNombreRef = useRef(null);
@@ -40,6 +43,7 @@ export default function EditarNombreModal({
       setNombre(nombreActual);
       setFoto(fotoActual);
       setVerAvatares(false);
+      setNombreModificado(false);
     }
   }, [open, nombreActual, fotoActual]);
 
@@ -61,13 +65,17 @@ export default function EditarNombreModal({
       else onCancelar();
       return;
     }
+
     if (e.key !== "Tab") return;
+
     const lista = [
       ...cardRef.current.querySelectorAll("button:not(:disabled), input, a[href]"),
     ].filter((el) => el.offsetParent !== null);
+
     const primero = lista[0];
     const ultimo = lista[lista.length - 1];
     const activo = document.activeElement;
+
     if (e.shiftKey && (activo === primero || activo === cardRef.current)) {
       e.preventDefault();
       ultimo?.focus();
@@ -78,13 +86,18 @@ export default function EditarNombreModal({
   }
 
   const conAvatares = APP_PAGO && tieneLicencia();
+
   const elegirImagen = () =>
     conAvatares ? setVerAvatares((v) => !v) : inputFotoRef.current?.click();
+
   const sinNombre = !nombre.trim();
+  const mostrarError = nombreModificado && sinNombre;
 
   function guardar() {
     const limpio = nombre.trim();
+
     if (!limpio) return;
+
     onGuardar(limpio, foto);
   }
 
@@ -181,6 +194,7 @@ export default function EditarNombreModal({
           <>
             <header className="editar-nombre-cabecera">
               <h2 className="welcome-titulo">Editar nombre</h2>
+
               {onAyuda && (
                 <button
                   type="button"
@@ -205,11 +219,16 @@ export default function EditarNombreModal({
               >
                 <span className="editar-nombre-foto__mask">
                   {fotoVisible ? (
-                    <img src={fotoVisible} alt="Tu foto" className="editar-nombre-foto__img" />
+                    <img
+                      src={fotoVisible}
+                      alt="Tu foto"
+                      className="editar-nombre-foto__img"
+                    />
                   ) : (
                     <i className="fa-solid fa-user" aria-hidden="true" />
                   )}
                 </span>
+
                 <span className="editar-nombre-foto__lapiz">
                   <i className="fa-solid fa-pen" aria-hidden="true" />
                 </span>
@@ -217,10 +236,16 @@ export default function EditarNombreModal({
 
               <div className="editar-nombre-perfil__texto">
                 <span className="editar-nombre-etiqueta">Foto de perfil</span>
+
                 <div className="editar-nombre-perfil__acciones">
-                  <button type="button" className="editar-nombre-enlace" onClick={elegirImagen}>
+                  <button
+                    type="button"
+                    className="editar-nombre-enlace"
+                    onClick={elegirImagen}
+                  >
                     {fotoVisible ? "Cambiar foto" : "Subir foto"}
                   </button>
+
                   {fotoVisible && (
                     <button
                       type="button"
@@ -234,9 +259,13 @@ export default function EditarNombreModal({
               </div>
             </div>
 
-            <label className="editar-nombre-etiqueta" htmlFor="apodo-jugador-marcstudy">
+            <label
+              className="editar-nombre-etiqueta"
+              htmlFor="apodo-jugador-marcstudy"
+            >
               Nombre público
             </label>
+
             <input
               type="text"
               name="apodo-jugador-marcstudy"
@@ -249,7 +278,7 @@ export default function EditarNombreModal({
               data-1p-ignore="true"
               data-form-type="other"
               ref={inputNombreRef}
-              aria-invalid={sinNombre}
+              aria-invalid={mostrarError}
               aria-describedby="editar-nombre-ayudita"
               maxLength={30}
               value={nombre}
@@ -257,11 +286,12 @@ export default function EditarNombreModal({
                 const valor = e.target.value
                   .replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, "")
                   .toUpperCase();
+
                 setNombre(valor);
+                setNombreModificado(true);
               }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
-                  // Evita que el mismo Enter pulse el botón que recibe el foco al cerrar.
                   e.preventDefault();
                   guardar();
                 }
@@ -269,18 +299,24 @@ export default function EditarNombreModal({
               placeholder="TU NOMBRE..."
               className="welcome-input"
             />
+
             <p
               id="editar-nombre-ayudita"
-              className={`editar-nombre-pista${sinNombre ? " is-error" : ""}`}
+              className={`editar-nombre-pista${mostrarError ? " is-error" : ""}`}
               aria-live="polite"
             >
-              <span>{sinNombre ? "Escribe tu nombre para guardar." : "Solo letras."}</span>
+              <span>
+                {mostrarError
+                  ? "Escribe tu nombre para guardar."
+                  : "Solo letras."}
+              </span>
+
               <span>{nombre.length}/30</span>
             </p>
 
             <CuentaGoogle />
 
-            {/* ACCIONES DE CUENTA Y LICENCIA (ocultas mientras todo está abierto) */}
+            {/* ACCIONES DE CUENTA Y LICENCIA */}
             {MOSTRAR_LOGIN && (
               <div className="editar-nombre-apoyo">
                 <div>
