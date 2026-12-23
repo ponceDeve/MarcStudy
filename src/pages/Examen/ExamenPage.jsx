@@ -1,3 +1,5 @@
+import { ICONO_CURSO } from "../../components/Buscador";
+import SelectorBusqueda from "../../components/SelectorBusqueda";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useFooterVisibility } from "../../context/FooterVisibilityContext";
@@ -17,26 +19,6 @@ import RelojOculto from "../../components/RelojOculto";
 import TutorialModal from "../../components/TutorialModal";
 const DURACION_SEGUNDOS = 3 * 60 * 60;
 const STORAGE_KEY = "examen_simulacro_estado";
-const ICONO_CURSO = {
-  RVE: "bi-chat-left-text",
-  RMA: "bi-calculator",
-  ARI: "bi-123",
-  GEM: "bi-bounding-box",
-  ALG: "bi-asterisk",
-  TRI: "bi-triangle",
-  LEN: "bi-fonts",
-  LIT: "bi-book",
-  PSI: "bi-people",
-  CIV: "bi-bank",
-  HPE: "bi-flag",
-  HIS: "bi-globe-americas",
-  GEO: "bi-map",
-  ECO: "bi-currency-dollar",
-  FIL: "bi-lightbulb",
-  FIS: "bi-magnet",
-  QUI: "bi-droplet",
-  BIO: "bi-flower1",
-};
 function leerEstadoGuardado(area) {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -64,177 +46,18 @@ function guardarEstado(estado) {
 function limpiarEstadoGuardado() {
   localStorage.removeItem(STORAGE_KEY);
 }
-function SelectorCurso({
-  cursos,
-  cursoSeleccionado,
-  onSeleccionar,
-}) {
-  const [abierto, setAbierto] = useState(false);
-  const [busqueda, setBusqueda] = useState("");
-  const selectorRef = useRef(null);
-  const cursoActual = cursos.find(
-    (curso) =>
-      String(curso.curso) ===
-      String(cursoSeleccionado)
-  );
-  const cursosFiltrados = [...cursos]
-    .filter((curso) =>
-      curso.cursoNombre
-        .toLowerCase()
-        .includes(busqueda.toLowerCase())
-    )
-    .sort((a, b) => {
-      if (
-        String(a.curso) ===
-        String(cursoSeleccionado)
-      ) {
-        return -1;
-      }
-      if (
-        String(b.curso) ===
-        String(cursoSeleccionado)
-      ) {
-        return 1;
-      }
-      return 0;
-    });
-  useEffect(() => {
-    function manejarClickFuera(event) {
-      if (
-        selectorRef.current &&
-        !selectorRef.current.contains(event.target)
-      ) {
-        cerrar();
-      }
-    }
-    if (abierto) {
-      document.addEventListener(
-        "mousedown",
-        manejarClickFuera
-      );
-    }
-    return () => {
-      document.removeEventListener(
-        "mousedown",
-        manejarClickFuera
-      );
-    };
-  }, [abierto]);
-  function abrir() {
-    setBusqueda("");
-    setAbierto(true);
-  }
-  function cerrar() {
-    setBusqueda("");
-    setAbierto(false);
-  }
-  function seleccionar(curso) {
-    onSeleccionar(curso.curso);
-    cerrar();
-  }
+function SelectorCurso({ cursos, cursoSeleccionado, onSeleccionar }) {
   return (
-    <div
-      ref={selectorRef}
-      className={`selector-busqueda ${abierto ? "is-abierto" : ""
-        }`}
-    >
-      {!abierto ? (
-        <button
-          type="button"
-          className="selector-busqueda__control"
-          onClick={abrir}
-          aria-expanded={false}
-          aria-haspopup="listbox"
-        >
-          <i
-            className={`bi ${ICONO_CURSO[cursoActual?.curso] ||
-              "bi-journal-bookmark"
-              }`}
-          />
-          <span>
-            {cursoActual?.cursoNombre ||
-              "Seleccionar curso"}
-          </span>
-          <i className="fas fa-chevron-down" />
-        </button>
-      ) : (
-        <>
-          <div className="selector-busqueda__busqueda">
-            <i className="fas fa-search" />
-            <input
-              type="text"
-              value={busqueda}
-              onChange={(event) =>
-                setBusqueda(event.target.value)
-              }
-              onKeyDown={(event) => {
-                if (event.key === "Escape") {
-                  cerrar();
-                }
-              }}
-              placeholder="Buscar curso..."
-              autoFocus
-              aria-label="Buscar curso"
-            />
-            {busqueda && (
-              <button
-                type="button"
-                className="selector-busqueda__limpiar"
-                onClick={() => setBusqueda("")}
-                aria-label="Limpiar búsqueda"
-              >
-                <i className="fas fa-times" />
-              </button>
-            )}
-          </div>
-          <div className="selector-busqueda__menu">
-            <div
-              className="selector-busqueda__opciones"
-              role="listbox"
-            >
-              {cursosFiltrados.length > 0 ? (
-                cursosFiltrados.map((curso) => (
-                  <button
-                    type="button"
-                    key={curso.curso}
-                    className={`selector-busqueda__opcion ${String(curso.curso) ===
-                        String(cursoSeleccionado)
-                        ? "is-seleccionado"
-                        : ""
-                      }`}
-                    onClick={() =>
-                      seleccionar(curso)
-                    }
-                    role="option"
-                    aria-selected={
-                      String(curso.curso) ===
-                      String(cursoSeleccionado)
-                    }
-                  >
-                    <i
-                      className={`bi ${ICONO_CURSO[curso.curso] ||
-                        "bi-journal-bookmark"
-                        }`}
-                    />
-                    <span>
-                      {curso.cursoNombre}
-                    </span>
-                    {String(curso.curso) ===
-                      String(cursoSeleccionado) && (
-                        <i className="fas fa-check" />
-                      )}
-                  </button>
-                ))
-              ) : (
-                <div className="selector-busqueda__vacio">
-                  No se encontró ningún curso
-                </div>
-              )}
-            </div>
-          </div>
-        </>
-      )}
-    </div>
+    <SelectorBusqueda
+      opciones={cursos.map((curso) => ({
+        clave: String(curso.curso),
+        valor: curso.curso,
+        nombre: curso.cursoNombre,
+        icono: `bi ${ICONO_CURSO[curso.curso] || "bi-journal-bookmark"}`,
+      }))}
+      seleccionada={String(cursoSeleccionado)}
+      onSeleccionar={onSeleccionar}
+    />
   );
 }
 export default function ExamenPage() {

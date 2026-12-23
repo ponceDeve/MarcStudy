@@ -1,26 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { ICONO_CURSO } from "../../components/Buscador";
+import SelectorBusqueda from "../../components/SelectorBusqueda";
+import { useRef, useState } from "react";
 import LatexText from "../../components/LatexText";
 import PreguntaSimulacro from "./PreguntaSimulacro";
-const ICONO_CURSO = {
-  RVE: "bi-chat-left-text",
-  RMA: "bi-calculator",
-  ARI: "bi-123",
-  GEM: "bi-bounding-box",
-  ALG: "bi-asterisk",
-  TRI: "bi-triangle",
-  LEN: "bi-fonts",
-  LIT: "bi-book",
-  PSI: "bi-people",
-  CIV: "bi-bank",
-  HPE: "bi-flag",
-  HIS: "bi-globe-americas",
-  GEO: "bi-map",
-  ECO: "bi-currency-dollar",
-  FIL: "bi-lightbulb",
-  FIS: "bi-magnet",
-  QUI: "bi-droplet",
-  BIO: "bi-flower1",
-};
 const ICONO_ESTADO = {
   correcta: <i className="fas fa-check-circle" style={{ color: "var(--success)" }} />,
   incorrecta: <i className="fas fa-times-circle" style={{ color: "var(--danger)" }} />,
@@ -228,142 +210,17 @@ function PreguntaResultado({ item, numero, abierta, onToggle }) {
   );
 }
 function SelectorCurso({ grupos, cursoSeleccionado, onSeleccionar }) {
-  const [abierto, setAbierto] = useState(false);
-  const [busqueda, setBusqueda] = useState("");
-  const selectorRef = useRef(null);
-  const grupoActual = grupos.find(
-    (grupo) => grupo.curso === cursoSeleccionado
-  );
-  const gruposFiltrados = grupos
-    .filter((grupo) =>
-      grupo.nombre.toLowerCase().includes(busqueda.toLowerCase())
-    )
-    .sort((a, b) => {
-      if (a.curso === cursoSeleccionado) return -1;
-      if (b.curso === cursoSeleccionado) return 1;
-      return 0;
-    });
-  useEffect(() => {
-    function manejarClickFuera(event) {
-      if (
-        selectorRef.current &&
-        !selectorRef.current.contains(event.target)
-      ) {
-        cerrar();
-      }
-    }
-    if (abierto) {
-      document.addEventListener("mousedown", manejarClickFuera);
-    }
-    return () => {
-      document.removeEventListener("mousedown", manejarClickFuera);
-    };
-  }, [abierto]);
-  function abrir() {
-    setBusqueda("");
-    setAbierto(true);
-  }
-  function cerrar() {
-    setBusqueda("");
-    setAbierto(false);
-  }
-  function seleccionar(grupo) {
-    onSeleccionar(grupo.curso);
-    cerrar();
-  }
   return (
-    <div
-      ref={selectorRef}
-      className={`selector-busqueda ${abierto ? "is-abierto" : ""
-        }`}
-    >
-      {!abierto ? (
-        <button
-          type="button"
-          className="selector-busqueda__control"
-          onClick={abrir}
-          aria-expanded={false}
-          aria-haspopup="listbox"
-        >
-          <i
-            className={`bi ${ICONO_CURSO[grupoActual?.curso] ||
-              "bi-journal-bookmark"
-              }`}
-          />
-          <span>
-            {grupoActual?.nombre || "Seleccionar curso"}
-          </span>
-          <i className="fas fa-chevron-down" />
-        </button>
-      ) : (
-        <>
-          <div className="selector-busqueda__busqueda">
-            <i className="fas fa-search" />
-            <input
-              type="text"
-              value={busqueda}
-              onChange={(event) => setBusqueda(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape") {
-                  cerrar();
-                }
-              }}
-              placeholder="Buscar curso..."
-              autoFocus
-              aria-label="Buscar curso"
-            />
-            {busqueda && (
-              <button
-                type="button"
-                className="selector-busqueda__limpiar"
-                onClick={() => setBusqueda("")}
-                aria-label="Limpiar búsqueda"
-              >
-                <i className="fas fa-times" />
-              </button>
-            )}
-          </div>
-          <div className="selector-busqueda__menu">
-            <div
-              className="selector-busqueda__opciones"
-              role="listbox"
-            >
-              {gruposFiltrados.length > 0 ? (
-                gruposFiltrados.map((grupo) => (
-                  <button
-                    type="button"
-                    key={grupo.curso}
-                    className={`selector-busqueda__opcion ${grupo.curso === cursoSeleccionado
-                      ? "is-seleccionado"
-                      : ""
-                      }`}
-                    onClick={() => seleccionar(grupo)}
-                    role="option"
-                    aria-selected={
-                      grupo.curso === cursoSeleccionado
-                    }
-                  >
-                    <i
-                      className={`bi ${ICONO_CURSO[grupo.curso] ||
-                        "bi-journal-bookmark"
-                        }`}
-                    />
-                    <span>{grupo.nombre}</span>
-                    {grupo.curso === cursoSeleccionado && (
-                      <i className="fas fa-check" />
-                    )}
-                  </button>
-                ))
-              ) : (
-                <div className="selector-busqueda__vacio">
-                  No se encontró ningún curso
-                </div>
-              )}
-            </div>
-          </div>
-        </>
-      )}
-    </div>
+    <SelectorBusqueda
+      opciones={grupos.map((grupo) => ({
+        clave: grupo.curso,
+        valor: grupo.curso,
+        nombre: grupo.nombre,
+        icono: `bi ${ICONO_CURSO[grupo.curso] || "bi-journal-bookmark"}`,
+      }))}
+      seleccionada={cursoSeleccionado}
+      onSeleccionar={onSeleccionar}
+    />
   );
 }
 export default function ResultadosExamenPage({

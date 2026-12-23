@@ -18,6 +18,7 @@ import {
   embeberTexto,
   similitudCoseno,
 } from "../../lib/semantico";
+import { CampoBusqueda, OpcionLista } from "../../components/Buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import useEntradaChat from "../../hooks/useEntradaChat";
 import GlossaryText from "./Glossarytext";
@@ -781,16 +782,17 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
           </p>
         )}
         {q !== "" && temasEncontrados.length > 0 && (
-          <div className="theory-search__sugerencias">
+          <div className="buscador-lista">
             {temasEncontrados.map((t) => (
-              <button
+              <OpcionLista
                 key={t.archivo}
-                type="button"
-                className="theory-search__sugerencia"
+                numero={
+                  temasDelCurso.findIndex((x) => x.archivo === t.archivo) + 1
+                }
                 onClick={() => elegirTemaDelCurso(t)}
               >
                 {t.tema}
-              </button>
+              </OpcionLista>
             ))}
           </div>
         )}
@@ -816,11 +818,12 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
     );
   }
   const inputEl = (
-    <input
+    <CampoBusqueda
       ref={inputRef}
       autoFocus={modoChat}
       autoComplete="off"
-      type="search"
+      aria-label="Buscar"
+      onLimpiar={() => setQuery("")}
       name="buscar-teoria"
       value={query}
       onChange={(e) => setQuery(e.target.value)}
@@ -834,9 +837,6 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
           ? "Escribe el nombre de un tema de este curso"
           : placeholder
       }
-      className={`theory-search__input ${
-        mostrarDropdown ? "has-results" : ""
-      }`}
     />
   );
   /* ============================================================
@@ -1072,7 +1072,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
       <div className="theory-search__wrap">
         {inputEl}
         {mostrarDropdown && (
-          <div className="theory-search__dropdown">
+          <div className="theory-search__dropdown buscador-panel">
             {resultadosVisibles.length > 0 ? (
               renderItems()
             ) : busquedaLista && !buscandoSemantico ? (

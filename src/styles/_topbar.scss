@@ -178,6 +178,7 @@ body.is-header-oculto .topbar-wrapper {
   &__info-box {
     min-width: 0;
     width: auto;
+    max-width: 18rem; // límite del nombre del tema; si no cabe, se desplaza
     flex: 0 1 auto;
     display: flex;
     flex-direction: column;
@@ -214,7 +215,7 @@ body.is-header-oculto .topbar-wrapper {
     width: max-content;
     min-width: 0;
     flex-shrink: 0;
-    font-size: var(--fs-sm);
+    font-size: 13px;
     font-weight: var(--fw-bold);
     color: var(--ink);
     white-space: nowrap;
@@ -896,7 +897,7 @@ body.is-header-oculto .topbar-wrapper {
       }
     }
     &__tema {
-      font-size: 13px;
+      font-size: var(--fs-xs);
       > span {
         padding-right: 28px;
       }
@@ -1434,4 +1435,11 @@ body.is-header-oculto .topbar-wrapper {
   color: inherit;
   font-size: 1.1rem;
   cursor: pointer;
+}
+
+// En pantallas grandes (gana a _responsive-legacy.scss, que lo agrandaba).
+@media (min-width: 1280px) {
+  .topbar__info-box .topbar__tema {
+    font-size: var(--fs-sm);
+  }
 }

@@ -16,6 +16,7 @@ import {
 } from "../lib/licencia";
 import { MOSTRAR_LOGIN } from "../lib/configTienda";
 import BotonGoogle from "./BotonGoogle";
+import CuentaGoogle, { CerrarSesionGoogle } from "./CuentaGoogle";
 
 export default function EditarNombreModal({
   open,
@@ -29,6 +30,8 @@ export default function EditarNombreModal({
   const [foto, setFoto] = useState(fotoActual);
   const [verAvatares, setVerAvatares] = useState(false);
   const inputFotoRef = useRef(null);
+  const cardRef = useRef(null);
+  const inputNombreRef = useRef(null);
 
   useSyncExternalStore(suscribir, leerEstado);
 
@@ -40,7 +43,44 @@ export default function EditarNombreModal({
     }
   }, [open, nombreActual, fotoActual]);
 
+  // Foco al nombre al abrir y de vuelta a donde estaba al cerrar.
+  useEffect(() => {
+    if (!open) return undefined;
+    const anterior = document.activeElement;
+    inputNombreRef.current?.focus();
+    return () => anterior?.focus?.();
+  }, [open]);
+
   if (!open) return null;
+
+  // Escape cierra (o vuelve de los avatares) y Tab no sale de la ventana.
+  function alPulsarTecla(e) {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      if (verAvatares) setVerAvatares(false);
+      else onCancelar();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const lista = [
+      ...cardRef.current.querySelectorAll("button:not(:disabled), input, a[href]"),
+    ].filter((el) => el.offsetParent !== null);
+    const primero = lista[0];
+    const ultimo = lista[lista.length - 1];
+    const activo = document.activeElement;
+    if (e.shiftKey && (activo === primero || activo === cardRef.current)) {
+      e.preventDefault();
+      ultimo?.focus();
+    } else if (!e.shiftKey && activo === ultimo) {
+      e.preventDefault();
+      primero?.focus();
+    }
+  }
+
+  const conAvatares = APP_PAGO && tieneLicencia();
+  const elegirImagen = () =>
+    conAvatares ? setVerAvatares((v) => !v) : inputFotoRef.current?.click();
+  const sinNombre = !nombre.trim();
 
   function guardar() {
     const limpio = nombre.trim();
@@ -66,7 +106,15 @@ export default function EditarNombreModal({
 
   return (
     <div className="welcome-overlay editar-nombre-overlay">
-      <div className="welcome-card editar-nombre-card">
+      <div
+        ref={cardRef}
+        className="welcome-card editar-nombre-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Editar perfil"
+        tabIndex={-1}
+        onKeyDown={alPulsarTecla}
+      >
         <input
           ref={inputFotoRef}
           type="file"
@@ -131,64 +179,64 @@ export default function EditarNombreModal({
           </div>
         ) : (
           <>
-            <button
-              type="button"
-              className="editar-nombre-foto"
-              onClick={() =>
-                (APP_PAGO && tieneLicencia())
-                  ? setVerAvatares((v) => !v)
-                  : inputFotoRef.current?.click()
-              }
-              aria-expanded={
-                (APP_PAGO && tieneLicencia()) ? verAvatares : undefined
-              }
-              title={
-                (APP_PAGO && tieneLicencia())
-                  ? "Elegir foto o avatar"
-                  : "Elegir foto"
-              }
-            >
-              <span className="editar-nombre-foto__mask">
-                {fotoVisible ? (
-                  <img
-                    src={fotoVisible}
-                    alt="Tu foto"
-                    className="editar-nombre-foto__img"
-                  />
-                ) : (
-                  <i className="fa-solid fa-user" />
-                )}
-              </span>
+            <header className="editar-nombre-cabecera">
+              <h2 className="welcome-titulo">Editar nombre</h2>
+              {onAyuda && (
+                <button
+                  type="button"
+                  className="editar-nombre-ayuda"
+                  onClick={onAyuda}
+                  aria-label="Ayuda para editar tu perfil"
+                  title="Ayuda"
+                >
+                  <i className="fa-solid fa-circle-question" aria-hidden="true" />
+                </button>
+              )}
+            </header>
 
-              <span className="editar-nombre-foto__lapiz">
-                <i className="fa-solid fa-plus" />
-              </span>
-            </button>
-
-            {fotoVisible && (
+            <div className="editar-nombre-perfil">
               <button
                 type="button"
-                className="editar-nombre-foto__quitar"
-                onClick={() => setFoto(null)}
+                className="editar-nombre-foto"
+                onClick={elegirImagen}
+                aria-expanded={conAvatares ? verAvatares : undefined}
+                aria-label={conAvatares ? "Elegir foto o avatar" : "Elegir foto"}
+                title={conAvatares ? "Elegir foto o avatar" : "Elegir foto"}
               >
-                Quitar foto
+                <span className="editar-nombre-foto__mask">
+                  {fotoVisible ? (
+                    <img src={fotoVisible} alt="Tu foto" className="editar-nombre-foto__img" />
+                  ) : (
+                    <i className="fa-solid fa-user" aria-hidden="true" />
+                  )}
+                </span>
+                <span className="editar-nombre-foto__lapiz">
+                  <i className="fa-solid fa-pen" aria-hidden="true" />
+                </span>
               </button>
-            )}
 
-            {onAyuda && (
-              <button
-                type="button"
-                className="editar-nombre-ayuda"
-                onClick={onAyuda}
-                aria-label="Ayuda para editar tu perfil"
-                title="Ayuda"
-              >
-                <i className="fa-solid fa-circle-question" />
-              </button>
-            )}
+              <div className="editar-nombre-perfil__texto">
+                <span className="editar-nombre-etiqueta">Foto de perfil</span>
+                <div className="editar-nombre-perfil__acciones">
+                  <button type="button" className="editar-nombre-enlace" onClick={elegirImagen}>
+                    {fotoVisible ? "Cambiar foto" : "Subir foto"}
+                  </button>
+                  {fotoVisible && (
+                    <button
+                      type="button"
+                      className="editar-nombre-foto__quitar"
+                      onClick={() => setFoto(null)}
+                    >
+                      Quitar foto
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
 
-            <h2 className="welcome-titulo">Editar nombre</h2>
-
+            <label className="editar-nombre-etiqueta" htmlFor="apodo-jugador-marcstudy">
+              Nombre público
+            </label>
             <input
               type="text"
               name="apodo-jugador-marcstudy"
@@ -200,7 +248,9 @@ export default function EditarNombreModal({
               data-lpignore="true"
               data-1p-ignore="true"
               data-form-type="other"
-              autoFocus
+              ref={inputNombreRef}
+              aria-invalid={sinNombre}
+              aria-describedby="editar-nombre-ayudita"
               maxLength={30}
               value={nombre}
               onChange={(e) => {
@@ -210,11 +260,25 @@ export default function EditarNombreModal({
                 setNombre(valor);
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter") guardar();
+                if (e.key === "Enter") {
+                  // Evita que el mismo Enter pulse el botón que recibe el foco al cerrar.
+                  e.preventDefault();
+                  guardar();
+                }
               }}
               placeholder="TU NOMBRE..."
               className="welcome-input"
             />
+            <p
+              id="editar-nombre-ayudita"
+              className={`editar-nombre-pista${sinNombre ? " is-error" : ""}`}
+              aria-live="polite"
+            >
+              <span>{sinNombre ? "Escribe tu nombre para guardar." : "Solo letras."}</span>
+              <span>{nombre.length}/30</span>
+            </p>
+
+            <CuentaGoogle />
 
             {/* ACCIONES DE CUENTA Y LICENCIA (ocultas mientras todo está abierto) */}
             {MOSTRAR_LOGIN && (
@@ -240,6 +304,7 @@ export default function EditarNombreModal({
             {/* BOTONES DEL PERFIL */}
             <div className="welcome-nav">
               <button
+                type="button"
                 className="welcome-btn is-back"
                 onClick={onCancelar}
               >
@@ -247,6 +312,7 @@ export default function EditarNombreModal({
               </button>
 
               <button
+                type="button"
                 className="welcome-btn is-next btn-primary"
                 onClick={guardar}
                 disabled={!nombre.trim()}
@@ -254,6 +320,8 @@ export default function EditarNombreModal({
                 Guardar
               </button>
             </div>
+
+            <CerrarSesionGoogle />
           </>
         )}
       </div>

@@ -5,22 +5,47 @@ import { decir } from "../lib/inglesAudio";
 const ESPERA_SEG = 15; // hueco entre leer la teoría y la primera pregunta
 // Mensaje "Correcto" / "Incorrecto" debajo de la pregunta (apagado).
 const MOSTRAR_FEEDBACK = false;
+// Da forma a cada línea de la teoría sin cambiar su texto.
+function LineaTeoria({ linea }) {
+  // "**Título**" solo en la línea: subtítulo.
+  if (/^\s*\*\*[^*]+\*\*:?\s*$/.test(linea)) {
+    return (
+      <h3 className="leccion__subtitulo">
+        <Texto>{linea}</Texto>
+      </h3>
+    );
+  }
+  // "**expresión** = traducción": expresión y significado en dos niveles.
+  const par = linea.match(/^\s*(\*\*[^*]+\*\*)\s*((?:->|[-—–=:→])\s*.+)$/);
+  if (par) {
+    return (
+      <p className="leccion__entrada">
+        <span className="leccion__termino">
+          <Texto>{par[1]}</Texto>
+        </span>{" "}
+        <span className="leccion__significado">
+          <Texto>{par[2]}</Texto>
+        </span>
+      </p>
+    );
+  }
+  return (
+    <p className="leccion__parrafo">
+      <Texto>{linea}</Texto>
+    </p>
+  );
+}
 // Panel de teoría de esta sesión.
 function Teoria({ seccion }) {
   const [verEs, setVerEs] = useState(false);
   const lineas = (seccion.teoria || "").split("\n");
   return (
-    <aside className="arcade-game-container teoria-card-unica ses__teoria-arcade">
-      <div className="arcade-grid" />
-      <div className="teoria-card-unica__inner ses__teoria-cont">
-        {lineas.map((l, i) =>
-          l ? (
-            <p key={i}>
-              <Texto>{l}</Texto>
-            </p>
-          ) : null
-        )}
+    <article className="ses__teoria-arcade">
+      <div className="ses__teoria-cont">
+        {lineas.map((l, i) => (l.trim() ? <LineaTeoria key={i} linea={l} /> : null))}
         {seccion.ejemplos && seccion.ejemplos.length > 0 && (
+          <section className="leccion__ejemplos">
+          <h3 className="leccion__rotulo">Ejemplos</h3>
           <ul className="ses__ejemplos">
             {seccion.ejemplos.map((x, k) => (
               <li key={k}>
@@ -36,12 +61,15 @@ function Teoria({ seccion }) {
                     className="bi bi-volume-up-fill"
                     aria-hidden="true"
                   />
-                </button>{" "}
-                <span lang="en">{x.en}</span>{" "}
-                <small>— {x.es}</small>
+                </button>
+                <div>
+                  <span lang="en">{x.en}</span>
+                  <small>{x.es}</small>
+                </div>
               </li>
             ))}
           </ul>
+          </section>
         )}
         {seccion.texto && (
           <>
@@ -83,7 +111,7 @@ function Teoria({ seccion }) {
             </details>
           ))}
       </div>
-    </aside>
+    </article>
   );
 }
 // Consigna que dice qué hay que escribir.

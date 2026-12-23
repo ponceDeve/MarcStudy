@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import manifest from "../../data/manifest.json";
 import TheorySearchBar from "./TheorySearchBar";
+import { CampoBusqueda, OpcionLista, iconoDeCurso } from "../../components/Buscador";
 import useEntradaChat from "../../hooks/useEntradaChat";
 import { filtrarLiteral, sugerirParecido } from "../../lib/buscarNombres";
 
@@ -248,53 +249,50 @@ export default function BuscadorTemaFlotante({ cargarPuntos, onAbrirTema }) {
                   <span className="theory-search__sugerencia theory-search__sugerencia--secundaria">
                     ¿Quisiste decir?
                   </span>
-                  <button
-                    type="button"
-                    className="theory-search__sugerencia chat-ficha"
-                    onClick={() =>
-                      paso === "curso"
-                        ? elegirCurso(sugerencia)
-                        : elegirTema(sugerencia)
-                    }
-                  >
-                    <i
-                      className={`fa-solid ${
-                        paso === "curso" ? "fa-book" : "fa-file-lines"
-                      } chat-ficha__icono`}
-                      aria-hidden="true"
-                    />
-                    <span>
+                  <div className="buscador-lista">
+                    <OpcionLista
+                      icono={
+                        paso === "curso"
+                          ? iconoDeCurso(sugerencia.nombre)
+                          : "fa-solid fa-file-lines"
+                      }
+                      onClick={() =>
+                        paso === "curso"
+                          ? elegirCurso(sugerencia)
+                          : elegirTema(sugerencia)
+                      }
+                    >
                       {paso === "curso" ? sugerencia.nombre : sugerencia.tema}
-                    </span>
-                  </button>
+                    </OpcionLista>
+                  </div>
                 </div>
               )}
               {listaVisible.length > 0 && (
                 <div
-                  className={`theory-search__sugerencias ${
-                    entrada.entrando && !q
-                      ? "theory-search__sugerencias--entrada"
-                      : ""
+                  className={`buscador-lista ${
+                    entrada.entrando && !q ? "buscador-lista--entrada" : ""
                   }`}
                 >
-                  {listaVisible.map((it, i) => (
-                    <button
+                  {listaVisible.map((it) => (
+                    <OpcionLista
                       key={paso === "curso" ? it.nombre : it.archivo}
-                      type="button"
-                      className="theory-search__sugerencia chat-ficha"
-                      style={{ "--i": Math.min(i, 8) }}
+                      icono={
+                        paso === "curso" ? iconoDeCurso(it.nombre) : undefined
+                      }
+                      numero={
+                        paso === "tema"
+                          ? temasDelCurso.findIndex(
+                              (x) => x.archivo === it.archivo
+                            ) + 1
+                          : undefined
+                      }
+                      flecha={paso === "curso"}
                       onClick={() =>
                         paso === "curso" ? elegirCurso(it) : elegirTema(it)
                       }
                     >
-                      <i
-                        className={`fa-solid ${
-                          paso === "curso" ? "fa-book" : "fa-file-lines"
-                        } chat-ficha__icono`}
-                        aria-hidden="true"
-                      />
-                      <span>{paso === "curso" ? it.nombre : it.tema}</span>
-                    </button>
+                      {paso === "curso" ? it.nombre : it.tema}
+                    </OpcionLista>
                   ))}
                 </div>
               )}
@@ -315,15 +313,15 @@ export default function BuscadorTemaFlotante({ cargarPuntos, onAbrirTema }) {
               )}
             </div>
             <div className="theory-search__pie">
-              <input
-                type="search"
+              <CampoBusqueda
+                aria-label="Buscar"
+                onLimpiar={() => setQuery("")}
                 autoComplete="off"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
                   paso === "curso" ? "Nombre del curso" : "Nombre del tema"
                 }
-                className="theory-search__input"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();

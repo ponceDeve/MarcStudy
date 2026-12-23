@@ -137,6 +137,10 @@ function OpcionMultiple({
     );
   const introQ = lineasQ[0] || "";
   const restoQ = lineasQ.slice(1);
+  // Alternativas muy cortas ("Solo I", "II y III") van en fila.
+  const alternativasCortas = (pregunta.opts || []).every(
+    (opt) => String(opt).length <= 16
+  );
   return (
     <>
       <div className="question-card__q">
@@ -158,7 +162,11 @@ function OpcionMultiple({
           </div>
         )}
       </div>
-      <div className="question-card__options">
+      <div
+        className={`question-card__options ${
+          alternativasCortas ? "question-card__options--completar" : ""
+        }`}
+      >
         {shuffled.map((opt, i) => {
           const isChosen =
             chosenIdx === i;

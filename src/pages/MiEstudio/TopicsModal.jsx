@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { puntajeDeTexto } from "../../lib/buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import TheorySearchBar, { ResaltarCoincidencia } from "./TheorySearchBar";
+import { CampoBusqueda, OpcionLista } from "../../components/Buscador";
 import TutorialModal from "../../components/TutorialModal";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
@@ -620,9 +621,8 @@ export default function TopicsModal({
               />
             ) : (
               <>
-                <input
+                <CampoBusqueda
                   autoComplete="off"
-                  type="search"
                   name="buscar-tema"
                   value={
                     textoInput
@@ -656,43 +656,40 @@ export default function TopicsModal({
                         ? `Temas de ${curso}`
                         : "Buscar tema por nombre..."
                   }
-                  className="home-search-input"
+                  aria-label="Buscar tema"
+                  onLimpiar={() => {
+                    setTextoInput("");
+                    setBusqueda("");
+                    setPagina(0);
+                    setDireccion(null);
+                  }}
                 />
 
-
                 {inputEnfocado && (
-                  <div className="home-search-results">
+                  <div className="buscador-panel">
                     {temasDesplegable.length === 0 && (
-                      <p className="search-empty">
+                      <p className="buscador-vacio">
                         Ningún tema coincide con "{textoInput}".
                       </p>
                     )}
 
                     {temasDesplegable.map(({ item, index }, idx) => (
-                      <button
+                      <OpcionLista
                         key={index}
-                        type="button"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
+                        numero={index + 1}
+                        enfocada={idx === focusedIdx}
+                        seleccionada={item.tema === temaActual}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => {
                           onSelectTema(item);
                           onClose();
                         }}
-                        className={`home-search-result ${
-                          item.tema === temaActual || idx === focusedIdx
-                            ? "is-focused"
-                            : ""
-                        }`}
                       >
-                        <p>
-                          <span className="home-search-result__num">
-                            {index + 1}){" "}
-                          </span>
-                          <ResaltarCoincidencia
-                            texto={item.tema}
-                            query={textoInput}
-                          />
-                        </p>
-                      </button>
+                        <ResaltarCoincidencia
+                          texto={item.tema}
+                          query={textoInput}
+                        />
+                      </OpcionLista>
                     ))}
                   </div>
                 )}

@@ -14,6 +14,7 @@ export function hayCaminoApp() {
 
 // Frase que se agrega al final de los avisos.
 export function fraseInvitacion() {
+  if (!esAppInstalada() && /Android/i.test(navigator.userAgent)) return " Próximamente en Play Store.";
   if (!EXIGIR_LICENCIA) return esAppInstalada() ? "" : " Instala la app para usarlo sin límite.";
   return esAppInstalada()
     ? " Activa tu licencia para usarlo sin límite."

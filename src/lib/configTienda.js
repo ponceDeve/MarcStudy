@@ -4,19 +4,23 @@
 // licencia activada con la cuenta de Google. La web sigue con su versión limitada.
 // Con false, el APK y el EXE traen todas las funciones gratis, sin cuenta ni licencia.
 // El botón de ver beneficios se muestra siempre.
-export const EXIGIR_LICENCIA = true;
+export const EXIGIR_LICENCIA = false;
 
 // LOGIN DE PRUEBA: muestra el inicio de sesión con Google y arranca el servicio
 // de cuentas, pero NO bloquea funciones. Sirve para probar la compra mientras
 // todo sigue abierto. Con EXIGIR_LICENCIA = true, el login se muestra igual.
-export const LOGIN_ACTIVO = true;
+export const LOGIN_ACTIVO = false;
 
 // ¿Se muestran las cuentas (login, compra, licencia)?
 export const MOSTRAR_LOGIN = EXIGIR_LICENCIA || LOGIN_ACTIVO;
 
 // Descarga del APK (celulares Android) y del EXE (computadoras con Windows).
-export const URL_APK = "https://github.com/poncedeve/MarcStudy/releases/latest/download/MarcStudy.apk";
-export const URL_EXE = "https://github.com/poncedeve/MarcStudy/releases/latest/download/MarcStudy.exe";
+// PEGA AQUÍ el enlace de tu app en Microsoft Store (https://apps.microsoft.com/detail/...).
+export const URL_STORE = "";
+
+// En la web ya no se entregan archivos: Windows va a la Store y Android está en "Próximamente".
+export const URL_APK = "";
+export const URL_EXE = URL_STORE;
 
 // Enlace de pago de la licencia. Vacío = no se muestran botones de compra.
 // Se deja vacío hasta integrar la pasarela de pagos (Culqi o Mercado Pago).

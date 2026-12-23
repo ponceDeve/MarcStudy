@@ -21,6 +21,13 @@ let sesionPromesa = null;
 
 // Devuelve el usuario anónimo actual; si no hay, lo crea.
 export function asegurarSesion() {
+  // Con Google iniciado (o ya anónimo) se usa esa sesión.
+  if (auth.currentUser) return Promise.resolve(auth.currentUser);
+  sesionPromesa = null;
+  return crearSesion();
+}
+
+function crearSesion() {
   if (!sesionPromesa) {
     sesionPromesa = new Promise((resolve, reject) => {
       let quitar = null;

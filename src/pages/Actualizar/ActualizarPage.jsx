@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
 import SearchModal from "../../components/SearchModal";
 import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
-import { URL_APK, URL_EXE } from "../../lib/configTienda";
+import { URL_EXE } from "../../lib/configTienda";
 import { useDescargaOculta } from "../../lib/descargaOculta";
 import { VERSION_APP, compararVersiones, esVersionValida } from "../../lib/version";
 
@@ -28,10 +28,9 @@ export default function ActualizarPage() {
   const alDia = !!instalada && !hayNueva;
 
   const esAndroid = /Android/i.test(navigator.userAgent);
-  const dispositivo = esAndroid
-    ? { url: URL_APK, texto: "Descargar para Android", icono: "fa-brands fa-android" }
-    : /Windows/i.test(navigator.userAgent)
-      ? { url: URL_EXE, texto: "Descargar para Windows", icono: "fa-brands fa-windows" }
+  const dispositivo =
+    /Windows/i.test(navigator.userAgent) && URL_EXE
+      ? { url: URL_EXE, texto: "Abrir Microsoft Store", icono: "fa-brands fa-microsoft" }
       : null;
 
   // Quien llega desde la app (trae su versión) puede descargar. Quien entra directo a esta
@@ -78,12 +77,7 @@ export default function ActualizarPage() {
             </div>
           )}
 
-          {puedeDescargar && esAndroid && (
-            <p className="licencia__nota">
-              Si Android no te deja instalarla encima de la anterior, exporta tu progreso,
-              desinstala la anterior e instala la nueva.
-            </p>
-          )}
+          {esAndroid && <p className="licencia__nota">Próximamente en Play Store.</p>}
         </section>
       </main>
 

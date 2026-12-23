@@ -1,0 +1,307 @@
+/* ============================================================
+   Revisión de una pregunta (resultados del examen de tema)
+   Colores, tipografía y espacios salen de _tokens.scss. Las
+   medidas propias del diseño (íconos, ancho de lectura) van en rem.
+   ============================================================ */
+.revision {
+  --tono: var(--ink-faint);
+  --tono-bg: var(--surface-soft);
+  --margen: var(--space-4);
+  --lectura: 36rem;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: left;
+
+  &.is-correcta {
+    --tono: var(--success-dark);
+    --tono-bg: var(--success-bg);
+  }
+
+  &.is-incorrecta {
+    --tono: var(--danger-dark);
+    --tono-bg: var(--danger-bg);
+  }
+
+  &.is-abierta {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* ---------- Encabezado ---------- */
+.revision__cabecera {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto 1rem;
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--margen);
+  color: var(--ink);
+  text-align: left;
+
+  &:hover {
+    background: var(--surface-alt);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.revision__marca {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--tono-bg);
+  color: var(--tono);
+  font-size: var(--fs-sm);
+}
+
+.revision__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.revision__numero {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.revision__estado {
+  color: var(--tono);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.revision__puntos {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  small {
+    color: var(--ink-faint);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+  }
+}
+
+.revision__chevron {
+  justify-self: end;
+  color: var(--ink-faint);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- Enunciado ---------- */
+.revision__cuerpo {
+  padding: var(--space-4) var(--margen) var(--space-4);
+  border-top: 1px solid var(--border);
+
+  > * {
+    max-width: var(--lectura);
+  }
+}
+
+.revision__enunciado,
+.revision__completar {
+  color: var(--ink);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.revision__enunciado + .revision__completar {
+  margin-top: var(--space-3);
+}
+
+.revision__enunciado-resto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.revision__hueco {
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-1);
+  border-bottom: 2px solid var(--secondary);
+  color: var(--secondary-dark);
+}
+
+.revision__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+
+  ul {
+    list-style: none;
+  }
+
+  li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ---------- Alternativas ---------- */
+.revision__alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  list-style: none;
+}
+
+.revision__alt {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-2);
+  padding: var(--space-2) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  line-height: 1.5rem;
+
+  &.is-correcta {
+    background: var(--success-bg);
+    border-color: var(--success);
+
+    .revision__letra {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--ink-on-primary);
+    }
+
+    .revision__etiqueta {
+      color: var(--success-dark);
+    }
+  }
+
+  &.is-incorrecta {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+
+    .revision__letra {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: var(--ink-on-primary);
+    }
+
+    .revision__etiqueta {
+      color: var(--danger-dark);
+    }
+  }
+}
+
+.revision__letra {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.revision__alt-texto {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.revision__etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.revision__veredicto {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.revision__veredicto-correcta {
+  color: var(--success-dark);
+}
+
+.revision__nota {
+  margin-top: var(--space-2);
+  color: var(--ink-faint);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+/* ---------- Explicación ---------- */
+.revision__explicacion {
+  padding: var(--space-3) var(--margen) var(--space-4);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+
+  h3 {
+    margin-bottom: var(--space-2);
+    color: var(--secondary-dark);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+  }
+}
+
+.revision__explicacion-texto {
+  max-width: var(--lectura);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  user-select: text;
+
+  * {
+    user-select: text;
+  }
+}
+
+/* Fórmulas anchas: se desplazan solas, sin ensanchar la tarjeta. */
+.revision .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 34rem) {
+  .revision {
+    --margen: var(--space-3);
+  }
+
+  .revision__alt {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    column-gap: var(--space-2);
+    padding: var(--space-2) var(--space-2);
+  }
+
+  .revision__etiqueta {
+    grid-column: 2;
+  }
+}

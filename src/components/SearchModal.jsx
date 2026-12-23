@@ -9,6 +9,7 @@ import {
 } from "../lib/semantico";
 import EditarNombreModal from "./EditarNombreModal";
 import { construirIndicePalabrasClave } from "../lib/indicePalabrasClave";
+import { CampoBusqueda, OpcionLista, iconoDeCurso } from "./Buscador";
 const CURSOS_ITEMS = manifest.cursos.map(c => ({
   type: "curso",
   nombre: c.nombre
@@ -922,15 +923,6 @@ export default function SearchModal({
     itemsNavegables,
     query
   ]);
-  const inputTieneLista =
-    mostrarListaInicial ||
-    (
-      mostrarResultados &&
-      (
-        grupos.length > 0 ||
-        cursoBusquedaSeleccionado
-      )
-    );
   function renderGrupo(
     g,
     grupoIndex,
@@ -954,12 +946,14 @@ export default function SearchModal({
         className="search-group"
       >
         <div className="search-course-row">
-          <button
-            type="button"
+          <OpcionLista
+            variante="curso"
             data-search-index={cursoIndex}
-            className={`search-result-item is-curso${cursoIndex === focusedIdx ? " is-focused" : ""
-              }${esCursoAbierto ? " is-open" : ""
-              }`}
+            enfocada={cursoIndex === focusedIdx}
+            icono={
+              esCursoAbierto ? "fa-solid fa-arrow-left" : iconoDeCurso(g.curso)
+            }
+            flecha={puedeAbrirCurso && !esCursoAbierto}
             onClick={() => {
               if (mostrarTemas) {
                 ejecutarBusqueda({
@@ -973,31 +967,21 @@ export default function SearchModal({
               }
             }}
           >
-            {esCursoAbierto && (
-              <i className="fa-solid fa-arrow-left search-course-arrow" />
-            )}
-            <span className="curso-title">
-              {g.curso}
-            </span>
-          </button>
+            {g.curso}
+          </OpcionLista>
         </div>
         {mostrarTemas && (
           <div className="search-group__temas is-open">
             {g.temas.map((t, temaIndex) => {
               const index = obtenerIndiceElemento(t);
               return (
-                <button
-                  type="button"
+                <OpcionLista
                   key={`tema-${esBusqueda ? "" : "inicial-"}${t.curso}-${t.tema}-${t.archivo || ""}-${grupoIndex}-${temaIndex}`}
                   data-search-index={index}
+                  enfocada={index === focusedIdx}
+                  numero={numeroDeTemaEnCurso(t, temaIndex)}
                   onClick={() => ejecutarBusqueda(t)}
-                  className={`search-result-item is-tema${index === focusedIdx ? " is-focused" : ""
-                    }`}
                 >
-                  <p className="search-result-item__tema">
-                    <span className="search-topic-number">
-                      {numeroDeTemaEnCurso(t, temaIndex)}){" "}
-                    </span>
                     {esBusqueda ? (
                       <ResaltarCoincidencia
                         texto={t.tema}
@@ -1006,8 +990,7 @@ export default function SearchModal({
                     ) : (
                       t.tema
                     )}
-                  </p>
-                </button>
+                </OpcionLista>
               );
             })}
           </div>
@@ -1028,92 +1011,62 @@ export default function SearchModal({
       <div
         className={`search-box${contenidoExpandido ? " is-expanded" : ""}`}
       >
-        <div
-          className={`search-input-row${inputTieneLista ? " has-query" : ""}`}
-        >
-          <button
-            type="button"
-            className="search-input-lupa-izq"
-            aria-label="Buscar"
-            onMouseDown={e => {
+        <CampoBusqueda
+          ref={inputRef}
+          name="buscar-curso-tema"
+          aria-label="Buscar curso o tema"
+          value={query}
+          onBuscar={confirmarBusqueda}
+          onLimpiar={limpiarBusqueda}
+          onFocus={() => setInputFocused(true)}
+          onBlur={() => {
+            setTimeout(() => {
+              setInputFocused(false);
+            }, 100);
+          }}
+          onChange={e => {
+            setQuery(e.target.value);
+            setFocusedIdx(-1);
+          }}
+          onKeyDown={e => {
+            if (e.key === "Escape") {
               e.preventDefault();
               e.stopPropagation();
-            }}
-            onClick={confirmarBusqueda}
-          >
-            <i className="fa-solid fa-magnifying-glass" />
-          </button>
-          <input
-            autoComplete="off"
-            type="search"
-            name="buscar-curso-tema"
-            ref={inputRef}
-            value={query}
-            onFocus={() => setInputFocused(true)}
-            onBlur={() => {
-              setTimeout(() => {
-                setInputFocused(false);
-              }, 100);
-            }}
-            onChange={e => {
-              setQuery(e.target.value);
-              setFocusedIdx(-1);
-            }}
-            onKeyDown={e => {
-              if (e.key === "Escape") {
-                e.preventDefault();
-                e.stopPropagation();
-                onClose();
+              onClose();
+              return;
+            }
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              e.stopPropagation();
+              moverSeleccion(1);
+              return;
+            }
+            if (e.key === "ArrowUp") {
+              e.preventDefault();
+              e.stopPropagation();
+              moverSeleccion(-1);
+              return;
+            }
+            if (e.key === "Enter") {
+              e.preventDefault();
+              e.stopPropagation();
+              if (
+                focusedIdx >= 0 &&
+                focusedIdx < itemsNavegables.length
+              ) {
+                seleccionarElementoActual();
                 return;
               }
-              if (e.key === "ArrowDown") {
-                e.preventDefault();
-                e.stopPropagation();
-                moverSeleccion(1);
-                return;
+              if (query.trim()) {
+                ejecutarBusquedaActual();
               }
-              if (e.key === "ArrowUp") {
-                e.preventDefault();
-                e.stopPropagation();
-                moverSeleccion(-1);
-                return;
-              }
-              if (e.key === "Enter") {
-                e.preventDefault();
-                e.stopPropagation();
-                if (
-                  focusedIdx >= 0 &&
-                  focusedIdx < itemsNavegables.length
-                ) {
-                  seleccionarElementoActual();
-                  return;
-                }
-                if (query.trim()) {
-                  ejecutarBusquedaActual();
-                }
-              }
-            }}
-            placeholder="Buscar curso o tema..."
-            className="search-input"
-          />
-          {query.trim() !== "" && (
-            <button
-              type="button"
-              className="search-input-clear"
-              aria-label="Limpiar búsqueda"
-              onMouseDown={e => {
-                e.preventDefault();
-                e.stopPropagation();
-              }}
-              onClick={limpiarBusqueda}
-            >
-              <i className="fa-solid fa-xmark" />
-            </button>
-          )}
-        </div>
+            }
+          }}
+          placeholder="Buscar curso o tema..."
+        />
         {mostrarListaInicial &&
           !cursoSeleccionado && (
-            <div className="search-results">
+            <div className="search-results buscador-panel">
               {gruposIniciales.map(
                 (g, grupoIndex) =>
                   renderGrupo(g, grupoIndex, false, false)
@@ -1123,21 +1076,21 @@ export default function SearchModal({
         {mostrarListaInicial &&
           cursoSeleccionado &&
           grupoCursoSeleccionado && (
-            <div className="search-results">
+            <div className="search-results buscador-panel">
               {renderGrupo(grupoCursoSeleccionado, 0, false, true)}
             </div>
           )}
         {mostrarResultados &&
           cursoBusquedaSeleccionado &&
           grupoCursoSeleccionado && (
-            <div className="search-results">
+            <div className="search-results buscador-panel">
               {renderGrupo(grupoCursoSeleccionado, 0, false, true)}
             </div>
           )}
         {mostrarResultados &&
           !cursoBusquedaSeleccionado &&
           grupos.length > 0 && (
-            <div className="search-results">
+            <div className="search-results buscador-panel">
               {grupos.map(
                 (g, grupoIndex) =>
                   renderGrupo(g, grupoIndex, true, true)
@@ -1148,9 +1101,9 @@ export default function SearchModal({
           !cursoBusquedaSeleccionado &&
           grupos.length === 0 &&
           !buscandoSemantica && (
-            <div className="search-results">
+            <div className="search-results buscador-panel">
               <div className="search-group">
-                <div className="search-result-item search-no-results">
+                <div className="buscador-vacio">
                   <p className="search-result-item__tema">
                     Sin resultados para "{queryConfirmada}"
                   </p>
@@ -1162,9 +1115,9 @@ export default function SearchModal({
           !cursoBusquedaSeleccionado &&
           buscandoSemantica &&
           grupos.length === 0 && (
-            <div className="search-results">
+            <div className="search-results buscador-panel">
               <div className="search-group">
-                <div className="search-result-item search-no-results search-loading">
+                <div className="buscador-vacio search-loading">
                   <p className="search-result-item__tema">
                     Buscando...
                   </p>

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
 import SearchModal from "../../components/SearchModal";
 import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
-import { URL_APK, URL_EXE, URL_COMPRA, EXIGIR_LICENCIA, MOSTRAR_LOGIN } from "../../lib/configTienda";
+import { URL_EXE, URL_COMPRA, EXIGIR_LICENCIA, MOSTRAR_LOGIN } from "../../lib/configTienda";
 import { comprarLicencia, puedeComprarConCulqi } from "../../lib/licencia";
 import { useDescargaOculta } from "../../lib/descargaOculta";
 import { esAppInstalada } from "../../lib/limitesWeb";
@@ -45,18 +45,10 @@ export default function LicenciaPage() {
   // La compra con Culqi solo existe en el APK. En el EXE y la web la página sigue siendo de descarga.
   const cobrando = MOSTRAR_LOGIN && puedeComprarConCulqi();
 
-  const dispositivo = /Android/i.test(navigator.userAgent)
-    ? {
-        url: URL_APK,
-        texto: "Descargar para Android",
-        icono: "fa-brands fa-android",
-      }
-    : /Windows/i.test(navigator.userAgent)
-      ? {
-          url: URL_EXE,
-          texto: "Descargar para Windows",
-          icono: "fa-brands fa-windows",
-        }
+  const esAndroid = /Android/i.test(navigator.userAgent);
+  const dispositivo =
+    /Windows/i.test(navigator.userAgent) && URL_EXE
+      ? { url: URL_EXE, texto: "Ver en Microsoft Store", icono: "fa-brands fa-microsoft" }
       : null;
 
   const cerrarConfirmacion = () => {
@@ -201,10 +193,11 @@ export default function LicenciaPage() {
             </div>
           )}
 
-          {!dispositivo && !enApp && (
+          {esAndroid && !enApp && <p className="licencia__nota">Próximamente en Play Store.</p>}
+
+          {!esAndroid && !dispositivo && !enApp && (
             <p className="licencia__nota">
-              Abre esta página desde tu celular Android o tu computadora
-              Windows para descargar la app.
+              Disponible para Windows en Microsoft Store. Próximamente en Play Store.
             </p>
           )}
         </section>
@@ -239,7 +232,7 @@ export default function LicenciaPage() {
             <h2 id="licencia-modal-titulo">
               {confirmacion === "compra"
                 ? "Comprar licencia"
-                : "Descargar MarcStudy"}
+                : "MarcStudy en Microsoft Store"}
             </h2>
 
             <p>
@@ -247,7 +240,7 @@ export default function LicenciaPage() {
                 ? `La licencia cuesta S/ ${PRECIO}. Serás dirigido a la página de compra para adquirirla y acceder a las funciones incluidas.`
                 : cobrando
                   ? "Vas a instalar MarcStudy como una aplicación en tu dispositivo. Ten en cuenta que la descarga no desbloquea funciones adicionales ni beneficios de pago. Tendrás prácticamente la misma experiencia que en la versión web."
-                  : "Vas a instalar MarcStudy como una aplicación en tu dispositivo. Es gratis e incluye funciones que la web no tiene."}
+                  : "Se abrirá Microsoft Store para que instales MarcStudy."}
             </p>
 
             <div className="licencia__modal-botones">
@@ -272,7 +265,7 @@ export default function LicenciaPage() {
               >
                 {confirmacion === "compra"
                   ? "Continuar"
-                  : "Descargar"}
+                  : "Abrir"}
               </a>
             </div>
           </section>

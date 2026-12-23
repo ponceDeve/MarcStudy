@@ -15,11 +15,15 @@ import 'bootstrap-icons/font/bootstrap-icons.min.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.scss'
 import App from './App.jsx'
+import { ConflictoNube } from './components/CuentaGoogle'
+import { iniciarNube } from './lib/nube'
 
 iniciarNotificaciones()
+iniciarNube()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    <ConflictoNube />
   </StrictMode>,
 )

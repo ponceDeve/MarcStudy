@@ -54,7 +54,7 @@ export function opcionDescarga() {
     return URL_APK ? { url: URL_APK, texto: "Descargar para Android" } : null;
   }
   if (/Windows/i.test(ua)) {
-    return URL_EXE ? { url: URL_EXE, texto: "Descargar para Windows" } : null;
+    return URL_EXE ? { url: URL_EXE, texto: "Ver en Microsoft Store" } : null;
   }
   return null;
 }

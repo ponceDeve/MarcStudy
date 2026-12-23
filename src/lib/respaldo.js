@@ -44,6 +44,9 @@ function leerNombreUsuario() {
   }
 }
 
+// Lo que se guarda en la cuenta: lo mismo que viaja en el respaldo.
+export const leerDatosPropios = () => clavesPropias().map((k) => [k, localStorage.getItem(k)]);
+
 // Devuelve "compartido", "descargado" o "cancelado".
 export async function exportarProgreso() {
   const datos = {};

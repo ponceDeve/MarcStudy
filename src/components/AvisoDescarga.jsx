@@ -19,7 +19,9 @@ export default function AvisoDescarga() {
           {descarga ? `MarcStudy para ${esAndroid ? "tu celular" : "tu computadora"}` : "MarcStudy App"}
         </p>
         <p className="aviso-descarga__texto">
-          {EXIGIR_LICENCIA
+          {esAndroid
+            ? "Próximamente en Play Store."
+            : EXIGIR_LICENCIA
             ? "Con licencia: duelos sin límite y música de fondo. El contenido educativo sigue gratis en la web."
             : "Instálala y usa funciones que la web no tiene: duelos sin límite y música de fondo. Es gratis."}
         </p>

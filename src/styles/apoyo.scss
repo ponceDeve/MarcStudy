@@ -1,4 +1,3 @@
-
 // Botones de cuenta y licencia dentro del perfil.
 .editar-nombre-apoyo {
   display: flex;
@@ -43,25 +42,6 @@
     text-decoration: none;
     outline: none;
   }
-}
-
-// Separa Cancelar y Guardar de los botones anteriores.
-.editar-nombre-apoyo + .welcome-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: var(--space-5);
-}
-
-// Cancelar y Guardar: 126 px cada uno.
-.editar-nombre-apoyo + .welcome-nav button {
-  flex: 0 0 126px !important;
-  width: 126px !important;
-  min-width: 126px !important;
-  max-width: 126px !important;
-  box-sizing: border-box;
 }
 
 // ===========================================================
@@ -156,4 +136,9 @@
   .apoyo__qr {
     width: min(190px, 100%);
   }
+}
+
+// Debe quedar por encima de las demás ventanas.
+.welcome-overlay.conflicto-nube {
+  z-index: 5000;
 }

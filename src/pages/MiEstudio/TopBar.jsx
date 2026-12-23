@@ -317,7 +317,7 @@ export default function TopBar({
   };
   return (
     <div className="topbar-wrapper">
-      <div className="topbar" ref={topbarRef}>
+      <div className={`topbar${botonesMenu.length === 0 ? " topbar--sin-menu" : ""}`} ref={topbarRef}>
         <div className="topbar__inner">
           <div
             className={`topbar__content-box${

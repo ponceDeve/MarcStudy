@@ -1,0 +1,264 @@
+/* ============================================================
+   BUSCADORES DE CURSOS Y TEMAS (sistema común)
+   ============================================================ */
+
+/* Campo */
+.buscador-campo,
+.selector-busqueda__control {
+  width: 100%;
+  height: var(--buscador-h);
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+
+.buscador-campo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-2);
+  text-align: left;
+  transition: border-color 0.15s linear, box-shadow 0.15s linear;
+
+  &:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-bg);
+  }
+
+  &:focus-within .buscador-campo__lupa {
+    color: var(--primary);
+  }
+
+  &__lupa,
+  &__limpiar {
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    color: var(--ink-faint);
+    font-size: var(--fs-body);
+  }
+
+  &__limpiar:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 var(--space-2);
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-medium);
+    text-overflow: ellipsis;
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    &::placeholder {
+      color: var(--ink-faint);
+      font-weight: var(--fw-normal);
+      opacity: 1;
+    }
+  }
+}
+
+/* Panel de resultados */
+.buscador-panel {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  max-height: min(22rem, 60dvh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Lista sin panel flotante (dentro de un chat) */
+.buscador-lista {
+  align-self: stretch;
+  flex-shrink: 0;
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  &--entrada {
+    animation: chat-aparecer 0.25s ease 0.6s both;
+  }
+}
+
+/* Fila */
+.buscador-opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+  text-align: left;
+  scroll-margin: var(--space-1);
+  transition: background-color 0.12s linear;
+
+  &__marca {
+    flex: 0 0 1.75rem;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  i.buscador-opcion__marca {
+    color: var(--primary);
+    font-size: var(--fs-sm);
+  }
+
+  &__texto {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__fin {
+    flex: none;
+    font-size: var(--fs-xs);
+    color: var(--ink-faint);
+  }
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  &.is-seleccionado {
+    background: var(--primary-bg);
+    color: var(--primary-dark);
+    font-weight: var(--fw-bold);
+
+    .buscador-opcion__fin {
+      color: var(--secondary);
+    }
+  }
+
+  &.is-focused,
+  &:focus-visible {
+    background: var(--primary-bg);
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+
+  &--curso {
+    font-size: var(--fs-body);
+    font-weight: var(--fw-bold);
+  }
+}
+
+.buscador-vacio {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Buscador global: los resultados ocupan el alto disponible */
+.search-results.buscador-panel {
+  position: static;
+  margin-top: var(--space-1);
+  max-height: calc(100dvh - 200px);
+}
+
+/* Coincidencias dentro de un tema (mapa de temas) */
+.theory-search .buscador-panel .theory-search__item {
+  padding: var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+
+  &.is-focused {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+}
+
+.theory-search .buscador-panel .theory-search__item-texto {
+  font-size: var(--fs-xs);
+}
+
+.theory-search__wrap > .buscador-campo {
+  width: 100%;
+}
+
+/* Selector desplegable */
+.selector-busqueda__control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-weight: var(--fw-medium);
+  text-align: left;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  > i {
+    flex: none;
+    color: var(--primary);
+  }
+
+  > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > .selector-busqueda__flecha {
+    color: var(--ink-faint);
+    font-size: var(--fs-xs);
+  }
+}
+
+@media (max-height: 600px) {
+  .search-results.buscador-panel {
+    max-height: calc(100dvh - 100px);
+  }
+}
