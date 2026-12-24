@@ -1,41 +1,95 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de privacidad · MarcStudy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="privacidad.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidad · MarcStudy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="privacidad.css">
 </head>
 <body>
-<header class="portada">
-<a class="marca" href="../">MarcStudy</a>
-<h1>Política de privacidad</h1>
-<p>Última actualización: 24 de diciembre de 2026. MarcStudy es una aplicación de apoyo para el estudio, desarrollada por Junior Ponce.</p>
-</header>
-<main>
-<section>
-<h2>Datos en tu dispositivo</h2>
-<p>Tu nombre, foto de perfil, ajustes y progreso se guardan en tu dispositivo. Puedes usar la app sin iniciar sesión.</p>
-</section>
-<section>
-<h2>Inicio de sesión con Google (opcional)</h2>
-<p>Si inicias sesión, recibimos tu nombre, correo, foto de la cuenta e identificador, mediante Google y Firebase. Tu progreso se guarda en Firebase (Google) para sincronizarlo entre tus equipos. No recibimos tu contraseña.</p>
-</section>
-<section>
-<h2>Modo duelo</h2>
-<p>Para jugar se crea un identificador en Firebase. Tu nombre, foto, avance y respuestas de la partida se guardan en Firebase y pueden verlos las personas de esa sala.</p>
-</section>
-<section>
-<h2>Uso de los datos</h2>
-<p>Se usan solo para el funcionamiento de la app. No vendemos tus datos ni mostramos publicidad. Los servicios de Google y el alojamiento web (GitHub Pages) pueden registrar datos técnicos, como la dirección IP, según sus propias políticas.</p>
-</section>
-<section>
-<h2>Eliminar tus datos</h2>
-<p>Puedes pedir que se eliminen tu cuenta y tu progreso guardado escribiendo al correo de asistencia que aparece en la pantalla de inicio de sesión de Google. Los datos locales se borran al eliminar los datos de la app o del navegador.</p>
-</section>
-</main>
-<footer><a class="boton" href="../">Volver a MarcStudy</a></footer>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra">
+    <div class="ancho">
+      <a class="marca" href="../">MarcStudy</a>
+      <a href="../">Volver a la aplicación</a>
+    </div>
+  </div>
+
+  <header class="encabezado ancho">
+    <h1>Política de Privacidad</h1>
+    <p class="descripcion">MarcStudy es una aplicación de apoyo para el estudio, desarrollada por Junior Ponce.</p>
+    <p class="fecha">Última actualización: 24 de diciembre de 2026.</p>
+  </header>
+
+  <div class="documento ancho">
+    <details class="indice" open>
+      <summary>Índice</summary>
+      <nav aria-label="Índice del documento">
+        <ul>
+          <li><a href="#datos-en-tu-dispositivo">Datos en tu dispositivo</a></li>
+          <li><a href="#inicio-de-sesion">Inicio de sesión con Google (opcional)</a></li>
+          <li><a href="#modo-duelo">Modo duelo</a></li>
+          <li><a href="#uso-de-los-datos">Uso de los datos</a></li>
+          <li><a href="#eliminar-tus-datos">Eliminar tus datos</a></li>
+        </ul>
+      </nav>
+    </details>
+
+    <main id="contenido">
+      <section id="datos-en-tu-dispositivo" aria-labelledby="t-datos-en-tu-dispositivo">
+        <h2 id="t-datos-en-tu-dispositivo">Datos en tu dispositivo</h2>
+        <p>Tu nombre, foto de perfil, ajustes y progreso se guardan en tu dispositivo. Puedes usar la app sin iniciar sesión.</p>
+      </section>
+      <section id="inicio-de-sesion" aria-labelledby="t-inicio-de-sesion">
+        <h2 id="t-inicio-de-sesion">Inicio de sesión con Google (opcional)</h2>
+        <p>Si inicias sesión, recibimos tu nombre, correo, foto de la cuenta e identificador, mediante Google y Firebase. Tu progreso se guarda en Firebase (Google) para sincronizarlo entre tus equipos. No recibimos tu contraseña.</p>
+      </section>
+      <section id="modo-duelo" aria-labelledby="t-modo-duelo">
+        <h2 id="t-modo-duelo">Modo duelo</h2>
+        <p>Para jugar se crea un identificador en Firebase. Tu nombre, foto, avance y respuestas de la partida se guardan en Firebase y pueden verlos las personas de esa sala.</p>
+      </section>
+      <section id="uso-de-los-datos" aria-labelledby="t-uso-de-los-datos">
+        <h2 id="t-uso-de-los-datos">Uso de los datos</h2>
+        <p>Se usan solo para el funcionamiento de la app. No vendemos tus datos ni mostramos publicidad. Los servicios de Google y el alojamiento web (GitHub Pages) pueden registrar datos técnicos, como la dirección IP, según sus propias políticas.</p>
+      </section>
+      <section id="eliminar-tus-datos" aria-labelledby="t-eliminar-tus-datos">
+        <h2 id="t-eliminar-tus-datos">Eliminar tus datos</h2>
+        <p>Puedes pedir que se eliminen tu cuenta y tu progreso guardado escribiendo al correo de asistencia que aparece en la pantalla de inicio de sesión de Google. Los datos locales se borran al eliminar los datos de la app o del navegador.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const indice = document.querySelector(".indice");
+    const enlaces = [...indice.querySelectorAll("a")];
+    const secciones = enlaces.map((a) => document.querySelector(a.hash));
+    const movil = matchMedia("(max-width: 799px)");
+
+    // En el celular el índice empieza cerrado y se cierra al elegir un apartado.
+    const ajustar = () => (indice.open = !movil.matches);
+    movil.addEventListener("change", ajustar);
+    ajustar();
+    enlaces.forEach((a) => a.addEventListener("click", () => { if (movil.matches) indice.open = false; }));
+
+    // Marca el apartado que se está leyendo.
+    function marcar() {
+      const limite = innerHeight * 0.3;
+      let actual = 0;
+      secciones.forEach((s, i) => { if (s.getBoundingClientRect().top <= limite) actual = i; });
+      // Al final de la página los últimos apartados ya no suben: manda el elegido, o el último.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        const elegido = secciones.findIndex((s) => "#" + s.id === location.hash);
+        if (elegido >= 0 && secciones[elegido].getBoundingClientRect().top >= 0) actual = elegido;
+        else if (scrollY > 0) actual = secciones.length - 1;
+      }
+      enlaces.forEach((a, i) => (i === actual ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+    }
+    addEventListener("scroll", marcar, { passive: true });
+    addEventListener("resize", marcar);
+    addEventListener("hashchange", marcar);
+    marcar();
+  </script>
 </body>
 </html>
