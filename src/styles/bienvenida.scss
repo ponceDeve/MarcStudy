@@ -1,0 +1,74 @@
+// Ventana de bienvenida (primer inicio). Parte de .welcome-overlay y .welcome-card.
+.welcome-overlay.bienvenida {
+  z-index: 3000;
+  align-items: center;
+  min-height: 0;
+  padding: 16px;
+}
+
+.welcome-card.bienvenida__card {
+  max-width: 420px;
+  max-height: 100%;
+  font-family: var(--font);
+  animation: bienvenida-entra 0.3s ease-out both;
+}
+
+.bienvenida__caja {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  text-align: left;
+
+  h3 {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: var(--fw-bold);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+}
+
+.bienvenida__caja--consejo {
+  background: var(--accent-bg);
+}
+
+.bienvenida__boton {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--primary-dark);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--primary-light);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes bienvenida-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-card.bienvenida__card {
+    animation: none;
+  }
+}

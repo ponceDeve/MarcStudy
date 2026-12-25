@@ -23,9 +23,12 @@ export const LIMITES = {
 // Para reservar otra función: agrégala aquí y, en el lugar donde se activa,
 // empieza con:  if (!puedeUsarFuncion("nombre")) return;
 const CON_LICENCIA = EXIGIR_LICENCIA ? " con licencia" : "";
+const DONDE = globalThis.window?.marcstudy?.esPruebaStore
+  ? "en la versión completa"
+  : `en la app${CON_LICENCIA}`;
 const TEXTOS_SOLO_APP = {
-  musica: `La música de fondo solo está disponible en la app${CON_LICENCIA}.`,
-  inglesAudio: `Escuchar la pronunciación de la teoría de inglés solo está disponible en la app${CON_LICENCIA}.`,
+  musica: `La música de fondo solo está disponible ${DONDE}.`,
+  inglesAudio: `Escuchar la pronunciación de la teoría de inglés solo está disponible ${DONDE}.`,
 };
 
 // Funciones que se reservan sin avisar: en la web simplemente no están
@@ -112,7 +115,7 @@ function avisarCambio() {
 export function puedeUsarFuncion(funcion) {
   if (accesoCompleto()) return true;
   textoAviso =
-    TEXTOS_SOLO_APP[funcion] || `Esta función solo está disponible en la app${CON_LICENCIA}.`;
+    TEXTOS_SOLO_APP[funcion] || `Esta función solo está disponible ${DONDE}.`;
   avisarCambio();
   return false;
 }

@@ -15,10 +15,13 @@ const correoCorto = (correo = "") => {
   return dominio ? `${nombre.slice(0, 3)}…@${dominio}` : "";
 };
 
-// Arriba: botón para entrar, o la cuenta conectada (por ahora solo en la web).
+// La cuenta se ofrece en la web y en Windows; en Android todavía no.
+const sinCuenta = () => esAppInstalada() && !window.marcstudy?.loginGoogle;
+
+// Arriba: botón para entrar, o la cuenta conectada.
 export default function CuentaGoogle() {
   const { usuario, error } = useSyncExternalStore(suscribirNube, leerNube);
-  if (esAppInstalada()) return null;
+  if (sinCuenta()) return null;
 
   return (
     <div className="editar-nombre-apoyo">
@@ -50,7 +53,7 @@ export default function CuentaGoogle() {
 // Abajo del todo: enlace discreto para salir.
 export function CerrarSesionGoogle() {
   const { usuario } = useSyncExternalStore(suscribirNube, leerNube);
-  if (!usuario || esAppInstalada()) return null;
+  if (!usuario || sinCuenta()) return null;
 
   return (
     <div className="editar-nombre-apoyo">

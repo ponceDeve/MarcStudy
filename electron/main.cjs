@@ -5,6 +5,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { execFile } = require("node:child_process");
 const { iniciarRecordatorios } = require("./recordatorios.cjs");
+const { entrarConGoogle } = require("./googleLogin.cjs");
 
 const BASE = "/MarcStudy/";
 const DIST = path.resolve(__dirname, "..", "dist");
@@ -168,6 +169,31 @@ ipcMain.handle("id-maquina", async () => {
   return "win-" + crypto.createHash("sha256").update("marcstudy:" + guid).digest("hex").slice(0, 32);
 });
 
+// ───────────── Inicio de sesión con Google (sincronizar progreso) ─────────────
+ipcMain.handle("google-login", async () => {
+  const resultado = await entrarConGoogle((url) => shell.openExternal(url));
+  if (resultado.idToken) mostrarVentana();
+  return resultado;
+});
+
+// ───────────── Licencia de Microsoft Store ─────────────
+// Solo devuelve true si la Store confirma que es una prueba. Ante cualquier
+// fallo devuelve false, para no bloquear nunca a quien pagó.
+let esPrueba = false;
+function consultarPrueba() {
+  // Para probar en tu PC (sin empaquetar): set MARCSTUDY_PRUEBA=1
+  if (!app.isPackaged) return Promise.resolve(process.env.MARCSTUDY_PRUEBA === "1");
+  if (!process.windowsStore) return Promise.resolve(false);
+  const exe = path.join(process.resourcesPath, "store", "licencia-store.exe");
+  return new Promise((resolve) => {
+    execFile(exe, [], { windowsHide: true, timeout: 8000 }, (error, salida) => {
+      resolve(!error && String(salida).trim() === "prueba");
+    });
+  });
+}
+ipcMain.on("es-prueba-store", (ev) => { ev.returnValue = esPrueba; });
+ipcMain.handle("abrir-store", () => shell.openExternal("ms-windows-store://pdp/?productid=9PLQG3M6D084"));
+
 // ───────────── Ventanas ─────────────
 function mostrarVentana() {
   if (!ventana || ventana.isDestroyed()) return;
@@ -258,6 +284,7 @@ async function vigilarPomodoro() {
 // ───────────── Arranque ─────────────
 async function iniciarApp() {
   puerto = await iniciar(45173);
+  esPrueba = await consultarPrueba(); // antes de cargar la página
   ventana = new BrowserWindow({
     width: 1280, height: 800, minWidth: 420, minHeight: 600,
     show: !INICIO_OCULTO,
