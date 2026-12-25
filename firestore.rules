@@ -1,6 +1,27 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Reportes y consultas: cualquiera los crea, solo el administrador los lee.
+    match /reportes/{id} {
+      // Cambia TU_CORREO@gmail.com por tu cuenta de Google.
+      allow read: if request.auth != null
+        && request.auth.token.email == 'TU_CORREO@gmail.com'
+        && request.auth.token.email_verified == true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['tipo','asunto','descripcion','correo','version','creado'])
+        && request.resource.data.tipo in ['error','consulta']
+        && request.resource.data.asunto is string
+        && request.resource.data.asunto.size() >= 4
+        && request.resource.data.asunto.size() <= 100
+        && request.resource.data.descripcion is string
+        && request.resource.data.descripcion.size() >= 10
+        && request.resource.data.descripcion.size() <= 2000
+        && request.resource.data.correo is string
+        && request.resource.data.correo.size() <= 120
+        && request.resource.data.correo.matches('.+@.+[.].+')
+        && request.resource.data.version is string
+        && request.resource.data.creado == request.time;
+    }
     match /usuarios/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid
         && request.auth.token.firebase.sign_in_provider == 'google.com';
