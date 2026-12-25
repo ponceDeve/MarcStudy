@@ -3,6 +3,7 @@ import {
   opcionDescarga,
   abrirActivacion,
 } from "../lib/limitesWeb";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { URL_COMPRA, EXIGIR_LICENCIA } from "../lib/configTienda";
 import { descargaOculta, useDescargaOculta } from "../lib/descargaOculta";
@@ -32,17 +33,32 @@ export default function AccionesApp({ onVolver }) {
   const descarga = opcionDescarga();
   const oculta = useDescargaOculta();
   const puedeComprar = !!URL_COMPRA && (enApp || !!descarga);
+  const [aviso, setAviso] = useState("");
+
+  async function suscribirse() {
+    setAviso("Abriendo Microsoft Store…");
+    const estado = await window.marcstudy.suscribirse();
+    const textos = {
+      comprado: "¡Listo! Cargando la versión completa…",
+      cancelado: "",
+      en_curso: "La compra ya está abierta.",
+      solo_store: "Solo funciona en la app instalada desde Microsoft Store.",
+    };
+    setAviso(textos[estado] ?? "No se pudo completar la compra. Inténtalo más tarde.");
+  }
 
   return (
     <div className="duelo-opciones">
       {prueba && (
-        <button
-          type="button"
-          className="duelo-btn duelo-btn--primary"
-          onClick={() => window.marcstudy.abrirStore()}
-        >
-          Comprar en Microsoft Store
-        </button>
+        <>
+          <button type="button" className="duelo-btn duelo-btn--primary" onClick={suscribirse}>
+            Suscribirme (pago mensual)
+          </button>
+          <button type="button" className="duelo-btn" onClick={() => window.marcstudy.abrirStore()}>
+            Comprar (pago único)
+          </button>
+          {aviso && <p role="status">{aviso}</p>}
+        </>
       )}
 
       {enApp && !prueba && (

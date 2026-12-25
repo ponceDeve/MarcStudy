@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld("marcstudy", {
   // true si la Store dice que esta instalación es de prueba (no pagó).
   esPruebaStore: ipcRenderer.sendSync("es-prueba-store"),
   abrirStore: () => ipcRenderer.invoke("abrir-store"),
+  suscribirse: () => ipcRenderer.invoke("suscribirse"),
   // Identificador estable de este equipo (ya convertido en hash), o null.
   idMaquina: () => ipcRenderer.invoke("id-maquina"),
   // Inicio de sesión con Google en el navegador: { idToken } o { error }.
