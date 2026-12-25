@@ -15,8 +15,8 @@ export const LOGIN_ACTIVO = false;
 export const MOSTRAR_LOGIN = EXIGIR_LICENCIA || LOGIN_ACTIVO;
 
 // Descarga del APK (celulares Android) y del EXE (computadoras con Windows).
-// PEGA AQUÍ el enlace de tu app en Microsoft Store (https://apps.microsoft.com/detail/...).
-export const URL_STORE = "";
+// Enlace de la app en Microsoft Store.
+export const URL_STORE = "https://apps.microsoft.com/detail/9PLQG3M6D084";
 
 // En la web ya no se entregan archivos: Windows va a la Store y Android está en "Próximamente".
 export const URL_APK = "";

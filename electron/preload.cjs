@@ -4,8 +4,13 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 // Identificador de este equipo y aviso del inicio de sesión con Google.
 contextBridge.exposeInMainWorld("marcstudy", {
+  // true si la Store dice que esta instalación es de prueba (no pagó).
+  esPruebaStore: ipcRenderer.sendSync("es-prueba-store"),
+  abrirStore: () => ipcRenderer.invoke("abrir-store"),
   // Identificador estable de este equipo (ya convertido en hash), o null.
   idMaquina: () => ipcRenderer.invoke("id-maquina"),
+  // Inicio de sesión con Google en el navegador: { idToken } o { error }.
+  loginGoogle: () => ipcRenderer.invoke("google-login"),
   // Aviso de que el navegador volvió del inicio de sesión con Google: { code, state, error }.
   // Devuelve una función para dejar de escuchar.
   onAuthCallback: (alRecibir) => {

@@ -1,6 +1,12 @@
 // Guarda el progreso en la cuenta de Google (Firebase Auth + Firestore).
 // Un solo documento por usuario: usuarios/{uid} = { datos, marca }.
-import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
+import {
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithCredential,
+  signInWithPopup,
+  signOut,
+} from "firebase/auth";
 import { getFirestore, doc, getDoc, runTransaction } from "firebase/firestore/lite";
 import { auth } from "./firebase";
 import { leerDatosPropios, aplicarRespaldo } from "./respaldo";
@@ -107,7 +113,15 @@ export async function resolverConflicto(usarCuenta) {
 export async function entrarConGoogle() {
   cambiar({ error: "" });
   try {
-    await signInWithPopup(auth, new GoogleAuthProvider());
+    // En Windows (Electron) se entra por el navegador del sistema; en la web, con ventana.
+    if (window.marcstudy?.loginGoogle) {
+      const { idToken, error } = await window.marcstudy.loginGoogle();
+      if (error === "cancelado") return;
+      if (error) throw new Error(error);
+      await signInWithCredential(auth, GoogleAuthProvider.credential(idToken));
+    } else {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+    }
   } catch (e) {
     if (!/popup-closed|cancelled-popup/.test(e?.code || "")) {
       cambiar({ error: `No se pudo iniciar sesión con Google (${e?.code || e?.message}).` });

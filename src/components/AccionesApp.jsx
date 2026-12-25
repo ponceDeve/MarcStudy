@@ -14,6 +14,7 @@ export function hayCaminoApp() {
 
 // Frase que se agrega al final de los avisos.
 export function fraseInvitacion() {
+  if (window.marcstudy?.esPruebaStore) return " Compra la versión completa para usarlo sin límite.";
   if (!esAppInstalada() && /Android/i.test(navigator.userAgent)) return " Próximamente en Play Store.";
   if (!EXIGIR_LICENCIA) return esAppInstalada() ? "" : " Instala la app para usarlo sin límite.";
   return esAppInstalada()
@@ -27,13 +28,24 @@ export function fraseInvitacion() {
 // Usa los mismos estilos que el modal del duelo.
 export default function AccionesApp({ onVolver }) {
   const enApp = esAppInstalada();
+  const prueba = !!window.marcstudy?.esPruebaStore;
   const descarga = opcionDescarga();
   const oculta = useDescargaOculta();
   const puedeComprar = !!URL_COMPRA && (enApp || !!descarga);
 
   return (
     <div className="duelo-opciones">
-      {enApp && (
+      {prueba && (
+        <button
+          type="button"
+          className="duelo-btn duelo-btn--primary"
+          onClick={() => window.marcstudy.abrirStore()}
+        >
+          Comprar en Microsoft Store
+        </button>
+      )}
+
+      {enApp && !prueba && (
         <button
           type="button"
           className="duelo-btn duelo-btn--primary"
@@ -58,7 +70,7 @@ export default function AccionesApp({ onVolver }) {
 
       {!enApp && descarga && !oculta && (
         <a
-          className="duelo-btn"
+          className={`duelo-btn${puedeComprar ? "" : " duelo-btn--primary"}`}
           href={descarga.url}
           target="_blank"
           rel="noopener noreferrer"

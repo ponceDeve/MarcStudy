@@ -179,7 +179,7 @@ export default function LicenciaPage() {
               {!enApp && dispositivo && !oculta && (
                 <button
                   type="button"
-                  className="licencia__btn licencia__btn--secundario"
+                  className={`licencia__btn licencia__btn--${cobrando ? "secundario" : "primary"}`}
                   onClick={() => setConfirmacion("descarga")}
                 >
                   <i

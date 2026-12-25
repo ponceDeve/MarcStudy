@@ -181,6 +181,8 @@ function licenciaVigente(s) {
 }
 
 export function tieneLicencia() {
+  // Prueba de Microsoft Store: se comporta como la versión sin licencia.
+  if (window.marcstudy?.esPruebaStore) return false;
   if (!EXIGIR_LICENCIA) return true;
 
   const s = leerSesion();
