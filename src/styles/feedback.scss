@@ -1,0 +1,73 @@
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+  text-align: left;
+  font-family: var(--font);
+  color: var(--ink);
+
+  h2 { margin: 0; padding-right: var(--space-5); font-size: var(--fs-lg); font-weight: var(--fw-extrabold); }
+  p { margin: 0; font-size: var(--fs-sm); }
+}
+.feedback__nota { color: var(--ink-faint); }
+.feedback__tipos {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend { margin-bottom: var(--space-1); font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+  label { flex: 1; position: relative; }
+  input { position: absolute; opacity: 0; }
+  span {
+    display: block;
+    padding: var(--space-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    cursor: pointer;
+  }
+  input:checked + span { border-color: var(--primary); background: var(--primary-bg); color: var(--primary); }
+  input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+}
+.feedback__campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  label { font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+  input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-body);
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--primary); }
+  [aria-invalid="true"] { border-color: var(--danger); }
+}
+.feedback .feedback__error { color: var(--danger); }
+.feedback__enviar {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-weight: var(--fw-bold);
+
+  &:disabled { opacity: 0.6; }
+}
+.feedback--enviado {
+  align-items: center;
+  text-align: center;
+  i { font-size: var(--fs-title); color: var(--success); }
+  h2 { padding: 0; }
+}
