@@ -191,6 +191,26 @@ function consultarPrueba() {
     });
   });
 }
+// Compra de la suscripción mensual desde la app.
+let comprando = false;
+ipcMain.handle("suscribirse", () => {
+  if (!process.windowsStore) return "solo_store";
+  if (comprando) return "en_curso";
+  comprando = true;
+  const exe = path.join(process.resourcesPath, "store", "licencia-store.exe");
+  const hwnd = ventana.getNativeWindowHandle().readBigUInt64LE(0).toString();
+  return new Promise((resolve) => {
+    execFile(exe, ["suscribir", hwnd], { windowsHide: true }, (error, salida) => {
+      comprando = false;
+      const estado = error ? "error" : String(salida).trim();
+      if (estado === "comprado") {
+        esPrueba = false;
+        setTimeout(() => ventana.reload(), 500); // vuelve a cargar ya sin límites
+      }
+      resolve(estado);
+    });
+  });
+});
 ipcMain.on("es-prueba-store", (ev) => { ev.returnValue = esPrueba; });
 ipcMain.handle("abrir-store", () => shell.openExternal("ms-windows-store://pdp/?productid=9PLQG3M6D084"));
 
