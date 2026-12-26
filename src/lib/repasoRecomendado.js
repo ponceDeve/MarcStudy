@@ -406,3 +406,36 @@ export function obtenerNombresTemasRecomendadosHoy() {
     (r) => r.temas
   );
 }
+// Cursos que todavía tienen temas por ver.
+export function cursosDisponibles() {
+  const log = [...leerLog(), ...leerHistorialRotacion()];
+  return Object.keys(temarioSesiones).filter((curso) =>
+    listaTemasDelCurso(curso).some((t) => !temaYaVisto(log, curso, t))
+  );
+}
+
+// Reemplaza un curso del plan actual por el que elija el usuario. El cambio
+// dura hasta que se complete el plan y se genere el siguiente.
+export function cambiarCursoDelPlan(anterior, nuevo) {
+  const plan = leerPlanGuardado();
+  if (!plan || plan.items.some((item) => item.curso === nuevo)) return;
+  const log = [...leerLog(), ...leerHistorialRotacion()];
+  const todos = listaTemasDelCurso(nuevo);
+  const pendientes = todos.filter((t) => !temaYaVisto(log, nuevo, t));
+  if (pendientes.length === 0) return;
+  guardarPlan({
+    ...plan,
+    items: plan.items.map((item) =>
+      item.curso === anterior
+        ? {
+            curso: nuevo,
+            turno:
+              Math.floor(
+                (todos.length - pendientes.length) / TEMAS_POR_CURSO_PLAN
+              ) + 1,
+            temas: pendientes.slice(0, TEMAS_POR_CURSO_PLAN),
+          }
+        : item
+    ),
+  });
+}

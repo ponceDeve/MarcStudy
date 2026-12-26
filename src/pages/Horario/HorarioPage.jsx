@@ -14,6 +14,10 @@ import {
 } from "../../lib/horarioProgress";
 import { registrarCursoCompletado } from "../../lib/repasoStorage";
 import {
+  cursosDisponibles,
+  cambiarCursoDelPlan,
+} from "../../lib/repasoRecomendado";
+import {
   limpiarPomodoroCompartido,
   leerRetorno,
   guardarRetorno,
@@ -209,6 +213,9 @@ export default function HorarioPage() {
   const alarmRef = useRef(null);
   const [semanaTemaRapido, setSemanaTemaRapido] = useState(1);
   const [semanaPaginaRapido, setSemanaPaginaRapido] = useState(0);
+  const [editandoCursos, setEditandoCursos] = useState(false);
+  const [versionPlan, setVersionPlan] = useState(0);
+
   function cursosDelDia(dia) {
     return grupoFijoDelDia(dia).map((subject) => ({
       subject,
@@ -217,7 +224,7 @@ export default function HorarioPage() {
   }
   const courses = useMemo(
     () => cursosDelDia(selectedDay),
-    [selectedDay, pares, completados]
+    [selectedDay, pares, completados, versionPlan]
   );
   const activeCourse =
     cursoTemporal ||
@@ -1012,6 +1019,41 @@ export default function HorarioPage() {
             )}
             {!activeCourse && (
               <div className="horario__course-list">
+                <div className="horario__editar">
+                  <button
+                    type="button"
+                    className="horario__editar-btn"
+                    onClick={() => setEditandoCursos(!editandoCursos)}
+                    disabled={isRunning}
+                  >
+                    {editandoCursos ? "Listo" : "Cambiar cursos"}
+                  </button>
+                  {editandoCursos &&
+                    !isRunning &&
+                    courses.map((c) => (
+                      <select
+                        key={c.subject}
+                        className="horario__editar-select"
+                        value={c.subject}
+                        aria-label={`Cambiar ${c.subject}`}
+                        onChange={(e) => {
+                          cambiarCursoDelPlan(c.subject, e.target.value);
+                          setVersionPlan((v) => v + 1);
+                        }}
+                      >
+                        <option value={c.subject}>{c.subject}</option>
+                        {cursosDisponibles()
+                          .filter(
+                            (n) => !courses.some((x) => x.subject === n)
+                          )
+                          .map((n) => (
+                            <option key={n} value={n}>
+                              {n}
+                            </option>
+                          ))}
+                      </select>
+                    ))}
+                </div>
                 {courses.map((c, idx) => {
                   const done = getDonePomodoros(
                     selectedDay,
