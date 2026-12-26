@@ -182,17 +182,19 @@
 
 .licencia__card {
   padding: 1.15rem 1.15rem 1.25rem;
-  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-top: 3px solid color-mix(in srgb, var(--success), transparent 65%);
+  border-radius: 14px;
   background: var(--surface);
-  border: 2px solid var(--border);
-  box-shadow: 0 8px 18px -12px var(--overlay);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s linear, transform 0.2s linear;
 }
 
 .licencia__card:hover {
-  transform: translateY(-4px);
-  border-color: var(--brand);
-  box-shadow: 0 16px 28px -14px color-mix(in srgb, var(--brand) 60%, transparent);
+  border: 1px solid var(--success);
+  border-top-width: 3px;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .licencia__card-icono {
@@ -505,4 +507,3 @@
 /* ============================================================
    ACCESIBILIDAD
    ============================================================ */
-

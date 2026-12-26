@@ -214,10 +214,19 @@
   min-width: 0;
   box-sizing: border-box;
   background: var(--surface);
-  border: 2px solid var(--border-strong);
-  box-shadow: 0 0 5px var(--border-strong);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-top: 3px solid color-mix(in srgb, var(--success), transparent 65%);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
   padding: 10px 12px;
+  transition: box-shadow 0.2s linear, transform 0.2s linear;
+}
+
+.mi-estudio__recomendados-curso:hover {
+  border: 1px solid var(--success);
+  border-top-width: 3px;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .mi-estudio__recomendados-grid {

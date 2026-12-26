@@ -895,6 +895,8 @@ export default function Leccion({
                 )}
                 <p className="ses__cuenta">
                   {pos + 1} / {cola.length}
+                  {seccion.titulo === "Repaso" &&
+                    " · Repaso de temas anteriores"}
                   {esRepaso &&
                     " · repaso de un error"}
                 </p>

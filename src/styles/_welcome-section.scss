@@ -268,16 +268,18 @@
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   padding: 18px 16px;
-  transition: background 0.2s linear, box-shadow 0.2s linear, transform 0.2s linear !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
   z-index: 1;
 }
 
-.welcome-section__curso:hover {
-  border: 1px solid var(--success);
-  border-top-width: 3px;
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  background: var(--surface);
+/* Solo con mouse: en pantallas táctiles el hover se queda pegado */
+@media (hover: hover) {
+  .welcome-section__curso:hover {
+    border-color: color-mix(in srgb, var(--success), transparent 55%);
+    border-top-color: var(--success);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
 }
 
 .welcome-section__curso-top {
