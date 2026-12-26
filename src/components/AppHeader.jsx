@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
@@ -8,7 +7,7 @@ import { useMusicaFondo, abrirListaMusica } from "../lib/musicaFondo";
 import { APP_PAGO } from "../lib/plataforma";
 import { tieneLicencia } from "../lib/licencia";
 import { esAppInstalada } from "../lib/limitesWeb";
-import { buscarActualizacion } from "../lib/version";
+import { buscarActualizacion, VERSION_APP } from "../lib/version";
 import AjustesMenu from "./AjustesMenu";
 import EditarNombreModal from "./EditarNombreModal";
 import { resolverFoto } from "../lib/avatares";
@@ -57,6 +56,10 @@ function SideDrawer({ title, isOpen, onClose, onBack, children }) {
         </div>
         <div className="offcanvas-body topbar__drawer-list">
           {children}
+
+          <div className="topbar__drawer-version">
+            Versión {VERSION_APP}
+          </div>
         </div>
       </div>
     </>,

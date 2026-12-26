@@ -6,12 +6,13 @@ import { useMusicaFondo, abrirListaMusica } from "../../lib/musicaFondo";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
 import { esAppInstalada } from "../../lib/limitesWeb";
-import { buscarActualizacion } from "../../lib/version";
+import { buscarActualizacion, VERSION_APP } from "../../lib/version";
 import AjustesMenu from "../../components/AjustesMenu";
 import { Cronometro } from "../../components/RelojPared";
 import RelojOculto from "../../components/RelojOculto";
 import TutorialModal from "../../components/TutorialModal";
 import { tutorialDeEtapa } from "../../data/tutoriales";
+
 function SideDrawer({ title, isOpen, onClose, children }) {
   return createPortal(
     <>
@@ -43,12 +44,17 @@ function SideDrawer({ title, isOpen, onClose, children }) {
         </div>
         <div className="offcanvas-body topbar__drawer-list">
           {children}
+
+          <div className="topbar__drawer-version">
+            Versión {VERSION_APP}
+          </div>
         </div>
       </div>
     </>,
     document.body
   );
 }
+
 export default function TopBar({
   tema,
   curso,
@@ -65,21 +71,29 @@ export default function TopBar({
 }) {
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
   const [tutorialAbierto, setTutorialAbierto] = useState(false);
+
   // Cada etapa (teoría, práctica, examen) tiene su tutorial; en resultados no hay.
   // Los temas de inglés siempre usan el tutorial de inglés, sin importar la etapa.
   const idTutorial = esIngles ? "inglesNivel" : tutorialDeEtapa(stage);
+
   useAutoHideHeader(menuMobileOpen);
+
   const { musicaOn } = useMusicaFondo();
+
   const [pantallaCompleta, setPantallaCompleta] = useState(
     () => !!document.fullscreenElement
   );
+
   useEffect(() => {
     const onCambio = () =>
       setPantallaCompleta(!!document.fullscreenElement);
+
     document.addEventListener("fullscreenchange", onCambio);
+
     return () =>
       document.removeEventListener("fullscreenchange", onCambio);
   }, []);
+
   function alternarPantallaCompleta() {
     if (!document.fullscreenElement) {
       document.documentElement
@@ -89,6 +103,7 @@ export default function TopBar({
       document.exitFullscreen();
     }
   }
+
   // Mismos controles que en el encabezado de Inicio: el atajo se
   // muestra para que el usuario sepa qué tecla usar.
   const controlesMedia = [
@@ -114,17 +129,19 @@ export default function TopBar({
         }
       ]
       : []),
+
     // El tutorial de la etapa actual vive en Ajustes (igual que en AppHeader).
     ...(idTutorial
       ? [
-          {
-            key: "tutorial",
-            label: "Ver tutorial",
-            icon: "fa-solid fa-circle-question",
-            onClick: () => setTutorialAbierto(true),
-          },
-        ]
+        {
+          key: "tutorial",
+          label: "Ver tutorial",
+          icon: "fa-solid fa-circle-question",
+          onClick: () => setTutorialAbierto(true),
+        },
+      ]
       : []),
+
     // Solo en el APK y el EXE: abre la web para ver si hay una versión nueva.
     ...(esAppInstalada()
       ? [
@@ -137,31 +154,42 @@ export default function TopBar({
       ]
       : []),
   ];
+
   const topbarRef = useRef(null);
+
   const esPregunta =
     stage === "question" || stage === "exam";
+
   // En los resultados del examen, el título curso/tema se reemplaza por
   // un botón "Volver" que regresa a la teoría.
   const esResultados =
     stage === "results" &&
     typeof onVolverTeoria === "function";
+
   const wrapperRef = useRef(null);
   const temaRef = useRef(null);
   const [temaOverflows, setTemaOverflows] = useState(false);
+
   useEffect(() => {
     const checkOverflow = () => {
       const wrapper = wrapperRef.current;
       const temaElement = temaRef.current;
+
       if (!wrapper || !temaElement) return;
+
       const firstText = temaElement.children[0];
+
       if (!firstText) {
         setTemaOverflows(false);
         return;
       }
+
       const wrapperWidth = wrapper.clientWidth;
       const textWidth = firstText.scrollWidth;
       const overflows = textWidth > wrapperWidth;
+
       setTemaOverflows(overflows);
+
       if (overflows) {
         wrapper.style.setProperty(
           "--scroll-dist",
@@ -171,21 +199,29 @@ export default function TopBar({
         wrapper.style.removeProperty("--scroll-dist");
       }
     };
+
     checkOverflow();
+
     const observer = new ResizeObserver(checkOverflow);
+
     if (wrapperRef.current) {
       observer.observe(wrapperRef.current);
     }
+
     window.addEventListener("resize", checkOverflow);
+
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", checkOverflow);
     };
   }, [tema, esResultados]);
+
   const pomodoroTo = `/pomodoro?curso=${encodeURIComponent(
     curso
   )}&tema=${encodeURIComponent(tema)}`;
+
   const repasoTo = "/repaso";
+
   const botonesPrincipales = [
     {
       title: "Ir a Inicio",
@@ -216,14 +252,17 @@ export default function TopBar({
       to: pomodoroTo,
     },
   ];
+
   // Preguntas y examen del tema: sin Abandonar en la barra. La entrega
   // y Ant./Sig. van abajo (en el examen, dentro de TemaExamenView).
   const botonesVisibles = esPregunta ? [] : [...botonesPrincipales];
+
   // En "pregunta" el botón Abandonar ya se muestra
   // directo en el nav; no hace falta el menú de hamburguesa duplicándolo.
   const botonesMenu = esPregunta
     ? []
     : botonesVisibles;
+
   const renderBoton = (
     b,
     cls,
@@ -237,14 +276,18 @@ export default function TopBar({
         </span>
       </>
     );
+
     const handleClick = () => {
       if (b.onClick) {
         b.onClick();
       }
+
       closeFn();
     };
+
     const buttonClass =
       `${cls} ${b.className || ""}`.trim();
+
     if (b.to) {
       return (
         <Link
@@ -258,6 +301,7 @@ export default function TopBar({
         </Link>
       );
     }
+
     return (
       <button
         key={b.title || b.label}
@@ -270,6 +314,7 @@ export default function TopBar({
       </button>
     );
   };
+
   const renderFila = (
     b,
     closeFn = () => {}
@@ -284,12 +329,15 @@ export default function TopBar({
         />
       </>
     );
+
     const handleClick = () => {
       if (b.onClick) {
         b.onClick();
       }
+
       closeFn();
     };
+
     if (b.to) {
       return (
         <Link
@@ -303,6 +351,7 @@ export default function TopBar({
         </Link>
       );
     }
+
     return (
       <button
         key={b.title || b.label}
@@ -315,9 +364,13 @@ export default function TopBar({
       </button>
     );
   };
+
   return (
     <div className="topbar-wrapper">
-      <div className={`topbar${botonesMenu.length === 0 ? " topbar--sin-menu" : ""}`} ref={topbarRef}>
+      <div
+        className={`topbar${botonesMenu.length === 0 ? " topbar--sin-menu" : ""}`}
+        ref={topbarRef}
+      >
         <div className="topbar__inner">
           <div
             className={`topbar__content-box${
@@ -370,6 +423,7 @@ export default function TopBar({
                         }`}
                       >
                         <span>{tema}</span>
+
                         {temaOverflows && (
                           <span aria-hidden="true">
                             {tema}
@@ -377,10 +431,12 @@ export default function TopBar({
                         )}
                       </span>
                     </div>
+
                     <span className="topbar__curso topbar__curso--clickable">
                       {curso}
                     </span>
                   </div>
+
                   <span
                     className={`topbar__expand-icon ${
                       temasOpen ? "is-open" : ""
@@ -391,6 +447,7 @@ export default function TopBar({
               </button>
             )}
           </div>
+
           <div className="topbar__controls">
             {botonesVisibles.length > 0 && (
               <div
@@ -408,7 +465,9 @@ export default function TopBar({
                 )}
               </div>
             )}
+
             <AjustesMenu controles={controlesMedia} />
+
             {/* Botones sueltos anteriores (ahora van dentro de AjustesMenu):
             {controlesMedia.map((c) => (
               <button
@@ -423,6 +482,7 @@ export default function TopBar({
               </button>
             ))}
             */}
+
             {(
               <button
                 type="button"
@@ -438,6 +498,7 @@ export default function TopBar({
             )}
           </div>
         </div>
+
         <SideDrawer
           title="Menú"
           isOpen={menuMobileOpen}
@@ -454,6 +515,7 @@ export default function TopBar({
           )}
         </SideDrawer>
       </div>
+
       {tutorialAbierto && idTutorial && (
         <TutorialModal
           // key: si cambia la etapa con el tutorial abierto, se reinicia con el que toca.
