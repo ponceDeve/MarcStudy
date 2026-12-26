@@ -27,6 +27,37 @@ const CATEGORIAS = [
   }
 ];
 
+// Nombre de los cursos que todavía no tienen temas en manifest.json.
+const NOMBRES = {
+  RMV: "Habilidad Verbal",
+  LEN: "Lenguaje",
+  LIT: "Literatura",
+  HIS: "Historia Universal",
+  HPE: "Historia del Perú",
+  FIL: "Filosofía",
+  ING: "Inglés",
+  BIO: "Biología",
+  FIS: "Física",
+  QUI: "Química",
+  GEO: "Geografía",
+  CIV: "Educación Cívica",
+  PSI: "Psicología",
+  RMA: "Habilidad Lógico Matemático",
+  ARI: "Aritmética",
+  ALG: "Álgebra",
+  GEM: "Geometría",
+  TRI: "Trigonometría",
+  ECO: "Economía"
+};
+
+// SOLO PARA GRABAR: cantidades de temas de muestra. Funciona únicamente con
+// "npm run dev"; en las compilaciones siempre se muestran los datos reales.
+const MODO_VIDEO = import.meta.env.DEV && true;
+const TEMAS_VIDEO = {
+  RMV: 18, LEN: 32, HIS: 49, FIL: 30, FIS: 58, CIV: 52,
+  RMA: 30, ARI: 42, ALG: 37, GEM: 48, TRI: 32
+};
+
 const UMBRAL_CAMBIO = 0.18;
 const DISTANCIA_ARRASTRE = 6;
 // Debe coincidir con la transición de la pista en _welcome-section.scss (0.45s).
@@ -138,7 +169,13 @@ export default function WelcomeSection({
   );
 
   const totalTemas = useMemo(
-    () => cursos.reduce((total, curso) => total + curso.temas.length, 0),
+    () =>
+      cursos.reduce((total, curso) => total + curso.temas.length, 0) +
+      (MODO_VIDEO
+        ? Object.entries(TEMAS_VIDEO)
+            .filter(([codigo]) => !cursos.some((c) => c.codigo === codigo))
+            .reduce((total, [, n]) => total + n, 0)
+        : 0),
     [cursos]
   );
 
@@ -147,8 +184,17 @@ export default function WelcomeSection({
 
     CATEGORIAS.forEach((categoria) => {
       resultado[categoria.id] = categoria.cursos
-        .map((codigo) => cursos.find((item) => item.codigo === codigo))
-        .filter(Boolean);
+        .map(
+          (codigo) =>
+            cursos.find((item) => item.codigo === codigo) || {
+              codigo,
+              nombre: NOMBRES[codigo],
+              falso: MODO_VIDEO,
+              temas: MODO_VIDEO
+                ? Array.from({ length: TEMAS_VIDEO[codigo] || 0 }, () => ({}))
+                : []
+            }
+        );
     });
 
     return resultado;
@@ -161,6 +207,7 @@ export default function WelcomeSection({
   }
 
   function abrirMapaDeTemas(curso) {
+    if (curso.falso) return;
     onSelectTema?.({ type: "curso", nombre: curso.nombre });
   }
 
@@ -178,6 +225,7 @@ export default function WelcomeSection({
   }
 
   function empezarCurso(curso) {
+    if (curso.falso) return;
     const tema = siguienteTema(curso) || curso.temas[0];
 
     if (!tema) {
@@ -377,6 +425,7 @@ export default function WelcomeSection({
               type="button"
               className="welcome-section__ver-temas"
               onClick={() => abrirMapaDeTemas(curso)}
+              disabled={total === 0}
             >
               <span>Ver temas</span>
             </button>
