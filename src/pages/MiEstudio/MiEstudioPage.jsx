@@ -3257,7 +3257,10 @@ ${bloques.join("\n\n\n")}`;
                                     {tema}
                                   </button>
                                 ) : (
-                                  tema
+                                  <span className="mi-estudio__recomendados-tema-vacio">
+                                    {tema}
+                                    <small>Próximamente</small>
+                                  </span>
                                 )}
                               </li>
                             );

@@ -71,6 +71,7 @@ export default function AppHeader({
   onAbrirBuscador,
   section = "inicio",
   sinHamburguesa = false,
+  opcionesMenu = [],
 }) {
   const [nombreUsuario, setNombreUsuario] = useLocalStorage(
     "miEstudio_nombreUsuario",
@@ -503,6 +504,8 @@ export default function AppHeader({
                   return b.label !== "Buscar";
                 })
                 .map((b) => renderFila(b, cerrarMenu))}
+
+              {opcionesMenu.map((b) => renderFila(b, cerrarMenu))}
 
               <button
                 type="button"

@@ -2180,33 +2180,46 @@
     border-color: var(--primary-dark);
   }
 }
-.horario__editar {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-}
-
-.horario__editar-btn,
-.horario__editar-select {
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+.cambiar-cursos__titulo {
+  margin: 0 32px 16px 0;
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
   color: var(--ink);
-  font-family: var(--font);
-  padding: 8px 12px;
 }
 
-.horario__editar-btn {
+.cambiar-cursos__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.cambiar-cursos__opcion {
+  padding: 14px 10px;
+  border: 1px solid var(--border);
+  border-top: 3px solid color-mix(in srgb, var(--success), transparent 65%);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cambiar-cursos__opcion:hover,
+.cambiar-cursos__opcion:focus-visible {
+  border-color: var(--success);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.cambiar-cursos__volver {
+  margin-top: 16px;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
   font-weight: var(--fw-bold);
   cursor: pointer;
-}
-
-.horario__editar-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.horario__editar-select {
-  width: 100%;
 }

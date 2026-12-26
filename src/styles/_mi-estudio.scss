@@ -3809,3 +3809,28 @@ span.teoria-busqueda-resaltado {
     padding: var(--space-2) var(--space-3);
   }
 }
+
+/* Cursos que aún no tienen temas: mismas cajas, sin ser tocables. */
+.mi-estudio__recomendados-temas:has(.mi-estudio__recomendados-tema-vacio) {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mi-estudio__recomendados-tema-vacio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 8px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  line-height: 1.3;
+
+  small {
+    flex-shrink: 0;
+    font-size: 0.75em;
+  }
+}

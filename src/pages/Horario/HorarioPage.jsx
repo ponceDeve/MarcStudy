@@ -13,10 +13,8 @@ import {
   DIA_LABELS,
 } from "../../lib/horarioProgress";
 import { registrarCursoCompletado } from "../../lib/repasoStorage";
-import {
-  cursosDisponibles,
-  cambiarCursoDelPlan,
-} from "../../lib/repasoRecomendado";
+import { cambiarCursoDelPlan } from "../../lib/repasoRecomendado";
+import CambiarCursosModal from "../../components/CambiarCursosModal";
 import {
   limpiarPomodoroCompartido,
   leerRetorno,
@@ -907,6 +905,26 @@ export default function HorarioPage() {
       <AppHeader
         section={activeCourse ? "pomodoroCurso" : "pomodoro"}
         onAbrirBuscador={() => setSearchOpen(true)}
+        opcionesMenu={
+          isRunning || activeCourse
+            ? []
+            : [
+                {
+                  label: "Cambiar cursos",
+                  icon: "fa-solid fa-right-left",
+                  onClick: () => setEditandoCursos(true),
+                },
+              ]
+        }
+      />
+      <CambiarCursosModal
+        open={editandoCursos}
+        cursos={courses.map((c) => c.subject)}
+        onCambiar={(anterior, nuevo) => {
+          cambiarCursoDelPlan(anterior, nuevo);
+          setVersionPlan((v) => v + 1);
+        }}
+        onClose={() => setEditandoCursos(false)}
       />
       <main className="horario__main">
         <section className="horario__timer-section">
@@ -1019,41 +1037,6 @@ export default function HorarioPage() {
             )}
             {!activeCourse && (
               <div className="horario__course-list">
-                <div className="horario__editar">
-                  <button
-                    type="button"
-                    className="horario__editar-btn"
-                    onClick={() => setEditandoCursos(!editandoCursos)}
-                    disabled={isRunning}
-                  >
-                    {editandoCursos ? "Listo" : "Cambiar cursos"}
-                  </button>
-                  {editandoCursos &&
-                    !isRunning &&
-                    courses.map((c) => (
-                      <select
-                        key={c.subject}
-                        className="horario__editar-select"
-                        value={c.subject}
-                        aria-label={`Cambiar ${c.subject}`}
-                        onChange={(e) => {
-                          cambiarCursoDelPlan(c.subject, e.target.value);
-                          setVersionPlan((v) => v + 1);
-                        }}
-                      >
-                        <option value={c.subject}>{c.subject}</option>
-                        {cursosDisponibles()
-                          .filter(
-                            (n) => !courses.some((x) => x.subject === n)
-                          )
-                          .map((n) => (
-                            <option key={n} value={n}>
-                              {n}
-                            </option>
-                          ))}
-                      </select>
-                    ))}
-                </div>
                 {courses.map((c, idx) => {
                   const done = getDonePomodoros(
                     selectedDay,
