@@ -1,6 +1,8 @@
 
 apply plugin: 'com.android.application'
 
+def packageJson = new groovy.json.JsonSlurper().parse(file("../../package.json"))
+
 android {
     namespace = "com.junior.estudio"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -9,8 +11,10 @@ android {
         applicationId "com.junior.estudio"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1"
+
+        versionCode 3
+        versionName packageJson.version
+
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         aaptOptions {
