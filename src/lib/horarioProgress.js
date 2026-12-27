@@ -1,4 +1,5 @@
 import { cursosDelPlanActual } from "./repasoRecomendado";
+import { leerSemana, pomodorosBase } from "./scheduleStorage";
 // ─────────────────────────────────────────────────────────────────────────
 // Avanza el progreso de un curso del Horario cuando un pomodoro termina
 // de verdad (llega a 0). Vive fuera de HorarioPage a propósito: desde que
@@ -62,6 +63,8 @@ const BLOQUE_DOMINGO = ["Economía", "Química", "Física"];
 export function grupoFijoDelDia(day) {
   // Los cursos de Pomodoro son los 3 del plan recomendado actual (no
   // dependen del día). Si no hubiera plan, quedan los grupos fijos.
+  const propio = leerSemana()[day];
+  if (propio) return propio.map((c) => c.subject);
   const plan = cursosDelPlanActual();
   if (plan.length > 0) return plan;
   if (day === "domingo") return BLOQUE_DOMINGO;
@@ -198,7 +201,7 @@ function guardarProgresoHorario(progress) {
 export function leerParesCurso(day, subject) {
   asegurarDatosDelDia();
   const mapa = leerMapa(PARES_KEY);
-  return mapa[progressKey(day, subject)] || 1;
+  return mapa[progressKey(day, subject)] || pomodorosBase(day, subject);
 }
 // ─────────────────────────────────────────────────────────────────────────
 // Agrega otro par pomodoro+descanso a day+subject. Se puede llamar las
@@ -213,7 +216,7 @@ export function agregarParCurso(day, subject) {
     asegurarDatosDelDia();
     const mapa = leerMapa(PARES_KEY);
     const key = progressKey(day, subject);
-    const total = (mapa[key] || 1) + 1;
+    const total = (mapa[key] || pomodorosBase(day, subject)) + 1;
     mapa[key] = total;
     guardarMapa(PARES_KEY, mapa);
     return total;

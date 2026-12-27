@@ -1,0 +1,210 @@
+/* Ventana "Editar horario" (semana completa) */
+.editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background: var(--surface-alt);
+}
+.editor-card {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  height: min(680px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+}
+.editor-card button {
+  font-family: var(--font);
+  cursor: pointer;
+}
+.editor-card button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.editor-card button:focus-visible,
+.editor-pomo-grid:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.editor-header,
+.editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+.editor-footer {
+  border-top: 1px solid var(--border);
+}
+.editor-titulo,
+.editor-seccion-titulo,
+.editor-form-titulo {
+  margin: 0;
+  font-weight: var(--fw-bold);
+}
+.editor-titulo {
+  font-size: 1.25rem;
+}
+.editor-seccion-titulo,
+.editor-form-titulo {
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+}
+.editor-cerrar,
+.editor-icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-soft);
+}
+.editor-icon-btn:hover {
+  background: var(--surface-hover);
+}
+.editor-cerrar,
+.editor-icon-btn.is-danger {
+  color: var(--danger);
+}
+.editor-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+}
+.editor-tab-btn {
+  padding: var(--space-2) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-weight: var(--fw-semibold);
+}
+.editor-tab-btn.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--ink-on-primary);
+}
+.editor-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+.editor-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.editor-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.editor-item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.editor-item-nombre {
+  font-weight: var(--fw-semibold);
+}
+.editor-item-pomo,
+.editor-texto-vacio,
+.editor-pomo-label,
+.editor-char-count {
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+}
+.editor-acciones-item {
+  display: flex;
+}
+.editor-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.editor-input.is-error {
+  border-color: var(--danger);
+}
+.editor-sugerencias {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.editor-sugerencia-item {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.editor-sugerencia-item:hover,
+.editor-sugerencia-item.is-active {
+  background: var(--surface-hover);
+}
+.editor-feedback-container {
+  display: flex;
+  justify-content: space-between;
+}
+.editor-error-msg,
+.editor-char-count.is-error {
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+.editor-pomo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-2);
+}
+.editor-pomo-btn,
+.editor-btn-add,
+.editor-footer button {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+}
+.editor-card .editor-pomo-btn.is-on,
+.editor-card .editor-btn-add.is-primary,
+.editor-card .editor-btn-save {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--ink-on-primary);
+}
+.editor-footer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  flex: 1;
+}
+.editor-form-acciones {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.editor-form-acciones button {
+  flex: 1;
+}

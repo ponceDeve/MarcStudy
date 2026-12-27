@@ -13,8 +13,12 @@ import {
   DIA_LABELS,
 } from "../../lib/horarioProgress";
 import { registrarCursoCompletado } from "../../lib/repasoStorage";
-import { cambiarCursoDelPlan } from "../../lib/repasoRecomendado";
-import CambiarCursosModal from "../../components/CambiarCursosModal";
+import ScheduleEditor from "./ScheduleEditor";
+import {
+  leerSemana,
+  guardarSemana,
+  pomodorosBase,
+} from "../../lib/scheduleStorage";
 import {
   limpiarPomodoroCompartido,
   leerRetorno,
@@ -197,7 +201,9 @@ export default function HorarioPage() {
   const [manualBreak, setManualBreak] = useState(null);
   const [breakDuration, setBreakDuration] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  useAtajoBuscador(() => setSearchOpen(true));
+  useAtajoBuscador(() => {
+    if (!editandoCursos) setSearchOpen(true);
+  });
   const [cursoRapidoDia, setCursoRapidoDia] = useState(null);
   const [cursoRapidoNombre, setCursoRapidoNombre] = useState("");
   const [temaRapidoElegido, setTemaRapidoElegido] = useState(null);
@@ -217,8 +223,34 @@ export default function HorarioPage() {
   function cursosDelDia(dia) {
     return grupoFijoDelDia(dia).map((subject) => ({
       subject,
-      pomodoros: pares[progressKey(dia, subject)] || 1,
+      pomodoros:
+        pares[progressKey(dia, subject)] || pomodorosBase(dia, subject),
     }));
+  }
+  const semanaActual = useMemo(
+    () =>
+      editandoCursos
+        ? Object.fromEntries(DIAS_SEMANA.map((d) => [d, cursosDelDia(d)]))
+        : {},
+    [editandoCursos]
+  );
+  function guardarSemanaEditada(nueva) {
+    const cambiados = DIAS_SEMANA.filter(
+      (d) => JSON.stringify(nueva[d]) !== JSON.stringify(semanaActual[d])
+    );
+    if (cambiados.length === 0) return;
+    const semana = leerSemana();
+    cambiados.forEach((d) => (semana[d] = nueva[d] || []));
+    guardarSemana(semana);
+    // Los días cambiados toman los pomodoros nuevos.
+    setPares((prev) =>
+      Object.fromEntries(
+        Object.entries(prev).filter(
+          ([k]) => !cambiados.includes(k.split("::")[0])
+        )
+      )
+    );
+    setVersionPlan((v) => v + 1);
   }
   const courses = useMemo(
     () => cursosDelDia(selectedDay),
@@ -688,7 +720,10 @@ export default function HorarioPage() {
     }));
     setPares((prev) => ({
       ...prev,
-      [key]: 1,
+      [key]: pomodorosBase(
+        pendingCourseComplete.day,
+        pendingCourseComplete.subject
+      ),
     }));
     setCompletados((prev) => ({
       ...prev,
@@ -722,7 +757,7 @@ export default function HorarioPage() {
     }));
     setPares((prev) => ({
       ...prev,
-      [key]: 1,
+      [key]: pomodorosBase(selectedDay, activeCourse.subject),
     }));
     setCompletados((prev) => ({
       ...prev,
@@ -736,7 +771,8 @@ export default function HorarioPage() {
     setPares((prev) => ({
       ...prev,
       [progressKey(day, subject)]:
-        (prev[progressKey(day, subject)] || 1) + 1,
+        (prev[progressKey(day, subject)] ||
+          pomodorosBase(day, subject)) + 1,
     }));
   }
   function responderAgregarPomodoro(agregar) {
@@ -917,14 +953,11 @@ export default function HorarioPage() {
               ]
         }
       />
-      <CambiarCursosModal
+      <ScheduleEditor
         open={editandoCursos}
-        cursos={courses.map((c) => c.subject)}
-        onCambiar={(anterior, nuevo) => {
-          cambiarCursoDelPlan(anterior, nuevo);
-          setVersionPlan((v) => v + 1);
-        }}
-        onClose={() => setEditandoCursos(false)}
+        horarioInicial={semanaActual}
+        onGuardar={guardarSemanaEditada}
+        onCerrar={() => setEditandoCursos(false)}
       />
       <main className="horario__main">
         <section className="horario__timer-section">
