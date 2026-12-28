@@ -48,7 +48,7 @@ export default function LicenciaPage() {
   const esAndroid = /Android/i.test(navigator.userAgent);
   const dispositivo =
     /Windows/i.test(navigator.userAgent) && URL_EXE
-      ? { url: URL_EXE, texto: "Ver en Microsoft Store", icono: "fa-brands fa-microsoft" }
+      ? { url: URL_EXE, texto: `Ver en Microsoft Store · S/ ${PRECIO}`, icono: "fa-brands fa-microsoft" }
       : null;
 
   const cerrarConfirmacion = () => {
@@ -89,7 +89,7 @@ export default function LicenciaPage() {
           <p className="licencia__intro">
             {cobrando
               ? "Lo que aprendes sigue gratis en la web. La licencia suma funciones para tu celular o tu computadora."
-              : "Instala MarcStudy en tu celular o tu computadora y usa funciones que la web no tiene. Es gratis."}
+              : `Instala MarcStudy en tu computadora y usa funciones que la web no tiene. Cuesta S/ ${PRECIO} en Microsoft Store.`}
           </p>
 
           {cobrando && (

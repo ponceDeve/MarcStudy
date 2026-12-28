@@ -43,6 +43,60 @@ const MOSTRAR_SELECTOR_DIAS = false;
 const POMODORO_MIN = 25;
 const REST_MIN = 5;
 const DURACIONES_DESCANSO = [5, 10, 15, 20, 25, 30, 35, 40];
+
+// Desplegable propio para elegir los minutos de descanso.
+function SelectorDescanso({ valor, opciones, onElegir, disabled }) {
+  const [abierto, setAbierto] = useState(false);
+  const ref = useRef(null);
+  const visible = abierto && !disabled;
+
+  useEffect(() => {
+    if (!visible) return;
+    const fuera = (e) => !ref.current?.contains(e.target) && setAbierto(false);
+    const tecla = (e) => e.key === "Escape" && setAbierto(false);
+    document.addEventListener("pointerdown", fuera);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("pointerdown", fuera);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, [visible]);
+
+  return (
+    <div className="descanso-select" ref={ref}>
+      <button
+        type="button"
+        className="descanso-select__control"
+        onClick={() => setAbierto(!abierto)}
+        disabled={disabled}
+        aria-expanded={visible}
+      >
+        <i className="fa-solid fa-mug-hot" aria-hidden="true" />
+        <span>{valor ? `Descanso de ${valor} min` : "Descanso sin tiempo"}</span>
+        <i className="fa-solid fa-chevron-down" aria-hidden="true" />
+      </button>
+      {visible && (
+        <div className="descanso-select__panel" role="group" aria-label="Minutos de descanso">
+          {opciones.map((min) => (
+            <button
+              type="button"
+              key={min}
+              className={`descanso-select__opcion ${min === valor ? "is-active" : ""}`}
+              aria-pressed={min === valor}
+              onClick={() => {
+                onElegir(min);
+                setAbierto(false);
+              }}
+            >
+              <strong>{min}</strong> min
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const NOMBRE_DIA = {
   lunes: "Lunes",
   martes: "Martes",
@@ -160,7 +214,7 @@ function AnilloPomodoros({ progreso = 0 }) {
   );
 }
 export default function HorarioPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const [selectedDay, setSelectedDay] = useState(() => {
     const dias = [
@@ -217,7 +271,16 @@ export default function HorarioPage() {
   const alarmRef = useRef(null);
   const [semanaTemaRapido, setSemanaTemaRapido] = useState(1);
   const [semanaPaginaRapido, setSemanaPaginaRapido] = useState(0);
-  const [editandoCursos, setEditandoCursos] = useState(false);
+  // El editor es una pantalla con su propia dirección (/pomodoro?editar=1),
+  // así el botón "atrás" vuelve al pomodoro.
+  const editandoCursos = searchParams.get("editar") === "1";
+  function abrirEditor() {
+    setSearchParams({ editar: "1" });
+  }
+  function cerrarEditor() {
+    if (window.history.state?.idx > 0) navigate(-1);
+    else setSearchParams({}, { replace: true });
+  }
   const [versionPlan, setVersionPlan] = useState(0);
 
   function cursosDelDia(dia) {
@@ -230,17 +293,28 @@ export default function HorarioPage() {
   const semanaActual = useMemo(
     () =>
       editandoCursos
-        ? Object.fromEntries(DIAS_SEMANA.map((d) => [d, cursosDelDia(d)]))
+        ? Object.fromEntries(
+            DIAS_SEMANA.map((d) => [
+              d,
+              // Solo hoy (o un día que el usuario guardó) trae cursos.
+              d === DIAS_SEMANA[(new Date().getDay() + 6) % 7] || leerSemana()[d]
+                ? cursosDelDia(d)
+                : [],
+            ])
+          )
         : {},
     [editandoCursos]
   );
-  function guardarSemanaEditada(nueva) {
+  function guardarSemanaEditada(nueva, restaurados = []) {
     const cambiados = DIAS_SEMANA.filter(
-      (d) => JSON.stringify(nueva[d]) !== JSON.stringify(semanaActual[d])
+      (d) =>
+        restaurados.includes(d) ||
+        JSON.stringify(nueva[d]) !== JSON.stringify(semanaActual[d])
     );
     if (cambiados.length === 0) return;
     const semana = leerSemana();
     cambiados.forEach((d) => (semana[d] = nueva[d] || []));
+    restaurados.forEach((d) => delete semana[d]);
     guardarSemana(semana);
     // Los días cambiados toman los pomodoros nuevos.
     setPares((prev) =>
@@ -647,14 +721,7 @@ export default function HorarioPage() {
     setManualBreak(minutos);
     detenerYReiniciar(minutos);
   }
-  function cambiarDuracionDescanso(e) {
-    const valor = e.target.value;
-    if (valor === "") {
-      setBreakDuration("");
-      setManualBreak(null);
-      return;
-    }
-    const minutos = Number(valor);
+  function cambiarDuracionDescanso(minutos) {
     setBreakDuration(minutos);
     setManualBreak(minutos);
     if (!isRunning) {
@@ -948,7 +1015,7 @@ export default function HorarioPage() {
                 {
                   label: "Cambiar cursos",
                   icon: "fa-solid fa-right-left",
-                  onClick: () => setEditandoCursos(true),
+                  onClick: abrirEditor,
                 },
               ]
         }
@@ -957,9 +1024,9 @@ export default function HorarioPage() {
         open={editandoCursos}
         horarioInicial={semanaActual}
         onGuardar={guardarSemanaEditada}
-        onCerrar={() => setEditandoCursos(false)}
+        onCerrar={cerrarEditor}
       />
-      <main className="horario__main">
+      <main className="horario__main" inert={editandoCursos}>
         <section className="horario__timer-section">
           {MOSTRAR_SELECTOR_DIAS && (
             <div className="horario__day-tabs">
@@ -1199,30 +1266,12 @@ export default function HorarioPage() {
                         Elige la duración de tu descanso
                       </p>
                     </div>
-                    <div className="horario__rest-select-control">
-                      <i className="fa-solid fa-mug-hot" />
-                      <select
-                        value={breakDuration}
-                        onChange={cambiarDuracionDescanso}
-                        disabled={isRunning}
-                        aria-label="Duración del descanso"
-                      >
-                        <option value="" disabled>
-                          Descanso sin tiempo
-                        </option>
-                        {DURACIONES_DESCANSO.map(
-                          (minutos) => (
-                            <option
-                              key={minutos}
-                              value={minutos}
-                            >
-                              Desc. {minutos} min
-                            </option>
-                          )
-                        )}
-                      </select>
-                      <i className="fas fa-chevron-down" />
-                    </div>
+                    <SelectorDescanso
+                      valor={breakDuration}
+                      opciones={DURACIONES_DESCANSO}
+                      onElegir={cambiarDuracionDescanso}
+                      disabled={isRunning}
+                    />
                   </div>
                 </div>
               </div>

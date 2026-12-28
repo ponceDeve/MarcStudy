@@ -23,7 +23,7 @@ export default function AvisoDescarga() {
             ? "Próximamente en Play Store."
             : EXIGIR_LICENCIA
             ? "Con licencia: duelos sin límite y música de fondo. El contenido educativo sigue gratis en la web."
-            : "Instálala gratis. La versión completa, con duelos sin límite y música de fondo, es de pago."}
+            : "Duelos sin límite y música de fondo. S/ 7 en Microsoft Store."}
         </p>
         {esAndroid && (
           <p className="aviso-descarga__texto">

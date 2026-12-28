@@ -65,6 +65,10 @@ export function grupoFijoDelDia(day) {
   // dependen del día). Si no hubiera plan, quedan los grupos fijos.
   const propio = leerSemana()[day];
   if (propio) return propio.map((c) => c.subject);
+  return cursosRecomendados(day);
+}
+// Los cursos del día sin los cambios hechos a mano.
+export function cursosRecomendados(day) {
   const plan = cursosDelPlanActual();
   if (plan.length > 0) return plan;
   if (day === "domingo") return BLOQUE_DOMINGO;

@@ -1,18 +1,7 @@
 import { ICONO_CURSO } from "../../components/Buscador";
 import SelectorBusqueda from "../../components/SelectorBusqueda";
 import { useRef, useState } from "react";
-import LatexText from "../../components/LatexText";
-import PreguntaSimulacro from "./PreguntaSimulacro";
-const ICONO_ESTADO = {
-  correcta: <i className="fas fa-check-circle" style={{ color: "var(--success)" }} />,
-  incorrecta: <i className="fas fa-times-circle" style={{ color: "var(--danger)" }} />,
-  blanco: <i className="fas fa-minus-circle" style={{ color: "var(--ink-faint)" }} />,
-};
-const TEXTO_ESTADO = {
-  correcta: "Correcta",
-  incorrecta: "Incorrecta",
-  blanco: "Sin responder",
-};
+import RevisionPregunta from "../MiEstudio/RevisionPregunta";
 const MENSAJES_POR_CURSO = {
   RVE: [
     ["Causa, ni el menú del chifa entiendes. Bica fija.", "Lees y parece que estuvieras descifrando un huaco.", "Ese nivel de lectura no te salva ni en el sustitutorio.", "Hasta el Turnitin tiene más comprensión que tú."],
@@ -162,52 +151,15 @@ function obtenerMensajeSegunCurso(curso, porcentaje, usadosPorCurso) {
   usados.push(indiceElegido);
   return mensajes[indiceElegido];
 }
-function PreguntaResultado({ item, numero, abierta, onToggle }) {
-  const { pregunta, estado, puntos, respuesta } = item;
-  return (
-    <li
-      className={`resultados-examen__pregunta is-${estado} ${abierta ? "is-abierta" : ""
-        }`}
-    >
-      <button
-        type="button"
-        className="resultados-examen__pregunta-header"
-        onClick={onToggle}
-      >
-        {ICONO_ESTADO[estado]}
-        <span className="resultados-examen__pregunta-texto">
-          {abierta && pregunta.tema
-            ? pregunta.tema
-            : `Pregunta ${numero} — ${TEXTO_ESTADO[estado]}`}
-        </span>
-        <span className="resultados-examen__pregunta-puntos">
-          {puntos > 0 ? `+${puntos.toFixed(2)}` : puntos}
-        </span>
-        <i
-          className={`fas fa-chevron-${abierta ? "up" : "down"}`}
-        />
-      </button>
-      {abierta && (
-        <div className="resultados-examen__explicacion">
-          <div className="question-card resultados-examen__detalle-pregunta">
-            <div className="question-card__inner">
-              <PreguntaSimulacro
-                pregunta={pregunta}
-                respuesta={respuesta}
-                onCambiar={() => { }}
-                modoResultado
-              />
-            </div>
-          </div>
-          {pregunta.explicacion && (
-            <p className="resultados-examen__explicacion-texto">
-              <LatexText>{pregunta.explicacion}</LatexText>
-            </p>
-          )}
-        </div>
-      )}
-    </li>
-  );
+// Misma tarjeta de revisión que el examen de tema; solo se adaptan
+// los nombres de los campos del simulacro.
+function PreguntaResultado({ item, ...props }) {
+  const pregunta = {
+    ...item.pregunta,
+    opts: item.pregunta.opciones,
+    correct: item.pregunta.correctoIdx,
+  };
+  return <RevisionPregunta item={{ ...item, pregunta }} {...props} />;
 }
 function SelectorCurso({ grupos, cursoSeleccionado, onSeleccionar }) {
   return (

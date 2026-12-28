@@ -17,7 +17,7 @@ export function hayCaminoApp() {
 export function fraseInvitacion() {
   if (window.marcstudy?.esPruebaStore) return " Compra la versión completa para usarlo sin límite.";
   if (!esAppInstalada() && /Android/i.test(navigator.userAgent)) return " Próximamente en Play Store.";
-  if (!EXIGIR_LICENCIA) return esAppInstalada() ? "" : " Instala la app para usarlo sin límite.";
+  if (!EXIGIR_LICENCIA) return esAppInstalada() ? "" : " Cómprala en Microsoft Store (S/ 7) para usarlo sin límite.";
   return esAppInstalada()
     ? " Activa tu licencia para usarlo sin límite."
     : " Instala la app y activa tu licencia para usarlo sin límite.";
@@ -61,7 +61,7 @@ export default function AccionesApp({ onVolver }) {
         </>
       )}
 
-      {enApp && !prueba && (
+      {EXIGIR_LICENCIA && enApp && !prueba && (
         <button
           type="button"
           className="duelo-btn duelo-btn--primary"

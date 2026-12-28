@@ -333,7 +333,7 @@ export default function DueloModal({
           <>
             <h3 className="duelo-titulo">Llegaste al límite</h3>
             <p className="duelo-ayuda">
-              {esAppInstalada() ? "Sin licencia" : "En la web"} puedes jugar{" "}
+              {esAppInstalada() ? "En la versión de prueba" : "En la web"} puedes jugar{" "}
               {LIMITE_WEB} partidas multijugador.
               {hayCaminoApp() && fraseInvitacion()}
             </p>

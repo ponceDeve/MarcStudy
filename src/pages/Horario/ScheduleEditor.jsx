@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { DIAS_SEMANA, DIA_LABELS } from "../../lib/horarioProgress";
+import { DIAS_SEMANA, DIA_LABELS, cursosRecomendados } from "../../lib/horarioProgress";
 import {
   MAX_CURSOS_POR_DIA,
   LIMITE_NOMBRE_CURSO,
 } from "../../lib/scheduleStorage";
 import temario from "../../data/coursesSemanas.json";
+import { iconoDeCurso } from "../../components/Buscador";
 import { buscarConPuntaje, normalizarTexto } from "../../lib/buscador";
 
 const CURSOS = Object.keys(temario).map((nombre) => ({ nombre }));
@@ -18,7 +19,10 @@ const NOMBRE_DIA = {
   sabado: "sábado",
   domingo: "domingo",
 };
-const OPCIONES_POMODOROS = [1, 2, 3, 4, 5, 6];
+
+const diaDeHoy = () => DIAS_SEMANA[(new Date().getDay() + 6) % 7];
+// Solo hoy trae cursos por defecto; los demás días empiezan vacíos.
+const porDefecto = (dia) => (dia === diaDeHoy() ? cursosRecomendados(dia) : []);
 
 export default function ScheduleEditor({
   open,
@@ -34,25 +38,51 @@ export default function ScheduleEditor({
   const [editingIdx, setEditingIdx] = useState(null);
 
   const [nombreCurso, setNombreCurso] = useState("");
-  const [pomodoros, setPomodoros] = useState(4);
+  const [porEliminar, setPorEliminar] = useState(null);
   const [sugerenciaActiva, setSugerenciaActiva] = useState(-1);
 
   const cursosDelDia = horario[diaActivo] || [];
+  const [restaurados, setRestaurados] = useState([]);
+  const recomendados = porDefecto(diaActivo);
+  const esRecomendado =
+    cursosDelDia.map((c) => c.subject).join("|") === recomendados.join("|");
   const nombreExcedido = nombreCurso.length > LIMITE_NOMBRE_CURSO;
   const puedeAgregarMas = cursosDelDia.length < MAX_CURSOS_POR_DIA;
 
+  // El header queda visible y la página de fondo no se desplaza.
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const antes = [html.style.overflow, document.body.style.overflow];
+    html.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("is-editando-horario");
+    return () => {
+      [html.style.overflow, document.body.style.overflow] = antes;
+      document.body.classList.remove("is-editando-horario");
+    };
+  }, [open]);
+
   useEffect(() => {
     if (open) {
-      setHorario(JSON.parse(JSON.stringify(horarioInicial || {})));
+      setHorario(
+        Object.fromEntries(
+          Object.entries(horarioInicial || {}).map(([dia, lista]) => [
+            dia,
+            lista.map((c) => ({ ...c })),
+          ])
+        )
+      );
+      setPorEliminar(null);
+      setRestaurados([]);
       const configurados = DIAS_SEMANA.filter(
         (d) => horarioInicial[d] && horarioInicial[d].length > 0
       );
-      const hoy = DIAS_SEMANA[(new Date().getDay() + 6) % 7];
+      const hoy = diaDeHoy();
       setDiaActivo(configurados.includes(hoy) ? hoy : configurados[0] || "lunes");
       setShowForm(false);
       setEditingIdx(null);
       setNombreCurso("");
-      setPomodoros(4);
       setSugerenciaActiva(-1);
     }
   }, [open, horarioInicial]);
@@ -67,7 +97,9 @@ export default function ScheduleEditor({
       // 1. Esc: Cerrar formulario actual o cerrar el modal
       if (e.key === "Escape") {
         e.preventDefault();
-        if (showForm) {
+        if (porEliminar !== null) {
+          setPorEliminar(null);
+        } else if (showForm) {
           setShowForm(false);
         } else {
           onCerrar();
@@ -78,8 +110,7 @@ export default function ScheduleEditor({
       // 2. Ctrl + S (o Cmd + S): Guardar y salir
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
         e.preventDefault();
-        onGuardar(horario);
-        onCerrar();
+        if (!showForm) guardarHorario();
         return;
       }
 
@@ -106,12 +137,6 @@ export default function ScheduleEditor({
         return;
       }
 
-      // 5. Alt + 1-6: Seleccionar pomodoros rápidamente
-      if (showForm && e.altKey && e.key >= "1" && e.key <= "6") {
-        e.preventDefault();
-        setPomodoros(parseInt(e.key, 10));
-        return;
-      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -122,6 +147,8 @@ export default function ScheduleEditor({
     horario,
     diaActivo,
     puedeAgregarMas,
+    porEliminar,
+    restaurados,
     onGuardar,
     onCerrar,
   ]);
@@ -145,9 +172,22 @@ export default function ScheduleEditor({
   function cambiarDia(dia) {
     setDiaActivo(dia);
     setShowForm(false);
+    setPorEliminar(null);
+  }
+
+  function guardarHorario() {
+    // Un día restaurado vuelve a seguir el plan, salvo que se haya editado después.
+    const sinCambiosPropios = restaurados.filter(
+      (d) =>
+        (horario[d] || []).map((c) => c.subject).join("|") ===
+        porDefecto(d).join("|")
+    );
+    onGuardar(horario, sinCambiosPropios);
+    onCerrar();
   }
 
   function eliminarCurso(idx) {
+    setPorEliminar(null);
     setHorario((prev) => {
       const lista = [...(prev[diaActivo] || [])];
       lista.splice(idx, 1);
@@ -155,16 +195,24 @@ export default function ScheduleEditor({
     });
   }
 
+  function restaurarDia() {
+    setPorEliminar(null);
+    setHorario((prev) => ({
+      ...prev,
+      [diaActivo]: recomendados.map((subject) => ({ subject, pomodoros: 1 })),
+    }));
+    setRestaurados((prev) => [...new Set([...prev, diaActivo])]);
+  }
+
   function abrirFormulario(idx = null) {
     if (idx !== null) {
       setEditingIdx(idx);
       setNombreCurso(cursosDelDia[idx].subject);
-      setPomodoros(cursosDelDia[idx].pomodoros);
     } else {
       setEditingIdx(null);
       setNombreCurso("");
-      setPomodoros(4);
     }
+    setPorEliminar(null);
     setSugerenciaActiva(-1);
     setShowForm(true);
   }
@@ -180,10 +228,13 @@ export default function ScheduleEditor({
       const listaActual = [...(prev[diaActivo] || [])];
 
       if (editingIdx !== null) {
-        listaActual[editingIdx] = { subject: cursoReal.nombre, pomodoros };
+        listaActual[editingIdx] = {
+          ...listaActual[editingIdx],
+          subject: cursoReal.nombre,
+        };
       } else {
         if (!puedeAgregarMas) return prev;
-        listaActual.push({ subject: cursoReal.nombre, pomodoros });
+        listaActual.push({ subject: cursoReal.nombre, pomodoros: 1 });
       }
 
       return { ...prev, [diaActivo]: listaActual };
@@ -220,17 +271,17 @@ export default function ScheduleEditor({
 
   return createPortal(
     <div className="editor-overlay">
-      <div className="editor-card">
+      <div className="editor-card" role="region" aria-labelledby="editor-titulo">
         <div className="editor-header">
-          <h2 className="editor-titulo">Editar Horario</h2>
-          <button 
-            className="editor-cerrar" 
-            onClick={onCerrar} 
-            title="Cerrar (Esc)"
-            aria-label="Cerrar modal"
+          <button
+            className="editor-cerrar"
+            onClick={onCerrar}
+            title="Volver (Esc)"
+            aria-label="Volver sin guardar"
           >
-            <i className="fa-solid fa-times" />
+            <i className="fa-solid fa-arrow-left" />
           </button>
+          <h2 className="editor-titulo" id="editor-titulo">Editar horario</h2>
         </div>
 
         <div className="editor-tabs">
@@ -247,39 +298,68 @@ export default function ScheduleEditor({
         </div>
 
         <div className="editor-body">
-          <h3 className="editor-seccion-titulo">Cursos para el {NOMBRE_DIA[diaActivo]}</h3>
+          {showForm && (
+            <h3 className="editor-seccion-titulo">
+              {`${editingIdx !== null ? "Editar" : "Agregar"} curso del ${NOMBRE_DIA[diaActivo]}`}
+            </h3>
+          )}
 
           {/* VISTA 1: Lista de Cursos */}
           {!showForm && (
             <>
               {cursosDelDia.length === 0 ? (
                 <p className="editor-texto-vacio">
-                  Día libre. No hay cursos agregados.
+                  Día libre. Usa «Agregar» para sumar un curso.
                 </p>
               ) : (
                 <div className="editor-lista">
                   {cursosDelDia.map((c, i) => (
-                    <div key={i} className="editor-item">
-                      <div className="editor-item-info">
-                        <span className="editor-item-nombre">{c.subject}</span>
-                        <span className="editor-item-pomo">{c.pomodoros} pomodoros ({(c.pomodoros * 30)} min)</span>
-                      </div>
-                      <div className="editor-acciones-item">
-                        <button
-                          className="editor-icon-btn"
-                          onClick={() => abrirFormulario(i)}
-                          title="Editar curso"
-                        >
-                          <i className="fa-solid fa-pen" />
-                        </button>
-                        <button
-                          className="editor-icon-btn is-danger"
-                          onClick={() => eliminarCurso(i)}
-                          title="Eliminar curso"
-                        >
-                          <i className="fa-solid fa-trash-can" />
-                        </button>
-                      </div>
+                    <div
+                      key={i}
+                      className={`editor-item ${porEliminar === i ? "is-confirmando" : ""}`}
+                    >
+                      {porEliminar === i ? (
+                        <>
+                          <span className="editor-item-nombre">
+                            ¿Eliminar {c.subject}?
+                          </span>
+                          <div className="editor-confirmar">
+                            <button autoFocus onClick={() => setPorEliminar(null)}>
+                              No
+                            </button>
+                            <button className="is-danger" onClick={() => eliminarCurso(i)}>
+                              Eliminar
+                            </button>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <span className="editor-item-inicial" aria-hidden="true">
+                            <i className={iconoDeCurso(c.subject)} />
+                          </span>
+                          <div className="editor-item-info">
+                            <span className="editor-item-nombre">{c.subject}</span>
+                          </div>
+                          <div className="editor-acciones-item">
+                            <button
+                              className="editor-icon-btn"
+                              onClick={() => abrirFormulario(i)}
+                              title="Editar curso"
+                              aria-label={`Editar ${c.subject}`}
+                            >
+                              <i className="fa-solid fa-pen" />
+                            </button>
+                            <button
+                              className="editor-icon-btn is-danger"
+                              onClick={() => setPorEliminar(i)}
+                              title="Eliminar curso"
+                              aria-label={`Eliminar ${c.subject}`}
+                            >
+                              <i className="fa-solid fa-trash-can" />
+                            </button>
+                          </div>
+                        </>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -287,13 +367,24 @@ export default function ScheduleEditor({
             </>
           )}
 
+          {!showForm && (diaActivo === diaDeHoy() || !esRecomendado) && (
+            <button
+              className="editor-restaurar"
+              onClick={restaurarDia}
+              disabled={esRecomendado}
+            >
+              <i className="fa-solid fa-rotate-left" />
+              {esRecomendado
+                ? "Ya tienes los cursos recomendados"
+                : diaActivo === diaDeHoy()
+                  ? "Volver a los cursos recomendados"
+                  : "Quitar los cursos de este día"}
+            </button>
+          )}
+
           {/* VISTA 2: Formulario de Agregar / Editar */}
           {showForm && (
             <div className="editor-add-box">
-              <h4 className="editor-form-titulo">
-                {editingIdx !== null ? "Editar curso" : "Agregar un curso nuevo"}
-              </h4>
-
               <div className="editor-input-wrap">
                 <input autoComplete="off"
                   autoFocus
@@ -306,6 +397,21 @@ export default function ScheduleEditor({
                   placeholder="Escribe el nombre..."
                   className={`editor-input ${nombreExcedido ? "is-error" : ""}`}
                 />
+              <div className="editor-feedback-container">
+                {nombreCurso.trim() && sugerencias.length === 0 && !coincideExacto ? (
+                  <p className="editor-error-msg">
+                    Curso no encontrado
+                  </p>
+                ) : repetido ? (
+                  <p className="editor-error-msg">Ese curso ya está en este día</p>
+                ) : (
+                  <span />
+                )}
+                <p className={`editor-char-count ${nombreExcedido ? "is-error" : ""}`}>
+                  {nombreCurso.length}/{LIMITE_NOMBRE_CURSO}
+                </p>
+              </div>
+
                 {sugerencias.length > 0 && !coincideExacto && (
                   <div className="editor-sugerencias">
                     {sugerencias.map((c, index) => (
@@ -324,51 +430,6 @@ export default function ScheduleEditor({
                 )}
               </div>
 
-              <div className="editor-feedback-container">
-                {nombreCurso.trim() && sugerencias.length === 0 && !coincideExacto ? (
-                  <p className="editor-error-msg">
-                    Curso no encontrado
-                  </p>
-                ) : repetido ? (
-                  <p className="editor-error-msg">Ese curso ya está en este día</p>
-                ) : (
-                  <span />
-                )}
-                <p className={`editor-char-count ${nombreExcedido ? "is-error" : ""}`}>
-                  {nombreCurso.length}/{LIMITE_NOMBRE_CURSO}
-                </p>
-              </div>
-
-              <p className="editor-pomo-label">
-                Cantidad de pomodoros (Usa Alt + 1-6)
-              </p>
-
-              <div
-                className="editor-pomo-grid"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowRight") {
-                    e.preventDefault();
-                    setPomodoros((p) => Math.min(6, p + 1));
-                  } else if (e.key === "ArrowLeft") {
-                    e.preventDefault();
-                    setPomodoros((p) => Math.max(1, p - 1));
-                  }
-                }}
-              >
-                {OPCIONES_POMODOROS.map((n) => (
-                  <button
-                    key={n}
-                    tabIndex={-1}
-                    className={`editor-pomo-btn ${pomodoros === n ? "is-on btn-primary" : ""}`}
-                    onClick={() => setPomodoros(n)}
-                    title={`Seleccionar ${n} pomodoros (Alt + ${n})`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-
               <div className="editor-form-acciones">
                 <button
                   className="editor-btn-add is-primary btn-primary"
@@ -376,7 +437,7 @@ export default function ScheduleEditor({
                   onClick={guardarCursoFormulario}
                   title="Guardar curso (Enter)"
                 >
-                  {editingIdx !== null ? "Guardar cambios" : "Añadir curso"}
+                  Guardar curso
                 </button>
                 <button
                   className="editor-btn-add editor-btn-outline"
@@ -411,15 +472,12 @@ export default function ScheduleEditor({
             </button>
             <button
               className="editor-btn-save btn-primary icon-only-btn"
-              onClick={() => {
-                onGuardar(horario);
-                onCerrar();
-              }}
+              onClick={guardarHorario}
               title="Guardar Todo (Ctrl + S)"
-              aria-label="Guardar Cambios"
+              aria-label="Guardar horario"
             >
               <i className="fa-solid fa-floppy-disk" /> 
-              Guardar
+              Guardar horario
             </button>
           </div>
         )}
