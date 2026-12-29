@@ -37,7 +37,6 @@ import CongratulationsAlert from "../../components/CongratulationsAlert";
 import RendirseModal from "../../components/RendirseModal";
 import {
   guardarRetorno,
-  limpiarPomodoroCompartido,
   leerYLimpiarRetorno
 } from "../../lib/pomodoroShared";
 import { usePomodoro } from "../../context/PomodoroContext";
@@ -454,22 +453,15 @@ export default function MiEstudioPage() {
   const [esModoAdicionales, setEsModoAdicionales] = useState(false);
   const [pomodoroAlarmaAbierta, setPomodoroAlarmaAbierta] = useState(false);
   const [pomodoroAlarmaLabel, setPomodoroAlarmaLabel] = useState("");
-  const pomodoroEstuvoCorriendoRef = useRef(false);
   const pomodoro = usePomodoro();
+  // Se recuerda el último fin ya visto para no repetir el aviso al volver.
+  const finVistoRef = useRef(pomodoro.finSesion);
   useEffect(() => {
-    if (pomodoro.isRunning) {
-      pomodoroEstuvoCorriendoRef.current = true;
-      return;
-    }
-    if (
-      pomodoroEstuvoCorriendoRef.current &&
-      pomodoro.secondsLeft === 0
-    ) {
-      setPomodoroAlarmaLabel(pomodoro.label || "");
-      setPomodoroAlarmaAbierta(true);
-    }
-    pomodoroEstuvoCorriendoRef.current = false;
-  }, [pomodoro.isRunning, pomodoro.secondsLeft, pomodoro.label]);
+    if (pomodoro.finSesion === finVistoRef.current) return;
+    finVistoRef.current = pomodoro.finSesion;
+    setPomodoroAlarmaLabel(pomodoro.finSesion?.label || "");
+    setPomodoroAlarmaAbierta(true);
+  }, [pomodoro.finSesion]);
   // Mientras este aviso está abierto, la pregunta "¿añadir otro pomodoro?"
   // espera; sale cuando lo cierras (u omites, o vas al Pomodoro).
   useEffect(() => {
@@ -479,7 +471,6 @@ export default function MiEstudioPage() {
   }, [pomodoroAlarmaAbierta]);
   function irAPomodoroDesdeAlarma() {
     setPomodoroAlarmaAbierta(false);
-    limpiarPomodoroCompartido();
     if (topicData?.tema) guardarRetorno(topicData.tema);
     navigate("/pomodoro");
   }
@@ -2831,7 +2822,6 @@ ${bloques.join("\n\n\n")}`;
           setPomodoroAlarmaAbierta(
             false
           );
-          limpiarPomodoroCompartido();
         }}
       />
       {topicData && (

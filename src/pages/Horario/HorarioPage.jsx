@@ -476,7 +476,9 @@ export default function HorarioPage() {
     }
     const label = activeCourse
       ? `${activeCourse.subject} · ${
-          activeTasks[taskIndex]?.detail || ""
+          activeTasks[taskIndex]?.type === "rest"
+            ? "Descanso"
+            : activeTasks[taskIndex]?.detail || ""
         }`
       : cursoRapidoPreparado
         ? `${cursoRapidoPreparado} · Pomodoro 1 de 4`
@@ -624,14 +626,8 @@ export default function HorarioPage() {
         progresoActual[progressKey(day, subject)] || 0;
       const siguiente = activeTasks[idx];
       if (siguiente) {
-        if (siguiente.type === "rest") {
-          pomodoro.iniciar(
-            siguiente.duration,
-            `${subject} · Descanso`,
-            subject,
-            day
-          );
-        } else {
+        // El descanso ya lo deja listo PomodoroContext (sin iniciarlo).
+        if (siguiente.type !== "rest") {
           resetConSync(siguiente.duration);
         }
       }

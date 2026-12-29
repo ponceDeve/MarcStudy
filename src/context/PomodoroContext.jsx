@@ -15,6 +15,7 @@ import { avanzarProgresoPomodoro } from "../lib/horarioProgress";
 import { registrarTiempoEstudio } from "../lib/estadisticas";
 const PomodoroContext = createContext(null);
 const UMBRAL_ABANDONO_MS = 2 * 60 * 60 * 1000;
+const DESCANSO_MIN = 5;
 // Fecha local actual.
 // Se usa la fecha real y no el nombre del día de la semana,
 // porque "lunes" vuelve a aparecer cada semana.
@@ -36,6 +37,9 @@ export function PomodoroProvider({ children }) {
   // de un curso y falta responder si se quiere añadir otro. Vive aquí (y
   // no en HorarioPage) para que salga desde cualquier sección.
   const [preguntaAgregar, setPreguntaAgregar] = useState(null);
+  // Último cronómetro que llegó a cero. Sirve para avisar aunque el
+  // descanso arranque en el mismo instante.
+  const [finSesion, setFinSesion] = useState(null);
   // true mientras Mi Estudio muestra su aviso "¡Se acabó el tiempo!": la
   // pregunta de añadir otro pomodoro espera a que ese aviso se cierre.
   const [avisoFinAbierto, setAvisoFinAbierto] = useState(false);
@@ -93,6 +97,7 @@ export function PomodoroProvider({ children }) {
         setEndTimestamp(null);
         setFecha("");
         limpiarPomodoroCompartido();
+        setFinSesion({ label: labelRef.current });
         // Solo cuenta como estudio si no era un descanso.
         if (!/descanso/i.test(labelRef.current)) {
           registrarTiempoEstudio(totalRef.current);
@@ -115,6 +120,17 @@ export function PomodoroProvider({ children }) {
             subject: subjectRef.current,
             completado: !!resultado?.completado,
           });
+        }
+        // Terminó un pomodoro de un curso: el reloj queda listo con el
+        // descanso, en cualquier sección, hasta que se presione Iniciar.
+        if (subjectRef.current && !/descanso/i.test(labelRef.current)) {
+          const seg = DESCANSO_MIN * 60;
+          const nuevaLabel = `${subjectRef.current} · Descanso`;
+          labelRef.current = nuevaLabel;
+          totalRef.current = seg;
+          setTotalSeconds(seg);
+          setSecondsLeft(seg);
+          setLabel(nuevaLabel);
         }
       } else {
         setSecondsLeft(remaining);
@@ -287,6 +303,7 @@ export function PomodoroProvider({ children }) {
     registrarOnComplete,
     preguntaAgregar,
     cerrarPreguntaAgregar,
+    finSesion,
     avisoFinAbierto,
     setAvisoFinAbierto,
   };
