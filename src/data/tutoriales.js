@@ -54,6 +54,12 @@ export const TUTORIALES = {
       },
       {
         pose: "senala",
+        audio: "inicio-16",
+        destino: '.topbar__nav a[title="Ver mi progreso"]',
+        texto: "En Progreso ves tus estadísticas, y en Historial tus simulacros anteriores.",
+      },
+      {
+        pose: "senala",
         audio: "inicio-07",
         destino: ".welcome-section__logros",
         texto: "Aquí ves cuántos temas has completado del total.",
@@ -61,14 +67,13 @@ export const TUTORIALES = {
       {
         pose: "habla",
         audio: "inicio-08",
-        destino: ".welcome-section__continuar-btn",
-        texto:
-          "Continuar te lleva al último tema que abriste. Si todavía no abriste ninguno, te avisará que no hay tema.",
+        destino: '.inicio-card__enlace',
+        texto: "Este botón retoma tu última lectura. Si aún no abriste ningún tema, sirve para buscar uno.",
       },
       {
         pose: "senala",
         audio: "inicio-09",
-        destino: ".welcome-section__simulacro-panel",
+        destino: '.inicio-card__cta',
         texto:
           "Rendir simulacro abre una ventana para escoger tu área. El examen dura 3 horas.",
       },
@@ -90,7 +95,7 @@ export const TUTORIALES = {
         pose: "senala",
         audio: "inicio-13",
         destino: ".welcome-section__ver-temas",
-        texto: "Ver temas abre el mapa de temas del curso. Con tres estrellas en un tema, se desbloquea el siguiente.",
+        texto: "Ver temas abre el mapa del curso. Puedes entrar al tema que quieras.",
       },
       {
         pose: "senala",
@@ -105,6 +110,12 @@ export const TUTORIALES = {
         destino: ".welcome-section__carousel-dots",
         texto:
           "Los cursos se agrupan en Letras, Ciencias y Matemática. Desliza o usa los puntos para cambiar de categoría.",
+      },
+      {
+        pose: "senala",
+        audio: "inicio-17",
+        destino: '.app-footer__enlaces',
+        texto: "Al final de la página puedes reportar un problema o enviar una consulta.",
       },
       {
         pose: "celebra",
@@ -124,6 +135,12 @@ export const TUTORIALES = {
         pose: "saluda",
         audio: "pomodoro-01",
         texto: "¡Hola! Aquí estudias con el método Pomodoro: 25 minutos de estudio y 5 de descanso.",
+      },
+      {
+        pose: "senala",
+        audio: "pomodoro-11",
+        destino: '.horario__day-tabs',
+        texto: "Con estos botones cambias de día de la semana.",
       },
       {
         pose: "senala",
@@ -491,6 +508,12 @@ export const TUTORIALES = {
         texto: "Marca la casilla de cada punto cuando lo hayas entendido. Así avanzas hacia completar el tema.",
       },
       {
+        pose: "senala",
+        audio: "teoria-14",
+        destino: '.teoria-explicacion-extra',
+        texto: "Debajo de cada punto está su explicación. Léela junto con el texto.",
+      },
+      {
         // Solo si el punto visible tiene palabras del glosario.
         pose: "senala",
         audio: "teoria-05",
@@ -529,6 +552,12 @@ export const TUTORIALES = {
         destino: ".teoria-boton-completar",
         texto:
           "Completar se activa cuando marcas todos los puntos de teoría, sin contar la sección Ejercicios.",
+      },
+      {
+        pose: "senala",
+        audio: "teoria-15",
+        destino: '.exercises-section',
+        texto: "En Práctica de Ejercicios resuelves los ejercicios del tema, solo o en multijugador con otra persona.",
       },
       {
         // Escritorio. En celular la barra está oculta y este paso se salta solo.
@@ -738,13 +767,7 @@ export const TUTORIALES = {
         audio: "mapa-temas-05",
         pose: "senala",
         destino: ".level-cell__estrellas",
-        texto: "Las estrellas muestran tu avance en cada tema. Con 3 estrellas se desbloquea el siguiente.",
-      },
-      {
-        audio: "mapa-temas-06",
-        pose: "senala",
-        destino: ".level-cell--bloqueado .level-btn",
-        texto: "El candado indica un tema bloqueado. Completa el anterior con 3 estrellas para abrirlo.",
+        texto: "Las estrellas muestran tu avance en cada tema.",
       },
       {
         audio: "mapa-temas-07",
@@ -845,7 +868,13 @@ export const TUTORIALES = {
         audio: "perfil-03",
         pose: "senala",
         destino: ".welcome-input",
-        texto: "Escribe tu nombre. Puede tener hasta 30 letras.",
+        texto: "Escribe tu nombre. Solo letras, hasta 15.",
+      },
+      {
+        pose: "senala",
+        audio: "perfil-07",
+        destino: '.editar-nombre-card .btn-google, .editar-nombre-card .cuenta-conectada',
+        texto: "Aquí vinculas tu cuenta de Google para guardar tu progreso.",
       },
       {
         audio: "perfil-04",
@@ -893,19 +922,25 @@ export const TUTORIALES = {
       {
         audio: "progreso-04",
         pose: "senala",
-        destino: '.progreso__cursos',
+        destino: '.progreso__bloque:nth-of-type(1)',
         texto: "Aquí ves cuántos temas completaste en cada curso.",
+      },
+      {
+        pose: "senala",
+        audio: "progreso-08",
+        destino: '.progreso__bloque:nth-of-type(2)',
+        texto: "Este gráfico muestra cómo evolucionan tus puntajes en los simulacros.",
       },
       {
         audio: "progreso-05",
         pose: "senala",
-        destino: '.progreso__panel:nth-of-type(2)',
+        destino: '.progreso__panel:nth-of-type(3)',
         texto: "Aquí se ven los recordatorios de repaso. En Android eliges las horas; en Windows son fijas.",
       },
       {
         audio: "progreso-06",
         pose: "senala",
-        destino: '.progreso__panel:nth-of-type(3) .progreso__acciones',
+        destino: '.progreso__panel:nth-of-type(4) .progreso__acciones',
         texto: "Exportar crea un archivo con tu progreso. Importar lo carga y reemplaza el de este equipo. La licencia no se copia.",
       },
       {
@@ -968,13 +1003,13 @@ export const TUTORIALES = {
       {
         audio: "licencia-01",
         pose: "saluda",
-        texto: "¡Hola! Aquí conoces lo que suma la licencia.",
+        texto: "¡Hola! Aquí conoces lo que trae la app de MarcStudy.",
       },
       {
         audio: "licencia-02",
         pose: "senala",
-        destino: '.licencia__precio',
-        texto: "Este es el precio de la licencia.",
+        destino: '.licencia__intro',
+        texto: "Aquí ves qué es la app y cuánto cuesta.",
       },
       {
         audio: "licencia-03",
@@ -992,7 +1027,7 @@ export const TUTORIALES = {
         audio: "licencia-05",
         pose: "senala",
         destino: '.licencia__botones',
-        texto: "Desde estos botones compras la licencia o descargas la app. Antes verás una confirmación.",
+        texto: "Este botón abre la app en Microsoft Store. Antes verás una confirmación.",
       },
       {
         audio: "licencia-06",

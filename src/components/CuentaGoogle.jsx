@@ -7,7 +7,7 @@ import {
   resolverConflicto,
 } from "../lib/nube";
 import { esAppInstalada } from "../lib/limitesWeb";
-import "../styles/apoyo.scss";
+import "../styles/_apoyo.scss";
 
 // Muestra solo el inicio del correo: jun…@gmail.com
 const correoCorto = (correo = "") => {

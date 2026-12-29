@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useBotonAtras } from "../lib/botonAtras";
-import "../styles/bienvenida.scss";
+import "../styles/_bienvenida.scss";
 
 const CLAVE = "marcstudy_bienvenida_vista";
 

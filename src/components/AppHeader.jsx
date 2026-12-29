@@ -531,6 +531,14 @@ export default function AppHeader({
             setNombreUsuario(n);
             setFotoUsuario(f);
             setEditarPerfilAbierto(false);
+            // Si lo dejó vacío, no volver a pedirlo en esta sesión.
+            if (!n) {
+              try {
+                sessionStorage.setItem("miEstudio_perfilOmitido", "1");
+              } catch {
+                /* noop */
+              }
+            }
           }}
           onCancelar={() => {
             if (!nombreUsuario) {

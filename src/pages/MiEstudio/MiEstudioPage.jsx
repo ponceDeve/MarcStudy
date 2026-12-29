@@ -54,6 +54,9 @@ import {
 } from "../../lib/estrellasJuego";
 import SeleccionAreaModal from "../Examen/SeleccionAreaModal";
 import "katex/dist/katex.min.css";
+const claveEnlace = (archivo) =>
+  archivo.replace(/^temas\//i, "").replace(/\.json$/i, "");
+
 const OPCIONES_BUSQUEDA = manifest.cursos.flatMap((curso) => [
   { type: "curso", nombre: curso.nombre },
   ...curso.temas.map((tema) => ({
@@ -69,6 +72,24 @@ function normalizarTexto(texto) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+// Nombre legible para la URL: sin tildes ni símbolos, con guiones.
+const aSlug = (texto) =>
+  normalizarTexto(texto)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// archivo del tema -> "curso/nombre-del-tema". Si dos temas del mismo curso
+// se llaman igual, los siguientes llevan -2, -3...
+const ENLACES_TEMA = new Map();
+const enlacesUsados = new Set();
+for (const item of OPCIONES_BUSQUEDA) {
+  if (item.type !== "tema") continue;
+  const base = `${aSlug(item.curso)}/${aSlug(item.tema)}`;
+  let enlace = base;
+  for (let n = 2; enlacesUsados.has(enlace); n++) enlace = `${base}-${n}`;
+  enlacesUsados.add(enlace);
+  ENLACES_TEMA.set(item.archivo, enlace);
 }
 // Busca en el manifest el tema recomendado (por curso y nombre, sin
 // importar mayúsculas ni tildes) para poder abrirlo desde el inicio.
@@ -246,6 +267,10 @@ export default function MiEstudioPage() {
       (id) => idsTeoriaNormal.includes(id)
     ).length;
     const progreso = correctas / total;
+    localStorage.setItem(
+      `avance_${topicData.curso}_${topicData.tema}`,
+      String(Math.round(progreso * 100))
+    );
     const estrellas =
       progreso >= 1
         ? 3
@@ -1220,6 +1245,23 @@ ${bloques.join("\n\n\n")}`;
   const [simulacroModalOpen, setSimulacroModalOpen] =
     useState(false);
   useEffect(() => {
+    // Enlace directo a un tema: ?tema=curso/nombre-del-tema
+    // (también se aceptan los enlaces antiguos con la ruta del archivo)
+    const enlace = searchParams.get("tema");
+    if (enlace) {
+      const temaEnlace = OPCIONES_BUSQUEDA.find(
+        (item) =>
+          item.type === "tema" &&
+          (ENLACES_TEMA.get(item.archivo) === enlace ||
+            claveEnlace(item.archivo) === enlace)
+      );
+      if (temaEnlace) {
+        omitirModoEstudioRef.current = true;
+        seleccionarItem(temaEnlace);
+        return;
+      }
+    }
+
     let q = searchParams.get("q");
     if (!q && searchParams.get("inicio")) {
       // Se pidió ir a Inicio de verdad: no reabrir el tema guardado de Pomodoro.
@@ -1255,6 +1297,25 @@ ${bloques.join("\n\n\n")}`;
       window.location.pathname
     );
   }, []);
+  // La barra de direcciones muestra el enlace del tema abierto, para copiarlo.
+  // Va después del efecto que lee la URL, para no borrarla antes de leerla.
+  const habiaTemaRef = useRef(false);
+  useEffect(() => {
+    const archivo = topicData?.archivo;
+    if (!archivo && !habiaTemaRef.current) return;
+    habiaTemaRef.current = Boolean(archivo);
+    const consulta = archivo
+      ? `?tema=${encodeURIComponent(
+        ENLACES_TEMA.get(archivo) || claveEnlace(archivo)
+      ).replace(/%2F/g, "/")}`
+      : "";
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + consulta
+    );
+  }, [topicData?.archivo]);
+
   function avanzarCard() {
     if (stage === "theory") return;
     if (repasoQuizActivo) {
@@ -2634,6 +2695,26 @@ ${bloques.join("\n\n\n")}`;
   } catch {
     ultimoTemaInicio = null;
   }
+  const avanceUltimoTema = ultimoTemaInicio
+    ? Number(
+        localStorage.getItem(
+          `avance_${ultimoTemaInicio.curso}_${ultimoTemaInicio.tema}`
+        )
+      ) || 0
+    : 0;
+
+  const hora = new Date().getHours();
+  const saludo =
+    hora < 12 ? "Buenos días" : hora < 19 ? "Buenas tardes" : "Buenas noches";
+  const momento = hora < 12 ? "manana" : hora < 19 ? "tarde" : "noche";
+  let nombreInicio = "";
+  try {
+    const n = JSON.parse(localStorage.getItem("miEstudio_nombreUsuario"));
+    if (typeof n === "string") nombreInicio = n.trim();
+  } catch {
+    /* Sin datos guardados: se muestra el saludo sin nombre. */
+  }
+
   const wrapClass = [
     "mi-estudio__wrap",
     stage === "question"
@@ -3141,26 +3222,92 @@ ${bloques.join("\n\n\n")}`;
               }
             />
             <div className="mi-estudio__home-screen">
-              <section className="mi-estudio__intro">
-                <div className="mi-estudio__intro-content">
-                  <h1 className="mi-estudio__intro-title">
-                    Aprende y domina{" "}
-                    <span className="mi-estudio__intro-highlight">
-                      cada tema
+              <section className={`mi-estudio__intro escena escena--${momento}`}>
+                <div className="escena__texto">
+                  <span className="escena__saludo">
+                    {saludo}
+                    {nombreInicio ? `, ${nombreInicio}` : ""}
+                  </span>
+                  <h1>¡Bienvenido a MarcStudy!</h1>
+                  <p>
+                    Qué bueno tenerte aquí. Cada tema que dominas es un paso
+                    más hacia la cima. Hoy puedes dar el siguiente.
+                  </p>
+                  <button
+                    type="button"
+                    className="escena__boton"
+                    onClick={() =>
+                      document
+                        .getElementById("inicio-estudio")
+                        ?.scrollIntoView({ behavior: "smooth" })
+                    }
+                  >
+                    Empezar a estudiar
+                  </button>
+                </div>
+
+                <svg
+                  className="escena__paisaje"
+                  viewBox="0 0 1200 420"
+                  preserveAspectRatio="xMaxYMax slice"
+                  aria-hidden="true"
+                >
+                  <circle className="escena__astro" cx="980" cy="150" r="62" />
+                  <path
+                    fill="#2f6f8f"
+                    opacity="0.55"
+                    d="M0 330 180 220 320 300 520 170 700 300 860 200 1200 330V420H0Z"
+                  />
+                  <path
+                    fill="#1f5a73"
+                    d="M0 370 240 290 430 360 620 280 880 90 1020 220 1090 190 1200 270V420H0Z"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="3"
+                    strokeDasharray="2 12"
+                    strokeLinecap="round"
+                    d="M640 400C720 340 860 330 830 265S900 170 880 95"
+                  />
+                  <path stroke="#fff" strokeWidth="4" d="M880 92V40" />
+                  <path fill="#f2a65a" d="M882 40 928 54 882 70Z" />
+                  <path
+                    fill="#143d52"
+                    d="M0 390 200 350 420 395 660 372 900 400 1200 355V420H0Z"
+                  />
+                </svg>
+              </section>
+
+              <section className="inicio-estudio" id="inicio-estudio">
+                <div className="inicio-panel">
+                  <article className="inicio-card">
+                    <span className="inicio-card__badge">
+                      {ultimoTemaInicio ? "En curso" : "Para empezar"}
                     </span>
-                  </h1>
-                  <div className="welcome-section__continuar-wrapper">
-                    {avisoContinuarVacio && (
-                      <span className="aviso-bloqueo">
-                        No hay tema para continuar
-                      </span>
+                    <h2 className="inicio-card__titulo">
+                      {ultimoTemaInicio?.tema || "Elige tu primer tema"}
+                    </h2>
+                    {ultimoTemaInicio ? (
+                      <div className="inicio-card__avance">
+                        <progress
+                          max="100"
+                          value={avanceUltimoTema}
+                          aria-label="Avance de la lectura"
+                        />
+                        <span>{avanceUltimoTema}%</span>
+                      </div>
+                    ) : (
+                      <p className="inicio-card__texto">
+                        Busca un curso y comienza a estudiar.
+                      </p>
                     )}
                     <button
                       type="button"
-                      className="welcome-section__continuar-btn"
+                      className="inicio-card__enlace"
                       onClick={() => {
                         if (!ultimoTemaInicio) {
-                          mostrarAvisoContinuarVacio();
+                          setSearchOpen(true);
                           return;
                         }
                         seleccionarItem({
@@ -3171,39 +3318,26 @@ ${bloques.join("\n\n\n")}`;
                         });
                       }}
                     >
-                      <span className="welcome-section__continuar-label">
-                        Continuar:
-                      </span>
-                      <span className="welcome-section__continuar-tema">
-                        {ultimoTemaInicio
-                          ? ultimoTemaInicio.tema
-                          : "..."}
-                      </span>
-                      <i className="fa-solid fa-arrow-right welcome-section__continuar-arrow" />
+                      {ultimoTemaInicio ? "Continuar lectura" : "Buscar tema"} →
                     </button>
+                  </article>
+
+                  <article className="inicio-card">
+                    <h2 className="inicio-card__titulo">
+                      <i className="bi bi-bullseye" aria-hidden="true" />
+                      Simulacro de Examen
+                    </h2>
+                    <p className="inicio-card__texto">
+                      Pon a prueba tus conocimientos con preguntas cronometradas.
+                    </p>
                     <button
                       type="button"
-                      className="welcome-section__simulacro-panel"
-                      onClick={() =>
-                        setSimulacroModalOpen(
-                          true
-                        )
-                      }
-                      aria-label="Rendir simulacro"
+                      className="inicio-card__cta"
+                      onClick={() => setSimulacroModalOpen(true)}
                     >
-                      <span className="welcome-section__simulacro-icon">
-                        <i className="bi bi-bullseye"></i>
-                      </span>
-                      <span className="welcome-section__simulacro-info">
-                        <strong>
-                          Rendir simulacro
-                        </strong>
-                        <span>
-                          Pon a prueba tus conocimientos
-                        </span>
-                      </span>
+                      Rendir simulacro
                     </button>
-                  </div>
+                  </article>
                 </div>
               </section>
               <SeleccionAreaModal
@@ -3273,9 +3407,13 @@ ${bloques.join("\n\n\n")}`;
               </div>
             )}
             <div className="mi-estudio__unirse">
-              <p className="mi-estudio__unirse-texto">
-                ¿Tu rival te pasó un código?
-              </p>
+              <div className="mi-estudio__unirse-info">
+                <h3>Reta a un amigo</h3>
+                <p>
+                  Crea una partida desde los ejercicios de un tema, o únete con
+                  el código que te pasó tu rival.
+                </p>
+              </div>
               <button
                 type="button"
                 className="duelo-btn duelo-btn--destacado"
@@ -3305,7 +3443,7 @@ ${bloques.join("\n\n\n")}`;
             </div>
           </>
         )}
-        {topicData?.secciones && (
+        {topicData?.secciones && stage !== "finished" && (
           <div className="ingles-page">
             <InglesNivelView
               key={topicData.archivo}
@@ -3325,7 +3463,7 @@ ${bloques.join("\n\n\n")}`;
             />
           </div>
         )}
-        {topicData?.leccion && (
+        {topicData?.leccion && stage !== "finished" && (
           <LeccionInglesa
             key={topicData.archivo}
             data={topicData}

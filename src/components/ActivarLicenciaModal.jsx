@@ -3,8 +3,6 @@ import Modal from "./Modal";
 import BotonGoogle from "./BotonGoogle";
 import {
   activarLicencia,
-  comprarLicencia,
-  puedeComprarConCulqi,
   cerrarSesion,
   cancelarInicioNativo,
   limpiarError,
@@ -74,13 +72,6 @@ export default function ActivarLicenciaModal({ open, onClose }) {
     if (!resultado.ok) setError(MENSAJES[resultado.motivo] || MENSAJES.error);
   }
 
-  async function comprar() {
-    setOcupado(true);
-    setError("");
-    const resultado = await comprarLicencia();
-    setOcupado(false);
-    if (!resultado.ok) setError(MENSAJES[resultado.motivo] || MENSAJES.error);
-  }
 
   async function salir() {
     setOcupado(true);
@@ -191,11 +182,6 @@ export default function ActivarLicenciaModal({ open, onClose }) {
           <button type="button" className="duelo-btn duelo-btn--primary" onClick={vincular}>
             Vincular clave
           </button>
-          {puedeComprarConCulqi() && (
-            <button type="button" className="duelo-btn" onClick={comprar}>
-              Comprar licencia
-            </button>
-          )}
           <button type="button" className="duelo-btn" onClick={salir}>
             Cerrar sesión
           </button>

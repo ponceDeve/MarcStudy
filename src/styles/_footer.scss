@@ -66,3 +66,20 @@
     padding: var(--space-4) var(--space-5);
   }
 }
+
+/* En la pantalla de inicio, el espacio sobre el footer toma el color de la
+   franja de arriba del aviso y es mas alto. El footer conserva su color. */
+body:has(.mi-estudio__wrap.is-home) .app-footer {
+  position: relative;
+  margin-top: calc(var(--space-6) * 2);
+}
+body:has(.mi-estudio__wrap.is-home) .app-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(var(--space-6) * 2);
+  background: #dfecec;
+  pointer-events: none;
+}

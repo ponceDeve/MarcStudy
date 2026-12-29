@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import Modal from "./Modal";
-import "../styles/musica.scss";
+import "../styles/_musica.scss";
 import {
   MAX_PISTAS_GUARDADAS,
   MAX_BYTES_GUARDADAS,

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 // Función simple para confeti sin librería externa, explota desde el centro
 function crearConfeti() {
   if (typeof document === "undefined") return;
@@ -18,22 +18,22 @@ function crearConfeti() {
   const centroX = canvas.width / 2;
   const centroY = canvas.height / 2;
   // Crear particulas que explotan desde el centro en todas direcciones
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 35; i++) {
     const angulo = Math.random() * Math.PI * 2;
-    const velocidad = Math.random() * 12 + 4;
+    const velocidad = Math.random() * 6 + 3;
     particulas.push({
       x: centroX,
       y: centroY,
       vx: Math.cos(angulo) * velocidad,
       vy: Math.sin(angulo) * velocidad,
-      size: Math.random() * 6 + 4,
+      size: Math.random() * 4 + 4,
       color: ["#527A9B", "#78958A", "#D6B875", "#8FADC4", "#B8C9BF"][
         Math.floor(Math.random() * 5)
       ],
     });
   }
   let frameCount = 0;
-  const maxFrames = 120; // 2 segundos a 60fps
+  const maxFrames = 90; // 1.5 segundos a 60fps
   const animate = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     particulas.forEach((p) => {
@@ -57,15 +57,20 @@ export default function CongratulationsAlert({
   visible,
   onClose,
 }) {
+  // onClose cambia en cada render: se guarda aparte para que el confeti
+  // se lance una sola vez.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
     if (visible) {
       crearConfeti();
       const timer = setTimeout(() => {
-        onClose?.();
+        onCloseRef.current?.();
       }, 3000);
       return () => clearTimeout(timer);
     }
-  }, [visible, onClose]);
+  }, [visible]);
   if (!visible) return null;
   return (
     <div className="congratulations-alert">

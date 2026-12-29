@@ -1,6 +1,4 @@
-
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
-import { Link } from "react-router-dom";
 import { comprimirFotoUsuario } from "../utils/imagen";
 import {
   listaAvatares,
@@ -13,7 +11,6 @@ import {
   tieneLicencia,
   suscribir,
   leerEstado,
-  puedeComprarConCulqi,
 } from "../lib/licencia";
 import { MOSTRAR_LOGIN } from "../lib/configTienda";
 import BotonGoogle from "./BotonGoogle";
@@ -90,15 +87,8 @@ export default function EditarNombreModal({
   const elegirImagen = () =>
     conAvatares ? setVerAvatares((v) => !v) : inputFotoRef.current?.click();
 
-  const sinNombre = !nombre.trim();
-  const mostrarError = nombreModificado && sinNombre;
-
   function guardar() {
-    const limpio = nombre.trim();
-
-    if (!limpio) return;
-
-    onGuardar(limpio, foto);
+    onGuardar(nombre.trim(), foto);
   }
 
   async function elegirFoto(e) {
@@ -278,9 +268,8 @@ export default function EditarNombreModal({
               data-1p-ignore="true"
               data-form-type="other"
               ref={inputNombreRef}
-              aria-invalid={mostrarError}
               aria-describedby="editar-nombre-ayudita"
-              maxLength={30}
+              maxLength={15}
               value={nombre}
               onChange={(e) => {
                 const valor = e.target.value
@@ -302,16 +291,14 @@ export default function EditarNombreModal({
 
             <p
               id="editar-nombre-ayudita"
-              className={`editar-nombre-pista${mostrarError ? " is-error" : ""}`}
+              className="editar-nombre-pista"
               aria-live="polite"
             >
               <span>
-                {mostrarError
-                  ? "Escribe tu nombre para guardar."
-                  : "Solo letras."}
+                Solo letras.
               </span>
 
-              <span>{nombre.length}/30</span>
+              <span>{nombre.length}/15</span>
             </p>
 
             <CuentaGoogle />
@@ -323,17 +310,6 @@ export default function EditarNombreModal({
                   <BotonGoogle />
                 </div>
 
-                <div>
-                  {puedeComprarConCulqi() && (
-                    <Link
-                      className="apoyo-link"
-                      to="/licencia"
-                      onClick={onCancelar}
-                    >
-                      <i className="fa-solid fa-lock-open" /> Comprar licencia
-                    </Link>
-                  )}
-                </div>
               </div>
             )}
 
@@ -351,7 +327,6 @@ export default function EditarNombreModal({
                 type="button"
                 className="welcome-btn is-next btn-primary"
                 onClick={guardar}
-                disabled={!nombre.trim()}
               >
                 Guardar
               </button>

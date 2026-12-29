@@ -14,6 +14,8 @@ const urlAudio = (nombre) => `${import.meta.env.BASE_URL}sonidos/tutorial/${nomb
 function buscarObjetivo(selector) {
   if (!selector) return null;
   for (const el of document.querySelectorAll(selector)) {
+    // Las copias del carrusel pueden caer dentro de una pantalla ancha.
+    if (el.closest('.welcome-section__slide[aria-hidden="true"]')) continue;
     const r = el.getBoundingClientRect();
     if (r.width > 0 && r.height > 0 && r.left >= -1 && r.right <= window.innerWidth + 1) {
       return el;

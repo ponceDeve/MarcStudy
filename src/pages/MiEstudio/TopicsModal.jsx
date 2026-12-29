@@ -279,21 +279,6 @@ export default function TopicsModal({
     };
   }, [avisoActivo]);
 
-  // La primera vez que se selecciona un tema, se abre sola la ayuda de ese
-  // estado, porque ahí aparecen opciones que no se ven en el mapa normal.
-  useEffect(() => {
-    if (!open || !itemActivo) return;
-
-    try {
-      if (localStorage.getItem("mapaTemas_ayudaTemaVista")) return;
-      localStorage.setItem("mapaTemas_ayudaTemaVista", "1");
-    } catch {
-      return;
-    }
-
-    setAyudaAbierta(true);
-  }, [activeIndex, open]);
-
   // Mantiene la burbuja del tema seleccionado dentro de la pantalla.
   useLayoutEffect(() => {
     colocarBurbujaNombre(modalRef.current);

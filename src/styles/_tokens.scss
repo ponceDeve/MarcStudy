@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
 :root {
   color-scheme: light;
   /* ============================================================
@@ -77,7 +78,7 @@
   /* ============================================================
      HEADER
      ============================================================ */
-  --header-h: 64px;
+  --header-h: 76px;
   --buscador-h: 48px;
   /* ============================================================
      BORDERS / OVERLAYS
@@ -142,6 +143,7 @@
      ============================================================ */
   --content-max-width: 42rem;
 }
+
 /* ================================================================
    BREAKPOINTS
    ================================================================= */
@@ -149,44 +151,58 @@ $bp-sm: 30rem; // 480px
 $bp-md: 48rem; // 768px
 $bp-lg: 64rem; // 1024px
 $bp-xl: 90rem; // 1440px
+
 /* ================================================================
    RESPONSIVE MIXINS
    respond($bp)     → @media (min-width: ...)
    respond-max($bp) → @media (max-width: ...)
    ================================================================= */
 @mixin respond($bp) {
-  @if $bp == sm {
+  @if $bp ==sm {
     @media (min-width: $bp-sm) {
       @content;
     }
-  } @else if $bp == md {
+  }
+
+  @else if $bp ==md {
     @media (min-width: $bp-md) {
       @content;
     }
-  } @else if $bp == lg {
+  }
+
+  @else if $bp ==lg {
     @media (min-width: $bp-lg) {
       @content;
     }
-  } @else if $bp == xl {
+  }
+
+  @else if $bp ==xl {
     @media (min-width: $bp-xl) {
       @content;
     }
   }
 }
+
 @mixin respond-max($bp) {
-  @if $bp == sm {
+  @if $bp ==sm {
     @media (max-width: $bp-sm) {
       @content;
     }
-  } @else if $bp == md {
+  }
+
+  @else if $bp ==md {
     @media (max-width: $bp-md) {
       @content;
     }
-  } @else if $bp == lg {
+  }
+
+  @else if $bp ==lg {
     @media (max-width: $bp-lg) {
       @content;
     }
-  } @else if $bp == xl {
+  }
+
+  @else if $bp ==xl {
     @media (max-width: $bp-xl) {
       @content;
     }

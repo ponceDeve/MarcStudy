@@ -5,7 +5,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { getFirestore, collection, query, orderBy, limit, getDocs } from "firebase/firestore/lite";
 import { auth } from "../../lib/firebase";
 import { entrarConGoogle, salirDeGoogle } from "../../lib/nube";
-import "../../styles/comentarios.scss";
+import "../../styles/_comentarios.scss";
 
 const FILTROS = [
   ["todos", "Todos"],

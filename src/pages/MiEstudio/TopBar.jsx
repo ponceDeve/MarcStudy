@@ -13,6 +13,8 @@ import RelojOculto from "../../components/RelojOculto";
 import TutorialModal from "../../components/TutorialModal";
 import { tutorialDeEtapa } from "../../data/tutoriales";
 
+const URL_WEB = "https://poncedeve.github.io/MarcStudy/";
+
 function SideDrawer({ title, isOpen, onClose, children }) {
   return createPortal(
     <>
@@ -74,7 +76,9 @@ export default function TopBar({
 
   // Cada etapa (teoría, práctica, examen) tiene su tutorial; en resultados no hay.
   // Los temas de inglés siempre usan el tutorial de inglés, sin importar la etapa.
-  const idTutorial = esIngles ? "inglesNivel" : tutorialDeEtapa(stage);
+  // En "tema completado" no hay tutorial: ninguno describe esa pantalla.
+  const idTutorial =
+    stage === "finished" ? null : esIngles ? "inglesNivel" : tutorialDeEtapa(stage);
 
   useAutoHideHeader(menuMobileOpen);
 
@@ -104,9 +108,31 @@ export default function TopBar({
     }
   }
 
+  // El enlace siempre apunta a la web, también desde el APK y el EXE.
+  async function compartirTema() {
+    const url = URL_WEB + window.location.search;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: tema, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      window.alert("Enlace del tema copiado.");
+    } catch (e) {
+      // Si cerró la ventana de compartir, no hay nada que avisar.
+      if (e?.name !== "AbortError") window.prompt("Copia el enlace:", url);
+    }
+  }
+
   // Mismos controles que en el encabezado de Inicio: el atajo se
   // muestra para que el usuario sepa qué tecla usar.
   const controlesMedia = [
+    {
+      key: "compartir",
+      label: "Compartir tema",
+      icon: "fa-solid fa-share-nodes",
+      onClick: compartirTema,
+    },
     {
       key: "pantalla",
       label: pantallaCompleta ? "Minimizar" : "Maximizar",

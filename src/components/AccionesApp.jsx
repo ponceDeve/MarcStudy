@@ -4,8 +4,7 @@ import {
   abrirActivacion,
 } from "../lib/limitesWeb";
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { URL_COMPRA, EXIGIR_LICENCIA } from "../lib/configTienda";
+import { EXIGIR_LICENCIA } from "../lib/configTienda";
 import { descargaOculta, useDescargaOculta } from "../lib/descargaOculta";
 
 // ¿Hay algo que ofrecerle a esta persona? (activar, comprar o descargar)
@@ -32,7 +31,6 @@ export default function AccionesApp({ onVolver }) {
   const prueba = !!window.marcstudy?.esPruebaStore;
   const descarga = opcionDescarga();
   const oculta = useDescargaOculta();
-  const puedeComprar = !!URL_COMPRA && (enApp || !!descarga);
   const [aviso, setAviso] = useState("");
 
   async function suscribirse() {
@@ -74,19 +72,10 @@ export default function AccionesApp({ onVolver }) {
         </button>
       )}
 
-      {puedeComprar && (
-        <Link
-          className={`duelo-btn${enApp ? "" : " duelo-btn--primary"}`}
-          to="/licencia"
-          onClick={() => onVolver?.()}
-        >
-          Comprar licencia
-        </Link>
-      )}
 
       {!enApp && descarga && !oculta && (
         <a
-          className={`duelo-btn${puedeComprar ? "" : " duelo-btn--primary"}`}
+          className="duelo-btn duelo-btn--primary"
           href={descarga.url}
           target="_blank"
           rel="noopener noreferrer"

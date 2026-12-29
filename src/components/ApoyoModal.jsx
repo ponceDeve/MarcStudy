@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Modal from "./Modal";
-import "../styles/apoyo.scss";
+import "../styles/_apoyo.scss";
 
 // public/imagenes/yape/yape_qr.png se sirve desde la base de la app (/MarcStudy/).
 const YAPE_QR = `${import.meta.env.BASE_URL}imagenes/yape/yape_qr.png`;

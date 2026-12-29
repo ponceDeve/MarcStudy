@@ -22,10 +22,6 @@ export const URL_STORE = "https://apps.microsoft.com/detail/9PLQG3M6D084";
 export const URL_APK = "";
 export const URL_EXE = URL_STORE;
 
-// Enlace de pago de la licencia. Vacío = no se muestran botones de compra.
-// Se deja vacío hasta integrar la pasarela de pagos (Culqi o Mercado Pago).
-export const URL_COMPRA = "";
-
 // Dirección de tu servidor de licencias, sin la barra final. Por ejemplo:
 // "https://marcstudy-licencias.tu-usuario.workers.dev"
 export const URL_SERVIDOR = "https://marcstudy-auth.marcstudy.workers.dev";

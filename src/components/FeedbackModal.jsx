@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Modal from "./Modal";
 import { enviarReporte, nuevoIdReporte } from "../lib/feedback";
-import "../styles/feedback.scss";
+import "../styles/_feedback.scss";
 
 const VACIO = { asunto: "", descripcion: "", correo: "" };
 const TIPOS = [

@@ -3,8 +3,7 @@ import { useNavigate } from "react-router-dom";
 import AppHeader from "../../components/AppHeader";
 import SearchModal from "../../components/SearchModal";
 import { useAtajoBuscador } from "../../hooks/useAtajoBuscador";
-import { URL_EXE, URL_COMPRA, EXIGIR_LICENCIA, MOSTRAR_LOGIN } from "../../lib/configTienda";
-import { comprarLicencia, puedeComprarConCulqi } from "../../lib/licencia";
+import { URL_EXE, EXIGIR_LICENCIA } from "../../lib/configTienda";
 import { useDescargaOculta } from "../../lib/descargaOculta";
 import { esAppInstalada } from "../../lib/limitesWeb";
 
@@ -41,9 +40,6 @@ export default function LicenciaPage() {
 
   const enApp = esAppInstalada();
   const oculta = useDescargaOculta();
-  // Con la compra disponible (login de prueba o cobro) se muestran beneficios y precio.
-  // La compra con Culqi solo existe en el APK. En el EXE y la web la página sigue siendo de descarga.
-  const cobrando = MOSTRAR_LOGIN && puedeComprarConCulqi();
 
   const esAndroid = /Android/i.test(navigator.userAgent);
   const dispositivo =
@@ -79,31 +75,23 @@ export default function LicenciaPage() {
           </span>
 
           <p className="licencia__etiqueta">
-            {cobrando ? "MarcStudy con licencia" : "MarcStudy App"}
+            MarcStudy App
           </p>
 
           <h1 className="licencia__titulo">
-            {cobrando ? "Estudia con todo el poder de la app" : "Descarga la app"}
+            Descarga la app
           </h1>
 
           <p className="licencia__intro">
-            {cobrando
-              ? "Lo que aprendes sigue gratis en la web. La licencia suma funciones para tu celular o tu computadora."
-              : `Instala MarcStudy en tu computadora y usa funciones que la web no tiene. Cuesta S/ ${PRECIO} en Microsoft Store.`}
+            {`Instala MarcStudy en tu computadora y usa funciones que la web no tiene. Cuesta S/ ${PRECIO} en Microsoft Store.`}
           </p>
 
-          {cobrando && (
-            <div className="licencia__precio">
-              <span className="licencia__moneda">S/</span>
-              <span className="licencia__valor">{PRECIO}</span>
-            </div>
-          )}
         </section>
 
         {/* FUNCIONES DE LA LICENCIA */}
         <section className="licencia__seccion">
           <h2 className="licencia__subtitulo">
-            {cobrando ? "Lo que incluye" : "Lo que trae la app"}
+            Lo que trae la app
           </h2>
 
           <div className="licencia__grid">
@@ -156,30 +144,14 @@ export default function LicenciaPage() {
 
         {/* ACCIONES */}
         <section className="licencia__cta">
-          {(cobrando || (!enApp && dispositivo && !oculta)) && (
+          {!enApp && dispositivo && !oculta && (
             <div className="licencia__botones">
 
-              {cobrando && (
-                <button
-                  type="button"
-                  className="licencia__btn licencia__btn--primary"
-                  onClick={async () => {
-                    const r = await comprarLicencia();
-                    if (!r.ok) window.alert("No se pudo abrir la compra. Inténtalo de nuevo.");
-                  }}
-                >
-                  <i
-                    className="fa-solid fa-lock-open"
-                    aria-hidden="true"
-                  />
-                  Comprar licencia
-                </button>
-              )}
 
               {!enApp && dispositivo && !oculta && (
                 <button
                   type="button"
-                  className={`licencia__btn licencia__btn--${cobrando ? "secundario" : "primary"}`}
+                  className={`licencia__btn licencia__btn--primary`}
                   onClick={() => setConfirmacion("descarga")}
                 >
                   <i
@@ -222,25 +194,17 @@ export default function LicenciaPage() {
           >
             <div className="licencia__modal-icono">
               <i
-                className={`fa-solid ${
-                  confirmacion === "compra" ? "fa-lock" : "fa-download"
-                }`}
+                className="fa-solid fa-download"
                 aria-hidden="true"
               />
             </div>
 
             <h2 id="licencia-modal-titulo">
-              {confirmacion === "compra"
-                ? "Comprar licencia"
-                : "MarcStudy en Microsoft Store"}
+              MarcStudy en Microsoft Store
             </h2>
 
             <p>
-              {confirmacion === "compra"
-                ? `La licencia cuesta S/ ${PRECIO}. Serás dirigido a la página de compra para adquirirla y acceder a las funciones incluidas.`
-                : cobrando
-                  ? "Vas a instalar MarcStudy como una aplicación en tu dispositivo. Ten en cuenta que la descarga no desbloquea funciones adicionales ni beneficios de pago. Tendrás prácticamente la misma experiencia que en la versión web."
-                  : "Se abrirá Microsoft Store para que instales MarcStudy."}
+              Se abrirá Microsoft Store para que instales MarcStudy.
             </p>
 
             <div className="licencia__modal-botones">
@@ -255,17 +219,13 @@ export default function LicenciaPage() {
               <a
                 className="licencia__modal-continuar"
                 href={
-                  confirmacion === "compra"
-                    ? URL_COMPRA
-                    : dispositivo?.url
+                  dispositivo?.url
                 }
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={cerrarConfirmacion}
               >
-                {confirmacion === "compra"
-                  ? "Continuar"
-                  : "Abrir"}
+                Abrir
               </a>
             </div>
           </section>
