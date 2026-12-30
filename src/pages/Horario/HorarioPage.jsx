@@ -325,6 +325,9 @@ export default function HorarioPage() {
       )
     );
     setVersionPlan((v) => v + 1);
+    // Si cambió el día que se está viendo, se sale del curso abierto: en su
+    // posición podría haber ahora otro curso.
+    if (cambiados.includes(selectedDay)) setActiveCourseIdx(null);
   }
   const courses = useMemo(
     () => cursosDelDia(selectedDay),
@@ -1005,7 +1008,7 @@ export default function HorarioPage() {
         section={activeCourse ? "pomodoroCurso" : "pomodoro"}
         onAbrirBuscador={() => setSearchOpen(true)}
         opcionesMenu={
-          isRunning || activeCourse
+          isRunning
             ? []
             : [
                 {
