@@ -1,0 +1,1218 @@
+{
+  "curso": "Física",
+  "tema": "Leyes de Kirchhoff",
+  "glosario": {
+    "nodo": "Punto donde concurren tres o más ramas.",
+    "rama": "Tramo entre dos nodos con igual corriente.",
+    "malla": "Recorrido cerrado sin repetir ninguna rama.",
+    "celda": "Malla mínima sin ramas en su interior.",
+    "resistor": "Componente que opone resistencia al paso eléctrico.",
+    "corriente continua": "Flujo eléctrico que mantiene sentido constante.",
+    "corriente alterna": "Flujo eléctrico cuyo sentido cambia periódicamente.",
+    "fuente de voltaje": "Dispositivo que entrega diferencia de potencial.",
+    "parámetros concentrados": "Modelo donde la carga no se acumula.",
+    "cable ideal": "Conductor sin resistencia, capacitancia ni inductancia.",
+    "fuerza conservativa": "Fuerza cuyo trabajo en lazo cerrado es cero.",
+    "puente de Wheatstone": "Circuito para medir una resistencia desconocida.",
+    "galvanómetro": "Instrumento sensible que detecta corrientes muy pequeñas.",
+    "fasor": "Vector rotatorio que representa una señal sinusoidal.",
+    "capacitancia distribuida": "Efecto capacitivo repartido a lo largo del cable."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto",
+      "puntos": [
+        {
+          "texto": "Las leyes de Kirchhoff son principios para analizar circuitos.",
+          "explicacion": "Permiten abordar redes eléctricas complejas donde los arreglos simples no bastan para hallar cómo se distribuyen la corriente y el voltaje."
+        },
+        {
+          "texto": "Estas leyes permiten calcular corrientes y voltajes desconocidos.",
+          "explicacion": "A partir de los valores conocidos de resistores y fuentes en un circuito, se plantea un sistema de ecuaciones cuya solución entrega cada intensidad y diferencia de potencial."
+        },
+        {
+          "texto": "Se aplican junto con la ley de Ohm en circuitos.",
+          "explicacion": "Las leyes de Kirchhoff relacionan corrientes en nodos y voltajes en mallas, mientras la ley de Ohm vincula cada caída de voltaje con su resistencia."
+        },
+        {
+          "texto": "En corriente continua la corriente y el voltaje son escalares.",
+          "explicacion": "Como no cambian de fase, se manejan como números con signo positivo o negativo para indicar su sentido o polaridad respecto al criterio elegido."
+        }
+      ]
+    },
+    {
+      "titulo": "Unidades básicas",
+      "puntos": [
+        {
+          "texto": "El amperio (A) es la unidad de corriente.",
+          "explicacion": "Dentro del Sistema Internacional de Unidades (SI), el amperio mide la intensidad de corriente eléctrica que circula por cada rama del circuito."
+        },
+        {
+          "texto": "El voltio (V) es la unidad de voltaje.",
+          "explicacion": "En el Sistema Internacional de Unidades (SI), el voltio expresa tanto la diferencia de potencial entre dos puntos como la fuerza electromotriz de una fuente."
+        },
+        {
+          "texto": "El ohmio ($\\Omega$) es la unidad de resistencia.",
+          "explicacion": "Dentro del Sistema Internacional de Unidades (SI), el ohmio cuantifica la oposición que ofrece un resistor al paso de la corriente eléctrica."
+        }
+      ]
+    },
+    {
+      "titulo": "Elementos del circuito",
+      "puntos": [
+        {
+          "texto": "Los elementos topológicos ordenan el planteamiento de las ecuaciones.",
+          "explicacion": "Antes de aplicar ambas leyes conviene identificar las uniones, los tramos y los caminos cerrados del esquema para no repetir ni omitir incógnitas."
+        },
+        {
+          "texto": "Un «nodo» une tres o más ramas del circuito.",
+          "explicacion": "Es el punto clave donde la corriente eléctrica puede dividirse o reunirse entre varios caminos, por lo que allí se aplica la primera ley."
+        },
+        {
+          "texto": "Una «rama» conecta dos nodos consecutivos del circuito.",
+          "explicacion": "Todos los componentes colocados en una misma rama comparten exactamente la misma intensidad de corriente eléctrica desde un nodo hasta el siguiente."
+        },
+        {
+          "texto": "Una «malla» forma un recorrido cerrado sin repetir ramas.",
+          "explicacion": "Al partir de un punto y regresar al mismo lugar por una trayectoria cerrada, se obtiene un camino donde se cumple la segunda ley."
+        },
+        {
+          "texto": "Una «celda» es una malla sin ramas internas.",
+          "explicacion": "Representa la unidad cerrada más simple de un circuito plano y resulta práctica para elegir ecuaciones independientes al analizar redes con varias ramas."
+        },
+        {
+          "texto": "Los puntos unidos por cable ideal forman un nodo.",
+          "explicacion": "Como un cable ideal carece de resistencia eléctrica, no produce caída de potencial entre sus extremos y todo ese tramo se comporta como un solo punto eléctrico."
+        }
+      ]
+    },
+    {
+      "titulo": "Primera ley de Kirchhoff",
+      "puntos": [
+        {
+          "texto": "La «regla de nodos» iguala corrientes entrantes y salientes.",
+          "explicacion": "En cualquier nodo de un circuito, la cantidad total de corriente que llega por las ramas entrantes debe compensarse exactamente con la que sale."
+        },
+        {
+          "texto": "La ecuación de nodos es $\\Sigma I = 0$.",
+          "explicacion": "Equivale a escribir que la suma de corrientes entrantes iguala a la suma de salientes. Por ejemplo, si a un nodo entran 3 A y 2 A, y sale una tercera corriente, se tiene 3 A + 2 A - I = 0, de donde la corriente saliente vale 5 A."
+        },
+        {
+          "texto": "Las corrientes entrantes son positivas y las salientes negativas.",
+          "explicacion": "Este criterio de signos permite sumar algebraicamente todas las corrientes de un nodo e igualarlas a cero; lo esencial es mantenerlo igual en todo el nodo."
+        },
+        {
+          "texto": "Esta ley expresa la conservación de la carga eléctrica.",
+          "explicacion": "Al ser la corriente carga por unidad de tiempo, la igualdad entre lo que entra y lo que sale garantiza que la carga no aparezca ni desaparezca en la unión."
+        },
+        {
+          "texto": "Un nodo ideal no acumula carga eléctrica continuamente.",
+          "explicacion": "Esa imposibilidad física es la razón por la que toda carga que llega a la unión debe abandonarla de inmediato por las otras ramas conectadas."
+        },
+        {
+          "texto": "Una corriente negativa indica sentido opuesto al supuesto.",
+          "explicacion": "Al inicio se puede elegir un sentido arbitrario para cada rama; si el cálculo resulta negativo, la magnitud es correcta y solo se invierte el sentido real."
+        }
+      ]
+    },
+    {
+      "titulo": "Segunda ley de Kirchhoff",
+      "puntos": [
+        {
+          "texto": "La «regla de mallas» iguala a cero los voltajes.",
+          "explicacion": "Al completar un recorrido cerrado en cualquier malla del circuito, todas las subidas y bajadas de potencial eléctrico se cancelan entre sí."
+        },
+        {
+          "texto": "La ecuación de mallas es $\\Sigma V = 0$.",
+          "explicacion": "Equivale a igualar la suma de subidas con la suma de bajadas de potencial. Por ejemplo, con una fuente de 12 V y dos resistores donde caen 5 V y 7 V, la suma algebraica es 12 V - 5 V - 7 V = 0 V."
+        },
+        {
+          "texto": "Con fuentes y resistores, $\\Sigma \\text{fem} = \\Sigma (I \\times R)$.",
+          "explicacion": "Aquí la fuerza electromotriz (fem) aporta energía y cada producto de intensidad (I) por resistencia (R) representa una caída. Si una fuente de 10 V alimenta una malla con un resistor de 2 $\\Omega$ y otro de 3 $\\Omega$ por los que circulan 2 A, se cumple 10 V = (2 A × 2 $\\Omega$) + (2 A × 3 $\\Omega$) = 4 V + 6 V = 10 V."
+        },
+        {
+          "texto": "Esta ley expresa la conservación de la energía eléctrica.",
+          "explicacion": "Toda la energía entregada por las fuentes de voltaje a las cargas en un recorrido cerrado es consumida por los demás elementos de esa misma malla."
+        },
+        {
+          "texto": "La fuerza eléctrica conservativa recupera el potencial inicial.",
+          "explicacion": "Como el recorrido termina en el mismo punto donde empezó, el potencial eléctrico final debe coincidir con el inicial, lo que obliga a que el cambio neto sea cero."
+        },
+        {
+          "texto": "La regla vale en ambos sentidos de recorrido.",
+          "explicacion": "Invertir la dirección en que se camina por una malla solo cambia el signo de todos los términos de la ecuación, sin alterar su igualdad a cero ni la solución."
+        }
+      ]
+    },
+    {
+      "titulo": "Convención de signos",
+      "puntos": [
+        {
+          "texto": "La convención asigna signos al recorrer cada componente.",
+          "explicacion": "Permite traducir el sentido de recorrido elegido en una malla a términos positivos o negativos dentro de la ecuación de voltajes."
+        },
+        {
+          "texto": "Cruzar una fuente de menos a más suma.",
+          "explicacion": "Ir del borne negativo al positivo representa una subida de potencial, por lo que se anota como +V o +$\\varepsilon$ (fuerza electromotriz)."
+        },
+        {
+          "texto": "Cruzar una fuente de más a menos resta.",
+          "explicacion": "Ir del borne positivo al negativo implica una bajada de potencial, por lo que se registra como -V o -$\\varepsilon$ en la suma de la malla."
+        },
+        {
+          "texto": "Recorrer un resistor a favor de corriente resta.",
+          "explicacion": "La corriente atraviesa el resistor perdiendo energía y reduciendo su potencial, por lo que se anota una caída de $-I \\times R$."
+        },
+        {
+          "texto": "Recorrer un resistor contra la corriente suma.",
+          "explicacion": "Al avanzar en sentido opuesto al flujo eléctrico dentro del resistor se asciende en potencial, por lo que el término se escribe como $+I \\times R$."
+        },
+        {
+          "texto": "La convención se mantiene durante todo el recorrido.",
+          "explicacion": "Cambiar el criterio de signos a mitad de una misma malla altera el balance algebraico entre subidas y bajadas y produce ecuaciones erróneas."
+        }
+      ]
+    },
+    {
+      "titulo": "Condiciones de validez",
+      "puntos": [
+        {
+          "texto": "Los supuestos físicos garantizan la exactitud de ambas leyes.",
+          "explicacion": "Estas reglas corresponden a un modelo simplificado que describe muy bien los circuitos habituales cuando no aparecen efectos de almacenamiento o propagación."
+        },
+        {
+          "texto": "En «parámetros concentrados» la carga no se acumula.",
+          "explicacion": "Se considera que la acumulación neta de carga en cada unión es despreciable, condición necesaria para que las corrientes entrantes y salientes sean iguales."
+        },
+        {
+          "texto": "El modelo supone cables ideales sin pérdidas.",
+          "explicacion": "Se desprecian la resistencia, la capacitancia y la inductancia propias del conductor, de modo que el potencial se mantiene uniforme a lo largo de cada unión."
+        }
+      ]
+    },
+    {
+      "titulo": "Limitaciones",
+      "puntos": [
+        {
+          "texto": "En corriente alterna sinusoidal se suman fasores vectorialmente.",
+          "explicacion": "Cuando las corrientes varían con diferencias de fase entre ramas, ya no basta una suma escalar simple y deben combinarse considerando tanto magnitud como fase."
+        },
+        {
+          "texto": "La capacitancia distribuida altera $\\Sigma I = 0$.",
+          "explicacion": "En señales rápidas o cables largos, parte de la corriente se desvía para cargar la capacitancia del propio conductor, rompiendo el supuesto de nodo ideal."
+        }
+      ]
+    },
+    {
+      "titulo": "Aplicaciones principales",
+      "puntos": [
+        {
+          "texto": "Los circuitos con varias fuentes usan nodos y mallas.",
+          "explicacion": "Cuando existen distintas baterías en diferentes ramas no siempre es posible reducir el circuito a un solo resistor equivalente, por lo que estas leyes resultan indispensables."
+        },
+        {
+          "texto": "El «divisor de corriente» reparte flujo en paralelo.",
+          "explicacion": "Es una aplicación directa de la primera ley: la corriente total que llega al nodo de entrada se distribuye entre las distintas ramas paralelas según sus características."
+        },
+        {
+          "texto": "El «divisor de tensión» reparte voltaje en serie.",
+          "explicacion": "Responde a la segunda ley: el voltaje entregado por la fuente se divide entre los distintos elementos conectados uno tras otro en el mismo lazo."
+        }
+      ]
+    },
+    {
+      "titulo": "Puente de Wheatstone",
+      "puntos": [
+        {
+          "texto": "El puente de Wheatstone mide resistencias desconocidas.",
+          "explicacion": "Este circuito utiliza ambas leyes de Kirchhoff para comparar una resistencia incógnita frente a otras tres resistencias conocidas mediante un galvanómetro."
+        },
+        {
+          "texto": "En equilibrio, $R_x = \\frac{R_2}{R_1} \\times R_3$.",
+          "explicacion": "Se cumple cuando la corriente por el galvanómetro es nula, donde $R_x$ es la resistencia desconocida y $R_1$, $R_2$, $R_3$ son las resistencias conocidas. Por ejemplo, si $R_1 = 4\\ \\Omega$, $R_2 = 8\\ \\Omega$ y $R_3 = 5\\ \\Omega$, se sustituye $R_x = (8\\ \\Omega \\div 4\\ \\Omega) \\times 5\\ \\Omega = 2 \\times 5\\ \\Omega = 10\\ \\Omega$, por lo que la resistencia incógnita vale 10 $\\Omega$."
+        },
+        {
+          "texto": "Despeje de $R_1$: $R_1 = \\frac{R_2 \\times R_3}{R_x}$.",
+          "explicacion": "Fórmula inicial: $R_x = \\frac{R_2}{R_1} \\times R_3$. Variable buscada: $R_1$. Datos ilustrativos: $R_x = 12\\ \\Omega$, $R_2 = 6\\ \\Omega$ y $R_3 = 8\\ \\Omega$. Primero multiplicamos ambos lados por $R_1$ para quitarla del denominador: $R_x \\times R_1 = R_2 \\times R_3$. Luego dividimos ambos lados entre $R_x$ para aislar $R_1$: $R_1 = \\frac{R_2 \\times R_3}{R_x}$. Sustituimos valores: $R_1 = \\frac{6\\ \\Omega \\times 8\\ \\Omega}{12\\ \\Omega}$. Operamos el numerador: $6 \\times 8 = 48$, y dividimos $48 \\div 12 = 4$. Resultado: $R_1 = 4\\ \\Omega$, que es el valor necesario de esa rama para equilibrar el puente."
+        },
+        {
+          "texto": "Despeje de $R_2$: $R_2 = \\frac{R_x \\times R_1}{R_3}$.",
+          "explicacion": "Fórmula inicial: $R_x = \\frac{R_2}{R_1} \\times R_3$. Variable buscada: $R_2$. Datos ilustrativos: $R_x = 15\\ \\Omega$, $R_1 = 6\\ \\Omega$ y $R_3 = 10\\ \\Omega$. Primero multiplicamos ambos lados por $R_1$ para eliminar el denominador: $R_x \\times R_1 = R_2 \\times R_3$. Luego dividimos ambos lados entre $R_3$ para dejar sola a $R_2$: $R_2 = \\frac{R_x \\times R_1}{R_3}$. Sustituimos valores: $R_2 = \\frac{15\\ \\Omega \\times 6\\ \\Omega}{10\\ \\Omega}$. Multiplicamos $15 \\times 6 = 90$ y dividimos $90 \\div 10 = 9$. Resultado: $R_2 = 9\\ \\Omega$, valor que mantiene nula la corriente en el galvanómetro."
+        },
+        {
+          "texto": "Despeje de $R_3$: $R_3 = \\frac{R_x \\times R_1}{R_2}$.",
+          "explicacion": "Fórmula inicial: $R_x = \\frac{R_2}{R_1} \\times R_3$. Variable buscada: $R_3$. Datos ilustrativos: $R_x = 20\\ \\Omega$, $R_1 = 3\\ \\Omega$ y $R_2 = 12\\ \\Omega$. Primero multiplicamos ambos lados por $R_1$ para quitar el denominador: $R_x \\times R_1 = R_2 \\times R_3$. Luego dividimos ambos lados entre $R_2$ para aislar $R_3$: $R_3 = \\frac{R_x \\times R_1}{R_2}$. Sustituimos valores: $R_3 = \\frac{20\\ \\Omega \\times 3\\ \\Omega}{12\\ \\Omega}$. Calculamos $20 \\times 3 = 60$ y dividimos $60 \\div 12 = 5$. Resultado: $R_3 = 5\\ \\Omega$, resistencia requerida en esa rama para lograr el equilibrio."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico observa una red eléctrica con varias baterías en ramas distintas donde los arreglos simples no permiten hallar las corrientes. Según el alcance de las leyes de Kirchhoff, ¿para qué tipo de situación resultan estos principios?",
+      "opts": [
+        "Analizar circuitos eléctricos complejos",
+        "Medir solo cargas estáticas",
+        "Calcular únicamente campos magnéticos",
+        "Determinar la resistencia térmica",
+        "Estimar la frecuencia mecánica"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia muestra una red con varias baterías que no se reduce fácilmente. Se aplica el concepto general de las leyes de Kirchhoff, creadas para analizar circuitos eléctricos complejos. Encaja la primera alternativa porque aborda esa estructura; las demás aluden a fenómenos ajenos al análisis de circuitos de este tema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al revisar el esquema de un circuito eléctrico con valores conocidos de resistores y fuentes, un estudiante busca obtener las magnitudes eléctricas que faltan en cada tramo. Con las leyes de Kirchhoff podrá determinar directamente",
+      "opts": [
+        "masas y volúmenes del cable",
+        "corrientes y voltajes desconocidos",
+        "velocidades y fuerzas mecánicas",
+        "temperaturas y calores específicos",
+        "densidades y presiones internas"
+      ],
+      "correct": 1,
+      "explicacion": "El caso parte de resistores y fuentes conocidas para hallar incógnitas eléctricas. Se aplica que las leyes de Kirchhoff generan sistemas de ecuaciones para calcular corrientes y voltajes desconocidos en las ramas y mallas. Las otras alternativas nombran magnitudes mecánicas, térmicas o de fluidos que estas leyes no calculan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante el análisis de un circuito resistivo se conocen las relaciones entre nodos y mallas, pero aún falta vincular cada caída de potencial con la resistencia correspondiente. Para completar el cálculo se combina Kirchhoff con la",
+      "opts": [
+        "regla del equilibrio térmico",
+        "ecuación de continuidad hidráulica",
+        "ley de Ohm",
+        "relación de fuerza elástica",
+        "conservación del momento lineal"
+      ],
+      "correct": 2,
+      "explicacion": "Se necesita enlazar la caída de voltaje de cada componente con su resistencia. Se aplica que las leyes de Kirchhoff trabajan junto con la ley de Ohm en circuitos para relacionar voltaje, corriente y resistencia. Los demás distractores pertenecen a áreas distintas como termodinámica, fluidos o mecánica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una red alimentada con corriente continua, un estudiante analiza los siguientes enunciados sobre la naturaleza de las magnitudes del circuito:\nI. La intensidad de corriente se trata como escalar con signo.\nII. El voltaje requiere suma vectorial fasorial por cambio de fase.\nIII. El signo distingue el sentido o polaridad respecto al criterio elegido.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La red opera en corriente continua, sin variaciones de fase. Por ello I y III son correctos: corriente y voltaje se tratan como escalares con signo para expresar sentido o polaridad. El enunciado II es falso porque los fasores vectoriales corresponden a corriente alterna sinusoidal, no a corriente continua."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante anota en su informe los valores medidos de intensidad de corriente en las tres ramas que llegan a una unión del circuito. Según el Sistema Internacional de Unidades (SI), debe expresar esos datos en",
+      "opts": [
+        "voltios (V)",
+        "ohmios ($\\Omega$)",
+        "julios (J)",
+        "vatios (W)",
+        "amperios (A)"
+      ],
+      "correct": 4,
+      "explicacion": "El informe registra intensidades de corriente eléctrica en cada rama. En el Sistema Internacional de Unidades (SI), el amperio (A) es la unidad de corriente. El voltio mide voltaje, el ohmio mide resistencia y las otras unidades no corresponden a la corriente en la teoría estudiada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un esquema de laboratorio se desea etiquetar tanto la diferencia de potencial entre dos puntos como la fuerza electromotriz entregada por una fuente. La unidad correcta del Sistema Internacional de Unidades (SI) para ambas etiquetas es el",
+      "opts": [
+        "voltio (V)",
+        "amperio (A)",
+        "ohmio ($\\Omega$)",
+        "culombio (C)",
+        "metro (m)"
+      ],
+      "correct": 0,
+      "explicacion": "El caso pide etiquetar diferencia de potencial y fuerza electromotriz. Según la teoría, el voltio (V) es la unidad del SI para ambas magnitudes. El amperio mide corriente, el ohmio mide resistencia y las otras opciones no representan voltaje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reemplazar un resistor dañado en un circuito, el técnico lee en su empaque la oposición que ofrece al paso de la corriente eléctrica. En el Sistema Internacional de Unidades (SI), esa magnitud se expresa en",
+      "opts": [
+        "amperios (A)",
+        "ohmios ($\\Omega$)",
+        "voltios (V)",
+        "segundos (s)",
+        "hercios (Hz)"
+      ],
+      "correct": 1,
+      "explicacion": "El técnico identifica la oposición eléctrica del resistor. En el Sistema Internacional de Unidades (SI), el ohmio ($\\Omega$) es la unidad de resistencia eléctrica. Las alternativas con amperios y voltios corresponden a corriente y voltaje, mientras segundos y hercios no miden resistencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Antes de escribir cualquier ecuación de un circuito con varias ramas y fuentes, una alumna señala uniones, tramos y recorridos cerrados sobre el dibujo. Realiza este paso previo porque los elementos topológicos permiten",
+      "opts": [
+        "eliminar todas las baterías reales",
+        "evitar el uso de unidades",
+        "ordenar el planteamiento de ecuaciones",
+        "convertir continua en corriente alterna",
+        "anular la resistencia del resistor"
+      ],
+      "correct": 2,
+      "explicacion": "La alumna clasifica el esquema antes de calcular. Se aplica que los elementos topológicos ordenan el planteamiento de las ecuaciones para no repetir ni omitir incógnitas al aplicar Kirchhoff. Los distractores describen cambios físicos imposibles o contrarios al análisis de circuitos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el diagrama de un circuito aparecen varios puntos de conexión:\nI. Un punto donde solo se unen dos componentes en línea.\nII. Una unión donde concurren tres ramas distintas.\nIII. Una unión donde se conectan cuatro ramas.\n¿Cuáles corresponden a un nodo?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Se evalúa la definición de nodo en un circuito. Un nodo une tres o más ramas, por lo que II y III sí lo son. El enunciado I falla porque solo conecta dos componentes en un mismo tramo sin dividir la corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre dos nodos consecutivos de una red eléctrica se conectan en secuencia un resistor y una fuente de voltaje sin ninguna derivación intermedia. Ese tramo constituye una rama, por lo que en ambos elementos",
+      "opts": [
+        "el voltaje siempre es cero",
+        "la resistencia debe ser idéntica",
+        "circulan dos corrientes opuestas",
+        "se acumula carga sin límite",
+        "circula la misma corriente eléctrica"
+      ],
+      "correct": 4,
+      "explicacion": "No existen derivaciones entre los dos nodos consecutivos, así que el tramo es una sola rama. Por definición, todos los componentes de una misma rama comparten la misma intensidad de corriente eléctrica. Las demás alternativas contradicen la continuidad de corriente en una rama."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al trazar una trayectoria por el contorno exterior de un circuito, un estudiante parte del nodo A, recorre varias ramas sin repetir ninguna y regresa al mismo nodo A. La trayectoria que acaba de describir es una",
+      "opts": [
+        "malla",
+        "rama",
+        "fuente",
+        "unidad",
+        "capacitancia"
+      ],
+      "correct": 0,
+      "explicacion": "La trayectoria es cerrada, vuelve al punto inicial y no repite ninguna rama. Esas condiciones definen exactamente a una malla, donde se puede aplicar la segunda ley. Una rama es un tramo abierto entre dos nodos consecutivos, y los demás términos no describen recorridos cerrados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito plano tiene dos ventanas interiores pequeñas sin ninguna otra rama cruzando por dentro de ellas. Respecto al concepto de celda, cada una de esas ventanas representa",
+      "opts": [
+        "un tramo abierto entre nodos",
+        "una malla sin ramas internas",
+        "un cable con alta resistencia",
+        "una fuente de corriente alterna",
+        "un punto con carga acumulada"
+      ],
+      "correct": 1,
+      "explicacion": "Las ventanas no contienen otras ramas dentro de su área. Por definición, una celda es la malla más pequeña sin ramas internas, útil para elegir ecuaciones independientes. Las otras opciones describen elementos distintos o supuestos que no corresponden a una celda."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el esquema de un circuito, los puntos P y Q aparecen conectados únicamente por un cable ideal recto sin ningún resistor ni fuente entre ellos. A efectos de analizar el circuito, P y Q",
+      "opts": [
+        "impiden el paso de corriente",
+        "tienen voltajes siempre muy opuestos",
+        "forman un mismo nodo eléctrico",
+        "actúan como una fuente doble",
+        "generan una celda independiente"
+      ],
+      "correct": 2,
+      "explicacion": "El cable ideal no tiene resistencia eléctrica, por lo que no genera caída de potencial entre P y Q. En consecuencia, ambos puntos tienen el mismo potencial y forman un mismo nodo. Las demás opciones contradicen el comportamiento de un conductor ideal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A una unión de tres ramas llegan simultáneamente dos corrientes distintas y por la tercera rama sale corriente hacia el resto del circuito. Según la regla de nodos, el flujo saliente es",
+      "opts": [
+        "cero en cualquier situación",
+        "menor que cada corriente entrante",
+        "el producto de ambas entrantes",
+        "igual a la suma entrante",
+        "la diferencia absoluta entre fuentes"
+      ],
+      "correct": 3,
+      "explicacion": "La primera ley o regla de nodos establece que las corrientes entrantes igualan a las salientes en una unión. Por tanto, la corriente saliente debe ser igual a la suma de las dos entrantes. Las demás opciones incumplen ese balance directo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A un nodo de un circuito ingresan dos corrientes de 4 A y 3 A, mientras que por una tercera rama sale una corriente desconocida $I_3$. Aplicando $\\Sigma I = 0$, el valor de $I_3$ es",
+      "opts": [
+        "1 A",
+        "3 A",
+        "4 A",
+        "12 A",
+        "7 A"
+      ],
+      "correct": 4,
+      "explicacion": "En el nodo se aplica $\\Sigma I = 0$, con entrantes positivas y salientes negativas: $+4\\text{ A} + 3\\text{ A} - I_3 = 0$. Al sumar las entrantes se obtiene $7\\text{ A} - I_3 = 0$, de donde $I_3 = 7\\text{ A}$. Los distractores 1 A y 12 A provienen de restar o multiplicar en vez de sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el nodo K se adopta el criterio de la primera ley donde entran $I_1 = 6\\text{ A}$ y $I_2 = 2\\text{ A}$ y sale $I_3$. Con el signo correcto para cada término, la ecuación queda expresada como",
+      "opts": [
+        "$+6 + 2 - I_3 = 0$",
+        "$-6 + 2 + I_3 = 0$",
+        "$+6 - 2 - I_3 = 0$",
+        "$-6 - 2 - I_3 = 0$",
+        "$+6 + 2 + I_3 = 0$"
+      ],
+      "correct": 0,
+      "explicacion": "La convención asigna signo positivo a corrientes entrantes y negativo a salientes. Como $I_1$ e $I_2$ entran, se escriben $+6$ y $+2$; como $I_3$ sale, va como $-I_3$, resultando $+6 + 2 - I_3 = 0$. Los otros planteamientos invierten al menos un signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de laboratorio se comprueba que en toda unión de un circuito en continua la suma de corrientes entrantes coincide exactamente con la suma de salientes. Este resultado respalda directamente la",
+      "opts": [
+        "conservación de la energía potencial",
+        "conservación de la carga eléctrica",
+        "naturaleza vectorial de la resistencia",
+        "ausencia total de voltaje aplicado",
+        "presencia de capacitancia distribuida"
+      ],
+      "correct": 1,
+      "explicacion": "Como la corriente representa carga por unidad de tiempo, el equilibrio entre lo entrante y saliente en un nodo garantiza la conservación de la carga eléctrica. La conservación de energía corresponde a la segunda ley, no a la primera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno se pregunta por qué la corriente total que llega a un nodo no puede superar continuamente a la que abandona ese mismo punto. La razón física en un nodo ideal es que",
+      "opts": [
+        "las fuentes siempre se apagan",
+        "los cables detienen los voltajes",
+        "no acumula carga eléctrica continuamente",
+        "la resistencia elimina la corriente",
+        "el potencial es siempre infinito"
+      ],
+      "correct": 2,
+      "explicacion": "Si entrara más corriente de la que sale de forma sostenida, se acumularía carga en la unión. En un nodo ideal esto no ocurre continuamente, obligando a que toda carga entrante salga por las otras ramas. Los distractores no explican el balance de carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver un sistema de nodos y mallas, el estudiante supone que $I_2$ sale del nodo B, pero al terminar el cálculo obtiene $I_2 = -2\\text{ A}$. La interpretación física correcta de ese resultado es que",
+      "opts": [
+        "la primera ley no se cumple",
+        "el nodo B acumula carga eléctrica",
+        "la magnitud real es de 4 A",
+        "el sentido real es entrando al nodo",
+        "el resistor produce voltaje positivo"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando una corriente da un valor negativo tras suponer un sentido arbitrario, la magnitud (2 A) es correcta y el signo menos indica que la corriente real circula en sentido opuesto al elegido, es decir, entrando al nodo B. No implica error en la ley."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante recorre una malla completa que contiene una batería y varios resistores, sumando algebraicamente todas las subidas y bajadas de potencial encontradas. Al volver al nodo de partida, el total debe ser",
+      "opts": [
+        "el doble de la fuente",
+        "la suma de las resistencias",
+        "el producto de las corrientes",
+        "la mitad del voltaje inicial",
+        "igual a cero"
+      ],
+      "correct": 4,
+      "explicacion": "La segunda ley o regla de mallas establece que la suma algebraica de los voltajes en todo recorrido cerrado es igual a cero, porque las subidas y bajadas se cancelan al regresar al punto inicial. Las demás opciones no reflejan ese balance."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una malla cerrada hay una fuente que eleva el potencial en 15 V y dos resistores. Si en el primer resistor cae un voltaje de 6 V, aplicando $\\Sigma V = 0$, la caída en el segundo resistor vale",
+      "opts": [
+        "9 V",
+        "6 V",
+        "15 V",
+        "21 V",
+        "3 V"
+      ],
+      "correct": 0,
+      "explicacion": "Se aplica $\\Sigma V = 0$ en la malla: $+15\\text{ V} - 6\\text{ V} - V_2 = 0$. Al despejar se obtiene $V_2 = 15\\text{ V} - 6\\text{ V} = 9\\text{ V}$. El distractor 21 V surge de sumar en vez de restar, y los otros no cumplen la igualdad a cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una malla simple contiene una fuente de fuerza electromotriz (fem) desconocida y dos resistores de 3 $\\Omega$ y 5 $\\Omega$ recorridos por una corriente de 2 A. Aplicando $\\Sigma \\text{fem} = \\Sigma (I \\times R)$, la fem vale",
+      "opts": [
+        "8 V",
+        "16 V",
+        "10 V",
+        "6 V",
+        "30 V"
+      ],
+      "correct": 1,
+      "explicacion": "Sustituyendo los valores en $\\Sigma \\text{fem} = \\Sigma (I \\times R)$: $\\text{fem} = (2\\text{ A} \\times 3\\ \\Omega) + (2\\text{ A} \\times 5\\ \\Omega) = 6\\text{ V} + 10\\text{ V} = 16\\text{ V}$. El distractor 8 V solo suma resistencias sin multiplicar por la corriente; 6 V y 10 V omiten un resistor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una red eléctrica cerrada, toda la energía entregada por las fuentes de voltaje a las cargas es consumida por los demás elementos del mismo lazo. Este balance de voltajes es consecuencia directa de la",
+      "opts": [
+        "conservación de la carga eléctrica",
+        "acumulación neta en los nodos",
+        "conservación de la energía eléctrica",
+        "capacitancia propia del cable ideal",
+        "variación sinusoidal de la fase"
+      ],
+      "correct": 2,
+      "explicacion": "La segunda ley de Kirchhoff expresa la conservación de la energía eléctrica: la energía aportada por las fuentes se compensa con la consumida en los resistores de la malla. La conservación de carga corresponde a la primera ley."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando una carga eléctrica completa un recorrido cerrado por una malla y regresa exactamente al punto inicial, el cambio neto de potencial eléctrico es nulo. Esto ocurre físicamente porque",
+      "opts": [
+        "el resistor produce carga nueva",
+        "el nodo intermedio retiene corriente",
+        "el cable ideal tiene gran inductancia",
+        "la fuerza eléctrica conservativa recupera el potencial",
+        "la corriente cambia de fase siempre"
+      ],
+      "correct": 3,
+      "explicacion": "En un recorrido cerrado se regresa al mismo punto de partida. Como la fuerza eléctrica es conservativa, el potencial eléctrico final coincide con el inicial y su diferencia neta resulta cero. Las demás opciones contradicen el modelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos estudiantes analizan la misma malla cerrada: uno la recorre en sentido horario y otro en sentido antihorario. Respecto a las ecuaciones obtenidas, evalúa los enunciados:\nI. Ambas ecuaciones son válidas.\nII. Invertir el recorrido solo cambia el signo de todos los términos.\nIII. Los valores hallados de las corrientes cambian de magnitud.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "La regla de mallas conserva su validez en ambos sentidos de recorrido. Invertir la dirección multiplica toda la ecuación por -1, manteniendo la igualdad a cero y las mismas magnitudes de corriente. Por ello I y II son correctos y III es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para plantear la ecuación de una malla con varias fuentes y resistores, un alumno elige un sentido de recorrido antes de escribir los términos. La función de la convención de signos en ese proceso es",
+      "opts": [
+        "asignar signos al recorrer cada componente",
+        "cambiar las unidades al Sistema Internacional",
+        "eliminar los nodos con tres ramas",
+        "convertir corriente continua en alterna",
+        "medir la capacitancia del conductor"
+      ],
+      "correct": 0,
+      "explicacion": "La convención de signos traduce el sentido elegido en términos positivos o negativos dentro de la ecuación de voltajes de la malla. Las demás opciones describen acciones ajenas a esta regla de planteamiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante el recorrido de una malla, un estudiante atraviesa una fuente de voltaje de 12 V entrando por su borne negativo y saliendo por su borne positivo. En la ecuación de mallas debe anotar",
+      "opts": [
+        "-12 V",
+        "+12 V",
+        "0 V",
+        "-24 V",
+        "+6 V"
+      ],
+      "correct": 1,
+      "explicacion": "Cruzar una fuente de menos a más representa una subida de potencial eléctrico. Por convención de signos, se suma el valor de la fuente (+V o +$\\varepsilon$), es decir, +12 V. El signo negativo correspondería a recorrerla de más a menos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al recorrer otra malla del mismo circuito, una flecha de recorrido ingresa a una batería de 9 V por su terminal positivo y sale por el negativo. El término correspondiente en $\\Sigma V = 0$ es",
+      "opts": [
+        "+9 V",
+        "+18 V",
+        "-9 V",
+        "0 V",
+        "-18 V"
+      ],
+      "correct": 2,
+      "explicacion": "Atravesar una fuente de más a menos implica una bajada de potencial eléctrico. Según la convención de signos, se resta el valor de la fuente (-V o -$\\varepsilon$), anotándose -9 V en la ecuación de mallas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una rama circula una corriente de 2 A hacia la derecha atravesando un resistor de 4 $\\Omega$. Si el sentido de recorrido de la malla también va hacia la derecha, el término en la ecuación es",
+      "opts": [
+        "+8 V",
+        "+6 V",
+        "-6 V",
+        "-8 V",
+        "-2 V"
+      ],
+      "correct": 3,
+      "explicacion": "Recorrer un resistor a favor de la corriente implica una caída de potencial: $-I \\times R$. Sustituyendo $I = 2\\text{ A}$ y $R = 4\\ \\Omega$, se obtiene $-(2 \\times 4) = -8\\text{ V}$. El valor +8 V corresponde a recorrerlo en sentido contrario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una malla se recorre hacia la izquierda por un resistor de 5 $\\Omega$ mientras la corriente supuesta de 3 A avanza hacia la derecha. El término de voltaje para ese resistor en la ecuación es",
+      "opts": [
+        "-15 V",
+        "-8 V",
+        "+8 V",
+        "-2 V",
+        "+15 V"
+      ],
+      "correct": 4,
+      "explicacion": "Al recorrer un resistor en sentido opuesto a la corriente se produce una subida de potencial: $+I \\times R$. Con $I = 3\\text{ A}$ y $R = 5\\ \\Omega$, el término es $+(3 \\times 5) = +15\\text{ V}$. El signo negativo se usaría solo al ir a favor del flujo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante recorre la mitad de una malla usando subidas positivas y bajadas negativas, pero en el resto de esa misma malla invierte el criterio y escribe las caídas con signo positivo. El problema principal de este proceder es que",
+      "opts": [
+        "altera el balance algebraico de la ecuación",
+        "duplica siempre la corriente real",
+        "anula la resistencia interna del resistor",
+        "convierte el nodo en una celda",
+        "transforma voltios en amperios directamente"
+      ],
+      "correct": 0,
+      "explicacion": "La convención de signos debe mantenerse coherente durante todo el recorrido de la malla. Cambiarla a mitad altera el balance algebraico entre subidas y bajadas y produce una ecuación incorrecta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el análisis clásico de circuitos eléctricos, ambas leyes de Kirchhoff entregan resultados exactos bajo ciertos supuestos físicos del modelo. ¿Cuál es el papel general de dichos supuestos?",
+      "opts": [
+        "Permitir que el nodo almacene carga",
+        "Garantizar la exactitud de ambas leyes",
+        "Reemplazar el uso de fuentes reales",
+        "Introducir pérdidas en cada unión",
+        "Aumentar la fase en continua"
+      ],
+      "correct": 1,
+      "explicacion": "Los supuestos físicos (parámetros concentrados y cables ideales) garantizan que las leyes de Kirchhoff describan exactamente el circuito sin efectos de almacenamiento ni propagación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúa los siguientes enunciados sobre el modelo de parámetros concentrados en un circuito:\nI. La acumulación neta de carga en cada unión es despreciable.\nII. Permite que las corrientes entrantes y salientes se igualen en el nodo.\nIII. Exige que los cables tengan capacitancia distribuida dominante.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "En el modelo de parámetros concentrados se supone que la acumulación neta de carga en los nodos es despreciable (I), lo que hace válida la igualdad de corrientes entrantes y salientes (II). El enunciado III describe precisamente una limitación que rompe este modelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que dos puntos unidos por un tramo de conexión se mantengan al mismo potencial eléctrico en el modelo ideal de Kirchhoff, dicho conductor se considera sin",
+      "opts": [
+        "electrones ni carga eléctrica",
+        "ninguna relación con la ley de Ohm",
+        "capacidad de conducir corriente continua",
+        "resistencia, capacitancia ni inductancia",
+        "conexión a ninguna malla cerrada"
+      ],
+      "correct": 3,
+      "explicacion": "El modelo de Kirchhoff supone cables ideales sin pérdidas, despreciando la resistencia, la capacitancia y la inductancia propias del conductor. Las demás alternativas son absurdas o ajenas al supuesto ideal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico analiza una red alimentada con corriente alterna sinusoidal donde existen diferencias de fase entre las ramas que confluyen en un nodo. En ese caso, las corrientes ya no se suman como escalares simples porque",
+      "opts": [
+        "el amperio deja de ser unidad SI",
+        "las mallas desaparecen del esquema",
+        "los nodos siempre pierden su energía",
+        "las fuentes carecen de todo voltaje",
+        "requieren suma vectorial mediante fasores"
+      ],
+      "correct": 4,
+      "explicacion": "En corriente alterna sinusoidal con diferencias de fase entre ramas, ya no basta la suma escalar simple y las corrientes deben combinarse vectorialmente como fasores, considerando magnitud y fase."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar cables muy largos o señales eléctricas que cambian rápidamente, se detecta que la corriente que sale del tramo difiere ligeramente de la que entró. Según las limitaciones del modelo, la ecuación $\\Sigma I = 0$ se ve alterada por",
+      "opts": [
+        "la capacitancia distribuida del conductor",
+        "el uso del voltio como unidad",
+        "la presencia de tres ramas iguales",
+        "el sentido horario de la malla",
+        "la fuerza eléctrica conservativa"
+      ],
+      "correct": 0,
+      "explicacion": "En señales rápidas o cables largos, parte de la corriente se desvía para cargar la capacitancia distribuida del propio conductor, rompiendo el supuesto de nodo ideal y alterando $\\Sigma I = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito contiene tres baterías distintas distribuidas en ramas diferentes, por lo que resulta imposible reducirlo a un solo resistor equivalente sencillo. Para hallar la corriente en cada rama debe recurrirse a",
+      "opts": [
+        "solo una resta de voltajes",
+        "las leyes de nodos y mallas",
+        "la unidad de resistencia solamente",
+        "un fasor en corriente continua",
+        "la capacitancia distribuida del cable"
+      ],
+      "correct": 1,
+      "explicacion": "Los circuitos con varias fuentes en distintas ramas requieren aplicar conjuntamente nodos y mallas (primera y segunda ley) para formar el sistema que determina cada corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corriente total llega a un nodo desde donde parten tres ramas conectadas en paralelo hacia el resto del sistema. Esta configuración ilustra directamente un",
+      "opts": [
+        "divisor de tensión en serie",
+        "puente con corriente nula",
+        "divisor de corriente en paralelo",
+        "cable ideal con capacitancia",
+        "circuito de fase sinusoidal"
+      ],
+      "correct": 2,
+      "explicacion": "Al llegar la corriente total al nodo de entrada y repartirse entre varias ramas paralelas, se observa una aplicación directa de la primera ley conocida como divisor de corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resistores están conectados uno tras otro en un mismo lazo alimentado por una batería, repartiéndose entre ambos la diferencia de potencial total entregada por la fuente. Esta situación corresponde al",
+      "opts": [
+        "puente de Wheatstone en equilibrio",
+        "divisor de corriente en paralelo",
+        "efecto de capacitancia distribuida",
+        "divisor de tensión en serie",
+        "sentido negativo de una rama"
+      ],
+      "correct": 3,
+      "explicacion": "El reparto del voltaje de la fuente entre elementos conectados en serie en un mismo lazo responde a la segunda ley de Kirchhoff y se conoce como divisor de tensión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un laboratorio se arma un puente de Wheatstone conectado a un galvanómetro para evaluar un componente sin marca. El propósito de este circuito es",
+      "opts": [
+        "convertir corriente continua en alterna",
+        "generar fuerza electromotriz adicional",
+        "eliminar la resistencia de los cables",
+        "acumular carga en un nodo ideal",
+        "medir una resistencia eléctrica desconocida"
+      ],
+      "correct": 4,
+      "explicacion": "El puente de Wheatstone emplea ambas leyes de Kirchhoff para comparar una resistencia incógnita frente a tres resistencias conocidas mediante un galvanómetro, permitiendo medir dicha resistencia desconocida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un puente de Wheatstone alcanza el equilibrio con corriente nula por el galvanómetro. Si las resistencias conocidas son $R_1 = 5\\ \\Omega$, $R_2 = 15\\ \\Omega$ y $R_3 = 4\\ \\Omega$, el valor de la resistencia desconocida $R_x$ es",
+      "opts": [
+        "12 $\\Omega$",
+        "24 $\\Omega$",
+        "1,33 $\\Omega$",
+        "14 $\\Omega$",
+        "18 $\\Omega$"
+      ],
+      "correct": 0,
+      "explicacion": "En equilibrio se usa $R_x = \\frac{R_2}{R_1} \\times R_3$. Sustituyendo $R_1 = 5\\ \\Omega$, $R_2 = 15\\ \\Omega$ y $R_3 = 4\\ \\Omega$: $R_x = (15 \\div 5) \\times 4 = 3 \\times 4 = 12\\ \\Omega$. Los distractores surgen de invertir la fracción o sumar resistencias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un puente de Wheatstone equilibrado se sabe que $R_x = 18\\ \\Omega$, $R_2 = 9\\ \\Omega$ y $R_3 = 8\\ \\Omega$. Aplicando el despeje correspondiente de $R_1 = \\frac{R_2 \\times R_3}{R_x}$, el valor de $R_1$ es",
+      "opts": [
+        "2 $\\Omega$",
+        "4 $\\Omega$",
+        "9 $\\Omega$",
+        "16 $\\Omega$",
+        "35 $\\Omega$"
+      ],
+      "correct": 1,
+      "explicacion": "De $R_x = \\frac{R_2}{R_1} \\times R_3$ se despeja $R_1 = \\frac{R_2 \\times R_3}{R_x}$. Sustituyendo: $R_1 = \\frac{9 \\times 8}{18} = \\frac{72}{18} = 4\\ \\Omega$. Este valor mantiene nula la corriente en el galvanómetro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un puente de Wheatstone se encuentra equilibrado con $R_x = 10\\ \\Omega$, $R_1 = 6\\ \\Omega$ y $R_3 = 12\\ \\Omega$. Utilizando el despeje $R_2 = \\frac{R_x \\times R_1}{R_3}$, la resistencia $R_2$ requerida vale",
+      "opts": [
+        "20 $\\Omega$",
+        "18 $\\Omega$",
+        "5 $\\Omega$",
+        "7,2 $\\Omega$",
+        "2 $\\Omega$"
+      ],
+      "correct": 2,
+      "explicacion": "Partiendo de $R_x = \\frac{R_2}{R_1} \\times R_3$ se aísla $R_2 = \\frac{R_x \\times R_1}{R_3}$. Sustituyendo los datos: $R_2 = \\frac{10 \\times 6}{12} = \\frac{60}{12} = 5\\ \\Omega$. El distractor 20 $\\Omega$ resulta de invertir $R_1$ y $R_3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para equilibrar un puente de Wheatstone donde $R_x = 24\\ \\Omega$, $R_1 = 5\\ \\Omega$ y $R_2 = 15\\ \\Omega$, el técnico aplica $R_3 = \\frac{R_x \\times R_1}{R_2}$. El valor que debe colocar en $R_3$ es",
+      "opts": [
+        "72 $\\Omega$",
+        "44 $\\Omega$",
+        "14 $\\Omega$",
+        "8 $\\Omega$",
+        "3,13 $\\Omega$"
+      ],
+      "correct": 3,
+      "explicacion": "De la condición de equilibrio se despeja $R_3 = \\frac{R_x \\times R_1}{R_2}$. Sustituyendo: $R_3 = \\frac{24 \\times 5}{15} = \\frac{120}{15} = 8\\ \\Omega$. El distractor 72 $\\Omega$ aparece si se invierten $R_1$ y $R_2$."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una unión donde convergen cuatro ramas de un circuito en continua, ingresan dos corrientes de 5 A y 3 A, mientras salen 6 A y una corriente desconocida $I_4$. Aplicando la regla de nodos, $I_4$ vale",
+      "opts": [
+        "2 A",
+        "8 A",
+        "14 A",
+        "4 A",
+        "1 A"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se identifica un nodo (unión de cuatro ramas) en corriente continua.\n2. Se aplica la primera ley $\\Sigma I = 0$ con entrantes positivas y salientes negativas: $+5 + 3 - 6 - I_4 = 0$.\n3. Operando: $8 - 6 - I_4 = 0$, luego $2 - I_4 = 0$, obteniendo $I_4 = 2\\text{ A}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un alumno recorre una malla cerrada que contiene una fuente de 12 V (cruzada de menos a más) y dos resistores en serie recorridos a favor de la corriente, con caídas de 4 V y 8 V. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La fuente se anota como +12 V en la ecuación.",
+          "correct": true
+        },
+        {
+          "texto": "Los dos resistores suman +12 V al ir a favor.",
+          "correct": false
+        },
+        {
+          "texto": "La suma algebraica de voltajes de la malla es 0 V.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Cruzar la fuente de menos a más suma (+12 V). Recorrer cada resistor a favor de la corriente resta (-4 V y -8 V), no suma. Al sumar todo se obtiene 12 - 4 - 8 = 0 V, cumpliendo la segunda ley de Kirchhoff."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La primera ley de Kirchhoff refleja la conservación de la ___1___, mientras que la segunda ley refleja la conservación de la ___2___.",
+      "opts": [
+        [
+          "energía eléctrica",
+          "carga eléctrica"
+        ],
+        [
+          "carga eléctrica",
+          "energía eléctrica"
+        ],
+        [
+          "resistencia eléctrica",
+          "carga eléctrica"
+        ],
+        [
+          "carga eléctrica",
+          "capacitancia distribuida"
+        ],
+        [
+          "fuerza conservativa",
+          "corriente alterna"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "La primera ley iguala corrientes entrantes y salientes en un nodo porque no se acumula carga (conservación de la carga eléctrica). La segunda ley anula la suma de voltajes en una malla porque la energía entregada por las fuentes se consume en los demás elementos (conservación de la energía eléctrica)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada magnitud o elemento del análisis de circuitos con la unidad o característica que le corresponde:",
+      "columnaA": [
+        "1. Intensidad de corriente",
+        "2. Fuerza electromotriz",
+        "3. Resistencia eléctrica"
+      ],
+      "columnaB": [
+        "a) Se mide en ohmios ($\\Omega$)",
+        "b) Se mide en amperios (A)",
+        "c) Se mide en voltios (V)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "En el Sistema Internacional de Unidades (SI), la intensidad de corriente se expresa en amperios (1b), la fuerza electromotriz y el voltaje en voltios (2c), y la resistencia eléctrica en ohmios (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un nodo de tres ramas se supone que entran $I_1 = 4\\text{ A}$ e $I_2$, y que sale $I_3 = 1\\text{ A}$. Al aplicar la primera ley y despejar $I_2$, se concluye que $I_2$ tiene valor y sentido real de",
+      "opts": [
+        "3 A entrando al nodo",
+        "5 A saliendo del nodo",
+        "3 A saliendo del nodo",
+        "1 A entrando al nodo",
+        "5 A entrando al nodo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Se plantea $\\Sigma I = 0$ con entrantes positivas y salientes negativas: $+4 + I_2 - 1 = 0$.\n2. Operando: $3 + I_2 = 0$, de donde $I_2 = -3\\text{ A}$.\n3. El signo negativo indica que el sentido real es opuesto al supuesto (saliendo del nodo), con magnitud 3 A."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una sola malla hay una fuente de 24 V y dos resistores de 2 $\\Omega$ y 4 $\\Omega$ conectados en serie. Aplicando $\\Sigma \\text{fem} = \\Sigma (I \\times R)$, la corriente que circula por la rama vale",
+      "opts": [
+        "2 A",
+        "3 A",
+        "6 A",
+        "4 A",
+        "12 A"
+      ],
+      "correct": 3,
+      "explicacion": "1. En una sola malla todos los elementos comparten la misma corriente $I$.\n2. Se aplica $\\Sigma \\text{fem} = \\Sigma (I \\times R)$: $24 = (I \\times 2) + (I \\times 4) = 6I$.\n3. Dividiendo ambos lados entre 6: $I = 24 \\div 6 = 4\\text{ A}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un circuito plano tiene dos ventanas interiores sin ramas internas y dos puntos unidos directamente por un cable ideal. Analiza las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Cada ventana interior constituye una celda.",
+          "correct": true
+        },
+        {
+          "texto": "Los dos puntos del cable ideal tienen distinto potencial.",
+          "correct": false
+        },
+        {
+          "texto": "Ambos puntos forman un mismo nodo eléctrico.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Las ventanas sin ramas internas son celdas por definición. Un cable ideal carece de resistencia, capacitancia e inductancia, por lo que no hay caída de potencial entre sus extremos y ambos puntos forman un mismo nodo."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al recorrer una malla, cruzar una fuente de más a menos ___1___ voltaje, mientras recorrer un resistor contra la corriente ___2___ potencial.",
+      "opts": [
+        [
+          "suma",
+          "resta"
+        ],
+        [
+          "anula",
+          "suma"
+        ],
+        [
+          "resta",
+          "anula"
+        ],
+        [
+          "duplica",
+          "mantiene"
+        ],
+        [
+          "resta",
+          "suma"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "De acuerdo con la convención de signos, pasar del borne positivo al negativo de una fuente representa una caída (-V, resta), mientras avanzar por un resistor en sentido contrario a la corriente representa una subida (+I×R, suma)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de un circuito con el principio o aplicación de Kirchhoff correspondiente:",
+      "columnaA": [
+        "1. Corriente total repartida en ramas paralelas",
+        "2. Voltaje de batería repartido en resistores en serie",
+        "3. Corriente nula en el galvanómetro"
+      ],
+      "columnaB": [
+        "a) Equilibrio del puente de Wheatstone",
+        "b) Divisor de corriente",
+        "c) Divisor de tensión"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "El reparto de flujo en paralelo es un divisor de corriente (1b), el reparto de voltaje en serie es un divisor de tensión (2c) y la corriente nula en el galvanómetro caracteriza el equilibrio del puente de Wheatstone (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una malla simple existen dos fuentes enfrentadas de 20 V y 8 V (en sentido opuesto) y un resistor de 4 $\\Omega$. Evalúa los enunciados:\nI. La fuerza electromotriz neta en el lazo es 12 V.\nII. La corriente en el resistor de 4 $\\Omega$ es 3 A.\nIII. La ecuación cambia su solución si se recorre en sentido contrario.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Al estar enfrentadas, se cruza una de menos a más (+20 V) y otra de más a menos (-8 V), dando una fem neta de $20 - 8 = 12\\text{ V}$ (I es verdadero).\n2. Aplicando $\\Sigma \\text{fem} = \\Sigma(I \\times R)$: $12 = I \\times 4$, luego $I = 3\\text{ A}$ (II es verdadero).\n3. Invertir el sentido de recorrido no altera la solución (III es falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un puente de Wheatstone está en equilibrio (corriente nula en el galvanómetro). Si $R_1 = 4\\ \\Omega$, $R_2 = 12\\ \\Omega$ y $R_x = 18\\ \\Omega$, el valor necesario para la resistencia $R_3$ es",
+      "opts": [
+        "54 $\\Omega$",
+        "9 $\\Omega$",
+        "6 $\\Omega$",
+        "12 $\\Omega$",
+        "3 $\\Omega$"
+      ],
+      "correct": 2,
+      "explicacion": "1. En equilibrio se cumple $R_x = \\frac{R_2}{R_1} \\times R_3$.\n2. Se despeja $R_3 = \\frac{R_x \\times R_1}{R_2}$.\n3. Sustituyendo datos en ohmios: $R_3 = \\frac{18 \\times 4}{12} = \\frac{72}{12} = 6\\ \\Omega$.\n4. Verificación: $\\frac{12}{4} \\times 6 = 3 \\times 6 = 18\\ \\Omega = R_x$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan dos sistemas distintos: un circuito de corriente continua en laboratorio con cables cortos y una línea muy larga con señal alterna sinusoidal rápida. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En la señal sinusoidal las corrientes se suman como escalares.",
+          "correct": false
+        },
+        {
+          "texto": "En cables largos la capacitancia distribuida altera $\\Sigma I = 0$.",
+          "correct": true
+        },
+        {
+          "texto": "El modelo ideal asume acumulación de carga despreciable.",
+          "correct": true
+        }
+      ],
+      "explicacion": "En corriente alterna sinusoidal existen diferencias de fase y se requiere suma vectorial fasorial, no escalar. En cables largos o señales rápidas la capacitancia distribuida altera $\\Sigma I = 0$. El modelo de parámetros concentrados sí asume acumulación de carga despreciable."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una red de continua, la regla de nodos evita la acumulación de ___1___, y en una malla la fuerza eléctrica ___2___ garantiza que la suma de ___3___ sea cero.",
+      "opts": [
+        [
+          "energía",
+          "variable",
+          "resistencias"
+        ],
+        [
+          "carga",
+          "alterna",
+          "corrientes"
+        ],
+        [
+          "voltaje",
+          "conservativa",
+          "corrientes"
+        ],
+        [
+          "carga",
+          "conservativa",
+          "voltajes"
+        ],
+        [
+          "corriente",
+          "ideal",
+          "nodos"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "En un nodo ideal no se acumula carga eléctrica (primera ley), y en una malla la fuerza eléctrica conservativa devuelve el potencial inicial, anulando la suma algebraica de voltajes (segunda ley)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada evidencia obtenida al analizar un circuito con su interpretación física correcta:",
+      "columnaA": [
+        "1. Una corriente calculada resulta negativa",
+        "2. El cambio de potencial en lazo cerrado es cero",
+        "3. Las corrientes requieren suma vectorial"
+      ],
+      "columnaB": [
+        "a) Presencia de corriente alterna sinusoidal",
+        "b) Sentido real opuesto al supuesto inicialmente",
+        "c) Acción de una fuerza eléctrica conservativa"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "Un valor negativo de corriente señala sentido real opuesto al supuesto (1b); el cambio nulo de potencial en lazo cerrado se debe a la fuerza eléctrica conservativa (2c); y la suma vectorial corresponde a corriente alterna sinusoidal con fasores (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una red con dos ramas paralelas conectadas a un mismo nodo A, entran 5 A por la rama principal y se dividen en $I_1 = 2\\text{ A}$ e $I_2$ desconocida. Si $I_2$ atraviesa un resistor de 3 $\\Omega$, evalúa:\nI. La corriente $I_2$ vale 3 A.\nII. La caída de voltaje en el resistor de 3 $\\Omega$ es 9 V.\nIII. Si el recorrido va contra $I_2$, se anota -9 V.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por primera ley en el nodo A: $5 = 2 + I_2$, luego $I_2 = 3\\text{ A}$ (I es verdadero).\n2. Por relación $V = I \\times R$: $V = 3\\text{ A} \\times 3\\ \\Omega = 9\\text{ V}$ (II es verdadero).\n3. Recorrer un resistor contra la corriente suma (+9 V), no resta (III es falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A un nodo entran 4 A y 2 A, formando una corriente total $I_3$ que luego recorre una malla con una fuente de 30 V, un resistor de 2 $\\Omega$ y otro resistor desconocido $R$. Aplicando ambas leyes, el valor de $R$ es",
+      "opts": [
+        "5 $\\Omega$",
+        "3 $\\Omega$",
+        "6 $\\Omega$",
+        "2 $\\Omega$",
+        "12 $\\Omega$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por primera ley en el nodo: $I_3 = 4\\text{ A} + 2\\text{ A} = 6\\text{ A}$.\n2. En la malla se aplica $\\Sigma \\text{fem} = \\Sigma(I \\times R)$: $30 = (6 \\times 2) + (6 \\times R) = 12 + 6R$.\n3. Restando 12 a ambos lados: $18 = 6R$, y dividiendo entre 6: $R = 3\\ \\Omega$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante arma un puente de Wheatstone con $R_1 = 2\\ \\Omega$, $R_2 = 6\\ \\Omega$, $R_3 = 3\\ \\Omega$ y $R_x = 9\\ \\Omega$, y luego analiza una malla cambiando su criterio de signos a mitad del camino. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El puente de Wheatstone se encuentra en equilibrio.",
+          "correct": true
+        },
+        {
+          "texto": "La corriente que atraviesa el galvanómetro es nula.",
+          "correct": true
+        },
+        {
+          "texto": "Cambiar el criterio de signos mantiene intacta la ecuación.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Verificamos el puente: $(R_2 \\div R_1) \\times R_3 = (6 \\div 2) \\times 3 = 9\\ \\Omega = R_x$, por lo que está equilibrado y la corriente en el galvanómetro es nula. En cambio, variar la convención de signos a mitad de una malla altera el balance algebraico y arruina la ecuación."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un puente de Wheatstone equilibrado con $R_x = 12\\ \\Omega$, $R_1 = 4\\ \\Omega$ y $R_2 = 8\\ \\Omega$, la corriente en el galvanómetro es ___1___ y el valor necesario de $R_3$ es ___2___.",
+      "opts": [
+        [
+          "máxima",
+          "6 $\\Omega$"
+        ],
+        [
+          "nula",
+          "24 $\\Omega$"
+        ],
+        [
+          "nula",
+          "6 $\\Omega$"
+        ],
+        [
+          "máxima",
+          "24 $\\Omega$"
+        ],
+        [
+          "negativa",
+          "3 $\\Omega$"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "El equilibrio exige corriente nula en el galvanómetro. Aplicando $R_3 = \\frac{R_x \\times R_1}{R_2} = \\frac{12 \\times 4}{8} = \\frac{48}{8} = 6\\ \\Omega$. Verificación: $R_x = (8 \\div 4) \\times 6 = 12\\ \\Omega$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de diseño o medición en circuitos con el criterio o ecuación aplicable:",
+      "columnaA": [
+        "1. Calcular $R_1$ en puente equilibrado",
+        "2. Evaluar un circuito con dos baterías en ramas distintas",
+        "3. Hallar la caída total en un lazo con resistores"
+      ],
+      "columnaB": [
+        "a) $\\Sigma \\text{fem} = \\Sigma (I \\times R)$",
+        "b) Aplicar nodos y mallas conjuntamente",
+        "c) $R_1 = \\frac{R_2 \\times R_3}{R_x}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "Para despejar $R_1$ en el puente equilibrado se usa $R_1 = \\frac{R_2 \\times R_3}{R_x}$ (1c); varias baterías en ramas distintas requieren nodos y mallas juntos (2b); y la relación de fuentes y caídas en un lazo es $\\Sigma \\text{fem} = \\Sigma (I \\times R)$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico combina dos leyes en una red de corriente continua con cables ideales, donde a un nodo llegan 3 A y 1 A, saliendo $I_3$ por un resistor de 5 $\\Omega$ alimentado por una fuente. Evalúa los enunciados:\nI. La corriente $I_3$ que sale del nodo es 4 A.\nII. La caída de voltaje en el resistor de 5 $\\Omega$ es 20 V.\nIII. Si los cables fueran muy largos con señal alterna rápida, la capacitancia distribuida podría alterar $\\Sigma I = 0$.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por primera ley en el nodo: $I_3 = 3 + 1 = 4\\text{ A}$ (I es verdadero).\n2. Por segunda ley y relación de Ohm: $V = 4\\text{ A} \\times 5\\ \\Omega = 20\\text{ V}$ (II es verdadero).\n3. En señales rápidas o cables largos, la capacitancia distribuida rompe el supuesto de nodo ideal y altera $\\Sigma I = 0$ (III es verdadero)."
+    }
+  ]
+}

@@ -1,0 +1,1793 @@
+{
+  "curso": "Física",
+  "tema": "Ondas electromagnéticas",
+  "glosario": {
+    "Onda electromagnética": "Propagación de campos eléctricos y magnéticos oscilantes.",
+    "Permitividad": "Propiedad eléctrica del medio que afecta propagación.",
+    "Permeabilidad": "Propiedad magnética del medio que afecta propagación.",
+    "Polarización": "Orientación del campo eléctrico perpendicular a propagación.",
+    "Densidad de energía": "Energía almacenada por unidad de volumen.",
+    "Vector de Poynting": "Vector que indica flujo y dirección energética.",
+    "Intensidad media": "Potencia media recibida por unidad de área.",
+    "Espectro electromagnético": "Clasificación continua según frecuencia y longitud.",
+    "Radiación ionizante": "Onda de alta energía que arranca electrones.",
+    "Radiación no ionizante": "Onda de baja energía que no ioniza.",
+    "Fuente puntual isótropa": "Emisor que irradia igual en toda dirección."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto fundamental",
+      "puntos": [
+        {
+          "texto": "Una «onda electromagnética» propaga campos eléctricos y magnéticos oscilantes.",
+          "explicacion": "Ambos campos oscilan en el tiempo y el espacio de forma acoplada, por lo que no requieren materia para sostener su avance."
+        },
+        {
+          "texto": "Los campos eléctricos y magnéticos se «autoperpetúan» mutuamente.",
+          "explicacion": "Un campo eléctrico variable genera un campo magnético variable, y ese campo magnético variable vuelve a producir un campo eléctrico variable."
+        },
+        {
+          "texto": "Las «cargas eléctricas aceleradas» originan las ondas electromagnéticas.",
+          "explicacion": "Al cambiar la velocidad de una carga, sus campos se perturban y logran desprenderse como radiación que viaja por el espacio."
+        },
+        {
+          "texto": "Una carga con «velocidad constante» no genera ondas electromagnéticas.",
+          "explicacion": "Como no existe aceleración, los campos no generan la perturbación autosostenida que da origen a una onda."
+        },
+        {
+          "texto": "Las ondas electromagnéticas transportan «energía» a través del espacio.",
+          "explicacion": "Esa energía acompaña a la oscilación de los campos eléctrico y magnético hasta alcanzar y actuar sobre el lugar donde incide."
+        },
+        {
+          "texto": "Estas ondas también transportan «cantidad de movimiento lineal».",
+          "explicacion": "Al propagarse llevan impulso mecánico además de energía, aunque carezcan de un soporte material."
+        },
+        {
+          "texto": "No necesitan un «medio material» para propagarse.",
+          "explicacion": "Gracias a que los campos se generan entre sí, la perturbación avanza perfectamente en el vacío sin apoyo de partículas."
+        },
+        {
+          "texto": "También pueden propagarse a través de «medios materiales».",
+          "explicacion": "Aunque no los exigen, estas ondas logran atravesar distintos materiales modificando su rapidez según las propiedades del medio."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades generales",
+      "puntos": [
+        {
+          "texto": "Son ondas «transversales» por la orientación de sus campos.",
+          "explicacion": "Las oscilaciones no ocurren a lo largo de la trayectoria de avance, sino en direcciones perpendiculares a ella."
+        },
+        {
+          "texto": "El campo eléctrico y el magnético son «perpendiculares» entre sí.",
+          "explicacion": "En cada punto de la onda, ambos vectores forman un ángulo recto y oscilan coordinadamente."
+        },
+        {
+          "texto": "Ambos campos son perpendiculares a la «dirección de propagación».",
+          "explicacion": "Esta geometría de tres ejes mutuamente perpendiculares determina el carácter transversal de toda onda electromagnética."
+        },
+        {
+          "texto": "La «polarización» define la orientación del campo eléctrico.",
+          "explicacion": "El campo eléctrico mantiene libertad de oscilar en una dirección determinada dentro del plano perpendicular a la propagación."
+        }
+      ]
+    },
+    {
+      "titulo": "Magnitudes físicas",
+      "puntos": [
+        {
+          "texto": "El campo eléctrico (E) es una «magnitud vectorial».",
+          "explicacion": "Además de un valor numérico medido en newton por coulomb (N/C) o volt por metro (V/m), posee una dirección y un sentido."
+        },
+        {
+          "texto": "El campo magnético (B) es una «magnitud vectorial».",
+          "explicacion": "Necesita magnitud, dirección y sentido para describirse por completo, y en el Sistema Internacional (SI) se mide en tesla (T)."
+        },
+        {
+          "texto": "El vector de Poynting (S) es una «magnitud vectorial».",
+          "explicacion": "Su dirección coincide con la propagación de la onda y su magnitud expresa el flujo energético."
+        },
+        {
+          "texto": "La velocidad de propagación es una «magnitud escalar».",
+          "explicacion": "Cuando se expresa como rapidez sin especificar dirección, basta su valor numérico en metros por segundo (m/s)."
+        },
+        {
+          "texto": "La frecuencia (f) es una «magnitud escalar».",
+          "explicacion": "Indica cuántos ciclos completos se producen en un segundo y en el SI se mide en hertz (Hz)."
+        },
+        {
+          "texto": "El periodo (T) es una «magnitud escalar».",
+          "explicacion": "Representa el tiempo empleado en completar un ciclo y se expresa en segundos (s)."
+        },
+        {
+          "texto": "La longitud de onda ($\\lambda$) es una «magnitud escalar».",
+          "explicacion": "Mide la distancia espacial que abarca un ciclo completo y en el SI se expresa en metros (m)."
+        },
+        {
+          "texto": "La intensidad (I) es una «magnitud escalar».",
+          "explicacion": "Cuantifica la potencia media recibida por unidad de área y en el SI se mide en watts por metro cuadrado (W/m²)."
+        }
+      ]
+    },
+    {
+      "titulo": "Rapidez en vacío",
+      "puntos": [
+        {
+          "texto": "La «rapidez en el vacío» (c) alcanza el valor máximo posible.",
+          "explicacion": "Ningún medio material permite que una onda electromagnética supere la rapidez que posee en el espacio vacío."
+        },
+        {
+          "texto": "En el vacío la rapidez vale «$c = \\frac{1}{\\sqrt{\\varepsilon_0 \\times \\mu_0}}$».",
+          "explicacion": "Datos: permitividad eléctrica del vacío $\\varepsilon_0 = 8,85 \\times 10^{-12}$ farads por metro (F/m) y permeabilidad magnética del vacío $\\mu_0 = 4\\pi \\times 10^{-7}$ henries por metro (H/m). Sustitución: $c = \\frac{1}{\\sqrt{(8,85 \\times 10^{-12})(4\\pi \\times 10^{-7})}}$. Operación: el producto bajo la raíz es $1,112 \\times 10^{-17}$ y su raíz cuadrada es $3,335 \\times 10^{-9}$. Resultado: $c \\approx 3 \\times 10^8$ m/s, que corresponde a la rapidez máxima en el vacío."
+        },
+        {
+          "texto": "La «permitividad del vacío» ($\\varepsilon_0$) vale $8,85 \\times 10^{-12}$ F/m.",
+          "explicacion": "Esta constante eléctrica define la respuesta del vacío frente a un campo eléctrico y se mide en farads por metro (F/m)."
+        },
+        {
+          "texto": "La «permeabilidad del vacío» ($\\mu_0$) vale $4\\pi \\times 10^{-7}$ H/m.",
+          "explicacion": "Esta constante magnética caracteriza al vacío frente a un campo magnético y se mide en henries por metro (H/m)."
+        },
+        {
+          "texto": "En el vacío todas tienen «igual rapidez».",
+          "explicacion": "No importa qué frecuencia o longitud de onda posea la radiación; todas viajan al mismo valor c cuando no hay materia."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuación de onda",
+      "puntos": [
+        {
+          "texto": "La ecuación en el vacío es «$c = \\lambda \\times f$».",
+          "explicacion": "Datos: una onda tiene longitud $\\lambda = 0,6$ m y frecuencia $f = 5 \\times 10^8$ Hz. Sustitución: $c = (0,6)(5 \\times 10^8)$. Operación: $0,6 \\times 5 = 3,0$, conservando la potencia $10^8$. Resultado: $c = 3 \\times 10^8$ m/s, que coincide con la rapidez en el vacío."
+        },
+        {
+          "texto": "Despeje de $\\lambda$: «$\\lambda = \\frac{c}{f}$».",
+          "explicacion": "Fórmula inicial: $c = \\lambda \\times f$. Variable buscada: longitud de onda $\\lambda$. Datos ilustrativos: $c = 3 \\times 10^8$ m/s y $f = 6 \\times 10^{14}$ Hz. Paso de despeje: dividimos ambos lados entre f para aislar $\\lambda$, obteniendo $\\lambda = \\frac{c}{f}$. Sustitución: $\\lambda = \\frac{3 \\times 10^8}{6 \\times 10^{14}}$. Operaciones: $\\frac{3}{6} = 0,5$ y $10^{8-14} = 10^{-6}$. Resultado: $\\lambda = 5 \\times 10^{-7}$ m, longitud de onda de esa radiación."
+        },
+        {
+          "texto": "Despeje de f: «$f = \\frac{c}{\\lambda}$».",
+          "explicacion": "Fórmula inicial: $c = \\lambda \\times f$. Variable buscada: frecuencia f. Datos ilustrativos: $c = 3 \\times 10^8$ m/s y $\\lambda = 0,5$ m. Paso de despeje: dividimos ambos lados entre $\\lambda$ para dejar sola a f, obteniendo $f = \\frac{c}{\\lambda}$. Sustitución: $f = \\frac{3 \\times 10^8}{0,5}$. Operaciones: $3 \\div 0,5 = 6$. Resultado: $f = 6 \\times 10^8$ Hz, número de ciclos por segundo."
+        },
+        {
+          "texto": "A mayor frecuencia, «menor longitud de onda» en igual medio.",
+          "explicacion": "Como la rapidez del medio se mantiene fija, el producto de frecuencia y longitud de onda es constante, generando una relación inversa."
+        },
+        {
+          "texto": "El periodo se relaciona con frecuencia mediante «$T = \\frac{1}{f}$».",
+          "explicacion": "Datos: una onda tiene frecuencia $f = 5 \\times 10^8$ Hz. Sustitución: $T = \\frac{1}{5 \\times 10^8}$. Operación: $\\frac{1}{5} = 0,2$ y $\\frac{1}{10^8} = 10^{-8}$. Resultado: $T = 2 \\times 10^{-9}$ s, tiempo que dura un ciclo completo."
+        },
+        {
+          "texto": "Despeje de f: «$f = \\frac{1}{T}$».",
+          "explicacion": "Fórmula inicial: $T = \\frac{1}{f}$. Variable buscada: frecuencia f. Datos ilustrativos: $T = 4 \\times 10^{-9}$ s. Paso de despeje: multiplicamos ambos lados por f y luego dividimos ambos lados entre T, obteniendo $f = \\frac{1}{T}$. Sustitución: $f = \\frac{1}{4 \\times 10^{-9}}$. Operaciones: $\\frac{1}{4} = 0,25$ y $\\frac{1}{10^{-9}} = 10^9$. Resultado: $f = 2,5 \\times 10^8$ Hz, ciclos realizados por segundo."
+        }
+      ]
+    },
+    {
+      "titulo": "Propagación en medios",
+      "puntos": [
+        {
+          "texto": "En un medio material la rapidez es «menor» que en vacío.",
+          "explicacion": "Al atravesar materia, la permitividad y la permeabilidad del medio alteran el avance de los campos y reducen la velocidad."
+        },
+        {
+          "texto": "La rapidez en un medio es «$v = \\frac{c}{\\sqrt{\\varepsilon_r \\times \\mu_r}}$».",
+          "explicacion": "Aquí $\\varepsilon_r$ es permitividad relativa y $\\mu_r$ es permeabilidad relativa. Datos: $c = 3 \\times 10^8$ m/s, $\\varepsilon_r = 4$ y $\\mu_r = 1$. Sustitución: $v = \\frac{3 \\times 10^8}{\\sqrt{4 \\times 1}}$. Operación: $\\sqrt{4} = 2$, luego $3 \\div 2 = 1,5$. Resultado: $v = 1,5 \\times 10^8$ m/s, rapidez dentro de ese material."
+        },
+        {
+          "texto": "También se expresa como «$v = \\frac{1}{\\sqrt{\\varepsilon \\times \\mu}}$».",
+          "explicacion": "Aquí $\\varepsilon$ y $\\mu$ representan la permitividad y la permeabilidad propias del medio material atravesado."
+        },
+        {
+          "texto": "La rapidez depende solo de las «propiedades del medio».",
+          "explicacion": "Ni la fuente emisora ni el tamaño de la onda alteran v; únicamente las características eléctricas y magnéticas locales la definen."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación entre campos",
+      "puntos": [
+        {
+          "texto": "En el vacío los campos cumplen «$E = c \\times B$».",
+          "explicacion": "Datos: $c = 3 \\times 10^8$ m/s y $B = 2 \\times 10^{-6}$ T. Sustitución: $E = (3 \\times 10^8)(2 \\times 10^{-6})$. Operación: $3 \\times 2 = 6$ y $10^{8-6} = 10^2$. Resultado: $E = 600$ V/m, magnitud del campo eléctrico asociada."
+        },
+        {
+          "texto": "Despeje de B: «$B = \\frac{E}{c}$».",
+          "explicacion": "Fórmula inicial: $E = c \\times B$. Variable buscada: campo magnético B. Datos ilustrativos: $E = 900$ V/m y $c = 3 \\times 10^8$ m/s. Paso de despeje: dividimos ambos lados entre c para aislar B, obteniendo $B = \\frac{E}{c}$. Sustitución: $B = \\frac{900}{3 \\times 10^8}$. Operaciones: $900 \\div 3 = 300$, y $300 \\times 10^{-8} = 3 \\times 10^{-6}$. Resultado: $B = 3 \\times 10^{-6}$ T, intensidad del campo magnético."
+        },
+        {
+          "texto": "En un medio material cumplen «$E = v \\times B$».",
+          "explicacion": "Datos: rapidez en el medio $v = 2 \\times 10^8$ m/s y $B = 3 \\times 10^{-6}$ T. Sustitución: $E = (2 \\times 10^8)(3 \\times 10^{-6})$. Operación: $2 \\times 3 = 6$ y $10^{8-6} = 10^2$. Resultado: $E = 600$ V/m, magnitud del campo eléctrico en ese medio."
+        },
+        {
+          "texto": "Despeje de B: «$B = \\frac{E}{v}$».",
+          "explicacion": "Fórmula inicial: $E = v \\times B$. Variable buscada: campo magnético B. Datos ilustrativos: $E = 400$ V/m y $v = 2 \\times 10^8$ m/s. Paso de despeje: dividimos ambos lados entre v para aislar B, obteniendo $B = \\frac{E}{v}$. Sustitución: $B = \\frac{400}{2 \\times 10^8}$. Operaciones: $400 \\div 2 = 200$, luego $200 \\times 10^{-8} = 2 \\times 10^{-6}$. Resultado: $B = 2 \\times 10^{-6}$ T en el medio material."
+        },
+        {
+          "texto": "Despeje de v: «$v = \\frac{E}{B}$».",
+          "explicacion": "Fórmula inicial: $E = v \\times B$. Variable buscada: rapidez en el medio v. Datos ilustrativos: $E = 600$ V/m y $B = 4 \\times 10^{-6}$ T. Paso de despeje: dividimos ambos lados entre B para aislar v, obteniendo $v = \\frac{E}{B}$. Sustitución: $v = \\frac{600}{4 \\times 10^{-6}}$. Operaciones: $600 \\div 4 = 150$ y $150 \\times 10^6 = 1,5 \\times 10^8$. Resultado: $v = 1,5 \\times 10^8$ m/s, rapidez de la onda."
+        }
+      ]
+    },
+    {
+      "titulo": "Densidad de energía",
+      "puntos": [
+        {
+          "texto": "La «densidad de energía» (u) mide energía por volumen.",
+          "explicacion": "Cuantifica la energía electromagnética contenida en cada metro cúbico del espacio y se expresa en joules por metro cúbico (J/m³)."
+        },
+        {
+          "texto": "En el vacío las densidades eléctrica y magnética son «iguales».",
+          "explicacion": "Cada campo aporta exactamente la mitad de la energía total almacenada por la onda en cualquier instante."
+        },
+        {
+          "texto": "La densidad total vale «$u = \\frac{1}{2}\\varepsilon_0 E^2 + \\frac{B^2}{2\\mu_0}$».",
+          "explicacion": "Como ambas mitades son iguales en el vacío, la suma de la contribución eléctrica y magnética se simplifica a $u = \\varepsilon_0 E^2$ o $u = \\frac{B^2}{\\mu_0}$."
+        },
+        {
+          "texto": "En función de E vale «$u = \\varepsilon_0 \\times E^2$».",
+          "explicacion": "Datos: $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m y $E = 100$ V/m. Sustitución: $u = (8,85 \\times 10^{-12})(100)^2$. Operación: $100^2 = 10^4$, luego $10^{-12+4} = 10^{-8}$. Resultado: $u = 8,85 \\times 10^{-8}$ J/m³, energía por unidad de volumen."
+        },
+        {
+          "texto": "Despeje de E: «$E = \\sqrt{\\frac{u}{\\varepsilon_0}}$».",
+          "explicacion": "Fórmula inicial: $u = \\varepsilon_0 \\times E^2$. Variable buscada: magnitud E (se toma la raíz positiva por ser magnitud). Datos ilustrativos: $u = 3,54 \\times 10^{-7}$ J/m³ y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m. Paso de despeje: dividimos ambos lados entre $\\varepsilon_0$ y extraemos raíz cuadrada a ambos lados, obteniendo $E = \\sqrt{\\frac{u}{\\varepsilon_0}}$. Sustitución: $E = \\sqrt{\\frac{3,54 \\times 10^{-7}}{8,85 \\times 10^{-12}}}$. Operaciones: $\\frac{3,54}{8,85} = 0,4$ y $10^{-7+12} = 10^5$, dando $\\sqrt{40000}$. Resultado: $E = 200$ V/m, magnitud del campo eléctrico."
+        }
+      ]
+    },
+    {
+      "titulo": "Vector de Poynting",
+      "puntos": [
+        {
+          "texto": "El «vector de Poynting» (S) señala la dirección de propagación.",
+          "explicacion": "Además de orientar el avance de la onda, indica el flujo de energía electromagnética que atraviesa una superficie."
+        },
+        {
+          "texto": "Su expresión vectorial es «$S = \\frac{1}{\\mu_0}(E \\times B)$».",
+          "explicacion": "El producto vectorial de E y B produce un vector perpendicular a ambos campos, coincidiendo siempre con la dirección de viaje."
+        }
+      ]
+    },
+    {
+      "titulo": "Intensidad media",
+      "puntos": [
+        {
+          "texto": "La «intensidad media» (I) mide potencia media por área.",
+          "explicacion": "Indica cuánta energía llega por segundo a cada metro cuadrado perpendicular a la propagación, en watts por metro cuadrado (W/m²)."
+        },
+        {
+          "texto": "En ondas sinusoidales vale «$I = \\frac{1}{2} c \\varepsilon_0 E_0^2$».",
+          "explicacion": "Aquí $E_0$ es la amplitud máxima del campo eléctrico. Datos: $c = 3 \\times 10^8$ m/s, $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m y $E_0 = 100$ V/m. Sustitución: $I = 0,5 (3 \\times 10^8)(8,85 \\times 10^{-12})(100)^2$. Operación: $100^2 = 10^4$, potencias suman $10^0 = 1$, y $0,5 \\times 3 \\times 8,85 = 13,275$. Resultado: $I = 13,275$ W/m²."
+        },
+        {
+          "texto": "Despeje de $E_0$: «$E_0 = \\sqrt{\\frac{2I}{c\\varepsilon_0}}$».",
+          "explicacion": "Fórmula inicial: $I = \\frac{1}{2} c \\varepsilon_0 E_0^2$. Variable buscada: amplitud $E_0$ (valor positivo por ser magnitud). Datos ilustrativos: $I = 5,31$ W/m², $c = 3 \\times 10^8$ m/s y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m. Paso de despeje: multiplicamos ambos lados por 2, dividimos entre $c\\varepsilon_0$ y extraemos raíz cuadrada a ambos lados. Sustitución: $E_0 = \\sqrt{\\frac{2(5,31)}{(3 \\times 10^8)(8,85 \\times 10^{-12})}}$. Operaciones: numerador $10,62$; denominador $2,655 \\times 10^{-3}$; cociente $4000$. Resultado: $E_0 \\approx 63,25$ V/m."
+        },
+        {
+          "texto": "En función de $B_0$ vale «$I = \\frac{c B_0^2}{2\\mu_0}$».",
+          "explicacion": "Aquí $B_0$ es la amplitud máxima del campo magnético. Datos: $c = 3 \\times 10^8$ m/s, $B_0 = 2 \\times 10^{-6}$ T y $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m. Sustitución: $I = \\frac{(3 \\times 10^8)(2 \\times 10^{-6})^2}{2(4\\pi \\times 10^{-7})}$. Operación: numerador $12 \\times 10^{-4}$; denominador $8\\pi \\times 10^{-7}$. Resultado: $I = \\frac{1500}{\\pi} \\approx 477,46$ W/m²."
+        },
+        {
+          "texto": "Despeje de $B_0$: «$B_0 = \\sqrt{\\frac{2\\mu_0 I}{c}}$».",
+          "explicacion": "Fórmula inicial: $I = \\frac{c B_0^2}{2\\mu_0}$. Variable buscada: amplitud $B_0$ (valor positivo). Datos ilustrativos: $I = \\frac{1500}{\\pi}$ W/m², $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m y $c = 3 \\times 10^8$ m/s. Paso de despeje: multiplicamos ambos lados por $2\\mu_0$, dividimos entre c y extraemos raíz cuadrada. Sustitución: $B_0 = \\sqrt{\\frac{2(4\\pi \\times 10^{-7})(1500/\\pi)}{3 \\times 10^8}}$. Operaciones: $\\pi$ se cancela; numerador $1,2 \\times 10^{-3}$; cociente $4 \\times 10^{-12}$. Resultado: $B_0 = 2 \\times 10^{-6}$ T."
+        },
+        {
+          "texto": "Con ambas amplitudes vale «$I = \\frac{E_0 B_0}{2\\mu_0}$».",
+          "explicacion": "Datos: $E_0 = 600$ V/m, $B_0 = 2 \\times 10^{-6}$ T y $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m. Sustitución: $I = \\frac{(600)(2 \\times 10^{-6})}{2(4\\pi \\times 10^{-7})}$. Operación: se cancela el factor 2, quedando $\\frac{600 \\times 10^{-6}}{4\\pi \\times 10^{-7}} = \\frac{1500}{\\pi}$. Resultado: $I \\approx 477,46$ W/m²."
+        },
+        {
+          "texto": "Despeje de $E_0$: «$E_0 = \\frac{2\\mu_0 I}{B_0}$».",
+          "explicacion": "Fórmula inicial: $I = \\frac{E_0 B_0}{2\\mu_0}$. Variable buscada: amplitud $E_0$. Datos ilustrativos: $I = \\frac{100}{\\pi}$ W/m², $B_0 = 1 \\times 10^{-6}$ T y $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m. Paso de despeje: multiplicamos ambos lados por $2\\mu_0$ y dividimos entre $B_0$. Sustitución: $E_0 = \\frac{2(4\\pi \\times 10^{-7})(100/\\pi)}{1 \\times 10^{-6}}$. Operaciones: $\\pi$ se cancela; numerador $8 \\times 10^{-5}$; cociente $\\frac{8 \\times 10^{-5}}{1 \\times 10^{-6}}$. Resultado: $E_0 = 80$ V/m."
+        },
+        {
+          "texto": "Despeje de $B_0$: «$B_0 = \\frac{2\\mu_0 I}{E_0}$».",
+          "explicacion": "Fórmula inicial: $I = \\frac{E_0 B_0}{2\\mu_0}$. Variable buscada: amplitud $B_0$. Datos ilustrativos: $I = \\frac{150}{\\pi}$ W/m², $E_0 = 300$ V/m y $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m. Paso de despeje: multiplicamos ambos lados por $2\\mu_0$ y dividimos entre $E_0$. Sustitución: $B_0 = \\frac{2(4\\pi \\times 10^{-7})(150/\\pi)}{300}$. Operaciones: $\\pi$ se cancela; numerador $1,2 \\times 10^{-4}$; cociente $\\frac{1,2 \\times 10^{-4}}{300}$. Resultado: $B_0 = 4 \\times 10^{-7}$ T."
+        },
+        {
+          "texto": "Una «fuente puntual isótropa» cumple $I = \\frac{P}{4\\pi r^2}$.",
+          "explicacion": "Aquí P es potencia emitida en watts (W) y r es distancia en metros (m). Datos: $P = 100\\pi$ W y $r = 5$ m. Sustitución: $I = \\frac{100\\pi}{4\\pi (5)^2}$. Operación: $4 \\times 25 = 100$ y $\\pi$ se cancela. Resultado: $I = 1$ W/m² a esa distancia."
+        },
+        {
+          "texto": "Despeje de P: «$P = 4\\pi r^2 I$».",
+          "explicacion": "Fórmula inicial: $I = \\frac{P}{4\\pi r^2}$. Variable buscada: potencia P. Datos ilustrativos: $I = 2$ W/m² y $r = 5$ m. Paso de despeje: multiplicamos ambos lados por $4\\pi r^2$ para aislar P. Sustitución: $P = 4\\pi (5)^2 (2)$. Operaciones: $25 \\times 4 = 100$, luego $100 \\times 2 = 200$. Resultado: $P = 200\\pi \\approx 628,32$ W, potencia total irradiada."
+        },
+        {
+          "texto": "Despeje de r: «$r = \\sqrt{\\frac{P}{4\\pi I}}$».",
+          "explicacion": "Fórmula inicial: $I = \\frac{P}{4\\pi r^2}$. Variable buscada: distancia r (se elige el valor positivo). Datos ilustrativos: $P = 400\\pi$ W e $I = 4$ W/m². Paso de despeje: multiplicamos ambos lados por $r^2$, dividimos entre I y extraemos raíz cuadrada a ambos lados. Sustitución: $r = \\sqrt{\\frac{400\\pi}{4\\pi (4)}}$. Operaciones: $\\pi$ se cancela; $4 \\times 4 = 16$; $400 \\div 16 = 25$; $\\sqrt{25} = 5$. Resultado: $r = 5$ m desde la fuente."
+        },
+        {
+          "texto": "La intensidad disminuye con el «cuadrado de la distancia».",
+          "explicacion": "La misma potencia emitida se distribuye sobre superficies esféricas cada vez mayores a medida que aumenta el radio r."
+        }
+      ]
+    },
+    {
+      "titulo": "Espectro electromagnético",
+      "puntos": [
+        {
+          "texto": "El «espectro electromagnético» ordena las ondas por frecuencia.",
+          "explicacion": "Reúne de forma continua todas las radiaciones desde frecuencias muy bajas hasta muy altas, clasificándolas según su longitud de onda."
+        },
+        {
+          "texto": "De radio a gamma «disminuye» la longitud de onda.",
+          "explicacion": "Al recorrer el espectro en ese sentido, los ciclos se vuelven cada vez más cortos en el espacio."
+        },
+        {
+          "texto": "De radio a gamma «aumentan» frecuencia y energía.",
+          "explicacion": "Como la longitud de onda disminuye manteniendo igual rapidez en el vacío, el número de ciclos por segundo y la energía crecen."
+        },
+        {
+          "texto": "Las «ondas de radio» abarcan de 1 mm a 100 km.",
+          "explicacion": "Tienen frecuencias aproximadas entre 3 kilohertz (kHz) y 300 gigahertz (GHz); se emplean en radio, televisión, antenas y también ocurren en relámpagos."
+        },
+        {
+          "texto": "Las «microondas» abarcan de 1 mm a 1 m.",
+          "explicacion": "Poseen frecuencias aproximadas entre 300 megahertz (MHz) y 300 GHz; se usan en radares, hornos, telefonía, WiFi y satélites."
+        },
+        {
+          "texto": "El «infrarrojo» (IR) abarca de 0,74 μm a 1 mm.",
+          "explicacion": "Su frecuencia oscila aproximadamente entre 300 GHz y 400 terahertz (THz); corresponde al calor térmico, controles remotos y cámaras térmicas."
+        },
+        {
+          "texto": "La «luz visible» abarca de 380 nm a 750 nm.",
+          "explicacion": "Con frecuencias entre 400 THz y 790 THz, constituye la única región del espectro que logra detectar el ojo humano."
+        },
+        {
+          "texto": "En luz visible el «rojo» tiene menor frecuencia.",
+          "explicacion": "Los colores visibles se ordenan en frecuencia creciente desde el rojo en un extremo hasta el violeta en el extremo opuesto."
+        },
+        {
+          "texto": "En luz visible el «violeta» tiene mayor frecuencia.",
+          "explicacion": "Al situarse en el extremo de mayor frecuencia de la franja visible, posee también la longitud de onda más corta entre los colores."
+        },
+        {
+          "texto": "El «ultravioleta» (UV) abarca de 10 nm a 400 nm.",
+          "explicacion": "Tiene mayor frecuencia que la luz visible; interviene en la síntesis de vitamina D, la esterilización y puede causar quemaduras."
+        },
+        {
+          "texto": "Los «rayos X» abarcan de 0,01 nm a 10 nm.",
+          "explicacion": "Sus frecuencias van aproximadamente de 30 petahertz (PHz) a 30 exahertz (EHz); penetran tejidos blandos y permiten el diagnóstico médico."
+        },
+        {
+          "texto": "Los «rayos gamma» ($\\gamma$) tienen longitud menor que 10 pm.",
+          "explicacion": "Superan los $10^{19}$ Hz de frecuencia; poseen origen nuclear y radiactivo y se utilizan en terapia contra el cáncer."
+        }
+      ]
+    },
+    {
+      "titulo": "Efecto biológico",
+      "puntos": [
+        {
+          "texto": "Las ondas se clasifican según su «capacidad de ionizar».",
+          "explicacion": "Este criterio distingue entre radiaciones capaces de arrancar electrones de los átomos y aquellas que no poseen suficiente energía para lograrlo."
+        },
+        {
+          "texto": "La «radiación no ionizante» tiene baja frecuencia y energía.",
+          "explicacion": "Por su baja energía no logra romper enlaces moleculares ni ionizar átomos en los materiales sobre los que incide."
+        },
+        {
+          "texto": "La radiación no ionizante incluye ondas de «radio y microondas».",
+          "explicacion": "También abarca el infrarrojo y la luz visible, conformando la mitad de menor frecuencia dentro del espectro."
+        },
+        {
+          "texto": "La «radiación ionizante» tiene alta frecuencia y energía.",
+          "explicacion": "Su energía resulta suficiente para arrancar electrones de los átomos, alterando estructuras moleculares y dañando tejidos vivos."
+        },
+        {
+          "texto": "Los rayos X y gamma son «radiación ionizante».",
+          "explicacion": "El ultravioleta marca la frontera entre la radiación no ionizante y la ionizante al ubicarse justo antes de estos rayos."
+        },
+        {
+          "texto": "La «atmósfera» protege frente a radiación gamma espacial.",
+          "explicacion": "Junto con la capa de ozono frente a la radiación UV, actúan como barrera natural que reduce el daño sobre los seres vivos."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transmisor espacial emite señales que viajan millones de kilómetros por el espacio vacío hasta una sonda receptora. Respecto a la naturaleza de lo que se propaga entre ambos dispositivos, se concluye que consiste en",
+      "opts": [
+        "corrientes estacionarias de electrones libres",
+        "compresiones sucesivas de gases interestelares",
+        "vibraciones elásticas de partículas materiales",
+        "campos eléctricos y magnéticos oscilantes",
+        "desplazamientos periódicos de núcleos atómicos"
+      ],
+      "correct": 3,
+      "explicacion": "La evidencia muestra propagación en el vacío, donde no hay partículas materiales. El concepto aplicable es onda electromagnética, que consiste en campos eléctricos y magnéticos oscilantes acoplados. Las demás opciones requieren materia (gases, partículas, electrones o núcleos), por lo que fallan en el espacio vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una vez que un pulso de luz abandona una estrella, logra continuar avanzando indefinidamente aunque la estrella deje de emitir en ese instante. El mecanismo físico que sostiene dicho avance ocurre porque",
+      "opts": [
+        "ambos campos variables se autoperpetúan mutuamente",
+        "la energía cinética empuja el vacío",
+        "el campo eléctrico arrastra partículas vecinas",
+        "el medio interestelar comprime el frente",
+        "la fuente mantiene un empuje continuo"
+      ],
+      "correct": 0,
+      "explicacion": "La autonomía de la onda tras salir de la fuente se explica por el acoplamiento electromagnético: un campo eléctrico variable genera un campo magnético variable, y viceversa. Las demás opciones atribuyen el avance a arrastre de partículas, compresión de un medio o empuje continuo de la fuente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un laboratorio se analizan cuatro configuraciones de cargas eléctricas para determinar cuáles producen radiación electromagnética detectable a distancia:\nI. Electrón frenando al chocar con un blanco.\nII. Protón girando en órbita circular uniforme.\nIII. Carga en reposo absoluto en el laboratorio.\nSon situaciones que originan ondas electromagnéticas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Las ondas electromagnéticas solo se originan mediante cargas eléctricas aceleradas. En I el electrón frena (tiene aceleración) y en II el protón cambia la dirección de su velocidad (aceleración centrípeta). En III no hay aceleración, por lo que no se genera radiación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una partícula cargada se desplaza en línea recta por una región sin fricción manteniendo en todo momento una rapidez de 5 m/s constante. Respecto a la emisión de ondas electromagnéticas durante ese trayecto, se afirma que",
+      "opts": [
+        "emite únicamente radiación de alta frecuencia",
+        "no genera ninguna onda electromagnética",
+        "genera ondas solo en sentido opuesto",
+        "emite ondas proporcionales a su rapidez",
+        "produce radiación continua de baja energía"
+      ],
+      "correct": 1,
+      "explicacion": "Como la partícula se mueve en línea recta y con rapidez constante, su velocidad no cambia y su aceleración es nula. Sin aceleración no se perturba el campo de modo autosostenido, así que no se generan ondas electromagnéticas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al exponer un panel metálico oscuro a la radiación solar directa, su temperatura aumenta progresivamente sin que exista contacto con una llama. Este fenómeno evidencia principalmente que las ondas electromagnéticas",
+      "opts": [
+        "trasladan átomos desde el Sol",
+        "transportan energía a través del espacio",
+        "crean masa nueva al incidir",
+        "necesitan aire para transferir calor",
+        "generan fricción con el vacío"
+      ],
+      "correct": 1,
+      "explicacion": "El aumento de temperatura sin contacto material demuestra que la radiación llevó energía desde el Sol hasta el panel mediante la oscilación de sus campos. No traslada átomos ni crea masa, ni requiere aire o fricción con el vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un haz intenso de radiación incide sobre una lámina muy ligera suspendida en el vacío y logra ejercer un ligero empuje sobre ella. Esta observación permite inferir que las ondas electromagnéticas también transportan",
+      "opts": [
+        "cantidad de movimiento lineal",
+        "carga eléctrica neta positiva",
+        "materia en estado gaseoso",
+        "corriente eléctrica continua",
+        "masa en reposo detectable"
+      ],
+      "correct": 0,
+      "explicacion": "El empuje sobre la lámina suspendida en el vacío evidencia transferencia de impulso mecánico. Según la teoría, además de energía, las ondas electromagnéticas transportan cantidad de movimiento lineal sin requerir masa ni carga neta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos astronautas se encuentran en el espacio exterior y logran comunicarse mediante equipos de radio, aunque no pueden escucharse directamente sin micrófono. Esta diferencia ocurre porque las ondas de radio",
+      "opts": [
+        "exigen atmósferas de muy baja densidad",
+        "transportan sonido dentro de su campo",
+        "dependen exclusivamente de la gravedad local",
+        "solo avanzan mediante partículas metálicas",
+        "no necesitan medio material para propagarse"
+      ],
+      "correct": 4,
+      "explicacion": "Las ondas electromagnéticas se autoperpetúan mediante campos eléctrico y magnético, por lo que no necesitan un medio material para viajar en el vacío. En cambio, las demás opciones suponen erróneamente un medio o fuerza externa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una prueba óptica, un haz luminoso atraviesa primero el vacío y luego ingresa sin interrupción en una placa de vidrio transparente. A partir de este hecho se deduce que la onda electromagnética",
+      "opts": [
+        "se detiene al tocar la superficie",
+        "también se propaga en medios materiales",
+        "deja de oscilar dentro del sólido",
+        "solo existe en ausencia de materia",
+        "pierde su campo magnético al entrar"
+      ],
+      "correct": 1,
+      "explicacion": "El hecho de que la luz continúe avanzando dentro de la placa de vidrio confirma que las ondas electromagnéticas no se limitan al vacío: también pueden propagarse a través de medios materiales, aunque su rapidez cambie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor detecta una onda electromagnética que avanza hacia el este mientras sus campos oscilan únicamente en el plano vertical y norte-sur. Esta disposición espacial confirma que la onda es",
+      "opts": [
+        "longitudinal por avanzar en línea recta",
+        "estacionaria por confinar sus oscilaciones",
+        "mecánica por ocupar tres dimensiones",
+        "transversal por la orientación de sus campos",
+        "escalar por carecer de dirección fija"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando las oscilaciones se realizan en direcciones perpendiculares al eje de avance (hacia el este), la onda se clasifica como transversal. Las otras categorías confunden la geometría de oscilación con la trayectoria, la naturaleza o el tipo de magnitud."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un punto determinado por donde pasa una onda electromagnética plana, el vector de campo eléctrico apunta instantáneamente en la dirección del eje +Y. En ese mismo instante, el vector de campo magnético debe orientarse",
+      "opts": [
+        "paralelo al eje +Y",
+        "antiparalelo al eje +Y",
+        "formando 45 grados con Y",
+        "en dirección opuesta al origen",
+        "perpendicular al eje +Y"
+      ],
+      "correct": 4,
+      "explicacion": "En toda onda electromagnética el campo eléctrico y el campo magnético oscilan de forma mutuamente perpendicular (90 grados). Por ello, si uno apunta sobre +Y, el otro necesariamente debe ser perpendicular a +Y."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una onda electromagnética se propaga exactamente a lo largo del eje +X y en cierto instante su campo eléctrico oscila sobre el eje +Z, entonces la orientación instantánea del campo magnético es",
+      "opts": [
+        "sobre el eje +X",
+        "sobre el eje Y",
+        "sobre el eje Z",
+        "diagonal en plano XZ",
+        "opuesta al eje +X"
+      ],
+      "correct": 1,
+      "explicacion": "Tanto el campo eléctrico como el magnético deben ser perpendiculares entre sí y a la dirección de propagación (+X). Como E está en +Z, el único eje perpendicular a ambos es el eje Y."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al hacer pasar un haz de radiación por un dispositivo óptico, el campo eléctrico queda restringido a oscilar únicamente en dirección vertical. La propiedad que describe esta orientación específica se denomina",
+      "opts": [
+        "densidad energética total",
+        "frecuencia angular media",
+        "polarización de la onda",
+        "permitividad del vacío",
+        "ionización del medio"
+      ],
+      "correct": 2,
+      "explicacion": "La polarización es la propiedad que define la orientación del campo eléctrico dentro del plano perpendicular a la propagación. Las demás opciones corresponden a magnitudes o procesos distintos sin relación con la dirección de oscilación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al registrar los datos de una onda en el laboratorio, el investigador anota $E = 200$ V/m dirigido verticalmente hacia arriba. Esta representación completa refleja que el campo eléctrico es",
+      "opts": [
+        "una constante universal del vacío",
+        "una magnitud escalar pura",
+        "un parámetro adimensional fijo",
+        "una magnitud vectorial",
+        "una unidad derivada de energía"
+      ],
+      "correct": 3,
+      "explicacion": "El registro incluye valor numérico, unidad (V/m) y dirección con sentido (vertical hacia arriba). Esto corresponde a la definición de magnitud vectorial aplicada al campo eléctrico E."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un magnetómetro instalado en una antena indica que el campo magnético oscilante posee un valor de $10^{-6}$ T y apunta hacia el norte. Se identifica así que el campo magnético es",
+      "opts": [
+        "una magnitud escalar de intensidad",
+        "una magnitud vectorial",
+        "un coeficiente del medio material",
+        "una frecuencia medida en tesla",
+        "un periodo espacial de onda"
+      ],
+      "correct": 1,
+      "explicacion": "Como requiere magnitud ($10^{-6}$ T), dirección y sentido (norte) para quedar descrito completamente, el campo magnético B es una magnitud vectorial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para saber simultáneamente cuánto flujo energético cruza una superficie y hacia dónde se propaga la onda electromagnética, los ingenieros analizan el vector de Poynting (S). Dicha magnitud se clasifica como",
+      "opts": [
+        "escalar dependiente solo del tiempo",
+        "escalar asociada solo a frecuencia",
+        "vectorial orientada con la propagación",
+        "constante independiente del campo",
+        "adimensional según el medio atravesado"
+      ],
+      "correct": 2,
+      "explicacion": "El vector de Poynting S requiere tanto magnitud (flujo de energía) como dirección y sentido (dirección de propagación), por lo que es una magnitud vectorial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla técnica se reporta únicamente que una señal avanza con rapidez de $2 \\times 10^8$ m/s, sin señalar orientación alguna. Esta especificación corresponde al carácter",
+      "opts": [
+        "escalar de la rapidez propagada",
+        "vectorial del campo eléctrico",
+        "vectorial del flujo energético",
+        "variable de la permitividad relativa",
+        "ionizante del medio atravesado"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando se expresa la propagación como rapidez sin indicar dirección ni sentido, basta el valor numérico en m/s, lo cual corresponde a una magnitud escalar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un receptor de comunicaciones indica que la onda entrante realiza $10^8$ ciclos cada segundo, sin requerir dirección espacial para ese dato. Esto confirma que la frecuencia (f) es",
+      "opts": [
+        "una magnitud vectorial en Hz",
+        "una constante universal invariable",
+        "una distancia entre dos crestas",
+        "una propiedad térmica del medio",
+        "una magnitud escalar en Hz"
+      ],
+      "correct": 4,
+      "explicacion": "La frecuencia f únicamente indica la cantidad de ciclos por segundo y se mide en hertz (Hz), sin dirección ni sentido, siendo una magnitud escalar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un osciloscopio muestra que un ciclo completo de cierta radiación electromagnética dura $2 \\times 10^{-9}$ s. Al interpretarse únicamente como una duración temporal, el periodo (T) es",
+      "opts": [
+        "una magnitud escalar en segundos",
+        "una magnitud vectorial en segundos",
+        "una densidad energética por área",
+        "una relación entre campos cruzados",
+        "una dirección de avance temporal"
+      ],
+      "correct": 0,
+      "explicacion": "El periodo T expresa únicamente el tiempo que tarda un ciclo completo en segundos (s). Como no posee dirección espacial, es una magnitud escalar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la longitud de onda ($\\lambda$) de una señal electromagnética medida en el vacío, considere los siguientes enunciados:\nI. Es una magnitud escalar.\nII. En el SI se expresa en metros.\nIII. Requiere indicar sentido de propagación.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La longitud de onda $\\lambda$ mide la distancia espacial de un ciclo completo, se expresa en metros (m) en el SI y carece de dirección o sentido, por lo que I y II son correctos y III es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un radiómetro registra $12$ W/m² sobre una placa perpendicular a un haz luminoso sin especificar dirección vectorial del número reportado. Este registro corresponde a la intensidad (I), que es",
+      "opts": [
+        "una magnitud vectorial en W/m²",
+        "una densidad por volumen en J/m³",
+        "una magnitud escalar en W/m²",
+        "una frecuencia medida en W/m²",
+        "una permeabilidad del espacio libre"
+      ],
+      "correct": 2,
+      "explicacion": "La intensidad I cuantifica la potencia media por unidad de área en watts por metro cuadrado (W/m²) sin dirección ni sentido propios; es una magnitud escalar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comparan tres ondas electromagnéticas: una viaja por el vacío, otra por vidrio y otra por agua. Respecto a la rapidez de propagación (c) alcanzada en el vacío, se afirma que",
+      "opts": [
+        "es el valor máximo posible",
+        "es menor que en los sólidos",
+        "depende de la intensidad emitida",
+        "supera el límite solo en verano",
+        "igualará al valor dentro del agua"
+      ],
+      "correct": 0,
+      "explicacion": "En el vacío no existen propiedades materiales que frenen la propagación, de modo que c representa el valor máximo posible que puede alcanzar una onda electromagnética."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un análisis teórico se sustituyen las constantes del vacío $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m y $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m en la relación $c = \\frac{1}{\\sqrt{\\varepsilon_0 \\times \\mu_0}}$. El valor aproximado obtenido es",
+      "opts": [
+        "3 × 10⁸ m/s",
+        "1,5 × 10⁸ m/s",
+        "3 × 10⁶ m/s",
+        "6 × 10⁸ m/s",
+        "9 × 10⁸ m/s"
+      ],
+      "correct": 0,
+      "explicacion": "Al multiplicar $\\varepsilon_0 \\times \\mu_0 = (8,85 \\times 10^{-12})(4\\pi \\times 10^{-7}) \\approx 1,112 \\times 10^{-17}$. Su raíz cuadrada es $3,335 \\times 10^{-9}$. Al calcular el inverso $\\frac{1}{3,335 \\times 10^{-9}}$ se obtiene aproximadamente $3 \\times 10^8$ m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa sus apuntes sobre la permitividad eléctrica del vacío ($\\varepsilon_0$) y lee cuatro afirmaciones:\nI. Su valor es $8,85 \\times 10^{-12}$ F/m.\nII. Describe la respuesta eléctrica del vacío.\nIII. Se expresa en henries por metro.\nEs correcto afirmar que",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "La permitividad del vacío $\\varepsilon_0$ vale $8,85 \\times 10^{-12}$ F/m y define la respuesta eléctrica del vacío. El henry por metro (H/m) corresponde a la permeabilidad magnética $\\mu_0$, por lo que III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular la rapidez teórica de las ondas electromagnéticas en el espacio libre, se requiere la permeabilidad magnética del vacío ($\\mu_0$). El valor correcto con su unidad en el SI es",
+      "opts": [
+        "8,85 × 10⁻¹² F/m",
+        "4π × 10⁻⁷ H/m",
+        "4π × 10⁻⁷ F/m",
+        "3 × 10⁸ H/m",
+        "2π × 10⁻⁷ H/m"
+      ],
+      "correct": 1,
+      "explicacion": "La constante magnética del vacío es $\\mu_0 = 4\\pi \\times 10^{-7}$ henries por metro (H/m). Las otras opciones mezclan el valor de $\\varepsilon_0$, la unidad de permitividad (F/m) o un coeficiente numérico incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una estrella distante emite simultáneamente ondas de radio, luz visible y rayos gamma que viajan a través del vacío hacia la Tierra. Respecto a sus rapideces durante el viaje espacial, se cumple que",
+      "opts": [
+        "los rayos gamma llegan mucho antes",
+        "las ondas de radio avanzan primero",
+        "la luz visible supera a las demás",
+        "todas tienen exactamente igual rapidez",
+        "cada color viaja a diferente rapidez"
+      ],
+      "correct": 3,
+      "explicacion": "En el vacío todas las ondas electromagnéticas tienen igual rapidez c, independientemente de su frecuencia o longitud de onda. Por ello las tres radiaciones viajan exactamente igual de rápido en el espacio libre."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una antena transmite en el vacío una onda electromagnética cuya longitud de onda es $0,6$ m y cuya frecuencia es $5 \\times 10^8$ Hz. El producto que determina su rapidez de propagación arroja",
+      "opts": [
+        "3,0 × 10⁸ m/s",
+        "2,0 × 10⁸ m/s",
+        "1,5 × 10⁸ m/s",
+        "6,0 × 10⁸ m/s",
+        "8,3 × 10⁸ m/s"
+      ],
+      "correct": 0,
+      "explicacion": "Se aplica $c = \\lambda \\times f$. Sustituyendo $\\lambda = 0,6$ m y $f = 5 \\times 10^8$ Hz: $c = 0,6 \\times 5 \\times 10^8 = 3,0 \\times 10^8$ m/s, confirmando el valor de propagación en el vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un láser emite luz en el vacío con una frecuencia de $6 \\times 10^{14}$ Hz. Considerando $c = 3 \\times 10^8$ m/s, la longitud de onda correspondiente a esa radiación es",
+      "opts": [
+        "2 × 10⁻⁷ m",
+        "1,8 × 10²³ m",
+        "5 × 10⁻⁶ m",
+        "2 × 10⁶ m",
+        "5 × 10⁻⁷ m"
+      ],
+      "correct": 4,
+      "explicacion": "Partiendo de $c = \\lambda \\times f$, despejamos $\\lambda = \\frac{c}{f}$. Sustituyendo: $\\lambda = \\frac{3 \\times 10^8}{6 \\times 10^{14}} = 0,5 \\times 10^{-6} = 5 \\times 10^{-7}$ m. El error típico es multiplicar en vez de dividir o invertir la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cierta señal electromagnética que se propaga en el vacío presenta una longitud de onda de $0,5$ m. Usando $c = 3 \\times 10^8$ m/s, la frecuencia de oscilación de la onda resulta ser",
+      "opts": [
+        "1,5 × 10⁸ Hz",
+        "3,0 × 10⁸ Hz",
+        "6,0 × 10⁷ Hz",
+        "1,5 × 10⁹ Hz",
+        "6,0 × 10⁸ Hz"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando frecuencia de $c = \\lambda \\times f$ obtenemos $f = \\frac{c}{\\lambda}$. Sustituyendo: $f = \\frac{3 \\times 10^8}{0,5} = 6,0 \\times 10^8$ Hz. El distractor $1,5 \\times 10^8$ Hz proviene de multiplicar erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de un mismo medio homogéneo, un emisor ajusta su oscilador y duplica la frecuencia de la onda electromagnética emitida. Como la rapidez en ese medio permanece constante, la longitud de onda",
+      "opts": [
+        "se duplica simultáneamente",
+        "permanece invariable siempre",
+        "se reduce a la mitad",
+        "aumenta cuatro veces",
+        "disminuye a la cuarta parte"
+      ],
+      "correct": 2,
+      "explicacion": "En un mismo medio la rapidez no cambia, de modo que $\\lambda \\times f$ es constante. Al duplicar la frecuencia f, la longitud de onda $\\lambda$ debe reducirse exactamente a la mitad para mantener el producto constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito oscilador produce ondas electromagnéticas con una frecuencia de $5 \\times 10^8$ Hz. El tiempo que tarda la onda en completar un ciclo entero equivale a",
+      "opts": [
+        "5 × 10⁻⁸ s",
+        "5 × 10⁻⁹ s",
+        "2 × 10⁻⁸ s",
+        "2 × 10⁻⁹ s",
+        "2 × 10⁹ s"
+      ],
+      "correct": 3,
+      "explicacion": "Se utiliza $T = \\frac{1}{f}$. Sustituyendo $f = 5 \\times 10^8$ Hz: $T = \\frac{1}{5 \\times 10^8} = 0,2 \\times 10^{-8} = 2 \\times 10^{-9}$ s. El distractor $2 \\times 10^9$ s proviene de invertir el signo del exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor temporal determina que entre dos crestas consecutivas de una onda transcurre un periodo de $4 \\times 10^{-9}$ s. A partir de esta medición, la frecuencia de la onda es",
+      "opts": [
+        "2,5 × 10⁷ Hz",
+        "4,0 × 10⁸ Hz",
+        "2,5 × 10⁹ Hz",
+        "5,0 × 10⁸ Hz",
+        "2,5 × 10⁸ Hz"
+      ],
+      "correct": 4,
+      "explicacion": "Despejamos f de $T = \\frac{1}{f}$, obteniendo $f = \\frac{1}{T}$. Sustituyendo: $f = \\frac{1}{4 \\times 10^{-9}} = 0,25 \\times 10^9 = 2,5 \\times 10^8$ Hz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un haz electromagnético sale del vacío e ingresa perpendicularmente en un bloque sólido dieléctrico transparente. Al comparar su rapidez dentro del bloque con la que poseía en el vacío, se observa que",
+      "opts": [
+        "aumenta ligeramente dentro del bloque",
+        "resulta menor que en el vacío",
+        "permanece exactamente igual a c",
+        "se duplica al cruzar la frontera",
+        "se anula al atravesar el sólido"
+      ],
+      "correct": 1,
+      "explicacion": "La permitividad y permeabilidad de cualquier medio material superan a las del vacío, lo que reduce la rapidez de propagación de la onda respecto a c."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una onda electromagnética atraviesa un medio material cuya permitividad relativa es $\\varepsilon_r = 4$ y cuya permeabilidad relativa es $\\mu_r = 1$. Considerando $c = 3 \\times 10^8$ m/s, su rapidez en dicho medio es",
+      "opts": [
+        "7,5 × 10⁷ m/s",
+        "1,2 × 10⁹ m/s",
+        "3,0 × 10⁸ m/s",
+        "6,0 × 10⁸ m/s",
+        "1,5 × 10⁸ m/s"
+      ],
+      "correct": 4,
+      "explicacion": "Aplicamos $v = \\frac{c}{\\sqrt{\\varepsilon_r \\times \\mu_r}}$. Sustituyendo: $v = \\frac{3 \\times 10^8}{\\sqrt{4 \\times 1}} = \\frac{3 \\times 10^8}{2} = 1,5 \\times 10^8$ m/s. Dividir por 4 sin extraer raíz lleva al distractor $7,5 \\times 10^7$ m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un material no magnético se conocen directamente su permitividad $\\varepsilon$ y su permeabilidad $\\mu$. Analice los siguientes enunciados sobre la rapidez v de la onda en ese medio:\nI. Se calcula mediante $v = \\frac{1}{\\sqrt{\\varepsilon \\times \\mu}}$.\nII. Aumenta si $\\varepsilon$ aumenta.\nIII. Disminuye si $\\mu$ aumenta.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "La expresión correcta es $v = \\frac{1}{\\sqrt{\\varepsilon \\times \\mu}}$. Como tanto $\\varepsilon$ como $\\mu$ están en el denominador, al aumentar cualquiera de ellos disminuye v. Por ello I y III son correctos y II es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos emisores distintos envían hacia una misma lámina de cristal señales de diferente potencia y diferente frecuencia. Dentro de ese cristal homogéneo, la rapidez de ambas ondas queda determinada únicamente por",
+      "opts": [
+        "la potencia de cada emisor",
+        "las propiedades del medio cristalino",
+        "la amplitud del campo eléctrico",
+        "la distancia hacia el receptor",
+        "el tiempo de emisión total"
+      ],
+      "correct": 1,
+      "explicacion": "La rapidez de propagación de una onda electromagnética en un medio depende exclusivamente de las propiedades eléctricas y magnéticas (permitividad y permeabilidad) de ese medio, no de la fuente emisora."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una onda electromagnética que se propaga en el vacío ($c = 3 \\times 10^8$ m/s), la magnitud instantánea del campo magnético es $2 \\times 10^{-6}$ T. En ese instante la magnitud del campo eléctrico es",
+      "opts": [
+        "300 V/m",
+        "900 V/m",
+        "150 V/m",
+        "600 V/m",
+        "60 V/m"
+      ],
+      "correct": 3,
+      "explicacion": "En el vacío se cumple $E = c \\times B$. Sustituyendo: $E = (3 \\times 10^8)(2 \\times 10^{-6}) = 6 \\times 10^2 = 600$ V/m. Los demás valores provienen de errores aritméticos o de potencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor registra en el espacio vacío una magnitud instantánea de campo eléctrico igual a $900$ V/m. Tomando $c = 3 \\times 10^8$ m/s, la magnitud simultánea del campo magnético es",
+      "opts": [
+        "3 × 10⁻⁸ T",
+        "3 × 10⁻⁶ T",
+        "3 × 10⁻⁷ T",
+        "3 × 10⁻⁵ T",
+        "2,7 × 10¹¹ T"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando de $E = c \\times B$, tenemos $B = \\frac{E}{c} = \\frac{900}{3 \\times 10^8} = 300 \\times 10^{-8} = 3 \\times 10^{-6}$ T. El distractor $2,7 \\times 10^{11}$ T resulta de multiplicar en lugar de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de cierto medio transparente donde la onda avanza con rapidez $v = 2 \\times 10^8$ m/s, el campo magnético alcanza $3 \\times 10^{-6}$ T. La magnitud del campo eléctrico correspondiente es",
+      "opts": [
+        "600 V/m",
+        "900 V/m",
+        "450 V/m",
+        "300 V/m",
+        "200 V/m"
+      ],
+      "correct": 0,
+      "explicacion": "En un medio material se usa $E = v \\times B$. Sustituyendo: $E = (2 \\times 10^8)(3 \\times 10^{-6}) = 600$ V/m. Usar c en lugar de v daría el distractor $900$ V/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una onda electromagnética atraviesa un líquido donde su rapidez es $2 \\times 10^8$ m/s y su campo eléctrico mide $400$ V/m. La magnitud del campo magnético dentro de dicho líquido equivale a",
+      "opts": [
+        "4 × 10⁻⁶ T",
+        "1,33 × 10⁻⁶ T",
+        "2 × 10⁻⁶ T",
+        "2 × 10⁻⁷ T",
+        "8 × 10¹⁰ T"
+      ],
+      "correct": 2,
+      "explicacion": "Despejando B de $E = v \\times B$ se obtiene $B = \\frac{E}{v} = \\frac{400}{2 \\times 10^8} = 200 \\times 10^{-8} = 2 \\times 10^{-6}$ T. Usar c erróneamente produce $1,33 \\times 10^{-6}$ T."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al medir simultáneamente una onda en el interior de un material desconocido, se obtiene $E = 600$ V/m y $B = 4 \\times 10^{-6}$ T. A partir de estos datos, la rapidez de la onda en el material es",
+      "opts": [
+        "1,0 × 10⁸ m/s",
+        "3,0 × 10⁸ m/s",
+        "2,0 × 10⁸ m/s",
+        "1,5 × 10⁸ m/s",
+        "2,4 × 10⁻³ m/s"
+      ],
+      "correct": 3,
+      "explicacion": "Despejamos v de $E = v \\times B$: $v = \\frac{E}{B} = \\frac{600}{4 \\times 10^{-6}} = 150 \\times 10^6 = 1,5 \\times 10^8$ m/s. El distractor $2,4 \\times 10^{-3}$ resulta de multiplicar ambos valores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento se desea cuantificar cuanta energía electromagnética se encuentra almacenada en cada metro cúbico de una cavidad vacía. La magnitud física adecuada para expresar dicha medida es",
+      "opts": [
+        "la densidad de energía en J/m³",
+        "la intensidad media en W/m²",
+        "el periodo temporal en s",
+        "el vector de Poynting en N",
+        "la potencia total en W"
+      ],
+      "correct": 0,
+      "explicacion": "La energía almacenada por unidad de volumen corresponde por definición a la densidad de energía (u), cuya unidad en el SI es joules por metro cúbico (J/m³)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un instante cualquiera de una onda electromagnética que se propaga por el vacío, se comparan la densidad de energía eléctrica ($u_E$) y la densidad de energía magnética ($u_B$). Se cumple que",
+      "opts": [
+        "la densidad eléctrica es siempre mayor",
+        "ambas densidades resultan exactamente iguales",
+        "la densidad magnética duplica a la eléctrica",
+        "solo existe densidad de energía eléctrica",
+        "la magnética se anula cada ciclo"
+      ],
+      "correct": 1,
+      "explicacion": "En el vacío las densidades de energía eléctrica y magnética son iguales en todo instante; cada campo almacena exactamente la mitad de la energía total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la densidad de energía total (u) de una onda electromagnética en el vacío, evalúe las siguientes proposiciones:\nI. Suma la energía eléctrica y magnética.\nII. Equivale a $\\varepsilon_0 E^2$.\nIII. Equivale a $\\frac{B^2}{\\mu_0}$.\nSon correctas",
+      "opts": [
+        "I, II y III",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "La densidad total es $u = \\frac{1}{2}\\varepsilon_0 E^2 + \\frac{B^2}{2\\mu_0}$. Al ser ambas mitades iguales en el vacío, su suma equivale indistintamente a $\\varepsilon_0 E^2$ y a $\\frac{B^2}{\\mu_0}$. Por tanto I, II y III son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una región del vacío donde $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, el campo eléctrico instantáneo de una onda mide $100$ V/m. La densidad de energía total en ese punto es",
+      "opts": [
+        "4,42 × 10⁻⁸ J/m³",
+        "8,85 × 10⁻¹⁰ J/m³",
+        "8,85 × 10⁻⁸ J/m³",
+        "1,77 × 10⁻⁷ J/m³",
+        "8,85 × 10⁻⁶ J/m³"
+      ],
+      "correct": 2,
+      "explicacion": "Aplicamos $u = \\varepsilon_0 E^2 = (8,85 \\times 10^{-12})(100)^2 = 8,85 \\times 10^{-12} \\times 10^4 = 8,85 \\times 10^{-8}$ J/m³. El distractor $4,42 \\times 10^{-8}$ J/m³ corresponde solo a la mitad eléctrica y no a la total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en un punto del vacío la densidad de energía total de una onda es $u = 3,54 \\times 10^{-7}$ J/m³ y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, la magnitud del campo eléctrico correspondiente es",
+      "opts": [
+        "100 V/m",
+        "400 V/m",
+        "200 V/m",
+        "20 V/m",
+        "4 × 10⁴ V/m"
+      ],
+      "correct": 2,
+      "explicacion": "Despejamos E de $u = \\varepsilon_0 E^2$: $E = \\sqrt{\\frac{u}{\\varepsilon_0}} = \\sqrt{\\frac{3,54 \\times 10^{-7}}{8,85 \\times 10^{-12}}} = \\sqrt{0,4 \\times 10^5} = \\sqrt{40000} = 200$ V/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el instante en que un detector capta una onda electromagnética, el vector de Poynting (S) apunta verticalmente hacia arriba. De esta información se deduce directamente que la onda",
+      "opts": [
+        "posee campo magnético vertical nulo",
+        "oscila su campo eléctrico arriba",
+        "no transporta energía en ese eje",
+        "disminuye su frecuencia al subir",
+        "se propaga verticalmente hacia arriba"
+      ],
+      "correct": 4,
+      "explicacion": "El vector de Poynting S señala siempre la dirección y el sentido del flujo energético, coincidiendo con la dirección de propagación de la onda."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Conociendo la expresión vectorial $S = \\frac{1}{\\mu_0}(E \\times B)$, analice los siguientes enunciados:\nI. S es perpendicular al campo eléctrico E.\nII. S es perpendicular al campo magnético B.\nIII. S tiene la misma dirección que E.\nSon correctos",
+      "opts": [
+        "I y II",
+        "Solo II",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Por propiedad del producto vectorial, $E \\times B$ genera un vector perpendicular tanto a E como a B. Por ello I y II son correctos y III es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa solar recibe en promedio $150$ J cada segundo sobre una superficie perpendicular de $0,5$ m². La magnitud física que evalúa esa potencia media recibida por unidad de área es",
+      "opts": [
+        "la frecuencia de radiación",
+        "la densidad de energía",
+        "el periodo de oscilación",
+        "la intensidad media",
+        "la permeabilidad relativa"
+      ],
+      "correct": 3,
+      "explicacion": "La potencia media recibida por unidad de área perpendicular define a la intensidad media (I), medida en watts por metro cuadrado (W/m²)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una onda electromagnética sinusoidal viaja en el vacío con una amplitud máxima de campo eléctrico $E_0 = 100$ V/m. Tomando $c = 3 \\times 10^8$ m/s y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, su intensidad media es",
+      "opts": [
+        "26,55 W/m²",
+        "13,275 W/m²",
+        "6,638 W/m²",
+        "1,328 W/m²",
+        "132,75 W/m²"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica $I = \\frac{1}{2} c \\varepsilon_0 E_0^2 = 0,5 (3 \\times 10^8)(8,85 \\times 10^{-12})(100)^2 = 13,275$ W/m². Omitir el factor $\\frac{1}{2}$ produce el distractor $26,55$ W/m²."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el vacío, un haz láser presenta una intensidad media de $5,31$ W/m². Considerando $c = 3 \\times 10^8$ m/s y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, la amplitud máxima del campo eléctrico ($E_0$) resulta aproximadamente",
+      "opts": [
+        "44,72 V/m",
+        "4000 V/m",
+        "89,44 V/m",
+        "31,62 V/m",
+        "63,25 V/m"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando de $I = \\frac{1}{2} c \\varepsilon_0 E_0^2$: $E_0 = \\sqrt{\\frac{2I}{c\\varepsilon_0}} = \\sqrt{\\frac{2(5,31)}{(3 \\times 10^8)(8,85 \\times 10^{-12})}} = \\sqrt{4000} \\approx 63,25$ V/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una onda sinusoidal en el vacío posee amplitud máxima de campo magnético $B_0 = 2 \\times 10^{-6}$ T. Con $c = 3 \\times 10^8$ m/s y $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m, su intensidad media es",
+      "opts": [
+        "750/π W/m²",
+        "3000/π W/m²",
+        "1500/π W/m²",
+        "375/π W/m²",
+        "150/π W/m²"
+      ],
+      "correct": 2,
+      "explicacion": "Aplicamos $I = \\frac{c B_0^2}{2\\mu_0} = \\frac{(3 \\times 10^8)(4 \\times 10^{-12})}{2(4\\pi \\times 10^{-7})} = \\frac{12 \\times 10^{-4}}{8\\pi \\times 10^{-7}} = \\frac{1500}{\\pi}$ W/m². Omitir el 2 del denominador genera $3000/\\pi$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una onda sinusoidal en el vacío transporta una intensidad media de $\\frac{1500}{\\pi}$ W/m², con $c = 3 \\times 10^8$ m/s y $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m, la amplitud máxima de su campo magnético ($B_0$) es",
+      "opts": [
+        "1 × 10⁻⁶ T",
+        "4 × 10⁻¹² T",
+        "4 × 10⁻⁶ T",
+        "2 × 10⁻⁵ T",
+        "2 × 10⁻⁶ T"
+      ],
+      "correct": 4,
+      "explicacion": "Despejamos $B_0 = \\sqrt{\\frac{2\\mu_0 I}{c}} = \\sqrt{\\frac{2(4\\pi \\times 10^{-7})(1500/\\pi)}{3 \\times 10^8}} = \\sqrt{\\frac{1,2 \\times 10^{-3}}{3 \\times 10^8}} = \\sqrt{4 \\times 10^{-12}} = 2 \\times 10^{-6}$ T."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conocen ambas amplitudes de una onda electromagnética en el vacío: $E_0 = 600$ V/m y $B_0 = 2 \\times 10^{-6}$ T. Con $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m, su intensidad media vale",
+      "opts": [
+        "1500/π W/m²",
+        "750/π W/m²",
+        "3000/π W/m²",
+        "600/π W/m²",
+        "150/π W/m²"
+      ],
+      "correct": 0,
+      "explicacion": "Se usa $I = \\frac{E_0 B_0}{2\\mu_0} = \\frac{(600)(2 \\times 10^{-6})}{2(4\\pi \\times 10^{-7})} = \\frac{600 \\times 10^{-6}}{4\\pi \\times 10^{-7}} = \\frac{1500}{\\pi}$ W/m². Omitir el factor 2 produce $3000/\\pi$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una onda en el vacío tiene intensidad media $I = \\frac{100}{\\pi}$ W/m² y amplitud magnética $B_0 = 1 \\times 10^{-6}$ T. Con $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m, la amplitud eléctrica $E_0$ es",
+      "opts": [
+        "40 V/m",
+        "800 V/m",
+        "160 V/m",
+        "20 V/m",
+        "80 V/m"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando de $I = \\frac{E_0 B_0}{2\\mu_0}$: $E_0 = \\frac{2\\mu_0 I}{B_0} = \\frac{2(4\\pi \\times 10^{-7})(100/\\pi)}{1 \\times 10^{-6}} = \\frac{8 \\times 10^{-5}}{1 \\times 10^{-6}} = 80$ V/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cierta radiación electromagnética presenta intensidad $I = \\frac{150}{\\pi}$ W/m² y amplitud eléctrica $E_0 = 300$ V/m. Con $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m, la amplitud máxima del campo magnético $B_0$ equivale a",
+      "opts": [
+        "2 × 10⁻⁷ T",
+        "8 × 10⁻⁷ T",
+        "4 × 10⁻⁷ T",
+        "4 × 10⁻⁶ T",
+        "1,2 × 10⁻⁴ T"
+      ],
+      "correct": 2,
+      "explicacion": "Despejamos $B_0 = \\frac{2\\mu_0 I}{E_0} = \\frac{2(4\\pi \\times 10^{-7})(150/\\pi)}{300} = \\frac{1,2 \\times 10^{-4}}{300} = 4 \\times 10^{-7}$ T. Omitir el factor 2 lleva al distractor $2 \\times 10^{-7}$ T."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente puntual isótropa irradia una potencia total de $100\\pi$ W en todas direcciones por igual. A una distancia de $5$ m de la fuente, la intensidad media registrada es",
+      "opts": [
+        "4 W/m²",
+        "2 W/m²",
+        "20 W/m²",
+        "0,5 W/m²",
+        "1 W/m²"
+      ],
+      "correct": 4,
+      "explicacion": "Se usa $I = \\frac{P}{4\\pi r^2}$. Sustituyendo: $I = \\frac{100\\pi}{4\\pi (5)^2} = \\frac{100\\pi}{100\\pi} = 1$ W/m². Olvidar elevar r al cuadrado produce $5$ o $20$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A una distancia de $5$ m de una fuente puntual isótropa se mide una intensidad media de $2$ W/m². La potencia total emitida por dicha fuente equivale aproximadamente a",
+      "opts": [
+        "100π W",
+        "200π W",
+        "50π W",
+        "40π W",
+        "400π W"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando P de $I = \\frac{P}{4\\pi r^2}$: $P = 4\\pi r^2 I = 4\\pi (5)^2 (2) = 4\\pi (25)(2) = 200\\pi$ W."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un faro puntual isótropo emite una potencia de $400\\pi$ W de forma uniforme. La distancia desde el faro a la cual un sensor registraría una intensidad de $4$ W/m² es",
+      "opts": [
+        "2,5 m",
+        "25 m",
+        "10 m",
+        "5 m",
+        "4 m"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando r: $r = \\sqrt{\\frac{P}{4\\pi I}} = \\sqrt{\\frac{400\\pi}{4\\pi (4)}} = \\sqrt{\\frac{400}{16}} = \\sqrt{25} = 5$ m. Olvidar extraer la raíz cuadrada da el distractor $25$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un observador se aleja de una fuente puntual isótropa hasta ubicarse al triple de la distancia inicial. Respecto a la intensidad media recibida por el observador en la nueva posición, se cumple que",
+      "opts": [
+        "se reduce a la tercera parte",
+        "se mantiene exactamente constante",
+        "disminuye en un tercio",
+        "se reduce a la novena parte",
+        "se reduce a la mitad"
+      ],
+      "correct": 3,
+      "explicacion": "La intensidad es inversamente proporcional al cuadrado de la distancia ($I \\propto \\frac{1}{r^2}$). Al triplicar r, el denominador crece $3^2 = 9$ veces, por lo que la intensidad se reduce a la novena parte."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un diagrama técnico se ordenan las ondas de radio, microondas, infrarrojo, visible, ultravioleta, rayos X y rayos gamma de forma continua. El criterio fundamental de esta clasificación es",
+      "opts": [
+        "la rapidez en el vacío",
+        "la frecuencia y longitud de onda",
+        "el volumen del emisor usado",
+        "la dirección de polarización fija",
+        "el medio material obligatorio"
+      ],
+      "correct": 1,
+      "explicacion": "El espectro electromagnético agrupa y ordena de modo continuo todas las ondas según su frecuencia y longitud de onda. Todas viajan a igual rapidez en el vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al desplazarse a lo largo del espectro electromagnético desde las ondas de radio hacia los rayos gamma, se observa que la longitud de onda de las radiaciones sucesivas",
+      "opts": [
+        "disminuye progresivamente",
+        "permanece igual en el vacío",
+        "aumenta de modo constante",
+        "se anula en la región visible",
+        "duplica su valor cada banda"
+      ],
+      "correct": 0,
+      "explicacion": "En el orden de radio hacia rayos gamma, la longitud de onda $\\lambda$ disminuye de manera continua, pasando de kilómetros en radio a menos de picómetros en rayos gamma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la variación de las propiedades al pasar desde las ondas de radio hacia los rayos gamma, evalúe:\nI. Aumenta la frecuencia.\nII. Aumenta la energía.\nIII. Aumenta la rapidez en el vacío.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Al avanzar de radio a gamma, disminuyen $\\lambda$ y aumentan tanto la frecuencia como la energía (I y II correctas). La rapidez en el vacío es constante para todas (III falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico capta mediante una antena exterior señales de telecomunicación cuya longitud de onda es de $100$ m. De acuerdo con los rangos del espectro electromagnético, esta radiación pertenece a",
+      "opts": [
+        "ondas de radio",
+        "radiación infrarroja",
+        "luz visible",
+        "rayos ultravioleta",
+        "rayos X"
+      ],
+      "correct": 0,
+      "explicacion": "Las ondas de radio abarcan longitudes de onda aproximadas de $1$ mm hasta $100$ km. Una onda de $100$ m cae plenamente en esta banda empleada en radio, televisión y antenas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema satelital y una red WiFi doméstica operan utilizando radiación electromagnética con longitud de onda de $12$ cm. Esta onda corresponde a la banda de",
+      "opts": [
+        "rayos gamma",
+        "ultravioleta",
+        "luz visible",
+        "rayos X",
+        "microondas"
+      ],
+      "correct": 4,
+      "explicacion": "Las microondas abarcan longitudes de onda de $1$ mm a $1$ m ($100$ cm) y se emplean en radares, hornos, telefonía, WiFi y comunicaciones satelitales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una cámara térmica detecta en la oscuridad la radiación emitida por el cuerpo de una persona con longitud de onda de $10$ $\\mu$m. La banda registrada por este dispositivo es",
+      "opts": [
+        "infrarrojo",
+        "rayos ultravioleta",
+        "ondas de radio",
+        "rayos gamma",
+        "luz visible"
+      ],
+      "correct": 0,
+      "explicacion": "El infrarrojo (IR) abarca de $0,74$ $\\mu$m a $1$ mm y corresponde al calor térmico, controles remotos y cámaras térmicas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo óptico emite una señal monocromática cuya longitud de onda en el vacío mide $550$ nm. Respecto a la percepción de esta onda por el ojo humano, se afirma que",
+      "opts": [
+        "es invisible por ser infrarrojo",
+        "constituye radiación de rayos X",
+        "es invisible por ser ultravioleta",
+        "pertenece a la banda microondas",
+        "corresponde a luz visible detectable"
+      ],
+      "correct": 4,
+      "explicacion": "La luz visible abarca longitudes de onda de $380$ nm a $750$ nm y constituye la única franja detectable por el ojo humano. El valor $550$ nm está dentro de ese intervalo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al descomponer un haz de luz blanca se comparan las frecuencias de los distintos colores visibles. El color que presenta la menor frecuencia en todo el espectro visible es el",
+      "opts": [
+        "azul",
+        "rojo",
+        "verde",
+        "violeta",
+        "amarillo"
+      ],
+      "correct": 1,
+      "explicacion": "En el espectro de luz visible los colores se ordenan en frecuencia creciente desde el rojo (menor frecuencia) hasta el violeta (mayor frecuencia)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre dos señales visibles que viajan en el vacío, una es de color rojo y otra de color violeta. Al comparar ambas radiaciones se concluye correctamente que la luz violeta",
+      "opts": [
+        "posee menor frecuencia que la roja",
+        "viaja más rápido en el vacío",
+        "presenta mayor frecuencia que la roja",
+        "tiene mayor longitud de onda",
+        "pertenece al infrarrojo cercano"
+      ],
+      "correct": 2,
+      "explicacion": "El violeta ocupa el extremo de mayor frecuencia (y menor longitud de onda) dentro de la luz visible. Ambas tienen la misma rapidez en el vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámpara empleada para esterilizar instrumentos emite ondas de $250$ nm. Según su ubicación en el espectro electromagnético, se trata de radiación",
+      "opts": [
+        "infrarroja",
+        "visible roja",
+        "de radio",
+        "ultravioleta",
+        "microondas"
+      ],
+      "correct": 3,
+      "explicacion": "El ultravioleta (UV) abarca de $10$ nm a $400$ nm y tiene aplicaciones como esterilización, además de intervenir en la síntesis de vitamina D."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo de diagnóstico médico emite ondas electromagnéticas de $0,5$ nm capaces de atravesar tejidos blandos del cuerpo. Estas ondas pertenecen a la región de",
+      "opts": [
+        "rayos gamma",
+        "ultravioleta",
+        "rayos X",
+        "infrarrojo",
+        "microondas"
+      ],
+      "correct": 2,
+      "explicacion": "Los rayos X abarcan de $0,01$ nm a $10$ nm, penetran tejidos blandos y permiten obtener imágenes de diagnóstico médico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un material radiactivo emite durante un proceso nuclear radiación electromagnética con longitud de onda menor que $10$ pm. De acuerdo con el espectro, dicha radiación corresponde a",
+      "opts": [
+        "rayos gamma",
+        "ultravioleta",
+        "rayos X",
+        "luz visible",
+        "microondas"
+      ],
+      "correct": 0,
+      "explicacion": "Los rayos gamma ($\\gamma$) poseen longitud de onda menor que $10$ pm, frecuencia superior a $10^{19}$ Hz, origen nuclear y radiactivo, y se aplican en terapia contra el cáncer."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En protección radiológica se separan las ondas electromagnéticas en dos grandes grupos dependiendo de si logran alterar directamente los átomos del cuerpo. El criterio físico que define esa separación es",
+      "opts": [
+        "el color aparente de la onda",
+        "la rapidez dentro del vacío",
+        "la capacidad de arrancar electrones",
+        "el tamaño de la antena emisora",
+        "la polarización vertical u horizontal"
+      ],
+      "correct": 2,
+      "explicacion": "La clasificación biológica distingue entre radiación ionizante y no ionizante según la capacidad de la onda para arrancar electrones de los átomos (ionizar)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dispositivo doméstico emite ondas electromagnéticas de baja frecuencia que no logran romper enlaces moleculares al incidir sobre un tejido. Esto identifica a la radiación como",
+      "opts": [
+        "ionizante nuclear",
+        "gamma de baja energía",
+        "no ionizante",
+        "ultravioleta extrema",
+        "rayos X penetrantes"
+      ],
+      "correct": 2,
+      "explicacion": "La radiación no ionizante posee baja frecuencia y energía, por lo que no alcanza a romper enlaces moleculares ni a ionizar átomos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De las siguientes bandas electromagnéticas presentes en un hogar, seleccione aquellas clasificadas como radiación no ionizante:\nI. Ondas de radio.\nII. Microondas.\nIII. Rayos gamma.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La radiación no ionizante incluye ondas de radio, microondas, infrarrojo y luz visible. Los rayos gamma son radiación ionizante de alta energía (III falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cierta radiación de muy alta frecuencia logra arrancar electrones de los átomos y dañar estructuras de tejidos vivos expuestos. Por estas características, se clasifica como",
+      "opts": [
+        "radiación infrarroja térmica",
+        "radiación no ionizante",
+        "radiación visible violeta",
+        "radiación ionizante",
+        "onda de radio penetrante"
+      ],
+      "correct": 3,
+      "explicacion": "La radiación ionizante tiene alta frecuencia y energía suficiente para arrancar electrones de los átomos y provocar daño en tejidos vivos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la frontera y composición de la radiación ionizante en el espectro electromagnético, evalúe:\nI. Los rayos X son ionizantes.\nII. Los rayos gamma son ionizantes.\nIII. El ultravioleta marca la frontera.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Tanto los rayos X como los rayos gamma pertenecen a la radiación ionizante, mientras que el ultravioleta marca la frontera entre la radiación no ionizante y la ionizante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde el espacio exterior llegan constantemente rayos gamma y ultravioleta hacia la Tierra. La razón principal por la cual los seres vivos no reciben todo ese daño es que",
+      "opts": [
+        "estas ondas no viajan en vacío",
+        "la atmósfera y el ozono protegen",
+        "el Sol bloquea toda onda gamma",
+        "la Tierra anula su frecuencia",
+        "pierden energía por gravedad lunar"
+      ],
+      "correct": 1,
+      "explicacion": "La atmósfera actúa como barrera protectora frente a la radiación gamma espacial y la capa de ozono protege frente a la radiación ultravioleta dañina."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una onda electromagnética de frecuencia $3 \\times 10^8$ Hz viaja por el vacío e ingresa a un medio material con $\\varepsilon_r = 4$ y $\\mu_r = 1$. Si su frecuencia se mantiene constante al ingresar, su longitud de onda en ese medio será",
+      "opts": [
+        "0,50 m",
+        "0,25 m",
+        "1,00 m",
+        "2,00 m",
+        "4,00 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Calculamos la rapidez en el medio: $v = \\frac{c}{\\sqrt{\\varepsilon_r \\times \\mu_r}} = \\frac{3 \\times 10^8}{\\sqrt{4 \\times 1}} = 1,5 \\times 10^8$ m/s.\n2. Con la ecuación de onda en el medio ($v = \\lambda \\times f$) despejamos $\\lambda = \\frac{v}{f}$.\n3. Sustituimos: $\\lambda = \\frac{1,5 \\times 10^8}{3 \\times 10^8} = 0,50$ m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un oscilador acelera electrones en el vacío generando una onda electromagnética plana que avanza a lo largo del eje +X con su campo eléctrico oscilando sobre el eje +Y. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El campo magnético oscila perpendicularmente al plano XY.",
+          "correct": true
+        },
+        {
+          "texto": "Si los electrones mantuvieran velocidad constante igual emitirían radiación.",
+          "correct": false
+        },
+        {
+          "texto": "La rapidez y la frecuencia son ambas magnitudes escalares.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. E está en Y y propagación en X, por lo que B debe ser perpendicular a ambos (eje Z, perpendicular al plano XY): verdadero.\n2. Cargas con velocidad constante no generan ondas electromagnéticas: falso.\n3. Tanto rapidez como frecuencia carecen de dirección propia y son escalares: verdadero."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una onda en el vacío con periodo de $2 \\times 10^{-15}$ s tiene una frecuencia de ___1___ Hz y una longitud de onda de ___2___ nm, perteneciendo a la región de ___3___.",
+      "opts": [
+        [
+          "5 × 10¹⁴",
+          "300",
+          "ultravioleta"
+        ],
+        [
+          "5 × 10¹⁴",
+          "600",
+          "rayos X"
+        ],
+        [
+          "2 × 10¹⁴",
+          "1500",
+          "infrarrojo"
+        ],
+        [
+          "5 × 10¹⁴",
+          "600",
+          "luz visible"
+        ],
+        [
+          "2 × 10¹⁵",
+          "150",
+          "ultravioleta"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Frecuencia: $f = \\frac{1}{T} = \\frac{1}{2 \\times 10^{-15}} = 5 \\times 10^{14}$ Hz.\n2. Longitud de onda: $\\lambda = \\frac{c}{f} = \\frac{3 \\times 10^8}{5 \\times 10^{14}} = 6 \\times 10^{-7}$ m $= 600$ nm.\n3. Como la luz visible abarca de $380$ nm a $750$ nm, $600$ nm pertenece a luz visible."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada banda del espectro electromagnético con su característica distintiva o aplicación correspondiente:",
+      "columnaA": [
+        "1. Microondas",
+        "2. Infrarrojo",
+        "3. Rayos gamma"
+      ],
+      "columnaB": [
+        "a) Radiación ionizante de origen nuclear",
+        "b) Cámaras térmicas y controles remotos",
+        "c) Radares, WiFi y telefonía"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "Las microondas se usan en radares, WiFi y telefonía (1c). El infrarrojo se relaciona con calor térmico, cámaras térmicas y controles remotos (2b). Los rayos gamma son radiación ionizante de origen nuclear (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un punto del vacío ($c = 3 \\times 10^8$ m/s y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m), el campo magnético instantáneo de una onda electromagnética mide $1 \\times 10^{-6}$ T. La densidad de energía total en dicho punto es",
+      "opts": [
+        "3,98 × 10⁻⁷ J/m³",
+        "1,59 × 10⁻⁶ J/m³",
+        "8,85 × 10⁻⁸ J/m³",
+        "7,97 × 10⁻⁷ J/m³",
+        "2,66 × 10⁻⁹ J/m³"
+      ],
+      "correct": 3,
+      "explicacion": "1. Hallamos el campo eléctrico: $E = c \\times B = (3 \\times 10^8)(1 \\times 10^{-6}) = 300$ V/m.\n2. Calculamos la densidad total en el vacío: $u = \\varepsilon_0 E^2 = (8,85 \\times 10^{-12})(300)^2 = (8,85 \\times 10^{-12})(9 \\times 10^4) = 7,965 \\times 10^{-7} \\approx 7,97 \\times 10^{-7}$ J/m³."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una estación de investigación detecta simultáneamente señales de radio, luz violeta y rayos X procedentes del espacio vacío. Analice los siguientes enunciados:\nI. Las tres señales viajan con igual rapidez en el vacío.\nII. Los rayos X son radiación ionizante de menor longitud que el violeta.\nIII. La luz violeta posee menor frecuencia que las ondas de radio.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "I es correcto porque en el vacío todas tienen rapidez c. II es correcto porque los rayos X ionizan y están por encima de UV y visible. III es falso porque el violeta tiene mayor frecuencia que las ondas de radio."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una fuente puntual isótropa emite potencia constante en el vacío. Un sensor situado a $2$ m mide $16$ W/m² y luego se traslada a $4$ m de la fuente. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La potencia total emitida por la fuente equivale a 256π W.",
+          "correct": true
+        },
+        {
+          "texto": "A 4 m la intensidad medida se reduce a 8 W/m².",
+          "correct": false
+        },
+        {
+          "texto": "A 4 m la intensidad medida se reduce a 4 W/m².",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Potencia: $P = 4\\pi r^2 I = 4\\pi (2)^2 (16) = 256\\pi$ W (verdadero).\n2. Al duplicar la distancia (de 2 m a 4 m), la intensidad disminuye entre $2^2 = 4$, quedando $\\frac{16}{4} = 4$ W/m² (tercera verdadera, segunda falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una onda atraviesa un material con $\\varepsilon_r = 9$ y $\\mu_r = 1$, por lo que su rapidez baja a ___1___ m/s. Si allí $B = 2 \\times 10^{-6}$ T, el campo eléctrico mide ___2___ V/m.",
+      "opts": [
+        [
+          "1 × 10⁸",
+          "200"
+        ],
+        [
+          "1 × 10⁸",
+          "600"
+        ],
+        [
+          "3 × 10⁷",
+          "60"
+        ],
+        [
+          "1,5 × 10⁸",
+          "300"
+        ],
+        [
+          "3 × 10⁸",
+          "600"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Rapidez en el medio: $v = \\frac{c}{\\sqrt{\\varepsilon_r \\times \\mu_r}} = \\frac{3 \\times 10^8}{\\sqrt{9 \\times 1}} = \\frac{3 \\times 10^8}{3} = 1 \\times 10^8$ m/s.\n2. Campo eléctrico: $E = v \\times B = (1 \\times 10^8)(2 \\times 10^{-6}) = 200$ V/m."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada magnitud electromagnética con su expresión o unidad característica en el Sistema Internacional:",
+      "columnaA": [
+        "1. Densidad de energía (u)",
+        "2. Intensidad media (I)",
+        "3. Permeabilidad del vacío ($\\mu_0$)"
+      ],
+      "columnaB": [
+        "a) Watts por metro cuadrado (W/m²)",
+        "b) Henries por metro (H/m)",
+        "c) Joules por metro cúbico (J/m³)"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "La densidad de energía u mide energía por volumen en J/m³ (1c). La intensidad media I mide potencia por área en W/m² (2a). La permeabilidad del vacío $\\mu_0$ se mide en H/m (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una antena puntual isótropa en el vacío irradia una potencia de $21,24\\pi$ W. A una distancia de $1$ m, la intensidad es $I = 5,31$ W/m². Con $c = 3 \\times 10^8$ m/s y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, la amplitud máxima $E_0$ a esa distancia es aproximadamente",
+      "opts": [
+        "31,62 V/m",
+        "44,72 V/m",
+        "126,5 V/m",
+        "89,44 V/m",
+        "63,25 V/m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Verificamos intensidad: $I = \\frac{21,24\\pi}{4\\pi (1)^2} = 5,31$ W/m².\n2. Despejamos $E_0$ de $I = \\frac{1}{2} c \\varepsilon_0 E_0^2$: $E_0 = \\sqrt{\\frac{2I}{c\\varepsilon_0}} = \\sqrt{\\frac{2(5,31)}{(3 \\times 10^8)(8,85 \\times 10^{-12})}} = \\sqrt{4000} \\approx 63,25$ V/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una onda electromagnética en el vacío, el campo eléctrico apunta hacia +Y y el campo magnético apunta hacia +Z. Evalúe las siguientes afirmaciones:\nI. El vector de Poynting apunta hacia +X.\nII. La densidad de energía eléctrica iguala a la magnética.\nIII. La onda transporta energía y cantidad de movimiento.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Por regla de la mano derecha en $E \\times B$, $+Y \\times +Z = +X$ (I correcta).\n2. En el vacío las densidades eléctrica y magnética son iguales (II correcta).\n3. Toda onda electromagnética transporta energía y cantidad de movimiento lineal (III correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan en el vacío dos ondas visibles: la onda A tiene $\\lambda_A = 700$ nm y la onda B tiene $\\lambda_B = 400$ nm. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La onda A corresponde aproximadamente al extremo rojo visible.",
+          "correct": true
+        },
+        {
+          "texto": "La frecuencia de la onda B es menor que la de A.",
+          "correct": false
+        },
+        {
+          "texto": "Ambas ondas se clasifican como radiación no ionizante.",
+          "correct": true
+        },
+        {
+          "texto": "El periodo temporal de A es mayor que el de B.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El extremo rojo tiene mayor $\\lambda$ (~700 nm): verdadero.\n2. Al tener menor $\\lambda$, la onda B (violeta) tiene mayor frecuencia, no menor: falso.\n3. La luz visible pertenece a radiación no ionizante: verdadero.\n4. Como $T = 1/f$ y $f_A < f_B$, entonces $T_A > T_B$: verdadero."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una onda sinusoidal en el vacío tiene amplitud $E_0 = 600$ V/m, por lo que su amplitud magnética $B_0$ es ___1___ T y su intensidad media usando $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m vale ___2___ W/m².",
+      "opts": [
+        [
+          "2 × 10⁻⁷",
+          "150/π"
+        ],
+        [
+          "2 × 10⁻⁶",
+          "3000/π"
+        ],
+        [
+          "6 × 10⁻⁶",
+          "4500/π"
+        ],
+        [
+          "2 × 10⁻⁶",
+          "1500/π"
+        ],
+        [
+          "3 × 10⁻⁶",
+          "2250/π"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Amplitud magnética: $B_0 = \\frac{E_0}{c} = \\frac{600}{3 \\times 10^8} = 2 \\times 10^{-6}$ T.\n2. Intensidad media: $I = \\frac{E_0 B_0}{2\\mu_0} = \\frac{(600)(2 \\times 10^{-6})}{2(4\\pi \\times 10^{-7})} = \\frac{1500}{\\pi}$ W/m²."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación física con la expresión matemática que permite resolverla correctamente:",
+      "columnaA": [
+        "1. Rapidez en medio con permitividad y permeabilidad relativas",
+        "2. Relación entre campos en un medio material",
+        "3. Intensidad a distancia r de una fuente isótropa"
+      ],
+      "columnaB": [
+        "a) $I = \\frac{P}{4\\pi r^2}$",
+        "b) $v = \\frac{c}{\\sqrt{\\varepsilon_r \\times \\mu_r}}$",
+        "c) $E = v \\times B$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "La rapidez en un medio relativo usa $v = \\frac{c}{\\sqrt{\\varepsilon_r \\times \\mu_r}}$ (1b); los campos dentro de materia se relacionan con $E = v \\times B$ (2c); una fuente puntual isótropa sigue $I = \\frac{P}{4\\pi r^2}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un emisor satelital genera en el vacío ondas con periodo $T = 1 \\times 10^{-10}$ s. Al determinar su longitud de onda ($c = 3 \\times 10^8$ m/s) e identificar su banda espectral, se concluye que mide",
+      "opts": [
+        "3 mm y pertenece a rayos X",
+        "3 cm y pertenece a microondas",
+        "30 m y pertenece a radio",
+        "300 nm y pertenece a visible",
+        "3 cm y pertenece a infrarrojo"
+      ],
+      "correct": 1,
+      "explicacion": "1. Frecuencia: $f = \\frac{1}{T} = 1 \\times 10^{10}$ Hz.\n2. Longitud de onda: $\\lambda = \\frac{c}{f} = \\frac{3 \\times 10^8}{1 \\times 10^{10}} = 0,03$ m $= 3$ cm.\n3. Como las microondas van de $1$ mm a $1$ m, $3$ cm pertenece a microondas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un pulso electromagnético ingresa del vacío a un material transparente donde su rapidez se reduce a la mitad ($v = \\frac{c}{2}$). Con base en la teoría, evalúe:\nI. La permitividad relativa puede ser 4 si $\\mu_r = 1$.\nII. Para igual campo magnético B, el campo eléctrico E se reduce a la mitad.\nIII. La onda requiere necesariamente que el material vibre para avanzar.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. $v = \\frac{c}{\\sqrt{4 \\times 1}} = \\frac{c}{2}$ (I correcta).\n2. Como $E = v \\times B$, si v baja a la mitad con igual B, entonces E baja a la mitad (II correcta).\n3. Las ondas electromagnéticas no requieren vibración material para avanzar (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se estudian los riesgos biológicos de tres emisiones espaciales: microondas, ultravioleta y rayos gamma. Analice las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La atmósfera reduce el daño de los rayos gamma espaciales.",
+          "correct": true
+        },
+        {
+          "texto": "Las microondas tienen energía suficiente para arrancar electrones atómicos.",
+          "correct": false
+        },
+        {
+          "texto": "La capa de ozono protege frente a la radiación ultravioleta.",
+          "correct": true
+        },
+        {
+          "texto": "El ultravioleta marca la frontera entre radiación no ionizante e ionizante.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. La atmósfera protege contra rayos gamma espaciales (verdadero).\n2. Las microondas son no ionizantes de baja energía (falso).\n3. El ozono protege frente a UV dañina (verdadero).\n4. UV es la frontera entre ambas categorías (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una fuente puntual isótropa irradia potencia de $1600\\pi$ W. Para que un sensor reciba $4$ W/m² debe situarse a ___1___ m; si se duplica esa distancia, recibirá ___2___ W/m².",
+      "opts": [
+        [
+          "10",
+          "1"
+        ],
+        [
+          "10",
+          "2"
+        ],
+        [
+          "20",
+          "1"
+        ],
+        [
+          "100",
+          "0,5"
+        ],
+        [
+          "5",
+          "1"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Distancia: $r = \\sqrt{\\frac{P}{4\\pi I}} = \\sqrt{\\frac{1600\\pi}{4\\pi (4)}} = \\sqrt{100} = 10$ m.\n2. Al duplicar la distancia (a 20 m), la intensidad disminuye entre $2^2 = 4$, quedando $\\frac{4}{4} = 1$ W/m²."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada evidencia experimental con el principio o propiedad electromagnética que demuestra:",
+      "columnaA": [
+        "1. Empuje leve sobre lámina suspendida en vacío",
+        "2. Señal bloqueada al orientar un filtro vertical",
+        "3. Avance luminoso a través del espacio interestelar"
+      ],
+      "columnaB": [
+        "a) No requiere medio material para propagarse",
+        "b) Transporte de cantidad de movimiento lineal",
+        "c) Polarización del campo eléctrico"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "El empuje sobre una lámina demuestra cantidad de movimiento lineal (1b). La orientación selectiva mediante un filtro evidencia polarización del campo eléctrico (2c). Viajar en el vacío prueba que no requiere medio material (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una onda electromagnética sinusoidal en el vacío tiene amplitud eléctrica máxima $E_0 = 300$ V/m. Tomando $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m y $c = 3 \\times 10^8$ m/s, si $B_0 = \\frac{E_0}{c}$ y la densidad de energía máxima es $u_0 = \\varepsilon_0 E_0^2$, el cociente $\\frac{I}{u_0}$ equivale a",
+      "opts": [
+        "6,0 × 10⁸ m/s",
+        "3,0 × 10⁸ m/s",
+        "1,5 × 10⁸ m/s",
+        "7,5 × 10⁷ m/s",
+        "1,0 × 10⁸ m/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Intensidad media: $I = \\frac{1}{2} c \\varepsilon_0 E_0^2$.\n2. Densidad máxima: $u_0 = \\varepsilon_0 E_0^2$.\n3. Dividimos ambas expresiones: $\\frac{I}{u_0} = \\frac{\\frac{1}{2} c \\varepsilon_0 E_0^2}{\\varepsilon_0 E_0^2} = \\frac{c}{2} = \\frac{3 \\times 10^8}{2} = 1,5 \\times 10^8$ m/s."
+    }
+  ]
+}

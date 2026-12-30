@@ -1,0 +1,1616 @@
+{
+  "curso": "Física",
+  "tema": "Corriente eléctrica y Ley de Ohm",
+  "glosario": {
+    "corriente eléctrica": "Desplazamiento ordenado de cargas eléctricas por un conductor.",
+    "intensidad de corriente": "Carga neta que atraviesa una sección por segundo.",
+    "amperio": "Unidad de intensidad equivalente a un culombio por segundo.",
+    "velocidad de deriva": "Velocidad media de avance de electrones libres.",
+    "amperímetro": "Instrumento usado para medir la intensidad de corriente.",
+    "densidad de corriente": "Intensidad de corriente por unidad de área transversal.",
+    "corriente continua": "Flujo eléctrico de sentido constante y polaridad fija.",
+    "corriente alterna": "Flujo eléctrico que cambia de sentido periódicamente.",
+    "diferencia de potencial": "Tensión eléctrica expresada en voltios entre dos puntos.",
+    "resistencia eléctrica": "Oposición de un material al paso de corriente.",
+    "ohmio": "Unidad de resistencia equivalente a un voltio por amperio.",
+    "resistividad eléctrica": "Propiedad del material que mide oposición al flujo.",
+    "conductividad eléctrica": "Inversa de la resistividad en siemens por metro.",
+    "siemens por metro": "Unidad de conductividad del Sistema Internacional.",
+    "coeficiente de temperatura": "Constante que mide variación térmica de la resistividad.",
+    "material óhmico": "Material con resistencia constante y relación voltaje-corriente lineal.",
+    "material no óhmico": "Material cuya gráfica voltaje-corriente no es lineal.",
+    "generador": "Dispositivo que crea diferencia de potencial eléctrica.",
+    "resistor": "Componente que opone resistencia al paso de corriente.",
+    "diodo": "Componente electrónico de comportamiento eléctrico no óhmico."
+  },
+  "theory": [
+    {
+      "titulo": "Corriente eléctrica",
+      "puntos": [
+        {
+          "texto": "La «corriente eléctrica» es un desplazamiento ordenado de cargas.",
+          "explicacion": "Para que exista corriente en un conductor, las cargas deben moverse colectivamente en una misma dirección y no de forma desordenada. Este flujo continuo es lo que permite transferir energía a través de un circuito eléctrico."
+        },
+        {
+          "texto": "Un generador crea la «diferencia de potencial» necesaria.",
+          "explicacion": "Sin esa diferencia de potencial entre los extremos del conductor, no se establece el impulso que ordena el movimiento de las cargas eléctricas. Una pila o una batería actúa como ejemplo cotidiano de generador."
+        },
+        {
+          "texto": "En los metales circulan «electrones libres» por el conductor.",
+          "explicacion": "Los electrones libres son los portadores de carga responsables de transportar la corriente a lo largo de cables metálicos. Su movilidad permite que el metal conduzca electricidad con facilidad."
+        },
+        {
+          "texto": "En otros medios conducen «iones» o «huecos».",
+          "explicacion": "No toda corriente depende únicamente de electrones en un metal. Dependiendo del medio físico por el que fluya la electricidad, los portadores encargados de trasladar la carga pueden ser iones o huecos."
+        },
+        {
+          "texto": "El «sentido real» va del polo negativo al positivo.",
+          "explicacion": "Este sentido describe la trayectoria efectiva que siguen los electrones libres al desplazarse a través del conductor externo. Ocurre así porque los electrones salen del extremo negativo hacia el extremo positivo del generador."
+        },
+        {
+          "texto": "El «sentido convencional» va del polo positivo al negativo.",
+          "explicacion": "Se adopta por convención en sentido opuesto al movimiento real de los electrones. Por esta razón, en el análisis de un circuito, la corriente convencional se traza saliendo del polo positivo y llegando al negativo."
+        }
+      ]
+    },
+    {
+      "titulo": "Intensidad de corriente eléctrica",
+      "puntos": [
+        {
+          "texto": "La «intensidad de corriente» mide la carga por segundo.",
+          "explicacion": "Cuanta mayor cantidad de carga eléctrica neta atraviese una sección transversal del conductor en un mismo intervalo de tiempo, mayor es la intensidad de la corriente que circula por él."
+        },
+        {
+          "texto": "La intensidad es una «magnitud escalar» y fundamental.",
+          "explicacion": "En el Sistema Internacional (SI), la intensidad de corriente eléctrica forma parte de las magnitudes fundamentales y no se representa como un vector. Queda determinada por su valor numérico y su unidad correspondiente."
+        },
+        {
+          "texto": "La «intensidad media» se calcula como $I = \\frac{\\Delta Q}{\\Delta t}$.",
+          "explicacion": "En esta relación, $\\Delta Q$ es la carga neta en culombios (C) y $\\Delta t$ es el tiempo en segundos (s). Si por la sección de un conductor pasan 12 C durante 4 s, se sustituye $I = \\frac{12\\text{ C}}{4\\text{ s}} = 3\\text{ A}$. El resultado indica que por esa sección fluyen 3 culombios en cada segundo."
+        },
+        {
+          "texto": "Despeje de $\\Delta Q$: $\\Delta Q = I \\cdot \\Delta t$.",
+          "explicacion": "Se parte de la fórmula inicial $I = \\frac{\\Delta Q}{\\Delta t}$. Se necesita encontrar la carga neta $\\Delta Q$ con los datos $I = 2{,}5\\text{ A}$ y $\\Delta t = 8\\text{ s}$. Para aislar $\\Delta Q$, se multiplican ambos lados de la igualdad por $\\Delta t$, obteniendo $I \\cdot \\Delta t = \\Delta Q$, ya que $\\Delta t$ en el denominador se cancela. Al sustituir los valores, resulta $\\Delta Q = 2{,}5\\text{ A} \\cdot 8\\text{ s} = 20\\text{ C}$. En consecuencia, durante esos 8 segundos atraviesa la sección una carga total de 20 culombios."
+        },
+        {
+          "texto": "Despeje de $\\Delta t$: $\\Delta t = \\frac{\\Delta Q}{I}$.",
+          "explicacion": "Se parte de la fórmula inicial $I = \\frac{\\Delta Q}{\\Delta t}$. Se busca el tiempo $\\Delta t$ para los datos $\\Delta Q = 18\\text{ C}$ e $I = 3\\text{ A}$. Primero se multiplican ambos lados por $\\Delta t$ para quitarlo del denominador: $I \\cdot \\Delta t = \\Delta Q$. Luego se dividen ambos lados entre $I$ para dejar solo a $\\Delta t$: $\\Delta t = \\frac{\\Delta Q}{I}$. Sustituyendo valores, $\\Delta t = \\frac{18\\text{ C}}{3\\text{ A}} = 6\\text{ s}$. Esto significa que el paso de los 18 culombios con esa corriente tarda 6 segundos."
+        },
+        {
+          "texto": "La «intensidad instantánea» se expresa como $I = \\frac{dQ}{dt}$.",
+          "explicacion": "A diferencia de la intensidad media, esta expresión se utiliza cuando la corriente cambia con el tiempo. Permite conocer la rapidez exacta con la que cruza la carga en un instante específico."
+        },
+        {
+          "texto": "La unidad en el SI es el «amperio».",
+          "explicacion": "El amperio se representa con el símbolo A y equivale a un culombio por segundo ($1\\text{ A} = 1\\text{ C}/\\text{s}$). Recibir esta unidad como base permite relacionar la electricidad con las demás magnitudes del Sistema Internacional (SI)."
+        },
+        {
+          "texto": "Un amperio equivale a $6{,}25 \\times 10^{18}$ electrones por segundo.",
+          "explicacion": "Como cada electrón transporta una fracción diminuta de carga eléctrica, se requiere una cantidad enorme de ellos atravesando la sección transversal cada segundo para completar un solo culombio y alcanzar 1 A."
+        },
+        {
+          "texto": "El «miliamperio» equivale a $10^{-3}\\text{ A}$.",
+          "explicacion": "Este submúltiplo resulta útil para expresar corrientes pequeñas sin escribir varios decimales. Por ejemplo, una milésima parte de un amperio corresponde exactamente a un miliamperio (mA)."
+        },
+        {
+          "texto": "El «microamperio» equivale a $10^{-6}\\text{ A}$.",
+          "explicacion": "Se emplea cuando el flujo de carga es un millón de veces menor que un amperio. Usar el prefijo micro ($\\mu$) simplifica la lectura de intensidades muy reducidas."
+        },
+        {
+          "texto": "El «nanoamperio» equivale a $10^{-9}\\text{ A}$.",
+          "explicacion": "Representa la milmillonésima parte de un amperio y es el menor de estos submúltiplos usuales. Permite describir corrientes extremadamente pequeñas con notación compacta."
+        },
+        {
+          "texto": "La intensidad microscópica es $I = n \\cdot |q| \\cdot A \\cdot v$.",
+          "explicacion": "Aquí $n$ es la concentración de portadores, $|q|$ es la magnitud de la carga de cada portador, $A$ es el área transversal y $v$ es la velocidad de deriva. Si un conductor tiene $n = 8 \\times 10^{28}\\text{ m}^{-3}$, $|q| = 1{,}6 \\times 10^{-19}\\text{ C}$, $A = 2 \\times 10^{-6}\\text{ m}^2$ y $v = 1 \\times 10^{-3}\\text{ m/s}$, se sustituye $I = (8 \\times 10^{28})(1{,}6 \\times 10^{-19})(2 \\times 10^{-6})(1 \\times 10^{-3}) = 25{,}6\\text{ A}$. El producto de los cuatro factores da una corriente macroscópica de 25,6 amperios."
+        },
+        {
+          "texto": "Despeje de $v$: $v = \\frac{I}{n \\cdot |q| \\cdot A}$.",
+          "explicacion": "Se parte de $I = n \\cdot |q| \\cdot A \\cdot v$. Se requiere calcular la velocidad de deriva $v$ con los datos $I = 12{,}8\\text{ A}$, $n = 8 \\times 10^{28}\\text{ m}^{-3}$, $|q| = 1{,}6 \\times 10^{-19}\\text{ C}$ y $A = 2 \\times 10^{-6}\\text{ m}^2$. Para aislar $v$, se dividen ambos lados de la igualdad entre el producto $n \\cdot |q| \\cdot A$, logrando cancelarlo en el lado derecho. Sustituyendo valores, el denominador es $(8 \\times 10^{28})(1{,}6 \\times 10^{-19})(2 \\times 10^{-6}) = 25\\,600\\text{ C/m}$, y luego $v = \\frac{12{,}8}{25\\,600} = 5 \\times 10^{-4}\\text{ m/s}$. Esto equivale a una velocidad de deriva de 0,5 milímetros por segundo."
+        },
+        {
+          "texto": "Despeje de $n$: $n = \\frac{I}{|q| \\cdot A \\cdot v}$.",
+          "explicacion": "Se parte de $I = n \\cdot |q| \\cdot A \\cdot v$. Se busca la cantidad de portadores por unidad de volumen $n$ con $I = 16\\text{ A}$, $|q| = 1{,}6 \\times 10^{-19}\\text{ C}$, $A = 1 \\times 10^{-6}\\text{ m}^2$ y $v = 2 \\times 10^{-3}\\text{ m/s}$. Se dividen ambos lados de la ecuación entre $|q| \\cdot A \\cdot v$ para aislar $n$. Al sustituir, el denominador da $(1{,}6 \\times 10^{-19})(1 \\times 10^{-6})(2 \\times 10^{-3}) = 3{,}2 \\times 10^{-28}$, y entonces $n = \\frac{16}{3{,}2 \\times 10^{-28}} = 5 \\times 10^{28}\\text{ m}^{-3}$. Indica que cada metro cúbico del conductor posee $5 \\times 10^{28}$ portadores móviles."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{I}{n \\cdot |q| \\cdot v}$.",
+          "explicacion": "Se parte de $I = n \\cdot |q| \\cdot A \\cdot v$. Se necesita hallar el área transversal $A$ con $I = 19{,}2\\text{ A}$, $n = 6 \\times 10^{28}\\text{ m}^{-3}$, $|q| = 1{,}6 \\times 10^{-19}\\text{ C}$ y $v = 1 \\times 10^{-3}\\text{ m/s}$. Se dividen ambos lados entre $n \\cdot |q| \\cdot v$ para dejar sola a $A$. Sustituyendo los datos, el denominador es $(6 \\times 10^{28})(1{,}6 \\times 10^{-19})(1 \\times 10^{-3}) = 9{,}6 \\times 10^{6}$, de modo que $A = \\frac{19{,}2}{9{,}6 \\times 10^{6}} = 2 \\times 10^{-6}\\text{ m}^2$. Esa es el área necesaria para sostener la corriente indicada."
+        },
+        {
+          "texto": "La variable $n$ indica portadores por unidad de volumen.",
+          "explicacion": "Esta magnitud mide cuán densamente se concentran las cargas móviles dentro del conductor. Una mayor cantidad de portadores por metro cúbico permite transportar más corriente para una misma velocidad de deriva y área."
+        },
+        {
+          "texto": "La «velocidad de deriva» ronda $1\\text{ mm/s}$ en metales.",
+          "explicacion": "Aunque los efectos eléctricos se transmiten en un circuito, el avance neto promedio de cada electrón libre dentro del metal es muy lento. Por esa razón se mide del orden de milímetros por segundo."
+        },
+        {
+          "texto": "La intensidad se mide usando un «amperímetro».",
+          "explicacion": "Este instrumento se encarga de registrar la magnitud de la corriente que atraviesa un punto del circuito. Su lectura se expresa directamente en amperios o en sus submúltiplos."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de corriente eléctrica",
+      "puntos": [
+        {
+          "texto": "La corriente se clasifica según si cambia de sentido.",
+          "explicacion": "El criterio fundamental para distinguir los tipos principales de corriente es el comportamiento temporal de la dirección en la que fluyen las cargas y de la polaridad del voltaje."
+        },
+        {
+          "texto": "La «corriente continua» (DC) mantiene sentido y polaridad fijos.",
+          "explicacion": "En la corriente continua (DC), el flujo eléctrico circula siempre en una misma dirección sin invertirse con el tiempo. Por este motivo conserva una polaridad definida, tal como ocurre en pilas, baterías y paneles solares."
+        },
+        {
+          "texto": "La «corriente alterna» (AC) invierte sentido y polaridad periódicamente.",
+          "explicacion": "En la corriente alterna (AC), el sentido del flujo eléctrico y la polaridad se alternan en intervalos regulares. Es el tipo de corriente que suministra la red eléctrica doméstica."
+        }
+      ]
+    },
+    {
+      "titulo": "Densidad de corriente eléctrica",
+      "puntos": [
+        {
+          "texto": "La «densidad de corriente» divide intensidad entre área transversal.",
+          "explicacion": "Esta magnitud permite conocer qué tan concentrado es el flujo eléctrico en una región del conductor. Si la misma corriente atraviesa un cable más delgado, la densidad de corriente resulta mayor."
+        },
+        {
+          "texto": "La densidad de corriente es una «magnitud vectorial».",
+          "explicacion": "A diferencia de la intensidad de corriente, que es escalar, la densidad de corriente sí posee dirección y sentido. Su orientación coincide siempre con el sentido del movimiento de las cargas positivas."
+        },
+        {
+          "texto": "La densidad de corriente cumple $J = \\frac{I}{A}$.",
+          "explicacion": "Aquí $I$ es la intensidad en amperios y $A$ es el área de la sección transversal en metros cuadrados. Si circulan $10\\text{ A}$ por un conductor de área $2 \\times 10^{-6}\\text{ m}^2$, se reemplaza $J = \\frac{10\\text{ A}}{2 \\times 10^{-6}\\text{ m}^2} = 5 \\times 10^{6}\\text{ A/m}^2$. Significa que cada metro cuadrado soporta una concentración equivalente de cinco millones de amperios."
+        },
+        {
+          "texto": "Despeje de $I$: $I = J \\cdot A$.",
+          "explicacion": "Se parte de la fórmula inicial $J = \\frac{I}{A}$. Se busca la intensidad $I$ para los datos $J = 4 \\times 10^{6}\\text{ A/m}^2$ y $A = 3 \\times 10^{-6}\\text{ m}^2$. Se multiplican ambos lados de la ecuación por $A$ para cancelar el denominador del lado derecho y aislar $I$. Sustituyendo valores, $I = (4 \\times 10^{6}\\text{ A/m}^2)(3 \\times 10^{-6}\\text{ m}^2) = 12\\text{ A}$. En consecuencia, la corriente total que cruza esa sección es de 12 amperios."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{I}{J}$.",
+          "explicacion": "Se parte de la fórmula inicial $J = \\frac{I}{A}$. Se necesita encontrar el área transversal $A$ con $I = 15\\text{ A}$ y $J = 3 \\times 10^{6}\\text{ A/m}^2$. Primero se multiplican ambos lados por $A$ para obtener $J \\cdot A = I$. Después se dividen ambos lados entre $J$, resultando $A = \\frac{I}{J}$. Al sustituir, $A = \\frac{15\\text{ A}}{3 \\times 10^{6}\\text{ A/m}^2} = 5 \\times 10^{-6}\\text{ m}^2$. El conductor debe tener esa área para no superar la densidad dada."
+        },
+        {
+          "texto": "Su unidad en el SI es $\\text{A/m}^2$.",
+          "explicacion": "Proviene directamente de dividir la unidad de intensidad de corriente (amperio) entre la unidad de área (metro cuadrado). Mantener las áreas en metros cuadrados garantiza coherencia dimensional."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Ohm",
+      "puntos": [
+        {
+          "texto": "La «Ley de Ohm» relaciona voltaje, corriente y resistencia.",
+          "explicacion": "Esta relación empírica describe cómo responde la corriente en un conductor al aplicar una diferencia de potencial. Cuando la resistencia es constante, un aumento del voltaje produce un aumento proporcional de la corriente."
+        },
+        {
+          "texto": "No es una ley fundamental sino empírica.",
+          "explicacion": "Surge de la observación experimental y no se cumple en todos los medios físicos. Solo resulta válida para determinados materiales conductores que mantienen su comportamiento proporcional."
+        },
+        {
+          "texto": "Su fórmula macroscópica es $V = I \\cdot R$.",
+          "explicacion": "Donde $V$ es la diferencia de potencial en voltios (V), $I$ es la intensidad en amperios (A) y $R$ es la resistencia en ohmios ($\\Omega$). Si por una resistencia de $8\\ \\Omega$ circula una corriente de $3\\text{ A}$, se reemplaza $V = 3\\text{ A} \\cdot 8\\ \\Omega = 24\\text{ V}$. Se requiere entonces una tensión de 24 voltios entre los extremos del conductor."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\frac{V}{R}$.",
+          "explicacion": "Se parte de la ecuación inicial $V = I \\cdot R$. Se quiere encontrar la corriente $I$ con los datos $V = 36\\text{ V}$ y $R = 9\\ \\Omega$. Para aislar $I$, se dividen ambos lados de la igualdad entre $R$, eliminándola del lado derecho. Sustituyendo valores, $I = \\frac{36\\text{ V}}{9\\ \\Omega} = 4\\text{ A}$. Esto significa que la tensión aplicada genera una corriente de 4 amperios."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{V}{I}$.",
+          "explicacion": "Se parte de la ecuación inicial $V = I \\cdot R$. Se busca la resistencia $R$ para $V = 45\\text{ V}$ e $I = 5\\text{ A}$. Se dividen ambos lados de la igualdad entre $I$ para dejar sola a $R$. Reemplazando los valores, $R = \\frac{45\\text{ V}}{5\\text{ A}} = 9\\ \\Omega$. El conductor presenta una oposición de 9 ohmios al paso de esa corriente."
+        },
+        {
+          "texto": "El voltaje o tensión se mide en «voltios».",
+          "explicacion": "El voltio (V) es la unidad de diferencia de potencial en el Sistema Internacional (SI). Representa la magnitud eléctrica que impulsa la corriente a través de la resistencia del conductor."
+        },
+        {
+          "texto": "Un «ohmio» equivale a un voltio por amperio.",
+          "explicacion": "La unidad de resistencia eléctrica es el ohmio ($\\Omega$), definida por la relación $1\\ \\Omega = 1\\text{ V}/\\text{A}$. Cuantos más ohmios tenga un elemento, mayor tensión necesita para dejar pasar la misma corriente."
+        },
+        {
+          "texto": "Exige «temperatura» y condiciones físicas constantes.",
+          "explicacion": "Esta es la condición de validez para aplicar la relación macroscópica. Si la temperatura del conductor varía de manera apreciable, la resistencia deja de ser constante y se pierde la proporcionalidad directa."
+        },
+        {
+          "texto": "En un resistor el potencial disminuye según sentido convencional.",
+          "explicacion": "Al avanzar por un resistor siguiendo el sentido convencional de la corriente, el potencial eléctrico va cayendo. Esto ocurre porque el resistor se opone al paso de las cargas."
+        },
+        {
+          "texto": "La forma local es $J = \\sigma \\cdot E$.",
+          "explicacion": "Aquí $J$ es la densidad de corriente en $\\text{A/m}^2$, $\\sigma$ es la conductividad en $\\text{S/m}$ y $E$ es el campo eléctrico en $\\text{V/m}$. Si un material tiene $\\sigma = 5 \\times 10^{7}\\text{ S/m}$ y se aplica $E = 2 \\times 10^{-2}\\text{ V/m}$, resulta $J = (5 \\times 10^{7})(2 \\times 10^{-2}) = 1 \\times 10^{6}\\text{ A/m}^2$. La relación local vincula directamente el campo aplicado con la corriente en cada punto."
+        },
+        {
+          "texto": "Despeje de $E$: $E = \\frac{J}{\\sigma}$.",
+          "explicacion": "Se parte de $J = \\sigma \\cdot E$. Se busca el campo eléctrico $E$ con los datos $J = 2 \\times 10^{6}\\text{ A/m}^2$ y $\\sigma = 4 \\times 10^{7}\\text{ S/m}$. Se dividen ambos lados entre $\\sigma$ para aislar $E$. Sustituyendo valores, $E = \\frac{2 \\times 10^{6}}{4 \\times 10^{7}} = 0{,}05\\text{ V/m}$. Ese es el campo eléctrico necesario dentro del material para sostener la densidad de corriente."
+        },
+        {
+          "texto": "Despeje de $\\sigma$: $\\sigma = \\frac{J}{E}$.",
+          "explicacion": "Se parte de $J = \\sigma \\cdot E$. Se necesita calcular la conductividad $\\sigma$ para $J = 3 \\times 10^{6}\\text{ A/m}^2$ y $E = 0{,}1\\text{ V/m}$. Se dividen ambos lados entre $E$ para dejar sola a $\\sigma$. Al sustituir, $\\sigma = \\frac{3 \\times 10^{6}}{0{,}1} = 3 \\times 10^{7}\\text{ S/m}$. El material posee una conductividad de treinta millones de siemens por metro."
+        }
+      ]
+    },
+    {
+      "titulo": "Materiales óhmicos",
+      "puntos": [
+        {
+          "texto": "Un «material óhmico» mantiene su resistencia constante.",
+          "explicacion": "Obedece la proporcionalidad lineal entre el voltaje aplicado y la corriente que circula. Por eso cumple la relación macroscópica de la Ley de Ohm bajo condiciones físicas constantes."
+        },
+        {
+          "texto": "Su gráfica voltaje-corriente es una recta lineal.",
+          "explicacion": "Cuando se representa el voltaje ($V$) frente a la intensidad de corriente ($I$), la pendiente de esa línea recta coincide exactamente con el valor de la resistencia $R$."
+        },
+        {
+          "texto": "Los conductores metálicos y resistores son óhmicos.",
+          "explicacion": "Mientras mantengan su temperatura sin cambios significativos, estos componentes presentan una respuesta proporcional al voltaje aplicado."
+        }
+      ]
+    },
+    {
+      "titulo": "Materiales no óhmicos",
+      "puntos": [
+        {
+          "texto": "Un «material no óhmico» no presenta linealidad voltaje-corriente.",
+          "explicacion": "Al variar la diferencia de potencial aplicada, la corriente no aumenta de forma proporcional. Esto impide asignar un único valor constante de resistencia en todo su rango de trabajo."
+        },
+        {
+          "texto": "Su gráfica voltaje-corriente resulta una curva no lineal.",
+          "explicacion": "Como la razón entre voltaje y corriente va cambiando, la representación gráfica se aparta de una línea recta y no tiene una pendiente constante."
+        },
+        {
+          "texto": "Los diodos y focos incandescentes calientes no son óhmicos.",
+          "explicacion": "En estos elementos la oposición al paso de la corriente varía con las condiciones de operación, de modo que no siguen la proporcionalidad lineal de la Ley de Ohm."
+        }
+      ]
+    },
+    {
+      "titulo": "Resistencia eléctrica",
+      "puntos": [
+        {
+          "texto": "La «resistencia eléctrica» es oposición al paso de corriente.",
+          "explicacion": "Mientras mayor sea esta oposición en un material conductor, menor será la intensidad de corriente que logra fluir ante una misma diferencia de potencial."
+        },
+        {
+          "texto": "La «Ley de Pouillet» establece $R = \\frac{\\rho \\cdot L}{A}$.",
+          "explicacion": "Muestra que la resistencia en ohmios depende de la resistividad $\\rho$ ($\\Omega\\cdot\\text{m}$), la longitud $L$ (m) y el área transversal $A$ ($\\text{m}^2$). Si $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, $L = 10\\text{ m}$ y $A = 4 \\times 10^{-6}\\text{ m}^2$, se reemplaza $R = \\frac{(2 \\times 10^{-8})(10)}{4 \\times 10^{-6}} = 0{,}05\\ \\Omega$. Un cable más largo ofrece mayor resistencia, mientras que uno más grueso la reduce."
+        },
+        {
+          "texto": "Despeje de $\\rho$: $\\rho = \\frac{R \\cdot A}{L}$.",
+          "explicacion": "Se parte de $R = \\frac{\\rho \\cdot L}{A}$. Se desea encontrar la resistividad $\\rho$ para $R = 0{,}2\\ \\Omega$, $A = 2 \\times 10^{-6}\\text{ m}^2$ y $L = 20\\text{ m}$. Primero se multiplican ambos lados por $A$: $R \\cdot A = \\rho \\cdot L$. Después se dividen ambos lados entre $L$ para aislar $\\rho$. Sustituyendo valores, $\\rho = \\frac{(0{,}2)(2 \\times 10^{-6})}{20} = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. Ese valor caracteriza al material del conductor."
+        },
+        {
+          "texto": "Despeje de $L$: $L = \\frac{R \\cdot A}{\\rho}$.",
+          "explicacion": "Se parte de $R = \\frac{\\rho \\cdot L}{A}$. Se busca la longitud $L$ con $R = 0{,}1\\ \\Omega$, $A = 5 \\times 10^{-6}\\text{ m}^2$ y $\\rho = 2{,}5 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. Se multiplican ambos lados por $A$ para obtener $R \\cdot A = \\rho \\cdot L$. Luego se dividen ambos lados entre $\\rho$ para dejar sola a $L$. Reemplazando datos, $L = \\frac{(0{,}1)(5 \\times 10^{-6})}{2{,}5 \\times 10^{-8}} = 20\\text{ m}$. El tramo de conductor debe medir 20 metros."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{\\rho \\cdot L}{R}$.",
+          "explicacion": "Se parte de $R = \\frac{\\rho \\cdot L}{A}$. Se quiere hallar el área transversal $A$ para $\\rho = 1{,}6 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, $L = 50\\text{ m}$ y $R = 0{,}4\\ \\Omega$. Primero se multiplican ambos lados por $A$: $R \\cdot A = \\rho \\cdot L$. Después se dividen ambos lados entre $R$ para aislar $A$. Sustituyendo, $A = \\frac{(1{,}6 \\times 10^{-8})(50)}{0{,}4} = 2 \\times 10^{-6}\\text{ m}^2$. Esa área transversal produce exactamente la resistencia indicada."
+        }
+      ]
+    },
+    {
+      "titulo": "Resistividad eléctrica",
+      "puntos": [
+        {
+          "texto": "La «resistividad eléctrica» es una propiedad intrínseca del material.",
+          "explicacion": "No depende de la longitud ni del grosor del cable, sino únicamente de la naturaleza del material. Por ello, dos cables de distinta forma hechos del mismo material comparten igual resistividad."
+        },
+        {
+          "texto": "Su unidad en el SI es ohmio por metro.",
+          "explicacion": "Se simboliza como $\\Omega\\cdot\\text{m}$. Esta unidad resulta coherente con la Ley de Pouillet cuando la resistencia está en ohmios, la longitud en metros y el área en metros cuadrados."
+        }
+      ]
+    },
+    {
+      "titulo": "Conductividad eléctrica",
+      "puntos": [
+        {
+          "texto": "La «conductividad eléctrica» es inversa de la resistividad.",
+          "explicacion": "Mientras la resistividad indica cuánto se opone un material al paso de corriente, la conductividad mide qué tan bien permite su circulación. Si una aumenta, la otra disminuye."
+        },
+        {
+          "texto": "Su relación matemática es $\\sigma = \\frac{1}{\\rho}$.",
+          "explicacion": "Si un material posee una resistividad $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, se sustituye en la fórmula $\\sigma = \\frac{1}{2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}} = 5 \\times 10^{7}\\text{ S/m}$. Este valor alto indica gran facilidad para conducir corriente."
+        },
+        {
+          "texto": "Despeje de $\\rho$: $\\rho = \\frac{1}{\\sigma}$.",
+          "explicacion": "Se parte de la fórmula inicial $\\sigma = \\frac{1}{\\rho}$. Se busca la resistividad $\\rho$ para $\\sigma = 2{,}5 \\times 10^{7}\\text{ S/m}$. Primero se multiplican ambos lados por $\\rho$: $\\sigma \\cdot \\rho = 1$. Luego se dividen ambos lados entre $\\sigma$ para aislar $\\rho$. Sustituyendo valores, $\\rho = \\frac{1}{2{,}5 \\times 10^{7}\\text{ S/m}} = 4 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. A partir de la conductividad se obtiene directamente la resistividad del material."
+        },
+        {
+          "texto": "La conductividad se mide en «siemens por metro».",
+          "explicacion": "Esta unidad se escribe como $\\text{S/m}$ y es equivalente a $(\\Omega\\cdot\\text{m})^{-1}$. Refleja su condición de magnitud inversa a la resistividad."
+        }
+      ]
+    },
+    {
+      "titulo": "Dependencia térmica",
+      "puntos": [
+        {
+          "texto": "La resistencia térmica sigue $R = R_0(1 + \\alpha \\cdot \\Delta T)$.",
+          "explicacion": "Donde $R_0$ es la resistencia inicial, $\\alpha$ el coeficiente de temperatura de resistividad y $\\Delta T$ la variación térmica. Si $R_0 = 10\\ \\Omega$, $\\alpha = 0{,}004\\ ^\\circ\\text{C}^{-1}$ y $\\Delta T = 50\\ ^\\circ\\text{C}$, primero se multiplica $0{,}004 \\cdot 50 = 0{,}2$, se suma $1 + 0{,}2 = 1{,}2$, y finalmente $R = 10 \\cdot 1{,}2 = 12\\ \\Omega$. La resistencia aumenta en 2 ohmios tras el calentamiento."
+        },
+        {
+          "texto": "Despeje de $R_0$: $R_0 = \\frac{R}{1 + \\alpha \\cdot \\Delta T}$.",
+          "explicacion": "Se parte de $R = R_0(1 + \\alpha \\cdot \\Delta T)$. Se desea encontrar la resistencia inicial $R_0$ para $R = 13\\ \\Omega$, $\\alpha = 0{,}005\\ ^\\circ\\text{C}^{-1}$ y $\\Delta T = 60\\ ^\\circ\\text{C}$. Se dividen ambos lados entre el factor $(1 + \\alpha \\cdot \\Delta T)$ para aislar $R_0$. Sustituyendo, $1 + (0{,}005)(60) = 1 + 0{,}3 = 1{,}3$, y entonces $R_0 = \\frac{13\\ \\Omega}{1{,}3} = 10\\ \\Omega$. El conductor tenía 10 ohmios antes de cambiar su temperatura."
+        },
+        {
+          "texto": "Despeje de $\\alpha$: $\\alpha = \\frac{R - R_0}{R_0 \\cdot \\Delta T}$.",
+          "explicacion": "Se parte de $R = R_0(1 + \\alpha \\cdot \\Delta T)$. Se busca el coeficiente $\\alpha$ con $R = 24\\ \\Omega$, $R_0 = 20\\ \\Omega$ y $\\Delta T = 40\\ ^\\circ\\text{C}$. Primero se divide ambos lados entre $R_0$: $\\frac{R}{R_0} = 1 + \\alpha \\cdot \\Delta T$. Se resta 1 a ambos lados: $\\frac{R - R_0}{R_0} = \\alpha \\cdot \\Delta T$. Finalmente se divide entre $\\Delta T$: $\\alpha = \\frac{R - R_0}{R_0 \\cdot \\Delta T}$. Sustituyendo, $\\alpha = \\frac{24 - 20}{20 \\cdot 40} = \\frac{4}{800} = 0{,}005\\ ^\\circ\\text{C}^{-1}$. Ese es el coeficiente de temperatura del material."
+        },
+        {
+          "texto": "Despeje de $\\Delta T$: $\\Delta T = \\frac{R - R_0}{R_0 \\cdot \\alpha}$.",
+          "explicacion": "Se parte de $R = R_0(1 + \\alpha \\cdot \\Delta T)$. Se quiere hallar la variación de temperatura $\\Delta T$ para $R = 18\\ \\Omega$, $R_0 = 15\\ \\Omega$ y $\\alpha = 0{,}004\\ ^\\circ\\text{C}^{-1}$. Se dividen ambos lados entre $R_0$, se resta 1 y luego se divide entre $\\alpha$, logrando $\\Delta T = \\frac{R - R_0}{R_0 \\cdot \\alpha}$. Al sustituir, $\\Delta T = \\frac{18 - 15}{15 \\cdot 0{,}004} = \\frac{3}{0{,}06} = 50\\ ^\\circ\\text{C}$. La temperatura tuvo que variar 50 grados para alcanzar los 18 ohmios."
+        },
+        {
+          "texto": "El «coeficiente de temperatura» $\\alpha$ depende del material.",
+          "explicacion": "Cada material presenta una sensibilidad distinta frente a los cambios térmicos. Este coeficiente cuantifica cuánto se modifica la resistividad ante cada grado de variación de temperatura."
+        },
+        {
+          "texto": "En el carbono la resistividad disminuye al calentarse.",
+          "explicacion": "No todos los materiales aumentan su oposición al flujo cuando se eleva su temperatura. El carbono muestra el comportamiento contrario, reduciendo su resistividad a medida que se calienta."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico observa dos trozos de cobre idénticos: en el primero los electrones vibran y chocan al azar sin avanzar en ninguna dirección neta; en el segundo todos derivan ordenadamente hacia un mismo extremo. A partir de estas observaciones, se concluye que",
+      "opts": [
+        "solo el segundo presenta corriente eléctrica",
+        "ambos presentan corriente eléctrica igual",
+        "solo el primero tiene cargas libres",
+        "el movimiento caótico genera corriente continua",
+        "ninguno permite transportar carga eléctrica"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia clave es el desplazamiento ordenado frente al movimiento caótico. La corriente eléctrica exige un flujo colectivo y ordenado de cargas en una misma dirección, lo que solo ocurre en el segundo trozo. Los electrones libres existen en ambos y el movimiento al azar no produce transferencia neta de carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al conectar un foco a un cable cerrado sin pila ni batería, no se observa corriente sostenida. Cuando se añade una pila entre sus extremos, el foco enciende de inmediato. La causa directa de que comience el flujo es que el generador",
+      "opts": [
+        "aumenta la resistencia del conductor",
+        "crea una diferencia de potencial",
+        "elimina los electrones libres del metal",
+        "convierte corriente continua en alterna",
+        "reduce el área del filamento"
+      ],
+      "correct": 1,
+      "explicacion": "La evidencia muestra que el cable cerrado no basta sin una pila. Un generador es indispensable porque crea la diferencia de potencial que impulsa y ordena el movimiento de las cargas. Las otras opciones no originan el flujo: aumentar la resistencia dificulta el paso y eliminar electrones lo impediría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento se analiza la conducción eléctrica dentro de un cable doméstico de cobre sometido a tensión. Respecto a los portadores que se desplazan a lo largo del metal, señale la afirmación correcta.",
+      "opts": [
+        "Solo circulan protones desde el núcleo",
+        "Los iones negativos avanzan por el cable",
+        "Los electrones libres transportan la corriente",
+        "Los huecos sustituyen completamente a electrones",
+        "Los átomos enteros se trasladan ordenadamente"
+      ],
+      "correct": 2,
+      "explicacion": "En los conductores metálicos como el cobre, los portadores de carga móviles son los electrones libres. Los núcleos y átomos permanecen en sus posiciones, mientras que los iones y huecos corresponden a otros medios conductores distintos de los metales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar distintos medios capaces de conducir electricidad fuera de los metales sólidos, un estudiante revisa los siguientes enunciados:\\nI. En ciertos medios conducen iones.\\nII. En otros medios pueden conducir huecos.\\nIII. Únicamente los electrones libres transportan carga en todo medio.\\nSeñale cuáles son correctos.",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La teoría indica que en metales circulan electrones libres, pero en otros medios los encargados de transportar carga pueden ser iones o huecos. Por eso I y II son correctos. El enunciado III falla porque restringe la conducción exclusivamente a electrones libres."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería alimenta un circuito cerrado externo y un sensor logra rastrear el movimiento efectivo de los electrones libres por el cable. De acuerdo con esta evidencia, el sentido real de la corriente eléctrica ocurre",
+      "opts": [
+        "del polo positivo al negativo",
+        "alternando en cada instante fijo",
+        "perpendicular al eje del conductor",
+        "sin dirección definida en el cable",
+        "del polo negativo al positivo"
+      ],
+      "correct": 4,
+      "explicacion": "El sentido real describe la trayectoria efectiva de los electrones libres en el conductor externo: salen del polo negativo y llegan al polo positivo del generador. La opción opuesta corresponde al sentido convencional, no al movimiento real de los electrones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar un diagrama de circuito se marca la corriente eléctrica saliendo del borne positivo de la fuente hacia el borne negativo. Esta representación corresponde al",
+      "opts": [
+        "sentido convencional de la corriente",
+        "sentido real de los electrones",
+        "efecto térmico en el carbono",
+        "comportamiento de un material óhmico",
+        "flujo periódico de corriente alterna"
+      ],
+      "correct": 0,
+      "explicacion": "El sentido convencional se adopta por convención en sentido opuesto al desplazamiento real de los electrones, es decir, del polo positivo al negativo del generador. Las demás alternativas aluden a fenómenos o clasificaciones distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por dos cables A y B fluye carga eléctrica: por A cruzan más culombios en cada segundo que por B. A partir de esta observación, se deduce que el cable A presenta mayor",
+      "opts": [
+        "resistencia eléctrica total",
+        "intensidad de corriente eléctrica",
+        "resistividad intrínseca del metal",
+        "diferencia de potencial nula",
+        "capacidad de aislamiento térmico"
+      ],
+      "correct": 1,
+      "explicacion": "La intensidad de corriente mide la cantidad de carga neta que atraviesa una sección transversal por unidad de tiempo. Si por A cruza más carga por segundo, su intensidad es necesariamente mayor. No implica mayor resistencia ni resistividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una guía de estudio se discuten las propiedades formales de la intensidad de corriente eléctrica en el Sistema Internacional:\\nI. Es una magnitud fundamental.\\nII. Es una magnitud escalar.\\nIII. Requiere tratarse siempre como vector.\\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo III",
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "En el Sistema Internacional (SI), la intensidad de corriente eléctrica es una magnitud fundamental y escalar. Queda definida por su valor numérico y unidad. El enunciado III es falso porque no es vectorial; la que sí es vectorial es la densidad de corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por la sección transversal de un alambre conductor atraviesa una carga neta constante de 30 C en un intervalo de 6 s. La intensidad de corriente media en el conductor es",
+      "opts": [
+        "180 A",
+        "24 A",
+        "6 A",
+        "5 A",
+        "0,2 A"
+      ],
+      "correct": 3,
+      "explicacion": "Se aplica $I = \\frac{\\Delta Q}{\\Delta t}$, donde $\\Delta Q = 30\\text{ C}$ y $\\Delta t = 6\\text{ s}$. Sustituyendo: $I = \\frac{30\\text{ C}}{6\\text{ s}} = 5\\text{ A}$. Esto indica que cruzan 5 culombios cada segundo. Los distractores provienen de multiplicar ($180$), restar ($24$) o invertir la fracción ($0{,}2$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito mantiene una intensidad de corriente constante de 4 A a través de un conductor durante 7 s. La carga eléctrica neta que atraviesa su sección en ese tiempo es",
+      "opts": [
+        "1,75 C",
+        "11 C",
+        "24 C",
+        "35 C",
+        "28 C"
+      ],
+      "correct": 4,
+      "explicacion": "De $I = \\frac{\\Delta Q}{\\Delta t}$ se despeja $\\Delta Q = I \\cdot \\Delta t$ multiplicando ambos lados por $\\Delta t$. Con $I = 4\\text{ A}$ y $\\Delta t = 7\\text{ s}$, se obtiene $\\Delta Q = 4\\text{ A} \\cdot 7\\text{ s} = 28\\text{ C}$. Los distractores surgen de dividir ($1{,}75$), sumar ($11$) o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si por un conductor circula una corriente constante de 6 A, el tiempo necesario para que atraviese su sección transversal una carga neta de 42 C es",
+      "opts": [
+        "7 s",
+        "6 s",
+        "36 s",
+        "252 s",
+        "0,14 s"
+      ],
+      "correct": 0,
+      "explicacion": "De $I = \\frac{\\Delta Q}{\\Delta t}$ se despeja $\\Delta t = \\frac{\\Delta Q}{I}$. Sustituyendo $\\Delta Q = 42\\text{ C}$ e $I = 6\\text{ A}$: $\\Delta t = \\frac{42\\text{ C}}{6\\text{ A}} = 7\\text{ s}$. Multiplicar ($252$) o invertir la razón ($0{,}14$) da distractores incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de laboratorio, la corriente de un dispositivo cambia continuamente con el tiempo en lugar de permanecer constante. Para hallar la rapidez exacta con que cruza la carga en un instante preciso conviene emplear",
+      "opts": [
+        "la ley de Pouillet",
+        "la intensidad instantánea $I = \\frac{dQ}{dt}$",
+        "la conductividad eléctrica inversa",
+        "el cociente $\\frac{\\Delta Q}{\\Delta t}$ fijo",
+        "el producto $I \\cdot R$ térmico"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando la intensidad varía en el tiempo, el valor exacto en un instante concreto se expresa mediante la intensidad instantánea $I = \\frac{dQ}{dt}$. Las otras opciones no describen la variación instantánea de la carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un medidor registra que exactamente un culombio de carga eléctrica atraviesa la sección de un conductor en cada segundo. Esta lectura equivale en el Sistema Internacional a",
+      "opts": [
+        "un ohmio",
+        "un voltio",
+        "un amperio",
+        "un siemens",
+        "un culombio cuadrado"
+      ],
+      "correct": 2,
+      "explicacion": "El amperio (A) es la unidad de intensidad de corriente en el Sistema Internacional (SI) y equivale exactamente a un culombio por segundo ($1\\text{ A} = 1\\text{ C/s}$). Ohmio, voltio y siemens miden resistencia, voltaje y conductividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que un amperio equivale al paso de $6{,}25 \\times 10^{18}$ electrones por segundo, si por un cable circula una corriente estable de 2 A, la cantidad de electrones que cruza su sección cada segundo es",
+      "opts": [
+        "$3{,}125 \\times 10^{18}$ electrones",
+        "$6{,}25 \\times 10^{18}$ electrones",
+        "$1{,}25 \\times 10^{18}$ electrones",
+        "$1{,}25 \\times 10^{19}$ electrones",
+        "$6{,}25 \\times 10^{19}$ electrones"
+      ],
+      "correct": 3,
+      "explicacion": "Si $1\\text{ A}$ corresponde a $6{,}25 \\times 10^{18}$ electrones/s, entonces $2\\text{ A}$ equivalen a $2 \\times 6{,}25 \\times 10^{18} = 12{,}5 \\times 10^{18} = 1{,}25 \\times 10^{19}$ electrones cada segundo. Los distractores confunden el exponente o dividen en vez de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor electrónico consume una corriente muy baja indicada como 450 mA en su etiqueta técnica. Expresada en la unidad base amperio del Sistema Internacional, esa lectura equivale a",
+      "opts": [
+        "4,5 A",
+        "45 A",
+        "0,045 A",
+        "0,00045 A",
+        "0,45 A"
+      ],
+      "correct": 4,
+      "explicacion": "Un miliamperio equivale a $10^{-3}\\text{ A}$. Por lo tanto, $450\\text{ mA} = 450 \\times 10^{-3}\\text{ A} = 0{,}45\\text{ A}$. Los otros valores corresponden a errores en el factor de potencia de diez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una señal biológica produce una corriente registrada como 3000 $\\mu$A en un instrumento. Al convertir dicha intensidad a amperios en el Sistema Internacional se obtiene",
+      "opts": [
+        "$3 \\times 10^{-3}$ A",
+        "$3 \\times 10^{-6}$ A",
+        "$3 \\times 10^{-9}$ A",
+        "$0{,}3$ A",
+        "$30$ A"
+      ],
+      "correct": 0,
+      "explicacion": "Un microamperio equivale a $10^{-6}\\text{ A}$. Así, $3000\\ \\mu\\text{A} = 3000 \\times 10^{-6}\\text{ A} = 3 \\times 10^{-3}\\text{ A}$. Los distractores confunden el prefijo micro con mili o nano, o desplazan mal la coma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un detector extremadamente sensible registra una corriente de 500 nA. Al expresar esta lectura en amperios se obtiene",
+      "opts": [
+        "$5 \\times 10^{-9}$ A",
+        "$5 \\times 10^{-7}$ A",
+        "$5 \\times 10^{-6}$ A",
+        "$5 \\times 10^{-4}$ A",
+        "$5 \\times 10^{-11}$ A"
+      ],
+      "correct": 1,
+      "explicacion": "Un nanoamperio equivale a $10^{-9}\\text{ A}$. Multiplicando: $500\\text{ nA} = 500 \\times 10^{-9}\\text{ A} = 5 \\times 10^{-7}\\text{ A}$. Desplazar mal el exponente produce los distractores incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre metálico posee $n = 5 \\times 10^{28}\\text{ m}^{-3}$ electrones libres de carga $|q| = 1{,}6 \\times 10^{-19}\\text{ C}$, área $A = 2 \\times 10^{-6}\\text{ m}^2$ y velocidad de deriva $v = 1 \\times 10^{-3}\\text{ m/s}$. La intensidad de corriente que circula es",
+      "opts": [
+        "1,6 A",
+        "8 A",
+        "16 A",
+        "32 A",
+        "160 A"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $I = n \\cdot |q| \\cdot A \\cdot v$. Sustituyendo: $I = (5 \\times 10^{28})(1{,}6 \\times 10^{-19})(2 \\times 10^{-6})(1 \\times 10^{-3}) = 16\\text{ A}$. Las potencias de diez se suman: $28 - 19 - 6 - 3 = 0$, quedando $5 \\cdot 1{,}6 \\cdot 2 \\cdot 1 = 16\\text{ A}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un cable de área $2 \\times 10^{-6}\\text{ m}^2$ y $n = 4 \\times 10^{28}\\text{ m}^{-3}$ portadores ($|q| = 1{,}6 \\times 10^{-19}\\text{ C}$) circula una corriente de 6,4 A. La velocidad de deriva de los portadores es",
+      "opts": [
+        "$2 \\times 10^{-3}$ m/s",
+        "$5 \\times 10^{-3}$ m/s",
+        "$1 \\times 10^{-4}$ m/s",
+        "$5 \\times 10^{-4}$ m/s",
+        "$2{,}5 \\times 10^{-4}$ m/s"
+      ],
+      "correct": 3,
+      "explicacion": "Se despeja $v = \\frac{I}{n \\cdot |q| \\cdot A}$. El denominador es $(4 \\times 10^{28})(1{,}6 \\times 10^{-19})(2 \\times 10^{-6}) = 12\\,800$. Entonces $v = \\frac{6{,}4}{12\\,800} = 5 \\times 10^{-4}\\text{ m/s}$. Los distractores surgen de errores de exponente o de división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor de área $2 \\times 10^{-6}\\text{ m}^2$ transporta 12,8 A con electrones de $|q| = 1{,}6 \\times 10^{-19}\\text{ C}$ y velocidad de deriva $1 \\times 10^{-3}\\text{ m/s}$. La concentración de portadores $n$ es",
+      "opts": [
+        "$2 \\times 10^{28}$ m⁻³",
+        "$8 \\times 10^{28}$ m⁻³",
+        "$4 \\times 10^{27}$ m⁻³",
+        "$4 \\times 10^{29}$ m⁻³",
+        "$4 \\times 10^{28}$ m⁻³"
+      ],
+      "correct": 4,
+      "explicacion": "Se despeja $n = \\frac{I}{|q| \\cdot A \\cdot v}$. El denominador vale $(1{,}6 \\times 10^{-19})(2 \\times 10^{-6})(1 \\times 10^{-3}) = 3{,}2 \\times 10^{-28}$. Luego $n = \\frac{12{,}8}{3{,}2 \\times 10^{-28}} = 4 \\times 10^{28}\\text{ m}^{-3}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un metal tiene $n = 6 \\times 10^{28}\\text{ m}^{-3}$ portadores ($|q| = 1{,}6 \\times 10^{-19}\\text{ C}$) que derivan a $1 \\times 10^{-3}\\text{ m/s}$ y transportan 9,6 A, el área transversal del cable debe ser",
+      "opts": [
+        "$1 \\times 10^{-6}$ m²",
+        "$2 \\times 10^{-6}$ m²",
+        "$1 \\times 10^{-5}$ m²",
+        "$0{,}5 \\times 10^{-6}$ m²",
+        "$1{,}5 \\times 10^{-6}$ m²"
+      ],
+      "correct": 0,
+      "explicacion": "Se despeja $A = \\frac{I}{n \\cdot |q| \\cdot v}$. El denominador resulta $(6 \\times 10^{28})(1{,}6 \\times 10^{-19})(1 \\times 10^{-3}) = 9{,}6 \\times 10^{6}$. Por lo tanto, $A = \\frac{9{,}6}{9{,}6 \\times 10^{6}} = 1 \\times 10^{-6}\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cables metálicos del mismo material conducen corriente con igual velocidad de deriva e idéntica área transversal, pero el cable X duplica el valor de la variable $n$ respecto al cable Y. Esto significa que el cable X tiene el doble de",
+      "opts": [
+        "resistencia total medida",
+        "portadores por unidad de volumen",
+        "longitud del conductor",
+        "diferencia de potencial",
+        "temperatura de operación"
+      ],
+      "correct": 1,
+      "explicacion": "En la expresión microscópica $I = n \\cdot |q| \\cdot A \\cdot v$, la variable $n$ representa la cantidad de portadores de carga por unidad de volumen. Duplicar $n$ implica duplicar la concentración de cargas móviles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante piensa que cuando enciende un interruptor los electrones libres del cable metálico avanzan a miles de metros por segundo. Al contrastar su idea con el comportamiento físico real, la velocidad de deriva en metales ronda",
+      "opts": [
+        "$1\\text{ km/s}$",
+        "$100\\text{ m/s}$",
+        "$1\\text{ mm/s}$",
+        "$10\\text{ m/s}$",
+        "$0\\text{ mm/s}$"
+      ],
+      "correct": 2,
+      "explicacion": "En conductores metálicos la velocidad de deriva promedio de los electrones libres es muy pequeña, cercana a $1\\text{ mm/s}$. No se desplazan a grandes velocidades macroscópicas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico necesita conocer cuántos amperios circulan por un tramo de un circuito eléctrico en funcionamiento. El instrumento que debe emplear específicamente para esta medición es el",
+      "opts": [
+        "termómetro de bulbo",
+        "barómetro de tubo",
+        "generador químico",
+        "amperímetro",
+        "conductor óhmico"
+      ],
+      "correct": 3,
+      "explicacion": "El amperímetro es el instrumento diseñado para medir la intensidad de corriente eléctrica en amperios. Los demás instrumentos o elementos mencionados cumplen funciones diferentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista examina dos señales eléctricas registradas en el tiempo y necesita clasificarlas en los tipos principales de corriente. El criterio físico que permite distinguirlas es",
+      "opts": [
+        "el color del aislante usado",
+        "la masa del generador externo",
+        "la temperatura ambiente fija",
+        "la longitud total del cable",
+        "si cambia o no de sentido"
+      ],
+      "correct": 4,
+      "explicacion": "La clasificación entre corriente continua y alterna se basa en si el sentido del flujo eléctrico y la polaridad se mantienen constantes o cambian periódicamente en el tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar las fuentes de alimentación de varios dispositivos:\\nI. Una pila entrega corriente continua (DC).\\nII. Un panel solar entrega polaridad fija.\\nIII. La corriente continua invierte sentido periódicamente.\\nSeñale cuáles enunciados son correctos.",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "La corriente continua (DC) mantiene sentido constante y polaridad fija, como en pilas, baterías y paneles solares. Por eso I y II son correctos. El enunciado III describe la corriente alterna, no la continua."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La energía eléctrica que llega a los hogares a través de la red eléctrica doméstica cambia de sentido y de polaridad de manera periódica. Este comportamiento corresponde a la",
+      "opts": [
+        "corriente continua (DC)",
+        "corriente alterna (AC)",
+        "intensidad instantánea nula",
+        "resistividad constante",
+        "velocidad de deriva fija"
+      ],
+      "correct": 1,
+      "explicacion": "La corriente alterna (AC) se caracteriza por invertir periódicamente tanto su sentido de flujo como su polaridad, siendo la empleada en la red eléctrica doméstica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una misma intensidad de corriente circula por un cable grueso conectado a uno más delgado. Al pasar al tramo más delgado disminuye el área transversal, por lo que necesariamente aumenta la",
+      "opts": [
+        "carga total del generador",
+        "cantidad de amperios totales",
+        "densidad de corriente",
+        "polaridad de la fuente",
+        "temperatura de referencia"
+      ],
+      "correct": 2,
+      "explicacion": "La densidad de corriente se obtiene dividiendo la intensidad entre el área transversal. Si la corriente permanece igual y el área se reduce, la concentración del flujo (densidad de corriente) aumenta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al contrastar la intensidad de corriente $I$ con la densidad de corriente $J$, un alumno formula los siguientes enunciados:\\nI. $J$ es una magnitud vectorial.\\nII. $J$ se orienta en sentido de cargas positivas.\\nIII. $J$ carece de dirección y sentido.\\nIndique cuáles son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "A diferencia de la intensidad escalar, la densidad de corriente es una magnitud vectorial orientada en el sentido de movimiento de las cargas positivas. Por ello I y II son verdaderos y III es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor cilíndrico de área transversal $3 \\times 10^{-6}\\text{ m}^2$ transporta una corriente estable de 18 A. La magnitud de la densidad de corriente es",
+      "opts": [
+        "$5{,}4 \\times 10^{6}$ A/m²",
+        "$1{,}5 \\times 10^{6}$ A/m²",
+        "$6 \\times 10^{5}$ A/m²",
+        "$6 \\times 10^{7}$ A/m²",
+        "$6 \\times 10^{6}$ A/m²"
+      ],
+      "correct": 4,
+      "explicacion": "Se aplica $J = \\frac{I}{A}$ con $I = 18\\text{ A}$ y $A = 3 \\times 10^{-6}\\text{ m}^2$. Sustituyendo: $J = \\frac{18}{3 \\times 10^{-6}} = 6 \\times 10^{6}\\text{ A/m}^2$. Los distractores provienen de multiplicar o errar en el exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una barra conductora de área transversal $4 \\times 10^{-6}\\text{ m}^2$ se mide una densidad de corriente de $2{,}5 \\times 10^{6}\\text{ A/m}^2$. La intensidad total que atraviesa la barra es",
+      "opts": [
+        "10 A",
+        "0,625 A",
+        "1,6 A",
+        "100 A",
+        "25 A"
+      ],
+      "correct": 0,
+      "explicacion": "Se despeja $I = J \\cdot A$ multiplicando ambos lados por $A$. Sustituyendo: $I = (2{,}5 \\times 10^{6})(4 \\times 10^{-6}) = 10\\text{ A}$. Los distractores surgen de dividir en lugar de multiplicar o alterar la potencia de diez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un cable debe soportar una densidad de corriente de $4 \\times 10^{6}\\text{ A/m}^2$ al transportar 12 A, el área transversal mínima requerida es",
+      "opts": [
+        "$4{,}8 \\times 10^{-6}$ m²",
+        "$3 \\times 10^{-6}$ m²",
+        "$3 \\times 10^{-5}$ m²",
+        "$0{,}33 \\times 10^{-6}$ m²",
+        "$8 \\times 10^{-6}$ m²"
+      ],
+      "correct": 1,
+      "explicacion": "Se despeja $A = \\frac{I}{J}$. Reemplazando $I = 12\\text{ A}$ y $J = 4 \\times 10^{6}\\text{ A/m}^2$: $A = \\frac{12}{4 \\times 10^{6}} = 3 \\times 10^{-6}\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al verificar el análisis dimensional de la densidad de corriente en un informe de laboratorio, la unidad correcta en el Sistema Internacional es",
+      "opts": [
+        "A·m²",
+        "V/m",
+        "A/m²",
+        "Ω·m",
+        "C/s"
+      ],
+      "correct": 2,
+      "explicacion": "La densidad de corriente resulta de dividir intensidad (A) entre área transversal (m²), por lo que su unidad en el Sistema Internacional es $\\text{A/m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor conectado a una fuente mantiene fija su resistencia. Si el técnico duplica el voltaje aplicado entre sus extremos, según la Ley de Ohm la corriente",
+      "opts": [
+        "se reduce a la mitad",
+        "permanece siempre nula",
+        "se multiplica por cuatro",
+        "se duplica proporcionalmente",
+        "cambia a corriente alterna"
+      ],
+      "correct": 3,
+      "explicacion": "La Ley de Ohm relaciona voltaje, corriente y resistencia de modo que, a resistencia constante, la corriente es directamente proporcional al voltaje aplicado. Al duplicar la tensión se duplica la corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al carácter científico de la Ley de Ohm en la física, señale cuáles de los siguientes enunciados son correctos:\\nI. Es una ley empírica.\\nII. Se aplica únicamente a ciertos materiales conductores.\\nIII. Es una ley fundamental universal.\\n",
+      "opts": [
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "La Ley de Ohm es una relación empírica obtenida experimentalmente y solo se cumple en ciertos materiales conductores; no constituye una ley fundamental universal. Por eso I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor de $12\\ \\Omega$ es atravesado por una intensidad de corriente de 2,5 A bajo condiciones físicas constantes. La diferencia de potencial entre sus extremos es",
+      "opts": [
+        "30 V",
+        "4,8 V",
+        "14,5 V",
+        "9,5 V",
+        "60 V"
+      ],
+      "correct": 0,
+      "explicacion": "Se aplica $V = I \\cdot R$ con $I = 2{,}5\\text{ A}$ y $R = 12\\ \\Omega$. Sustituyendo: $V = 2{,}5 \\cdot 12 = 30\\text{ V}$. Dividir o sumar magnitudes da los distractores incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre los extremos de un conductor metálico de $16\\ \\Omega$ se aplica una diferencia de potencial de 48 V. La intensidad de corriente que circula por el conductor es",
+      "opts": [
+        "0,33 A",
+        "3 A",
+        "32 A",
+        "64 A",
+        "768 A"
+      ],
+      "correct": 1,
+      "explicacion": "Se despeja $I = \\frac{V}{R}$ dividiendo ambos lados entre $R$. Sustituyendo: $I = \\frac{48\\text{ V}}{16\\ \\Omega} = 3\\text{ A}$. Multiplicar ($768$) o restar ($32$) da valores erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando se aplican 60 V a un componente metálico a temperatura constante, se mide una corriente de 4 A. La resistencia eléctrica del componente es",
+      "opts": [
+        "240 Ω",
+        "56 Ω",
+        "15 Ω",
+        "0,067 Ω",
+        "64 Ω"
+      ],
+      "correct": 2,
+      "explicacion": "Se despeja $R = \\frac{V}{I}$. Sustituyendo $V = 60\\text{ V}$ e $I = 4\\text{ A}$: $R = \\frac{60\\text{ V}}{4\\text{ A}} = 15\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un multímetro digital muestra la lectura de tensión o diferencia de potencial entre dos puntos de un circuito. La unidad correspondiente en el Sistema Internacional es el",
+      "opts": [
+        "amperio",
+        "ohmio",
+        "siemens",
+        "voltio",
+        "culombio"
+      ],
+      "correct": 3,
+      "explicacion": "La diferencia de potencial o voltaje se mide en voltios (V) dentro del Sistema Internacional (SI). Las otras unidades miden corriente, resistencia, conductividad y carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor deja pasar exactamente 1 A cuando se le aplica 1 V entre sus bornes. De acuerdo con esta relación, la resistencia de un ohmio equivale a",
+      "opts": [
+        "un voltio por metro",
+        "un amperio por voltio",
+        "un culombio por segundo",
+        "un ohmio por metro",
+        "un voltio por amperio"
+      ],
+      "correct": 4,
+      "explicacion": "De la Ley de Ohm $R = \\frac{V}{I}$ se obtiene $1\\ \\Omega = 1\\text{ V/A}$, es decir, un voltio por amperio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre metálico se calienta fuertemente durante un ensayo al aumentar la corriente. La razón por la que deja de cumplirse la proporcionalidad exacta de la Ley de Ohm es que esta exige",
+      "opts": [
+        "temperatura y condiciones constantes",
+        "voltaje nulo en los extremos",
+        "ausencia total de resistencia",
+        "corriente alterna de alta frecuencia",
+        "un área transversal infinita"
+      ],
+      "correct": 0,
+      "explicacion": "La validez de la Ley de Ohm macroscópica exige temperatura y condiciones físicas constantes en el conductor. Si la temperatura cambia notablemente, la resistencia varía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al recorrer un resistor desde el terminal A hacia el terminal B siguiendo el sentido convencional de la corriente, se comparan los potenciales eléctricos $V_A$ y $V_B$. Se cumple que",
+      "opts": [
+        "$V_A$ es menor que $V_B$",
+        "$V_A$ es mayor que $V_B$",
+        "$V_A$ y $V_B$ son siempre iguales",
+        "ambos potenciales valen cero",
+        "el potencial aumenta en B"
+      ],
+      "correct": 1,
+      "explicacion": "En un resistor el potencial eléctrico disminuye al avanzar en el sentido convencional de la corriente. Por eso el terminal de entrada A presenta mayor potencial que el de salida B."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un material conductor tiene conductividad $\\sigma = 4 \\times 10^{7}\\text{ S/m}$ y en su interior existe un campo eléctrico $E = 0{,}05\\text{ V/m}$. La densidad de corriente local es",
+      "opts": [
+        "$8 \\times 10^{8}$ A/m²",
+        "$2 \\times 10^{5}$ A/m²",
+        "$2 \\times 10^{6}$ A/m²",
+        "$2 \\times 10^{7}$ A/m²",
+        "$5 \\times 10^{6}$ A/m²"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica la forma local $J = \\sigma \\cdot E$. Sustituyendo: $J = (4 \\times 10^{7}\\text{ S/m})(0{,}05\\text{ V/m}) = 2 \\times 10^{6}\\text{ A/m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una pieza de conductividad $\\sigma = 3 \\times 10^{7}\\text{ S/m}$ se registra una densidad de corriente $J = 1{,}5 \\times 10^{6}\\text{ A/m}^2$. La magnitud del campo eléctrico en su interior es",
+      "opts": [
+        "0,5 V/m",
+        "20 V/m",
+        "0,005 V/m",
+        "0,05 V/m",
+        "4,5 V/m"
+      ],
+      "correct": 3,
+      "explicacion": "De $J = \\sigma \\cdot E$ se despeja $E = \\frac{J}{\\sigma}$. Reemplazando: $E = \\frac{1{,}5 \\times 10^{6}}{3 \\times 10^{7}} = 0{,}05\\text{ V/m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de un conductor sometido a un campo eléctrico de $0{,}08\\text{ V/m}$ fluye una densidad de corriente de $2{,}4 \\times 10^{6}\\text{ A/m}^2$. La conductividad eléctrica del material es",
+      "opts": [
+        "$3 \\times 10^{6}$ S/m",
+        "$1{,}92 \\times 10^{5}$ S/m",
+        "$3 \\times 10^{8}$ S/m",
+        "$2{,}4 \\times 10^{7}$ S/m",
+        "$3 \\times 10^{7}$ S/m"
+      ],
+      "correct": 4,
+      "explicacion": "Se despeja $\\sigma = \\frac{J}{E}$. Sustituyendo: $\\sigma = \\frac{2{,}4 \\times 10^{6}}{0{,}08} = 3 \\times 10^{7}\\text{ S/m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dispositivo recibe distintos voltajes (5 V, 10 V y 15 V) y en cada caso la relación $\\frac{V}{I}$ arroja el mismo valor. A partir de esta evidencia, se concluye que el dispositivo es un",
+      "opts": [
+        "material óhmico",
+        "material no óhmico",
+        "aislador perfecto",
+        "generador de continua",
+        "diodo rectificador"
+      ],
+      "correct": 0,
+      "explicacion": "Un material óhmico mantiene su resistencia constante frente a cambios en el voltaje aplicado, cumpliendo la proporcionalidad lineal de la Ley de Ohm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento se traza la gráfica de voltaje ($V$) en función de la corriente ($I$) para un material óhmico y se obtiene una recta que pasa por el origen. Respecto a esta gráfica se cumple que",
+      "opts": [
+        "su pendiente indica la conductividad",
+        "su pendiente equivale a la resistencia",
+        "el área bajo ella es corriente",
+        "la curva cambia siempre de dirección",
+        "el voltaje disminuye al subir corriente"
+      ],
+      "correct": 1,
+      "explicacion": "Para un material óhmico la gráfica voltaje-corriente es una recta lineal cuya pendiente coincide exactamente con la resistencia constante $R$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante agrupa componentes que presentan comportamiento óhmico a temperatura constante:\\nI. Conductores metálicos.\\nII. Resistores.\\nIII. Diodos.\\nIndique cuáles pertenecen al grupo óhmico.",
+      "opts": [
+        "Solo I",
+        "II y III",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Los conductores metálicos y los resistores son ejemplos típicos de materiales óhmicos. Los diodos pertenecen a los materiales no óhmicos porque su respuesta no es lineal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al probar un elemento electrónico se duplica el voltaje aplicado, pero la corriente se cuadruplica en lugar de duplicarse. Esto demuestra que se trata de un",
+      "opts": [
+        "material óhmico ideal",
+        "conductor metálico puro",
+        "resistor de valor constante",
+        "material no óhmico",
+        "amperímetro calibrado"
+      ],
+      "correct": 3,
+      "explicacion": "En un material no óhmico no existe proporcionalidad lineal entre el voltaje aplicado y la corriente resultante, por lo que no puede asignarse una única resistencia constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar los pares de voltaje y corriente medidos en un componente electrónico, se obtiene una línea curva cuya inclinación varía en cada tramo. Esta gráfica indica que el componente",
+      "opts": [
+        "obedece siempre la Ley de Ohm",
+        "tiene resistencia nula total",
+        "solo admite corriente continua",
+        "mantiene resistividad constante",
+        "es de tipo no óhmico"
+      ],
+      "correct": 4,
+      "explicacion": "La gráfica voltaje-corriente de un material no óhmico es una curva no lineal porque la razón entre voltaje y corriente va cambiando en distintos puntos de operación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Identifique cuál de las siguientes situaciones presenta componentes clasificados como no óhmicos.",
+      "opts": [
+        "Diodos y focos incandescentes calientes",
+        "Resistores ideales a temperatura fija",
+        "Alambres metálicos de cobre frío",
+        "Conductores lineales con pendiente constante",
+        "Barras metálicas a temperatura constante"
+      ],
+      "correct": 0,
+      "explicacion": "Tanto los diodos como los focos incandescentes calientes presentan comportamiento no óhmico porque su oposición al paso de corriente varía con las condiciones de operación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre dos tramos conectados a la misma tensión de 12 V, el tramo P deja pasar menos amperios que el tramo Q. Esta observación permite inferir que el tramo P posee mayor",
+      "opts": [
+        "conductividad eléctrica",
+        "resistencia eléctrica",
+        "densidad de carga libre",
+        "corriente convencional",
+        "velocidad de deriva"
+      ],
+      "correct": 1,
+      "explicacion": "La resistencia eléctrica representa la oposición de un material al paso de corriente. Ante un mismo voltaje, menor corriente indica mayor oposición o resistencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor tiene resistividad $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, longitud $L = 25\\text{ m}$ y área transversal $A = 5 \\times 10^{-6}\\text{ m}^2$. Su resistencia eléctrica según la Ley de Pouillet es",
+      "opts": [
+        "0,01 Ω",
+        "1 Ω",
+        "0,1 Ω",
+        "10 Ω",
+        "0,25 Ω"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $R = \\frac{\\rho \\cdot L}{A}$. Sustituyendo: $R = \\frac{(2 \\times 10^{-8})(25)}{5 \\times 10^{-6}} = \\frac{5 \\times 10^{-7}}{5 \\times 10^{-6}} = 0{,}1\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre de 50 m de longitud y área $4 \\times 10^{-6}\\text{ m}^2$ presenta una resistencia de $0{,}25\\ \\Omega$. La resistividad eléctrica del material que lo compone es",
+      "opts": [
+        "$2 \\times 10^{-7}$ Ω·m",
+        "$5 \\times 10^{-8}$ Ω·m",
+        "$4 \\times 10^{-8}$ Ω·m",
+        "$2 \\times 10^{-8}$ Ω·m",
+        "$1 \\times 10^{-8}$ Ω·m"
+      ],
+      "correct": 3,
+      "explicacion": "Se despeja $\\rho = \\frac{R \\cdot A}{L}$. Sustituyendo: $\\rho = \\frac{(0{,}25)(4 \\times 10^{-6})}{50} = \\frac{1 \\times 10^{-6}}{50} = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se dispone de un hilo con resistividad $2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ y área $3 \\times 10^{-6}\\text{ m}^2$. Para obtener una resistencia de $0{,}2\\ \\Omega$, la longitud necesaria del hilo es",
+      "opts": [
+        "3 m",
+        "15 m",
+        "60 m",
+        "12 m",
+        "30 m"
+      ],
+      "correct": 4,
+      "explicacion": "Se despeja $L = \\frac{R \\cdot A}{\\rho}$. Sustituyendo: $L = \\frac{(0{,}2)(3 \\times 10^{-6})}{2 \\times 10^{-8}} = \\frac{6 \\times 10^{-7}}{2 \\times 10^{-8}} = 30\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cable de 25 m hecho de material con resistividad $1{,}6 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ debe tener una resistencia de $0{,}2\\ \\Omega$. El área de su sección transversal es",
+      "opts": [
+        "$2 \\times 10^{-6}$ m²",
+        "$4 \\times 10^{-6}$ m²",
+        "$2 \\times 10^{-5}$ m²",
+        "$8 \\times 10^{-6}$ m²",
+        "$1 \\times 10^{-6}$ m²"
+      ],
+      "correct": 0,
+      "explicacion": "Se despeja $A = \\frac{\\rho \\cdot L}{R}$. Sustituyendo: $A = \\frac{(1{,}6 \\times 10^{-8})(25)}{0{,}2} = \\frac{4 \\times 10^{-7}}{0{,}2} = 2 \\times 10^{-6}\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De una misma bobina de alambre se cortan un trozo corto y otro muy largo, ambos de diferente grosor. Respecto a la resistividad eléctrica $\\rho$ de ambos trozos, se afirma que",
+      "opts": [
+        "es mayor en el trozo largo",
+        "es igual en ambos trozos",
+        "es mayor en el trozo delgado",
+        "se anula en el trozo corto",
+        "depende del área transversal"
+      ],
+      "correct": 1,
+      "explicacion": "La resistividad eléctrica es una propiedad intrínseca que depende únicamente de la naturaleza del material, no de la longitud ni del grosor del cable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reportar el valor de la resistividad eléctrica de un conductor en el Sistema Internacional, la unidad correcta que acompaña al número es",
+      "opts": [
+        "ohmio",
+        "siemens por metro",
+        "ohmio por metro",
+        "voltio por amperio",
+        "amperio por metro cuadrado"
+      ],
+      "correct": 2,
+      "explicacion": "La resistividad se expresa en ohmios por metro ($\\Omega\\cdot\\text{m}$) en el Sistema Internacional (SI), de modo que resulta coherente con la Ley de Pouillet."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comparan dos materiales A y B: el material A posee menor resistividad eléctrica que el material B. De acuerdo con la relación entre ambas propiedades, el material A tiene mayor",
+      "opts": [
+        "oposición al paso de corriente",
+        "longitud del conductor",
+        "resistencia por metro fijo",
+        "conductividad eléctrica",
+        "coeficiente de aislamiento"
+      ],
+      "correct": 3,
+      "explicacion": "La conductividad eléctrica es la inversa de la resistividad. Si un material presenta menor resistividad, necesariamente posee mayor conductividad eléctrica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor posee una resistividad eléctrica de $4 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. Su conductividad eléctrica $\\sigma$ es",
+      "opts": [
+        "$4 \\times 10^{8}$ S/m",
+        "$2{,}5 \\times 10^{6}$ S/m",
+        "$2{,}5 \\times 10^{8}$ S/m",
+        "$4 \\times 10^{7}$ S/m",
+        "$2{,}5 \\times 10^{7}$ S/m"
+      ],
+      "correct": 4,
+      "explicacion": "Se aplica $\\sigma = \\frac{1}{\\rho}$. Sustituyendo: $\\sigma = \\frac{1}{4 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}} = 2{,}5 \\times 10^{7}\\text{ S/m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una aleación metálica tiene una conductividad eléctrica de $5 \\times 10^{7}\\text{ S/m}$. La resistividad eléctrica de dicha aleación es",
+      "opts": [
+        "$2 \\times 10^{-8}$ Ω·m",
+        "$5 \\times 10^{-8}$ Ω·m",
+        "$2 \\times 10^{-7}$ Ω·m",
+        "$2 \\times 10^{-9}$ Ω·m",
+        "$5 \\times 10^{-7}$ Ω·m"
+      ],
+      "correct": 0,
+      "explicacion": "Se despeja $\\rho = \\frac{1}{\\sigma}$. Sustituyendo: $\\rho = \\frac{1}{5 \\times 10^{7}\\text{ S/m}} = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de propiedades eléctricas se indica el valor de la conductividad $\\sigma$ de un metal. La unidad del Sistema Internacional correspondiente es",
+      "opts": [
+        "ohmio por metro",
+        "siemens por metro",
+        "amperio por metro",
+        "voltio por segundo",
+        "ohmio por segundo"
+      ],
+      "correct": 1,
+      "explicacion": "La conductividad eléctrica se mide en siemens por metro (S/m), equivalente a $(\\Omega\\cdot\\text{m})^{-1}$, reflejando su carácter inverso a la resistividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor cuya resistencia inicial es $R_0 = 20\\ \\Omega$ y cuyo coeficiente térmico es $\\alpha = 0{,}005\\ ^\\circ\\text{C}^{-1}$ experimenta un aumento de temperatura $\\Delta T = 40\\ ^\\circ\\text{C}$. Su nueva resistencia es",
+      "opts": [
+        "20,4 Ω",
+        "22 Ω",
+        "24 Ω",
+        "28 Ω",
+        "40 Ω"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $R = R_0(1 + \\alpha \\cdot \\Delta T)$. Primero $0{,}005 \\cdot 40 = 0{,}2$; luego $1 + 0{,}2 = 1{,}2$; finalmente $R = 20 \\cdot 1{,}2 = 24\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras calentarse $\\Delta T = 60\\ ^\\circ\\text{C}$, un resistor de coeficiente $\\alpha = 0{,}005\\ ^\\circ\\text{C}^{-1}$ alcanza una resistencia final de $26\\ \\Omega$. Su resistencia inicial $R_0$ era",
+      "opts": [
+        "18 Ω",
+        "22 Ω",
+        "25 Ω",
+        "20 Ω",
+        "16 Ω"
+      ],
+      "correct": 3,
+      "explicacion": "Se despeja $R_0 = \\frac{R}{1 + \\alpha \\cdot \\Delta T}$. Calculando el denominador: $1 + (0{,}005)(60) = 1{,}3$. Luego $R_0 = \\frac{26\\ \\Omega}{1{,}3} = 20\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un hilo pasa de $R_0 = 15\\ \\Omega$ a $R = 18\\ \\Omega$ cuando su temperatura varía en $\\Delta T = 50\\ ^\\circ\\text{C}$. El coeficiente de temperatura $\\alpha$ del material es",
+      "opts": [
+        "0,002 °C⁻¹",
+        "0,005 °C⁻¹",
+        "0,04 °C⁻¹",
+        "0,008 °C⁻¹",
+        "0,004 °C⁻¹"
+      ],
+      "correct": 4,
+      "explicacion": "Se despeja $\\alpha = \\frac{R - R_0}{R_0 \\cdot \\Delta T}$. Sustituyendo: $\\alpha = \\frac{18 - 15}{15 \\cdot 50} = \\frac{3}{750} = 0{,}004\\ ^\\circ\\text{C}^{-1}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor con $R_0 = 30\\ \\Omega$ y $\\alpha = 0{,}002\\ ^\\circ\\text{C}^{-1}$ alcanza una resistencia final de $33\\ \\Omega$ al calentarse. La variación de temperatura $\\Delta T$ fue",
+      "opts": [
+        "50 °C",
+        "30 °C",
+        "60 °C",
+        "45 °C",
+        "100 °C"
+      ],
+      "correct": 0,
+      "explicacion": "Se despeja $\\Delta T = \\frac{R - R_0}{R_0 \\cdot \\alpha}$. Sustituyendo: $\\Delta T = \\frac{33 - 30}{30 \\cdot 0{,}002} = \\frac{3}{0{,}06} = 50\\ ^\\circ\\text{C}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos alambres de distintos materiales sufren exactamente el mismo aumento de temperatura $\\Delta T$, pero sus resistencias varían en proporciones diferentes. Esto ocurre porque",
+      "opts": [
+        "el voltaje inicial altera $\\Delta T$",
+        "el coeficiente $\\alpha$ depende del material",
+        "solo importa la longitud inicial",
+        "la corriente carece de efecto térmico",
+        "la resistividad no varía con calor"
+      ],
+      "correct": 1,
+      "explicacion": "El coeficiente de temperatura $\\alpha$ cuantifica cuánto se modifica la resistividad ante un cambio térmico y es característico de cada material."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al elevar progresivamente la temperatura de una barra de carbono mientras se registra su oposición al paso de corriente, respecto al comportamiento de su resistividad se espera que",
+      "opts": [
+        "aumente siempre de forma lineal",
+        "permanezca completamente constante",
+        "disminuya al incrementarse la temperatura",
+        "se vuelva infinita inmediatamente",
+        "se convierta en conductividad nula"
+      ],
+      "correct": 2,
+      "explicacion": "A diferencia de la tendencia usual en conductores metálicos, en el carbono la resistividad disminuye cuando aumenta la temperatura."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un resistor de $5\\ \\Omega$ pasa una carga neta de 24 C durante 4 s en condiciones físicas constantes. La diferencia de potencial entre los extremos del resistor es",
+      "opts": [
+        "15 V",
+        "20 V",
+        "30 V",
+        "48 V",
+        "120 V"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos la intensidad media con $I = \\frac{\\Delta Q}{\\Delta t}$: $I = \\frac{24\\text{ C}}{4\\text{ s}} = 6\\text{ A}$.\\n2. Aplicamos la Ley de Ohm $V = I \\cdot R$: $V = 6\\text{ A} \\cdot 5\\ \\Omega = 30\\text{ V}$.\\n3. Interpretación: se necesitan 30 voltios para sostener ese flujo de 24 C en 4 s a través de $5\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al conectar un conductor óhmico de $4\\ \\Omega$ a una batería de corriente continua de 12 V durante 10 s, la carga eléctrica neta que cruza su sección transversal es",
+      "opts": [
+        "12 C",
+        "24 C",
+        "30 C",
+        "48 C",
+        "120 C"
+      ],
+      "correct": 2,
+      "explicacion": "1. Calculamos la intensidad mediante $I = \\frac{V}{R}$: $I = \\frac{12\\text{ V}}{4\\ \\Omega} = 3\\text{ A}$.\\n2. Despejamos la carga de $I = \\frac{\\Delta Q}{\\Delta t}$: $\\Delta Q = I \\cdot \\Delta t$.\\n3. Sustituimos: $\\Delta Q = 3\\text{ A} \\cdot 10\\text{ s} = 30\\text{ C}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un circuito de corriente continua alimentado por una pila, los electrones libres se desplazan del polo negativo al positivo mientras un amperímetro mide 2 A.",
+      "proposiciones": [
+        {
+          "texto": "El sentido convencional apunta del polo positivo al negativo.",
+          "correct": true
+        },
+        {
+          "texto": "La intensidad medida es una magnitud vectorial del SI.",
+          "correct": false
+        },
+        {
+          "texto": "La corriente entregada por la pila mantiene polaridad fija.",
+          "correct": true
+        },
+        {
+          "texto": "La velocidad de deriva suele ser muy grande.",
+          "correct": false
+        }
+      ],
+      "explicacion": "El sentido convencional es opuesto al real (sale del polo positivo al negativo). La intensidad de corriente es escalar, no vectorial. Al ser continua, la pila conserva polaridad fija. En metales la velocidad de deriva ronda $1\\text{ mm/s}$, un valor muy pequeño."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un conductor metálico a temperatura ___1___, al graficar voltaje frente a corriente se obtiene una línea ___2___ cuya pendiente representa la ___3___.",
+      "opts": [
+        [
+          "constante",
+          "recta",
+          "resistencia"
+        ],
+        [
+          "variable",
+          "curva",
+          "conductividad"
+        ],
+        [
+          "constante",
+          "curva",
+          "resistencia"
+        ],
+        [
+          "variable",
+          "recta",
+          "resistividad"
+        ],
+        [
+          "constante",
+          "recta",
+          "densidad"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "La Ley de Ohm exige temperatura constante. Bajo esa condición un material óhmico muestra una gráfica voltaje-corriente recta cuya pendiente es la resistencia constante $R$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre metálico de 40 m, área $4 \\times 10^{-6}\\text{ m}^2$ y resistividad $2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ transporta 5 A. La caída de potencial entre sus extremos es",
+      "opts": [
+        "0,2 V",
+        "0,5 V",
+        "1 V",
+        "2 V",
+        "5 V"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos la resistencia con la Ley de Pouillet $R = \\frac{\\rho \\cdot L}{A}$: $R = \\frac{(2 \\times 10^{-8})(40)}{4 \\times 10^{-6}} = 0{,}2\\ \\Omega$.\\n2. Aplicamos la Ley de Ohm $V = I \\cdot R$: $V = 5\\text{ A} \\cdot 0{,}2\\ \\Omega = 1\\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un conductor de área $3 \\times 10^{-6}\\text{ m}^2$ y conductividad $2{,}5 \\times 10^{7}\\text{ S/m}$ circulan 15 A. La magnitud del campo eléctrico dentro del material es",
+      "opts": [
+        "0,02 V/m",
+        "0,05 V/m",
+        "0,1 V/m",
+        "0,2 V/m",
+        "0,5 V/m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Calculamos la densidad de corriente $J = \\frac{I}{A}$: $J = \\frac{15\\text{ A}}{3 \\times 10^{-6}\\text{ m}^2} = 5 \\times 10^{6}\\text{ A/m}^2$.\\n2. Despejamos el campo de $J = \\sigma \\cdot E$: $E = \\frac{J}{\\sigma} = \\frac{5 \\times 10^{6}}{2{,}5 \\times 10^{7}} = 0{,}2\\text{ V/m}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada observación física con la propiedad o comportamiento que la explica.",
+      "columnaA": [
+        "1. Un metal cambia su resistencia al calentarse.",
+        "2. Un diodo muestra gráfica voltaje-corriente curva.",
+        "3. Un cable delgado concentra más flujo por área."
+      ],
+      "columnaB": [
+        "a) Mayor densidad de corriente.",
+        "b) Dependencia térmica con coeficiente α.",
+        "c) Comportamiento no óhmico."
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "El cambio de resistencia por calor se describe con la dependencia térmica y $\\alpha$ (1b). La curva no lineal identifica a un material no óhmico como el diodo (2c). Reducir el área a igual corriente aumenta la densidad de corriente $J$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si por un conductor cruza una carga neta de 48 C en 8 s con una densidad de corriente de $2 \\times 10^{6}\\text{ A/m}^2$, el área de su sección transversal es",
+      "opts": [
+        "$1 \\times 10^{-6}$ m²",
+        "$2 \\times 10^{-6}$ m²",
+        "$3 \\times 10^{-6}$ m²",
+        "$4 \\times 10^{-6}$ m²",
+        "$6 \\times 10^{-6}$ m²"
+      ],
+      "correct": 2,
+      "explicacion": "1. Calculamos la intensidad media $I = \\frac{\\Delta Q}{\\Delta t}$: $I = \\frac{48\\text{ C}}{8\\text{ s}} = 6\\text{ A}$.\\n2. Despejamos el área de $J = \\frac{I}{A}$: $A = \\frac{I}{J} = \\frac{6\\text{ A}}{2 \\times 10^{6}\\text{ A/m}^2} = 3 \\times 10^{-6}\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor con $R_0 = 10\\ \\Omega$ y $\\alpha = 0{,}004\\ ^\\circ\\text{C}^{-1}$ se calienta $\\Delta T = 50\\ ^\\circ\\text{C}$ y se conecta a una fuente de 36 V. La corriente que circula es",
+      "opts": [
+        "2,4 A",
+        "3 A",
+        "3,6 A",
+        "4,2 A",
+        "6 A"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos la nueva resistencia $R = R_0(1 + \\alpha \\cdot \\Delta T)$: $R = 10(1 + 0{,}004 \\cdot 50) = 10(1{,}2) = 12\\ \\Omega$.\\n2. Aplicamos la Ley de Ohm $I = \\frac{V}{R}$: $I = \\frac{36\\text{ V}}{12\\ \\Omega} = 3\\text{ A}$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al duplicar la longitud de un alambre del mismo material, su resistencia ___1___, su resistividad ___2___ y su conductividad se mantiene como la ___3___ de la resistividad.",
+      "opts": [
+        [
+          "se duplica",
+          "se duplica",
+          "inversa"
+        ],
+        [
+          "se reduce",
+          "se mantiene",
+          "directa"
+        ],
+        [
+          "se duplica",
+          "se mantiene",
+          "inversa"
+        ],
+        [
+          "no cambia",
+          "se mantiene",
+          "inversa"
+        ],
+        [
+          "se duplica",
+          "disminuye",
+          "directa"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "Según la Ley de Pouillet ($R = \\frac{\\rho L}{A}$), duplicar $L$ duplica $R$. La resistividad es intrínseca del material (no cambia con la forma) y la conductividad es $\\sigma = \\frac{1}{\\rho}$, su inversa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un hilo tiene $n = 5 \\times 10^{28}\\text{ m}^{-3}$ ($|q| = 1{,}6 \\times 10^{-19}\\text{ C}$), área $2 \\times 10^{-6}\\text{ m}^2$ y velocidad de deriva $5 \\times 10^{-4}\\text{ m/s}$. Si se aplica 24 V, su resistencia es",
+      "opts": [
+        "1,5 Ω",
+        "2 Ω",
+        "3 Ω",
+        "4 Ω",
+        "6 Ω"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos la intensidad $I = n \\cdot |q| \\cdot A \\cdot v$: $I = (5 \\times 10^{28})(1{,}6 \\times 10^{-19})(2 \\times 10^{-6})(5 \\times 10^{-4}) = 8\\text{ A}$.\\n2. Despejamos la resistencia $R = \\frac{V}{I}$: $R = \\frac{24\\text{ V}}{8\\text{ A}} = 3\\ \\Omega$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Durante un ensayo se comparan dos barras, una metálica y otra de carbono, sometidas a aumento de temperatura mientras se miden $J$, $I$ y $\\rho$.",
+      "proposiciones": [
+        {
+          "texto": "En el carbono la resistividad disminuye al calentarse.",
+          "correct": true
+        },
+        {
+          "texto": "La densidad de corriente se mide en ohmios por metro.",
+          "correct": false
+        },
+        {
+          "texto": "Un ohmio equivale a un voltio dividido entre amperio.",
+          "correct": true
+        },
+        {
+          "texto": "La intensidad y la densidad son ambas magnitudes escalares.",
+          "correct": false
+        }
+      ],
+      "explicacion": "El carbono reduce su resistividad al calentarse. La unidad de $J$ es $\\text{A/m}^2$ (no $\\Omega\\cdot\\text{m}$). Por Ley de Ohm $1\\ \\Omega = 1\\text{ V/A}$. Solo $I$ es escalar; $J$ es vectorial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor de resistividad $4 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ y área $4 \\times 10^{-6}\\text{ m}^2$ recibe un campo eléctrico de $0{,}08\\text{ V/m}$. La intensidad de corriente que circula es",
+      "opts": [
+        "2 A",
+        "4 A",
+        "6 A",
+        "8 A",
+        "16 A"
+      ],
+      "correct": 3,
+      "explicacion": "1. Conductividad: $\\sigma = \\frac{1}{\\rho} = \\frac{1}{4 \\times 10^{-8}} = 2{,}5 \\times 10^{7}\\text{ S/m}$.\\n2. Densidad de corriente: $J = \\sigma \\cdot E = (2{,}5 \\times 10^{7})(0{,}08) = 2 \\times 10^{6}\\text{ A/m}^2$.\\n3. Intensidad: $I = J \\cdot A = (2 \\times 10^{6})(4 \\times 10^{-6}) = 8\\text{ A}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada par de magnitudes del Sistema Internacional con la relación matemática que las vincula.",
+      "columnaA": [
+        "1. Siemens por metro y voltios por metro.",
+        "2. Amperios y metros cuadrados.",
+        "3. Culombios y segundos."
+      ],
+      "columnaB": [
+        "a) Definen la densidad de corriente $J$.",
+        "b) Determinan la intensidad media $I$.",
+        "c) Calculan $J$ mediante la forma local."
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "Conductividad (S/m) por campo eléctrico (V/m) da densidad de corriente local $J = \\sigma E$ (1c). Intensidad (A) entre área (m²) da $J$ (2a). Carga (C) entre tiempo (s) da intensidad media $I$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un conductor circula una corriente continua de 4 A durante 5 s. Sabiendo que 1 A equivale a $6{,}25 \\times 10^{18}$ electrones por segundo, la cantidad total de electrones que cruzó la sección es",
+      "opts": [
+        "$2{,}50 \\times 10^{19}$ electrones",
+        "$3{,}13 \\times 10^{19}$ electrones",
+        "$1{,}25 \\times 10^{19}$ electrones",
+        "$1{,}25 \\times 10^{20}$ electrones",
+        "$6{,}25 \\times 10^{20}$ electrones"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por segundo cruzan $4 \\times 6{,}25 \\times 10^{18} = 2{,}5 \\times 10^{19}$ electrones.\\n2. En 5 segundos cruzan $5 \\times 2{,}5 \\times 10^{19} = 1{,}25 \\times 10^{20}$ electrones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor de área $4 \\times 10^{-6}\\text{ m}^2$, $R_0 = 20\\ \\Omega$ y $\\alpha = 0{,}005\\ ^\\circ\\text{C}^{-1}$ se calienta $50\\ ^\\circ\\text{C}$ y se conecta a 50 V. La densidad de corriente en el conductor es",
+      "opts": [
+        "$2{,}5 \\times 10^{5}$ A/m²",
+        "$5 \\times 10^{5}$ A/m²",
+        "$6{,}25 \\times 10^{5}$ A/m²",
+        "$1 \\times 10^{6}$ A/m²",
+        "$2 \\times 10^{6}$ A/m²"
+      ],
+      "correct": 1,
+      "explicacion": "1. Resistencia final: $R = 20(1 + 0{,}005 \\cdot 50) = 20(1{,}25) = 25\\ \\Omega$.\\n2. Intensidad: $I = \\frac{V}{R} = \\frac{50\\text{ V}}{25\\ \\Omega} = 2\\text{ A}$.\\n3. Densidad de corriente: $J = \\frac{I}{A} = \\frac{2\\text{ A}}{4 \\times 10^{-6}\\text{ m}^2} = 5 \\times 10^{5}\\text{ A/m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúa un foco incandescente caliente conectado a la red eléctrica doméstica (AC):\\nI. La corriente invierte sentido periódicamente.\\nII. El foco caliente se comporta como material no óhmico.\\nIII. Su gráfica voltaje-corriente es una recta de pendiente constante.\\nSeñale cuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "La red eléctrica doméstica opera con corriente alterna que cambia sentido y polaridad periódicamente (I correcto). El foco incandescente caliente es un ejemplo clásico de material no óhmico (II correcto), por lo que su gráfica es no lineal y no una recta (III falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un resistor recorrido por corriente continua, el potencial eléctrico ___1___ en el sentido ___2___, mientras la intensidad es directamente proporcional al ___3___ si la temperatura no varía.",
+      "opts": [
+        [
+          "disminuye",
+          "convencional",
+          "voltaje"
+        ],
+        [
+          "aumenta",
+          "convencional",
+          "voltaje"
+        ],
+        [
+          "disminuye",
+          "real",
+          "voltaje"
+        ],
+        [
+          "disminuye",
+          "convencional",
+          "área"
+        ],
+        [
+          "aumenta",
+          "real",
+          "área"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "A lo largo de un resistor el potencial cae en el sentido convencional de la corriente. Si la temperatura permanece constante, la Ley de Ohm garantiza proporcionalidad directa entre intensidad y voltaje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre de 50 m, área $2 \\times 10^{-6}\\text{ m}^2$ y resistividad $2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ se conecta a 4 V durante 30 s. La carga eléctrica total que atraviesa su sección es",
+      "opts": [
+        "60 C",
+        "120 C",
+        "240 C",
+        "300 C",
+        "480 C"
+      ],
+      "correct": 2,
+      "explicacion": "1. Resistencia (Pouillet): $R = \\frac{(2 \\times 10^{-8})(50)}{2 \\times 10^{-6}} = 0{,}5\\ \\Omega$.\\n2. Intensidad (Ohm): $I = \\frac{V}{R} = \\frac{4\\text{ V}}{0{,}5\\ \\Omega} = 8\\text{ A}$.\\n3. Carga: $\\Delta Q = I \\cdot \\Delta t = 8\\text{ A} \\cdot 30\\text{ s} = 240\\text{ C}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante construye un circuito con una batería, un amperímetro y dos alambres del mismo metal pero de igual longitud y diferente área transversal, a temperatura constante.",
+      "proposiciones": [
+        {
+          "texto": "Ambos alambres poseen la misma resistividad eléctrica.",
+          "correct": true
+        },
+        {
+          "texto": "El alambre más grueso presenta mayor resistencia eléctrica.",
+          "correct": false
+        },
+        {
+          "texto": "El potencial disminuye al recorrer cada alambre en sentido convencional.",
+          "correct": true
+        },
+        {
+          "texto": "Si ambos conducen igual corriente, la densidad es mayor en el delgado.",
+          "correct": true
+        }
+      ],
+      "explicacion": "La resistividad es intrínseca del material (igual en ambos). Por Pouillet ($R = \\frac{\\rho L}{A}$), mayor área significa menor resistencia. El potencial cae en sentido convencional a lo largo de un elemento resistivo. A igual corriente, menor área implica mayor densidad $J = \\frac{I}{A}$."
+    }
+  ]
+}

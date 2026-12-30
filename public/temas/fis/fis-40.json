@@ -1,0 +1,1453 @@
+{
+  "curso": "Física",
+  "tema": "Fuerza electromotriz",
+  "glosario": {
+    "fem": "Energía por unidad de carga suministrada.",
+    "voltio": "Unidad de potencial eléctrico del Sistema Internacional.",
+    "julio": "Unidad de energía del Sistema Internacional.",
+    "culombio": "Unidad de carga eléctrica del Sistema Internacional.",
+    "resistencia interna": "Oposición propia de una fuente real.",
+    "bornes": "Terminales de salida de una fuente eléctrica.",
+    "circuito abierto": "Circuito sin paso de corriente eléctrica.",
+    "cortocircuito": "Unión directa de bornes sin carga externa.",
+    "potencia útil": "Rapidez de entrega de energía a la carga.",
+    "rendimiento": "Relación entre potencia útil y potencia total.",
+    "electrodos": "Conductores donde ocurren reacciones en una batería.",
+    "rotor": "Elemento giratorio de un generador eléctrico.",
+    "estator": "Elemento estático de un generador eléctrico.",
+    "termopar": "Dos conductores unidos que convierten calor."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto",
+      "puntos": [
+        {
+          "texto": "La «fuerza electromotriz (fem)» es energía por unidad de carga.",
+          "explicacion": "Mide cuánta energía eléctrica entrega una fuente por cada carga que impulsa, y se representa con la letra griega ε."
+        },
+        {
+          "texto": "La «fuerza electromotriz (fem)» no es una fuerza mecánica.",
+          "explicacion": "Aunque lleva la palabra fuerza en su nombre, representa energía convertida por carga eléctrica y no una interacción que empuja como en mecánica."
+        },
+        {
+          "texto": "La fuente mantiene las cargas eléctricas en movimiento continuo.",
+          "explicacion": "Dentro de un circuito eléctrico, esa energía suministrada evita que el flujo de cargas se detenga al atravesar los distintos elementos."
+        },
+        {
+          "texto": "La fórmula básica es $\\varepsilon = \\frac{W}{q}$.",
+          "explicacion": "En esta relación, $\\varepsilon$ es la fuerza electromotriz en voltios, $W$ es la energía suministrada en julios y $q$ es la carga en culombios. Si una fuente entrega $W = 24$ J a una carga $q = 2$ C, entonces $\\varepsilon = \\frac{24}{2} = 12$ V, lo que indica que cada culombio recibe 12 julios."
+        },
+        {
+          "texto": "Despeje de $W$: $W = \\varepsilon \\times q$",
+          "explicacion": "Se parte de $\\varepsilon = \\frac{W}{q}$ para hallar la energía suministrada $W$ con datos $\\varepsilon = 12$ V y $q = 3$ C. Se multiplican ambos lados por $q$ para aislar $W$, obteniendo $W = \\varepsilon \\times q$. Al sustituir valores, $W = 12 \\times 3 = 36$ J, que es la energía total entregada por la fuente."
+        },
+        {
+          "texto": "Despeje de $q$: $q = \\frac{W}{\\varepsilon}$",
+          "explicacion": "Se parte de $\\varepsilon = \\frac{W}{q}$ para hallar la carga $q$ con datos $W = 30$ J y $\\varepsilon = 6$ V. Primero se multiplican ambos lados por $q$ para obtener $q \\times \\varepsilon = W$, y luego se dividen ambos lados entre $\\varepsilon$ para aislar $q$, resultando $q = \\frac{W}{\\varepsilon}$. Al sustituir, $q = \\frac{30}{6} = 5$ C, que es la carga impulsada por la fuente."
+        },
+        {
+          "texto": "La unidad en el Sistema Internacional es el «voltio (V)».",
+          "explicacion": "Un voltio equivale exactamente a un julio por culombio ($1\\text{ V} = \\frac{1\\text{ J}}{1\\text{ C}}$), porque resulta de dividir una unidad de energía entre una de carga."
+        },
+        {
+          "texto": "El símbolo usa dos líneas paralelas desiguales.",
+          "explicacion": "La línea más larga señala el polo positivo y la más corta señala el polo negativo, permitiendo identificar la polaridad de la fuente en el esquema."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de fuente",
+      "puntos": [
+        {
+          "texto": "Una fuente transforma otra energía en energía eléctrica.",
+          "explicacion": "Es el dispositivo encargado de convertir energía de origen químico, mecánico, luminoso o térmico en energía utilizable por las cargas del circuito."
+        },
+        {
+          "texto": "La «fuente ideal» carece de resistencia interna.",
+          "explicacion": "Al no oponer resistencia al paso de cargas dentro de sí misma, mantiene un voltaje constante entre sus terminales ante cualquier corriente demandada."
+        },
+        {
+          "texto": "La «fuente real» posee una «resistencia interna» ($r$).",
+          "explicacion": "Los materiales y procesos dentro de la propia fuente se oponen ligeramente al movimiento de las cargas, lo cual se modela mediante una resistencia $r$."
+        }
+      ]
+    },
+    {
+      "titulo": "Voltaje en bornes",
+      "puntos": [
+        {
+          "texto": "El voltaje en bornes mide la diferencia de potencial terminal.",
+          "explicacion": "Es el valor de voltaje disponible en los extremos externos de la fuente para alimentar el resto del circuito conectado a ella."
+        },
+        {
+          "texto": "En una fuente ideal, el voltaje terminal iguala la fem.",
+          "explicacion": "Como la resistencia interna es nula, no existe caída de potencial dentro de la fuente y toda la energía por carga llega intacta a los bornes."
+        },
+        {
+          "texto": "En una fuente real, ocurre una caída interna ($I \\times r$).",
+          "explicacion": "Cuando circula una corriente eléctrica $I$ por la resistencia interna $r$, parte del potencial se pierde dentro de la fuente antes de salir a los bornes."
+        },
+        {
+          "texto": "Al entregar corriente, el voltaje es $V = \\varepsilon - I \\times r$.",
+          "explicacion": "Aquí $V$ es el voltaje en bornes en voltios, $\\varepsilon$ la fem en voltios, $I$ la corriente en amperios y $r$ la resistencia interna en ohmios. Si $\\varepsilon = 12$ V, $I = 2$ A y $r = 1\\text{ }\\Omega$, entonces $I \\times r = 2 \\times 1 = 2$ V y $V = 12 - 2 = 10$ V, menor que la fem."
+        },
+        {
+          "texto": "Despeje de $\\varepsilon$: $\\varepsilon = V + I \\times r$",
+          "explicacion": "Se parte de $V = \\varepsilon - I \\times r$ para hallar $\\varepsilon$ con datos $V = 9$ V, $I = 3$ A y $r = 0.5\\text{ }\\Omega$. Se suma $I \\times r$ a ambos lados para aislar $\\varepsilon$, obteniendo $\\varepsilon = V + I \\times r$. Al sustituir, $I \\times r = 3 \\times 0.5 = 1.5$ V y $\\varepsilon = 9 + 1.5 = 10.5$ V, que es la fem total de la fuente."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\frac{\\varepsilon - V}{r}$",
+          "explicacion": "Se parte de $V = \\varepsilon - I \\times r$ para hallar $I$ con datos $\\varepsilon = 12$ V, $V = 8$ V y $r = 2\\text{ }\\Omega$. Primero se suma $I \\times r$ y se resta $V$ en ambos lados, quedando $I \\times r = \\varepsilon - V$; luego se divide entre $r$ para obtener $I = \\frac{\\varepsilon - V}{r}$. Al sustituir, $I = \\frac{12 - 8}{2} = \\frac{4}{2} = 2$ A, que es la corriente entregada."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{\\varepsilon - V}{I}$",
+          "explicacion": "Se parte de $V = \\varepsilon - I \\times r$ para hallar $r$ con datos $\\varepsilon = 15$ V, $V = 12$ V y $I = 1.5$ A. Se reorganiza sumando $I \\times r$ y restando $V$ a ambos lados, logrando $I \\times r = \\varepsilon - V$; después se divide entre $I$ para aislar $r = \\frac{\\varepsilon - V}{I}$. Al sustituir, $r = \\frac{15 - 12}{1.5} = \\frac{3}{1.5} = 2\\text{ }\\Omega$, que es la resistencia interna de la fuente."
+        },
+        {
+          "texto": "En «circuito abierto», el voltaje terminal equivale a la fem.",
+          "explicacion": "Al no haber corriente circulando ($I = 0$), la caída interna $I \\times r$ se anula y el voltaje medido entre los bornes coincide exactamente con la fem."
+        },
+        {
+          "texto": "A mayor corriente entregada, menor es el voltaje terminal.",
+          "explicacion": "Al crecer la intensidad de corriente $I$, el término $I \\times r$ aumenta y se resta una mayor caída de potencial a la fem de la fuente."
+        },
+        {
+          "texto": "Una batería agotada presenta mayor resistencia interna.",
+          "explicacion": "El desgaste incrementa $r$, provocando que la caída interna sea mayor y que el voltaje disponible en los bornes disminuya notablemente."
+        }
+      ]
+    },
+    {
+      "titulo": "Corriente del circuito",
+      "puntos": [
+        {
+          "texto": "La corriente depende de la fem y resistencias totales.",
+          "explicacion": "En un circuito con una fuente real y una carga externa, la corriente queda limitada por la suma de la resistencia externa $R$ y la interna $r$."
+        },
+        {
+          "texto": "Con carga externa $R$, la corriente es $I = \\frac{\\varepsilon}{R + r}$.",
+          "explicacion": "Donde $I$ está en amperios, $\\varepsilon$ en voltios, $R$ y $r$ en ohmios. Si $\\varepsilon = 12$ V, $R = 4\\text{ }\\Omega$ y $r = 2\\text{ }\\Omega$, primero se suma $R + r = 4 + 2 = 6\\text{ }\\Omega$ y luego $I = \\frac{12}{6} = 2$ A, que es la corriente que circula por el circuito."
+        },
+        {
+          "texto": "Despeje de $\\varepsilon$: $\\varepsilon = I \\times (R + r)$",
+          "explicacion": "Se parte de $I = \\frac{\\varepsilon}{R + r}$ para hallar $\\varepsilon$ con datos $I = 1.5$ A, $R = 6\\text{ }\\Omega$ y $r = 2\\text{ }\\Omega$. Se multiplican ambos lados por $(R + r)$ para aislar $\\varepsilon$, quedando $\\varepsilon = I \\times (R + r)$. Al sustituir, $R + r = 6 + 2 = 8\\text{ }\\Omega$ y $\\varepsilon = 1.5 \\times 8 = 12$ V, que es la fem requerida."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{\\varepsilon}{I} - r$",
+          "explicacion": "Se parte de $I = \\frac{\\varepsilon}{R + r}$ para hallar $R$ con datos $\\varepsilon = 24$ V, $I = 4$ A y $r = 1\\text{ }\\Omega$. Se multiplica por $(R + r)$ y se divide entre $I$ para obtener $R + r = \\frac{\\varepsilon}{I}$; luego se resta $r$ en ambos lados, quedando $R = \\frac{\\varepsilon}{I} - r$. Al sustituir, $\\frac{24}{4} = 6\\text{ }\\Omega$ y $R = 6 - 1 = 5\\text{ }\\Omega$, valor de la carga externa."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{\\varepsilon}{I} - R$",
+          "explicacion": "Se parte de $I = \\frac{\\varepsilon}{R + r}$ para hallar $r$ con datos $\\varepsilon = 18$ V, $I = 3$ A y $R = 4\\text{ }\\Omega$. Se multiplica por $(R + r)$ y se divide entre $I$ para obtener $R + r = \\frac{\\varepsilon}{I}$; luego se resta $R$ en ambos lados, resultando $r = \\frac{\\varepsilon}{I} - R$. Al sustituir, $\\frac{18}{3} = 6\\text{ }\\Omega$ y $r = 6 - 4 = 2\\text{ }\\Omega$, resistencia interna de la fuente."
+        },
+        {
+          "texto": "Menor resistencia interna permite entregar mayor corriente.",
+          "explicacion": "Porque $r$ se encuentra en el denominador de la corriente total; al reducirse $r$, la oposición total baja y la fuente suministra más corriente a $R$."
+        }
+      ]
+    },
+    {
+      "titulo": "Cortocircuito",
+      "puntos": [
+        {
+          "texto": "El «cortocircuito» ocurre al unir bornes sin carga externa.",
+          "explicacion": "Al conectar los terminales directamente, la resistencia externa se anula ($R = 0$) y solo la resistencia interna $r$ limita el paso de corriente."
+        },
+        {
+          "texto": "En cortocircuito, la corriente máxima es $I = \\frac{\\varepsilon}{r}$.",
+          "explicacion": "Se obtiene al hacer $R = 0$ en la expresión de corriente total, donde $\\varepsilon$ está en voltios y $r$ en ohmios. Si $\\varepsilon = 12$ V y $r = 0.5\\text{ }\\Omega$, entonces $I = \\frac{12}{0.5} = 24$ A, que es la mayor corriente que la fuente puede entregar."
+        },
+        {
+          "texto": "Despeje de $\\varepsilon$: $\\varepsilon = I \\times r$",
+          "explicacion": "Se parte de $I = \\frac{\\varepsilon}{r}$ para hallar $\\varepsilon$ con datos $I = 10$ A y $r = 0.8\\text{ }\\Omega$. Se multiplican ambos lados por $r$ para aislar $\\varepsilon$, obteniendo $\\varepsilon = I \\times r$. Al sustituir, $\\varepsilon = 10 \\times 0.8 = 8$ V, que es la fem de la fuente en cortocircuito."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{\\varepsilon}{I}$",
+          "explicacion": "Se parte de $I = \\frac{\\varepsilon}{r}$ para hallar $r$ con datos $\\varepsilon = 9$ V e $I = 15$ A. Se multiplica por $r$ y se divide entre $I$ en ambos lados para aislar $r = \\frac{\\varepsilon}{I}$. Al sustituir, $r = \\frac{9}{15} = 0.6\\text{ }\\Omega$, valor de la resistencia interna."
+        }
+      ]
+    },
+    {
+      "titulo": "Potencia de la fuente",
+      "puntos": [
+        {
+          "texto": "La potencia mide la rapidez de entrega o disipación energética.",
+          "explicacion": "Indica cuánta energía eléctrica genera, entrega a la carga o pierde internamente la fuente por unidad de tiempo."
+        },
+        {
+          "texto": "La «potencia total» consumida es $P = \\varepsilon \\times I$.",
+          "explicacion": "Donde $P$ se mide en vatios (W), $\\varepsilon$ en voltios y $I$ en amperios. Si $\\varepsilon = 12$ V e $I = 3$ A, entonces $P = 12 \\times 3 = 36$ W, que es toda la potencia que la fuente produce."
+        },
+        {
+          "texto": "Despeje de $\\varepsilon$: $\\varepsilon = \\frac{P}{I}$",
+          "explicacion": "Se parte de $P = \\varepsilon \\times I$ para hallar $\\varepsilon$ con datos $P = 48$ W e $I = 4$ A. Se dividen ambos lados entre $I$ para aislar $\\varepsilon = \\frac{P}{I}$. Al sustituir, $\\varepsilon = \\frac{48}{4} = 12$ V, que es la fem de la fuente."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\frac{P}{\\varepsilon}$",
+          "explicacion": "Se parte de $P = \\varepsilon \\times I$ para hallar $I$ con datos $P = 60$ W y $\\varepsilon = 12$ V. Se dividen ambos lados entre $\\varepsilon$ para aislar $I = \\frac{P}{\\varepsilon}$. Al sustituir, $I = \\frac{60}{12} = 5$ A, corriente suministrada por la fuente."
+        },
+        {
+          "texto": "La «potencia útil» es $P_{\\text{útil}} = \\varepsilon \\times I - I^{2} \\times r$.",
+          "explicacion": "Se obtiene restando la potencia disipada internamente ($I^{2} \\times r$) a la potencia total ($\\varepsilon \\times I$). Si $\\varepsilon = 12$ V, $I = 2$ A y $r = 1\\text{ }\\Omega$, entonces $\\varepsilon \\times I = 24$ W, $I^{2} \\times r = 4 \\times 1 = 4$ W y $P_{\\text{útil}} = 24 - 4 = 20$ W entregados a la carga."
+        },
+        {
+          "texto": "Despeje de $\\varepsilon$: $\\varepsilon = \\frac{P_{\\text{útil}} + I^{2} \\times r}{I}$",
+          "explicacion": "Se parte de $P_{\\text{útil}} = \\varepsilon \\times I - I^{2} \\times r$ para hallar $\\varepsilon$ con datos $P_{\\text{útil}} = 20$ W, $I = 2$ A y $r = 1\\text{ }\\Omega$. Se suma $I^{2} \\times r$ a ambos lados y luego se divide entre $I$, obteniendo $\\varepsilon = \\frac{P_{\\text{útil}} + I^{2} \\times r}{I}$. Al sustituir, $I^{2} \\times r = 4 \\times 1 = 4$ W, suma $20 + 4 = 24$ W y $\\varepsilon = \\frac{24}{2} = 12$ V."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{\\varepsilon \\times I - P_{\\text{útil}}}{I^{2}}$",
+          "explicacion": "Se parte de $P_{\\text{útil}} = \\varepsilon \\times I - I^{2} \\times r$ para hallar $r$ con datos $\\varepsilon = 12$ V, $I = 2$ A y $P_{\\text{útil}} = 16$ W. Se suma $I^{2} \\times r$ y se resta $P_{\\text{útil}}$ a ambos lados, quedando $I^{2} \\times r = \\varepsilon \\times I - P_{\\text{útil}}$; luego se divide entre $I^{2}$. Al sustituir, $\\varepsilon \\times I = 24$ W, resta $24 - 16 = 8$ W, $I^{2} = 4$ y $r = \\frac{8}{4} = 2\\text{ }\\Omega$."
+        },
+        {
+          "texto": "La potencia útil también es $P_{\\text{útil}} = I \\times V$.",
+          "explicacion": "Usa directamente la corriente $I$ en amperios y el voltaje en bornes $V$ en voltios. Si $I = 2$ A y $V = 10$ V, entonces $P_{\\text{útil}} = 2 \\times 10 = 20$ W, que es la potencia que llega al circuito externo."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\frac{P_{\\text{útil}}}{V}$",
+          "explicacion": "Se parte de $P_{\\text{útil}} = I \\times V$ para hallar $I$ con datos $P_{\\text{útil}} = 45$ W y $V = 9$ V. Se dividen ambos lados entre $V$ para aislar $I = \\frac{P_{\\text{útil}}}{V}$. Al sustituir, $I = \\frac{45}{9} = 5$ A, corriente que fluye hacia la carga."
+        },
+        {
+          "texto": "Despeje de $V$: $V = \\frac{P_{\\text{útil}}}{I}$",
+          "explicacion": "Se parte de $P_{\\text{útil}} = I \\times V$ para hallar $V$ con datos $P_{\\text{útil}} = 36$ W e $I = 3$ A. Se dividen ambos lados entre $I$ para aislar $V = \\frac{P_{\\text{útil}}}{I}$. Al sustituir, $V = \\frac{36}{3} = 12$ V, voltaje medido en los bornes."
+        },
+        {
+          "texto": "La potencia externa alcanza su máximo cuando $R = r$.",
+          "explicacion": "Cuando la resistencia de carga externa iguala a la resistencia interna de la fuente, la transferencia de potencia hacia el exterior es la mayor posible."
+        },
+        {
+          "texto": "Aumentar la resistencia interna puede sobrecalentar la batería.",
+          "explicacion": "Al crecer $r$, se disipa una mayor potencia en el interior de la propia batería, lo que genera calor excesivo en su estructura."
+        }
+      ]
+    },
+    {
+      "titulo": "Rendimiento",
+      "puntos": [
+        {
+          "texto": "El «rendimiento» ($\\eta$) compara potencia útil y potencia total.",
+          "explicacion": "Mide qué fracción de la potencia producida por la fuente logra aprovecharse realmente en la resistencia de carga externa."
+        },
+        {
+          "texto": "El rendimiento se calcula como $\\eta = \\frac{R}{R + r}$.",
+          "explicacion": "Donde $R$ es la resistencia externa y $r$ la resistencia interna, ambas en ohmios. Si $R = 8\\text{ }\\Omega$ y $r = 2\\text{ }\\Omega$, primero $R + r = 10\\text{ }\\Omega$ y luego $\\eta = \\frac{8}{10} = 0.8$, es decir, se aprovecha el 80 % de la potencia total."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{\\eta \\times r}{1 - \\eta}$",
+          "explicacion": "Se parte de $\\eta = \\frac{R}{R + r}$ para hallar $R$ con datos $\\eta = 0.75$ y $r = 2\\text{ }\\Omega$. Se multiplica por $(R + r)$ obteniendo $\\eta \\times R + \\eta \\times r = R$; se resta $\\eta \\times R$ quedando $R \\times (1 - \\eta) = \\eta \\times r$ y se divide entre $(1 - \\eta)$. Al sustituir, $\\eta \\times r = 0.75 \\times 2 = 1.5$, $1 - \\eta = 0.25$ y $R = \\frac{1.5}{0.25} = 6\\text{ }\\Omega$."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{R \\times (1 - \\eta)}{\\eta}$",
+          "explicacion": "Se parte de $\\eta = \\frac{R}{R + r}$ para hallar $r$ con datos $\\eta = 0.6$ y $R = 9\\text{ }\\Omega$. Se multiplica por $(R + r)$ logrando $\\eta \\times R + \\eta \\times r = R$; se resta $\\eta \\times R$ quedando $\\eta \\times r = R \\times (1 - \\eta)$ y se divide entre $\\eta$. Al sustituir, $1 - \\eta = 0.4$, $R \\times (1 - \\eta) = 9 \\times 0.4 = 3.6$ y $r = \\frac{3.6}{0.6} = 6\\text{ }\\Omega$."
+        }
+      ]
+    },
+    {
+      "titulo": "Fuentes comunes",
+      "puntos": [
+        {
+          "texto": "Las «baterías y pilas» convierten energía química en eléctrica.",
+          "explicacion": "Utilizan reacciones electroquímicas entre sus electrodos para separar las cargas y mantener una fem disponible en sus terminales."
+        },
+        {
+          "texto": "Los «generadores eléctricos» convierten movimiento en electricidad.",
+          "explicacion": "Funcionan mediante un rotor giratorio y un estator que aprovechan la inducción electromagnética para generar voltaje."
+        },
+        {
+          "texto": "Las «celdas solares» convierten luz en energía eléctrica.",
+          "explicacion": "Aprovechan directamente la luz solar o de otra fuente luminosa incidente para producir una fem sin reacciones químicas."
+        },
+        {
+          "texto": "Los «termopares» transforman diferencias de temperatura en electricidad.",
+          "explicacion": "Están formados por dos conductores distintos unidos mediante una soldadura que generan una fem cuando existe diferencia térmica."
+        },
+        {
+          "texto": "Las «celdas de combustión» obtienen energía por combustión química.",
+          "explicacion": "A diferencia de una batería común, reciben sus reactivos continuamente desde una fuente externa para sostener la producción eléctrica."
+        },
+        {
+          "texto": "Los «aerogeneradores» aprovechan la energía del viento.",
+          "explicacion": "Sus palas giratorias son movidas por el viento y accionan un generador eléctrico para producir fuerza electromotriz."
+        },
+        {
+          "texto": "Los acumuladores de plomo-ácido pueden cargarse y descargarse.",
+          "explicacion": "Este tipo de acumulador empleado en automóviles permite revertir su proceso para recuperar energía y reutilizarse múltiples veces."
+        },
+        {
+          "texto": "Las pilas secas comunes no son recargables.",
+          "explicacion": "A diferencia de los acumuladores de automóvil, una vez agotadas sus reacciones químicas internas no pueden recargarse para seguir funcionando."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería indica un valor de 9 V en su etiqueta antes de conectarse a un juguete. Si se analiza el significado físico de ese dato según el concepto de fuerza electromotriz, se concluye que la fuente",
+      "opts": [
+        "aplica nueve newtons sobre cada electrón",
+        "suministra nueve julios por cada culombio",
+        "almacena nueve amperios de carga eléctrica",
+        "reduce nueve ohmios de resistencia interna",
+        "genera nueve vatios de potencia útil"
+      ],
+      "correct": 1,
+      "explicacion": "La evidencia relevante es el valor de 9 V indicado en la fuente. Se aplica el concepto de fuerza electromotriz (fem), que mide la energía suministrada por unidad de carga ($1\\text{ V} = \\frac{1\\text{ J}}{1\\text{ C}}$). Por ello, 9 V significa que la batería entrega nueve julios por cada culombio. Las demás opciones confunden fem con fuerza mecánica (newtons), corriente (amperios), resistencia (ohmios) o potencia (vatios)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una práctica de laboratorio, un estudiante afirma que una pila de 1,5 V ejerce mayor empuje mecánico en newtons que otra de 1 V. Al evaluar su afirmación respecto a la naturaleza de la fem, se determina que",
+      "opts": [
+        "es correcta porque mide fuerza eléctrica",
+        "es falsa porque solo mide corriente",
+        "es correcta solo en circuito abierto",
+        "es falsa porque mide energía por carga",
+        "es correcta únicamente en fuentes ideales"
+      ],
+      "correct": 3,
+      "explicacion": "La afirmación del estudiante parte de confundir el nombre «fuerza electromotriz» con una fuerza mecánica. La teoría establece que la fem no es una fuerza mecánica, sino energía convertida por unidad de carga. Por eso la afirmación es falsa porque mide energía por carga. Las alternativas que la validan mantienen el error conceptual, y la cuarta confunde fem con intensidad de corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una linterna se enciende al cerrar su interruptor, pero se apaga apenas se retiran sus pilas aunque los cables y el foco sigan intactos. A partir de esta observación, el papel esencial de la fuente de fem en el circuito es",
+      "opts": [
+        "mantener las cargas en movimiento continuo",
+        "absorber toda la carga de los cables",
+        "impedir cualquier caída de potencial interno",
+        "aumentar la resistencia del foco conectado",
+        "transformar corriente eléctrica en energía química"
+      ],
+      "correct": 0,
+      "explicacion": "Al retirar las pilas con el resto intacto, cesa la luz porque no hay flujo sostenido. La fem es la encargada de suministrar energía para mantener a las cargas eléctricas en movimiento continuo dentro del circuito. Las demás opciones invierten el sentido del proceso (energía eléctrica a química) o describen efectos incorrectos como absorber carga, eliminar caída interna o aumentar resistencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para impulsar una carga eléctrica de $q = 4\\text{ C}$ a través de un circuito sencillo, una fuente entrega una energía total de $W = 48\\text{ J}$. A partir de estos datos, la fuerza electromotriz de la fuente es",
+      "opts": [
+        "6 V",
+        "9 V",
+        "12 V",
+        "16 V",
+        "24 V"
+      ],
+      "correct": 2,
+      "explicacion": "La evidencia corresponde a $W = 48\\text{ J}$ y $q = 4\\text{ C}$. Se selecciona $\\varepsilon = \\frac{W}{q}$, donde $\\varepsilon$ es la fem en voltios. Sustituyendo: $\\varepsilon = \\frac{48}{4} = 12\\text{ V}$, lo que significa que cada culombio recibe 12 julios. Verificación: $12 \\times 4 = 48\\text{ J}$. Los distractores surgen de dividir erróneamente entre 2, 3, 8 o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de fuerza electromotriz $\\varepsilon = 9\\text{ V}$ logra impulsar una carga eléctrica total de $q = 5\\text{ C}$ por un circuito de prueba. La energía total que entregó dicha fuente durante ese proceso equivale a",
+      "opts": [
+        "1,8 J",
+        "14 J",
+        "36 J",
+        "54 J",
+        "45 J"
+      ],
+      "correct": 4,
+      "explicacion": "Se conocen $\\varepsilon = 9\\text{ V}$ y $q = 5\\text{ C}$. De $\\varepsilon = \\frac{W}{q}$ se despeja la energía multiplicando ambos lados por $q$: $W = \\varepsilon \\times q$. Sustituyendo: $W = 9 \\times 5 = 45\\text{ J}$. Verificación: $\\frac{45}{5} = 9\\text{ V}$. Los distractores provienen de dividir (1,8 J), sumar (14 J) o multiplicar con valores equivocados (36 J y 54 J)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un acumulador de $\\varepsilon = 12\\text{ V}$ suministra $W = 60\\text{ J}$ de energía para mantener el funcionamiento de un pequeño motor durante cierto tiempo. La cantidad de carga eléctrica que logró impulsar el acumulador fue",
+      "opts": [
+        "3 C",
+        "5 C",
+        "4 C",
+        "8 C",
+        "12 C"
+      ],
+      "correct": 1,
+      "explicacion": "Los datos son $\\varepsilon = 12\\text{ V}$ y $W = 60\\text{ J}$. De $\\varepsilon = \\frac{W}{q}$ se multiplica por $q$ y se divide entre $\\varepsilon$: $q = \\frac{W}{\\varepsilon}$. Sustituyendo: $q = \\frac{60}{12} = 5\\text{ C}$. Verificación: $12 \\times 5 = 60\\text{ J}$. Los otros valores resultan de cocientes incorrectos o de confundir la carga con el propio valor del voltaje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico revisa el reporte de un circuito y lee que una fuente posee una fem igual a $1\\text{ J}/\\text{C}$. De acuerdo con las unidades del Sistema Internacional, esa expresión equivale exactamente a",
+      "opts": [
+        "1 A",
+        "1 W",
+        "1 Ω",
+        "1 V",
+        "1 C"
+      ],
+      "correct": 3,
+      "explicacion": "El dato entregado es la razón $\\frac{1\\text{ J}}{1\\text{ C}}$, que relaciona energía en julios con carga en culombios. En el Sistema Internacional, la unidad de fuerza electromotriz es el voltio (V), definido como $1\\text{ V} = \\frac{1\\text{ J}}{1\\text{ C}}$. Las demás unidades corresponden a corriente (A), potencia (W), resistencia (Ω) y carga eléctrica (C)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el diagrama de un circuito aparece un símbolo formado por dos líneas paralelas desiguales: una vertical larga a la izquierda y otra corta a la derecha. A partir de esta representación, se deduce correctamente que",
+      "opts": [
+        "el polo positivo está a la izquierda",
+        "ambos polos tienen la misma polaridad",
+        "el polo negativo está a la izquierda",
+        "el dispositivo representa una carga externa",
+        "la línea corta indica mayor potencial"
+      ],
+      "correct": 0,
+      "explicacion": "Según la convención simbólica de una fuente de fem, el símbolo emplea dos líneas paralelas desiguales: la línea larga indica el polo positivo y la corta el negativo. Como la larga está a la izquierda, el polo positivo está a la izquierda. Las demás opciones invierten la polaridad o confunden la fuente con una carga externa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la función general de cualquier fuente de fuerza electromotriz en un sistema eléctrico, analice los siguientes enunciados:\nI. Transforma otro tipo de energía en energía eléctrica.\nII. Crea energía eléctrica de la nada sin fuente previa.\nIII. Permite disponer de energía utilizable por las cargas.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "La teoría define a una fuente de fem como un dispositivo capaz de transformar otro tipo de energía (química, mecánica, luminosa o térmica) en energía eléctrica utilizable por las cargas. Por eso I y III son correctos. El enunciado II es falso porque la fuente nunca crea energía de la nada, sino que la convierte."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito de estudio se modela con una fuente ideal conectada a distintas lámparas que demandan corrientes crecientes. Si se verifica el comportamiento de sus terminales frente al aumento de corriente, se espera que",
+      "opts": [
+        "su voltaje baje por resistencia interna",
+        "su fem disminuya proporcionalmente a la carga",
+        "su resistencia interna aumente progresivamente",
+        "su corriente se anule de inmediato",
+        "su voltaje permanezca siempre constante"
+      ],
+      "correct": 4,
+      "explicacion": "Una fuente ideal carece de resistencia interna ($r = 0$). Gracias a esa característica, mantiene un voltaje constante entre sus terminales sin importar la corriente que se le demande. Las demás opciones describen efectos propios de una fuente real con resistencia interna o comportamientos incompatibles con una fuente ideal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al abrir una batería comercial utilizada en el laboratorio, se comprueba que sus materiales internos presentan cierta oposición al paso de las cargas. Este hallazgo confirma que en el análisis del circuito debe tratarse como",
+      "opts": [
+        "un conductor sin oposición interna",
+        "una fuente real con resistencia interna",
+        "una fuente ideal de voltaje constante",
+        "un circuito abierto sin corriente eléctrica",
+        "un cortocircuito de carga externa nula"
+      ],
+      "correct": 1,
+      "explicacion": "La oposición propia de los materiales y procesos dentro de la batería se modela mediante una resistencia interna $r$. Esto define a una fuente real, a diferencia de una fuente ideal que carece de dicha resistencia. Las demás opciones confunden el tipo de fuente con condiciones de conexión como circuito abierto o cortocircuito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un voltímetro se conecta entre los extremos metálicos externos de una pila que alimenta un ventilador. La lectura obtenida por el instrumento representa físicamente",
+      "opts": [
+        "la corriente que cruza el ventilador",
+        "la energía química almacenada en julios",
+        "la resistencia interna total del circuito",
+        "la diferencia de potencial terminal disponible",
+        "la potencia disipada por los cables"
+      ],
+      "correct": 3,
+      "explicacion": "El voltaje en bornes es la diferencia de potencial eléctrico medida entre los terminales externos de la fuente, es decir, la diferencia de potencial terminal disponible para alimentar el circuito conectado. Las demás alternativas nombran magnitudes diferentes como corriente, resistencia interna, energía total o potencia disipada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una simulación se conecta una fuente ideal de 10 V a un resistor que consume 4 A. El voltaje medido directamente en los bornes de dicha fuente será igual a",
+      "opts": [
+        "10 V",
+        "6 V",
+        "2,5 V",
+        "14 V",
+        "40 V"
+      ],
+      "correct": 0,
+      "explicacion": "En una fuente ideal la resistencia interna es nula ($r = 0$), por lo que no hay caída interna de potencial ($I \\times r = 0$). En consecuencia, el voltaje terminal iguala siempre a la fem, es decir, 10 V. Los distractores confunden el voltaje con cocientes (2,5 V), restas/sumas arbitrarias (6 V y 14 V) o potencia (40 V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería real alimenta un ventilador con una corriente estable de 2 A y presenta una resistencia interna apreciable. Respecto al potencial dentro de la propia batería antes de llegar a sus bornes, se concluye que",
+      "opts": [
+        "el potencial aumenta proporcionalmente a $I \\times r$",
+        "la corriente anula por completo la resistencia",
+        "ocurre una caída interna igual a $I \\times r$",
+        "no existe pérdida de potencial interno",
+        "la caída interna iguala siempre la potencia"
+      ],
+      "correct": 2,
+      "explicacion": "La evidencia es una fuente real con resistencia interna $r$ entregando corriente $I$. Cuando circula corriente por la resistencia interna de una fuente real, se produce una caída de potencial igual a $I \\times r$ antes de llegar a los bornes. Las demás opciones niegan esa pérdida, invierten el signo o confunden caída de potencial con potencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería real de fem $\\varepsilon = 12\\text{ V}$ y resistencia interna $r = 1,5\\text{ }\\Omega$ entrega una corriente de $I = 2\\text{ A}$ a un radio portátil. Debido a la caída interna, el voltaje disponible en sus bornes es",
+      "opts": [
+        "6 V",
+        "15 V",
+        "10,5 V",
+        "12 V",
+        "9 V"
+      ],
+      "correct": 4,
+      "explicacion": "Se identifican $\\varepsilon = 12\\text{ V}$, $I = 2\\text{ A}$ y $r = 1,5\\text{ }\\Omega$. En una fuente real que entrega corriente se aplica $V = \\varepsilon - I \\times r$. Primero se calcula la caída interna: $2 \\times 1,5 = 3\\text{ V}$. Luego: $V = 12 - 3 = 9\\text{ V}$. Verificación: $9 + 3 = 12\\text{ V}$. El distractor 15 V suma en lugar de restar, y 12 V omite la resistencia interna."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al medir una batería real con resistencia interna $r = 0,8\\text{ }\\Omega$ mientras entrega $I = 2,5\\text{ A}$, se obtiene un voltaje en bornes de $V = 10\\text{ V}$. A partir de estos datos, la fem de la batería es",
+      "opts": [
+        "8 V",
+        "12 V",
+        "10,8 V",
+        "12,5 V",
+        "13,3 V"
+      ],
+      "correct": 1,
+      "explicacion": "De $V = \\varepsilon - I \\times r$ se suma $I \\times r$ a ambos lados para despejar $\\varepsilon$: $\\varepsilon = V + I \\times r$. Con $V = 10\\text{ V}$, $I = 2,5\\text{ A}$ y $r = 0,8\\text{ }\\Omega$, la caída interna es $2,5 \\times 0,8 = 2\\text{ V}$. Por tanto, $\\varepsilon = 10 + 2 = 12\\text{ V}$. Verificación: $12 - 2 = 10\\text{ V}$. El valor 8 V resta en lugar de sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de $\\varepsilon = 15\\text{ V}$ y resistencia interna $r = 2\\text{ }\\Omega$ presenta un voltaje en sus bornes de $V = 11\\text{ V}$ al alimentar un foco. La intensidad de corriente que entrega la fuente en ese instante es",
+      "opts": [
+        "7,5 A",
+        "4 A",
+        "5,5 A",
+        "2 A",
+        "13 A"
+      ],
+      "correct": 3,
+      "explicacion": "De $V = \\varepsilon - I \\times r$ se despeja $I = \\frac{\\varepsilon - V}{r}$. Sustituyendo $\\varepsilon = 15\\text{ V}$, $V = 11\\text{ V}$ y $r = 2\\text{ }\\Omega$: $I = \\frac{15 - 11}{2} = \\frac{4}{2} = 2\\text{ A}$. Verificación: $V = 15 - (2 \\times 2) = 11\\text{ V}$. Los distractores resultan de olvidar dividir entre $r$ (4 A) o de dividir $V$ o $\\varepsilon$ directamente entre $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una prueba, una pila de $\\varepsilon = 12\\text{ V}$ entrega $I = 1,5\\text{ A}$ y su voltaje terminal cae hasta $V = 9\\text{ V}$. El valor de la resistencia interna de dicha pila es",
+      "opts": [
+        "2 Ω",
+        "1,5 Ω",
+        "0,5 Ω",
+        "4,5 Ω",
+        "6 Ω"
+      ],
+      "correct": 0,
+      "explicacion": "De $V = \\varepsilon - I \\times r$ se reorganiza y divide entre $I$: $r = \\frac{\\varepsilon - V}{I}$. Sustituyendo $\\varepsilon = 12\\text{ V}$, $V = 9\\text{ V}$ e $I = 1,5\\text{ A}$: $r = \\frac{12 - 9}{1,5} = \\frac{3}{1,5} = 2\\text{ }\\Omega$. Verificación: $12 - 1,5 \\times 2 = 9\\text{ V}$. El valor 6 Ω divide $V$ entre $I$, y 4,5 Ω multiplica erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico mide con cuidado los bornes de una batería real desconectada completamente de cualquier aparato externo. Respecto a esta situación de circuito abierto, se concluye que",
+      "opts": [
+        "la corriente es máxima y positiva",
+        "la caída interna iguala a la fem",
+        "el voltaje terminal equivale a la fem",
+        "la resistencia interna se vuelve cero",
+        "la potencia útil alcanza su máximo"
+      ],
+      "correct": 2,
+      "explicacion": "En circuito abierto no circula corriente ($I = 0$). Por ello la caída interna $I \\times r$ se anula y en $V = \\varepsilon - I \\times r$ se obtiene $V = \\varepsilon$, es decir, el voltaje terminal equivale a la fem. Las demás opciones suponen corriente máxima, resistencia nula o potencia máxima, lo cual es falso sin carga conectada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una batería real conectada sucesivamente a distintos dispositivos, evalúe los siguientes enunciados:\nI. Si aumenta la corriente entregada, la caída interna aumenta.\nII. A mayor corriente entregada, mayor es el voltaje terminal.\nIII. La caída interna depende del producto entre corriente y resistencia interna.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "En una fuente real, $V = \\varepsilon - I \\times r$. Si $I$ aumenta, la caída interna $I \\times r$ también aumenta (I y III correctos). Como dicha caída se resta a la fem, el voltaje terminal disminuye en lugar de aumentar, lo que hace falso el enunciado II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una linterna con pilas antiguas alumbra muy tenue porque el voltaje entre sus terminales cayó drásticamente al encenderla. La causa física directa asociada al desgaste de esas pilas es que",
+      "opts": [
+        "su resistencia interna se volvió nula",
+        "su resistencia interna aumentó con el uso",
+        "su circuito pasó a estar abierto",
+        "su potencia útil creció demasiado",
+        "sus bornes perdieron la polaridad eléctrica"
+      ],
+      "correct": 1,
+      "explicacion": "Según la teoría, al agotarse una batería aumenta su resistencia interna $r$. Al ser mayor $r$, la caída de potencial $I \\times r$ dentro de la pila crece y reduce notablemente el voltaje disponible en los bornes, provocando poca iluminación. Las demás opciones contradicen el efecto del desgaste."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conectan dos resistencias externas distintas a una misma batería real con resistencia interna apreciable. Respecto a la intensidad de corriente que circulará por el circuito, esta depende de",
+      "opts": [
+        "solo la resistencia externa del foco",
+        "solo el rendimiento sin considerar fem",
+        "únicamente el tamaño de los bornes",
+        "la fem y las resistencias totales",
+        "el color del aislante del cable"
+      ],
+      "correct": 3,
+      "explicacion": "En un circuito con una fuente real y carga externa $R$, la corriente queda determinada por la fem y la suma total de resistencias ($R + r$). Por tanto depende de la fem y las resistencias totales. Las demás opciones omiten la resistencia interna o señalan factores irrelevantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de $\\varepsilon = 24\\text{ V}$ y resistencia interna $r = 1\\text{ }\\Omega$ se conecta a una carga externa de $R = 5\\text{ }\\Omega$. La intensidad de corriente que circula por el circuito es",
+      "opts": [
+        "4 A",
+        "3 A",
+        "4,8 A",
+        "6 A",
+        "24 A"
+      ],
+      "correct": 0,
+      "explicacion": "Se identifican $\\varepsilon = 24\\text{ V}$, $R = 5\\text{ }\\Omega$ y $r = 1\\text{ }\\Omega$. Se aplica $I = \\frac{\\varepsilon}{R + r}$. Primero se suman las resistencias: $5 + 1 = 6\\text{ }\\Omega$. Luego: $I = \\frac{24}{6} = 4\\text{ A}$. Verificación: $4 \\times (5 + 1) = 24\\text{ V}$. El distractor 4,8 A ignora la resistencia interna y 24 A ignora ambas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito formado por una carga externa $R = 3,5\\text{ }\\Omega$ y una fuente de resistencia interna $r = 0,5\\text{ }\\Omega$ conduce una corriente de $I = 3\\text{ A}$. La fuerza electromotriz de la fuente equivale a",
+      "opts": [
+        "9 V",
+        "10,5 V",
+        "12 V",
+        "13,5 V",
+        "15 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $I = \\frac{\\varepsilon}{R + r}$ se despeja multiplicando por $(R + r)$: $\\varepsilon = I \\times (R + r)$. Sustituyendo $I = 3\\text{ A}$, $R = 3,5\\text{ }\\Omega$ y $r = 0,5\\text{ }\\Omega$: primero $R + r = 4\\text{ }\\Omega$, luego $\\varepsilon = 3 \\times 4 = 12\\text{ V}$. Verificación: $\\frac{12}{4} = 3\\text{ A}$. El distractor 10,5 V omite $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A una batería de $\\varepsilon = 18\\text{ V}$ y resistencia interna $r = 1,5\\text{ }\\Omega$ se conecta una carga externa desconocida $R$, registrándose una corriente de $I = 2\\text{ A}$. El valor de $R$ es",
+      "opts": [
+        "6 Ω",
+        "12 Ω",
+        "9 Ω",
+        "10,5 Ω",
+        "7,5 Ω"
+      ],
+      "correct": 4,
+      "explicacion": "De $I = \\frac{\\varepsilon}{R + r}$ se obtiene $R = \\frac{\\varepsilon}{I} - r$. Sustituyendo $\\varepsilon = 18\\text{ V}$, $I = 2\\text{ A}$ y $r = 1,5\\text{ }\\Omega$: $\\frac{18}{2} = 9\\text{ }\\Omega$, luego $R = 9 - 1,5 = 7,5\\text{ }\\Omega$. Verificación: $\\frac{18}{7,5 + 1,5} = 2\\text{ A}$. El valor 9 Ω no resta $r$ y 10,5 Ω suma $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de $\\varepsilon = 20\\text{ V}$ alimenta un resistor externo $R = 3,5\\text{ }\\Omega$ entregando una corriente de $I = 4\\text{ A}$. La resistencia interna de esta fuente es igual a",
+      "opts": [
+        "0,5 Ω",
+        "1,5 Ω",
+        "1 Ω",
+        "2 Ω",
+        "5 Ω"
+      ],
+      "correct": 1,
+      "explicacion": "De $I = \\frac{\\varepsilon}{R + r}$ se despeja $r = \\frac{\\varepsilon}{I} - R$. Sustituyendo $\\varepsilon = 20\\text{ V}$, $I = 4\\text{ A}$ y $R = 3,5\\text{ }\\Omega$: primero $\\frac{20}{4} = 5\\text{ }\\Omega$, luego $r = 5 - 3,5 = 1,5\\text{ }\\Omega$. Verificación: $\\frac{20}{3,5 + 1,5} = 4\\text{ A}$. El distractor 5 Ω es la resistencia total sin restar $R$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comparan dos baterías de igual fem conectadas por separado al mismo foco de resistencia $R$. Si la batería A tiene menor resistencia interna que la batería B, se deduce que",
+      "opts": [
+        "la batería A entrega menor corriente eléctrica",
+        "ambas baterías entregan exactamente igual corriente",
+        "la batería B no tiene caída interna",
+        "la batería A entrega mayor corriente eléctrica",
+        "el foco reduce la fem de A"
+      ],
+      "correct": 3,
+      "explicacion": "En $I = \\frac{\\varepsilon}{R + r}$, la resistencia interna $r$ está en el denominador. Como la batería A tiene menor $r$, la resistencia total $R + r$ es menor y por tanto entrega mayor corriente a la misma carga $R$. Las demás opciones invierten o anulan el papel de $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cable conductor sin resistencia apreciable une accidentalmente el polo positivo y el polo negativo de una batería. Según la teoría, esta condición extrema se caracteriza porque",
+      "opts": [
+        "los bornes quedan sin carga externa",
+        "la corriente circulante se reduce a cero",
+        "el voltaje terminal iguala la fem",
+        "la resistencia externa se vuelve infinita",
+        "la batería funciona como circuito abierto"
+      ],
+      "correct": 0,
+      "explicacion": "Un cortocircuito ocurre al unir directamente los bornes de la fuente sin carga externa ($R = 0$). En esa situación solo la resistencia interna $r$ limita la corriente, que se vuelve máxima. Las demás opciones describen un circuito abierto o el caso opuesto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una batería de fem $\\varepsilon = 12\\text{ V}$ y resistencia interna $r = 0,4\\text{ }\\Omega$ sufre un cortocircuito accidental entre sus terminales, la corriente máxima que circulará es",
+      "opts": [
+        "4,8 A",
+        "12 A",
+        "30 A",
+        "15 A",
+        "48 A"
+      ],
+      "correct": 2,
+      "explicacion": "En cortocircuito $R = 0$, por lo que $I = \\frac{\\varepsilon}{r}$. Con $\\varepsilon = 12\\text{ V}$ y $r = 0,4\\text{ }\\Omega$: $I = \\frac{12}{0,4} = 30\\text{ A}$. Verificación: $30 \\times 0,4 = 12\\text{ V}$. El distractor 4,8 A resulta de multiplicar en lugar de dividir, y 12 A ignora el valor de $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al someter una fuente de resistencia interna $r = 0,6\\text{ }\\Omega$ a un cortocircuito, se registra una corriente máxima de $I = 20\\text{ A}$. La fuerza electromotriz de la fuente corresponde a",
+      "opts": [
+        "6 V",
+        "10 V",
+        "33,3 V",
+        "20,6 V",
+        "12 V"
+      ],
+      "correct": 4,
+      "explicacion": "De $I = \\frac{\\varepsilon}{r}$ se multiplican ambos lados por $r$ para obtener $\\varepsilon = I \\times r$. Sustituyendo $I = 20\\text{ A}$ y $r = 0,6\\text{ }\\Omega$: $\\varepsilon = 20 \\times 0,6 = 12\\text{ V}$. Verificación: $\\frac{12}{0,6} = 20\\text{ A}$. Los valores 20,6 V y 33,3 V provienen de sumar o dividir erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un acumulador de $\\varepsilon = 9\\text{ V}$ produce una corriente de cortocircuito igual a $I = 18\\text{ A}$ cuando se unen sus bornes. La resistencia interna de ese acumulador es",
+      "opts": [
+        "0,2 Ω",
+        "0,5 Ω",
+        "1 Ω",
+        "2 Ω",
+        "9 Ω"
+      ],
+      "correct": 1,
+      "explicacion": "De $I = \\frac{\\varepsilon}{r}$ se despeja $r = \\frac{\\varepsilon}{I}$. Sustituyendo $\\varepsilon = 9\\text{ V}$ e $I = 18\\text{ A}$: $r = \\frac{9}{18} = 0,5\\text{ }\\Omega$. Verificación: $\\frac{9}{0,5} = 18\\text{ A}$. El distractor 2 Ω invierte la fracción ($\frac{I}{\\varepsilon}$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al concepto de potencia eléctrica en una fuente real, evalúe los siguientes enunciados:\nI. Mide la rapidez con que la fuente entrega o disipa energía.\nII. Su valor se expresa en julios dentro del Sistema Internacional.\nIII. Permite analizar tanto la energía útil como la perdida internamente.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La potencia mide la rapidez con la que una fuente entrega energía a la carga o la disipa internamente (I y III correctos). El enunciado II es falso porque la unidad de potencia en el Sistema Internacional es el vatio (W), no el julio (que corresponde a energía)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería de fem $\\varepsilon = 12\\text{ V}$ suministra una corriente estable de $I = 4\\text{ A}$ a un sistema de iluminación. La potencia total consumida por dicha fuente es",
+      "opts": [
+        "48 W",
+        "8 W",
+        "16 W",
+        "36 W",
+        "3 W"
+      ],
+      "correct": 0,
+      "explicacion": "Se identifican $\\varepsilon = 12\\text{ V}$ e $I = 4\\text{ A}$. La potencia total de la fuente es $P = \\varepsilon \\times I$. Sustituyendo: $P = 12 \\times 4 = 48\\text{ W}$. Verificación: $\\frac{48}{4} = 12\\text{ V}$. Los distractores surgen de dividir (3 W), restar (8 W) o sumar (16 W)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una fuente eléctrica desarrolla una potencia total de $P = 72\\text{ W}$ mientras entrega una corriente de $I = 6\\text{ A}$, la fuerza electromotriz de la fuente es",
+      "opts": [
+        "6 V",
+        "9 V",
+        "12 V",
+        "18 V",
+        "66 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $P = \\varepsilon \\times I$ se dividen ambos lados entre $I$: $\\varepsilon = \\frac{P}{I}$. Sustituyendo $P = 72\\text{ W}$ e $I = 6\\text{ A}$: $\\varepsilon = \\frac{72}{6} = 12\\text{ V}$. Verificación: $12 \\times 6 = 72\\text{ W}$. El distractor 66 V resta en vez de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de $\\varepsilon = 9\\text{ V}$ trabaja suministrando una potencia total de $P = 45\\text{ W}$ al circuito al que está conectada. La intensidad de corriente que atraviesa la fuente es",
+      "opts": [
+        "3 A",
+        "4 A",
+        "9 A",
+        "6 A",
+        "5 A"
+      ],
+      "correct": 4,
+      "explicacion": "De $P = \\varepsilon \\times I$ se despeja $I = \\frac{P}{\\varepsilon}$. Sustituyendo $P = 45\\text{ W}$ y $\\varepsilon = 9\\text{ V}$: $I = \\frac{45}{9} = 5\\text{ A}$. Verificación: $9 \\times 5 = 45\\text{ W}$. Los demás valores resultan de cocientes erróneos o de repetir la fem."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería real de $\\varepsilon = 15\\text{ V}$ y resistencia interna $r = 1\\text{ }\\Omega$ entrega una corriente de $I = 2\\text{ A}$. Considerando la pérdida interna, la potencia útil entregada a la carga es",
+      "opts": [
+        "15 W",
+        "26 W",
+        "28 W",
+        "30 W",
+        "34 W"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica $P_{\\text{útil}} = \\varepsilon \\times I - I^{2} \\times r$. Con $\\varepsilon = 15\\text{ V}$, $I = 2\\text{ A}$ y $r = 1\\text{ }\\Omega$: potencia total $15 \\times 2 = 30\\text{ W}$, pérdida interna $2^{2} \\times 1 = 4\\text{ W}$. Luego $P_{\\text{útil}} = 30 - 4 = 26\\text{ W}$. El valor 28 W olvida elevar $I$ al cuadrado, 30 W omite $r$ y 34 W suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de resistencia interna $r = 1\\text{ }\\Omega$ suministra $I = 3\\text{ A}$ con una potencia útil de $P_{\\text{útil}} = 30\\text{ W}$ para la carga externa. La fem de esta fuente debe ser",
+      "opts": [
+        "10 V",
+        "11 V",
+        "15 V",
+        "13 V",
+        "39 V"
+      ],
+      "correct": 3,
+      "explicacion": "De $P_{\\text{útil}} = \\varepsilon \\times I - I^{2} \\times r$ se despeja $\\varepsilon = \\frac{P_{\\text{útil}} + I^{2} \\times r}{I}$. Sustituyendo: $I^{2} \\times r = 9 \\times 1 = 9\\text{ W}$, suma $30 + 9 = 39\\text{ W}$, y $\\varepsilon = \\frac{39}{3} = 13\\text{ V}$. Verificación: $13 \\times 3 - 9 = 30\\text{ W}$. El valor 11 V no eleva $I$ al cuadrado y 39 V no divide entre $I$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al operar una fuente de $\\varepsilon = 12\\text{ V}$ con corriente $I = 2\\text{ A}$, se mide una potencia útil de $P_{\\text{útil}} = 18\\text{ W}$ en la carga. La resistencia interna de la fuente vale",
+      "opts": [
+        "1,5 Ω",
+        "1 Ω",
+        "0,5 Ω",
+        "3 Ω",
+        "6 Ω"
+      ],
+      "correct": 0,
+      "explicacion": "De $P_{\\text{útil}} = \\varepsilon \\times I - I^{2} \\times r$ se despeja $r = \\frac{\\varepsilon \\times I - P_{\\text{útil}}}{I^{2}}$. Sustituyendo: $\\varepsilon \\times I = 24\\text{ W}$, diferencia $24 - 18 = 6\\text{ W}$, $I^{2} = 4$, y $r = \\frac{6}{4} = 1,5\\text{ }\\Omega$. Verificación: $24 - 4 \\times 1,5 = 18\\text{ W}$. El valor 3 Ω divide entre $I$ en vez de $I^{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre los bornes de una batería que entrega $I = 4\\text{ A}$ se mide un voltaje terminal de $V = 8\\text{ V}$. La potencia útil transferida al circuito externo es",
+      "opts": [
+        "2 W",
+        "12 W",
+        "32 W",
+        "16 W",
+        "64 W"
+      ],
+      "correct": 2,
+      "explicacion": "Se usa $P_{\\text{útil}} = I \\times V$ con $I = 4\\text{ A}$ y $V = 8\\text{ V}$. Sustituyendo: $P_{\\text{útil}} = 4 \\times 8 = 32\\text{ W}$. Verificación: $\\frac{32}{8} = 4\\text{ A}$. Los distractores surgen de dividir (2 W), sumar (12 W) o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo externo recibe una potencia útil de $P_{\\text{útil}} = 60\\text{ W}$ bajo un voltaje en bornes de $V = 12\\text{ V}$. La corriente que circula desde la fuente hacia el equipo es",
+      "opts": [
+        "4 A",
+        "12 A",
+        "6 A",
+        "8 A",
+        "5 A"
+      ],
+      "correct": 4,
+      "explicacion": "De $P_{\\text{útil}} = I \\times V$ se despeja $I = \\frac{P_{\\text{útil}}}{V}$. Sustituyendo $P_{\\text{útil}} = 60\\text{ W}$ y $V = 12\\text{ V}$: $I = \\frac{60}{12} = 5\\text{ A}$. Verificación: $5 \\times 12 = 60\\text{ W}$. Los demás valores corresponden a divisiones incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente entrega una potencia útil de $P_{\\text{útil}} = 54\\text{ W}$ cuando por sus bornes sale una corriente de $I = 6\\text{ A}$. El voltaje terminal en ese momento equivale a",
+      "opts": [
+        "6 V",
+        "9 V",
+        "8 V",
+        "12 V",
+        "48 V"
+      ],
+      "correct": 1,
+      "explicacion": "De $P_{\\text{útil}} = I \\times V$ se divide entre $I$ para hallar $V = \\frac{P_{\\text{útil}}}{I}$. Sustituyendo $P_{\\text{útil}} = 54\\text{ W}$ e $I = 6\\text{ A}$: $V = \\frac{54}{6} = 9\\text{ V}$. Verificación: $6 \\times 9 = 54\\text{ W}$. El valor 48 V proviene de restar $54 - 6$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea elegir una resistencia externa $R$ para conectarla a una batería real cuya resistencia interna es $r = 3\\text{ }\\Omega$, buscando la máxima transferencia de potencia externa. El valor adecuado de $R$ es",
+      "opts": [
+        "0 Ω",
+        "1,5 Ω",
+        "6 Ω",
+        "3 Ω",
+        "9 Ω"
+      ],
+      "correct": 3,
+      "explicacion": "La teoría establece que la potencia externa entregada por una fuente real alcanza su máximo cuando la resistencia de carga externa iguala a la resistencia interna ($R = r$). Si $r = 3\\text{ }\\Omega$, debe elegirse $R = 3\\text{ }\\Omega$. Con $R = 0$ hay cortocircuito sin potencia externa útil."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras muchos ciclos de uso, una batería recargable comienza a calentarse excesivamente al alimentar el mismo aparato. Este calentamiento ocurre porque",
+      "opts": [
+        "mayor resistencia interna disipa más potencia",
+        "la resistencia interna nula aumenta la fem",
+        "el voltaje terminal supera siempre la fem",
+        "el rendimiento supera cien por ciento",
+        "la corriente externa se vuelve nula"
+      ],
+      "correct": 0,
+      "explicacion": "Al aumentar la resistencia interna $r$ en una batería envejecida, crece la potencia disipada en su interior ($I^{2} \\times r$). Esa mayor disipación interna transforma más energía en calor, provocando sobrecalentamiento. Las demás opciones contradicen el comportamiento físico de una batería real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el análisis energético de un generador real, se afirma que su rendimiento $\\eta$ vale 0,75. Esto significa físicamente que",
+      "opts": [
+        "la potencia total supera la carga externa",
+        "la resistencia interna triplica la externa",
+        "compara potencia útil con potencia total",
+        "toda la energía se pierde como calor",
+        "la fem equivale a cero coma setenta y cinco voltios"
+      ],
+      "correct": 2,
+      "explicacion": "El rendimiento ($\\eta$) es la magnitud que compara la potencia útil entregada a la carga frente a la potencia total producida por la fuente. Un valor de 0,75 indica que tres cuartos de la potencia total se aprovechan en la carga. Las demás opciones confunden el significado físico de $\\eta$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente real con resistencia interna $r = 2\\text{ }\\Omega$ alimenta una carga externa de $R = 6\\text{ }\\Omega$. El rendimiento $\\eta$ de la fuente en estas condiciones es",
+      "opts": [
+        "0,25",
+        "0,33",
+        "0,50",
+        "0,80",
+        "0,75"
+      ],
+      "correct": 4,
+      "explicacion": "Se aplica $\\eta = \\frac{R}{R + r}$. Con $R = 6\\text{ }\\Omega$ y $r = 2\\text{ }\\Omega$: primero $R + r = 8\\text{ }\\Omega$, luego $\\eta = \\frac{6}{8} = 0,75$ (es decir, 75 %). El valor 0,25 corresponde a la fracción perdida ($\frac{r}{R + r}$) y 0,33 divide $\frac{r}{R}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se requiere que una fuente de resistencia interna $r = 2\\text{ }\\Omega$ trabaje con un rendimiento de $\\eta = 0,8$. La resistencia externa $R$ que debe conectarse a la fuente es",
+      "opts": [
+        "1,6 Ω",
+        "8 Ω",
+        "6 Ω",
+        "4 Ω",
+        "10 Ω"
+      ],
+      "correct": 1,
+      "explicacion": "De $\\eta = \\frac{R}{R + r}$ se despeja $R = \\frac{\\eta \\times r}{1 - \\eta}$. Con $\\eta = 0,8$ y $r = 2\\text{ }\\Omega$: numerador $0,8 \\times 2 = 1,6$, denominador $1 - 0,8 = 0,2$, luego $R = \\frac{1,6}{0,2} = 8\\text{ }\\Omega$. Verificación: $\\frac{8}{8 + 2} = 0,8$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una carga externa de $R = 6\\text{ }\\Omega$ funciona conectada a una batería cuyo rendimiento medido es $\\eta = 0,6$. El valor de la resistencia interna $r$ de la batería es",
+      "opts": [
+        "2,4 Ω",
+        "3,6 Ω",
+        "6 Ω",
+        "4 Ω",
+        "10 Ω"
+      ],
+      "correct": 3,
+      "explicacion": "De $\\eta = \\frac{R}{R + r}$ se despeja $r = \\frac{R \\times (1 - \\eta)}{\\eta}$. Con $R = 6\\text{ }\\Omega$ y $\\eta = 0,6$: primero $1 - 0,6 = 0,4$, numerador $6 \\times 0,4 = 2,4$, luego $r = \\frac{2,4}{0,6} = 4\\text{ }\\Omega$. Verificación: $\\frac{6}{6 + 4} = 0,6$. El distractor 3,6 Ω multiplica $6 \\times 0,6$ y 10 Ω es la resistencia total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reloj de pared funciona de forma autónoma gracias a un pequeño cilindro que genera voltaje mediante reacciones electroquímicas entre sus electrodos. Este dispositivo corresponde a",
+      "opts": [
+        "una pila de energía química",
+        "una celda solar de luz incidente",
+        "un termopar de conductores soldados",
+        "un aerogenerador de viento continuo",
+        "un generador de rotor giratorio"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia son las reacciones electroquímicas entre electrodos, que caracterizan a las baterías y pilas al convertir energía química en eléctrica. Las demás fuentes utilizan luz (celda solar), diferencia térmica (termopar), viento (aerogenerador) o movimiento con rotor y estator (generador eléctrico)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una central aprovecha el giro mecánico de un rotor frente a un estator fijo para producir voltaje mediante inducción electromagnética. Este dispositivo es un",
+      "opts": [
+        "acumulador químico recargable",
+        "termopar de unión soldada",
+        "generador eléctrico convencional",
+        "celda solar de energía luminosa",
+        "pila seca no recargable"
+      ],
+      "correct": 2,
+      "explicacion": "La presencia de un rotor giratorio y un estator que transforman energía de movimiento en electricidad mediante inducción electromagnética define a un generador eléctrico. Las demás alternativas dependen de energía química, térmica o luminosa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo colocado en un techo convierte directamente la luz del sol en energía eléctrica sin utilizar reacciones químicas ni piezas giratorias. Se trata de",
+      "opts": [
+        "un aerogenerador de palas giratorias",
+        "una celda de combustión externa",
+        "un acumulador de plomo-ácido",
+        "un termopar de unión metálica",
+        "una celda solar fotovoltaica"
+      ],
+      "correct": 4,
+      "explicacion": "Las celdas solares producen una fem mediante la conversión directa de la luz solar u otra luz incidente en electricidad, sin reacciones químicas ni movimiento mecánico. Las otras opciones usan viento, reactivos de combustión, diferencia de temperatura o reacciones electroquímicas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calentar uno de los extremos de dos conductores distintos unidos mediante una soldadura, se registra un pequeño voltaje entre ellos. El dispositivo descrito es",
+      "opts": [
+        "una pila seca común",
+        "un termopar termoeléctrico",
+        "un generador con rotor",
+        "una celda solar directa",
+        "un aerogenerador eléctrico"
+      ],
+      "correct": 1,
+      "explicacion": "Los termopares están constituidos por dos conductores unidos mediante una soldadura y transforman una diferencia de temperatura en energía eléctrica. Las demás fuentes dependen de energía química, mecánica, luminosa o eólica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a una celda de combustión comparada con una batería común, evalúe los siguientes enunciados:\nI. Ambas obtienen electricidad a partir de energía química.\nII. La celda de combustión recibe sus reactivos desde el exterior.\nIII. La celda de combustión transforma únicamente energía del viento.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Tanto las baterías como las celdas de combustión aprovechan energía química (I correcto). La diferencia es que las celdas de combustión reciben continuamente sus reactivos desde una fuente externa (II correcto). El enunciado III es falso porque el viento corresponde a los aerogeneradores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una zona costera ventosa, unas torres con palas giratorias impulsan un eje acoplado a un generador para producir electricidad. Estas instalaciones corresponden a",
+      "opts": [
+        "aerogeneradores de energía eólica",
+        "celdas de combustión continua",
+        "termopares de alta temperatura",
+        "celdas solares de techo",
+        "baterías químicas selladas"
+      ],
+      "correct": 0,
+      "explicacion": "Los aerogeneradores utilizan palas giratorias movidas por el viento para accionar un generador eléctrico y así producir fuerza electromotriz. Las demás alternativas corresponden a fuentes térmicas, químicas o luminosas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un vehículo necesita una batería de plomo-ácido que suministre corriente al arrancar y luego vuelva a recuperar su energía mientras el motor opera. Esta aplicación aprovecha que dicho acumulador",
+      "opts": [
+        "funciona sin ninguna resistencia interna",
+        "solo puede descargarse una vez",
+        "puede cargarse y descargarse repetidamente",
+        "convierte luz solar directamente",
+        "opera mediante un termopar soldado"
+      ],
+      "correct": 2,
+      "explicacion": "Los acumuladores de automóvil de plomo-ácido se caracterizan por poder cargarse y descargarse, lo que permite reutilizarlos continuamente. Las otras opciones contradicen su carácter recargable o confunden su mecanismo con energía solar o térmica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Después de agotarse la pila de un control remoto, un estudiante intenta recargarla conectándola a un cargador como si fuera la batería de un auto. Esto resulta impropio porque",
+      "opts": [
+        "toda batería química es siempre no recargable",
+        "las pilas carecen de reacciones químicas internas",
+        "las pilas solo funcionan como termopares",
+        "los controles operan sin fuente de fem",
+        "las pilas secas comunes no son recargables"
+      ],
+      "correct": 4,
+      "explicacion": "A diferencia de los acumuladores de automóvil de plomo-ácido, las pilas secas comunes no son recargables una vez agotadas. Las demás afirmaciones son falsas porque sí emplean reacciones químicas, no son termopares y no toda batería es descartable."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería real de fem $\\varepsilon = 12\\text{ V}$ y resistencia interna $r = 2\\text{ }\\Omega$ se conecta a una carga externa $R = 4\\text{ }\\Omega$. Si se mide la diferencia de potencial entre los bornes de la batería durante su funcionamiento, el valor registrado será",
+      "opts": [
+        "6 V",
+        "8 V",
+        "10 V",
+        "12 V",
+        "16 V"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallamos la corriente del circuito con $I = \\frac{\\varepsilon}{R + r} = \\frac{12}{4 + 2} = \\frac{12}{6} = 2\\text{ A}$.\n2. Calculamos el voltaje en bornes con $V = \\varepsilon - I \\times r = 12 - (2 \\times 2) = 12 - 4 = 8\\text{ V}$.\n3. El resultado es menor que la fem debido a la caída interna de 4 V. Verificación: la carga recibe $2 \\times 4 = 8\\text{ V}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un laboratorio compara una fuente ideal y una fuente real de igual fem conectadas sucesivamente a una carga externa que exige mayor corriente cada vez. Analice las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La fuente ideal mantiene su voltaje terminal constante aunque crezca la corriente.",
+          "correct": true
+        },
+        {
+          "texto": "En la fuente real, la caída interna aumenta al incrementarse la corriente.",
+          "correct": true
+        },
+        {
+          "texto": "En circuito abierto, ambas fuentes muestran voltajes terminales diferentes.",
+          "correct": false
+        }
+      ],
+      "explicacion": "La fuente ideal carece de resistencia interna ($r = 0$), por lo que su voltaje en bornes no cambia al variar la corriente. En la fuente real, la caída $I \\times r$ crece con $I$ y reduce $V$. Sin embargo, en circuito abierto ($I = 0$) ambas presentan $V = \\varepsilon$, por lo que la tercera proposición es falsa."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si una fuente real de fem 12 V y resistencia interna 0,5 Ω sufre un ___1___, su resistencia externa se anula y la corriente alcanza un valor máximo de ___2___.",
+      "opts": [
+        [
+          "cortocircuito",
+          "24 A"
+        ],
+        [
+          "circuito abierto",
+          "24 A"
+        ],
+        [
+          "cortocircuito",
+          "6 A"
+        ],
+        [
+          "circuito abierto",
+          "0 A"
+        ],
+        [
+          "cortocircuito",
+          "12 A"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Unir los bornes sin carga externa ($R = 0$) define un cortocircuito.\n2. En esa condición, la corriente máxima se calcula con $I = \\frac{\\varepsilon}{r} = \\frac{12}{0,5} = 24\\text{ A}$.\nVerificación: $24 \\times 0,5 = 12\\text{ V}$. Las demás opciones confunden la condición con circuito abierto o realizan operaciones incorrectas."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una instalación energética combina distintas fuentes de fem para abastecer equipos rurales. Relacione cada fuente de la columna A con el mecanismo de transformación que la explica en la columna B:",
+      "columnaA": [
+        "1. Termopar en caldera",
+        "2. Celda solar en techo",
+        "3. Aerogenerador costero"
+      ],
+      "columnaB": [
+        "a) Palas giratorias que accionan un generador",
+        "b) Dos conductores unidos por una soldadura",
+        "c) Conversión directa de la luz incidente"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "El termopar aprovecha diferencias de temperatura mediante dos conductores unidos por una soldadura (1b). La celda solar convierte directamente la luz incidente en electricidad (2c). El aerogenerador utiliza palas giratorias impulsadas por el viento para accionar un generador eléctrico (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de $\\varepsilon = 15\\text{ V}$ y resistencia interna $r = 2\\text{ }\\Omega$ alimenta una lámpara de resistencia $R = 3\\text{ }\\Omega$. La potencia útil que recibe dicha lámpara durante su operación es",
+      "opts": [
+        "9 W",
+        "18 W",
+        "45 W",
+        "27 W",
+        "63 W"
+      ],
+      "correct": 3,
+      "explicacion": "1. Determinamos la corriente total: $I = \\frac{\\varepsilon}{R + r} = \\frac{15}{3 + 2} = 3\\text{ A}$.\n2. Calculamos el voltaje terminal: $V = \\varepsilon - I \\times r = 15 - 3 \\times 2 = 9\\text{ V}$.\n3. Obtenemos la potencia útil: $P_{\\text{útil}} = I \\times V = 3 \\times 9 = 27\\text{ W}$.\nVerificación: $15 \\times 3 - 3^{2} \\times 2 = 45 - 18 = 27\\text{ W}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un taller se conecta una carga externa $R$ a una batería real con resistencia interna $r = 4\\text{ }\\Omega$ y se ajustan distintos valores de $R$. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Cuando $R = 4\\text{ }\\Omega$, la potencia externa transferida alcanza su valor máximo.",
+          "correct": true
+        },
+        {
+          "texto": "Si $R = 4\\text{ }\\Omega$, el rendimiento de la fuente es exactamente 0,50.",
+          "correct": true
+        },
+        {
+          "texto": "Aumentar $r$ mantiene intacta la potencia útil entregada a $R$.",
+          "correct": false
+        },
+        {
+          "texto": "Con $R = 0$, la corriente se vuelve máxima y ocurre un cortocircuito.",
+          "correct": true
+        }
+      ],
+      "explicacion": "La potencia externa es máxima cuando $R = r = 4\\text{ }\\Omega$. En ese punto, $\\eta = \\frac{4}{4 + 4} = 0,50$. Con $R = 0$ hay cortocircuito y corriente máxima. En cambio, aumentar $r$ incrementa la caída interna y las pérdidas, reduciendo la potencia útil."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una fuente de 12 V impulsa una carga de 3 C entregando ___1___ de energía; si al operar con 2 A su voltaje terminal baja a 10 V, la potencia útil es ___2___ y su potencia total es ___3___.",
+      "opts": [
+        [
+          "15 J",
+          "20 W",
+          "12 W"
+        ],
+        [
+          "4 J",
+          "20 W",
+          "24 W"
+        ],
+        [
+          "36 J",
+          "24 W",
+          "20 W"
+        ],
+        [
+          "36 J",
+          "12 W",
+          "24 W"
+        ],
+        [
+          "36 J",
+          "20 W",
+          "24 W"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Energía: $W = \\varepsilon \\times q = 12 \\times 3 = 36\\text{ J}$.\n2. Potencia útil: $P_{\\text{útil}} = I \\times V = 2 \\times 10 = 20\\text{ W}$.\n3. Potencia total: $P = \\varepsilon \\times I = 12 \\times 2 = 24\\text{ W}$.\nVerificación: la caída interna es $12 - 10 = 2\\text{ V}$, con pérdida de $2 \\times 2 = 4\\text{ W}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición de operación de una batería real de fem $\\varepsilon$ y resistencia interna $r$ con la consecuencia física que corresponde:",
+      "columnaA": [
+        "1. Circuito abierto ($I = 0$)",
+        "2. Carga igual a interna ($R = r$)",
+        "3. Bornes unidos directamente ($R = 0$)"
+      ],
+      "columnaB": [
+        "a) Corriente máxima igual a $\\varepsilon / r$",
+        "b) Voltaje terminal igual a la fem",
+        "c) Máxima transferencia de potencia externa"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "En circuito abierto ($I = 0$), la caída interna se anula y $V = \\varepsilon$ (1b). Cuando la carga externa iguala a la interna ($R = r$), la potencia externa es máxima (2c). Al unir los bornes ($R = 0$), ocurre cortocircuito con corriente máxima $\\frac{\\varepsilon}{r}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un acumulador de $\\varepsilon = 18\\text{ V}$ produce una corriente de cortocircuito de $36\\text{ A}$ al unir sus terminales. Si luego se conecta correctamente a una carga externa $R = 4\\text{ }\\Omega$, la intensidad de corriente que entrega es",
+      "opts": [
+        "2 A",
+        "4 A",
+        "4,5 A",
+        "6 A",
+        "9 A"
+      ],
+      "correct": 1,
+      "explicacion": "1. Del cortocircuito hallamos la resistencia interna: $r = \\frac{\\varepsilon}{I} = \\frac{18}{36} = 0,5\\text{ }\\Omega$.\n2. Con la carga externa $R = 4\\text{ }\\Omega$, calculamos la corriente total: $I = \\frac{\\varepsilon}{R + r} = \\frac{18}{4 + 0,5} = \\frac{18}{4,5} = 4\\text{ A}$.\nVerificación: $4 \\times 4,5 = 18\\text{ V}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico diagnostica una batería de automóvil (plomo-ácido) envejecida y una pila seca común ya agotada. A partir de la teoría sobre fuentes reales y comunes, evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El acumulador de plomo-ácido puede recargarse para volver a usarse.",
+          "correct": true
+        },
+        {
+          "texto": "La pila seca común puede recargarse igual que el acumulador.",
+          "correct": false
+        },
+        {
+          "texto": "Una batería envejecida con mayor $r$ puede sobrecalentarse al operar.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Los acumuladores de plomo-ácido permiten cargarse y descargarse, mientras que las pilas secas comunes no son recargables. Además, el aumento de resistencia interna $r$ eleva la potencia disipada dentro de la batería, lo que puede provocar sobrecalentamiento."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una fuente real con $\\varepsilon = 10\\text{ V}$ y $r = 2\\text{ }\\Omega$ alimenta una carga $R = 8\\text{ }\\Omega$. La corriente del circuito es ___1___, el voltaje en bornes resulta ___2___ y el rendimiento alcanza ___3___.",
+      "opts": [
+        [
+          "1 A",
+          "8 V",
+          "0,80"
+        ],
+        [
+          "1,25 A",
+          "8 V",
+          "0,80"
+        ],
+        [
+          "1 A",
+          "10 V",
+          "0,20"
+        ],
+        [
+          "1 A",
+          "2 V",
+          "0,80"
+        ],
+        [
+          "0,8 A",
+          "8 V",
+          "0,20"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Corriente: $I = \\frac{10}{8 + 2} = 1\\text{ A}$.\n2. Voltaje en bornes: $V = 10 - (1 \\times 2) = 8\\text{ V}$.\n3. Rendimiento: $\\eta = \\frac{8}{8 + 2} = 0,80$.\nVerificación: la caída interna es 2 V y la carga recibe 8 V (80 % de 10 V)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada magnitud o parámetro eléctrico con la expresión matemática que permite calcularlo en un circuito con fuente real:",
+      "columnaA": [
+        "1. Potencia total de la fuente",
+        "2. Potencia útil en la carga",
+        "3. Rendimiento energético"
+      ],
+      "columnaB": [
+        "a) $R / (R + r)$",
+        "b) $\\varepsilon \\times I$",
+        "c) $\\varepsilon \\times I - I^{2} \\times r$"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "La potencia total consumida por la fuente es $\\varepsilon \\times I$ (1b). La potencia útil entregada a la carga resta la disipación interna: $\\varepsilon \\times I - I^{2} \\times r$ (2c). El rendimiento compara potencia útil y total mediante $\\frac{R}{R + r}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una batería de fem $\\varepsilon = 12\\text{ V}$ entrega una potencia útil de $36\\text{ W}$ a una carga con voltaje terminal de $9\\text{ V}$. Si accidentalmente se unen sus bornes en cortocircuito, la corriente máxima será",
+      "opts": [
+        "4 A",
+        "9 A",
+        "12 A",
+        "24 A",
+        "16 A"
+      ],
+      "correct": 4,
+      "explicacion": "1. De la potencia útil hallamos la corriente: $I = \\frac{P_{\\text{útil}}}{V} = \\frac{36}{9} = 4\\text{ A}$.\n2. Con el voltaje terminal hallamos la resistencia interna: $r = \\frac{\\varepsilon - V}{I} = \\frac{12 - 9}{4} = 0,75\\text{ }\\Omega$.\n3. En cortocircuito: $I = \\frac{\\varepsilon}{r} = \\frac{12}{0,75} = 16\\text{ A}$.\nVerificación: $16 \\times 0,75 = 12\\text{ V}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un ensayo de laboratorio se miden una pila nueva y una pila agotada de igual fem nominal de 1,5 V alimentando el mismo dispositivo. Respecto al comportamiento esperado, evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La pila agotada presenta una mayor resistencia interna que la nueva.",
+          "correct": true
+        },
+        {
+          "texto": "Con igual carga externa, la pila agotada entrega mayor corriente.",
+          "correct": false
+        },
+        {
+          "texto": "La caída interna de voltaje será mayor en la pila nueva.",
+          "correct": false
+        },
+        {
+          "texto": "En ambas, la fem representa energía suministrada por unidad de carga.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Al agotarse una pila aumenta $r$, lo que reduce la corriente ($I = \\frac{\\varepsilon}{R + r}$) e incrementa la caída interna en la agotada (haciendo falsas la segunda y tercera). En todo caso, la fem sigue definiéndose como energía por unidad de carga."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si una fuente de $\\varepsilon = 12\\text{ V}$ y $r = 2\\text{ }\\Omega$ opera con un rendimiento de 0,75, la carga externa vale ___1___, la corriente es ___2___ y la potencia total consumida es ___3___.",
+      "opts": [
+        [
+          "6 Ω",
+          "2 A",
+          "18 W"
+        ],
+        [
+          "4 Ω",
+          "2 A",
+          "24 W"
+        ],
+        [
+          "6 Ω",
+          "1,5 A",
+          "18 W"
+        ],
+        [
+          "8 Ω",
+          "1,2 A",
+          "14,4 W"
+        ],
+        [
+          "6 Ω",
+          "1,5 A",
+          "12 W"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. De $\\eta = \\frac{R}{R + r}$ despejamos $R = \\frac{\\eta \\times r}{1 - \\eta} = \\frac{0,75 \\times 2}{0,25} = 6\\text{ }\\Omega$.\n2. Corriente: $I = \\frac{12}{6 + 2} = 1,5\\text{ A}$.\n3. Potencia total: $P = \\varepsilon \\times I = 12 \\times 1,5 = 18\\text{ W}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación práctica descrita en la columna A con la explicación física o tipo de fuente correspondiente en la columna B:",
+      "columnaA": [
+        "1. Pilas de reloj agotadas no recuperables",
+        "2. Rotor y estator produciendo electricidad",
+        "3. Batería caliente tras muchas recargas"
+      ],
+      "columnaB": [
+        "a) Mayor resistencia interna disipa más potencia",
+        "b) Pilas secas comunes no son recargables",
+        "c) Generador eléctrico por inducción electromagnética"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "Las pilas secas comunes no pueden recargarse (1b). Un rotor giratorio junto a un estator conforma un generador eléctrico por inducción (2c). El calentamiento excesivo en baterías envejecidas se debe al aumento de $r$ y la mayor potencia disipada internamente (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conecta una carga variable $R$ a una batería real de fem $\\varepsilon = 12\\text{ V}$ y resistencia interna $r = 3\\text{ }\\Omega$. Cuando el circuito opera en la condición de máxima potencia externa transferida, la potencia útil entregada a $R$ es",
+      "opts": [
+        "6 W",
+        "12 W",
+        "18 W",
+        "24 W",
+        "36 W"
+      ],
+      "correct": 1,
+      "explicacion": "1. La potencia externa es máxima cuando $R = r = 3\\text{ }\\Omega$.\n2. Hallamos la corriente: $I = \\frac{\\varepsilon}{R + r} = \\frac{12}{3 + 3} = 2\\text{ A}$.\n3. Calculamos la potencia útil: $P_{\\text{útil}} = \\varepsilon \\times I - I^{2} \\times r = 12 \\times 2 - 2^{2} \\times 3 = 24 - 12 = 12\\text{ W}$.\nVerificación: la mitad de la potencia total (24 W) llega a la carga."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza un esquema con una fuente de dos líneas paralelas desiguales etiquetada con 12 V y afirma lo siguiente sobre el circuito:",
+      "proposiciones": [
+        {
+          "texto": "La línea larga del símbolo representa el polo positivo de la fuente.",
+          "correct": true
+        },
+        {
+          "texto": "La etiqueta de 12 V indica que entrega doce julios por culombio.",
+          "correct": true
+        },
+        {
+          "texto": "Al impulsar 3 C de carga, la fuente entrega exactamente 4 J de energía.",
+          "correct": false
+        },
+        {
+          "texto": "Si la fuente fuera ideal, su voltaje terminal sería 12 V con cualquier carga.",
+          "correct": true
+        }
+      ],
+      "explicacion": "La línea larga indica el polo positivo y $12\\text{ V} = 12\\text{ J}/\\text{C}$. En una fuente ideal, $V = \\varepsilon = 12\\text{ V}$ siempre. La tercera proposición es falsa porque $W = \\varepsilon \\times q = 12 \\times 3 = 36\\text{ J}$, no 4 J."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una fuente de fem 15 V impulsa una carga $q = 4\\text{ C}$ suministrando ___1___ de energía; si trabaja en circuito abierto su voltaje en bornes es ___2___, y si se conecta a una carga igual a su resistencia interna ($R = r$) su rendimiento es ___3___.",
+      "opts": [
+        [
+          "60 J",
+          "15 V",
+          "0,50"
+        ],
+        [
+          "3,75 J",
+          "15 V",
+          "0,50"
+        ],
+        [
+          "60 J",
+          "0 V",
+          "0,50"
+        ],
+        [
+          "60 J",
+          "15 V",
+          "1,00"
+        ],
+        [
+          "19 J",
+          "7,5 V",
+          "0,50"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Energía: $W = \\varepsilon \\times q = 15 \\times 4 = 60\\text{ J}$.\n2. En circuito abierto ($I = 0$), el voltaje terminal equivale a la fem: 15 V.\n3. Cuando $R = r$, el rendimiento es $\\eta = \\frac{r}{r + r} = 0,50$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un proyecto escolar compara tres aplicaciones diferentes de fuerza electromotriz. Relacione cada necesidad del proyecto con la fuente más apropiada según su principio de operación:",
+      "columnaA": [
+        "1. Energía usando reactivos suministrados externamente",
+        "2. Medición eléctrica por diferencia de temperatura",
+        "3. Batería automotriz capaz de recargarse"
+      ],
+      "columnaB": [
+        "a) Acumulador de plomo-ácido",
+        "b) Celda de combustión",
+        "c) Termopar"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "La celda de combustión utiliza combustión química con reactivos suministrados desde el exterior (1b). El termopar convierte diferencias de temperatura en electricidad (2c). El acumulador de automóvil de plomo-ácido permite cargarse y descargarse (3a)."
+    }
+  ]
+}

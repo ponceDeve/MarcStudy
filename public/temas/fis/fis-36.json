@@ -1,0 +1,1527 @@
+{
+  "curso": "Física",
+  "tema": "Condensadores, Conexión de condensadores y Energía almacenada",
+  "glosario": {
+    "Condensador": "Dispositivo de dos conductores que almacena carga eléctrica.",
+    "Capacitancia": "Relación entre carga almacenada y voltaje entre placas.",
+    "Faradio": "Unidad del Sistema Internacional para la capacitancia eléctrica.",
+    "Dieléctrico": "Material aislante colocado entre las placas conductoras.",
+    "Polarización": "Reordenamiento interno de cargas dentro de un dieléctrico.",
+    "Permitividad del vacío": "Constante eléctrica que caracteriza al espacio vacío.",
+    "Ruptura dieléctrica": "Pérdida de capacidad aislante por voltaje excesivo.",
+    "Densidad de energía": "Energía eléctrica almacenada por unidad de volumen.",
+    "Julio": "Unidad del Sistema Internacional para medir la energía."
+  },
+  "theory": [
+    {
+      "titulo": "Condensador y capacitancia",
+      "puntos": [
+        {
+          "texto": "Un «condensador» tiene dos conductores aislados con cargas opuestas.",
+          "explicacion": "Las dos placas conductoras están separadas por un espacio vacío o un material aislante para evitar que las cargas se junten directamente. Una placa acumula carga positiva (+Q) y la otra carga negativa (−Q) de igual magnitud."
+        },
+        {
+          "texto": "El condensador almacena «carga eléctrica» y energía en su campo.",
+          "explicacion": "Al separar cargas de distinto signo entre las placas se forma un campo eléctrico en la región intermedia. Ese campo mantiene guardada la energía eléctrica hasta que el dispositivo se descarga en un circuito."
+        },
+        {
+          "texto": "La «capacitancia» (C) relaciona carga almacenada y voltaje aplicado.",
+          "explicacion": "Esta magnitud indica cuánta carga puede retener un condensador por cada voltio de diferencia de potencial aplicado entre sus placas. Un dispositivo con mayor capacitancia almacena más carga bajo el mismo voltaje."
+        },
+        {
+          "texto": "La fórmula de la capacitancia es $C = \\frac{Q}{V}$.",
+          "explicacion": "La letra Q representa la carga de una placa en culombios (C) y V la diferencia de potencial en voltios (V). Ejemplo: si una placa almacena $Q = 6 \\times 10^{-6}$ C con un voltaje $V = 3$ V, entonces $C = \\frac{6 \\times 10^{-6}}{3} = 2 \\times 10^{-6}$ F, es decir, 2 $\\mu$F."
+        },
+        {
+          "texto": "Despeje de carga: $Q = C \\cdot V$.",
+          "explicacion": "Partimos de $C = \\frac{Q}{V}$ para encontrar la carga Q. Datos ilustrativos: $C = 5 \\times 10^{-6}$ F y $V = 10$ V. Multiplicamos ambos lados por V para aislar Q y obtenemos $Q = C \\cdot V$. Al sustituir: $Q = (5 \\times 10^{-6}) \\times 10 = 50 \\times 10^{-6}$ C, equivalentes a 50 $\\mu$C almacenados en cada placa."
+        },
+        {
+          "texto": "Despeje de voltaje: $V = \\frac{Q}{C}$.",
+          "explicacion": "Partimos de $C = \\frac{Q}{V}$ para hallar la diferencia de potencial V. Datos ilustrativos: $Q = 24 \\times 10^{-6}$ C y $C = 4 \\times 10^{-6}$ F. Multiplicamos ambos lados por V ($C \\cdot V = Q$) y dividimos ambos lados entre C para aislar V: $V = \\frac{Q}{C}$. Al sustituir: $V = \\frac{24 \\times 10^{-6}}{4 \\times 10^{-6}} = 6$ V entre las placas."
+        },
+        {
+          "texto": "El «faradio» (F) es la unidad del Sistema Internacional (SI).",
+          "explicacion": "Un faradio equivale a un culombio dividido entre un voltio ($1$ F = $1$ C / $1$ V). Como el faradio es una unidad muy grande en la práctica, los dispositivos comunes suelen medirse en submúltiplos."
+        },
+        {
+          "texto": "Los submúltiplos comunes son milifaradio, microfaradio y picofaradio.",
+          "explicacion": "Un milifaradio (mF) equivale a $10^{-3}$ F, un microfaradio ($\\mu$F) equivale a $10^{-6}$ F y un picofaradio (pF) equivale a $10^{-12}$ F. Estas escalas permiten expresar con comodidad las capacitancias usadas en circuitos reales."
+        },
+        {
+          "texto": "La capacitancia depende solo de geometría y material aislante.",
+          "explicacion": "Modificar la carga o el voltaje no cambia el valor de C, porque al duplicar el voltaje también se duplica la carga y su cociente permanece constante. Solo cambiar la forma, el tamaño, la separación o el aislante altera C."
+        },
+        {
+          "texto": "Al cargarse, el condensador iguala el voltaje de la batería.",
+          "explicacion": "La batería impulsa cargas hacia las placas hasta que la diferencia de potencial entre ellas alcanza exactamente el valor de la fuente. En ese instante el proceso de carga se detiene."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos según geometría",
+      "puntos": [
+        {
+          "texto": "La «geometría» de los conductores determina la capacitancia.",
+          "explicacion": "La forma y disposición espacial de las placas o conductores fijan cómo se distribuye el campo eléctrico entre ellos. Por eso cada diseño geométrico tiene su propia expresión matemática para C."
+        },
+        {
+          "texto": "En «placas paralelas», la fórmula es $C = \\frac{\\varepsilon_0 A}{d}$.",
+          "explicacion": "En el vacío, A es el área de una placa en metros cuadrados ($\\text{m}^2$), d es la separación en metros (m) y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m. Ejemplo: si $A = 0,2$ $\\text{m}^2$ y $d = 2 \\times 10^{-3}$ m, entonces $C = \\frac{8,85 \\times 10^{-12} \\times 0,2}{2 \\times 10^{-3}} = 8,85 \\times 10^{-10}$ F, o 885 pF."
+        },
+        {
+          "texto": "Despeje de área: $A = \\frac{C \\cdot d}{\\varepsilon_0}$.",
+          "explicacion": "Partimos de $C = \\frac{\\varepsilon_0 A}{d}$ para encontrar el área A. Datos ilustrativos: $C = 1,77 \\times 10^{-9}$ F, $d = 1 \\times 10^{-3}$ m y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m. Multiplicamos ambos lados por d y dividimos entre $\\varepsilon_0$ para aislar A: $A = \\frac{C \\cdot d}{\\varepsilon_0}$. Al sustituir: $A = \\frac{1,77 \\times 10^{-9} \\times 1 \\times 10^{-3}}{8,85 \\times 10^{-12}} = 0,2$ $\\text{m}^2$ de superficie por placa."
+        },
+        {
+          "texto": "Despeje de separación: $d = \\frac{\\varepsilon_0 A}{C}$.",
+          "explicacion": "Partimos de $C = \\frac{\\varepsilon_0 A}{d}$ para hallar la distancia d. Datos ilustrativos: $A = 0,5$ $\\text{m}^2$, $C = 8,85 \\times 10^{-10}$ F y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m. Multiplicamos ambos lados por d y dividimos entre C para aislar d: $d = \\frac{\\varepsilon_0 A}{C}$. Al sustituir: $d = \\frac{8,85 \\times 10^{-12} \\times 0,5}{8,85 \\times 10^{-10}} = 5 \\times 10^{-3}$ m, equivalentes a 5 mm entre placas."
+        },
+        {
+          "texto": "Una «esfera conductora aislada» tiene capacitancia $C = 4 \\pi \\varepsilon_0 R$.",
+          "explicacion": "R es el radio de la esfera en metros (m) y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m. Ejemplo: para $R = 0,09$ m y $\\pi \\approx 3,1416$, $C = 4 \\times 3,1416 \\times 8,85 \\times 10^{-12} \\times 0,09 \\approx 1,00 \\times 10^{-11}$ F, cerca de 10 pF."
+        },
+        {
+          "texto": "Despeje de radio: $R = \\frac{C}{4 \\pi \\varepsilon_0}$.",
+          "explicacion": "Partimos de $C = 4 \\pi \\varepsilon_0 R$ para calcular el radio R. Datos ilustrativos: $C = 1,112 \\times 10^{-10}$ F, $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m y $\\pi \\approx 3,1416$. Dividimos ambos lados entre $4 \\pi \\varepsilon_0$ para aislar R: $R = \\frac{C}{4 \\pi \\varepsilon_0}$. Calculamos $4 \\times 3,1416 \\times 8,85 \\times 10^{-12} \\approx 1,112 \\times 10^{-10}$, entonces $R = \\frac{1,112 \\times 10^{-10}}{1,112 \\times 10^{-10}} = 1,00$ m."
+        },
+        {
+          "texto": "La «permitividad del vacío» ($\\varepsilon_0$) vale $8,85 \\times 10^{-12}$ F/m.",
+          "explicacion": "Es la constante eléctrica que aparece al calcular la capacitancia cuando entre los conductores solo hay vacío. Fija la escala de cuánta carga se almacena para una geometría dada sin material aislante."
+        },
+        {
+          "texto": "En placas paralelas, mayor área o menor separación aumenta C.",
+          "explicacion": "A partir de $C = \\frac{\\varepsilon_0 A}{d}$, el área A es directamente proporcional a C y la distancia d es inversamente proporcional. Acercar las placas o agrandarlas incrementa la capacidad de almacenamiento."
+        }
+      ]
+    },
+    {
+      "titulo": "Condensador con dieléctrico",
+      "puntos": [
+        {
+          "texto": "Un «dieléctrico» es un material aislante entre las placas.",
+          "explicacion": "Se coloca llenando el espacio que antes estaba vacío para impedir el paso directo de cargas entre las láminas conductoras. Su presencia modifica el comportamiento eléctrico del condensador."
+        },
+        {
+          "texto": "El dieléctrico reduce el campo eléctrico interno por «polarización».",
+          "explicacion": "Al quedar bajo el campo eléctrico de las placas, las cargas internas del aislante se reorientan y generan un campo inducido opuesto al original. La resta de ambos reduce la intensidad neta del campo dentro del condensador."
+        },
+        {
+          "texto": "La «constante dieléctrica» ($\\kappa$) es siempre mayor que 1.",
+          "explicacion": "Esta constante característica de cada material aislante cuantifica cuánto se incrementa la capacitancia respecto al vacío. Cuanto mayor sea $\\kappa$, más carga puede almacenar el dispositivo para un mismo voltaje."
+        },
+        {
+          "texto": "Con dieléctrico, la capacitancia cumple $C = \\kappa C_0$.",
+          "explicacion": "Aquí $C_0$ es la capacitancia sin dieléctrico (en el vacío) y $\\kappa$ es la constante dieléctrica adimensional. Ejemplo: si un condensador de $C_0 = 5$ $\\mu$F se llena con un dieléctrico de $\\kappa = 4$, su nueva capacitancia es $C = 4 \\times 5 = 20$ $\\mu$F."
+        },
+        {
+          "texto": "Despeje de constante dieléctrica: $\\kappa = \\frac{C}{C_0}$.",
+          "explicacion": "Partimos de $C = \\kappa C_0$ para hallar $\\kappa$. Datos ilustrativos: $C_0 = 6$ $\\mu$F sin dieléctrico y $C = 18$ $\\mu$F con dieléctrico. Dividimos ambos lados entre $C_0$ para aislar $\\kappa$: $\\kappa = \\frac{C}{C_0}$. Al sustituir: $\\kappa = \\frac{18}{6} = 3$, valor sin unidades que indica que la capacitancia se triplicó."
+        },
+        {
+          "texto": "Despeje de capacitancia inicial: $C_0 = \\frac{C}{\\kappa}$.",
+          "explicacion": "Partimos de $C = \\kappa C_0$ para calcular $C_0$. Datos ilustrativos: $C = 24$ $\\mu$F con dieléctrico y $\\kappa = 6$. Dividimos ambos lados entre $\\kappa$ para aislar $C_0$: $C_0 = \\frac{C}{\\kappa}$. Al sustituir: $C_0 = \\frac{24}{6} = 4$ $\\mu$F en el vacío."
+        },
+        {
+          "texto": "El dieléctrico eleva el voltaje máximo sin «ruptura dieléctrica».",
+          "explicacion": "Además de aumentar la capacitancia, el material aislante resiste mayores diferencias de potencial entre las placas antes de que se produzca una chispa eléctrica que lo atraviese."
+        },
+        {
+          "texto": "Si está «desconectado», mantiene la carga Q constante.",
+          "explicacion": "Al retirar la batería antes de insertar el dieléctrico, las cargas no tienen por dónde escapar ni ingresar a las placas. Por eso Q conserva exactamente su valor inicial."
+        },
+        {
+          "texto": "Desconectado, el voltaje disminuye según $V = \\frac{V_0}{\\kappa}$.",
+          "explicacion": "Como la carga Q no cambia y la capacitancia crece en un factor $\\kappa$, el voltaje cae en la misma proporción. Ejemplo: con $V_0 = 40$ V y $\\kappa = 2$, el nuevo voltaje es $V = \\frac{40}{2} = 20$ V."
+        },
+        {
+          "texto": "Desconectado, la energía disminuye según $U = \\frac{U_0}{\\kappa}$.",
+          "explicacion": "El campo eléctrico atrae y polariza al material dieléctrico, realizando trabajo a expensas de la energía eléctrica almacenada. Ejemplo: con $U_0 = 16$ mJ y $\\kappa = 4$, la energía final es $U = \\frac{16}{4} = 4$ mJ."
+        },
+        {
+          "texto": "Si está «conectado» a la batería, mantiene V constante.",
+          "explicacion": "Mientras las placas sigan unidas a los bornes de la fuente, la batería fija la diferencia de potencial entre ellas e impide que disminuya al introducir el aislante."
+        },
+        {
+          "texto": "Conectado, la carga aumenta según $Q = \\kappa Q_0$.",
+          "explicacion": "Como V permanece fijo y la capacitancia crece por $\\kappa$, la batería entrega carga adicional a las placas. Ejemplo: si $Q_0 = 8$ $\\mu$C y $\\kappa = 3$, la nueva carga es $Q = 3 \\times 8 = 24$ $\\mu$C."
+        },
+        {
+          "texto": "Conectado, la energía aumenta según $U = \\kappa U_0$.",
+          "explicacion": "La fuente suministra energía extra al mover más carga manteniendo constante el voltaje V. Ejemplo: con $U_0 = 2$ mJ y $\\kappa = 5$, la energía final resulta $U = 5 \\times 2 = 10$ mJ."
+        }
+      ]
+    },
+    {
+      "titulo": "Conexión en serie",
+      "puntos": [
+        {
+          "texto": "En «serie», la placa positiva se une a la negativa siguiente.",
+          "explicacion": "Los condensadores quedan dispuestos uno a continuación del otro en un mismo camino. Esta conexión forma una cadena donde la salida de un condensador alimenta la entrada del siguiente."
+        },
+        {
+          "texto": "En serie, todos los condensadores tienen la misma «carga».",
+          "explicacion": "Por conservación de la carga en las placas intermedias aisladas, la carga Q desplazada desde una placa debe acumularse en la placa opuesta vecina. Así se cumple $Q = Q_1 = Q_2 = \\dots = Q_n$."
+        },
+        {
+          "texto": "En serie, el «voltaje total» es la suma de voltajes.",
+          "explicacion": "La diferencia de potencial entregada por la fuente se reparte entre los condensadores de la cadena. Por eso el voltaje total satisface $V = V_1 + V_2 + \\dots + V_n$."
+        },
+        {
+          "texto": "El recíproco equivalente cumple $\\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\dots + \\frac{1}{C_n}$.",
+          "explicacion": "Se obtiene al reemplazar cada voltaje por $V_i = \\frac{Q}{C_i}$ en la suma de voltajes y cancelar la carga común Q. Ejemplo: para $C_1 = 6$ $\\mu$F y $C_2 = 3$ $\\mu$F, $\\frac{1}{C_{eq}} = \\frac{1}{6} + \\frac{1}{3} = \\frac{3}{6} = \\frac{1}{2}$, así que $C_{eq} = 2$ $\\mu$F."
+        },
+        {
+          "texto": "Para dos condensadores en serie, $C_{eq} = \\frac{C_1 \\cdot C_2}{C_1 + C_2}$.",
+          "explicacion": "Es la forma directa obtenida al sumar dos fracciones y luego invertir el resultado. Ejemplo: si $C_1 = 6$ $\\mu$F y $C_2 = 3$ $\\mu$F, entonces $C_{eq} = \\frac{6 \\times 3}{6 + 3} = \\frac{18}{9} = 2$ $\\mu$F."
+        },
+        {
+          "texto": "La conexión en serie disminuye Ceq pero aumenta el voltaje soportado.",
+          "explicacion": "La capacitancia equivalente resulta menor que la del condensador más pequeño de la cadena. Sin embargo, el conjunto puede resistir la suma de los voltajes que soporta cada unidad por separado."
+        }
+      ]
+    },
+    {
+      "titulo": "Conexión en paralelo",
+      "puntos": [
+        {
+          "texto": "En «paralelo», las placas positivas se unen entre sí.",
+          "explicacion": "De igual modo, todas las placas negativas quedan conectadas a un mismo nodo común. Así cada condensador se enlaza directamente a los mismos dos puntos del circuito."
+        },
+        {
+          "texto": "En paralelo, todos tienen el mismo «voltaje».",
+          "explicacion": "Como todas las placas comparten los mismos terminales, cada condensador recibe exactamente la misma diferencia de potencial. Por ello se cumple $V = V_1 = V_2 = \\dots = V_n$."
+        },
+        {
+          "texto": "En paralelo, la «carga total» es la suma de cargas.",
+          "explicacion": "Cada condensador almacena carga de forma independiente según su propia capacitancia. La carga total que entrega la fuente se obtiene sumando todas las cargas: $Q = Q_1 + Q_2 + \\dots + Q_n$."
+        },
+        {
+          "texto": "La capacitancia equivalente cumple $C_{eq} = C_1 + C_2 + \\dots + C_n$.",
+          "explicacion": "Resulta de sustituir $Q_i = C_i \\cdot V$ en la suma de cargas y cancelar el voltaje común V. Ejemplo: si $C_1 = 4$ $\\mu$F y $C_2 = 6$ $\\mu$F en paralelo, entonces $C_{eq} = 4 + 6 = 10$ $\\mu$F."
+        },
+        {
+          "texto": "La capacitancia equivalente supera a cada capacitancia individual.",
+          "explicacion": "Al sumar valores positivos, la conexión en paralelo siempre incrementa la capacidad total para almacenar carga frente a una misma diferencia de potencial."
+        }
+      ]
+    },
+    {
+      "titulo": "Energía almacenada",
+      "puntos": [
+        {
+          "texto": "La «energía» se guarda en el campo eléctrico entre placas.",
+          "explicacion": "Al separar cargas positivas y negativas en conductores cercanos se establece un campo eléctrico interno que retiene energía potencial eléctrica. Esta energía puede recuperarse cuando el condensador se descarga."
+        },
+        {
+          "texto": "La energía proviene del «trabajo» de la fuente eléctrica.",
+          "explicacion": "A medida que se acumula carga en las placas, el voltaje crece y trasladar cada nueva porción de carga exige más trabajo a la batería. El trabajo total acumulado se convierte en energía almacenada."
+        },
+        {
+          "texto": "La energía con capacitancia y voltaje es $U = \\frac{1}{2} C V^2$.",
+          "explicacion": "Esta expresión vale para todo condensador, sin importar su geometría. Ejemplo: si $C = 4 \\times 10^{-6}$ F y $V = 10$ V, primero calculamos $V^2 = 100$ y luego $U = \\frac{1}{2} (4 \\times 10^{-6})(100) = 2 \\times 10^{-4}$ J, es decir, 200 $\\mu$J."
+        },
+        {
+          "texto": "Despeje de capacitancia: $C = \\frac{2U}{V^2}$.",
+          "explicacion": "Partimos de $U = \\frac{1}{2} C V^2$ para hallar C. Datos ilustrativos: $U = 9 \\times 10^{-4}$ J y $V = 30$ V. Multiplicamos ambos lados por 2 ($2U = C V^2$) y dividimos entre $V^2$ para aislar C: $C = \\frac{2U}{V^2}$. Sustituimos: $C = \\frac{2 \\times 9 \\times 10^{-4}}{30^2} = \\frac{1,8 \\times 10^{-3}}{900} = 2 \\times 10^{-6}$ F, o 2 $\\mu$F."
+        },
+        {
+          "texto": "Despeje de voltaje: $V = \\sqrt{\\frac{2U}{C}}$.",
+          "explicacion": "Partimos de $U = \\frac{1}{2} C V^2$ para encontrar V. Datos ilustrativos: $U = 1,6 \\times 10^{-3}$ J y $C = 8 \\times 10^{-6}$ F. Multiplicamos ambos lados por 2 y dividimos entre C ($V^2 = \\frac{2U}{C}$). Extraemos raíz cuadrada en ambos lados, recordando que algebraicamente surgen dos signos y tomamos el valor positivo como magnitud: $V = \\sqrt{\\frac{2 \\times 1,6 \\times 10^{-3}}{8 \\times 10^{-6}}} = \\sqrt{400} = 20$ V."
+        },
+        {
+          "texto": "La energía con carga y capacitancia es $U = \\frac{Q^2}{2C}$.",
+          "explicacion": "Es una forma equivalente válida para cualquier condensador, obtenida usando $C = \\frac{Q}{V}$. Ejemplo: para $Q = 6 \\times 10^{-6}$ C y $C = 3 \\times 10^{-6}$ F, $U = \\frac{(6 \\times 10^{-6})^2}{2 (3 \\times 10^{-6})} = \\frac{36 \\times 10^{-12}}{6 \\times 10^{-6}} = 6 \\times 10^{-6}$ J, es decir, 6 $\\mu$J."
+        },
+        {
+          "texto": "Despeje de carga: $Q = \\sqrt{2CU}$.",
+          "explicacion": "Partimos de $U = \\frac{Q^2}{2C}$ para encontrar Q. Datos ilustrativos: $C = 4 \\times 10^{-6}$ F y $U = 5 \\times 10^{-5}$ J. Multiplicamos ambos lados por $2C$ ($Q^2 = 2CU$) y extraemos raíz cuadrada, considerando ambos signos algebraicos y tomando el positivo como magnitud: $Q = \\sqrt{2 (4 \\times 10^{-6})(5 \\times 10^{-5})} = \\sqrt{4 \\times 10^{-10}} = 2 \\times 10^{-5}$ C, o 20 $\\mu$C."
+        },
+        {
+          "texto": "Despeje de capacitancia desde carga: $C = \\frac{Q^2}{2U}$.",
+          "explicacion": "Partimos de $U = \\frac{Q^2}{2C}$ para hallar C. Datos ilustrativos: $Q = 10 \\times 10^{-6}$ C y $U = 25 \\times 10^{-6}$ J. Multiplicamos ambos lados por $2C$ y dividimos entre $2U$ para aislar C: $C = \\frac{Q^2}{2U}$. Sustituimos: $C = \\frac{(10 \\times 10^{-6})^2}{2 (25 \\times 10^{-6})} = \\frac{100 \\times 10^{-12}}{50 \\times 10^{-6}} = 2 \\times 10^{-6}$ F, equivalentes a 2 $\\mu$F."
+        },
+        {
+          "texto": "La energía con carga y voltaje es $U = \\frac{1}{2} Q V$.",
+          "explicacion": "Se obtiene directamente combinando $Q = C \\cdot V$ con las expresiones anteriores y aplica a todo condensador. Ejemplo: si $Q = 8 \\times 10^{-6}$ C y $V = 50$ V, entonces $U = \\frac{1}{2}(8 \\times 10^{-6})(50) = 2 \\times 10^{-4}$ J, es decir, 200 $\\mu$J."
+        },
+        {
+          "texto": "Despeje de carga desde energía: $Q = \\frac{2U}{V}$.",
+          "explicacion": "Partimos de $U = \\frac{1}{2} Q V$ para hallar Q. Datos ilustrativos: $U = 3 \\times 10^{-4}$ J y $V = 20$ V. Multiplicamos ambos lados por 2 y dividimos entre V para aislar Q: $Q = \\frac{2U}{V}$. Al sustituir: $Q = \\frac{2 \\times 3 \\times 10^{-4}}{20} = 3 \\times 10^{-5}$ C, o 30 $\\mu$C."
+        },
+        {
+          "texto": "Despeje de voltaje desde energía: $V = \\frac{2U}{Q}$.",
+          "explicacion": "Partimos de $U = \\frac{1}{2} Q V$ para calcular V. Datos ilustrativos: $U = 1,2 \\times 10^{-4}$ J y $Q = 6 \\times 10^{-6}$ C. Multiplicamos ambos lados por 2 y dividimos entre Q para aislar V: $V = \\frac{2U}{Q}$. Al sustituir: $V = \\frac{2 \\times 1,2 \\times 10^{-4}}{6 \\times 10^{-6}} = 40$ V entre las placas."
+        },
+        {
+          "texto": "La energía se mide en «julios» (J) en el SI.",
+          "explicacion": "Dado que la energía almacenada en condensadores pequeños suele ser muy baja, es habitual expresarla en microjulios ($\\mu$J, $10^{-6}$ J) o milíjulios (mJ, $10^{-3}$ J)."
+        },
+        {
+          "texto": "La energía total de una red suma energías individuales.",
+          "explicacion": "En cualquier arreglo de condensadores, sean en serie, paralelo o mixtos, la energía total almacenada equivale a sumar $U_1 + U_2 + \\dots + U_n$."
+        },
+        {
+          "texto": "La «densidad de energía» en el vacío es $u_E = \\frac{1}{2} \\varepsilon_0 E^2$.",
+          "explicacion": "Representa la energía eléctrica por unidad de volumen ($\\text{J}/\\text{m}^3$) en un campo eléctrico de magnitud E. Ejemplo: para $E = 2 \\times 10^4$ V/m y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, $u_E = \\frac{1}{2}(8,85 \\times 10^{-12})(4 \\times 10^8) = 1,77 \\times 10^{-3}$ $\\text{J}/\\text{m}^3$."
+        },
+        {
+          "texto": "Despeje de campo eléctrico: $E = \\sqrt{\\frac{2 u_E}{\\varepsilon_0}}$.",
+          "explicacion": "Partimos de $u_E = \\frac{1}{2} \\varepsilon_0 E^2$ para encontrar E. Datos ilustrativos: $u_E = 4,425 \\times 10^{-4}$ $\\text{J}/\\text{m}^3$ y $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m. Multiplicamos ambos lados por 2 y dividimos entre $\\varepsilon_0$ ($E^2 = \\frac{2 u_E}{\\varepsilon_0}$). Extraemos raíz cuadrada y tomamos el valor positivo como magnitud: $E = \\sqrt{\\frac{2 \\times 4,425 \\times 10^{-4}}{8,85 \\times 10^{-12}}} = \\sqrt{10^8} = 1 \\times 10^4$ V/m."
+        }
+      ]
+    },
+    {
+      "titulo": "Aplicaciones prácticas",
+      "puntos": [
+        {
+          "texto": "Los circuitos usan condensadores para liberar electricidad controlada.",
+          "explicacion": "Su capacidad de cargarse y descargarse rápidamente permite dosificar energía, suavizar señales eléctricas variables o responder a demandas instantáneas."
+        },
+        {
+          "texto": "El «flash fotográfico» descarga energía en un pulso rápido.",
+          "explicacion": "El circuito acumula carga de la batería en el condensador hasta alcanzar el voltaje necesario y luego la libera de golpe para iluminar brevemente la escena."
+        },
+        {
+          "texto": "Las «fuentes de energía» eliminan ruido al convertir corriente.",
+          "explicacion": "Al transformar corriente alterna en corriente continua, los condensadores absorben variaciones bruscas y entregan una salida eléctrica más estable."
+        },
+        {
+          "texto": "Los «circuitos de audio» bloquean corriente continua y filtran tonos.",
+          "explicacion": "Impiden que la corriente continua llegue a los parlantes y ayudan a controlar la respuesta de distintas frecuencias sonoras dentro del equipo."
+        },
+        {
+          "texto": "Las «computadoras» reducen interferencia entre pulsos digitales.",
+          "explicacion": "En circuitos digitales veloces, los condensadores absorben ruido eléctrico para evitar que los pulsos de una línea alteren las señales de líneas vecinas."
+        },
+        {
+          "texto": "Los «automóviles híbridos» aprovechan su rápida descarga al acelerar.",
+          "explicacion": "Al permitir una liberación veloz de energía con mínimas pérdidas, apoyan al sistema eléctrico durante el momento de mayor demanda en la aceleración."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico arma un dispositivo con dos láminas metálicas paralelas separadas por una fina capa de aire y conecta cada lámina a un polo distinto de una fuente. Al observar el reparto de cargas tras estabilizarse el sistema, se deduce que",
+      "opts": [
+        "ambas láminas adquieren cargas iguales positivas",
+        "las cargas opuestas tienen igual magnitud",
+        "solo la lámina negativa retiene carga",
+        "las láminas quedan unidas eléctricamente entre sí",
+        "una lámina duplica la carga opuesta"
+      ],
+      "correct": 1,
+      "explicacion": "La evidencia clave es que las dos láminas conductoras permanecen aisladas y conectadas a polos opuestos. Un condensador consiste en dos conductores aislados que almacenan cargas iguales en magnitud y de signo contrario (+Q y −Q). Los demás enunciados fallan porque las cargas no tienen igual signo, no quedan en una sola placa, no hay contacto directo y sus magnitudes no son distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un experimento se separa una placa cargada positivamente de otra con igual carga negativa, manteniendo aire entre ellas. Respecto a dónde queda acumulada la energía del sistema, se concluye que el dispositivo",
+      "opts": [
+        "almacena energía en el campo eléctrico",
+        "guarda energía únicamente en los cables",
+        "acumula masa adicional en el aislante",
+        "retiene energía como corriente continua estable",
+        "libera toda la energía al separarse"
+      ],
+      "correct": 0,
+      "explicacion": "Separar cargas opuestas entre conductores establece un campo eléctrico en la región intermedia. Según la teoría, el condensador almacena carga eléctrica y energía precisamente en ese campo eléctrico hasta que se descarga. Las otras opciones yerran porque los cables no son el almacén principal, no se acumula masa en el aislante, no circula corriente continua estable ni se pierde toda la energía al separar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos condensadores distintos se conectan por separado al mismo voltaje de prueba. El dispositivo X acumula el doble de carga que el dispositivo Y. A partir de esta comparación, se afirma que",
+      "opts": [
+        "el dispositivo Y tiene mayor capacitancia",
+        "ambos presentan exactamente la misma capacitancia",
+        "la capacitancia de X duplica a Y",
+        "el voltaje aplicado determina la geometría",
+        "la carga no influye en la comparación"
+      ],
+      "correct": 2,
+      "explicacion": "La evidencia es igual voltaje con el doble de carga en X. La capacitancia C relaciona la carga almacenada con el voltaje aplicado: mayor carga al mismo voltaje implica mayor capacitancia. Por ello, C de X duplica a la de Y. Las demás alternativas invierten la relación, niegan la diferencia o atribuyen al voltaje un efecto sobre la geometría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador acumula 15 $\\mu$C en cada placa cuando se aplica una diferencia de potencial de 5 V entre sus terminales. Al evaluar su capacidad de almacenamiento, se obtiene un valor de",
+      "opts": [
+        "0,33 $\\mu$F",
+        "3 $\\mu$F",
+        "10 $\\mu$F",
+        "20 $\\mu$F",
+        "75 $\\mu$F"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica la fórmula de capacitancia $C = \\frac{Q}{V}$, donde Q es la carga en culombios y V el voltaje en voltios. Sustituyendo $Q = 15 \\times 10^{-6}$ C y $V = 5$ V: $C = \\frac{15 \\times 10^{-6}}{5} = 3 \\times 10^{-6}$ F, es decir, 3 $\\mu$F. Los distractores provienen de invertir la división (0,33), restar (10), sumar (20) o multiplicar (75)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una práctica de laboratorio se conecta un condensador de 8 $\\mu$F a una fuente regulada que establece 12 V entre sus placas. Tras finalizar la carga, la magnitud de la carga acumulada en una placa es",
+      "opts": [
+        "0,67 $\\mu$C",
+        "1,5 $\\mu$C",
+        "20 $\\mu$C",
+        "48 $\\mu$C",
+        "96 $\\mu$C"
+      ],
+      "correct": 4,
+      "explicacion": "Partiendo de $C = \\frac{Q}{V}$ se despeja la carga multiplicando ambos lados por V: $Q = C \\cdot V$. Sustituyendo $C = 8 \\times 10^{-6}$ F y $V = 12$ V: $Q = 8 \\times 10^{-6} \\times 12 = 96 \\times 10^{-6}$ C, equivalentes a 96 $\\mu$C. Los distractores surgen de dividir en distinto orden (0,67 y 1,5), sumar (20) o multiplicar por un factor 0,5 (48)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor capacitivo de 5 $\\mu$F logra retener 30 $\\mu$C en sus placas tras un evento eléctrico. Para conocer la diferencia de potencial entre las placas en ese instante, se calcula un voltaje de",
+      "opts": [
+        "0,17 V",
+        "6 V",
+        "25 V",
+        "35 V",
+        "150 V"
+      ],
+      "correct": 1,
+      "explicacion": "De $C = \\frac{Q}{V}$ se despeja V obteniendo $V = \\frac{Q}{C}$. Con $Q = 30 \\times 10^{-6}$ C y $C = 5 \\times 10^{-6}$ F, resulta $V = \\frac{30 \\times 10^{-6}}{5 \\times 10^{-6}} = 6$ V. Las opciones incorrectas provienen de invertir el cociente (0,17), restar (25), sumar (35) o multiplicar (150)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al revisar la etiqueta de un componente, un estudiante nota la unidad faradio (F) del Sistema Internacional. Evaluando las afirmaciones sobre esa unidad:\nI. Equivale a un culombio por voltio.\nII. Representa una capacitancia muy grande.\nIII. Equivale a un julio por culombio.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta porque $1$ F $= 1$ C / $1$ V según $C = \\frac{Q}{V}$. II es correcta porque la teoría indica que el faradio es muy grande en la práctica y suelen usarse submúltiplos. III es falsa porque julio por culombio corresponde a voltaje, no a capacitancia. Por tanto, la combinación correcta es I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero selecciona tres condensadores cuyas capacidades están rotuladas como 1 mF, 1 $\\mu$F y 1 pF respectivamente. Si los ordena de mayor a menor capacidad de almacenamiento, la secuencia correcta es",
+      "opts": [
+        "picofaradio, microfaradio y milifaradio",
+        "microfaradio, milifaradio y picofaradio",
+        "milifaradio, picofaradio y microfaradio",
+        "milifaradio, microfaradio y picofaradio",
+        "picofaradio, milifaradio y microfaradio"
+      ],
+      "correct": 3,
+      "explicacion": "Según las equivalencias del Sistema Internacional, $1$ mF $= 10^{-3}$ F, $1$ $\\mu$F $= 10^{-6}$ F y $1$ pF $= 10^{-12}$ F. Comparando los exponentes negativos, $10^{-3} > 10^{-6} > 10^{-12}$, así que el orden de mayor a menor es milifaradio, microfaradio y picofaradio. Los distractores permutan erróneamente las potencias de diez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador vacío conectado inicialmente a 10 V se conecta después a una batería de 20 V sin alterar sus placas. Respecto a su capacitancia C, se deduce que esta",
+      "opts": [
+        "se duplica al duplicarse el voltaje",
+        "se reduce a la mitad",
+        "permanece exactamente igual que antes",
+        "se cuadruplica por la carga acumulada",
+        "depende exclusivamente de la batería"
+      ],
+      "correct": 2,
+      "explicacion": "La capacitancia depende solo de la geometría de los conductores y del material aislante entre ellos. Al duplicar el voltaje de 10 V a 20 V, también se duplica la carga almacenada, por lo que el cociente $C = \\frac{Q}{V}$ se mantiene constante. Los distractores confunden el cambio de carga con un cambio de capacitancia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador descargado se conecta a los bornes de una batería ideal de 9 V y se espera un tiempo suficiente hasta que cesa el paso de carga. Al medir la diferencia de potencial entre las placas, se encuentra que",
+      "opts": [
+        "vale cero por estar en equilibrio",
+        "supera los 9 V por acumulación",
+        "alcanza exactamente el voltaje de 9 V",
+        "oscila continuamente entre 0 y 9 V",
+        "queda en la mitad de la fuente"
+      ],
+      "correct": 2,
+      "explicacion": "Durante la carga, la batería impulsa cargas hacia las placas hasta que la diferencia de potencial entre ellas iguala exactamente la de la fuente. En ese momento cesa la transferencia de carga y el voltaje entre placas es 9 V. Los demás valores contradicen la condición de equilibrio de carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos diseños distintos de condensadores usan vacío entre sus conductores pero presentan formas diferentes: uno es de placas paralelas y otro es esférico aislado. La razón física por la que tienen distintas fórmulas de capacitancia es que",
+      "opts": [
+        "cada geometría distribuye el campo distintamente",
+        "la permitividad del vacío cambia mucho",
+        "las cargas dejan de ser opuestas",
+        "el voltaje aplicado altera la fórmula",
+        "el faradio varía según el diseño"
+      ],
+      "correct": 0,
+      "explicacion": "La forma y disposición espacial de los conductores fijan cómo se distribuye el campo eléctrico en la región intermedia, lo que determina el valor de C para cada configuración. Las otras opciones fallan porque $\\varepsilon_0$ es constante en el vacío, las cargas siguen siendo opuestas y el faradio no depende de la forma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador de placas paralelas en el vacío tiene láminas de 0,4 $\\text{m}^2$ de área separadas una distancia de 4 mm. Considerando $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, su capacitancia resulta",
+      "opts": [
+        "88,5 pF",
+        "221 pF",
+        "442,5 pF",
+        "885 pF",
+        "1770 pF"
+      ],
+      "correct": 3,
+      "explicacion": "Para placas paralelas en el vacío se usa $C = \\frac{\\varepsilon_0 A}{d}$. Convirtiendo 4 mm a $4 \\times 10^{-3}$ m y sustituyendo: $C = \\frac{8,85 \\times 10^{-12} \\times 0,4}{4 \\times 10^{-3}} = 8,85 \\times 10^{-12} \\times 100 = 8,85 \\times 10^{-10}$ F $= 885$ pF. Los distractores reflejan errores de potencia de diez o factores de 2 y 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea fabricar un condensador de placas paralelas en el vacío con capacitancia de 885 pF y una separación de 2 mm entre láminas. Usando $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, el área requerida por cada placa es",
+      "opts": [
+        "0,02 $\\text{m}^2$",
+        "0,1 $\\text{m}^2$",
+        "0,2 $\\text{m}^2$",
+        "0,5 $\\text{m}^2$",
+        "2,0 $\\text{m}^2$"
+      ],
+      "correct": 2,
+      "explicacion": "De $C = \\frac{\\varepsilon_0 A}{d}$ se despeja el área: $A = \\frac{C \\cdot d}{\\varepsilon_0}$. Con $C = 8,85 \\times 10^{-10}$ F y $d = 2 \\times 10^{-3}$ m, obtenemos $A = \\frac{8,85 \\times 10^{-10} \\times 2 \\times 10^{-3}}{8,85 \\times 10^{-12}} = 0,2$ $\\text{m}^2$. Los distractores surgen de errores de conversión de milímetros a metros o al omitir el factor 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador plano vacío posee placas de 0,6 $\\text{m}^2$ y alcanza una capacitancia de 1770 pF. Si $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, la distancia de separación entre sus placas es",
+      "opts": [
+        "0,3 mm",
+        "1,5 mm",
+        "3 mm",
+        "6 mm",
+        "30 mm"
+      ],
+      "correct": 2,
+      "explicacion": "De $C = \\frac{\\varepsilon_0 A}{d}$ se despeja la distancia: $d = \\frac{\\varepsilon_0 A}{C}$. Sustituyendo $A = 0,6$ $\\text{m}^2$ y $C = 1,77 \\times 10^{-9}$ F: $d = \\frac{8,85 \\times 10^{-12} \\times 0,6}{1,77 \\times 10^{-9}} = 3 \\times 10^{-3}$ m, es decir, 3 mm. Los distractores provienen de fallas en la potencia de diez o factores de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una experiencia de electrostática se utiliza una esfera conductora aislada en el vacío de 18 cm de radio. Con $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m y $\\pi \\approx 3,1416$, su capacitancia aproximada es",
+      "opts": [
+        "2 pF",
+        "5 pF",
+        "10 pF",
+        "20 pF",
+        "40 pF"
+      ],
+      "correct": 3,
+      "explicacion": "Para una esfera conductora aislada se aplica $C = 4 \\pi \\varepsilon_0 R$. Con $R = 0,18$ m: $C = 4 \\times 3,1416 \\times 8,85 \\times 10^{-12} \\times 0,18 \\approx 2,00 \\times 10^{-11}$ F $\\approx 20$ pF. Los demás valores corresponden a omitir el factor 4, el 2 o equivocar el orden decimal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera conductora aislada en el vacío presenta una capacitancia medida de $2,224 \\times 10^{-10}$ F. Usando $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m y $\\pi \\approx 3,1416$, el radio aproximado de la esfera es",
+      "opts": [
+        "0,5 m",
+        "1,0 m",
+        "2,0 m",
+        "4,0 m",
+        "8,0 m"
+      ],
+      "correct": 2,
+      "explicacion": "De $C = 4 \\pi \\varepsilon_0 R$ se despeja $R = \\frac{C}{4 \\pi \\varepsilon_0}$. Como $4 \\pi \\varepsilon_0 \\approx 1,112 \\times 10^{-10}$ F/m, al dividir: $R = \\frac{2,224 \\times 10^{-10}}{1,112 \\times 10^{-10}} = 2,0$ m. Los distractores se obtienen por factores de 2 o 4 mal aplicados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa una tabla de constantes físicas para resolver ejercicios de capacitancia en el vacío. Respecto a la permitividad del vacío $\\varepsilon_0$, evalúe:\nI. Su valor es $8,85 \\times 10^{-12}$ F/m.\nII. Solo interviene cuando hay dieléctricos sólidos.\nIII. Fija la escala de almacenamiento sin aislante.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "I es correcta porque el valor exacto dado es $8,85 \\times 10^{-12}$ F/m. II es falsa porque $\\varepsilon_0$ caracteriza precisamente al vacío, no solo a dieléctricos sólidos. III es correcta pues determina la escala de carga almacenada para una geometría dada sin material aislante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller se modifica un condensador de placas paralelas en el vacío: se duplica el área de las láminas y al mismo tiempo se reduce a la mitad la distancia entre ellas. Respecto al valor inicial, su nueva capacitancia",
+      "opts": [
+        "se mantiene exactamente igual",
+        "aumenta al doble",
+        "se reduce a la mitad",
+        "aumenta cuatro veces",
+        "disminuye cuatro veces"
+      ],
+      "correct": 3,
+      "explicacion": "De $C = \\frac{\\varepsilon_0 A}{d}$, al hacer $A' = 2A$ y $d' = \\frac{d}{2}$, se obtiene $C' = \\frac{\\varepsilon_0 (2A)}{d/2} = 4 \\frac{\\varepsilon_0 A}{d} = 4C$. Ambos cambios aumentan C por un factor de 2, multiplicándose para dar 4 veces el valor inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al desarmar un condensador comercial se encuentra una lámina delgada no conductora que llena todo el espacio entre las dos placas metálicas. La función básica de ese material aislante es",
+      "opts": [
+        "unir eléctricamente ambas placas metálicas",
+        "impedir el paso directo de cargas",
+        "reemplazar por completo a la batería",
+        "eliminar el campo eléctrico externo siempre",
+        "reducir el área útil disponible"
+      ],
+      "correct": 1,
+      "explicacion": "Un dieléctrico es un material aislante ubicado entre las placas conductoras para impedir el contacto o paso directo de cargas entre ellas, además de modificar las propiedades eléctricas del dispositivo. Las otras opciones describen funciones opuestas o inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando se inserta una lámina aislante entre las placas de un condensador cargado, se mide que la intensidad del campo eléctrico interno disminuye respecto al vacío. Este fenómeno ocurre porque",
+      "opts": [
+        "el material destruye todas las cargas libres",
+        "el aislante se polariza y opone campo",
+        "las placas pierden su forma paralela",
+        "el vacío exterior absorbe el campo",
+        "la constante dieléctrica resulta negativa"
+      ],
+      "correct": 1,
+      "explicacion": "Bajo el campo de las placas, las cargas internas del dieléctrico se reorientan (polarización) creando un campo inducido opuesto al original. La resta de ambos campos explica la disminución neta en el interior. Las otras afirmaciones contradicen el mecanismo físico explicado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un catálogo muestra varios materiales aislantes para condensadores, cada uno con su constante dieléctrica $\\kappa$. Sobre este parámetro se afirma:\nI. Es siempre mayor que 1.\nII. Cuantifica el aumento de capacitancia.\nIII. Tiene unidades de faradio.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta porque para todo dieléctrico $\\kappa > 1$. II es correcta porque multiplica a la capacitancia del vacío ($C = \\kappa C_0$). III es falsa porque $\\kappa$ es una constante adimensional sin unidades. Por ello solo I y II son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador vacío tiene una capacitancia de 6 $\\mu$F. Si se llena completamente el espacio entre sus placas con un dieléctrico de constante $\\kappa = 5$, su nueva capacitancia será",
+      "opts": [
+        "1,2 $\\mu$F",
+        "6 $\\mu$F",
+        "11 $\\mu$F",
+        "25 $\\mu$F",
+        "30 $\\mu$F"
+      ],
+      "correct": 4,
+      "explicacion": "Con dieléctrico se cumple $C = \\kappa C_0$. Sustituyendo $\\kappa = 5$ y $C_0 = 6$ $\\mu$F, se obtiene $C = 5 \\times 6 = 30$ $\\mu$F. Los distractores provienen de dividir (1,2), dejar igual (6), sumar (11) o confundir el factor (25)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se mide la capacitancia de un dispositivo antes y después de introducir un material aislante entre sus placas: pasa de 7 $\\mu$F en el vacío a 28 $\\mu$F con el material. La constante dieléctrica $\\kappa$ es",
+      "opts": [
+        "0,25",
+        "4",
+        "21",
+        "35",
+        "196"
+      ],
+      "correct": 1,
+      "explicacion": "De $C = \\kappa C_0$ se despeja $\\kappa = \\frac{C}{C_0}$. Sustituyendo $C = 28$ $\\mu$F y $C_0 = 7$ $\\mu$F, resulta $\\kappa = \\frac{28}{7} = 4$ (sin unidades). Los distractores surgen de invertir la división (0,25), restar (21), sumar (35) o multiplicar (196)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador lleno con un material de constante dieléctrica $\\kappa = 4$ tiene una capacitancia de 36 $\\mu$F. Si se retira por completo el aislante dejando vacío entre las placas, la capacitancia pasará a ser",
+      "opts": [
+        "4 $\\mu$F",
+        "9 $\\mu$F",
+        "32 $\\mu$F",
+        "40 $\\mu$F",
+        "144 $\\mu$F"
+      ],
+      "correct": 1,
+      "explicacion": "Partiendo de $C = \\kappa C_0$, se despeja $C_0 = \\frac{C}{\\kappa}$. Sustituyendo $C = 36$ $\\mu$F y $\\kappa = 4$, obtenemos $C_0 = \\frac{36}{4} = 9$ $\\mu$F. Las demás alternativas provienen de restar (32), sumar (40), multiplicar (144) o confundir el dato."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador necesita que un condensador soporte una diferencia de potencial mayor sin que salte una chispa entre sus placas. Al colocar un dieléctrico adecuado en el espacio interno, consigue",
+      "opts": [
+        "elevar el voltaje sin ruptura dieléctrica",
+        "anular por completo la carga almacenada",
+        "bajar el límite de voltaje soportado",
+        "impedir que exista campo eléctrico",
+        "reducir la capacitancia a la mitad"
+      ],
+      "correct": 0,
+      "explicacion": "El dieléctrico aumenta la resistencia del espacio entre placas frente a voltajes altos, elevando el voltaje máximo soportado antes de que ocurra una ruptura dieléctrica (chispa). Las demás opciones contradicen el efecto de un aislante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador se carga con una batería y luego se desconecta por completo antes de introducir un dieléctrico entre sus placas. Al quedar aislado del resto del circuito, la magnitud que permanece constante es",
+      "opts": [
+        "la capacitancia del dispositivo",
+        "el voltaje entre las placas",
+        "la carga acumulada en placas",
+        "la energía eléctrica almacenada",
+        "el campo eléctrico interno"
+      ],
+      "correct": 2,
+      "explicacion": "Al desconectar la batería no existe camino para que las cargas escapen ni ingresen. Por tanto, la carga Q permanece constante mientras C aumenta y V y U disminuyen al insertar el dieléctrico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador cargado a 60 V en el vacío se desconecta de su fuente. Luego se introduce un dieléctrico de constante $\\kappa = 3$ llenando el espacio entre placas. La nueva diferencia de potencial entre las placas es",
+      "opts": [
+        "10 V",
+        "20 V",
+        "57 V",
+        "60 V",
+        "180 V"
+      ],
+      "correct": 1,
+      "explicacion": "Como está desconectado, la carga no varía y el voltaje disminuye según $V = \\frac{V_0}{\\kappa}$. Sustituyendo $V_0 = 60$ V y $\\kappa = 3$: $V = \\frac{60}{3} = 20$ V. Los distractores provienen de multiplicar por $\\kappa$ (180), mantener igual (60), restar (57) o dividir mal (10)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras cargar un condensador vacío hasta almacenar 24 mJ, se le desconecta de la batería y se llena su interior con un dieléctrico de constante $\\kappa = 4$. La energía eléctrica almacenada ahora será",
+      "opts": [
+        "1,5 mJ",
+        "6 mJ",
+        "20 mJ",
+        "24 mJ",
+        "96 mJ"
+      ],
+      "correct": 1,
+      "explicacion": "En un condensador desconectado, la energía disminuye según $U = \\frac{U_0}{\\kappa}$ porque el campo realiza trabajo al polarizar el dieléctrico. Sustituyendo $U_0 = 24$ mJ y $\\kappa = 4$: $U = \\frac{24}{4} = 6$ mJ. Los otros valores derivan de multiplicar (96), dividir por $\\kappa^2$ (1,5), restar (20) o no cambiar (24)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador permanece conectado permanentemente a una fuente ideal de voltaje mientras se desliza un dieléctrico entre sus placas. Bajo esta condición de operación, la magnitud que se mantiene fija es",
+      "opts": [
+        "la carga total acumulada",
+        "la capacitancia del conjunto",
+        "la energía potencial eléctrica",
+        "el voltaje entre las placas",
+        "la constante del material"
+      ],
+      "correct": 3,
+      "explicacion": "Mientras las placas sigan unidas a la fuente, la batería fija la diferencia de potencial entre ellas e impide que varíe al introducir el dieléctrico. La carga, la capacitancia y la energía sí aumentan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador vacío conectado a una batería retiene 12 $\\mu$C. Sin desconectar la batería, se inserta un dieléctrico con $\\kappa = 5$. La nueva carga acumulada en el condensador alcanza",
+      "opts": [
+        "2,4 $\\mu$C",
+        "7 $\\mu$C",
+        "12 $\\mu$C",
+        "17 $\\mu$C",
+        "60 $\\mu$C"
+      ],
+      "correct": 4,
+      "explicacion": "Con la batería conectada, V permanece constante y la carga aumenta según $Q = \\kappa Q_0$. Sustituyendo $\\kappa = 5$ y $Q_0 = 12$ $\\mu$C: $Q = 5 \\times 12 = 60$ $\\mu$C. Los distractores provienen de dividir (2,4), restar (7), mantener constante (12) o sumar (17)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador almacena 3 mJ mientras sigue unido a una batería de voltaje constante. Si se llena completamente con un dieléctrico de constante $\\kappa = 4$ sin desconectarlo, su energía pasa a ser",
+      "opts": [
+        "0,75 mJ",
+        "3 mJ",
+        "7 mJ",
+        "12 mJ",
+        "48 mJ"
+      ],
+      "correct": 3,
+      "explicacion": "Conectado a la fuente, V no cambia y la energía aumenta según $U = \\kappa U_0$. Sustituyendo $\\kappa = 4$ y $U_0 = 3$ mJ: $U = 4 \\times 3 = 12$ mJ. Las demás opciones surgen de dividir (0,75), no variar (3), sumar (7) o multiplicar por $\\kappa^2$ (48)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para armar un circuito, un estudiante une la placa negativa del primer condensador con la placa positiva del segundo, y la negativa del segundo con la positiva del tercero. Esta disposición corresponde a una conexión",
+      "opts": [
+        "en paralelo sin nodos comunes",
+        "en serie formando una cadena",
+        "mixta de placas idénticas",
+        "cortocircuitada entre polos opuestos",
+        "aislada de cualquier fuente"
+      ],
+      "correct": 1,
+      "explicacion": "En la conexión en serie los condensadores se enlazan uno tras otro uniendo la placa positiva de uno con la negativa del siguiente, formando un solo camino continuo. Las demás opciones no describen esa regla de conexión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres condensadores de distintas capacitancias ($C_1 < C_2 < C_3$) se conectan en serie a una batería. Al analizar las cargas acumuladas en cada unidad, se determina que",
+      "opts": [
+        "el mayor acumula más carga",
+        "el menor acumula más carga",
+        "los tres tienen igual carga",
+        "la carga se reparte inversamente",
+        "solo el primero retiene carga"
+      ],
+      "correct": 2,
+      "explicacion": "Por conservación de la carga en las placas intermedias aisladas de una cadena en serie, todos los condensadores almacenan exactamente la misma magnitud de carga: $Q = Q_1 = Q_2 = Q_3$, independientemente de sus valores de capacitancia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una cadena en serie de tres condensadores se conecta a una fuente. Las mediciones arrojan $V_1 = 4$ V y $V_2 = 6$ V; si la fuente entrega 15 V en total, el voltaje en el tercer condensador es",
+      "opts": [
+        "2 V",
+        "5 V",
+        "10 V",
+        "15 V",
+        "25 V"
+      ],
+      "correct": 1,
+      "explicacion": "En serie el voltaje total es la suma de los voltajes individuales: $V = V_1 + V_2 + V_3$. Así, $15 = 4 + 6 + V_3$, de donde $V_3 = 15 - 10 = 5$ V. Las otras opciones ignoran la regla aditiva del voltaje en serie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conectan en serie tres condensadores de 12 $\\mu$F, 6 $\\mu$F y 4 $\\mu$F entre dos terminales. Al calcular la capacitancia equivalente del arreglo, se obtiene",
+      "opts": [
+        "0,5 $\\mu$F",
+        "2 $\\mu$F",
+        "4 $\\mu$F",
+        "11 $\\mu$F",
+        "22 $\\mu$F"
+      ],
+      "correct": 1,
+      "explicacion": "Se usa $\\frac{1}{C_{eq}} = \\frac{1}{12} + \\frac{1}{6} + \\frac{1}{4} = \\frac{1+2+3}{12} = \\frac{6}{12} = \\frac{1}{2}$. Invirtiendo resulta $C_{eq} = 2$ $\\mu$F. El distractor 0,5 olvida invertir el recíproco y 22 suma directamente como en paralelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito emplea únicamente dos condensadores de 12 $\\mu$F y 4 $\\mu$F conectados en serie. Aplicando la expresión directa para dos unidades en serie, su capacitancia equivalente es",
+      "opts": [
+        "0,33 $\\mu$F",
+        "2 $\\mu$F",
+        "3 $\\mu$F",
+        "8 $\\mu$F",
+        "16 $\\mu$F"
+      ],
+      "correct": 2,
+      "explicacion": "Para dos condensadores en serie, $C_{eq} = \\frac{C_1 \\cdot C_2}{C_1 + C_2}$. Sustituyendo $C_1 = 12$ $\\mu$F y $C_2 = 4$ $\\mu$F: $C_{eq} = \\frac{12 \\times 4}{12 + 4} = \\frac{48}{16} = 3$ $\\mu$F. Los distractores provienen de invertir la fracción (0,33), restar (8) o sumar en paralelo (16)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico debe conectar varios condensadores idénticos en una rama y decide ponerlos en serie. Comparando el arreglo con un solo condensador, evalúe:\nI. La capacitancia equivalente disminuye.\nII. El voltaje máximo soportado aumenta.\nIII. La capacitancia supera a la individual.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta porque en serie $C_{eq}$ siempre es menor que la capacitancia más pequeña. II es correcta porque el voltaje total soportado es la suma de los voltajes individuales. III es falsa porque en serie no supera a la individual; eso ocurre en paralelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un montaje de laboratorio, todas las placas positivas de cuatro condensadores se enlazan a un mismo nodo A y todas las placas negativas a un mismo nodo B. Esta configuración se llama",
+      "opts": [
+        "conexión en serie abierta",
+        "conexión en paralelo",
+        "cadena de carga igual",
+        "circuito de dieléctrico único",
+        "esfera conductora equivalente"
+      ],
+      "correct": 1,
+      "explicacion": "Unir todas las placas positivas entre sí y todas las negativas entre sí corresponde por definición a la conexión en paralelo, donde todos los condensadores comparten los mismos dos nodos del circuito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos condensadores de 2 $\\mu$F y 10 $\\mu$F están en paralelo conectados a una fuente de 12 V. Sobre la diferencia de potencial de cada uno se deduce que",
+      "opts": [
+        "el menor recibe 10 V",
+        "el mayor recibe 10 V",
+        "ambos tienen exactamente 12 V",
+        "cada uno recibe 6 V",
+        "el voltaje se suma a 24 V"
+      ],
+      "correct": 2,
+      "explicacion": "En una conexión en paralelo, todas las ramas comparten los mismos terminales y por tanto reciben exactamente el mismo voltaje: $V = V_1 = V_2 = 12$ V. Los distractores confunden el comportamiento en paralelo con el de serie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una red en paralelo, el primer condensador acumula 18 $\\mu$C y el segundo acumula 27 $\\mu$C. La carga total suministrada por la fuente a este conjunto es",
+      "opts": [
+        "9 $\\mu$C",
+        "18 $\\mu$C",
+        "22,5 $\\mu$C",
+        "27 $\\mu$C",
+        "45 $\\mu$C"
+      ],
+      "correct": 4,
+      "explicacion": "En paralelo, cada condensador almacena carga de forma independiente y la carga total se obtiene sumando las individuales: $Q = Q_1 + Q_2 = 18 + 27 = 45$ $\\mu$C. Los distractores restan, promedian o toman una sola carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aumentar la capacidad de un filtro se colocan en paralelo tres condensadores de 3 $\\mu$F, 5 $\\mu$F y 7 $\\mu$F. La capacitancia equivalente total del arreglo es",
+      "opts": [
+        "1,4 $\\mu$F",
+        "5 $\\mu$F",
+        "8 $\\mu$F",
+        "15 $\\mu$F",
+        "105 $\\mu$F"
+      ],
+      "correct": 3,
+      "explicacion": "En paralelo se suman directamente las capacitancias: $C_{eq} = C_1 + C_2 + C_3 = 3 + 5 + 7 = 15$ $\\mu$F. Los distractores corresponden a aplicar serie (1,4), promediar (5), sumar solo dos (8) o multiplicar (105)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que al conectar en paralelo un condensador pequeño de 1 $\\mu$F con otro grande de 9 $\\mu$F, el conjunto tendrá menos capacidad que 9 $\\mu$F. Esta afirmación es",
+      "opts": [
+        "correcta porque el pequeño domina",
+        "falsa porque $C_{eq}$ supera a ambas",
+        "correcta porque el voltaje se reparte",
+        "falsa porque el grande se anula",
+        "correcta en cualquier red eléctrica"
+      ],
+      "correct": 1,
+      "explicacion": "Al sumar valores positivos en paralelo ($1 + 9 = 10$ $\\mu$F), la capacitancia equivalente siempre supera a cada capacitancia individual. La afirmación confunde paralelo con la regla de conexión en serie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al cargar un condensador vacío de placas paralelas, la energía potencial eléctrica que se puede recuperar al descargarlo queda almacenada específicamente en",
+      "opts": [
+        "el campo eléctrico entre placas",
+        "el calor disipado al ambiente",
+        "los electrones fuera del circuito",
+        "el metal exterior sin carga",
+        "la batería ya desconectada"
+      ],
+      "correct": 0,
+      "explicacion": "La energía potencial eléctrica se guarda en el campo eléctrico formado entre las placas con cargas opuestas. Las demás opciones mencionan lugares o fenómenos que no constituyen el almacén de esa energía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A medida que una fuente eléctrica va acumulando carga en un condensador inicialmente descargado, el voltaje entre las placas aumenta. Por ello, trasladar cada nueva porción de carga requiere que la fuente",
+      "opts": [
+        "realice cada vez menor trabajo",
+        "no gaste energía al final",
+        "realice cada vez mayor trabajo",
+        "invierta la polaridad del campo",
+        "reduzca la capacitancia a cero"
+      ],
+      "correct": 2,
+      "explicacion": "Al crecer la diferencia de potencial entre las placas mientras se carga, mover cada nueva carga exige mayor trabajo por parte de la fuente eléctrica; ese trabajo acumulado se convierte en la energía almacenada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador de 6 $\\mu$F se carga hasta alcanzar una diferencia de potencial de 20 V entre sus placas. La energía eléctrica almacenada en su campo es",
+      "opts": [
+        "60 $\\mu$J",
+        "120 $\\mu$J",
+        "600 $\\mu$J",
+        "1200 $\\mu$J",
+        "2400 $\\mu$J"
+      ],
+      "correct": 3,
+      "explicacion": "Usando $U = \\frac{1}{2} C V^2$ con $C = 6 \\times 10^{-6}$ F y $V = 20$ V: primero $V^2 = 400$, luego $U = \\frac{1}{2}(6 \\times 10^{-6})(400) = 1200 \\times 10^{-6}$ J $= 1200$ $\\mu$J (1,2 mJ). El distractor 2400 omite el factor $\\frac{1}{2}$ y 60 olvida elevar V al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador conectado a 20 V almacena una energía de 1,6 mJ en su campo eléctrico. Despejando de la expresión energética con capacitancia y voltaje, su capacitancia es",
+      "opts": [
+        "2 $\\mu$F",
+        "4 $\\mu$F",
+        "8 $\\mu$F",
+        "16 $\\mu$F",
+        "80 $\\mu$F"
+      ],
+      "correct": 2,
+      "explicacion": "De $U = \\frac{1}{2} C V^2$ se despeja $C = \\frac{2U}{V^2}$. Con $U = 1,6 \\times 10^{-3}$ J y $V = 20$ V ($V^2 = 400$): $C = \\frac{2 \\times 1,6 \\times 10^{-3}}{400} = 8 \\times 10^{-6}$ F $= 8$ $\\mu$F. Los distractores olvidan el factor 2 (4) o no elevan V al cuadrado (80)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador de 2 $\\mu$F acumula una energía total de 900 $\\mu$J. Para conocer la diferencia de potencial entre sus placas, se obtiene una magnitud de",
+      "opts": [
+        "15 V",
+        "21 V",
+        "30 V",
+        "45 V",
+        "900 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $U = \\frac{1}{2} C V^2$ se despeja $V = \\sqrt{\\frac{2U}{C}}$ tomando la raíz positiva como magnitud. Sustituyendo $U = 900 \\times 10^{-6}$ J y $C = 2 \\times 10^{-6}$ F: $V = \\sqrt{\\frac{1800}{2}} = \\sqrt{900} = 30$ V. El distractor 900 olvida extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conoce que un condensador de 4 $\\mu$F tiene una carga de 12 $\\mu$C en cada placa. Calculando la energía almacenada a partir de esos datos, se obtiene",
+      "opts": [
+        "1,5 $\\mu$J",
+        "3 $\\mu$J",
+        "9 $\\mu$J",
+        "18 $\\mu$J",
+        "36 $\\mu$J"
+      ],
+      "correct": 3,
+      "explicacion": "Se usa $U = \\frac{Q^2}{2C}$. Con $Q = 12 \\times 10^{-6}$ C y $C = 4 \\times 10^{-6}$ F: $U = \\frac{144 \\times 10^{-12}}{8 \\times 10^{-6}} = 18 \\times 10^{-6}$ J $= 18$ $\\mu$J. El distractor 36 omite el 2 del denominador y 1,5 no eleva Q al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dispositivo de 5 $\\mu$F almacena 90 $\\mu$J de energía eléctrica. Despejando la carga en función de la capacitancia y la energía, la magnitud de carga en cada placa es",
+      "opts": [
+        "15 $\\mu$C",
+        "21 $\\mu$C",
+        "30 $\\mu$C",
+        "45 $\\mu$C",
+        "900 $\\mu$C"
+      ],
+      "correct": 2,
+      "explicacion": "De $U = \\frac{Q^2}{2C}$ se despeja $Q = \\sqrt{2CU}$. Sustituyendo $C = 5 \\times 10^{-6}$ F y $U = 90 \\times 10^{-6}$ J: $Q = \\sqrt{2 \\times 5 \\times 90 \\times 10^{-12}} = \\sqrt{900 \\times 10^{-12}} = 30 \\times 10^{-6}$ C $= 30$ $\\mu$C. El distractor 900 omite la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al almacenar una carga de 20 $\\mu$C, un condensador acumula exactamente 50 $\\mu$J de energía. Aplicando la relación entre energía y carga, el valor de su capacitancia es",
+      "opts": [
+        "0,2 $\\mu$F",
+        "2 $\\mu$F",
+        "4 $\\mu$F",
+        "8 $\\mu$F",
+        "10 $\\mu$F"
+      ],
+      "correct": 2,
+      "explicacion": "De $U = \\frac{Q^2}{2C}$ se despeja $C = \\frac{Q^2}{2U}$. Sustituyendo $Q = 20 \\times 10^{-6}$ C y $U = 50 \\times 10^{-6}$ J: $C = \\frac{400 \\times 10^{-12}}{100 \\times 10^{-6}} = 4 \\times 10^{-6}$ F $= 4$ $\\mu$F. El distractor 8 omite el 2 del denominador y 0,2 no eleva Q al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una medición rápida indica que un condensador retiene 14 $\\mu$C bajo una diferencia de potencial de 30 V. Sin calcular antes la capacitancia, la energía almacenada es",
+      "opts": [
+        "44 $\\mu$J",
+        "105 $\\mu$J",
+        "210 $\\mu$J",
+        "420 $\\mu$J",
+        "840 $\\mu$J"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $U = \\frac{1}{2} Q V$. Con $Q = 14 \\times 10^{-6}$ C y $V = 30$ V: $U = \\frac{1}{2} (14 \\times 10^{-6})(30) = 210 \\times 10^{-6}$ J $= 210$ $\\mu$J. El distractor 420 omite el factor $\\frac{1}{2}$ y 44 suma ambos valores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador sometido a 30 V guarda 450 $\\mu$J de energía eléctrica. Despejando de la relación entre energía, carga y voltaje, la carga acumulada en una placa es",
+      "opts": [
+        "7,5 $\\mu$C",
+        "15 $\\mu$C",
+        "30 $\\mu$C",
+        "60 $\\mu$C",
+        "135 $\\mu$C"
+      ],
+      "correct": 2,
+      "explicacion": "De $U = \\frac{1}{2} Q V$ se despeja $Q = \\frac{2U}{V}$. Con $U = 450 \\times 10^{-6}$ J y $V = 30$ V: $Q = \\frac{900 \\times 10^{-6}}{30} = 30 \\times 10^{-6}$ C $= 30$ $\\mu$C. El distractor 15 olvida multiplicar U por 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para descargar un condensador que almacena 240 $\\mu$J con una carga de 12 $\\mu$C, se requiere determinar la diferencia de potencial entre sus placas. El valor calculado es",
+      "opts": [
+        "10 V",
+        "20 V",
+        "40 V",
+        "80 V",
+        "288 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $U = \\frac{1}{2} Q V$ se despeja $V = \\frac{2U}{Q}$. Sustituyendo $U = 240 \\times 10^{-6}$ J y $Q = 12 \\times 10^{-6}$ C: $V = \\frac{480}{12} = 40$ V. El distractor 20 omite el factor 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el informe de laboratorio sobre energía almacenada en condensadores, un alumno verifica qué unidades corresponden al Sistema Internacional y a sus submúltiplos frecuentes:\nI. La unidad base de energía es el julio (J).\nII. 1 mJ equivale a $10^{-3}$ J.\nIII. 1 $\\mu$J equivale a $10^{-6}$ J.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Las tres proposiciones son correctas: en el SI la energía se mide en julios (J), y por ser valores pequeños en condensadores se emplean milíjulios ($10^{-3}$ J) y microjulios ($10^{-6}$ J)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un arreglo mixto de tres condensadores, las energías individuales medidas son 80 $\\mu$J, 120 $\\mu$J y 50 $\\mu$J. Para conocer la energía total almacenada por toda la red, se obtiene",
+      "opts": [
+        "83,3 $\\mu$J",
+        "120 $\\mu$J",
+        "150 $\\mu$J",
+        "200 $\\mu$J",
+        "250 $\\mu$J"
+      ],
+      "correct": 4,
+      "explicacion": "La energía total en cualquier red de condensadores (en serie, paralelo o mixta) equivale a la suma directa de las energías individuales: $80 + 120 + 50 = 250$ $\\mu$J. Las demás opciones omiten un elemento o promedian erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre las placas de un condensador vacío se establece un campo eléctrico uniforme de $4 \\times 10^4$ V/m. Usando $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, la densidad de energía eléctrica en esa región es",
+      "opts": [
+        "$1,77 \\times 10^{-7}$ $\\text{J/m}^3$",
+        "$1,77 \\times 10^{-3}$ $\\text{J/m}^3$",
+        "$3,54 \\times 10^{-3}$ $\\text{J/m}^3$",
+        "$7,08 \\times 10^{-3}$ $\\text{J/m}^3$",
+        "$1,42 \\times 10^{-2}$ $\\text{J/m}^3$"
+      ],
+      "correct": 3,
+      "explicacion": "Se usa $u_E = \\frac{1}{2} \\varepsilon_0 E^2$. Como $E^2 = 16 \\times 10^8$ $\\text{V}^2/\\text{m}^2$, resulta $u_E = \\frac{1}{2} (8,85 \\times 10^{-12})(16 \\times 10^8) = 8,85 \\times 8 \\times 10^{-4} = 7,08 \\times 10^{-3}$ $\\text{J/m}^3$. El distractor $1,42 \\times 10^{-2}$ omite el factor $\\frac{1}{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una zona de vacío con campo eléctrico uniforme se mide una densidad de energía de $1,77 \\times 10^{-3}$ $\\text{J/m}^3$. Con $\\varepsilon_0 = 8,85 \\times 10^{-12}$ F/m, la magnitud del campo eléctrico es",
+      "opts": [
+        "$1 \\times 10^4$ V/m",
+        "$1,4 \\times 10^4$ V/m",
+        "$2 \\times 10^4$ V/m",
+        "$4 \\times 10^4$ V/m",
+        "$4 \\times 10^8$ V/m"
+      ],
+      "correct": 2,
+      "explicacion": "De $u_E = \\frac{1}{2} \\varepsilon_0 E^2$ se despeja $E = \\sqrt{\\frac{2 u_E}{\\varepsilon_0}}$. Sustituyendo: $E = \\sqrt{\\frac{2 \\times 1,77 \\times 10^{-3}}{8,85 \\times 10^{-12}}} = \\sqrt{4 \\times 10^8} = 2 \\times 10^4$ V/m. El distractor $4 \\times 10^8$ olvida extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito electrónico requiere entregar energía en instantes precisos y suavizar señales eléctricas variables. El motivo principal por el que se instalan condensadores en este diseño es que",
+      "opts": [
+        "cargan y descargan energía controladamente",
+        "generan voltaje permanente sin fuente",
+        "impiden toda variación en el circuito",
+        "transforman energía mecánica en luz",
+        "aumentan indefinidamente la corriente continua"
+      ],
+      "correct": 0,
+      "explicacion": "Los condensadores se cargan y descargan con rapidez, lo que permite dosificar energía, suavizar señales variables y responder a demandas instantáneas de forma controlada. Las otras opciones atribuyen propiedades inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al presionar el disparador de una cámara fotográfica en un lugar oscuro, se emite un destello muy intenso y breve. Este funcionamiento se logra porque el condensador del equipo",
+      "opts": [
+        "libera energía en un pulso rápido",
+        "bloquea la corriente continua permanentemente",
+        "elimina el ruido de la lente",
+        "mantiene la luz encendida horas",
+        "convierte la imagen en corriente"
+      ],
+      "correct": 0,
+      "explicacion": "El flash fotográfico acumula carga proveniente de la batería hasta alcanzar el voltaje requerido y luego libera toda esa energía de golpe en un pulso rápido para iluminar brevemente la escena."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cargador doméstico transforma la corriente alterna del tomacorriente en corriente continua para un equipo electrónico. El papel específico de los condensadores en esa fuente de energía es",
+      "opts": [
+        "absorber ruido y estabilizar la salida",
+        "aumentar los pulsos bruscos de voltaje",
+        "emitir destellos de iluminación intensa",
+        "almacenar datos digitales del equipo",
+        "reducir el tamaño del enchufe"
+      ],
+      "correct": 0,
+      "explicacion": "En las fuentes de energía que convierten corriente alterna a continua, los condensadores absorben variaciones bruscas y eliminan ruido eléctrico para entregar una salida más estable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El ingeniero de un equipo de sonido instala condensadores antes de los parlantes. Con respecto a sus funciones en el circuito de audio, evalúe:\nI. Bloquean la corriente continua.\nII. Ayudan a filtrar frecuencias sonoras.\nIII. Aceleran un vehículo híbrido.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I y II son correctas porque en circuitos de audio los condensadores impiden que la corriente continua llegue a los parlantes y permiten controlar o filtrar tonos. III corresponde a una aplicación distinta (automóviles híbridos)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de una placa de computadora circulan pulsos digitales a gran velocidad por líneas muy cercanas. Los diseñadores incluyen pequeños condensadores principalmente para",
+      "opts": [
+        "reducir interferencia entre pulsos digitales",
+        "elevar el ruido de líneas vecinas",
+        "reemplazar al procesador central completo",
+        "generar sonido en los parlantes",
+        "impedir el funcionamiento del flash"
+      ],
+      "correct": 0,
+      "explicacion": "En computadoras, los condensadores absorben el ruido eléctrico generado por pulsos digitales veloces para evitar que las señales de una línea interfieran con las de líneas vecinas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante la aceleración de un automóvil híbrido, el sistema eléctrico experimenta un pico instantáneo de demanda energética. Los condensadores apoyan este momento porque permiten",
+      "opts": [
+        "una descarga rápida con mínimas pérdidas",
+        "bloquear por completo la corriente alterna",
+        "emitir luz para iluminar el camino",
+        "filtrar frecuencias de audio internas",
+        "mantener siempre el motor apagado"
+      ],
+      "correct": 0,
+      "explicacion": "Los automóviles híbridos aprovechan la rápida liberación de energía con mínimas pérdidas que ofrecen los condensadores para apoyar al sistema eléctrico durante la aceleración."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conectan en serie dos condensadores de 6 $\\mu$F y 3 $\\mu$F a una fuente de 10 V. Tras completarse la carga del sistema, la energía total almacenada por el conjunto equivalente es",
+      "opts": [
+        "50 $\\mu$J",
+        "100 $\\mu$J",
+        "200 $\\mu$J",
+        "450 $\\mu$J",
+        "900 $\\mu$J"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallamos la capacitancia equivalente en serie: $C_{eq} = \\frac{6 \\times 3}{6 + 3} = \\frac{18}{9} = 2$ $\\mu$F.\n2. Calculamos la energía total con $U = \\frac{1}{2} C_{eq} V^2$: $U = \\frac{1}{2}(2 \\times 10^{-6})(10^2) = 100 \\times 10^{-6}$ J $= 100$ $\\mu$J.\n3. Los distractores provienen de omitir $\\frac{1}{2}$ (200) o sumar en paralelo $C_{eq} = 9$ $\\mu$F (450 y 900)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos condensadores de 4 $\\mu$F y 6 $\\mu$F se conectan en paralelo a una fuente de 10 V. Respecto a las magnitudes del circuito una vez cargado, evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La capacitancia equivalente del conjunto es 10 $\\mu$F.",
+          "correct": true
+        },
+        {
+          "texto": "Ambos condensadores almacenan exactamente la misma carga.",
+          "correct": false
+        },
+        {
+          "texto": "La carga total entregada por la fuente es 100 $\\mu$C.",
+          "correct": true
+        },
+        {
+          "texto": "La energía total del arreglo equivale a 500 $\\mu$J.",
+          "correct": true
+        }
+      ],
+      "explicacion": "En paralelo: $C_{eq} = 4 + 6 = 10$ $\\mu$F (V). Comparten $V = 10$ V, por lo que $Q_1 = 4 \\times 10 = 40$ $\\mu$C y $Q_2 = 6 \\times 10 = 60$ $\\mu$C; no tienen igual carga (F). La carga total es $Q = 40 + 60 = 100$ $\\mu$C (V). La energía total es $U = \\frac{1}{2}(10 \\times 10^{-6})(10^2) = 500$ $\\mu$J (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un condensador de placas paralelas de 0,2 $\\text{m}^2$ y 2 mm de separación en vacío tiene capacitancia de ___1___ pF; al llenarlo con un dieléctrico de $\\kappa = 4$, su capacitancia aumenta hasta ___2___ pF.",
+      "opts": [
+        [
+          "885",
+          "3540"
+        ],
+        [
+          "885",
+          "221,25"
+        ],
+        [
+          "442,5",
+          "1770"
+        ],
+        [
+          "1770",
+          "7080"
+        ],
+        [
+          "3540",
+          "885"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. En el vacío: $C_0 = \\frac{\\varepsilon_0 A}{d} = \\frac{8,85 \\times 10^{-12} \\times 0,2}{2 \\times 10^{-3}} = 8,85 \\times 10^{-10}$ F $= 885$ pF.\n2. Con dieléctrico de $\\kappa = 4$: $C = \\kappa C_0 = 4 \\times 885 = 3540$ pF."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada aplicación práctica con el principio eléctrico del condensador que aprovecha principalmente:",
+      "columnaA": [
+        "1. Flash fotográfico",
+        "2. Fuente de energía",
+        "3. Circuito de audio"
+      ],
+      "columnaB": [
+        "a) Bloquea corriente continua y filtra tonos",
+        "b) Libera carga almacenada en pulso rápido",
+        "c) Absorbe ruido al pasar de alterna a continua"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "El flash fotográfico acumula carga y la libera en un pulso rápido (1b). Las fuentes de energía absorben variaciones y eliminan ruido al convertir corriente alterna a continua (2c). Los circuitos de audio bloquean corriente continua y filtran frecuencias sonoras (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador vacío de 5 $\\mu$F se carga con una batería de 20 V y luego se desconecta. Después se introduce un dieléctrico de $\\kappa = 2$ llenando todo el espacio interno. La energía final almacenada es",
+      "opts": [
+        "250 $\\mu$J",
+        "500 $\\mu$J",
+        "1000 $\\mu$J",
+        "2000 $\\mu$J",
+        "4000 $\\mu$J"
+      ],
+      "correct": 1,
+      "explicacion": "1. Energía inicial en vacío: $U_0 = \\frac{1}{2} C_0 V_0^2 = \\frac{1}{2}(5 \\times 10^{-6})(20^2) = 1000$ $\\mu$J.\n2. Como se desconecta la batería, la carga Q permanece constante y la energía disminuye según $U = \\frac{U_0}{\\kappa}$.\n3. Sustituyendo $\\kappa = 2$: $U = \\frac{1000}{2} = 500$ $\\mu$J."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se tienen dos condensadores idénticos de 6 $\\mu$F. Primero se conectan en serie a 12 V y luego se reconectan en paralelo a la misma fuente de 12 V. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En serie, la capacitancia equivalente vale 3 $\\mu$F.",
+          "correct": true
+        },
+        {
+          "texto": "En paralelo, la carga total es menor que en serie.",
+          "correct": false
+        },
+        {
+          "texto": "En paralelo, almacenan cuatro veces más energía.",
+          "correct": true
+        }
+      ],
+      "explicacion": "En serie: $C_s = \\frac{6 \\times 6}{6 + 6} = 3$ $\\mu$F (V), $Q_s = 3 \\times 12 = 36$ $\\mu$C y $U_s = \\frac{1}{2}(3)(144) = 216$ $\\mu$J. En paralelo: $C_p = 6 + 6 = 12$ $\\mu$F, $Q_p = 12 \\times 12 = 144$ $\\mu$C (mayor que $Q_s$, F) y $U_p = \\frac{1}{2}(12)(144) = 864$ $\\mu$J, exactamente $4 \\times 216$ $\\mu$J (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al insertar un dieléctrico de constante $\\kappa$ en un condensador que permanece conectado a su batería, el voltaje se mantiene ___1___, mientras que la carga almacenada y la energía ___2___ en un factor $\\kappa$.",
+      "opts": [
+        [
+          "constante",
+          "aumentan"
+        ],
+        [
+          "constante",
+          "disminuyen"
+        ],
+        [
+          "cero",
+          "aumentan"
+        ],
+        [
+          "mayor",
+          "disminuyen"
+        ],
+        [
+          "variable",
+          "no cambian"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Mientras las placas continúen unidas a la fuente, el voltaje V permanece constante. Como $C = \\kappa C_0$, tanto la carga ($Q = \\kappa Q_0$) como la energía ($U = \\kappa U_0$) aumentan en un factor $\\kappa$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada configuración de condensadores con la consecuencia física directa que produce sobre sus magnitudes:",
+      "columnaA": [
+        "1. Conexión en serie",
+        "2. Conexión en paralelo",
+        "3. Condensador aislado con dieléctrico"
+      ],
+      "columnaB": [
+        "a) Igual voltaje y mayor capacitancia total",
+        "b) Igual carga y mayor voltaje soportado",
+        "c) Carga fija y menor voltaje entre placas"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "En serie comparten carga y suman voltajes soportados (1b). En paralelo comparten voltaje y suman capacitancias (2a). Al aislar un condensador e insertar un dieléctrico, la carga permanece fija y el voltaje cae a $V_0 / \\kappa$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador vacío de 4 $\\mu$F permanece conectado a una batería de 10 V mientras se llena su interior con un dieléctrico de $\\kappa = 3$. La energía eléctrica almacenada finalmente es",
+      "opts": [
+        "66,7 $\\mu$J",
+        "200 $\\mu$J",
+        "400 $\\mu$J",
+        "600 $\\mu$J",
+        "1800 $\\mu$J"
+      ],
+      "correct": 3,
+      "explicacion": "1. Energía inicial: $U_0 = \\frac{1}{2} C_0 V^2 = \\frac{1}{2}(4 \\times 10^{-6})(10^2) = 200$ $\\mu$J.\n2. Conectado a la batería, V permanece constante y la energía aumenta según $U = \\kappa U_0$.\n3. Sustituyendo $\\kappa = 3$: $U = 3 \\times 200 = 600$ $\\mu$J. El distractor 1800 aplica $\\kappa^2$ por error y 66,7 divide como si estuviera desconectado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la combinación de un condensador plano vacío con un material dieléctrico y su efecto en las magnitudes eléctricas, evalúe:\nI. Si se desconecta, la polarización reduce el campo interno.\nII. Conectado o desconectado, la capacitancia aumenta.\nIII. Conectado, la carga disminuye al introducir el aislante.\nIV. El dieléctrico eleva el límite antes de ruptura.\nSon correctas",
+      "opts": [
+        "Solo I y II",
+        "I, II y IV",
+        "II, III y IV",
+        "I y III",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "I es correcta porque la polarización del aislante genera un campo opuesto que reduce el campo neto. II es correcta pues $C = \\kappa C_0$ depende solo del material y la geometría. III es falsa porque conectado la carga aumenta ($Q = \\kappa Q_0$). IV es correcta porque mejora la resistencia frente a chispas."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un condensador de placas paralelas conectado a una batería de voltaje V duplica la separación d entre sus láminas sin añadir dieléctrico. Analizando el efecto combinado, evalúe:",
+      "proposiciones": [
+        {
+          "texto": "Su capacitancia se reduce a la mitad.",
+          "correct": true
+        },
+        {
+          "texto": "La diferencia de potencial entre placas se duplica.",
+          "correct": false
+        },
+        {
+          "texto": "La carga almacenada también cae a la mitad.",
+          "correct": true
+        },
+        {
+          "texto": "La energía almacenada se reduce a la mitad.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Por $C = \\frac{\\varepsilon_0 A}{d}$, al duplicar d la capacitancia cae a $C/2$ (V). Al seguir conectado a la batería, V no cambia (F). Por $Q = C \\cdot V$, la carga cae a $Q/2$ (V). Por $U = \\frac{1}{2} C V^2$, la energía también cae a $U/2$ (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos condensadores de 12 $\\mu$F y 4 $\\mu$F conectados en serie tienen una capacitancia equivalente de ___1___ $\\mu$F; si se conectan a 10 V, cada uno almacena una carga de ___2___ $\\mu$C.",
+      "opts": [
+        [
+          "3",
+          "30"
+        ],
+        [
+          "3",
+          "10"
+        ],
+        [
+          "16",
+          "160"
+        ],
+        [
+          "8",
+          "80"
+        ],
+        [
+          "3",
+          "120"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Capacitancia en serie: $C_{eq} = \\frac{12 \\times 4}{12 + 4} = 3$ $\\mu$F.\n2. Carga total: $Q = C_{eq} V = 3 \\times 10 = 30$ $\\mu$C. En serie, ambos condensadores almacenan exactamente esa misma carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una red mixta, dos condensadores de 4 $\\mu$F y 6 $\\mu$F están en paralelo, y este bloque se conecta en serie con un tercer condensador de 10 $\\mu$F. Si el conjunto se conecta a 20 V, la energía almacenada únicamente en el condensador de 4 $\\mu$F es",
+      "opts": [
+        "100 $\\mu$J",
+        "200 $\\mu$J",
+        "300 $\\mu$J",
+        "400 $\\mu$J",
+        "800 $\\mu$J"
+      ],
+      "correct": 1,
+      "explicacion": "1. Bloque en paralelo: $C_p = 4 + 6 = 10$ $\\mu$F.\n2. En serie con 10 $\\mu$F: $C_{eq} = \\frac{10 \\times 10}{10 + 10} = 5$ $\\mu$F.\n3. Carga total: $Q = C_{eq} V = 5 \\times 20 = 100$ $\\mu$C.\n4. Voltaje del bloque paralelo: $V_p = \\frac{100}{10} = 10$ V.\n5. Energía en el de 4 $\\mu$F: $U_4 = \\frac{1}{2}(4 \\times 10^{-6})(10^2) = 200$ $\\mu$J."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada magnitud buscada en un condensador con la expresión despejada que permite obtenerla directamente:",
+      "columnaA": [
+        "1. Voltaje desde energía y carga",
+        "2. Separación entre placas paralelas",
+        "3. Constante dieléctrica del aislante"
+      ],
+      "columnaB": [
+        "a) $C / C_0$",
+        "b) $2U / Q$",
+        "c) $\\varepsilon_0 A / C$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "De $U = \\frac{1}{2} Q V$ se despeja $V = \\frac{2U}{Q}$ (1b). De $C = \\frac{\\varepsilon_0 A}{d}$ se despeja $d = \\frac{\\varepsilon_0 A}{C}$ (2c). De $C = \\kappa C_0$ se despeja $\\kappa = \\frac{C}{C_0}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una esfera conductora aislada y un condensador de placas paralelas en el vacío, evalúe las siguientes proposiciones:\nI. La capacitancia de la esfera depende de su radio R.\nII. En placas paralelas, mayor área implica menor capacitancia.\nIII. Ambos comparten la constante $\\varepsilon_0$ en sus fórmulas.\nIV. Si la esfera duplica su radio, duplica su carga a igual voltaje.\nSon correctas",
+      "opts": [
+        "I y II",
+        "II y III",
+        "I, III y IV",
+        "II, III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta ($C = 4 \\pi \\varepsilon_0 R$). II es falsa porque C es directamente proporcional al área A. III es correcta pues $\\varepsilon_0$ aparece en ambas expresiones. IV es correcta porque duplicar R duplica C, y a igual V duplica $Q = C \\cdot V$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analiza la región de vacío entre dos placas paralelas con campo eléctrico uniforme E y energía total U almacenada. Respecto a las consecuencias de duplicar el campo E manteniendo el mismo volumen, evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La densidad de energía $u_E$ se cuadruplica.",
+          "correct": true
+        },
+        {
+          "texto": "El campo E es inversamente proporcional a la raíz de $u_E$.",
+          "correct": false
+        },
+        {
+          "texto": "A igual volumen, la energía total U se cuadruplica.",
+          "correct": true
+        },
+        {
+          "texto": "La densidad de energía se mide en $\\text{J/m}^3$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Como $u_E = \\frac{1}{2} \\varepsilon_0 E^2$, duplicar E cuadruplica $u_E$ (V) y a igual volumen cuadruplica U (V). Despejando, $E = \\sqrt{\\frac{2 u_E}{\\varepsilon_0}}$, así que E es directamente proporcional a la raíz de $u_E$, no inversamente (F). Su unidad SI es $\\text{J/m}^3$ (V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un condensador de placas paralelas vacío de 8 $\\mu$F se carga a 30 V y luego se desconecta. Después se separan lentamente las placas hasta duplicar la distancia inicial. La nueva energía almacenada en el condensador es",
+      "opts": [
+        "1,8 mJ",
+        "3,6 mJ",
+        "5,4 mJ",
+        "7,2 mJ",
+        "14,4 mJ"
+      ],
+      "correct": 3,
+      "explicacion": "1. Carga inicial (constante al desconectar): $Q = C_0 V_0 = 8 \\times 10^{-6} \\times 30 = 240$ $\\mu$C.\n2. Al duplicar d, $C = \\frac{C_0}{2} = 4$ $\\mu$F.\n3. Nuevo voltaje: $V = \\frac{Q}{C} = \\frac{240}{4} = 60$ V.\n4. Energía final: $U = \\frac{1}{2} C V^2 = \\frac{1}{2}(4 \\times 10^{-6})(60^2) = 7,2 \\times 10^{-3}$ J $= 7,2$ mJ."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una esfera conductora aislada de 9 cm de radio en el vacío tiene una capacitancia aproximada de ___1___ pF; al conectarla a una diferencia de potencial de 100 V, almacena una energía aproximada de ___2___ nJ.",
+      "opts": [
+        [
+          "10",
+          "50"
+        ],
+        [
+          "10",
+          "100"
+        ],
+        [
+          "20",
+          "100"
+        ],
+        [
+          "5",
+          "25"
+        ],
+        [
+          "10",
+          "500"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Capacitancia: $C = 4 \\pi \\varepsilon_0 R = 4 \\times 3,1416 \\times 8,85 \\times 10^{-12} \\times 0,09 \\approx 10$ pF.\n2. Energía a 100 V: $U = \\frac{1}{2} C V^2 = \\frac{1}{2}(10 \\times 10^{-12})(100^2) = 50 \\times 10^{-9}$ J $= 50$ nJ."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada cambio realizado sobre un condensador inicialmente cargado con la consecuencia correcta sobre su energía:",
+      "columnaA": [
+        "1. Desconectado y se inserta dieléctrico $\\kappa = 2$",
+        "2. Conectado y se inserta dieléctrico $\\kappa = 2$",
+        "3. Conectado y se duplica el voltaje V"
+      ],
+      "columnaB": [
+        "a) La energía se duplica",
+        "b) La energía se reduce a la mitad",
+        "c) La energía se cuadruplica"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "Desconectado con dieléctrico $\\kappa = 2$: $U = U_0 / 2$ (1b). Conectado con dieléctrico $\\kappa = 2$: $U = 2 U_0$ (2a). Conectado y duplicando V: por $U = \\frac{1}{2} C V^2$, la energía se cuadruplica (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el diseño y desempeño de una red capacitiva empleada en electrónica, evalúe las siguientes conclusiones:\nI. Si se busca máxima energía a igual voltaje, conviene paralelo.\nII. Si el voltaje disponible supera el límite de uno, conviene serie.\nIII. Agregar un dieléctrico conectado incrementa tanto carga como energía.\nIV. La energía de un condensador depende solo de su geometría.\nSon correctas",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "II, III y IV",
+        "Solo I y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "I es correcta porque paralelo maximiza $C_{eq}$ y con ello $U = \\frac{1}{2} C_{eq} V^2$. II es correcta porque serie aumenta el voltaje máximo soportado. III es correcta pues conectado $Q = \\kappa Q_0$ y $U = \\kappa U_0$. IV es falsa porque U depende también de la carga o el voltaje aplicado."
+    }
+  ]
+}

@@ -255,27 +255,10 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
             <p className="duelo-partida__espera">Respuesta guardada. Puedes cambiarla volviendo a esta pregunta.</p>
           )}
         </div>
-        {!miParteEnviada && (
-          <div className="duelo-partida__numeros">
-            {preguntas.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                className={`duelo-partida__numero${respuestas[i] ? " is-respondida" : ""}${i === indice ? " is-actual" : ""}`}
-                aria-label={`Pregunta ${i + 1}${respuestas[i] ? ", respondida" : ", sin responder"}`}
-                onClick={() => {
-                  setIndice(i);
-                  setConfirmando(false);
-                }}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-        )}
-        {miParteEnviada ? (
+        {miParteEnviada && (
           <p className="duelo-partida__espera">Enviaste tus respuestas. Esperando a tu rival…</p>
-        ) : confirmando ? (
+        )}
+        {!miParteEnviada && confirmando && (
           <div className="duelo-partida__confirmar">
             <p className="duelo-partida__espera">
               {contestadas < total
@@ -292,31 +275,44 @@ export default function DueloPartida({ codigo, sala, uid, onCerrar }) {
               </button>
             </div>
           </div>
-        ) : (
-          <div className="duelo-partida__nav">
-            <button
-              type="button"
-              className="duelo-btn duelo-btn--destacado"
-              onClick={() => setIndice((i) => i - 1)}
-              disabled={indice === 0}
-            >
-              Anterior
-            </button>
-            {esUltima ? (
-              <button type="button" className="duelo-btn duelo-btn--primary" onClick={() => setConfirmando(true)}>
-                Terminar
-              </button>
-            ) : (
-              <button type="button" className="duelo-btn duelo-btn--destacado" onClick={() => setIndice((i) => i + 1)}>
-                Siguiente
-              </button>
-            )}
-          </div>
         )}
         {error && <p className="duelo-error">{error}</p>}
-        <button type="button" className="duelo-btn duelo-btn--volver duelo-partida__salir" onClick={salir}>
-          Salir de la sala
-        </button>
+        {/* Misma barra que en ejercicios solo, con "Salir de la sala" en lugar de "Entregar" */}
+        <div className="mi-estudio__nav mi-estudio__nav--entrega">
+          <div className="mi-estudio__nav-grupo">
+            {!miParteEnviada && (
+              <>
+                <button
+                  type="button"
+                  className={`mi-estudio__nav-btn mi-estudio__nav-btn--texto ${indice === 0 ? "" : "is-active"}`}
+                  onClick={() => {
+                    setIndice((i) => i - 1);
+                    setConfirmando(false);
+                  }}
+                  disabled={indice === 0}
+                  title="Anterior"
+                >
+                  <i className="fas fa-arrow-left" />
+                  Ant.
+                </button>
+                <button
+                  type="button"
+                  className="mi-estudio__nav-btn mi-estudio__nav-btn--texto is-active"
+                  onClick={() =>
+                    esUltima ? setConfirmando(true) : setIndice((i) => i + 1)
+                  }
+                  title={esUltima ? "Terminar" : "Siguiente"}
+                >
+                  Sig.
+                  <i className={esUltima ? "fas fa-flag-checkered" : "fas fa-arrow-right"} />
+                </button>
+              </>
+            )}
+          </div>
+          <button type="button" className="mi-estudio__entregar-btn duelo-salir" onClick={salir}>
+            Salir de la sala
+          </button>
+        </div>
       </>
     );
   }

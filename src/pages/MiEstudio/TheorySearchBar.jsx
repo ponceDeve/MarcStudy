@@ -22,6 +22,13 @@ import { CampoBusqueda, OpcionLista } from "../../components/Buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import useEntradaChat from "../../hooks/useEntradaChat";
 import GlossaryText from "./Glossarytext";
+import ToastChatGpt from "../../components/ToastChatGpt";
+import {
+  construirPromptConsulta,
+  copiarAlPortapapeles,
+  abrirChatGpt,
+  ESPERA_ABRIR_MS,
+} from "../../lib/chatgpt";
 const MIN_LARGO_QUERY_TEXTO = 2;
 // Detecta si el texto pide examen, ejercicios o ambos.
 function tipoPedidoExamen(texto) {
@@ -158,6 +165,8 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
     temaActual = "",
     onCargarTema = null,
     onVolverDisponible = null,
+    // { curso, tema }: activa «Consultar con ChatGPT» en modo chat.
+    consulta = null,
   },
   ref
 ) {
@@ -691,6 +700,54 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
     return () => avisar(null);
   }, [hayVolver]);
   /* ============================================================
+     CONSULTAR CON CHATGPT (solo modo chat)
+     ============================================================ */
+  // null = sin aviso; true = copiado; false = falló la copia.
+  const [copiado, setCopiado] = useState(null);
+  const esperaRef = useRef(null);
+  const montadoRef = useRef(false);
+  const consultandoRef = useRef(false);
+  useEffect(() => {
+    montadoRef.current = true;
+    // Al cerrar el chat se cancela la apertura pendiente.
+    return () => {
+      montadoRef.current = false;
+      clearTimeout(esperaRef.current);
+    };
+  }, []);
+  // Lo último buscado. Tocar una sección no cuenta como pregunta.
+  const pregunta = tituloSeleccionado ? "" : queryBuscada.trim();
+
+  async function consultarChatGpt() {
+    if (!consulta || !pregunta || consultandoRef.current) return;
+    consultandoRef.current = true;
+    clearTimeout(esperaRef.current);
+    setCopiado(null);
+    const ok = await copiarAlPortapapeles(
+      construirPromptConsulta({
+        curso: consulta.curso,
+        tema: temaTemporal?.tema || consulta.tema,
+        puntos: flatPuntos,
+        pregunta,
+      })
+    );
+    consultandoRef.current = false;
+    if (!montadoRef.current) return;
+    setCopiado(ok);
+    if (ok) esperaRef.current = setTimeout(abrirChatGpt, ESPERA_ABRIR_MS);
+  }
+
+  function abrirAhora() {
+    clearTimeout(esperaRef.current);
+    abrirChatGpt();
+  }
+
+  function cerrarAviso() {
+    clearTimeout(esperaRef.current);
+    setCopiado(null);
+  }
+
+  /* ============================================================
      ITEMS — TEXTO Y EXPLICACIÓN COMPLETOS
      ============================================================ */
   function renderItems() {
@@ -865,6 +922,15 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                 <div className="theory-search__burbuja">
                   Buscando la coincidencia más parecida...
                 </div>
+              )}
+              {consulta && pregunta && busquedaLista && !buscandoSemantico && (
+                <button
+                  type="button"
+                  className="consultar-chatgpt"
+                  onClick={consultarChatGpt}
+                >
+                  ¿Te quedó la duda? <strong>Preguntar a ChatGPT</strong>
+                </button>
               )}
             </>
           ) : (
@@ -1049,6 +1115,13 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
             </>
           )}
         </div>
+        {copiado !== null && (
+          <ToastChatGpt
+            copiado={copiado}
+            onAbrir={abrirAhora}
+            onCerrar={cerrarAviso}
+          />
+        )}
         <div className="theory-search__pie">
           {inputEl}
           <button

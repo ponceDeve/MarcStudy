@@ -392,3 +392,28 @@
   line-height: 1;
   cursor: pointer;
 }
+
+// En la partida, el botón de la derecha es "Salir de la sala" (ícono de salida, no de enviar).
+.mi-estudio__nav--entrega .mi-estudio__entregar-btn.duelo-salir::before {
+  content: "\f2f5";
+}
+
+// La partida es una columna flex: sin ancho fijo la barra se encoge y queda al centro.
+.duelo-partida > .mi-estudio__nav--entrega {
+  width: 100%;
+}
+
+// Celular: Ant. y Sig. se reparten todo el ancho y el boton de abajo tambien.
+@media (max-width: 600px) {
+  .mi-estudio__nav--entrega .mi-estudio__nav-grupo,
+  .mi-estudio__nav--entrega .mi-estudio__entregar-btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .mi-estudio__nav--entrega .mi-estudio__nav-grupo > *,
+  .mi-estudio__nav--entrega .mi-estudio__nav-right > .mi-estudio__nav-btn {
+    flex: 1;
+    width: 100%;
+  }
+}

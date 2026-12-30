@@ -1,0 +1,1401 @@
+{
+  "curso": "Física",
+  "tema": "Gravitación universal, Campo gravitatorio y Leyes de Kepler",
+  "glosario": {
+    "gravitación": "Atracción mutua entre cuerpos que poseen masa.",
+    "vectorial": "Magnitud física definida por módulo, dirección y sentido.",
+    "escalar": "Magnitud física definida solo por un número y unidad.",
+    "campo gravitatorio": "Región donde una masa experimenta fuerza gravitatoria.",
+    "intensidad de campo": "Fuerza gravitatoria ejercida por cada unidad de masa.",
+    "potencial gravitatorio": "Magnitud escalar del campo medida en J/kg.",
+    "esfera homogénea": "Cuerpo esférico con densidad igual en todo su volumen.",
+    "latitud": "Distancia angular respecto al ecuador terrestre.",
+    "elipse": "Curva cerrada con dos focos donde orbitan planetas.",
+    "excentricidad": "Medida de cuánto se aplasta una elipse orbital.",
+    "velocidad areolar": "Área barrida por el radio vector por unidad de tiempo.",
+    "perihelio": "Punto de la órbita más cercano al Sol.",
+    "afelio": "Punto de la órbita más lejano al Sol.",
+    "semieje mayor": "Mitad del eje mayor de una órbita elíptica.",
+    "periodo orbital": "Tiempo que tarda un cuerpo en completar una órbita.",
+    "fuerza centrípeta": "Fuerza que mantiene a un cuerpo en trayectoria circular.",
+    "satélite geoestacionario": "Satélite con periodo orbital igual a 24 horas."
+  },
+  "theory": [
+    {
+      "titulo": "Ley de gravitación universal",
+      "puntos": [
+        {
+          "texto": "La gravitación es la «atracción mutua» entre dos masas.",
+          "explicacion": "Todo par de cuerpos con masa se atrae entre sí sin necesidad de contacto físico directo. Esta interacción explica por qué los planetas permanecen ligados al astro central y por qué los objetos caen hacia la superficie."
+        },
+        {
+          "texto": "La fuerza gravitatoria es una magnitud «vectorial».",
+          "explicacion": "Se representa mediante un vector dirigido siempre a lo largo de la línea recta que une los centros de ambos cuerpos. Por ser estrictamente atractiva, cada masa siente un tirón orientado hacia la otra."
+        },
+        {
+          "texto": "La magnitud es $F = G \\frac{m_1 m_2}{r^2}$.",
+          "explicacion": "Ejemplo numérico: sean dos cuerpos de $m_1 = 100$ kg y $m_2 = 200$ kg separados una distancia $r = 2$ m, con $G = 6,67 \\times 10^{-11}$ N·m²/kg². Sustituyendo: $F = (6,67 \\times 10^{-11}) \\frac{100 \\times 200}{2^2} = (6,67 \\times 10^{-11}) \\frac{20000}{4} = (6,67 \\times 10^{-11})(5000) = 3,335 \\times 10^{-7}$ N. El valor pequeño refleja que la atracción entre masas cotidianas es muy débil."
+        },
+        {
+          "texto": "Despeje de $m_1$: $m_1 = \\frac{F r^2}{G m_2}$.",
+          "explicacion": "Fórmula inicial: $F = G \\frac{m_1 m_2}{r^2}$. Variable a encontrar: $m_1$. Datos ilustrativos: $F = 6,67 \\times 10^{-7}$ N, $m_2 = 100$ kg y $r = 1$ m. Primero multiplicamos ambos lados por $r^2$ para eliminar el denominador: $F r^2 = G m_1 m_2$. Luego dividimos ambos lados entre $G m_2$ para aislar la masa buscada: $m_1 = \\frac{F r^2}{G m_2}$. Sustituyendo: $m_1 = \\frac{(6,67 \\times 10^{-7})(1^2)}{(6,67 \\times 10^{-11})(100)} = \\frac{6,67 \\times 10^{-7}}{6,67 \\times 10^{-9}} = 100$ kg. Esta masa produce la fuerza indicada a 1 m de la otra."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\sqrt{\\frac{G m_1 m_2}{F}}$.",
+          "explicacion": "Fórmula inicial: $F = G \\frac{m_1 m_2}{r^2}$. Variable a encontrar: $r$. Datos ilustrativos: $F = 6,67 \\times 10^{-7}$ N, $m_1 = 100$ kg y $m_2 = 400$ kg. Multiplicamos ambos lados por $r^2$ y dividimos entre $F$ para despejar el cuadrado: $r^2 = \\frac{G m_1 m_2}{F}$. Al extraer la raíz cuadrada se obtienen dos signos posibles, pero se toma el valor positivo porque una distancia física no es negativa: $r = \\sqrt{\\frac{G m_1 m_2}{F}}$. Sustituyendo: $r = \\sqrt{\\frac{(6,67 \\times 10^{-11})(100)(400)}{6,67 \\times 10^{-7}}} = \\sqrt{\\frac{2,668 \\times 10^{-6}}{6,67 \\times 10^{-7}}} = \\sqrt{4} = 2$ m. A esa separación exacta surge la atracción dada."
+        },
+        {
+          "texto": "La constante universal «G» vale $6,67 \\times 10^{-11}$ N·m²/kg².",
+          "explicacion": "Su magnitud extremadamente pequeña explica por qué se necesitan masas de escala planetaria para percibir fuerzas gravitatorias apreciables en la vida diaria. Sus unidades garantizan que el producto en la fórmula resulte en newtons."
+        },
+        {
+          "texto": "En la fórmula, las unidades pertenecen al «Sistema Internacional (SI)».",
+          "explicacion": "Las masas $m_1$ y $m_2$ se expresan en kilogramos (kg), la distancia $r$ entre centros en metros (m) y la fuerza $F$ en newtons (N). Usar unidades fuera de este sistema rompe la equivalencia con la constante universal."
+        },
+        {
+          "texto": "Aumentar la masa incrementa la «fuerza gravitatoria».",
+          "explicacion": "La fuerza es directamente proporcional al producto de las masas involucradas. Si una de las masas se duplica manteniendo la otra y la distancia fijas, la atracción entre ellas también se duplica."
+        },
+        {
+          "texto": "Reducir la distancia aumenta la «fuerza gravitatoria».",
+          "explicacion": "La fuerza varía de forma inversa al cuadrado de la separación entre centros. Por ello, si la distancia se reduce a la mitad, la atracción se cuadruplica al acercar mucho ambos cuerpos."
+        },
+        {
+          "texto": "La gravitación cumple la «tercera ley de Newton».",
+          "explicacion": "Cada cuerpo ejerce sobre el otro una fuerza de igual magnitud y misma línea de acción, pero en sentido opuesto. Ambas fuerzas actúan sobre cuerpos distintos, por lo que no se anulan mutuamente."
+        },
+        {
+          "texto": "La ley vale para masas puntuales o «esferas homogéneas».",
+          "explicacion": "Cuando los cuerpos son esferas uniformes, su masa se comporta como si estuviera concentrada en su centro geométrico. La ley pierde validez cerca de cuerpos con masas extremadamente grandes."
+        },
+        {
+          "texto": "El «peso» superficial equivale a la fuerza gravitatoria planetaria.",
+          "explicacion": "Un cuerpo apoyado sobre un planeta siente el tirón gravitatorio total de esa masa planetaria a una distancia igual al radio del astro. Por eso el peso depende del planeta donde se encuentre el objeto."
+        },
+        {
+          "texto": "Las «mareas» marinas se asocian a la Luna y el Sol.",
+          "explicacion": "La atracción gravitatoria que ejercen ambos astros sobre las masas de agua terrestres modifica periódicamente el nivel del mar. El cambio de distancia entre distintos puntos del océano y dichos astros origina ese fenómeno."
+        }
+      ]
+    },
+    {
+      "titulo": "Campo gravitatorio",
+      "puntos": [
+        {
+          "texto": "El «campo gravitatorio» es la región donde actúa la gravedad.",
+          "explicacion": "Toda masa modifica el espacio a su alrededor de manera que, al colocar otra masa en esa zona, esta experimenta inmediatamente una fuerza gravitatoria. Esto explica cómo la interacción ocurre a distancia."
+        },
+        {
+          "texto": "La «intensidad de campo (g)» es la fuerza por unidad de masa.",
+          "explicacion": "Al dividir la fuerza gravitatoria sentida por un cuerpo entre su propia masa, se obtiene una magnitud vectorial que apunta siempre hacia el centro del cuerpo generador del campo."
+        },
+        {
+          "texto": "La intensidad general es $g = G \\frac{M}{r^2}$.",
+          "explicacion": "Ejemplo numérico: un planeta de masa $M = 6,0 \\times 10^{24}$ kg genera campo a una distancia $r = 1,0 \\times 10^7$ m de su centro. Sustituyendo: $g = (6,67 \\times 10^{-11}) \\frac{6,0 \\times 10^{24}}{(1,0 \\times 10^7)^2} = \\frac{4,002 \\times 10^{14}}{1,0 \\times 10^{14}} = 4,002$ m/s². Cada kilogramo colocado en ese punto experimenta una fuerza de 4,002 N hacia el planeta."
+        },
+        {
+          "texto": "Despeje de $M$: $M = \\frac{g r^2}{G}$.",
+          "explicacion": "Fórmula inicial: $g = G \\frac{M}{r^2}$. Variable a encontrar: $M$. Datos ilustrativos: $g = 4,002$ m/s² a una distancia $r = 1,0 \\times 10^7$ m. Multiplicamos ambos lados por $r^2$ para quitar el denominador: $g r^2 = G M$. Dividimos ambos lados entre $G$ para aislar la masa central: $M = \\frac{g r^2}{G}$. Sustituyendo: $M = \\frac{(4,002)(1,0 \\times 10^7)^2}{6,67 \\times 10^{-11}} = \\frac{4,002 \\times 10^{14}}{6,67 \\times 10^{-11}} = 6,0 \\times 10^{24}$ kg. Así se determina la masa de un astro a partir de su campo."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\sqrt{\\frac{G M}{g}}$.",
+          "explicacion": "Fórmula inicial: $g = G \\frac{M}{r^2}$. Variable a encontrar: $r$. Datos ilustrativos: $g = 1,0005$ m/s² y $M = 6,0 \\times 10^{24}$ kg. Multiplicamos ambos lados por $r^2$ y dividimos entre $g$: $r^2 = \\frac{G M}{g}$. Al extraer la raíz cuadrada existen dos signos, pero se conserva solo el positivo por tratarse de una distancia: $r = \\sqrt{\\frac{G M}{g}}$. Sustituyendo: $r = \\sqrt{\\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}{1,0005}} = \\sqrt{\\frac{4,002 \\times 10^{14}}{1,0005}} = \\sqrt{4,0 \\times 10^{14}} = 2,0 \\times 10^7$ m. A ese radio el campo cae a 1,0005 m/s²."
+        },
+        {
+          "texto": "La unidad de «g» en el SI es N/kg.",
+          "explicacion": "Esta unidad expresa cuántos newtons de fuerza recibe cada kilogramo de masa colocado en ese punto. Por equivalencia dimensional, N/kg coincide exactamente con m/s², la unidad de aceleración."
+        },
+        {
+          "texto": "La intensidad «g» no depende de la masa de prueba.",
+          "explicacion": "En la fórmula solo interviene la masa $M$ del cuerpo que origina el campo y la distancia $r$ hasta él. Por eso, dos objetos distintos en el mismo lugar sufren la misma aceleración gravitatoria."
+        },
+        {
+          "texto": "En superficie terrestre, $g_0 = G \\frac{M}{R^2} \\approx 9,8$ m/s².",
+          "explicacion": "Ejemplo numérico: con masa terrestre $M = 6,0 \\times 10^{24}$ kg y radio $R = 6,4 \\times 10^6$ m, sustituimos en la fórmula: $g_0 = (6,67 \\times 10^{-11}) \\frac{6,0 \\times 10^{24}}{(6,4 \\times 10^6)^2} = \\frac{4,002 \\times 10^{14}}{4,096 \\times 10^{13}} \\approx 9,77$ m/s², que se aproxima al valor estándar de 9,8 m/s²."
+        },
+        {
+          "texto": "El «potencial gravitatorio» es una magnitud escalar en J/kg.",
+          "explicacion": "A diferencia de la intensidad de campo, no requiere dirección ni sentido porque se describe únicamente con un valor numérico y su unidad. Caracteriza escalarmente cada punto dentro del campo gravitatorio."
+        }
+      ]
+    },
+    {
+      "titulo": "Variación de gravedad",
+      "puntos": [
+        {
+          "texto": "El valor de «g» cambia según altura, profundidad y latitud.",
+          "explicacion": "La aceleración gravitatoria no es idéntica en todas partes porque varía la distancia al centro planetario y la distribución interna de la masa. Estas tres condiciones determinan el valor local efectivo."
+        },
+        {
+          "texto": "Con la altura, $g_h = g_0 \\left(\\frac{R}{R + h}\\right)^2$.",
+          "explicacion": "Ejemplo numérico: con $g_0 = 9,8$ m/s², radio $R = 6400$ km y altura $h = 6400$ km sobre la superficie, sustituimos: $g_h = 9,8 \\left(\\frac{6400}{6400 + 6400}\\right)^2 = 9,8 \\left(\\frac{1}{2}\\right)^2 = 9,8 \\times 0,25 = 2,45$ m/s². Al duplicar la distancia al centro, la gravedad se reduce a la cuarta parte."
+        },
+        {
+          "texto": "Despeje de $h$: $h = R \\left(\\sqrt{\\frac{g_0}{g_h}} - 1\\right)$.",
+          "explicacion": "Fórmula inicial: $g_h = g_0 \\left(\\frac{R}{R + h}\\right)^2$. Variable a encontrar: $h$. Datos ilustrativos: $g_0 = 9,0$ m/s², $g_h = 1,0$ m/s² y $R = 6400$ km. Dividimos ambos lados entre $g_0$: $\\frac{g_h}{g_0} = \\left(\\frac{R}{R + h}\\right)^2$. Extraemos raíz cuadrada tomando el valor positivo por ser longitudes: $\\sqrt{\\frac{g_h}{g_0}} = \\frac{R}{R + h}$. Invertimos ambos lados y despejamos $h$: $R + h = R \\sqrt{\\frac{g_0}{g_h}}$, por lo que $h = R \\left(\\sqrt{\\frac{g_0}{g_h}} - 1\\right)$. Sustituyendo: $h = 6400 \\left(\\sqrt{\\frac{9,0}{1,0}} - 1\\right) = 6400(3 - 1) = 12800$ km. A esa altitud la gravedad baja a 1,0 m/s²."
+        },
+        {
+          "texto": "La gravedad disminuye al subir sobre la superficie.",
+          "explicacion": "Al aumentar la altura sobre el suelo, crece la distancia total $R + h$ desde el centro del planeta. Como la intensidad de campo depende inversamente del cuadrado de esa distancia, su valor se debilita."
+        },
+        {
+          "texto": "Con profundidad en esfera homogénea, $g' = g_0 \\left(1 - \\frac{d}{R}\\right)$.",
+          "explicacion": "Ejemplo numérico: sea $g_0 = 9,8$ m/s², $R = 6400$ km y profundidad $d = 1600$ km. Sustituimos: $g' = 9,8 \\left(1 - \\frac{1600}{6400}\\right) = 9,8(1 - 0,25) = 9,8(0,75) = 7,35$ m/s². A una cuarta parte del radio hacia adentro, la gravedad baja proporcionalmente."
+        },
+        {
+          "texto": "Despeje de $d$: $d = R \\left(1 - \\frac{g'}{g_0}\\right)$.",
+          "explicacion": "Fórmula inicial: $g' = g_0 \\left(1 - \\frac{d}{R}\\right)$. Variable a encontrar: $d$. Datos ilustrativos: $g_0 = 10,0$ m/s², $g' = 2,5$ m/s² y $R = 6400$ km. Dividimos ambos lados entre $g_0$: $\\frac{g'}{g_0} = 1 - \\frac{d}{R}$. Restamos 1 y multiplicamos por $-1$: $\\frac{d}{R} = 1 - \\frac{g'}{g_0}$. Multiplicamos ambos lados por $R$: $d = R \\left(1 - \\frac{g'}{g_0}\\right)$. Sustituyendo: $d = 6400 \\left(1 - \\frac{2,5}{10,0}\\right) = 6400(0,75) = 4800$ km. Esa es la profundidad donde queda solo un cuarto de la gravedad superficial."
+        },
+        {
+          "texto": "En el interior solo atrae la «masa encerrada».",
+          "explicacion": "Dentro de una esfera homogénea, las capas exteriores de radio mayor que la posición actual se cancelan entre sí. Por eso la gravedad solo responde a la masa contenida dentro de la esfera interna de radio $r$."
+        },
+        {
+          "texto": "En la Tierra real, «g» es máxima cerca del núcleo.",
+          "explicacion": "Como el interior terrestre no tiene densidad uniforme, el modelo de esfera homogénea solo es aproximado. La gran concentración de densidad en el núcleo hace que la intensidad gravitatoria alcance allí su valor máximo."
+        },
+        {
+          "texto": "Por «latitud», la gravedad es menor en el ecuador.",
+          "explicacion": "Al comparar regiones a nivel superficial, los polos presentan un valor de aproximadamente 9,83 m/s² mientras que el ecuador registra cerca de 9,78 m/s². La gravedad aumenta ligeramente al acercarse a los polos."
+        }
+      ]
+    },
+    {
+      "titulo": "Leyes de Kepler",
+      "puntos": [
+        {
+          "texto": "Las leyes de Kepler describen cinemáticamente las «órbitas planetarias».",
+          "explicacion": "Estas tres leyes expresan cómo se mueven los planetas en el espacio y en el tiempo, sin entrar todavía en las fuerzas que causan dicho movimiento. Se aplican tanto a planetas como a satélites."
+        },
+        {
+          "texto": "La «primera ley» indica órbitas elípticas con el Sol en un foco.",
+          "explicacion": "Los planetas no trazan círculos con el Sol en el centro exacto, sino trayectorias con forma de elipse. El astro central ocupa uno de los dos focos de esa figura plana."
+        },
+        {
+          "texto": "Una «circunferencia» es una elipse de excentricidad cero.",
+          "explicacion": "La excentricidad mide qué tan alargada es una elipse; cuando vale cero, ambos focos coinciden en el centro. Por eso las órbitas circulares son un caso particular compatible con la primera ley."
+        },
+        {
+          "texto": "La «segunda ley» afirma que se barren áreas iguales en tiempos iguales.",
+          "explicacion": "El segmento imaginario que une el planeta con el Sol cubre la misma superficie durante cualquier par de intervalos de tiempo idénticos. Esto obliga al planeta a acelerar cuando se acerca al astro."
+        },
+        {
+          "texto": "La «velocidad areolar» es constante por el momento angular.",
+          "explicacion": "La razón entre el área barrida y el tiempo empleado no cambia a lo largo de la órbita. Esto ocurre como consecuencia directa de la conservación del momento angular bajo una fuerza central."
+        },
+        {
+          "texto": "En el «perihelio» el planeta tiene rapidez máxima.",
+          "explicacion": "El perihelio es el punto de la trayectoria elíptica más cercano al Sol. Al disminuir la distancia radial, el planeta debe moverse más rápido para mantener constante el área barrida por segundo."
+        },
+        {
+          "texto": "En el «afelio» el planeta tiene rapidez mínima.",
+          "explicacion": "El afelio corresponde al punto de la órbita más alejado del Sol. Al agrandarse la distancia radial, basta una rapidez menor para cubrir la misma área en un tiempo dado."
+        },
+        {
+          "texto": "En perihelio y afelio se cumple $r_p v_p = r_a v_a$.",
+          "explicacion": "Ejemplo numérico: si en el perihelio la distancia es $r_p = 2$ m y la rapidez es $v_p = 30$ km/s, y en el afelio $r_a = 4$ m, despejamos $v_a$ obteniendo $v_a = \\frac{r_p v_p}{r_a} = \\frac{2 \\times 30}{4} = 15$ km/s. Al duplicarse la distancia, la rapidez se reduce a la mitad."
+        },
+        {
+          "texto": "Despeje de $v_p$: $v_p = \\frac{r_a v_a}{r_p}$.",
+          "explicacion": "Fórmula inicial: $r_p v_p = r_a v_a$. Variable a encontrar: $v_p$. Datos ilustrativos: $r_a = 5$ m, $v_a = 12$ km/s y $r_p = 2$ m. Dividimos ambos lados entre $r_p$ para aislar la rapidez buscada: $v_p = \\frac{r_a v_a}{r_p}$. Sustituyendo: $v_p = \\frac{5 \\times 12}{2} = \\frac{60}{2} = 30$ km/s. Al acercarse desde el afelio al perihelio, el planeta incrementa notoriamente su rapidez."
+        },
+        {
+          "texto": "La «tercera ley» establece que $\\frac{T^2}{r^3} = k$.",
+          "explicacion": "Ejemplo numérico: si un cuerpo orbital tiene periodo $T = 4$ s y semieje mayor $r = 2$ m, sustituimos en la relación: $k = \\frac{4^2}{2^3} = \\frac{16}{8} = 2$ s²/m³. Todo cuerpo que orbite al mismo astro central compartirá este cociente constante."
+        },
+        {
+          "texto": "Despeje de $T$: $T = \\sqrt{k r^3}$.",
+          "explicacion": "Fórmula inicial: $\\frac{T^2}{r^3} = k$. Variable a encontrar: $T$. Datos ilustrativos: $k = 2$ s²/m³ y $r = 2$ m. Multiplicamos ambos lados por $r^3$: $T^2 = k r^3$. Al extraer raíz cuadrada existen dos signos, pero se elige el positivo porque el tiempo orbital es positivo: $T = \\sqrt{k r^3}$. Sustituyendo: $T = \\sqrt{2 \\times 2^3} = \\sqrt{2 \\times 8} = \\sqrt{16} = 4$ s. Es el tiempo que toma completar una vuelta."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\sqrt[3]{\\frac{T^2}{k}}$.",
+          "explicacion": "Fórmula inicial: $\\frac{T^2}{r^3} = k$. Variable a encontrar: $r$. Datos ilustrativos: $T = 8$ s y $k = 1$ s²/m³. Multiplicamos ambos lados por $r^3$ y dividimos entre $k$: $r^3 = \\frac{T^2}{k}$. Extraemos raíz cúbica a ambos lados para aislar $r$: $r = \\sqrt[3]{\\frac{T^2}{k}}$. Sustituyendo: $r = \\sqrt[3]{\\frac{8^2}{1}} = \\sqrt[3]{64} = 4$ m. Ese valor corresponde al semieje mayor de la órbita."
+        },
+        {
+          "texto": "La constante $k$ equivale a $\\frac{4\\pi^2}{GM}$.",
+          "explicacion": "Ejemplo numérico: para un astro central de masa $M = 6,0 \\times 10^{24}$ kg, sustituimos con $G = 6,67 \\times 10^{-11}$ N·m²/kg²: $k = \\frac{4\\pi^2}{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})} = \\frac{39,478}{4,002 \\times 10^{14}} \\approx 9,86 \\times 10^{-14}$ s²/m³. Este resultado depende únicamente de la masa del astro central."
+        },
+        {
+          "texto": "Despeje de $M$: $M = \\frac{4\\pi^2}{Gk}$.",
+          "explicacion": "Fórmula inicial: $k = \\frac{4\\pi^2}{GM}$. Variable a encontrar: $M$. Datos ilustrativos: $k = 1,0 \\times 10^{-13}$ s²/m³ y $G = 6,67 \\times 10^{-11}$ N·m²/kg². Multiplicamos ambos lados por $M$ y dividimos entre $k$: $M = \\frac{4\\pi^2}{Gk}$. Sustituyendo: $M = \\frac{4\\pi^2}{(6,67 \\times 10^{-11})(1,0 \\times 10^{-13})} = \\frac{39,478}{6,67 \\times 10^{-24}} \\approx 5,92 \\times 10^{24}$ kg. Permite calcular la masa de un astro observando el movimiento de un cuerpo en su órbita."
+        },
+        {
+          "texto": "Para cuerpos del mismo sistema, $\\frac{T_1^2}{r_1^3} = \\frac{T_2^2}{r_2^3}$.",
+          "explicacion": "Ejemplo numérico: un cuerpo 1 tiene periodo $T_1 = 1$ año a radio $r_1 = 1$ unidad, y un cuerpo 2 orbita el mismo astro a $r_2 = 4$ unidades. Despejando $T_2^2$: $T_2^2 = T_1^2 \\frac{r_2^3}{r_1^3} = 1^2 \\times \\frac{4^3}{1^3} = 64$. Extrayendo raíz positiva: $T_2 = \\sqrt{64} = 8$ años. A mayor distancia media, el periodo crece rápidamente."
+        },
+        {
+          "texto": "La tercera ley vale para planetas y satélites.",
+          "explicacion": "El valor constante $k$ se mantiene idéntico únicamente entre cuerpos que giren alrededor del mismo astro central. Por eso se comparan planetas del Sol entre sí, o satélites de un mismo planeta entre sí."
+        }
+      ]
+    },
+    {
+      "titulo": "Órbitas de satélites",
+      "puntos": [
+        {
+          "texto": "La gravitación actúa como «fuerza centrípeta» del satélite.",
+          "explicacion": "En una órbita circular estable, la atracción gravitatoria del planeta no hace caer al satélite al suelo, sino que cambia continuamente la dirección de su velocidad para mantenerlo girando en torno al centro."
+        },
+        {
+          "texto": "La velocidad orbital es $v = \\sqrt{\\frac{GM}{r}}$.",
+          "explicacion": "Ejemplo numérico: para un planeta de $M = 6,0 \\times 10^{24}$ kg y un satélite a radio $r = 4,002 \\times 10^7$ m, sustituimos: $v = \\sqrt{\\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}{4,002 \\times 10^7}} = \\sqrt{\\frac{4,002 \\times 10^{14}}{4,002 \\times 10^7}} = \\sqrt{1,0 \\times 10^7} \\approx 3162,28$ m/s. Esta rapidez no depende de la masa del satélite."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{GM}{v^2}$.",
+          "explicacion": "Fórmula inicial: $v = \\sqrt{\\frac{GM}{r}}$. Variable a encontrar: $r$. Datos ilustrativos: $v = 4000$ m/s y $M = 6,0 \\times 10^{24}$ kg. Elevamos ambos lados al cuadrado para eliminar la raíz: $v^2 = \\frac{GM}{r}$. Multiplicamos por $r$ y dividimos entre $v^2$: $r = \\frac{GM}{v^2}$. Sustituyendo: $r = \\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}{4000^2} = \\frac{4,002 \\times 10^{14}}{1,6 \\times 10^7} = 2,50125 \\times 10^7$ m. Indica a qué radio debe orbitar para mantener esa rapidez."
+        },
+        {
+          "texto": "Despeje de $M$: $M = \\frac{v^2 r}{G}$.",
+          "explicacion": "Fórmula inicial: $v = \\sqrt{\\frac{GM}{r}}$. Variable a encontrar: $M$. Datos ilustrativos: $v = 1000$ m/s y $r = 6,67 \\times 10^7$ m. Elevamos ambos lados al cuadrado: $v^2 = \\frac{GM}{r}$. Multiplicamos por $r$ y dividimos entre $G$: $M = \\frac{v^2 r}{G}$. Sustituyendo: $M = \\frac{(1000^2)(6,67 \\times 10^7)}{6,67 \\times 10^{-11}} = \\frac{6,67 \\times 10^{13}}{6,67 \\times 10^{-11}} = 1,0 \\times 10^{24}$ kg. Permite hallar la masa planetaria a partir del satélite."
+        },
+        {
+          "texto": "Al aumentar el radio orbital, disminuye la «rapidez».",
+          "explicacion": "En la expresión de velocidad orbital, el radio $r$ se encuentra dentro de una raíz en el denominador. Por consiguiente, un satélite situado en una órbita más lejana se desplaza más lentamente que uno cercano."
+        },
+        {
+          "texto": "El periodo orbital es $T = 2\\pi \\sqrt{\\frac{r^3}{GM}}$.",
+          "explicacion": "Ejemplo numérico: con $M = 6,0 \\times 10^{24}$ kg y radio $r = 1,0 \\times 10^7$ m, sustituimos: $T = 2\\pi \\sqrt{\\frac{(1,0 \\times 10^7)^3}{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}} = 2\\pi \\sqrt{\\frac{1,0 \\times 10^{21}}{4,002 \\times 10^{14}}} = 2\\pi \\sqrt{2,49875 \\times 10^6} \\approx 2\\pi(1580,74) \\approx 9932,11$ s."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\sqrt[3]{\\frac{GM T^2}{4\\pi^2}}$.",
+          "explicacion": "Fórmula inicial: $T = 2\\pi \\sqrt{\\frac{r^3}{GM}}$. Variable a encontrar: $r$. Datos ilustrativos: $T = 86400$ s y $M = 6,0 \\times 10^{24}$ kg. Elevamos ambos lados al cuadrado: $T^2 = 4\\pi^2 \\frac{r^3}{GM}$. Multiplicamos por $GM$ y dividimos entre $4\\pi^2$: $r^3 = \\frac{GM T^2}{4\\pi^2}$. Extraemos raíz cúbica: $r = \\sqrt[3]{\\frac{GM T^2}{4\\pi^2}}$. Sustituyendo: $r = \\sqrt[3]{\\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})(86400^2)}{4\\pi^2}} = \\sqrt[3]{7,567 \\times 10^{22}} \\approx 4,23 \\times 10^7$ m."
+        },
+        {
+          "texto": "Un «satélite geoestacionario» tiene periodo de 24 horas.",
+          "explicacion": "Este periodo equivale a 86400 segundos en el Sistema Internacional (SI). Al completar una vuelta en el mismo tiempo que tarda el planeta en rotar sobre su eje, el satélite permanece alineado sobre la misma región."
+        },
+        {
+          "texto": "Su altura aproximada es 35793 km sobre la Tierra.",
+          "explicacion": "Para lograr ese periodo exacto de 24 horas, debe ubicarse a un radio orbital fijo cuya altura respecto a la superficie terrestre ronda los 35793 km. Cualquier otra altura produciría un periodo orbital diferente."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una práctica de laboratorio se colocan dos esferas metálicas aisladas sobre una mesa sin fricción, separadas 20 cm. Al observar que tienden a acercarse lentamente sin estar cargadas eléctricamente, se puede concluir que",
+      "opts": [
+        "experimentan una atracción mutua por sus masas",
+        "solo la esfera mayor atrae a la menor",
+        "requieren contacto físico para ejercer la fuerza",
+        "se repelen cuando disminuye su separación inicial",
+        "dependen del aire para transmitir la interacción"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia clave es el acercamiento entre esferas neutras con masa. Se aplica la idea de gravitación como atracción mutua entre dos cuerpos con masa sin contacto directo. La primera alternativa encaja porque ambos cuerpos se atraen por poseer masa. Las demás fallan porque la atracción es mutua, no exige contacto ni medio material y nunca es repulsiva."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos satélites esféricos A y B flotan alineados en el espacio. Para representar correctamente la fuerza gravitatoria que A ejerce sobre B en un diagrama de cuerpo libre, el estudiante debe considerar que esta fuerza",
+      "opts": [
+        "es escalar y carece de sentido definido",
+        "apunta sobre la línea hacia el satélite A",
+        "es perpendicular al segmento que los une",
+        "apunta desde el satélite A hacia fuera",
+        "actúa tangente a la trayectoria circular común"
+      ],
+      "correct": 1,
+      "explicacion": "Se analiza la dirección y el sentido de la fuerza gravitatoria en un diagrama. Por ser una magnitud vectorial atractiva, se dibuja a lo largo de la recta que une los centros de ambos cuerpos, orientada hacia quien la ejerce. La opción correcta indica esa orientación hacia A. Las otras fallan al asignarle carácter escalar, dirección perpendicular, tangencial o sentido repulsivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela la interacción entre dos bloques esféricos de 200 kg y 500 kg cuyos centros distan 10 m en el espacio. Tomando $G = 6,67 \\times 10^{-11}$ N·m²/kg², la magnitud de la fuerza gravitatoria entre ellos es",
+      "opts": [
+        "6,67 × 10⁻⁷ N",
+        "6,67 × 10⁻⁹ N",
+        "6,67 × 10⁻⁸ N",
+        "3,34 × 10⁻⁸ N",
+        "1,33 × 10⁻⁷ N"
+      ],
+      "correct": 2,
+      "explicacion": "Se selecciona $F = G \\frac{m_1 m_2}{r^2}$. Los datos son $m_1 = 200$ kg, $m_2 = 500$ kg, $r = 10$ m y $G = 6,67 \\times 10^{-11}$ N·m²/kg². Sustituyendo: $F = (6,67 \\times 10^{-11}) \\frac{200 \\times 500}{10^2} = (6,67 \\times 10^{-11}) \\frac{100000}{100} = 6,67 \\times 10^{-8}$ N. Los distractores provienen de omitir el cuadrado de $r$, errar en una potencia de diez o dividir incorrectamente entre dos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor registra una fuerza gravitatoria de $6,67 \\times 10^{-8}$ N entre dos esferas separadas 5 m. Si una esfera tiene masa de 50 kg y se usa $G = 6,67 \\times 10^{-11}$ N·m²/kg², la masa de la otra esfera es",
+      "opts": [
+        "100 kg",
+        "250 kg",
+        "1000 kg",
+        "500 kg",
+        "20 kg"
+      ],
+      "correct": 3,
+      "explicacion": "Se usa el despeje $m_1 = \\frac{F r^2}{G m_2}$ obtenido de $F = G \\frac{m_1 m_2}{r^2}$. Datos: $F = 6,67 \\times 10^{-8}$ N, $r = 5$ m, $m_2 = 50$ kg. Sustituyendo: $m_1 = \\frac{(6,67 \\times 10^{-8})(5^2)}{(6,67 \\times 10^{-11})(50)} = \\frac{10^3 \\times 25}{50} = 500$ kg. Los demás valores resultan de olvidar elevar $r$ al cuadrado, multiplicar en lugar de dividir por $m_2$ o errar el exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos módulos espaciales esféricos de 400 kg cada uno se atraen con una fuerza de $6,67 \\times 10^{-7}$ N. Con $G = 6,67 \\times 10^{-11}$ N·m²/kg², la distancia entre sus centros es",
+      "opts": [
+        "16 m",
+        "2 m",
+        "8 m",
+        "1 m",
+        "4 m"
+      ],
+      "correct": 4,
+      "explicacion": "De $F = G \\frac{m_1 m_2}{r^2}$ se despeja $r = \\sqrt{\\frac{G m_1 m_2}{F}}$. Sustituyendo: $r = \\sqrt{\\frac{(6,67 \\times 10^{-11})(400)(400)}{6,67 \\times 10^{-7}}} = \\sqrt{\\frac{1,6 \\times 10^5}{10^4}} = \\sqrt{16} = 4$ m. Se toma la raíz positiva por ser distancia. Los distractores nacen de no extraer raíz (16 m), dividir entre dos o equivocar el exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que dos libros sobre una mesa no se juntan solos porque no existe atracción gravitatoria entre ellos. Respecto al valor de la constante universal $G = 6,67 \\times 10^{-11}$ N·m²/kg², es correcto afirmar que",
+      "opts": [
+        "su pequeñez hace imperceptible esa fuerza cotidiana",
+        "solo actúa cuando hay masas de escala planetaria",
+        "es nula cuando los cuerpos están en reposo",
+        "cambia de valor al variar el material usado",
+        "equivale exactamente a la aceleración de 9,8 m/s²"
+      ],
+      "correct": 0,
+      "explicacion": "El caso cuestiona la ausencia aparente de gravedad entre libros. La constante $G$ es universal y vale $6,67 \\times 10^{-11}$ N·m²/kg², extremadamente pequeña. Por eso la atracción sí existe, pero resulta imperceptible frente a masas pequeñas. Las demás opciones confunden $G$ con $g_0$ o niegan su carácter universal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular la fuerza gravitatoria entre dos esferas, un estudiante sustituye las masas en gramos y la distancia en centímetros usando $G = 6,67 \\times 10^{-11}$ N·m²/kg². Ante este procedimiento, se concluye que el resultado será incorrecto porque",
+      "opts": [
+        "la constante G solo admite distancias en kilómetros",
+        "las unidades no corresponden al Sistema Internacional",
+        "la masa debe ingresarse siempre en gramos",
+        "la fuerza obtenida quedará expresada en metros",
+        "la fórmula solo es válida sin unidades"
+      ],
+      "correct": 1,
+      "explicacion": "Las unidades de $G$ (N·m²/kg²) exigen coherencia con el Sistema Internacional (SI): masas en kilogramos, distancia en metros y fuerza en newtons. Mezclar gramos o centímetros rompe esa equivalencia dimensional y altera la potencia de diez del resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una simulación orbital se duplica la masa del planeta A y se triplica la masa del satélite B, manteniendo fija la distancia entre sus centros. Sobre la nueva fuerza gravitatoria se deduce que",
+      "opts": [
+        "aumenta cinco veces respecto al valor inicial",
+        "se mantiene igual porque la distancia no cambia",
+        "aumenta seis veces respecto al valor inicial",
+        "se reduce a la sexta parte del valor",
+        "aumenta nueve veces respecto al valor inicial"
+      ],
+      "correct": 2,
+      "explicacion": "La fuerza gravitatoria es directamente proporcional al producto $m_1 m_2$. Al reemplazar $m_1$ por $2m_1$ y $m_2$ por $3m_2$, el producto queda multiplicado por $2 \\times 3 = 6$. Por ello la fuerza aumenta seis veces. Sumar ($2+3=5$) o invertir la relación genera los distractores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sonda espacial se acerca a un asteroide esférico de modo que la distancia entre sus centros se reduce a la tercera parte. Respecto a la fuerza gravitatoria que experimenta la sonda, se concluye que",
+      "opts": [
+        "se reduce a la tercera parte inicial",
+        "aumenta tres veces sobre la fuerza inicial",
+        "se reduce a la novena parte inicial",
+        "aumenta nueve veces sobre la fuerza inicial",
+        "permanece constante al no variar las masas"
+      ],
+      "correct": 3,
+      "explicacion": "Como $F$ varía de manera inversa al cuadrado de la distancia ($r^2$), reemplazar $r$ por $r/3$ divide el denominador entre $9$, lo que multiplica la fuerza por $9$. Los distractores surgen de asumir proporcionalidad lineal o inversa simple."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La Tierra tiene mucha mayor masa que la Luna. Al analizar la interacción gravitatoria mutua entre ambos astros, evalúe los siguientes enunciados:\\nI. La Tierra atrae a la Luna con mayor fuerza.\\nII. Ambas fuerzas tienen igual magnitud y sentidos opuestos.\\nIII. Las fuerzas actúan sobre cuerpos distintos y no se anulan.\\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "Solo II",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "La gravitación cumple la tercera ley de Newton: la Tierra y la Luna ejercen mutuamente fuerzas de igual magnitud y línea de acción, pero de sentidos opuestos sobre cuerpos distintos. Por eso I es falso, mientras que II y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un físico desea aplicar directamente la fórmula $F = G \\frac{m_1 m_2}{r^2}$ midiendo $r$ entre centros geométricos. Indique en qué situaciones es válida esta aproximación:\\nI. Dos asteroides pequeños muy distantes entre sí.\\nII. Dos esferas homogéneas sólidas separadas en el vacío.\\nIII. Dos cuerpos extremadamente masivos en contacto cercano.\\nSon correctas:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Según la teoría, la ley de gravitación universal es válida para masas puntuales (como cuerpos pequeños muy distantes) y para esferas homogéneas cuya masa se comporta como concentrada en su centro. Falla cerca de cuerpos con masas extremadamente grandes, por lo que III es incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una báscula colocada en la superficie de un planeta marca el peso de una caja. Físicamente, esa lectura equivale a",
+      "opts": [
+        "la masa inercial intrínseca de la caja",
+        "la fuerza gravitatoria del planeta sobre ella",
+        "la constante universal multiplicada por la altura",
+        "la rapidez orbital de la caja superficial",
+        "el potencial escalar medido en J/kg"
+      ],
+      "correct": 1,
+      "explicacion": "El peso de un cuerpo apoyado en la superficie equivale a la fuerza gravitatoria que ejerce la masa total del planeta a una distancia igual al radio planetario. Las demás opciones confunden el peso con masa, constante universal, rapidez o potencial escalar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un mes, los registros costeros muestran ascensos y descensos periódicos del nivel del mar. Según la teoría gravitatoria, estas mareas se deben principalmente a",
+      "opts": [
+        "el cambio diario en el valor de G",
+        "la rotación exclusiva del núcleo terrestre interno",
+        "la atracción gravitatoria de Luna y Sol",
+        "la velocidad areolar constante de los océanos",
+        "el peso constante de las masas oceánicas"
+      ],
+      "correct": 2,
+      "explicacion": "Las mareas marinas se asocian directamente a la atracción gravitatoria ejercida por la Luna y el Sol sobre las aguas terrestres, cuya distancia a distintos puntos del océano varía periódicamente. Los distractores introducen causas ajenas o erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un explorador detecta que al soltar un perno en una región del espacio vacío este empieza a acelerar hacia un asteroide cercano. Este hecho demuestra que en esa región existe",
+      "opts": [
+        "una trayectoria elíptica sin ninguna fuerza",
+        "un potencial escalar independiente de masas",
+        "un satélite geoestacionario de periodo fijo",
+        "un campo gravitatorio generado por masa",
+        "una excentricidad igual a cero exacta"
+      ],
+      "correct": 3,
+      "explicacion": "Un campo gravitatorio es la región del espacio donde una masa colocada allí experimenta una fuerza gravitatoria. El inicio de la aceleración del perno confirma la presencia de dicho campo alrededor del asteroide."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre un cuerpo de prueba colocado en un punto P se mide una fuerza gravitatoria hacia el planeta. Al dividir esa fuerza entre la masa del cuerpo de prueba se obtiene",
+      "opts": [
+        "el periodo orbital del planeta central",
+        "el potencial gravitatorio escalar del punto",
+        "la constante universal de gravitación G",
+        "la velocidad areolar del cuerpo de prueba",
+        "la intensidad del campo gravitatorio g"
+      ],
+      "correct": 4,
+      "explicacion": "La intensidad del campo gravitatorio ($g$) se define como la fuerza gravitatoria ejercida por unidad de masa colocada en el punto, siendo una magnitud vectorial orientada hacia el centro generador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta esférico tiene una masa de $3,0 \\times 10^{24}$ kg. Considerando $G = 6,67 \\times 10^{-11}$ N·m²/kg², la magnitud de la intensidad de su campo gravitatorio a una distancia de $1,0 \\times 10^7$ m de su centro es",
+      "opts": [
+        "2,00 m/s²",
+        "4,00 m/s²",
+        "1,00 m/s²",
+        "20,0 m/s²",
+        "9,80 m/s²"
+      ],
+      "correct": 0,
+      "explicacion": "Se aplica $g = G \\frac{M}{r^2}$. Sustituyendo $M = 3,0 \\times 10^{24}$ kg y $r = 1,0 \\times 10^7$ m: $g = (6,67 \\times 10^{-11}) \\frac{3,0 \\times 10^{24}}{(1,0 \\times 10^7)^2} = \\frac{2,001 \\times 10^{14}}{1,0 \\times 10^{14}} \\approx 2,00$ m/s². Los distractores resultan de duplicar la masa, dividir entre dos o confundir con la gravedad terrestre."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A una distancia de $2,0 \\times 10^7$ m del centro de un astro desconocido, una sonda mide una intensidad de campo gravitatorio de $1,334$ m/s². Usando $G = 6,67 \\times 10^{-11}$ N·m²/kg², la masa del astro es",
+      "opts": [
+        "4,0 × 10²⁴ kg",
+        "8,0 × 10²⁴ kg",
+        "2,0 × 10²⁴ kg",
+        "6,0 × 10²⁴ kg",
+        "8,0 × 10²³ kg"
+      ],
+      "correct": 1,
+      "explicacion": "De $g = G \\frac{M}{r^2}$ se despeja $M = \\frac{g r^2}{G}$. Sustituyendo: $M = \\frac{(1,334)(2,0 \\times 10^7)^2}{6,67 \\times 10^{-11}} = \\frac{5,336 \\times 10^{14}}{6,67 \\times 10^{-11}} = 8,0 \\times 10^{24}$ kg. Los demás valores provienen de no elevar $r$ al cuadrado o errar en una potencia de diez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta posee una masa de $6,0 \\times 10^{24}$ kg. Si en cierto punto exterior la intensidad del campo gravitatorio es $4,002$ m/s² y $G = 6,67 \\times 10^{-11}$ N·m²/kg², la distancia desde ese punto al centro planetario es",
+      "opts": [
+        "1,0 × 10¹⁴ m",
+        "2,0 × 10⁷ m",
+        "1,0 × 10⁷ m",
+        "4,0 × 10⁷ m",
+        "5,0 × 10⁶ m"
+      ],
+      "correct": 2,
+      "explicacion": "Se utiliza el despeje $r = \\sqrt{\\frac{G M}{g}}$. Sustituyendo: $r = \\sqrt{\\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}{4,002}} = \\sqrt{\\frac{4,002 \\times 10^{14}}{4,002}} = \\sqrt{1,0 \\times 10^{14}} = 1,0 \\times 10^7$ m. El distractor $1,0 \\times 10^{14}$ m omite la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un informe técnico reporta la intensidad del campo gravitatorio de un planeta como $5,4$ N/kg. En el Sistema Internacional, esta magnitud puede expresarse de forma equivalente como",
+      "opts": [
+        "5,4 J/kg",
+        "5,4 N·m²/kg²",
+        "5,4 s²/m³",
+        "5,4 m/s²",
+        "5,4 kg/m"
+      ],
+      "correct": 3,
+      "explicacion": "La intensidad de campo $g$ en el SI se mide en N/kg, que equivale exactamente a m/s² (unidades de aceleración). J/kg corresponde al potencial escalar, N·m²/kg² a $G$ y s²/m³ a la constante $k$ de Kepler."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el mismo punto del espacio sobre un planeta se colocan primero una esfera de 2 kg y luego otra de 20 kg. Respecto a la intensidad de campo gravitatorio en ese punto, se deduce que",
+      "opts": [
+        "aumenta diez veces con la segunda esfera",
+        "se reduce a la décima parte exacta",
+        "apunta ahora en sentido opuesto al centro",
+        "cambia solo si las esferas tienen distinto volumen",
+        "permanece igual para ambas masas de prueba"
+      ],
+      "correct": 4,
+      "explicacion": "La fórmula $g = G \\frac{M}{r^2}$ depende solo de la masa $M$ del cuerpo generador y de la distancia $r$, no de la masa de prueba colocada. Por ello ambas esferas experimentan la misma intensidad gravitatoria en ese punto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta ficticio esférico tiene una masa de $3,0 \\times 10^{24}$ kg y un radio de $5,0 \\times 10^6$ m. Tomando $G = 6,67 \\times 10^{-11}$ N·m²/kg², la aceleración de la gravedad en su superficie es aproximadamente",
+      "opts": [
+        "8,00 m/s²",
+        "9,80 m/s²",
+        "4,00 m/s²",
+        "16,0 m/s²",
+        "6,67 m/s²"
+      ],
+      "correct": 0,
+      "explicacion": "Se usa $g_0 = G \\frac{M}{R^2}$. Sustituyendo: $g_0 = (6,67 \\times 10^{-11}) \\frac{3,0 \\times 10^{24}}{(5,0 \\times 10^6)^2} = \\frac{2,001 \\times 10^{14}}{2,5 \\times 10^{13}} \\approx 8,00$ m/s². Los distractores salen de olvidar elevar $R$ al cuadrado o confundir con $g_0$ terrestre."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para caracterizar un campo gravitatorio sin indicar direcciones ni sentidos, un científico utiliza una magnitud que asigna un valor numérico en J/kg a cada punto. Evalúe:\\nI. Se trata del potencial gravitatorio.\\nII. Es una magnitud de tipo escalar.\\nIII. Tiene las mismas unidades que la intensidad de campo.\\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "El potencial gravitatorio es una magnitud escalar del campo medida en J/kg (I y II correctos). En cambio, la intensidad de campo es vectorial y se mide en N/kg o m/s², por lo que III es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante compara mediciones de $g$ hechas en la cima de una montaña, dentro de una mina y en dos ciudades a distinta latitud. Respecto a la aceleración de la gravedad terrestre, se afirma correctamente que",
+      "opts": [
+        "permanece idéntica en toda la superficie terrestre",
+        "solo depende del radio medio del planeta",
+        "varía según la altura, profundidad y latitud",
+        "cambia únicamente cuando varía la constante G",
+        "es nula en cualquier punto sobre el suelo"
+      ],
+      "correct": 2,
+      "explicacion": "La aceleración de la gravedad $g$ cambia con la altura, la profundidad y la latitud porque se modifican la distancia al centro terrestre y la distribución interna de masa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en la superficie de un planeta de radio $R$ la gravedad es $g_0 = 9,0$ m/s², el valor de la intensidad del campo gravitatorio a una altura $h = 2R$ sobre su superficie es",
+      "opts": [
+        "4,5 m/s²",
+        "3,0 m/s²",
+        "2,25 m/s²",
+        "1,0 m/s²",
+        "0,5 m/s²"
+      ],
+      "correct": 3,
+      "explicacion": "Aplicamos $g_h = g_0 \\left(\\frac{R}{R + h}\\right)^2$. Con $h = 2R$, $R + h = 3R$, entonces $g_h = 9,0 \\left(\\frac{R}{3R}\\right)^2 = 9,0 \\times \\frac{1}{9} = 1,0$ m/s². Los distractores usan $h$ en lugar de $R+h$ u omiten elevar al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre un planeta de radio $R = 6400$ km y gravedad superficial $g_0 = 10,0$ m/s², una sonda mide $g_h = 0,4$ m/s². La altura $h$ sobre la superficie a la que se encuentra la sonda es",
+      "opts": [
+        "32 000 km",
+        "19 200 km",
+        "12 800 km",
+        "6400 km",
+        "25 600 km"
+      ],
+      "correct": 4,
+      "explicacion": "Usamos el despeje $h = R \\left(\\sqrt{\\frac{g_0}{g_h}} - 1\\right)$. Sustituyendo: $h = 6400 \\left(\\sqrt{\\frac{10,0}{0,4}} - 1\\right) = 6400(\\sqrt{25} - 1) = 6400(5 - 1) = 25\\,600$ km. El distractor 32 000 km olvida restar el radio $R$ del planeta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un globo sonda asciende verticalmente desde el nivel del mar hasta una gran altitud. Durante su ascenso, la magnitud de la aceleración gravitatoria sobre el globo",
+      "opts": [
+        "disminuye al crecer la distancia al centro",
+        "aumenta proporcionalmente a la altura alcanzada",
+        "se mantiene en 9,8 m/s² durante todo el viaje",
+        "llega a su máximo en el límite atmosférico",
+        "crece primero y luego baja bruscamente"
+      ],
+      "correct": 0,
+      "explicacion": "Al subir aumenta la distancia total $R + h$ desde el centro planetario. Dado que la gravedad depende inversamente del cuadrado de esa distancia, su valor disminuye progresivamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Modelando un planeta como esfera homogénea de radio $R = 6400$ km y gravedad superficial $g_0 = 9,8$ m/s², el valor de la gravedad a una profundidad $d = 3200$ km es",
+      "opts": [
+        "2,45 m/s²",
+        "4,90 m/s²",
+        "7,35 m/s²",
+        "9,80 m/s²",
+        "19,6 m/s²"
+      ],
+      "correct": 1,
+      "explicacion": "Aplicamos $g' = g_0 \\left(1 - \\frac{d}{R}\\right)$. Sustituyendo: $g' = 9,8 \\left(1 - \\frac{3200}{6400}\\right) = 9,8(1 - 0,5) = 4,90$ m/s². El error de 2,45 m/s² surge de aplicar erróneamente la ley cuadrática inversa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una esfera homogénea de radio $R = 6000$ km con $g_0 = 9,6$ m/s², se ubica un punto interior donde la gravedad es $g' = 2,4$ m/s². La profundidad $d$ medida desde la superficie es",
+      "opts": [
+        "1500 km",
+        "3000 km",
+        "4500 km",
+        "4000 km",
+        "2400 km"
+      ],
+      "correct": 2,
+      "explicacion": "Usamos $d = R \\left(1 - \\frac{g'}{g_0}\\right)$. Sustituyendo: $d = 6000 \\left(1 - \\frac{2,4}{9,6}\\right) = 6000(1 - 0,25) = 6000(0,75) = 4500$ km. El distractor 1500 km corresponde al radio interno restante, no a la profundidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el interior de un planeta modelado como esfera homogénea, un cuerpo desciende hasta quedar a un radio interno $r < R$. La gravedad que siente en ese punto se debe únicamente a",
+      "opts": [
+        "toda la masa total del planeta completo",
+        "la capa exterior situada por encima de r",
+        "la diferencia de latitud entre los polos",
+        "la masa encerrada dentro del radio r",
+        "la velocidad orbital del núcleo planetario"
+      ],
+      "correct": 3,
+      "explicacion": "En una esfera homogénea, las capas exteriores más lejanas que la posición actual cancelan mutuamente sus atracciones. Solo actúa gravitatoriamente la masa encerrada dentro de la esfera interna de radio $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar el modelo teórico de esfera homogénea con el interior real de nuestro planeta, sobre la gravedad terrestre es correcto afirmar que",
+      "opts": [
+        "es máxima exactamente en el centro geométrico",
+        "es máxima a nivel medio del ecuador",
+        "disminuye siempre de forma estrictamente lineal",
+        "no cambia al atravesar capas de distinta densidad",
+        "alcanza su máximo cerca del núcleo denso"
+      ],
+      "correct": 4,
+      "explicacion": "La Tierra real no posee densidad uniforme; la elevada densidad de su núcleo hace que la aceleración gravitatoria alcance su valor máximo en las cercanías de dicho núcleo denso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos balanzas calibradas miden el peso de una misma masa de 1 kg al nivel del mar: una en el ecuador y otra en el polo. Evalúe:\\nI. En el ecuador la gravedad vale cerca de 9,78 m/s².\\nII. En los polos la gravedad vale cerca de 9,83 m/s².\\nIII. La balanza marca menos en el polo que en el ecuador.\\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Por efecto de la latitud, la gravedad en el ecuador es menor (9,78 m/s²) que en los polos (9,83 m/s²). Por eso la misma masa pesa ligeramente más en el polo, volviendo falso el enunciado III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante lee tres enunciados sobre órbitas elípticas, áreas barridas y periodos de revolución alrededor del Sol. Respecto a las leyes de Kepler, se concluye que estas",
+      "opts": [
+        "determinan el valor exacto de la constante G",
+        "describen cinemáticamente el movimiento orbital",
+        "explican el origen de las fuerzas nucleares",
+        "aplican únicamente a masas puntuales en reposo",
+        "sustituyen el concepto de masa por latitud"
+      ],
+      "correct": 1,
+      "explicacion": "Las tres leyes de Kepler son leyes cinemáticas: describen cómo se mueven los planetas en el espacio y en el tiempo, sin entrar todavía en las causas dinámicas o fuerzas que originan ese movimiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Según la primera ley de Kepler, al trazar la órbita de un planeta alrededor del Sol en un plano, el astro central se ubica",
+      "opts": [
+        "exactamente en el centro geométrico de la elipse",
+        "fuera del plano de la órbita planetaria",
+        "en uno de los dos focos de la elipse",
+        "en el punto más lejano del eje menor",
+        "equidistante entre los extremos del perihelio"
+      ],
+      "correct": 2,
+      "explicacion": "La primera ley (ley de las órbitas) establece que las trayectorias planetarias son elipses y que el Sol ocupa uno de los dos focos de dicha figura plana."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite describe una órbita perfectamente circular alrededor de un planeta. Respecto a la primera ley de Kepler, esta trayectoria es",
+      "opts": [
+        "imposible porque toda órbita debe ser alargada",
+        "una elipse cuya excentricidad es igual a uno",
+        "una figura ajena a las leyes de Kepler",
+        "una elipse particular con excentricidad cero",
+        "un movimiento rectilíneo con foco desplazado"
+      ],
+      "correct": 3,
+      "explicacion": "La excentricidad mide qué tan aplastada es una elipse. Cuando vale cero, ambos focos coinciden en el centro geométrico y se obtiene una circunferencia, compatible con la primera ley."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta tarda 30 días en ir del punto A al punto B de su órbita y otros 30 días en ir de C a D. Si se cumple la segunda ley de Kepler, entonces",
+      "opts": [
+        "los arcos AB y CD tienen igual longitud siempre",
+        "la rapidez en AB y CD es necesariamente idéntica",
+        "el planeta se detiene brevemente al pasar por C",
+        "la distancia al Sol no cambia entre los puntos",
+        "las áreas barridas por el radio vector son iguales"
+      ],
+      "correct": 4,
+      "explicacion": "La segunda ley (ley de las áreas) afirma que el radio vector que une el planeta con el Sol barre áreas iguales en intervalos de tiempo iguales, aunque los arcos y rapideces difieran."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar el recorrido completo de un cometa alrededor del Sol, un astrónomo confirma que la razón entre el área barrida y el tiempo empleado no varía. Esto ocurre porque",
+      "opts": [
+        "se conserva el momento angular del sistema",
+        "la rapidez lineal es idéntica en toda la elipse",
+        "la excentricidad cambia con la distancia solar",
+        "el radio vector conserva siempre igual longitud",
+        "la fuerza gravitatoria desaparece en el afelio"
+      ],
+      "correct": 0,
+      "explicacion": "La velocidad areolar permanece constante a lo largo de la órbita debido a la conservación del momento angular bajo una fuerza central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el registro anual de velocidades orbitales de un planeta, el observatorio identifica el instante en que el planeta se halla en su mínima distancia al Sol. En ese punto llamado perihelio, su rapidez orbital es",
+      "opts": [
+        "mínima en toda la trayectoria",
+        "máxima en toda la trayectoria",
+        "igual a cero por un instante",
+        "idéntica a la del punto más lejano",
+        "independiente de la distancia radial"
+      ],
+      "correct": 1,
+      "explicacion": "El perihelio es el punto más cercano al Sol. Para barrer la misma área por unidad de tiempo con un radio vector más corto, el planeta debe desplazarse con rapidez máxima."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un asteroide en órbita elíptica alcanza su máxima separación respecto al Sol. En ese punto denominado afelio, respecto a su rapidez orbital se concluye que",
+      "opts": [
+        "alcanza el mayor valor de su órbita",
+        "aumenta rápidamente hacia el valor máximo",
+        "adopta el menor valor de su órbita",
+        "coincide con la rapidez en el perihelio",
+        "se vuelve negativa al alejarse del foco"
+      ],
+      "correct": 2,
+      "explicacion": "En el afelio la distancia al Sol es máxima. Al ser mayor el radio vector, basta una rapidez mínima para mantener constante la velocidad areolar establecida por la segunda ley."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el perihelio, un cuerpo orbital dista 3 unidades del Sol y viaja a 40 km/s. Si en el afelio su rapidez desciende a 15 km/s, la distancia al Sol en el afelio es",
+      "opts": [
+        "5 unidades",
+        "6 unidades",
+        "10 unidades",
+        "8 unidades",
+        "12 unidades"
+      ],
+      "correct": 3,
+      "explicacion": "En perihelio y afelio se cumple $r_p v_p = r_a v_a$. Sustituyendo: $3 \\times 40 = r_a \\times 15$, entonces $r_a = \\frac{120}{15} = 8$ unidades. El resultado refleja que al disminuir la rapidez aumenta la distancia radial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta en su afelio se encuentra a 10 unidades del Sol con rapidez de 12 km/s. Si en su perihelio la distancia se reduce a 4 unidades, su rapidez en el perihelio es",
+      "opts": [
+        "4,8 km/s",
+        "20 km/s",
+        "24 km/s",
+        "48 km/s",
+        "30 km/s"
+      ],
+      "correct": 4,
+      "explicacion": "Se aplica el despeje $v_p = \\frac{r_a v_a}{r_p}$. Sustituyendo: $v_p = \\frac{10 \\times 12}{4} = \\frac{120}{4} = 30$ km/s. El distractor 4,8 km/s invierte incorrectamente la proporción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite hipotético completa una órbita de semieje mayor $r = 4$ m en un periodo $T = 16$ s. De acuerdo con la tercera ley de Kepler, el valor de la constante $k$ para ese sistema es",
+      "opts": [
+        "4 s²/m³",
+        "2 s²/m³",
+        "16 s²/m³",
+        "1 s²/m³",
+        "8 s²/m³"
+      ],
+      "correct": 0,
+      "explicacion": "Aplicamos $\\frac{T^2}{r^3} = k$. Sustituyendo $T = 16$ s y $r = 4$ m: $k = \\frac{16^2}{4^3} = \\frac{256}{64} = 4$ s²/m³. Los distractores nacen de no elevar $T$ al cuadrado o no elevar $r$ al cubo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para cierto sistema orbital la constante de Kepler vale $k = 4$ s²/m³. Si un satélite describe una órbita de semieje mayor $r = 4$ m, su periodo orbital es",
+      "opts": [
+        "8 s",
+        "16 s",
+        "32 s",
+        "64 s",
+        "4 s"
+      ],
+      "correct": 1,
+      "explicacion": "Usamos el despeje $T = \\sqrt{k r^3}$. Sustituyendo: $T = \\sqrt{4 \\times 4^3} = \\sqrt{4 \\times 64} = \\sqrt{256} = 16$ s. Se elige el valor positivo por ser un periodo de tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo orbital gira con periodo $T = 9$ s en un sistema cuya constante es $k = 3$ s²/m³. Según la tercera ley de Kepler, su semieje mayor $r$ mide",
+      "opts": [
+        "9 m",
+        "27 m",
+        "3 m",
+        "6 m",
+        "1 m"
+      ],
+      "correct": 2,
+      "explicacion": "Usamos el despeje $r = \\sqrt[3]{\\frac{T^2}{k}}$. Sustituyendo: $r = \\sqrt[3]{\\frac{9^2}{3}} = \\sqrt[3]{\\frac{81}{3}} = \\sqrt[3]{27} = 3$ m. El distractor 27 m omite extraer la raíz cúbica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta tiene una masa de $3,0 \\times 10^{24}$ kg. Con $G = 6,67 \\times 10^{-11}$ N·m²/kg², la constante $k = \\frac{4\\pi^2}{GM}$ para sus satélites es aproximadamente",
+      "opts": [
+        "4,93 × 10⁻¹⁴ s²/m³",
+        "9,86 × 10⁻¹⁴ s²/m³",
+        "3,95 × 10⁻¹³ s²/m³",
+        "1,97 × 10⁻¹³ s²/m³",
+        "1,97 × 10⁻¹² s²/m³"
+      ],
+      "correct": 3,
+      "explicacion": "Sustituimos en $k = \\frac{4\\pi^2}{GM}$: $k = \\frac{4\\pi^2}{(6,67 \\times 10^{-11})(3,0 \\times 10^{24})} = \\frac{39,478}{2,001 \\times 10^{14}} \\approx 1,97 \\times 10^{-13}$ s²/m³. Este valor solo depende de la masa del astro central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Mediante telescopios se determina que la constante de Kepler para las lunas de un planeta es $k = 2,0 \\times 10^{-13}$ s²/m³. Tomando $G = 6,67 \\times 10^{-11}$ N·m²/kg², la masa aproximada del planeta es",
+      "opts": [
+        "5,92 × 10²⁴ kg",
+        "1,48 × 10²⁴ kg",
+        "2,96 × 10²³ kg",
+        "7,40 × 10²³ kg",
+        "2,96 × 10²⁴ kg"
+      ],
+      "correct": 4,
+      "explicacion": "Aplicamos el despeje $M = \\frac{4\\pi^2}{Gk}$. Sustituyendo: $M = \\frac{4\\pi^2}{(6,67 \\times 10^{-11})(2,0 \\times 10^{-13})} = \\frac{39,478}{1,334 \\times 10^{-23}} \\approx 2,96 \\times 10^{24}$ kg. Permite pesar un planeta observando sus satélites."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos planetas orbitan la misma estrella. El primero tiene un semieje mayor de 1 unidad y periodo de 2 años. Si el segundo tiene semieje mayor de 9 unidades, su periodo es",
+      "opts": [
+        "54 años",
+        "18 años",
+        "27 años",
+        "6 años",
+        "81 años"
+      ],
+      "correct": 0,
+      "explicacion": "Se usa $\\frac{T_1^2}{r_1^3} = \\frac{T_2^2}{r_2^3}$. Despejando $T_2^2 = 2^2 \\times \\frac{9^3}{1^3} = 4 \\times 729 = 2916$. Extrayendo la raíz cuadrada positiva: $T_2 = \\sqrt{2916} = 54$ años (equivalente a $2 \\times 27$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta comparar directamente el cociente $\\frac{T^2}{r^3}$ de la Tierra alrededor del Sol con el de un satélite artificial alrededor de la Tierra. Evalúe:\\nI. Ambos cocientes deben ser exactamente iguales.\\nII. Solo comparten igual k cuerpos que orbitan al mismo astro central.\\nIII. La tercera ley aplica tanto a planetas como a satélites.\\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "II y III",
+        "I y II",
+        "Solo III",
+        "I y III"
+      ],
+      "correct": 1,
+      "explicacion": "La tercera ley vale para planetas del Sol y satélites de un planeta, pero la constante $k$ depende de la masa del astro central. Por eso comparar sistemas con distinto astro central hace falso al enunciado I."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite de comunicaciones mantiene una órbita circular estable alrededor de la Tierra con motores apagados. El satélite no cae contra el suelo porque la atracción gravitatoria",
+      "opts": [
+        "se anula completamente al salir de la atmósfera",
+        "empuja al satélite radialmente hacia el exterior",
+        "actúa como fuerza centrípeta cambiando su dirección",
+        "se equilibra con el potencial escalar orbital",
+        "mantiene el satélite en reposo absoluto"
+      ],
+      "correct": 2,
+      "explicacion": "En una órbita circular, la fuerza gravitatoria actúa como fuerza centrípeta: en lugar de detener al satélite o hacerlo chocar, curva continuamente la dirección de su velocidad para mantenerlo girando en círculo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite describe una órbita circular de radio $r = 2,50125 \\times 10^7$ m alrededor de un planeta de masa $M = 6,0 \\times 10^{24}$ kg. Con $G = 6,67 \\times 10^{-11}$ N·m²/kg², su rapidez orbital es",
+      "opts": [
+        "2000 m/s",
+        "8000 m/s",
+        "1600 m/s",
+        "4000 m/s",
+        "3162 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "Aplicamos $v = \\sqrt{\\frac{GM}{r}}$. Sustituyendo: $v = \\sqrt{\\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}{2,50125 \\times 10^7}} = \\sqrt{\\frac{4,002 \\times 10^{14}}{2,50125 \\times 10^7}} = \\sqrt{1,6 \\times 10^7} = 4000$ m/s. Esta rapidez no depende de la masa del satélite."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite gira en órbita circular con rapidez de $2000$ m/s alrededor de un planeta de masa $M = 6,0 \\times 10^{24}$ kg. Usando $G = 6,67 \\times 10^{-11}$ N·m²/kg², su radio orbital es",
+      "opts": [
+        "2,00 × 10¹¹ m",
+        "5,00 × 10⁷ m",
+        "2,50 × 10⁷ m",
+        "4,00 × 10⁸ m",
+        "1,00 × 10⁸ m"
+      ],
+      "correct": 4,
+      "explicacion": "Usamos el despeje $r = \\frac{GM}{v^2}$. Sustituyendo: $r = \\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}{2000^2} = \\frac{4,002 \\times 10^{14}}{4,0 \\times 10^6} = 1,0005 \\times 10^8 \\approx 1,00 \\times 10^8$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sonda orbita un planeta desconocido a radio $r = 6,67 \\times 10^7$ m con rapidez orbital de $2000$ m/s. Con $G = 6,67 \\times 10^{-11}$ N·m²/kg², la masa de ese planeta es",
+      "opts": [
+        "4,0 × 10²⁴ kg",
+        "2,0 × 10²⁴ kg",
+        "1,0 × 10²⁴ kg",
+        "8,0 × 10²⁴ kg",
+        "4,0 × 10²³ kg"
+      ],
+      "correct": 0,
+      "explicacion": "Usamos el despeje $M = \\frac{v^2 r}{G}$. Sustituyendo: $M = \\frac{(2000^2)(6,67 \\times 10^7)}{6,67 \\times 10^{-11}} = \\frac{4,0 \\times 10^6 \\times 6,67 \\times 10^7}{6,67 \\times 10^{-11}} = 4,0 \\times 10^{24}$ kg."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos satélites A y B tienen órbitas circulares alrededor del mismo planeta. El satélite B orbita a un radio cuatro veces mayor que A. Respecto a su rapidez orbital, se deduce que",
+      "opts": [
+        "la de B es el doble que la de A",
+        "la de B es la mitad que la de A",
+        "ambos se desplazan con idéntica rapidez",
+        "la de B es un cuarto de la de A",
+        "la de B es cuatro veces la de A"
+      ],
+      "correct": 1,
+      "explicacion": "En $v = \\sqrt{\\frac{GM}{r}}$ el radio $r$ está bajo la raíz en el denominador. Al cuadruplicar el radio ($4r$), el denominador sale como $\\sqrt{4} = 2$, reduciendo la rapidez a la mitad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite describe una órbita circular de radio $r = 4,002 \\times 10^7$ m alrededor de un planeta de masa $M = 6,0 \\times 10^{24}$ kg. Con $G = 6,67 \\times 10^{-11}$ N·m²/kg², su periodo orbital aproximado es",
+      "opts": [
+        "12 655 s",
+        "39 758 s",
+        "79 516 s",
+        "86 400 s",
+        "9932 s"
+      ],
+      "correct": 2,
+      "explicacion": "Se usa $T = 2\\pi \\sqrt{\\frac{r^3}{GM}}$. Sustituyendo: $T = 2\\pi \\sqrt{\\frac{(4,002 \\times 10^7)^3}{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})}} = 2\\pi \\sqrt{\\frac{(4,002 \\times 10^7)^3}{4,002 \\times 10^{14}}} = 2\\pi \\sqrt{1,6016 \\times 10^8} \\approx 2\\pi(12\\,655,4) \\approx 79\\,516$ s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite artificial completa una vuelta cada $T = 43\\,200$ s alrededor de un planeta de masa $M = 6,0 \\times 10^{24}$ kg. Con $G = 6,67 \\times 10^{-11}$ N·m²/kg², el radio de su órbita circular es aproximadamente",
+      "opts": [
+        "4,23 × 10⁷ m",
+        "1,33 × 10⁷ m",
+        "5,33 × 10⁷ m",
+        "2,66 × 10⁷ m",
+        "6,67 × 10⁷ m"
+      ],
+      "correct": 3,
+      "explicacion": "Aplicamos el despeje $r = \\sqrt[3]{\\frac{GM T^2}{4\\pi^2}}$. Sustituyendo: $r = \\sqrt[3]{\\frac{(6,67 \\times 10^{-11})(6,0 \\times 10^{24})(43\\,200^2)}{4\\pi^2}} = \\sqrt[3]{\\frac{7,469 \\times 10^{23}}{39,478}} = \\sqrt[3]{1,892 \\times 10^{22}} \\approx 2,66 \\times 10^7$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa de telecomunicaciones necesita un satélite que permanezca continuamente sobre la misma ciudad. Para cumplir esa función, su periodo orbital en el Sistema Internacional debe ser",
+      "opts": [
+        "3600 s",
+        "43 200 s",
+        "1440 s",
+        "7200 s",
+        "86 400 s"
+      ],
+      "correct": 4,
+      "explicacion": "Un satélite geoestacionario mantiene su posición sobre la misma región porque su periodo orbital coincide con la rotación terrestre de 24 horas. En el SI, $24 \\times 3600 = 86\\,400$ s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la altura de un satélite geoestacionario sobre la superficie terrestre, evalúe los siguientes enunciados:\\nI. Se ubica a una altura aproximada de 35 793 km.\\nII. Si orbitara mucho más abajo, su periodo sería menor a 24 horas.\\nIII. Puede mantener periodo de 24 horas a cualquier altura.\\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Para lograr un periodo de 24 horas, el satélite debe estar a una altura fija aproximada de 35 793 km sobre la Tierra. A menor radio orbital le corresponde un menor periodo, por lo que III es falso."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la superficie de un planeta esférico de radio $R$ la gravedad es $g_0 = 9,0$ m/s². Si se traslada un bloque de 4 kg a una altura $h = R$ sobre la superficie, la magnitud de la fuerza gravitatoria que experimenta allí es",
+      "opts": [
+        "18,0 N",
+        "9,0 N",
+        "4,5 N",
+        "36,0 N",
+        "12,0 N"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos la gravedad a altura $h = R$: $g_h = 9,0 \\left(\\frac{R}{R + R}\\right)^2 = 9,0 \\times \\frac{1}{4} = 2,25$ m/s².\n2. Relacionamos el peso con la intensidad de campo ($g$ es fuerza por unidad de masa): $F = m g_h = 4 \\times 2,25 = 9,0$ N.\n3. Los distractores provienen de no elevar al cuadrado la fracción o calcular el peso en la superficie."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza simultáneamente la caída de un objeto en el ecuador, la gravedad en los polos y la atracción entre dos cuerpos en el vacío. Indique si cada proposición es verdadera o falsa:",
+      "proposiciones": [
+        {
+          "texto": "En el ecuador la gravedad ronda los 9,78 m/s², menor que en los polos.",
+          "correct": true
+        },
+        {
+          "texto": "La intensidad de campo en un punto depende de la masa del objeto colocado allí.",
+          "correct": false
+        },
+        {
+          "texto": "Las fuerzas gravitatorias entre dos masas cumplen la tercera ley de Newton.",
+          "correct": true
+        },
+        {
+          "texto": "El potencial gravitatorio se mide en N/kg igual que la intensidad de campo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Por latitud, $g$ es cerca de 9,78 m/s² en el ecuador y 9,83 m/s² en los polos (V). La intensidad de campo solo depende de la masa generadora y la distancia, no de la masa de prueba (F). La gravitación cumple acción y reacción con fuerzas opuestas iguales (V). El potencial escalar se mide en J/kg, no en N/kg (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cuando un satélite pasa de una órbita cercana a otra de mayor radio alrededor del mismo planeta, su rapidez orbital ___1___ y su periodo orbital ___2___, mientras la constante k ___3___.",
+      "opts": [
+        [
+          "disminuye",
+          "aumenta",
+          "se mantiene constante"
+        ],
+        [
+          "aumenta",
+          "disminuye",
+          "se mantiene constante"
+        ],
+        [
+          "disminuye",
+          "disminuye",
+          "aumenta"
+        ],
+        [
+          "se mantiene constante",
+          "aumenta",
+          "disminuye"
+        ],
+        [
+          "aumenta",
+          "aumenta",
+          "se mantiene constante"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "De $v = \\sqrt{\\frac{GM}{r}}$, al aumentar $r$ la rapidez orbital disminuye. De $T = 2\\pi \\sqrt{\\frac{r^3}{GM}}$, al crecer $r$ el periodo orbital aumenta. Como el planeta central es el mismo, $k = \\frac{4\\pi^2}{GM}$ permanece constante."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada observación física con la consecuencia o principio que la explica:",
+      "columnaA": [
+        "1. Un satélite gira en círculo sin caer al suelo.",
+        "2. Un planeta alcanza su máxima rapidez cerca del Sol.",
+        "3. Las aguas oceánicas suben y bajan periódicamente."
+      ],
+      "columnaB": [
+        "a) Atracción gravitatoria ejercida por Luna y Sol.",
+        "b) Gravitación actuando como fuerza centrípeta.",
+        "c) Conservación de la velocidad areolar en el perihelio."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "En órbita circular, la gravitación actúa como fuerza centrípeta (1b). En el perihelio la rapidez es máxima porque el radio vector barre áreas iguales en tiempos iguales (2c). Las mareas marinas se asocian a la atracción gravitatoria de la Luna y el Sol (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta homogéneo X tiene el doble de masa que la Tierra pero el mismo radio $R$. Si en la superficie terrestre $g_0 = 9,8$ m/s², la gravedad en el interior del planeta X a una profundidad $d = R/2$ es",
+      "opts": [
+        "4,9 m/s²",
+        "19,6 m/s²",
+        "2,45 m/s²",
+        "9,8 m/s²",
+        "14,7 m/s²"
+      ],
+      "correct": 3,
+      "explicacion": "1. Hallamos la gravedad superficial de X: como $g_0 = G\\frac{M}{R^2}$ y la masa se duplica, $g_{0X} = 2 \\times 9,8 = 19,6$ m/s².\n2. Aplicamos la fórmula de profundidad en esfera homogénea: $g' = g_{0X}\\left(1 - \\frac{R/2}{R}\\right) = 19,6(0,5) = 9,8$ m/s²."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos satélites A y B describen órbitas circulares alrededor del mismo planeta. El radio orbital de B es cuatro veces el de A. Evalúe los siguientes enunciados:\\nI. La rapidez orbital de B es la mitad que la de A.\\nII. El periodo orbital de B es ocho veces el de A.\\nIII. Ambos comparten el mismo valor de la constante k.\\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. De $v = \\sqrt{GM/r}$, si $r_B = 4r_A$, entonces $v_B = v_A/\\sqrt{4} = v_A/2$ (I verdadero).\n2. De $T_B^2/T_A^2 = (r_B/r_A)^3 = 4^3 = 64$, resulta $T_B = 8T_A$ (II verdadero).\n3. Como ambos orbitan al mismo planeta, tienen igual constante $k$ (III verdadero)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un cometa describe una órbita elíptica muy alargada alrededor del Sol. Respecto a su movimiento orbital entre el perihelio y el afelio, determine si cada proposición es verdadera o falsa:",
+      "proposiciones": [
+        {
+          "texto": "La velocidad areolar es mayor en el perihelio que en el afelio.",
+          "correct": false
+        },
+        {
+          "texto": "Si la distancia al Sol se triplica, su rapidez se reduce a la tercera parte.",
+          "correct": true
+        },
+        {
+          "texto": "El Sol ocupa uno de los focos de la elipse descrita por el cometa.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Por la segunda ley de Kepler, la velocidad areolar es constante en toda la órbita (F). Como $r_p v_p = r_a v_a$, triplicar la distancia reduce la rapidez a un tercio (V). Por la primera ley, el Sol se sitúa en uno de los focos (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al alejarse sobre la superficie terrestre la gravedad disminuye por aumentar ___1___; dentro de una esfera homogénea disminuye por reducirse ___2___; pero en la Tierra real alcanza su máximo cerca del ___3___.",
+      "opts": [
+        [
+          "la distancia al centro",
+          "la masa encerrada",
+          "núcleo denso"
+        ],
+        [
+          "la masa encerrada",
+          "la distancia al centro",
+          "ecuador"
+        ],
+        [
+          "la distancia al centro",
+          "la constante G",
+          "polo sur"
+        ],
+        [
+          "la latitud media",
+          "la masa encerrada",
+          "núcleo denso"
+        ],
+        [
+          "la rapidez orbital",
+          "la distancia al centro",
+          "núcleo denso"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Sobre la superficie crece $R + h$, debilitando el campo. En el interior de una esfera homogénea solo atrae la masa encerrada dentro del radio $r$. En nuestro planeta real, la gran densidad del núcleo hace que $g$ sea máxima cerca de él."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto de 10 kg se encuentra en la superficie terrestre donde $g_0 = 9,8$ m/s² y $R = 6400$ km. Si se eleva hasta una altura $h = 6400$ km sobre la superficie, su nuevo peso es",
+      "opts": [
+        "49,0 N",
+        "24,5 N",
+        "98,0 N",
+        "12,25 N",
+        "19,6 N"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos $g_h$ a $h = 6400$ km $= R$: $g_h = 9,8 \\left(\\frac{6400}{6400 + 6400}\\right)^2 = 9,8(0,25) = 2,45$ m/s².\n2. Multiplicamos por la masa: $F = m g_h = 10 \\times 2,45 = 24,5$ N."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocie cada objetivo de cálculo con la expresión despejada correcta en el Sistema Internacional:",
+      "columnaA": [
+        "1. Hallar la masa del astro central con g y r.",
+        "2. Hallar el radio orbital usando v y M.",
+        "3. Hallar la masa central a partir de k."
+      ],
+      "columnaB": [
+        "a) $r = \\frac{GM}{v^2}$",
+        "b) $M = \\frac{4\\pi^2}{Gk}$",
+        "c) $M = \\frac{gr^2}{G}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "De $g = GM/r^2$ se despeja $M = gr^2/G$ (1c). De $v = \\sqrt{GM/r}$ se despeja $r = GM/v^2$ (2a). De $k = 4\\pi^2/(GM)$ se despeja $M = 4\\pi^2/(Gk)$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un satélite A orbita la Tierra con periodo de 3 horas a un radio orbital $r_A$. Un satélite B orbita también la Tierra a un radio $r_B = 4r_A$. Evalúe:\\nI. El periodo orbital de B es 24 horas.\\nII. El satélite B es geoestacionario.\\nIII. Su altura ronda los 35 793 km sobre la Tierra.\\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Aplicamos $\\frac{T_B^2}{r_B^3} = \\frac{T_A^2}{r_A^3}$: $T_B^2 = 3^2 \\times 4^3 = 9 \\times 64 = 576$, luego $T_B = 24$ horas (I verdadero).\n2. Un satélite terrestre de 24 horas (86 400 s) es geoestacionario y se ubica a unos 35 793 km de altura (II y III verdaderos)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un astrónomo estudia la tercera ley de Kepler aplicada a las lunas de un planeta gigante y a los planetas alrededor del Sol. Indique si cada afirmación es verdadera o falsa:",
+      "proposiciones": [
+        {
+          "texto": "El cociente $T^2/r^3$ solo depende de la masa del astro central.",
+          "correct": true
+        },
+        {
+          "texto": "La constante k de las lunas del planeta coincide con la de los planetas solares.",
+          "correct": false
+        },
+        {
+          "texto": "Al aumentar la masa del astro central, el valor de k disminuye.",
+          "correct": true
+        },
+        {
+          "texto": "En el SI la constante k se expresa en m³/s².",
+          "correct": false
+        }
+      ],
+      "explicacion": "Como $k = \\frac{4\\pi^2}{GM}$, solo depende de la masa central $M$ y es inversamente proporcional a ella (1ra V, 3ra V). Astros de distinta masa producen distinto $k$ (2da F). Sus unidades son s²/m³, no m³/s² (4ta F)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la superficie de un planeta de radio $R = 6000$ km, un bloque de 200 kg pesa 2000 N. La altura sobre la superficie en la que el mismo bloque pesará 500 N es",
+      "opts": [
+        "3000 km",
+        "12 000 km",
+        "4500 km",
+        "9000 km",
+        "6000 km"
+      ],
+      "correct": 4,
+      "explicacion": "1. Hallamos la gravedad superficial: $g_0 = 2000 / 200 = 10$ m/s².\n2. Hallamos la gravedad a altura $h$: $g_h = 500 / 200 = 2,5$ m/s².\n3. Aplicamos el despeje $h = R\\left(\\sqrt{\\frac{g_0}{g_h}} - 1\\right) = 6000\\left(\\sqrt{\\frac{10}{2,5}} - 1\\right) = 6000(2 - 1) = 6000$ km."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos esferas homogéneas se atraen según una fuerza ___1___ cuyas magnitudes son ___2___ por la tercera ley de Newton, calculadas en el SI usando la masa en ___3___.",
+      "opts": [
+        [
+          "vectorial",
+          "iguales",
+          "kilogramos"
+        ],
+        [
+          "escalar",
+          "iguales",
+          "kilogramos"
+        ],
+        [
+          "vectorial",
+          "diferentes",
+          "gramos"
+        ],
+        [
+          "vectorial",
+          "iguales",
+          "newtons"
+        ],
+        [
+          "escalar",
+          "diferentes",
+          "metros"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "La fuerza gravitatoria es vectorial; por la tercera ley de Newton ambos cuerpos sienten fuerzas de igual magnitud y sentidos opuestos; y en el SI la masa se expresa en kilogramos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada cambio físico con su efecto correspondiente en la magnitud indicada:",
+      "columnaA": [
+        "1. La distancia entre dos masas se reduce a la mitad.",
+        "2. Un satélite pasa a una órbita de radio cuatro veces mayor.",
+        "3. Un planeta homogéneo se explora a profundidad d = R/2."
+      ],
+      "columnaB": [
+        "a) La rapidez orbital se reduce a la mitad.",
+        "b) La fuerza gravitatoria se cuadruplica.",
+        "c) La gravedad se reduce a la mitad."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "Por $F \\propto 1/r^2$, reducir $r$ a la mitad cuadruplica $F$ (1b). Por $v \\propto 1/\\sqrt{r}$, cuadruplicar $r$ reduce $v$ a la mitad (2a). Por $g' = g_0(1-d/R)$, en $d=R/2$ la gravedad cae a la mitad (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice un sistema formado por un planeta esférico de radio $R$ y un satélite artificial en órbita circular. Evalúe:\\nI. Si se duplica la masa del satélite, su rapidez orbital no cambia.\\nII. Si el satélite fuera más cercano, su periodo orbital sería menor.\\nIII. Una órbita circular equivale a una elipse de excentricidad cero.\\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I, II y III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 2,
+      "explicacion": "En $v = \\sqrt{GM/r}$ solo interviene la masa planetaria $M$, no la del satélite (I V). En $T = 2\\pi\\sqrt{r^3/(GM)}$, menor $r$ implica menor periodo (II V). Una circunferencia es una elipse de excentricidad cero (III V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un planeta Y tiene el mismo radio $R$ que la Tierra, pero su gravedad superficial es cuatro veces la terrestre ($g_{0Y} = 4g_{0T}$). Al comparar satélites en órbita circular a igual radio orbital $r$ alrededor de ambos planetas, se cumple que en Y",
+      "opts": [
+        "la rapidez es igual y k es cuatro veces mayor",
+        "la rapidez se cuadruplica y k es la mitad",
+        "la rapidez se reduce a la mitad y k se duplica",
+        "la rapidez se duplica y k es un cuarto",
+        "la rapidez se duplica y k se cuadruplica"
+      ],
+      "correct": 3,
+      "explicacion": "1. Como $g_0 = GM/R^2$ y $R$ es igual, $g_{0Y} = 4g_{0T}$ implica $M_Y = 4M_T$.\n2. En $v = \\sqrt{GM/r}$, multiplicar $M$ por 4 duplica la rapidez orbital ($v_Y = 2v_T$).\n3. En $k = 4\\pi^2/(GM)$, multiplicar $M$ por 4 divide $k$ entre 4 ($k_Y = k_T/4$)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere la evidencia física sobre la Tierra real, las mareas y los satélites de telecomunicaciones. Indique si cada proposición es verdadera o falsa:",
+      "proposiciones": [
+        {
+          "texto": "En la Tierra real la gravedad es máxima en la superficie marina y solo baja al descender.",
+          "correct": false
+        },
+        {
+          "texto": "Un satélite geoestacionario completa una vuelta cada 86 400 segundos.",
+          "correct": true
+        },
+        {
+          "texto": "La ley de gravitación universal falla cerca de cuerpos con masas extremadamente grandes.",
+          "correct": true
+        }
+      ],
+      "explicacion": "En la Tierra real, $g$ alcanza su máximo cerca del núcleo denso (1ra F). El satélite geoestacionario tiene periodo de 24 h $= 86\\,400$ s (2da V). La ley newtoniana pierde validez cerca de masas extremadamente grandes (3ra V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un planeta esférico homogéneo de radio $R = 6400$ km, un sensor ubicado a una profundidad $d = 1600$ km registra una gravedad de $7,5$ m/s². Si un cuerpo de 50 kg se lleva luego a una altura $h = 6400$ km sobre la superficie de ese planeta, su peso allí es",
+      "opts": [
+        "500 N",
+        "250 N",
+        "375 N",
+        "187,5 N",
+        "125 N"
+      ],
+      "correct": 4,
+      "explicacion": "1. Hallamos la gravedad superficial usando la profundidad: $7,5 = g_0\\left(1 - \\frac{1600}{6400}\\right) = g_0(0,75)$, luego $g_0 = 10,0$ m/s².\n2. Hallamos la gravedad a altura $h = 6400$ km: $g_h = 10,0\\left(\\frac{6400}{6400 + 6400}\\right)^2 = 10,0(0,25) = 2,5$ m/s².\n3. Calculamos el peso: $F = m g_h = 50 \\times 2,5 = 125$ N."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición orbital o gravitatoria con su consecuencia física correcta:",
+      "columnaA": [
+        "1. Un satélite orbita con periodo de 24 horas sobre la Tierra.",
+        "2. Un planeta cruza el punto más lejano de su elipse solar.",
+        "3. Un astro aumenta su masa manteniendo su radio constante."
+      ],
+      "columnaB": [
+        "a) Su constante de Kepler k disminuye.",
+        "b) Su altura aproximada es 35 793 km.",
+        "c) Presenta su rapidez orbital mínima."
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "Un periodo de 24 horas corresponde a un satélite geoestacionario a unos 35 793 km de altura (1b). En el afelio (punto más lejano) la rapidez orbital es mínima (2c). Como $k = 4\\pi^2/(GM)$, aumentar la masa central reduce $k$ (3a)."
+    }
+  ]
+}

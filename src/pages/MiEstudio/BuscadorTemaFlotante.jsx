@@ -228,6 +228,7 @@ export default function BuscadorTemaFlotante({ cargarPuntos, onAbrirTema }) {
               </>
             }
             flatPuntos={puntos}
+            consulta={{ curso: curso.nombre, tema: temaElegido.tema }}
             placeholder="Escribe aquí"
             onSelect={abrirTemaDesdeBusqueda}
           />

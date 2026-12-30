@@ -1,0 +1,1411 @@
+{
+  "curso": "Física",
+  "tema": "Tensión superficial",
+  "glosario": {
+    "Tensión superficial": "Tendencia líquida a minimizar su área superficial.",
+    "Magnitud escalar": "Cantidad física definida solo por valor numérico.",
+    "Película delgada": "Lámina líquida con dos superficies libres opuestas.",
+    "Energía superficial": "Energía requerida para ampliar una superficie líquida.",
+    "Cohesión": "Atracción entre moléculas del mismo líquido.",
+    "Adhesión": "Atracción entre líquido y superficie sólida.",
+    "Agitación térmica": "Movimiento molecular que crece con la temperatura.",
+    "Temperatura crítica": "Límite donde desaparece la frontera líquido-vapor.",
+    "Tensioactivo": "Sustancia superficial que reduce la tensión superficial.",
+    "Sobrepresión": "Exceso de presión interna respecto al exterior.",
+    "Menisco": "Curvatura de la superficie líquida junto a paredes.",
+    "Ángulo de contacto": "Ángulo interno entre pared y tangente líquida.",
+    "Capilaridad": "Ascenso o descenso líquido en tubos muy estrechos.",
+    "Tubo capilar": "Conducto cilíndrico de radio muy pequeño.",
+    "Densidad": "Relación entre la masa y el volumen."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto",
+      "puntos": [
+        {
+          "texto": "La tensión superficial tiende a minimizar el área líquida.",
+          "explicacion": "Esta propiedad se manifiesta en la superficie de todo líquido en contacto con otra fase. Al reducir su área expuesta, el líquido alcanza una configuración superficial más estable."
+        },
+        {
+          "texto": "La superficie líquida actúa como una película elástica.",
+          "explicacion": "Debido a las fuerzas entre sus moléculas superficiales, la frontera del líquido ofrece resistencia a ser deformada. Por esa resistencia, el líquido soporta pequeñas perturbaciones antes de romperse."
+        },
+        {
+          "texto": "La tensión superficial es una magnitud escalar.",
+          "explicacion": "Se representa con la letra griega $\\gamma$ y queda determinada únicamente por un número y su unidad de medida. No necesita dirección ni sentido para especificar cuánto vale en un líquido."
+        },
+        {
+          "texto": "Su unidad en el Sistema Internacional es newton por metro.",
+          "explicacion": "El Sistema Internacional (SI) expresa el coeficiente $\\gamma$ en newton por metro (N/m). Esta unidad surge de medir cuánta fuerza superficial actúa por cada metro de longitud del borde."
+        },
+        {
+          "texto": "Un newton por metro equivale a julio por metro cuadrado.",
+          "explicacion": "La unidad julio por metro cuadrado ($\\text{J/m}^2$) refleja la interpretación energética del fenómeno. Como un julio equivale a un newton por metro, dividir entre metro cuadrado reproduce exactamente N/m."
+        },
+        {
+          "texto": "Su ecuación dimensional es $M T^{-2}$.",
+          "explicacion": "Aquí $M$ representa la masa y $T$ el tiempo. Al dividir la dimensión de la fuerza ($M L T^{-2}$) entre la de longitud ($L$), se cancela $L$ y resulta $M T^{-2}$."
+        },
+        {
+          "texto": "Las moléculas superficiales sufren atracción neta hacia el interior.",
+          "explicacion": "Esta atracción desequilibrada es la causa de la tensión superficial. A diferencia de las moléculas internas, las que están en la superficie no tienen vecinas por encima que compensen el tirón hacia adentro."
+        }
+      ]
+    },
+    {
+      "titulo": "Tensión superficial lineal",
+      "puntos": [
+        {
+          "texto": "El coeficiente mide la fuerza superficial por unidad de longitud.",
+          "explicacion": "Para cuantificar el efecto mecánico sobre un borde se divide la fuerza ejercida entre la longitud donde actúa. Cuanto mayor sea ese cociente, más difícil será deformar o separar la superficie."
+        },
+        {
+          "texto": "Para una superficie libre vale $\\gamma = \\frac{F}{L}$.",
+          "explicacion": "Aquí $\\gamma$ es la tensión superficial en newton por metro (N/m), $F$ es la fuerza superficial en newton (N) y $L$ es la longitud del borde en metros (m). Si una superficie ejerce $F = 0,144$ N sobre un borde de $L = 2$ m, se sustituye en la fórmula y se obtiene $\\gamma = \\frac{0,144}{2} = 0,072$ N/m."
+        },
+        {
+          "texto": "Despeje de $F$: $F = \\gamma \\times L$.",
+          "explicacion": "Fórmula inicial: $\\gamma = \\frac{F}{L}$. Se necesita encontrar la fuerza superficial $F$. Datos: $\\gamma = 0,05$ N/m y $L = 0,4$ m. Se multiplica ambos lados por $L$ para aislar $F$, obteniendo $F = \\gamma \\times L$. Al sustituir: $F = 0,05 \\times 0,4$. Operando resulta $F = 0,02$ N, que es la fuerza ejercida sobre el borde de una sola superficie."
+        },
+        {
+          "texto": "Despeje de $L$: $L = \\frac{F}{\\gamma}$.",
+          "explicacion": "Fórmula inicial: $\\gamma = \\frac{F}{L}$. Se necesita encontrar la longitud del borde $L$. Datos: $F = 0,036$ N y $\\gamma = 0,072$ N/m. Primero se multiplica ambos lados por $L$ para obtener $L \\times \\gamma = F$; luego se divide ambos lados entre $\\gamma$ para aislar $L$, resultando $L = \\frac{F}{\\gamma}$. Sustituyendo: $L = \\frac{0,036}{0,072} = 0,5$ m de longitud de contacto."
+        },
+        {
+          "texto": "Para dos superficies libres vale $\\gamma = \\frac{F}{2L}$.",
+          "explicacion": "Una película delgada tiene dos caras que tiran al mismo tiempo sobre el borde, por eso la longitud efectiva es $2L$. Si una película de longitud $L = 0,25$ m ejerce una fuerza total $F = 0,015$ N, se reemplaza en la fórmula: $\\gamma = \\frac{0,015}{2 \\times 0,25} = \\frac{0,015}{0,5} = 0,03$ N/m."
+        },
+        {
+          "texto": "Despeje de $F$ en dos superficies: $F = 2\\gamma L$.",
+          "explicacion": "Fórmula inicial: $\\gamma = \\frac{F}{2L}$. Se necesita encontrar la fuerza total $F$. Datos: $\\gamma = 0,025$ N/m y $L = 0,2$ m. Se multiplica ambos lados por $2L$ para eliminar el denominador y aislar $F$: $F = 2 \\times \\gamma \\times L$. Sustituyendo: $F = 2 \\times 0,025 \\times 0,2$. Operando resulta $F = 0,01$ N, la fuerza conjunta de ambas caras de la película."
+        },
+        {
+          "texto": "Despeje de $L$ en dos superficies: $L = \\frac{F}{2\\gamma}$.",
+          "explicacion": "Fórmula inicial: $\\gamma = \\frac{F}{2L}$. Se necesita encontrar la longitud $L$ del borde. Datos: $F = 0,012$ N y $\\gamma = 0,03$ N/m. Primero se multiplica ambos lados por $L$ para obtener $L \\times \\gamma = \\frac{F}{2}$; luego se divide ambos lados entre $\\gamma$, resultando $L = \\frac{F}{2\\gamma}$. Sustituyendo: $L = \\frac{0,012}{2 \\times 0,03} = \\frac{0,012}{0,06} = 0,2$ m de borde."
+        },
+        {
+          "texto": "La fuerza superficial actúa tangente a la superficie.",
+          "explicacion": "Además de ser tangente al plano del líquido, es perpendicular a la línea o borde sobre el que tira. Esta orientación explica por qué la superficie se contrae a lo largo de su contorno y no hacia el espacio exterior."
+        },
+        {
+          "texto": "La fuerza superficial depende de la longitud del borde.",
+          "explicacion": "No depende del área total de la superficie líquida sino únicamente de la medida de la línea donde actúa. Al estirar una película manteniendo el mismo ancho de borde, la fuerza superficial conserva su valor."
+        }
+      ]
+    },
+    {
+      "titulo": "Energía superficial",
+      "puntos": [
+        {
+          "texto": "La energía superficial mide el cambio de energía por área.",
+          "explicacion": "Aumentar la superficie de un líquido requiere llevar moléculas desde el interior hacia la frontera contra la atracción interna. Ese esfuerzo se almacena como energía asociada al área añadida."
+        },
+        {
+          "texto": "La fórmula de energía superficial es $\\gamma = \\frac{\\Delta E}{\\Delta A}$.",
+          "explicacion": "En esta expresión $\\Delta E$ representa el cambio de energía en julios (J) y $\\Delta A$ el cambio de área superficial en metros cuadrados ($\\text{m}^2$). Si ampliar una superficie en $\\Delta A = 0,05\\text{ m}^2$ requiere $\\Delta E = 0,0036$ J, entonces $\\gamma = \\frac{0,0036}{0,05} = 0,072\\text{ J/m}^2$."
+        },
+        {
+          "texto": "Despeje de $\\Delta E$: $\\Delta E = \\gamma \\times \\Delta A$.",
+          "explicacion": "Fórmula inicial: $\\gamma = \\frac{\\Delta E}{\\Delta A}$. Se necesita hallar el cambio de energía $\\Delta E$. Datos: $\\gamma = 0,04\\text{ J/m}^2$ y $\\Delta A = 0,25\\text{ m}^2$. Se multiplica ambos lados por $\\Delta A$ para aislar $\\Delta E$: $\\Delta E = \\gamma \\times \\Delta A$. Sustituyendo: $\\Delta E = 0,04 \\times 0,25 = 0,01$ J, que es la energía necesaria para expandir el área indicada."
+        },
+        {
+          "texto": "Despeje de $\\Delta A$: $\\Delta A = \\frac{\\Delta E}{\\gamma}$.",
+          "explicacion": "Fórmula inicial: $\\gamma = \\frac{\\Delta E}{\\Delta A}$. Se necesita encontrar el cambio de área $\\Delta A$. Datos: $\\Delta E = 0,018$ J y $\\gamma = 0,06\\text{ J/m}^2$. Se multiplica ambos lados por $\\Delta A$ y luego se divide entre $\\gamma$ para aislar $\\Delta A$: $\\Delta A = \\frac{\\Delta E}{\\gamma}$. Sustituyendo: $\\Delta A = \\frac{0,018}{0,06} = 0,3\\text{ m}^2$ de nueva superficie formada."
+        }
+      ]
+    },
+    {
+      "titulo": "Factores modificadores",
+      "puntos": [
+        {
+          "texto": "Distintas magnitudes físicas y sustancias alteran la tensión superficial.",
+          "explicacion": "Aunque $\\gamma$ es característica de un líquido en condiciones fijas, no permanece constante cuando cambian las interacciones entre sus moléculas, el estado térmico o las sustancias presentes en la frontera."
+        },
+        {
+          "texto": "Una mayor cohesión interna genera mayor tensión superficial.",
+          "explicacion": "Las fuerzas intermoleculares en el interior determinan cuán intensamente se atraen las moléculas superficiales hacia adentro. Cuanto más intensa sea esa cohesión, mayor fuerza será necesaria para romper o extender la superficie."
+        },
+        {
+          "texto": "La tensión superficial disminuye cuando aumenta la temperatura.",
+          "explicacion": "Al elevar la temperatura aumenta la agitación térmica de las moléculas del líquido. Ese mayor movimiento debilita la intensidad efectiva de las atracciones intermoleculares y reduce el valor de $\\gamma$."
+        },
+        {
+          "texto": "En la temperatura crítica la tensión superficial vale cero.",
+          "explicacion": "Cuando el líquido se aproxima a su temperatura crítica, líquido y vapor pasan a formar una sola fase continua. Al desaparecer la frontera definida entre ambas fases, ya no existe tensión superficial."
+        },
+        {
+          "texto": "Los tensioactivos reducen la tensión superficial del líquido.",
+          "explicacion": "Sustancias como jabones y detergentes se ubican directamente en la superficie líquida. Allí debilitan las atracciones entre las moléculas superficiales y logran disminuir de forma marcada el valor de $\\gamma$."
+        },
+        {
+          "texto": "El valor de $\\gamma$ depende de las dos fases en contacto.",
+          "explicacion": "La tensión superficial no pertenece únicamente al líquido aislado, sino a la frontera que comparte con el gas, otro líquido o el sólido con el que interactúa."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Laplace",
+      "puntos": [
+        {
+          "texto": "La ley de Laplace relaciona sobrepresión, curvatura y tensión superficial.",
+          "explicacion": "En una superficie curva en equilibrio, la presión del lado interno supera a la del exterior. Esta ley permite calcular esa diferencia de presión a partir del radio de curvatura y del coeficiente $\\gamma$."
+        },
+        {
+          "texto": "Una superficie curva comprime su región interior.",
+          "explicacion": "La tensión superficial actúa a lo largo de la curvatura tirando hacia el centro, de modo que aprieta el contenido interno. Por esa compresión aparece la sobrepresión que equilibra la forma curva."
+        },
+        {
+          "texto": "En una gota líquida vale $\\Delta P = \\frac{2\\gamma}{R}$.",
+          "explicacion": "Una gota solo tiene una superficie libre en contacto con el exterior. Aquí $\\Delta P$ es la diferencia de presión en pascales (Pa) y $R$ es el radio en metros (m). Para una gota con $\\gamma = 0,072$ N/m y $R = 0,002$ m, se sustituye y resulta $\\Delta P = \\frac{2 \\times 0,072}{0,002} = \\frac{0,144}{0,002} = 72$ Pa."
+        },
+        {
+          "texto": "Despeje de $\\gamma$ en gota: $\\gamma = \\frac{\\Delta P \\times R}{2}$.",
+          "explicacion": "Fórmula inicial: $\\Delta P = \\frac{2\\gamma}{R}$. Se necesita encontrar la tensión superficial $\\gamma$. Datos: $\\Delta P = 50$ Pa y $R = 0,002$ m. Primero se multiplica ambos lados por $R$ y luego se divide entre $2$ para aislar $\\gamma$: $\\gamma = \\frac{\\Delta P \\times R}{2}$. Sustituyendo: $\\gamma = \\frac{50 \\times 0,002}{2} = \\frac{0,1}{2} = 0,05$ N/m."
+        },
+        {
+          "texto": "Despeje de $R$ en gota: $R = \\frac{2\\gamma}{\\Delta P}$.",
+          "explicacion": "Fórmula inicial: $\\Delta P = \\frac{2\\gamma}{R}$. Se necesita calcular el radio $R$ de la gota. Datos: $\\gamma = 0,072$ N/m y $\\Delta P = 144$ Pa. Se multiplica ambos lados por $R$ y luego se divide entre $\\Delta P$ para aislar $R$: $R = \\frac{2\\gamma}{\\Delta P}$. Sustituyendo: $R = \\frac{2 \\times 0,072}{144} = \\frac{0,144}{144} = 0,001$ m."
+        },
+        {
+          "texto": "En una pompa de jabón vale $\\Delta P = \\frac{4\\gamma}{R}$.",
+          "explicacion": "A diferencia de una gota, una pompa posee dos superficies libres: la interior y la exterior. Al duplicarse las superficies que comprimen el aire interno, el factor numérico pasa de $2$ a $4$. Con $\\gamma = 0,025$ N/m y $R = 0,02$ m, se calcula $\\Delta P = \\frac{4 \\times 0,025}{0,02} = \\frac{0,1}{0,02} = 5$ Pa."
+        },
+        {
+          "texto": "Despeje de $\\gamma$ en pompa: $\\gamma = \\frac{\\Delta P \\times R}{4}$.",
+          "explicacion": "Fórmula inicial: $\\Delta P = \\frac{4\\gamma}{R}$. Se necesita hallar la tensión superficial $\\gamma$. Datos: $\\Delta P = 10$ Pa y $R = 0,01$ m. Se multiplica ambos lados por $R$ y se divide entre $4$ para aislar $\\gamma$: $\\gamma = \\frac{\\Delta P \\times R}{4}$. Sustituyendo: $\\gamma = \\frac{10 \\times 0,01}{4} = \\frac{0,1}{4} = 0,025$ N/m."
+        },
+        {
+          "texto": "Despeje de $R$ en pompa: $R = \\frac{4\\gamma}{\\Delta P}$.",
+          "explicacion": "Fórmula inicial: $\\Delta P = \\frac{4\\gamma}{R}$. Se necesita determinar el radio $R$ de la pompa. Datos: $\\gamma = 0,03$ N/m y $\\Delta P = 24$ Pa. Se multiplica ambos lados por $R$ y se divide entre $\\Delta P$ para aislar $R$: $R = \\frac{4\\gamma}{\\Delta P}$. Sustituyendo: $R = \\frac{4 \\times 0,03}{24} = \\frac{0,12}{24} = 0,005$ m."
+        }
+      ]
+    },
+    {
+      "titulo": "Cohesión molecular",
+      "puntos": [
+        {
+          "texto": "La cohesión atrae moléculas del mismo líquido entre sí.",
+          "explicacion": "Son las fuerzas que mantienen unidas las partículas propias del fluido. Su intensidad determina la magnitud de la tensión superficial y compite con las fuerzas que ejerce la pared sólida."
+        }
+      ]
+    },
+    {
+      "titulo": "Adhesión molecular",
+      "puntos": [
+        {
+          "texto": "La adhesión atrae el líquido hacia la pared sólida.",
+          "explicacion": "Esta interacción surge entre sustancias distintas en contacto, como el líquido y el recipiente. Cuando supera a la cohesión, el líquido tiende a extenderse sobre la superficie sólida."
+        }
+      ]
+    },
+    {
+      "titulo": "Ángulo de contacto",
+      "puntos": [
+        {
+          "texto": "El ángulo de contacto $\\theta$ se mide dentro del líquido.",
+          "explicacion": "Se forma entre la pared sólida y la recta tangente a la superficie líquida en el punto donde ambas se encuentran. Su valor refleja directamente si predomina la adhesión o la cohesión."
+        }
+      ]
+    },
+    {
+      "titulo": "Meniscos",
+      "puntos": [
+        {
+          "texto": "Cuando la adhesión predomina el líquido moja al sólido.",
+          "explicacion": "En este caso el ángulo de contacto $\\theta$ es menor a 90° y la superficie forma un menisco cóncavo junto a la pared. Un ejemplo típico ocurre con agua en vidrio limpio."
+        },
+        {
+          "texto": "Cuando la cohesión predomina el líquido no moja.",
+          "explicacion": "Las moléculas del líquido se atraen más entre sí que hacia el recipiente, generando un ángulo de contacto $\\theta$ mayor a 90° y un menisco convexo. Esto sucede con el mercurio en vidrio."
+        },
+        {
+          "texto": "En el caso neutro ideal el menisco es plano.",
+          "explicacion": "Ocurre cuando existe equilibrio entre cohesión y adhesión, de modo que el ángulo de contacto $\\theta$ es igual a 90°. Un ejemplo representativo es el agua en contacto con plata."
+        }
+      ]
+    },
+    {
+      "titulo": "Capilaridad",
+      "puntos": [
+        {
+          "texto": "La capilaridad desplaza un líquido por un tubo muy estrecho.",
+          "explicacion": "Al introducir un tubo capilar en un recipiente, el nivel interno del líquido puede subir o bajar respecto al exterior. Este movimiento vertical ocurre por la interacción superficial en la pared del conducto."
+        },
+        {
+          "texto": "El desplazamiento capilar surge por la presión del menisco.",
+          "explicacion": "La curvatura del menisco produce una diferencia de presión respecto a la superficie plana exterior. El líquido sube o desciende hasta que el peso de la columna compensa esa diferencia."
+        },
+        {
+          "texto": "Si $\\theta$ es menor a 90° ocurre ascenso capilar.",
+          "explicacion": "Cuando el líquido moja las paredes del capilar, el coseno del ángulo es positivo. Como consecuencia, la altura $h$ medida desde el nivel exterior resulta positiva y el líquido sube."
+        },
+        {
+          "texto": "Si $\\theta$ es mayor a 90° ocurre descenso capilar.",
+          "explicacion": "Cuando el líquido no moja el tubo, el coseno del ángulo es negativo. Por ello la altura $h$ resulta negativa y el nivel interno queda por debajo del nivel exterior."
+        },
+        {
+          "texto": "Un menor radio capilar produce una mayor altura.",
+          "explicacion": "La altura alcanzada es inversamente proporcional al radio del tubo. Al estrechar el conducto, la curvatura del menisco se acentúa y la columna líquida puede sostenerse a mayor elevación o depresión."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Jurin",
+      "puntos": [
+        {
+          "texto": "La ley de Jurin es $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}$.",
+          "explicacion": "Aquí $h$ es la altura capilar en metros (m), $\\gamma$ la tensión superficial en N/m, $\\theta$ el ángulo de contacto, $\\rho$ la densidad en kilogramo por metro cúbico ($\\text{kg/m}^3$), $g$ la aceleración de la gravedad en metro por segundo al cuadrado ($\\text{m/s}^2$) y $r$ el radio del capilar en metros (m). Si $\\gamma = 0,072$ N/m, $\\theta = 0°$ (con $\\cos 0° = 1$), $\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$ y $r = 0,0005$ m, resulta $h = \\frac{2 \\times 0,072 \\times 1}{1000 \\times 10 \\times 0,0005} = \\frac{0,144}{5} = 0,0288$ m."
+        },
+        {
+          "texto": "Despeje de $\\gamma$: $\\gamma = \\frac{h \\rho g r}{2 \\cos\\theta}$.",
+          "explicacion": "Fórmula inicial: $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}$. Se necesita hallar la tensión superficial $\\gamma$. Datos: $h = 0,02$ m, $\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$, $r = 0,0005$ m y $\\theta = 0°$ ($\\cos 0° = 1$). Se multiplica ambos lados por $\\rho g r$ y se divide entre $2 \\cos\\theta$ para aislar $\\gamma$. Sustituyendo: $\\gamma = \\frac{0,02 \\times 1000 \\times 10 \\times 0,0005}{2 \\times 1} = \\frac{0,1}{2} = 0,05$ N/m."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{2\\gamma \\cos\\theta}{\\rho g h}$.",
+          "explicacion": "Fórmula inicial: $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}$. Se necesita encontrar el radio $r$ del capilar. Datos: $\\gamma = 0,072$ N/m, $\\theta = 0°$ ($\\cos 0° = 1$), $\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$ y $h = 0,0144$ m. Se multiplica ambos lados por $r$ y se divide entre $h$ para aislar $r$. Sustituyendo: $r = \\frac{2 \\times 0,072 \\times 1}{1000 \\times 10 \\times 0,0144} = \\frac{0,144}{144} = 0,001$ m."
+        },
+        {
+          "texto": "Despeje de $\\rho$: $\\rho = \\frac{2\\gamma \\cos\\theta}{h g r}$.",
+          "explicacion": "Fórmula inicial: $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}$. Se necesita calcular la densidad $\\rho$ del líquido. Datos: $\\gamma = 0,05$ N/m, $\\theta = 0°$ ($\\cos 0° = 1$), $h = 0,025$ m, $g = 10\\text{ m/s}^2$ y $r = 0,0005$ m. Se multiplica ambos lados por $\\rho$ y se divide entre $h$ para aislar $\\rho$. Sustituyendo: $\\rho = \\frac{2 \\times 0,05 \\times 1}{0,025 \\times 10 \\times 0,0005} = \\frac{0,1}{0,000125} = 800\\text{ kg/m}^3$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{2\\gamma \\cos\\theta}{h \\rho r}$.",
+          "explicacion": "Fórmula inicial: $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}$. Se necesita encontrar la aceleración de la gravedad $g$. Datos: $\\gamma = 0,072$ N/m, $\\theta = 0°$ ($\\cos 0° = 1$), $h = 0,015$ m, $\\rho = 1000\\text{ kg/m}^3$ y $r = 0,001$ m. Se multiplica ambos lados por $g$ y se divide entre $h$ para aislar $g$. Sustituyendo: $g = \\frac{2 \\times 0,072 \\times 1}{0,015 \\times 1000 \\times 0,001} = \\frac{0,144}{0,015} = 9,6\\text{ m/s}^2$."
+        }
+      ]
+    },
+    {
+      "titulo": "Fenómenos aplicados",
+      "puntos": [
+        {
+          "texto": "Las gotas líquidas tienden a adoptar forma esférica.",
+          "explicacion": "De todas las figuras geométricas, la esfera posee la menor área superficial para un mismo volumen. Al contraerse por tensión superficial, el líquido busca espontáneamente esa forma para minimizar su energía superficial."
+        },
+        {
+          "texto": "Algunos objetos densos flotan sostenidos por la superficie líquida.",
+          "explicacion": "Clips e insectos livianos pueden mantenerse sobre el agua sin hundirse aunque sean más densos que ella. No flotan por el principio de Arquímedes, sino por la resistencia de la superficie líquida a deformarse."
+        },
+        {
+          "texto": "El detergente reduce $\\gamma$ para mejorar el lavado.",
+          "explicacion": "Al actuar como tensioactivo, el detergente disminuye la tensión superficial del agua. Esto permite que el agua moje con mayor facilidad las fibras de la ropa durante el lavado."
+        },
+        {
+          "texto": "La capilaridad explica la absorción en servilletas y plantas.",
+          "explicacion": "Los poros y conductos estrechos actúan como pequeños tubos capilares donde el líquido asciende. Este mecanismo permite que el agua sea absorbida por una servilleta o participe en el ascenso de la savia."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido en reposo se deja libre en el aire sin apoyo lateral. Considerando la tendencia propia de la superficie líquida, se observa que esta busca",
+      "opts": [
+        "reducir al mínimo su área expuesta",
+        "expandir su frontera hasta el límite",
+        "aumentar su contacto con el aire",
+        "igualar su volumen al área externa",
+        "mantener constante el área inicial siempre"
+      ],
+      "correct": 0,
+      "explicacion": "La tensión superficial tiende a minimizar el área libre del líquido para alcanzar una configuración superficial más estable. Las demás opciones contradicen esa tendencia natural de contracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al apoyar suavemente una pequeña aguja sobre agua en reposo, la superficie se hunde levemente sin romperse. Este comportamiento ocurre porque la frontera líquida",
+      "opts": [
+        "solidifica al entrar en contacto superficial",
+        "actúa como una película elástica resistente",
+        "elimina el peso total del objeto",
+        "aumenta la densidad local del líquido",
+        "genera una corriente ascendente de aire"
+      ],
+      "correct": 1,
+      "explicacion": "Las fuerzas entre las moléculas superficiales hacen que la frontera del líquido actúe como una película elástica que resiste la deformación. No hay solidificación, anulación del peso ni cambio de densidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de propiedades se registra $\\gamma$ para un líquido sin indicar dirección ni sentido. Esto es físicamente válido porque dicha magnitud",
+      "opts": [
+        "requiere siempre tres componentes cartesianas",
+        "solo describe movimientos rectilíneos uniformes",
+        "queda definida con valor y unidad",
+        "depende del signo de la velocidad",
+        "carece de unidad en el laboratorio"
+      ],
+      "correct": 2,
+      "explicacion": "La tensión superficial es una magnitud escalar, por lo que queda completamente determinada por un valor numérico y su unidad. No requiere dirección ni sentido como una magnitud vectorial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico reporta el coeficiente $\\gamma$ de un líquido siguiendo estrictamente el Sistema Internacional (SI). La unidad correcta que debe escribir junto al número es",
+      "opts": [
+        "newton por metro cuadrado",
+        "kilogramo por metro cúbico",
+        "pascal por segundo cuadrado",
+        "newton por metro",
+        "julio por kilogramo"
+      ],
+      "correct": 3,
+      "explicacion": "En el Sistema Internacional (SI), la tensión superficial se expresa como fuerza por unidad de longitud, es decir, newton por metro (N/m). Las otras combinaciones corresponden a magnitudes distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un informe expresa la tensión superficial de un fluido como $0,072\\text{ J/m}^2$ y otro documento la requiere en N/m. Al hacer la equivalencia directa se obtiene",
+      "opts": [
+        "0,72 N/m",
+        "7,2 N/m",
+        "0,0072 N/m",
+        "72 N/m",
+        "0,072 N/m"
+      ],
+      "correct": 4,
+      "explicacion": "Un newton por metro equivale exactamente a un julio por metro cuadrado, pues un julio es un newton por metro. Por tanto, $0,072\\text{ J/m}^2$ equivale a $0,072$ N/m sin factor adicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar dimensionalmente el coeficiente $\\gamma$ obtenido al dividir fuerza entre longitud, se plantean las siguientes afirmaciones:\nI. Su dimensión contiene $M^1$ y $T^{-2}$.\nII. La longitud $L$ se cancela en el cociente.\nIII. Su dimensión incluye $L^{-1}$.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Al dividir la dimensión de fuerza ($M L T^{-2}$) entre la de longitud ($L$), se cancela $L$ y resulta $M T^{-2}$. Por ello I y II son correctas, mientras III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una molécula ubicada en la superficie libre del agua experimenta una fuerza neta dirigida hacia el interior, a diferencia de una molécula profunda. Esto se debe a que",
+      "opts": [
+        "la gravedad solo actúa en la superficie",
+        "el aire empuja todas hacia el fondo",
+        "no tiene vecinas arriba que compensen",
+        "en el interior desaparecen las fuerzas moleculares",
+        "las moléculas superficiales carecen de masa"
+      ],
+      "correct": 2,
+      "explicacion": "Las moléculas superficiales carecen de moléculas vecinas por encima que compensen la atracción ejercida desde abajo y los lados, produciendo una atracción neta hacia el interior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se desea cuantificar la intensidad mecánica de la superficie de un líquido a lo largo de un borde recto, se debe evaluar el cociente entre",
+      "opts": [
+        "la fuerza superficial y el área",
+        "la presión interna y la longitud",
+        "el peso total y el volumen",
+        "la fuerza superficial y la longitud",
+        "la masa líquida y el tiempo"
+      ],
+      "correct": 3,
+      "explicacion": "El coeficiente de tensión superficial mide la fuerza superficial por unidad de longitud de borde. Dividir entre área, volumen o tiempo corresponde a otras magnitudes físicas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una sola superficie libre de líquido, la frontera ejerce una fuerza superficial de $0,216$ N a lo largo de un borde recto de $3$ m. El valor de $\\gamma$ es",
+      "opts": [
+        "0,036 N/m",
+        "0,144 N/m",
+        "0,648 N/m",
+        "0,216 N/m",
+        "0,072 N/m"
+      ],
+      "correct": 4,
+      "explicacion": "Para una sola superficie libre se aplica $\\gamma = \\frac{F}{L}$. Sustituyendo $F = 0,216$ N y $L = 3$ m, se obtiene $\\gamma = \\frac{0,216}{3} = 0,072$ N/m. Dividir entre $2L$ daría erróneamente $0,036$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido con tensión superficial $\\gamma = 0,06$ N/m forma una única superficie libre en contacto con un borde de $0,5$ m. La fuerza superficial ejercida vale",
+      "opts": [
+        "0,03 N",
+        "0,06 N",
+        "0,12 N",
+        "0,015 N",
+        "0,30 N"
+      ],
+      "correct": 0,
+      "explicacion": "De $\\gamma = \\frac{F}{L}$ se despeja $F = \\gamma \\times L$. Al sustituir $0,06$ N/m y $0,5$ m resulta $F = 0,06 \\times 0,5 = 0,03$ N. Multiplicar por 2 corresponde erróneamente a dos superficies."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sola superficie libre con $\\gamma = 0,06$ N/m ejerce una fuerza total de $0,048$ N sobre un listón recto flotante. La longitud del borde en contacto mide",
+      "opts": [
+        "0,4 m",
+        "0,8 m",
+        "1,6 m",
+        "0,2 m",
+        "2,88 m"
+      ],
+      "correct": 1,
+      "explicacion": "De $\\gamma = \\frac{F}{L}$ se despeja $L = \\frac{F}{\\gamma}$. Sustituyendo $F = 0,048$ N y $\\gamma = 0,06$ N/m se obtiene $L = \\frac{0,048}{0,06} = 0,8$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una película delgada de dos caras sostenida en un alambre móvil de $0,4$ m ejerce una fuerza total de $0,024$ N. La tensión superficial del líquido es",
+      "opts": [
+        "0,06 N/m",
+        "0,015 N/m",
+        "0,03 N/m",
+        "0,12 N/m",
+        "0,048 N/m"
+      ],
+      "correct": 2,
+      "explicacion": "Al tener dos superficies libres se usa $\\gamma = \\frac{F}{2L}$. Con $F = 0,024$ N y $L = 0,4$ m, resulta $\\gamma = \\frac{0,024}{2 \\times 0,4} = \\frac{0,024}{0,8} = 0,03$ N/m. Omitir el factor 2 produce $0,06$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un marco sostiene una película líquida de dos superficies libres con $\\gamma = 0,035$ N/m sobre una varilla deslizante de $0,2$ m. La fuerza total sobre la varilla es",
+      "opts": [
+        "0,007 N",
+        "0,028 N",
+        "0,070 N",
+        "0,014 N",
+        "0,175 N"
+      ],
+      "correct": 3,
+      "explicacion": "De $\\gamma = \\frac{F}{2L}$ se despeja $F = 2\\gamma L$. Sustituyendo $\\gamma = 0,035$ N/m y $L = 0,2$ m resulta $F = 2 \\times 0,035 \\times 0,2 = 0,014$ N. Olvidar el factor 2 daría $0,007$ N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámina delgada con dos superficies libres y $\\gamma = 0,03$ N/m ejerce $0,018$ N sobre una barra recta. La longitud de la barra en contacto es",
+      "opts": [
+        "0,6 m",
+        "0,15 m",
+        "0,9 m",
+        "1,2 m",
+        "0,3 m"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\gamma = \\frac{F}{2L}$ se despeja $L = \\frac{F}{2\\gamma}$. Con $F = 0,018$ N y $\\gamma = 0,03$ N/m, se calcula $L = \\frac{0,018}{2 \\times 0,03} = \\frac{0,018}{0,06} = 0,3$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre una varilla recta apoyada en el borde de una lámina líquida en reposo, respecto a la fuerza superficial se afirma que:\nI. Es tangente a la superficie del líquido.\nII. Es perpendicular a la línea del borde.\nIII. Apunta hacia arriba perpendicular a la superficie.\nSon correctas:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "La fuerza superficial actúa tangente al plano de la superficie líquida y perpendicular al borde donde tira. No apunta perpendicular hacia afuera del plano, por lo que III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se estira una película líquida en un marco rectangular deslizando una barra paralela sin cambiar su ancho. Si el área se duplica, la fuerza sobre la barra",
+      "opts": [
+        "se duplica por el aumento de área",
+        "permanece igual al conservarse la longitud",
+        "se reduce a la mitad exactamente",
+        "se cuadruplica por la película doble",
+        "se anula al equilibrarse las caras"
+      ],
+      "correct": 1,
+      "explicacion": "La fuerza superficial depende únicamente de la longitud del borde y del coeficiente $\\gamma$, no del área total de la superficie. Como el ancho de la barra no cambia, la fuerza permanece igual."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para ampliar lentamente la superficie libre de un líquido llevando moléculas desde el interior hacia la frontera, el sistema almacena energía proporcional",
+      "opts": [
+        "al volumen total del recipiente",
+        "a la masa total del líquido",
+        "al aumento de área superficial",
+        "a la altura alcanzada por el borde",
+        "al tiempo empleado en el estiramiento"
+      ],
+      "correct": 2,
+      "explicacion": "La energía superficial mide el cambio de energía necesario por unidad de área añadida. Al expandir la superficie se requieren más moléculas en la frontera, aumentando la energía en proporción al área nueva."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Aumentar la superficie libre de un líquido en $0,08\\text{ m}^2$ exige aportar $0,0048$ J de energía. El valor de la tensión superficial correspondiente es",
+      "opts": [
+        "0,03 J/m²",
+        "0,12 J/m²",
+        "0,60 J/m²",
+        "0,06 J/m²",
+        "0,006 J/m²"
+      ],
+      "correct": 3,
+      "explicacion": "Se aplica $\\gamma = \\frac{\\Delta E}{\\Delta A}$. Sustituyendo $\\Delta E = 0,0048$ J y $\\Delta A = 0,08\\text{ m}^2$ se obtiene $\\gamma = \\frac{0,0048}{0,08} = 0,06\\text{ J/m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido posee una tensión superficial $\\gamma = 0,05\\text{ J/m}^2$. La energía requerida para incrementar su área superficial en $0,4\\text{ m}^2$ resulta igual a",
+      "opts": [
+        "0,20 J",
+        "0,125 J",
+        "0,04 J",
+        "0,01 J",
+        "0,02 J"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\gamma = \\frac{\\Delta E}{\\Delta A}$ se despeja $\\Delta E = \\gamma \\times \\Delta A$. Sustituyendo $0,05\\text{ J/m}^2$ y $0,4\\text{ m}^2$ resulta $\\Delta E = 0,05 \\times 0,4 = 0,02$ J."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se suministran $0,024$ J para expandir la superficie de un líquido cuyo coeficiente vale $0,04\\text{ J/m}^2$. El incremento de área superficial obtenido es",
+      "opts": [
+        "0,6 m²",
+        "0,3 m²",
+        "1,2 m²",
+        "0,06 m²",
+        "0,96 m²"
+      ],
+      "correct": 0,
+      "explicacion": "De $\\gamma = \\frac{\\Delta E}{\\Delta A}$ se despeja $\\Delta A = \\frac{\\Delta E}{\\gamma}$. Sustituyendo $\\Delta E = 0,024$ J y $\\gamma = 0,04\\text{ J/m}^2$, resulta $\\Delta A = \\frac{0,024}{0,04} = 0,6\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un ensayo con líquidos se modifica el entorno del fluido. Respecto a qué puede alterar el valor de $\\gamma$ se afirma que:\nI. Depende solo del volumen total.\nII. Ciertas sustancias añadidas la modifican.\nIII. Las condiciones térmicas la alteran.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "II y III",
+        "Solo II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "La tensión superficial varía según la naturaleza intermolecular, la temperatura y la presencia de tensioactivos. No depende del volumen total del recipiente, por lo que I es incorrecta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comparan dos líquidos puros a la misma temperatura: el líquido A posee fuerzas intermoleculares más intensas que el líquido B. En consecuencia, se cumple que",
+      "opts": [
+        "ambos presentan igual tensión superficial",
+        "B presenta mayor tensión superficial",
+        "A presenta mayor tensión superficial",
+        "A carece de atracción hacia dentro",
+        "B forma una película más resistente"
+      ],
+      "correct": 2,
+      "explicacion": "A mayor cohesión interna entre las moléculas del líquido, más intensa es la atracción hacia el interior y mayor resulta su tensión superficial. Por ello A supera a B."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una muestra de agua limpia se calienta progresivamente sin cambiar de fase. Debido al aumento de la agitación térmica molecular, su coeficiente $\\gamma$",
+      "opts": [
+        "aumenta de forma proporcional al calor",
+        "permanece invariable hasta hervir totalmente",
+        "se duplica por mayor movilidad interna",
+        "disminuye gradualmente al debilitarse atracciones",
+        "se vuelve negativo al subir temperatura"
+      ],
+      "correct": 3,
+      "explicacion": "Al elevarse la temperatura crece la agitación térmica molecular, lo que reduce la intensidad efectiva de las fuerzas intermoleculares y hace disminuir la tensión superficial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido se lleva hasta su temperatura crítica, donde líquido y vapor forman una única fase continua sin frontera definida. En esa condición, $\\gamma$",
+      "opts": [
+        "alcanza su valor máximo posible",
+        "duplica su valor a temperatura ambiente",
+        "depende únicamente del radio del envase",
+        "se vuelve igual a la densidad",
+        "toma el valor de cero"
+      ],
+      "correct": 4,
+      "explicacion": "En la temperatura crítica desaparece la interfaz entre líquido y vapor al formarse una sola fase continua. Sin superficie definida no existe tensión superficial, por lo que vale cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al disolver jabón en un recipiente con agua limpia, sus moléculas se ubican en la superficie libre del líquido. El efecto inmediato sobre $\\gamma$ es que",
+      "opts": [
+        "disminuye notablemente su valor",
+        "aumenta la cohesión superficial",
+        "mantiene intacta la película elástica",
+        "vuelve convexo el menisco en vidrio",
+        "eleva la temperatura crítica del agua"
+      ],
+      "correct": 0,
+      "explicacion": "Los tensioactivos como jabones y detergentes se posicionan en la superficie y debilitan las atracciones entre las moléculas superficiales, reduciendo de forma marcada el valor de $\\gamma$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para describir correctamente el coeficiente $\\gamma$ en una experiencia, el analista especifica qué dos medios se tocan en la frontera. Esto se debe a que $\\gamma$",
+      "opts": [
+        "solo depende del gas que rodea",
+        "depende de ambas fases en contacto",
+        "solo varía según la masa sólida",
+        "es idéntico para cualquier par de medios",
+        "depende únicamente de la gravedad local"
+      ],
+      "correct": 1,
+      "explicacion": "La tensión superficial caracteriza la frontera entre dos fases en contacto, por lo que su valor depende de la naturaleza de ambos medios y no del líquido aislado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al estudiar el equilibrio de una superficie líquida curva, la ley de Laplace permite vincular la diferencia de presión interna y externa con",
+      "opts": [
+        "la densidad y la altura líquida",
+        "la temperatura y el volumen total",
+        "la curvatura y la tensión superficial",
+        "la masa molecular y la velocidad",
+        "el área plana y el espesor"
+      ],
+      "correct": 2,
+      "explicacion": "La ley de Laplace relaciona la sobrepresión en el interior de una superficie curva con el radio de curvatura y la tensión superficial $\\gamma$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una gota esférica mantiene una presión interna superior a la del aire circundante incluso sin fuerzas externas de empuje. Esto ocurre porque la superficie curva",
+      "opts": [
+        "expande el aire hacia el exterior",
+        "anula las fuerzas intermoleculares internas",
+        "enfría rápidamente el centro de la gota",
+        "comprime continuamente su región interior",
+        "aumenta su radio para ganar energía"
+      ],
+      "correct": 3,
+      "explicacion": "Al curvarse, la tensión superficial tira hacia el centro de curvatura y comprime el contenido interno, generando una sobrepresión que mantiene el equilibrio de la forma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una gota esférica de líquido posee una sola superficie libre con $\\gamma = 0,072$ N/m y un radio $R = 0,003$ m. La sobrepresión interna respecto al exterior vale",
+      "opts": [
+        "24 Pa",
+        "96 Pa",
+        "144 Pa",
+        "12 Pa",
+        "48 Pa"
+      ],
+      "correct": 4,
+      "explicacion": "Para una gota líquida se emplea $\\Delta P = \\frac{2\\gamma}{R}$. Sustituyendo $\\gamma = 0,072$ N/m y $R = 0,003$ m resulta $\\Delta P = \\frac{2 \\times 0,072}{0,003} = \\frac{0,144}{0,003} = 48$ Pa. Usar $4\\gamma/R$ daría $96$ Pa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el interior de una gota esférica de radio $R = 0,003$ m se mide una sobrepresión $\\Delta P = 40$ Pa. La tensión superficial de este líquido es",
+      "opts": [
+        "0,06 N/m",
+        "0,03 N/m",
+        "0,12 N/m",
+        "0,04 N/m",
+        "0,02 N/m"
+      ],
+      "correct": 0,
+      "explicacion": "De $\\Delta P = \\frac{2\\gamma}{R}$ se despeja $\\gamma = \\frac{\\Delta P \\times R}{2}$. Sustituyendo $\\Delta P = 40$ Pa y $R = 0,003$ m se obtiene $\\gamma = \\frac{40 \\times 0,003}{2} = \\frac{0,12}{2} = 0,06$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una gota líquida con $\\gamma = 0,06$ N/m registra una sobrepresión interna $\\Delta P = 24$ Pa. El radio de curvatura de dicha gota mide",
+      "opts": [
+        "0,010 m",
+        "0,005 m",
+        "0,0025 m",
+        "0,020 m",
+        "0,004 m"
+      ],
+      "correct": 1,
+      "explicacion": "De $\\Delta P = \\frac{2\\gamma}{R}$ se despeja $R = \\frac{2\\gamma}{\\Delta P}$. Con $\\gamma = 0,06$ N/m y $\\Delta P = 24$ Pa resulta $R = \\frac{2 \\times 0,06}{24} = \\frac{0,12}{24} = 0,005$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pompa de jabón presenta dos superficies libres con $\\gamma = 0,03$ N/m y un radio $R = 0,01$ m. La sobrepresión en el aire atrapado dentro es",
+      "opts": [
+        "6 Pa",
+        "24 Pa",
+        "12 Pa",
+        "3 Pa",
+        "18 Pa"
+      ],
+      "correct": 2,
+      "explicacion": "Por tener superficie interior y exterior se usa $\\Delta P = \\frac{4\\gamma}{R}$. Sustituyendo $\\gamma = 0,03$ N/m y $R = 0,01$ m se obtiene $\\Delta P = \\frac{4 \\times 0,03}{0,01} = 12$ Pa. Usar $2\\gamma/R$ da $6$ Pa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pompa de jabón de radio $R = 0,01$ m sostiene una sobrepresión interna de $16$ Pa. El valor de la tensión superficial de la disolución jabonosa es",
+      "opts": [
+        "0,08 N/m",
+        "0,02 N/m",
+        "0,16 N/m",
+        "0,04 N/m",
+        "0,01 N/m"
+      ],
+      "correct": 3,
+      "explicacion": "De $\\Delta P = \\frac{4\\gamma}{R}$ se despeja $\\gamma = \\frac{\\Delta P \\times R}{4}$. Con $\\Delta P = 16$ Pa y $R = 0,01$ m resulta $\\gamma = \\frac{16 \\times 0,01}{4} = \\frac{0,16}{4} = 0,04$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pompa de jabón con $\\gamma = 0,025$ N/m mantiene una sobrepresión $\\Delta P = 20$ Pa respecto al aire exterior. El radio de la pompa mide",
+      "opts": [
+        "0,0025 m",
+        "0,010 m",
+        "0,020 m",
+        "0,004 m",
+        "0,005 m"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\Delta P = \\frac{4\\gamma}{R}$ se despeja $R = \\frac{4\\gamma}{\\Delta P}$. Sustituyendo $\\gamma = 0,025$ N/m y $\\Delta P = 20$ Pa se obtiene $R = \\frac{4 \\times 0,025}{20} = \\frac{0,1}{20} = 0,005$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al caer un líquido en el aire, sus partículas se mantienen agrupadas formando porciones continuas en vez de dispersarse por separado. La fuerza responsable de esta unión es",
+      "opts": [
+        "la cohesión entre moléculas iguales",
+        "la adhesión entre el aire y el sólido",
+        "la presión atmosférica del recipiente",
+        "el ascenso capilar en paredes gruesas",
+        "la acción de sustancias tensioactivas"
+      ],
+      "correct": 0,
+      "explicacion": "La cohesión es la fuerza de atracción entre moléculas del mismo líquido. Mantiene unidas las partículas del fluido y determina la intensidad de su tensión superficial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al depositar agua sobre una lámina de vidrio limpia, el líquido se extiende pegándose a la superficie sólida. Este comportamiento se origina en la fuerza de",
+      "opts": [
+        "cohesión interna del agua",
+        "adhesión entre agua y vidrio",
+        "gravedad perpendicular al vidrio",
+        "sobrepresión de una pompa esférica",
+        "agitación térmica del ambiente"
+      ],
+      "correct": 1,
+      "explicacion": "La adhesión es la atracción entre el líquido y la pared sólida de otra sustancia. Cuando es intensa frente a la cohesión, el líquido tiende a extenderse sobre el sólido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para determinar correctamente el ángulo de contacto $\\theta$ en la pared de un vaso, se revisan las siguientes indicaciones:\nI. Se mide por dentro del líquido.\nII. Usa la pared sólida y la tangente.\nIII. Se mide siempre desde el exterior.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "El ángulo de contacto $\\theta$ se define dentro del líquido, entre la pared sólida y la recta tangente a la superficie líquida en el punto de contacto. Por ello I y II son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un tubo de vidrio limpio, el agua forma un menisco cóncavo y moja las paredes. Esta observación permite inferir que en ese sistema",
+      "opts": [
+        "la cohesión supera ampliamente a la adhesión",
+        "el ángulo de contacto supera los 90°",
+        "ambas fuerzas moleculares valen exactamente cero",
+        "la adhesión predomina sobre la cohesión",
+        "el líquido presenta menisco convexo estable"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando predomina la adhesión sobre la cohesión, el líquido moja al sólido, el ángulo de contacto $\\theta$ es menor a 90° y el menisco resulta cóncavo, como el agua en vidrio limpio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al colocar mercurio dentro de un recipiente de vidrio, las gotas evitan extenderse y el borde se curva hacia abajo formando un menisco convexo. Esto indica que",
+      "opts": [
+        "el mercurio moja intensamente el vidrio",
+        "el ángulo de contacto es menor a 90°",
+        "la adhesión es mayor que la cohesión",
+        "el ángulo de contacto vale exactamente 90°",
+        "la cohesión supera a la adhesión"
+      ],
+      "correct": 4,
+      "explicacion": "Cuando predomina la cohesión, el líquido no moja al sólido, presenta un ángulo de contacto $\\theta$ mayor a 90° y forma un menisco convexo, como ocurre con el mercurio en vidrio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al poner agua en contacto con plata en el caso ideal de equilibrio entre cohesión y adhesión, la forma del menisco y el ángulo de contacto son",
+      "opts": [
+        "menisco plano y ángulo de 90°",
+        "menisco cóncavo y ángulo menor a 90°",
+        "menisco convexo y ángulo mayor a 90°",
+        "menisco plano y ángulo de 0°",
+        "menisco convexo y ángulo de 90°"
+      ],
+      "correct": 0,
+      "explicacion": "En el caso neutro ideal existe equilibrio entre cohesión y adhesión, lo que da un ángulo de contacto $\\theta = 90°$ y un menisco plano, como ocurre con agua en plata."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sumerge verticalmente un tubo de radio muy pequeño en un vaso con líquido y el nivel interno difiere claramente del nivel exterior. Este fenómeno se denomina",
+      "opts": [
+        "temperatura crítica",
+        "capilaridad",
+        "energía superficial",
+        "agitación térmica",
+        "efecto tensioactivo"
+      ],
+      "correct": 1,
+      "explicacion": "La capilaridad es el ascenso o descenso de un líquido por un tubo muy estrecho respecto al nivel del recipiente exterior, originado por las interacciones superficiales en la pared."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido asciende por un tubo capilar hasta detenerse en una altura estable. El movimiento vertical inicial y su equilibrio final se deben a",
+      "opts": [
+        "la dilatación térmica de la pared sólida",
+        "el empuje del aire dentro del tubo",
+        "la diferencia de presión del menisco curvo",
+        "la reducción del volumen total del vaso",
+        "la ausencia total de peso de la columna"
+      ],
+      "correct": 2,
+      "explicacion": "La curvatura del menisco produce una diferencia de presión respecto a la superficie plana exterior. El líquido se desplaza hasta que el peso de la columna equilibra esa diferencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido forma un ángulo de contacto $\\theta = 30°$ con las paredes de un tubo capilar vertical. Según el signo de la altura $h$ en la ley de Jurin, el líquido",
+      "opts": [
+        "desciende bajo el nivel exterior",
+        "permanece siempre en el nivel exterior",
+        "se evapora sin formar menisco",
+        "asciende sobre el nivel exterior",
+        "anula su tensión superficial inmediatamente"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando $\\theta$ es menor a 90°, $\\cos\\theta$ es positivo y la altura $h$ resulta positiva, lo que produce ascenso capilar por encima del nivel exterior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un tubo capilar vertical se observa que el ángulo de contacto es $\\theta = 135°$. Al evaluar la dirección del desplazamiento del líquido dentro del tubo, ocurre que",
+      "opts": [
+        "asciende hasta el borde superior",
+        "se mantiene nivelado con el exterior",
+        "forma un menisco plano ideal",
+        "duplica su densidad en la superficie",
+        "desciende bajo el nivel exterior"
+      ],
+      "correct": 4,
+      "explicacion": "Cuando $\\theta$ es mayor a 90°, $\\cos\\theta$ es negativo, por lo que $h$ resulta negativa y el líquido presenta un descenso capilar por debajo del nivel exterior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos tubos capilares del mismo material se sumergen en agua limpia; el tubo A tiene menor radio que el tubo B. Al alcanzarse el equilibrio, en el tubo A la columna",
+      "opts": [
+        "alcanza una mayor altura",
+        "alcanza una menor altura",
+        "llega exactamente a la misma altura",
+        "no experimenta desplazamiento alguno",
+        "invierte su menisco hacia convexo"
+      ],
+      "correct": 0,
+      "explicacion": "Según la ley de Jurin, la altura $h$ es inversamente proporcional al radio $r$ del capilar. Por eso, en el tubo más estrecho la columna líquida alcanza mayor altura."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de densidad $1000\\text{ kg/m}^3$ y $\\gamma = 0,072$ N/m asciende por un capilar de radio $0,0006$ m con $\\theta = 0°$ ($\\cos 0° = 1$) y $g = 10\\text{ m/s}^2$. La altura alcanzada es",
+      "opts": [
+        "0,012 m",
+        "0,024 m",
+        "0,048 m",
+        "0,006 m",
+        "0,036 m"
+      ],
+      "correct": 1,
+      "explicacion": "Aplicando la ley de Jurin: $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r} = \\frac{2 \\times 0,072 \\times 1}{1000 \\times 10 \\times 0,0006} = \\frac{0,144}{6} = 0,024$ m. Omitir el factor 2 produce $0,012$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de densidad $1000\\text{ kg/m}^3$ sube $0,03$ m en un capilar de radio $0,0004$ m con $\\theta = 0°$ ($\\cos 0° = 1$) y $g = 10\\text{ m/s}^2$. Su tensión superficial vale",
+      "opts": [
+        "0,12 N/m",
+        "0,03 N/m",
+        "0,06 N/m",
+        "0,04 N/m",
+        "0,09 N/m"
+      ],
+      "correct": 2,
+      "explicacion": "De la ley de Jurin se despeja $\\gamma = \\frac{h \\rho g r}{2 \\cos\\theta}$. Sustituyendo: $\\gamma = \\frac{0,03 \\times 1000 \\times 10 \\times 0,0004}{2 \\times 1} = \\frac{0,12}{2} = 0,06$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de $\\gamma = 0,05$ N/m y densidad $1000\\text{ kg/m}^3$ alcanza $0,02$ m en un capilar vertical con $\\theta = 0°$ ($\\cos 0° = 1$) y $g = 10\\text{ m/s}^2$. El radio del capilar es",
+      "opts": [
+        "0,0010 m",
+        "0,0020 m",
+        "0,00025 m",
+        "0,0005 m",
+        "0,0008 m"
+      ],
+      "correct": 3,
+      "explicacion": "De la ley de Jurin se despeja $r = \\frac{2\\gamma \\cos\\theta}{\\rho g h}$. Sustituyendo: $r = \\frac{2 \\times 0,05 \\times 1}{1000 \\times 10 \\times 0,02} = \\frac{0,1}{200} = 0,0005$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido con $\\gamma = 0,06$ N/m sube $0,03$ m por un capilar de radio $0,0005$ m con $\\theta = 0°$ ($\\cos 0° = 1$) y $g = 10\\text{ m/s}^2$. La densidad del líquido es",
+      "opts": [
+        "400 kg/m³",
+        "1000 kg/m³",
+        "1600 kg/m³",
+        "600 kg/m³",
+        "800 kg/m³"
+      ],
+      "correct": 4,
+      "explicacion": "De la ley de Jurin se despeja $\\rho = \\frac{2\\gamma \\cos\\theta}{h g r}$. Sustituyendo: $\\rho = \\frac{2 \\times 0,06 \\times 1}{0,03 \\times 10 \\times 0,0005} = \\frac{0,12}{0,00015} = 800\\text{ kg/m}^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de $\\gamma = 0,072$ N/m y densidad $1000\\text{ kg/m}^3$ sube $0,018$ m en un capilar de radio $0,0008$ m con $\\theta = 0°$ ($\\cos 0° = 1$). El valor local de $g$ es",
+      "opts": [
+        "10 m/s²",
+        "5 m/s²",
+        "9,6 m/s²",
+        "20 m/s²",
+        "8 m/s²"
+      ],
+      "correct": 0,
+      "explicacion": "De la ley de Jurin se despeja $g = \\frac{2\\gamma \\cos\\theta}{h \\rho r}$. Sustituyendo: $g = \\frac{2 \\times 0,072 \\times 1}{0,018 \\times 1000 \\times 0,0008} = \\frac{0,144}{0,0144} = 10\\text{ m/s}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al caer una pequeña gota de agua en el aire sin chocar con sólidos, tiende espontáneamente a hacerse esférica. Esto ocurre porque la esfera",
+      "opts": [
+        "posee la mayor área para ese volumen",
+        "posee la menor área para ese volumen",
+        "aumenta la energía superficial almacenada",
+        "elimina totalmente la cohesión molecular",
+        "anula la diferencia de presión interna"
+      ],
+      "correct": 1,
+      "explicacion": "La esfera es la figura con menor área superficial para un volumen dado. Al contraerse por tensión superficial, la gota adopta esa forma para minimizar su energía superficial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un clip de acero logra mantenerse sin hundirse sobre la superficie de un vaso con agua limpia. Respecto a este hecho se afirma:\nI. Se debe a la resistencia superficial.\nII. Su densidad supera la del agua.\nIII. Se explica solo por principio de Arquímedes.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Clips e insectos livianos pueden sostenerse sobre el agua aunque sean más densos que ella gracias a la resistencia de la superficie líquida a deformarse, no por el principio de Arquímedes. Por ello I y II son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al lavar ropa con agua y detergente, el líquido penetra y moja mejor las fibras textiles que usando solo agua limpia. Esto sucede porque el detergente",
+      "opts": [
+        "aumenta el ángulo de contacto sobre 90°",
+        "eleva la tensión superficial del agua",
+        "incrementa la cohesión entre moléculas",
+        "reduce la tensión superficial del agua",
+        "elimina por completo la adhesión líquida"
+      ],
+      "correct": 3,
+      "explicacion": "El detergente actúa como tensioactivo reduciendo la tensión superficial del agua. Esto facilita que el agua moje mejor las fibras de la ropa durante el lavado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando la esquina de una servilleta seca toca agua, el líquido sube por ella aun en contra de la gravedad. El fenómeno físico involucrado en este proceso es",
+      "opts": [
+        "la temperatura crítica del líquido",
+        "la sobrepresión de una pompa doble",
+        "la reducción térmica de la densidad",
+        "el equilibrio neutro en menisco plano",
+        "la capilaridad en poros muy estrechos"
+      ],
+      "correct": 4,
+      "explicacion": "Los poros y conductos estrechos de una servilleta o de las plantas funcionan como tubos capilares. A través de ellos el líquido asciende por capilaridad."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una película delgada de dos caras de un líquido sostenida en un alambre de $0,2$ m ejerce una fuerza total de $0,024$ N. Con ese mismo líquido se forma una gota esférica de radio $R = 0,002$ m. La sobrepresión interna de la gota es",
+      "opts": [
+        "30 Pa",
+        "60 Pa",
+        "120 Pa",
+        "48 Pa",
+        "15 Pa"
+      ],
+      "correct": 1,
+      "explicacion": "1. De la película de dos superficies libres se halla la tensión superficial: $\\gamma = \\frac{F}{2L}$.\n2. Sustituyendo $F = 0,024$ N y $L = 0,2$ m: $\\gamma = \\frac{0,024}{2 \\times 0,2} = \\frac{0,024}{0,4} = 0,06$ N/m.\n3. Para una gota líquida (una sola superficie) se aplica Laplace: $\\Delta P = \\frac{2\\gamma}{R}$.\n4. Sustituyendo $\\gamma = 0,06$ N/m y $R = 0,002$ m: $\\Delta P = \\frac{2 \\times 0,06}{0,002} = \\frac{0,12}{0,002} = 60$ Pa.\n5. Omitir el factor 2 en la película daría $120$ Pa; usar $4\\gamma/R$ también daría $120$ Pa."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un clip de acero reposa flotando sobre agua limpia a temperatura ambiente. Primero se añade detergente al agua y luego se calienta la muestra.",
+      "proposiciones": [
+        {
+          "texto": "El detergente actúa como tensioactivo y reduce la tensión superficial.",
+          "correct": true
+        },
+        {
+          "texto": "Calentar el agua incrementa la cohesión efectiva y eleva $\\gamma$.",
+          "correct": false
+        },
+        {
+          "texto": "La flotación inicial del clip depende de la película superficial.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El detergente es un tensioactivo que se ubica en la superficie y reduce $\\gamma$.\n2. Al aumentar la temperatura crece la agitación térmica, debilitando las fuerzas intermoleculares y reduciendo $\\gamma$, por lo que la segunda proposición es falsa.\n3. El clip es más denso que el agua y se sostiene inicialmente por la resistencia de la superficie líquida."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un tubo de vidrio limpio, cuando la adhesión supera a la cohesión el menisco resulta ___1___ y el líquido moja al sólido; en cambio, cuando predomina la cohesión el ángulo de contacto es ___2___ y ocurre descenso capilar.",
+      "opts": [
+        [
+          "cóncavo",
+          "mayor a 90°"
+        ],
+        [
+          "convexo",
+          "menor a 90°"
+        ],
+        [
+          "plano",
+          "igual a 90°"
+        ],
+        [
+          "cóncavo",
+          "menor a 90°"
+        ],
+        [
+          "convexo",
+          "mayor a 90°"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Cuando predomina la adhesión el líquido moja al sólido con ángulo menor a 90° y forma un menisco cóncavo. Si predomina la cohesión el ángulo supera 90°, el menisco es convexo y el líquido desciende en el capilar."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación observada con su interpretación física correcta:",
+      "columnaA": [
+        "1. Gota de mercurio sobre vidrio limpio",
+        "2. Agua acercándose a la temperatura crítica",
+        "3. Película delgada sobre un borde deslizante"
+      ],
+      "columnaB": [
+        "a) Tensión superficial nula por fase única",
+        "b) Cohesión mayor que la adhesión",
+        "c) Fuerza superficial actuando en dos caras"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "En el mercurio sobre vidrio domina la cohesión (1b). En la temperatura crítica líquido y vapor forman una fase continua donde $\\gamma = 0$ (2a). Una película delgada tiene dos superficies libres (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Expandir la superficie de una solución jabonosa en $0,1\\text{ m}^2$ consume $0,006$ J. Si con esta misma solución se forma una pompa de jabón de radio $R = 0,01$ m, la sobrepresión interna de la pompa es",
+      "opts": [
+        "12 Pa",
+        "24 Pa",
+        "48 Pa",
+        "6 Pa",
+        "18 Pa"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se halla $\\gamma$ a partir de la energía superficial: $\\gamma = \\frac{\\Delta E}{\\Delta A}$.\n2. Sustituyendo $\\Delta E = 0,006$ J y $\\Delta A = 0,1\\text{ m}^2$: $\\gamma = \\frac{0,006}{0,1} = 0,06\\text{ J/m}^2 = 0,06$ N/m.\n3. Por ser una pompa de jabón (dos superficies libres) se aplica $\\Delta P = \\frac{4\\gamma}{R}$.\n4. Sustituyendo: $\\Delta P = \\frac{4 \\times 0,06}{0,01} = 24$ Pa.\n5. Usar la fórmula de gota ($2\\gamma/R$) produciría el distractor $12$ Pa."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan una gota líquida y una pompa de jabón que poseen el mismo radio $R$ y la misma tensión superficial $\\gamma$.",
+      "proposiciones": [
+        {
+          "texto": "La sobrepresión interna de la pompa duplica a la de la gota.",
+          "correct": true
+        },
+        {
+          "texto": "Ambas presentan exactamente dos superficies libres en contacto.",
+          "correct": false
+        },
+        {
+          "texto": "La sobrepresión existe porque la superficie curva comprime su interior.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. La gota usa $\\Delta P = \\frac{2\\gamma}{R}$ (una superficie) y la pompa usa $\\Delta P = \\frac{4\\gamma}{R}$ (dos superficies), por lo que la pompa duplica la sobrepresión de la gota.\n2. La segunda proposición es falsa porque la gota solo tiene una superficie libre.\n3. En ambos casos la curvatura comprime el interior y genera la sobrepresión."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El coeficiente $\\gamma$ es una magnitud ___1___ cuya ecuación dimensional es $M T^{-2}$; en el Sistema Internacional puede expresarse indistintamente como newton por metro o como ___2___.",
+      "opts": [
+        [
+          "vectorial",
+          "julio por metro cuadrado"
+        ],
+        [
+          "escalar",
+          "newton por metro cuadrado"
+        ],
+        [
+          "escalar",
+          "julio por metro cuadrado"
+        ],
+        [
+          "vectorial",
+          "pascal por metro"
+        ],
+        [
+          "escalar",
+          "pascal por segundo"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "La tensión superficial es una magnitud escalar de dimensión $M T^{-2}$ y sus unidades equivalentes en el SI son newton por metro (N/m) y julio por metro cuadrado ($\\text{J/m}^2$)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocie cada ángulo de contacto $\\theta$ medido dentro del líquido con el efecto que produce en un tubo capilar:",
+      "columnaA": [
+        "1. $\\theta = 0°$ (agua en vidrio limpio)",
+        "2. $\\theta = 90°$ (agua en plata ideal)",
+        "3. $\\theta = 140°$ (mercurio en vidrio)"
+      ],
+      "columnaB": [
+        "a) Menisco plano y altura capilar nula",
+        "b) Menisco convexo y descenso capilar",
+        "c) Menisco cóncavo y ascenso capilar"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "Con $\\theta < 90°$ hay ascenso y menisco cóncavo (1c). Con $\\theta = 90°$ el menisco es plano y no hay desplazamiento capilar (2a). Con $\\theta > 90°$ hay descenso y menisco convexo (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de densidad $1000\\text{ kg/m}^3$ asciende $0,02$ m por un capilar de radio $0,0005$ m con $\\theta = 0°$ ($\\cos 0° = 1$) y $g = 10\\text{ m/s}^2$. La fuerza total que ejerce una película delgada de dos caras de ese líquido sobre un borde de $0,3$ m es",
+      "opts": [
+        "0,015 N",
+        "0,06 N",
+        "0,02 N",
+        "0,03 N",
+        "0,045 N"
+      ],
+      "correct": 3,
+      "explicacion": "1. De la ley de Jurin se despeja $\\gamma$: $\\gamma = \\frac{h \\rho g r}{2 \\cos\\theta}$.\n2. Sustituyendo datos: $\\gamma = \\frac{0,02 \\times 1000 \\times 10 \\times 0,0005}{2 \\times 1} = \\frac{0,1}{2} = 0,05$ N/m.\n3. Para una película de dos caras: $F = 2\\gamma L$.\n4. Sustituyendo $\\gamma = 0,05$ N/m y $L = 0,3$ m: $F = 2 \\times 0,05 \\times 0,3 = 0,03$ N.\n5. Omitir el factor 2 en la película produce el distractor $0,015$ N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido que moja un tubo capilar se somete sucesivamente a distintos cambios. Evalúe:\nI. Si se reduce el radio del capilar, la altura $h$ aumenta.\nII. Si se añade un tensioactivo, $\\gamma$ disminuye y $h$ baja.\nIII. Si aumenta la temperatura, $\\gamma$ aumenta y $h$ sube.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Por la ley de Jurin $h$ es inversamente proporcional a $r$ y directamente proporcional a $\\gamma$. Al reducir $r$, sube $h$ (I correcta); al añadir tensioactivo baja $\\gamma$ y baja $h$ (II correcta). Al subir la temperatura disminuye $\\gamma$, así que III es falsa."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al analizar una gota de agua que cae libremente sin apoyo y una lámina rectangular estirada en un marco:",
+      "proposiciones": [
+        {
+          "texto": "La gota adopta forma esférica para minimizar su área superficial.",
+          "correct": true
+        },
+        {
+          "texto": "En la lámina, duplicar el área sin variar el borde duplica la fuerza.",
+          "correct": false
+        },
+        {
+          "texto": "Aumentar el área superficial de la lámina requiere aportar energía.",
+          "correct": true
+        },
+        {
+          "texto": "La fuerza sobre la barra móvil es paralela al borde de contacto.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La esfera tiene la menor área para un volumen dado, minimizando la energía superficial.\n2. La fuerza depende de la longitud del borde, no del área.\n3. Ampliar la superficie exige $\\Delta E = \\gamma \\times \\Delta A$.\n4. La fuerza superficial es tangente a la superficie y perpendicular al borde."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En la ley de Jurin la altura capilar $h$ es directamente proporcional a ___1___ e inversamente proporcional al ___2___; si el líquido se calienta, la altura de ascenso ___3___.",
+      "opts": [
+        [
+          "la tensión superficial",
+          "radio del capilar",
+          "disminuye"
+        ],
+        [
+          "la densidad",
+          "radio del capilar",
+          "aumenta"
+        ],
+        [
+          "la tensión superficial",
+          "ángulo de contacto",
+          "disminuye"
+        ],
+        [
+          "la gravedad",
+          "radio del capilar",
+          "aumenta"
+        ],
+        [
+          "la tensión superficial",
+          "radio del capilar",
+          "aumenta"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "En $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}$, $h$ crece con $\\gamma$ y disminuye al crecer $r$. Al calentar el líquido disminuye $\\gamma$ por agitación térmica, por lo que $h$ disminuye."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una gota esférica de radio $R = 0,002$ m presenta una sobrepresión interna de $72$ Pa. La energía necesaria para ampliar una superficie libre de ese mismo líquido en $\\Delta A = 0,05\\text{ m}^2$ es",
+      "opts": [
+        "0,0018 J",
+        "0,0072 J",
+        "0,0036 J",
+        "0,036 J",
+        "0,0054 J"
+      ],
+      "correct": 2,
+      "explicacion": "1. De la ley de Laplace para gota se despeja $\\gamma$: $\\gamma = \\frac{\\Delta P \\times R}{2}$.\n2. Sustituyendo $\\Delta P = 72$ Pa y $R = 0,002$ m: $\\gamma = \\frac{72 \\times 0,002}{2} = 0,072$ N/m = $0,072\\text{ J/m}^2$.\n3. De la energía superficial se despeja $\\Delta E = \\gamma \\times \\Delta A$.\n4. Sustituyendo: $\\Delta E = 0,072 \\times 0,05 = 0,0036$ J."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada magnitud buscada con la situación y expresión algebraica adecuada:",
+      "columnaA": [
+        "1. Sobrepresión dentro de una pompa",
+        "2. Altura alcanzada en un tubo estrecho",
+        "3. Energía para ampliar una superficie libre"
+      ],
+      "columnaB": [
+        "a) $\\Delta E = \\gamma \\times \\Delta A$",
+        "b) $\\Delta P = \\frac{4\\gamma}{R}$",
+        "c) $h = \\frac{2\\gamma \\cos\\theta}{\\rho g r}$"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "La pompa tiene dos superficies y usa $\\Delta P = \\frac{4\\gamma}{R}$ (1b). La altura en un capilar sigue la ley de Jurin (2c). El cambio de energía superficial es $\\Delta E = \\gamma \\times \\Delta A$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los factores que definen el comportamiento de un líquido dentro de un tubo delgado:\nI. El ángulo $\\theta$ depende de la cohesión y adhesión.\nII. El valor de $\\gamma$ depende de las dos fases en contacto.\nIII. Un líquido que no moja presenta ascenso capilar.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La competencia entre cohesión y adhesión determina el ángulo $\\theta$ (I correcta), y $\\gamma$ depende de ambas fases en contacto (II correcta). Un líquido que no moja tiene $\\theta > 90°$ y sufre descenso capilar, por lo que III es falsa."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una experiencia se sustituye agua limpia por una mezcla de agua con detergente dentro del mismo tubo de vidrio estrecho y limpio.",
+      "proposiciones": [
+        {
+          "texto": "El detergente actúa como tensioactivo reduciendo el valor de $\\gamma$.",
+          "correct": true
+        },
+        {
+          "texto": "A igual ángulo y densidad, la altura capilar resulta mayor.",
+          "correct": false
+        },
+        {
+          "texto": "La menor tensión superficial facilita que el agua moje fibras textiles.",
+          "correct": true
+        },
+        {
+          "texto": "Las gotas de la mezcla exigen menos energía por área nueva.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El detergente reduce $\\gamma$.\n2. Según la ley de Jurin, si $\\gamma$ baja manteniendo lo demás constante, $h$ disminuye (falsa la segunda).\n3. Menor $\\gamma$ facilita mojar fibras durante el lavado.\n4. Como $\\Delta E = \\gamma \\times \\Delta A$, una menor $\\gamma$ exige menos energía por unidad de área."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pompa de jabón de radio $R = 0,01$ m mantiene una sobrepresión interna de $16$ Pa. Si ese mismo líquido (densidad $800\\text{ kg/m}^3$) asciende $0,02$ m en un capilar con $\\theta = 0°$ ($\\cos 0° = 1$) y $g = 10\\text{ m/s}^2$, el radio del capilar es",
+      "opts": [
+        "0,0005 m",
+        "0,0010 m",
+        "0,00025 m",
+        "0,0020 m",
+        "0,0008 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. De Laplace para pompa se despeja $\\gamma$: $\\gamma = \\frac{\\Delta P \\times R}{4}$.\n2. Sustituyendo $\\Delta P = 16$ Pa y $R = 0,01$ m: $\\gamma = \\frac{16 \\times 0,01}{4} = 0,04$ N/m.\n3. De la ley de Jurin se despeja $r$: $r = \\frac{2\\gamma \\cos\\theta}{\\rho g h}$.\n4. Sustituyendo: $r = \\frac{2 \\times 0,04 \\times 1}{800 \\times 10 \\times 0,02} = \\frac{0,08}{160} = 0,0005$ m."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La atracción neta hacia el interior sobre las moléculas superficiales hace que el líquido tienda a reducir su ___1___; en gotas libres esto produce forma ___2___ y en superficies curvas genera una ___3___ interna.",
+      "opts": [
+        [
+          "área superficial",
+          "esférica",
+          "sobrepresión"
+        ],
+        [
+          "volumen total",
+          "plana",
+          "sobrepresión"
+        ],
+        [
+          "área superficial",
+          "plana",
+          "densidad"
+        ],
+        [
+          "masa molecular",
+          "esférica",
+          "sobrepresión"
+        ],
+        [
+          "área superficial",
+          "esférica",
+          "cohesión"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "La atracción neta interna minimiza el área superficial. Para un volumen dado, la esfera tiene el menor área y toda curvatura comprime su interior generando una sobrepresión (ley de Laplace)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada fenómeno cotidiano con el mecanismo de tensión superficial que lo explica:",
+      "columnaA": [
+        "1. Un insecto liviano camina sobre agua",
+        "2. El agua es absorbida por una servilleta",
+        "3. El jabón permite lavar mejor las telas"
+      ],
+      "columnaB": [
+        "a) Reducción de $\\gamma$ por tensioactivos",
+        "b) Resistencia de la película superficial",
+        "c) Ascenso capilar por poros estrechos"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "La flotación de insectos se debe a la resistencia superficial (1b). La absorción en servilletas ocurre por capilaridad (2c). El lavado mejora porque el jabón reduce $\\gamma$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere una gota de agua limpia a temperatura ambiente y evalúe qué afirmaciones se desprenden correctamente de la teoría:\nI. Su presión interna supera a la presión exterior.\nII. Al acercarse a la temperatura crítica su $\\gamma$ tiende a cero.\nIII. Añadir detergente aumenta su sobrepresión para igual radio.\nIV. Si su radio disminuye manteniendo $\\gamma$, su sobrepresión aumenta.\nSon correctas:",
+      "opts": [
+        "I y II",
+        "II, III y IV",
+        "I, II y IV",
+        "I, III y IV",
+        "Solo I y IV"
+      ],
+      "correct": 2,
+      "explicacion": "Por la ley de Laplace $\\Delta P = \\frac{2\\gamma}{R}$, la presión interna supera la exterior (I correcta) y crece cuando disminuye el radio (IV correcta). En la temperatura crítica $\\gamma$ vale cero (II correcta). Añadir detergente reduce $\\gamma$ y baja $\\Delta P$, por lo que III es falsa."
+    }
+  ]
+}

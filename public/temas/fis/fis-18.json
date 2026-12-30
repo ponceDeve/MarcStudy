@@ -1,0 +1,1278 @@
+{
+  "curso": "Física",
+  "tema": "Principio de Arquímedes",
+  "glosario": {
+    "Empuje": "Fuerza vertical ascendente ejercida por un fluido.",
+    "Fluido": "Sustancia líquida o gaseosa capaz de fluir.",
+    "Densidad": "Relación entre masa y volumen de sustancia.",
+    "Peso específico": "Producto de la densidad por la gravedad.",
+    "Centro de carena": "Centroide geométrico del volumen de cuerpo sumergido.",
+    "Peso aparente": "Fuerza resultante percibida dentro de un fluido.",
+    "Newton": "Unidad de fuerza en el Sistema Internacional.",
+    "Tanque de lastre": "Compartimento submarino que almacena o expulsa agua.",
+    "Densímetro": "Instrumento que mide densidad según su inmersión."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto",
+      "puntos": [
+        {
+          "texto": "Un cuerpo sumergido recibe un «empuje» vertical ascendente.",
+          "explicacion": "Esta fuerza aparece tanto si el cuerpo queda cubierto por completo como si solo introduce una parte dentro del fluido, y siempre se orienta hacia arriba en dirección opuesta al peso."
+        },
+        {
+          "texto": "El empuje iguala el peso del «fluido desalojado».",
+          "explicacion": "Al ingresar en el fluido, el cuerpo ocupa un espacio que antes pertenecía a ese medio y desplaza exactamente esa cantidad de volumen; el peso de dicha porción desplazada determina el valor de la fuerza ascendente."
+        },
+        {
+          "texto": "El principio aplica a líquidos y gases en reposo.",
+          "explicacion": "Como ambos estados de la materia son fluidos, la propiedad no se limita al agua ni a otros líquidos, sino que explica también la flotación de cuerpos rodeados de aire u otros gases."
+        },
+        {
+          "texto": "El empuje surge porque la «presión hidrostática» aumenta con profundidad.",
+          "explicacion": "La cara inferior del cuerpo se encuentra a mayor profundidad que su cara superior, por lo que recibe una presión más grande hacia arriba; la diferencia entre ambas fuerzas verticales produce el empuje neto ascendente."
+        },
+        {
+          "texto": "Las fuerzas horizontales de presión sobre el cuerpo se anulan.",
+          "explicacion": "A una misma profundidad, las presiones laterales actúan con igual intensidad en sentidos opuestos sobre costados enfrentados del cuerpo, de modo que su suma horizontal es cero y no desplazan al objeto hacia los lados."
+        }
+      ]
+    },
+    {
+      "titulo": "Empuje hidrostático",
+      "puntos": [
+        {
+          "texto": "El empuje es una «magnitud vectorial» vertical hacia arriba.",
+          "explicacion": "Al tratarse de un vector, no queda descrito solo por su valor numérico, sino que además posee dirección vertical y sentido ascendente, razón por la cual contrarresta directamente al vector peso."
+        },
+        {
+          "texto": "El empuje se calcula como $E = \\rho_f \\times g \\times V_s$.",
+          "explicacion": "Datos ilustrativos: un fluido de densidad $\\rho_f = 1000\\text{ kg/m}^3$, aceleración de la gravedad $g = 10\\text{ m/s}^2$ y un volumen sumergido $V_s = 0,02\\text{ m}^3$. Sustitución: $E = 1000 \\times 10 \\times 0,02$. Operaciones: $1000 \\times 10 = 10\\,000$ y $10\\,000 \\times 0,02 = 200$. Resultado: $E = 200\\text{ N}$, lo que significa que el fluido impulsa al cuerpo hacia arriba con una fuerza de 200 newton."
+        },
+        {
+          "texto": "Despeje de $\\rho_f$: $\\rho_f = \\frac{E}{g \\times V_s}$.",
+          "explicacion": "Fórmula inicial: $E = \\rho_f \\times g \\times V_s$. Variable a encontrar: densidad del fluido ($\\rho_f$). Datos ilustrativos: $E = 240\\text{ N}$, $g = 10\\text{ m/s}^2$ y $V_s = 0,03\\text{ m}^3$. Paso del despeje: dividimos ambos lados de la igualdad entre $g \\times V_s$ para aislar $\\rho_f$, obteniendo $\\rho_f = \\frac{E}{g \\times V_s}$. Sustitución: $\\rho_f = \\frac{240}{10 \\times 0,03}$. Operaciones: $10 \\times 0,03 = 0,3$ y $240 \\div 0,3 = 800$. Resultado: $\\rho_f = 800\\text{ kg/m}^3$, que corresponde a la densidad del fluido donde está sumergido el cuerpo."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{E}{\\rho_f \\times V_s}$.",
+          "explicacion": "Fórmula inicial: $E = \\rho_f \\times g \\times V_s$. Variable a encontrar: aceleración de la gravedad ($g$). Datos ilustrativos: $E = 392\\text{ N}$, $\\rho_f = 1000\\text{ kg/m}^3$ y $V_s = 0,04\\text{ m}^3$. Paso del despeje: dividimos ambos lados entre $\\rho_f \\times V_s$ para dejar sola a $g$, obteniendo $g = \\frac{E}{\\rho_f \\times V_s}$. Sustitución: $g = \\frac{392}{1000 \\times 0,04}$. Operaciones: $1000 \\times 0,04 = 40$ y $392 \\div 40 = 9,8$. Resultado: $g = 9,8\\text{ m/s}^2$, valor de la gravedad en el lugar de inmersión."
+        },
+        {
+          "texto": "Despeje de $V_s$: $V_s = \\frac{E}{\\rho_f \\times g}$.",
+          "explicacion": "Fórmula inicial: $E = \\rho_f \\times g \\times V_s$. Variable a encontrar: volumen sumergido ($V_s$). Datos ilustrativos: $E = 500\\text{ N}$, $\\rho_f = 1000\\text{ kg/m}^3$ y $g = 10\\text{ m/s}^2$. Paso del despeje: dividimos ambos lados entre $\\rho_f \\times g$ para aislar $V_s$, obteniendo $V_s = \\frac{E}{\\rho_f \\times g}$. Sustitución: $V_s = \\frac{500}{1000 \\times 10}$. Operaciones: $1000 \\times 10 = 10\\,000$ y $500 \\div 10\\,000 = 0,05$. Resultado: $V_s = 0,05\\text{ m}^3$, que representa el volumen de fluido desplazado por el cuerpo."
+        },
+        {
+          "texto": "El empuje también se expresa como $E = P_e \\times V_s$.",
+          "explicacion": "Esta forma agrupa la densidad del fluido y la gravedad en el peso específico ($P_e$). Datos ilustrativos: $P_e = 8000\\text{ N/m}^3$ y $V_s = 0,05\\text{ m}^3$. Sustitución: $E = 8000 \\times 0,05$. Operación: $8000 \\times 0,05 = 400$. Resultado: $E = 400\\text{ N}$, fuerza ascendente ejercida por el fluido sobre el volumen sumergido."
+        },
+        {
+          "texto": "Despeje de $P_e$: $P_e = \\frac{E}{V_s}$.",
+          "explicacion": "Fórmula inicial: $E = P_e \\times V_s$. Variable a encontrar: peso específico del fluido ($P_e$). Datos ilustrativos: $E = 600\\text{ N}$ y $V_s = 0,06\\text{ m}^3$. Paso del despeje: dividimos ambos lados entre $V_s$ para aislar $P_e$, quedando $P_e = \\frac{E}{V_s}$. Sustitución: $P_e = \\frac{600}{0,06}$. Operación: $600 \\div 0,06 = 10\\,000$. Resultado: $P_e = 10\\,000\\text{ N/m}^3$, que indica el peso de cada metro cúbico del fluido."
+        },
+        {
+          "texto": "Despeje de $V_s$: $V_s = \\frac{E}{P_e}$.",
+          "explicacion": "Fórmula inicial: $E = P_e \\times V_s$. Variable a encontrar: volumen sumergido ($V_s$). Datos ilustrativos: $E = 300\\text{ N}$ y $P_e = 10\\,000\\text{ N/m}^3$. Paso del despeje: dividimos ambos lados entre $P_e$ para despejar $V_s$, obteniendo $V_s = \\frac{E}{P_e}$. Sustitución: $V_s = \\frac{300}{10\\,000}$. Operación: $300 \\div 10\\,000 = 0,03$. Resultado: $V_s = 0,03\\text{ m}^3$, volumen del cuerpo que permanece dentro del fluido."
+        },
+        {
+          "texto": "El empuje equivale al peso del fluido desalojado $E = m_f \\times g$.",
+          "explicacion": "Aquí la masa del fluido desplazado reemplaza al producto entre densidad y volumen. Datos ilustrativos: $m_f = 12\\text{ kg}$ y $g = 10\\text{ m/s}^2$. Sustitución: $E = 12 \\times 10$. Operación: $12 \\times 10 = 120$. Resultado: $E = 120\\text{ N}$, exactamente igual al peso de los 12 kilogramos de fluido desplazados."
+        },
+        {
+          "texto": "Despeje de $m_f$: $m_f = \\frac{E}{g}$.",
+          "explicacion": "Fórmula inicial: $E = m_f \\times g$. Variable a encontrar: masa del fluido desalojado ($m_f$). Datos ilustrativos: $E = 150\\text{ N}$ y $g = 10\\text{ m/s}^2$. Paso del despeje: dividimos ambos lados entre $g$ para aislar $m_f$, quedando $m_f = \\frac{E}{g}$. Sustitución: $m_f = \\frac{150}{10}$. Operación: $150 \\div 10 = 15$. Resultado: $m_f = 15\\text{ kg}$, masa total del fluido que el cuerpo aparta al sumergirse."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{E}{m_f}$.",
+          "explicacion": "Fórmula inicial: $E = m_f \\times g$. Variable a encontrar: aceleración de la gravedad ($g$). Datos ilustrativos: $E = 196\\text{ N}$ y $m_f = 20\\text{ kg}$. Paso del despeje: dividimos ambos lados entre $m_f$ para dejar sola a $g$, obteniendo $g = \\frac{E}{m_f}$. Sustitución: $g = \\frac{196}{20}$. Operación: $196 \\div 20 = 9,8$. Resultado: $g = 9,8\\text{ m/s}^2$, aceleración gravitatoria local."
+        },
+        {
+          "texto": "La variable $\\rho_f$ indica la «densidad» del fluido en kg/m³.",
+          "explicacion": "Representa qué tanta masa posee el fluido por unidad de volumen y es una propiedad directa del medio que rodea al objeto sumergido, expresada en kilogramos por metro cúbico."
+        },
+        {
+          "texto": "La variable $V_s$ representa el «volumen sumergido» en m³.",
+          "explicacion": "Coincide exactamente con el volumen del fluido desplazado por la parte del cuerpo que está bajo la superficie; la porción que sobresale fuera del fluido no aporta empuje."
+        },
+        {
+          "texto": "La variable $g$ mide la «aceleración de la gravedad» en m/s².",
+          "explicacion": "Es el factor que transforma tanto la masa del fluido desalojado como la densidad volumétrica en fuerzas de peso dentro de las ecuaciones de empuje."
+        },
+        {
+          "texto": "La variable $P_e$ expresa el «peso específico» del fluido en N/m³.",
+          "explicacion": "Indica cuántos newton pesa cada metro cúbico del fluido en reposo, lo que permite calcular el empuje multiplicando directamente dicho valor por el volumen desplazado."
+        },
+        {
+          "texto": "La variable $m_f$ indica la «masa» del fluido desalojado en kg.",
+          "explicacion": "Corresponde únicamente a la cantidad de materia perteneciente al fluido que el cuerpo empujó fuera de su posición original al entrar en él."
+        },
+        {
+          "texto": "El empuje se mide en «newton (N)» en el Sistema Internacional (SI).",
+          "explicacion": "Por tratarse de una fuerza ejercida por el fluido sobre el cuerpo, adopta la misma unidad estándar de fuerza definida en el Sistema Internacional (SI)."
+        },
+        {
+          "texto": "El empuje actúa en el «centro de carena» del volumen sumergido.",
+          "explicacion": "Este punto corresponde al centroide geométrico únicamente de la porción del cuerpo que se encuentra dentro del fluido, y es donde se dibuja el origen del vector empuje."
+        },
+        {
+          "texto": "El empuje no depende del «peso» ni del material sumergido.",
+          "explicacion": "Dos objetos con distinto peso y fabricados de materiales diferentes reciben exactamente la misma fuerza ascendente si desplazan el mismo volumen dentro de un mismo fluido."
+        }
+      ]
+    },
+    {
+      "titulo": "Peso aparente",
+      "puntos": [
+        {
+          "texto": "El «peso aparente» es la fuerza resultante dentro de un fluido.",
+          "explicacion": "Es la lectura menor que se percibe o registra cuando un objeto está sumergido, consecuencia de la oposición entre el peso real dirigido hacia abajo y el empuje dirigido hacia arriba."
+        },
+        {
+          "texto": "El peso aparente se calcula mediante $P_a = P - E$.",
+          "explicacion": "Datos ilustrativos: un cuerpo con peso real en el aire $P = 180\\text{ N}$ recibe un empuje $E = 50\\text{ N}$ al sumergirse. Sustitución: $P_a = 180 - 50$. Operación: $180 - 50 = 130$. Resultado: $P_a = 130\\text{ N}$, fuerza neta aparente hacia abajo percibida dentro del fluido."
+        },
+        {
+          "texto": "Despeje de $E$: $E = P - P_a$.",
+          "explicacion": "Fórmula inicial: $P_a = P - E$. Variable a encontrar: empuje hidrostático ($E$). Datos ilustrativos: peso real $P = 250\\text{ N}$ y peso aparente $P_a = 190\\text{ N}$. Paso del despeje: sumamos $E$ a ambos lados y restamos $P_a$ a ambos lados para aislar $E$, quedando $E = P - P_a$. Sustitución: $E = 250 - 190$. Operación: $250 - 190 = 60$. Resultado: $E = 60\\text{ N}$, valor de la fuerza ascendente ejercida por el fluido."
+        },
+        {
+          "texto": "Despeje de $P$: $P = P_a + E$.",
+          "explicacion": "Fórmula inicial: $P_a = P - E$. Variable a encontrar: peso real del cuerpo en el aire ($P$). Datos ilustrativos: peso aparente $P_a = 140\\text{ N}$ y empuje $E = 40\\text{ N}$. Paso del despeje: sumamos $E$ a ambos lados de la igualdad para dejar sola a $P$, obteniendo $P = P_a + E$. Sustitución: $P = 140 + 40$. Operación: $140 + 40 = 180$. Resultado: $P = 180\\text{ N}$, peso verdadero del cuerpo fuera del fluido."
+        },
+        {
+          "texto": "La variable $P$ representa el «peso real» en el aire.",
+          "explicacion": "Se expresa en newton (N) y equivale a la magnitud de la fuerza gravitatoria que la Tierra ejerce sobre el cuerpo antes de sumergirlo."
+        },
+        {
+          "texto": "La variable $P_a$ representa el «peso aparente» en el fluido.",
+          "explicacion": "Se mide en newton (N) y resulta siempre menor que el peso real mientras exista un empuje vertical ascendente distinto de cero."
+        },
+        {
+          "texto": "El peso aparente disminuye porque el empuje se opone al peso.",
+          "explicacion": "Como ambos vectores actúan sobre la misma línea vertical pero en sentidos contrarios, la fuerza neta hacia abajo se reduce exactamente en la magnitud del empuje."
+        },
+        {
+          "texto": "La «fuerza gravitatoria» terrestre sobre el cuerpo no cambia.",
+          "explicacion": "La reducción de peso al entrar en un fluido es solo aparente, pues la atracción gravitatoria de la Tierra sobre la masa del objeto permanece constante."
+        }
+      ]
+    },
+    {
+      "titulo": "Condiciones de flotación",
+      "puntos": [
+        {
+          "texto": "La flotación depende de comparar el «peso real» con empuje.",
+          "explicacion": "El comportamiento vertical de un cuerpo sumergido se decide por el balance entre la fuerza que tira hacia abajo y la fuerza ascendente que ejerce el fluido, lo que equivale a comparar sus densidades."
+        },
+        {
+          "texto": "Un cuerpo «se hunde» cuando su peso supera al empuje.",
+          "explicacion": "Al ser la densidad del cuerpo mayor que la del fluido, la fuerza neta apunta hacia abajo y el objeto desciende desplazando un volumen igual al suyo completo."
+        },
+        {
+          "texto": "Un cuerpo queda «suspendido» cuando peso iguala al empuje.",
+          "explicacion": "Ocurre cuando la densidad del cuerpo es igual a la del fluido; permanece en equilibrio en el interior desplazando un volumen idéntico al suyo total."
+        },
+        {
+          "texto": "Un cuerpo «flota en superficie» cuando empuje supera al peso.",
+          "explicacion": "Si el cuerpo es menos denso que el fluido, asciende hasta la superficie y se equilibra desalojando solo una parte de su volumen total."
+        }
+      ]
+    },
+    {
+      "titulo": "Fracción sumergida",
+      "puntos": [
+        {
+          "texto": "La «fracción sumergida» relaciona volumen sumergido y volumen total.",
+          "explicacion": "Esta razón adimensional indica qué proporción o porcentaje del volumen completo de un cuerpo permanece por debajo de la superficie libre del fluido."
+        },
+        {
+          "texto": "La relación solo vale si el cuerpo «flota en equilibrio».",
+          "explicacion": "Para que las razones de volumen y densidad se igualen, el cuerpo debe estar en reposo en la superficie, donde el empuje iguala exactamente a su peso real."
+        },
+        {
+          "texto": "La fracción sumergida cumple $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$.",
+          "explicacion": "Datos ilustrativos: un cuerpo con densidad $\\rho_c = 600\\text{ kg/m}^3$ flota en un líquido de densidad $\\rho_f = 1000\\text{ kg/m}^3$. Sustitución: $\\frac{V_s}{V_c} = \\frac{600}{1000}$. Operación: $600 \\div 1000 = 0,6$. Resultado: $\\frac{V_s}{V_c} = 0,6$, lo cual significa que el 60% del volumen del cuerpo queda sumergido."
+        },
+        {
+          "texto": "Despeje de $V_s$: $V_s = \\frac{\\rho_c \\times V_c}{\\rho_f}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$. Variable a encontrar: volumen sumergido ($V_s$). Datos ilustrativos: $\\rho_c = 700\\text{ kg/m}^3$, $V_c = 0,2\\text{ m}^3$ y $\\rho_f = 1000\\text{ kg/m}^3$. Paso del despeje: multiplicamos ambos lados por $V_c$ para aislar $V_s$, obteniendo $V_s = \\frac{\\rho_c \\times V_c}{\\rho_f}$. Sustitución: $V_s = \\frac{700 \\times 0,2}{1000}$. Operaciones: $700 \\times 0,2 = 140$ y $140 \\div 1000 = 0,14$. Resultado: $V_s = 0,14\\text{ m}^3$, parte del volumen que está dentro del fluido."
+        },
+        {
+          "texto": "Despeje de $V_c$: $V_c = \\frac{\\rho_f \\times V_s}{\\rho_c}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$. Variable a encontrar: volumen total del cuerpo ($V_c$). Datos ilustrativos: $\\rho_f = 1000\\text{ kg/m}^3$, $V_s = 0,12\\text{ m}^3$ y $\\rho_c = 600\\text{ kg/m}^3$. Paso del despeje: multiplicamos ambos lados por $V_c$ y por $\\rho_f$, y luego dividimos ambos lados entre $\\rho_c$, obteniendo $V_c = \\frac{\\rho_f \\times V_s}{\\rho_c}$. Sustitución: $V_c = \\frac{1000 \\times 0,12}{600}$. Operaciones: $1000 \\times 0,12 = 120$ y $120 \\div 600 = 0,2$. Resultado: $V_c = 0,2\\text{ m}^3$, volumen completo del objeto flotante."
+        },
+        {
+          "texto": "Despeje de $\\rho_c$: $\\rho_c = \\frac{\\rho_f \\times V_s}{V_c}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$. Variable a encontrar: densidad media del cuerpo ($\\rho_c$). Datos ilustrativos: $\\rho_f = 1000\\text{ kg/m}^3$, $V_s = 0,15\\text{ m}^3$ y $V_c = 0,25\\text{ m}^3$. Paso del despeje: multiplicamos ambos lados por $\\rho_f$ para dejar sola a $\\rho_c$, obteniendo $\\rho_c = \\frac{\\rho_f \\times V_s}{V_c}$. Sustitución: $\\rho_c = \\frac{1000 \\times 0,15}{0,25}$. Operaciones: $1000 \\times 0,15 = 150$ y $150 \\div 0,25 = 600$. Resultado: $\\rho_c = 600\\text{ kg/m}^3$, densidad media del cuerpo flotante."
+        },
+        {
+          "texto": "Despeje de $\\rho_f$: $\\rho_f = \\frac{\\rho_c \\times V_c}{V_s}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$. Variable a encontrar: densidad del fluido ($\\rho_f$). Datos ilustrativos: $\\rho_c = 800\\text{ kg/m}^3$, $V_c = 0,5\\text{ m}^3$ y $V_s = 0,4\\text{ m}^3$. Paso del despeje: multiplicamos ambos lados por $\\rho_f$ y por $V_c$, y luego dividimos ambos lados entre $V_s$, quedando $\\rho_f = \\frac{\\rho_c \\times V_c}{V_s}$. Sustitución: $\\rho_f = \\frac{800 \\times 0,5}{0,4}$. Operaciones: $800 \\times 0,5 = 400$ y $400 \\div 0,4 = 1000$. Resultado: $\\rho_f = 1000\\text{ kg/m}^3$, densidad del fluido que sostiene al cuerpo."
+        },
+        {
+          "texto": "La variable $V_c$ indica el «volumen total» del cuerpo en m³.",
+          "explicacion": "Abarca tanto la parte sumergida dentro del fluido como la porción que permanece emergida fuera de él."
+        },
+        {
+          "texto": "La variable $\\rho_c$ representa la «densidad media» del cuerpo en kg/m³.",
+          "explicacion": "Se considera el promedio de todo el objeto para poder compararla directamente con la densidad del fluido en el que flota."
+        }
+      ]
+    },
+    {
+      "titulo": "Aplicaciones",
+      "puntos": [
+        {
+          "texto": "Diversos sistemas aprovechan el «empuje» para desplazarse o medir.",
+          "explicacion": "Ajustando su peso o su densidad media respecto al fluido que los rodea, estos dispositivos y seres vivos logran ascender, descender o equilibrarse a una profundidad deseada."
+        },
+        {
+          "texto": "El «submarino» varía su peso con agua en tanques de lastre.",
+          "explicacion": "Al admitir agua en los tanques de lastre aumenta su peso para descender, y al expulsarla reduce su peso para que el empuje lo haga subir nuevamente."
+        },
+        {
+          "texto": "El «globo aerostático» calienta aire para reducir su densidad.",
+          "explicacion": "El aire caliente del interior resulta menos denso que el aire exterior, de modo que el empuje ascendente ejercido por la atmósfera logra elevar al globo."
+        },
+        {
+          "texto": "El «globo de helio» asciende por menor densidad que aire.",
+          "explicacion": "Sin necesidad de calentamiento, el helio posee una densidad menor que la del aire circundante, haciendo que el empuje supere al peso del globo."
+        },
+        {
+          "texto": "El «densímetro» mide la densidad de un líquido según inmersión.",
+          "explicacion": "Basándose en la relación entre fracción sumergida y densidad, el instrumento se hunde más en líquidos menos densos y menos en líquidos más densos."
+        },
+        {
+          "texto": "Los «peces» controlan su posición sin flotar ni hundirse.",
+          "explicacion": "Mantienen una situación de equilibrio dentro del agua donde el empuje compensa su peso, permitiéndoles desplazarse horizontalmente a distintas profundidades."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un buzo suelta una esfera plástica totalmente bajo el agua de una piscina y observa que asciende en línea recta sin tocar las paredes. A partir del comportamiento descrito, se deduce que la fuerza ejercida por el agua",
+      "opts": [
+        "actúa horizontalmente hacia afuera.",
+        "actúa verticalmente hacia abajo.",
+        "actúa verticalmente hacia arriba.",
+        "se anula por estar sumergida.",
+        "solo aparece cerca del fondo."
+      ],
+      "correct": 2,
+      "explicacion": "La evidencia muestra un ascenso vertical inmediato al soltar la esfera sumergida. Según el concepto de empuje, todo cuerpo sumergido recibe una fuerza vertical ascendente opuesta al peso. Las demás opciones contradicen la dirección ascendente o niegan la existencia de dicha fuerza dentro del fluido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un laboratorio se sumerge completamente un bloque metálico dentro de un recipiente lleno hasta el borde con agua, derramándose exactamente 4 N de líquido hacia una bandeja exterior. A partir de esta medición, el empuje que experimenta el bloque",
+      "opts": [
+        "es igual a 4 N.",
+        "es mayor a 4 N.",
+        "es menor a 4 N.",
+        "es igual a 8 N.",
+        "vale 0 N por derramarse."
+      ],
+      "correct": 0,
+      "explicacion": "El líquido derramado representa exactamente el fluido desalojado por el bloque. Por el principio de Arquímedes, la magnitud del empuje iguala al peso del fluido desplazado, que en este caso es 4 N. Los distractores alteran esa igualdad exacta o suponen erróneamente que el derrame elimina el empuje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza qué medios físicos pueden generar empuje sobre un cuerpo en reposo y plantea los siguientes enunciados:\nI. El agua contenida en un tanque cerrado.\nII. El aire atmosférico que rodea una esfera.\nIII. Un fluido gaseoso confinado en reposo.\nA partir de la teoría, son correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "El principio de Arquímedes aplica tanto a líquidos como a gases en reposo porque ambos estados son fluidos. Por tanto, el agua en el tanque (I), el aire atmosférico (II) y un gas confinado (III) ejercen empuje sobre los cuerpos inmersos en ellos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cubo rígido permanece sumergido horizontalmente en un tanque lleno de líquido en reposo. Al comparar las presiones hidrostáticas en sus caras horizontales, el empuje neto ascendente aparece porque",
+      "opts": [
+        "el fluido carece de presión interna.",
+        "la cara superior soporta mayor presión.",
+        "ambas caras soportan igual presión.",
+        "la cara inferior soporta mayor presión.",
+        "la presión disminuye con la profundidad."
+      ],
+      "correct": 3,
+      "explicacion": "La presión hidrostática aumenta con la profundidad, de modo que la cara inferior del cubo recibe una presión mayor hacia arriba que la que actúa hacia abajo sobre la cara superior. Esa diferencia produce la fuerza neta ascendente; las demás opciones invierten o niegan esta variación con la profundidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un prisma rectangular descansa completamente sumergido y centrado en un recipiente amplio con agua quieta. El prisma no se desplaza ni hacia la izquierda ni hacia la derecha porque las fuerzas horizontales de presión",
+      "opts": [
+        "se anulan en caras opuestas.",
+        "se suman hacia un costado.",
+        "superan al empuje vertical ascendente.",
+        "disminuyen al aumentar la profundidad.",
+        "solo actúan en caras superiores."
+      ],
+      "correct": 0,
+      "explicacion": "A una misma profundidad, las presiones laterales actúan con igual intensidad y sentidos opuestos sobre las caras enfrentadas del prisma, por lo que sus fuerzas horizontales se anulan y no generan movimiento lateral. Los distractores suponen un desbalance o una dirección incompatible con el equilibrio horizontal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico representa en un diagrama el empuje que actúa sobre una boya sumergida en agua. Para describir correctamente esta magnitud física, la flecha dibujada debe representar una magnitud",
+      "opts": [
+        "escalar sin sentido definido.",
+        "vectorial vertical hacia arriba.",
+        "vectorial vertical hacia abajo.",
+        "vectorial horizontal hacia el lado.",
+        "escalar dependiente del área lateral."
+      ],
+      "correct": 1,
+      "explicacion": "El empuje es una magnitud vectorial dirigida verticalmente hacia arriba, pues además de su valor numérico requiere dirección y sentido opuesto al peso. Considerarlo escalar o darle sentido descendente u horizontal contradice su definición física."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cilindro tiene $0,04\\text{ m}^3$ sumergidos en un líquido de densidad $1000\\text{ kg/m}^3$ en una zona donde $g = 10\\text{ m/s}^2$. El valor del empuje ejercido sobre el cilindro es",
+      "opts": [
+        "40 N",
+        "250 N",
+        "400 N",
+        "1000 N",
+        "4000 N"
+      ],
+      "correct": 2,
+      "explicacion": "Se usa $E = \\rho_f \\times g \\times V_s$. Sustituyendo $\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$ y $V_s = 0,04\\text{ m}^3$: $E = 1000 \\times 10 \\times 0,04 = 400\\text{ N}$. Los distractores provienen de errores en potencias de diez (40 N o 4000 N), división incorrecta (250 N) o confundir densidad con fuerza (1000 N)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sumergir $0,05\\text{ m}^3$ de un cuerpo en un líquido desconocido con $g = 10\\text{ m/s}^2$, el fluido aplica un empuje de $600\\text{ N}$. La densidad de dicho líquido es",
+      "opts": [
+        "300 kg/m³",
+        "600 kg/m³",
+        "1000 kg/m³",
+        "1200 kg/m³",
+        "1500 kg/m³"
+      ],
+      "correct": 3,
+      "explicacion": "De $E = \\rho_f \\times g \\times V_s$ se despeja $\\rho_f = \\frac{E}{g \\times V_s}$. Sustituyendo $E = 600\\text{ N}$, $g = 10\\text{ m/s}^2$ y $V_s = 0,05\\text{ m}^3$: $g \\times V_s = 0,5$, luego $\\rho_f = 600 \\div 0,5 = 1200\\text{ kg/m}^3$. Los otros valores resultan de multiplicar mal o dividir por factores erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba experimental, un cuerpo con $0,03\\text{ m}^3$ sumergidos en agua ($\\rho_f = 1000\\text{ kg/m}^3$) recibe un empuje de $294\\text{ N}$. A partir de estos datos, la aceleración de la gravedad en el lugar es",
+      "opts": [
+        "8,8 m/s²",
+        "9,2 m/s²",
+        "9,6 m/s²",
+        "10,0 m/s²",
+        "9,8 m/s²"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando de $E = \\rho_f \\times g \\times V_s$ se obtiene $g = \\frac{E}{\\rho_f \\times V_s}$. Con $E = 294\\text{ N}$, $\\rho_f = 1000\\text{ kg/m}^3$ y $V_s = 0,03\\text{ m}^3$: $\\rho_f \\times V_s = 30$, por lo que $g = 294 \\div 30 = 9,8\\text{ m/s}^2$. Los distractores surgen de redondeos o divisiones imprecisas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera flota parcialmente en agua ($\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) recibiendo un empuje de $350\\text{ N}$. El volumen de la esfera que se encuentra bajo la superficie es",
+      "opts": [
+        "0,035 m³",
+        "0,35 m³",
+        "0,0035 m³",
+        "3,5 m³",
+        "0,053 m³"
+      ],
+      "correct": 0,
+      "explicacion": "Se aplica el despeje $V_s = \\frac{E}{\\rho_f \\times g}$. Sustituyendo $E = 350\\text{ N}$, $\\rho_f = 1000\\text{ kg/m}^3$ y $g = 10\\text{ m/s}^2$: $\\rho_f \\times g = 10\\,000$ y $V_s = 350 \\div 10\\,000 = 0,035\\text{ m}^3$. Los distractores corresponden a errores de coma decimal o transposición de dígitos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sumerge un volumen de $0,04\\text{ m}^3$ en un aceite cuyo peso específico es $9000\\text{ N/m}^3$. La magnitud del empuje que recibe dicho volumen es",
+      "opts": [
+        "36 N",
+        "360 N",
+        "225 N",
+        "900 N",
+        "3600 N"
+      ],
+      "correct": 1,
+      "explicacion": "Se utiliza $E = P_e \\times V_s$. Sustituyendo $P_e = 9000\\text{ N/m}^3$ y $V_s = 0,04\\text{ m}^3$: $E = 9000 \\times 0,04 = 360\\text{ N}$. Los distractores provienen de desplazar la coma decimal (36 N o 3600 N) o dividir en lugar de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sumergir un cuerpo de $0,06\\text{ m}^3$ dentro de un depósito lleno de líquido desconocido, este recibe un empuje de $720\\text{ N}$. El peso específico del líquido utilizado es",
+      "opts": [
+        "4320 N/m³",
+        "1200 N/m³",
+        "12000 N/m³",
+        "10000 N/m³",
+        "7200 N/m³"
+      ],
+      "correct": 2,
+      "explicacion": "De $E = P_e \\times V_s$ se despeja $P_e = \\frac{E}{V_s}$. Sustituyendo $E = 720\\text{ N}$ y $V_s = 0,06\\text{ m}^3$: $P_e = 720 \\div 0,06 = 12\\,000\\text{ N/m}^3$. Los distractores derivan de multiplicar $720 \\times 0,06$ o perder una potencia de diez al dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un fluido de peso específico $9000\\text{ N/m}^3$, una caja recibe un empuje ascendente de $450\\text{ N}$. El volumen de fluido desalojado por la caja equivale a",
+      "opts": [
+        "0,5 m³",
+        "0,005 m³",
+        "0,02 m³",
+        "0,05 m³",
+        "0,2 m³"
+      ],
+      "correct": 3,
+      "explicacion": "Se aplica $V_s = \\frac{E}{P_e}$. Con $E = 450\\text{ N}$ y $P_e = 9000\\text{ N/m}^3$, se divide $450 \\div 9000 = 0,05\\text{ m}^3$. Las otras opciones surgen de errores de escala decimal o de invertir la fracción ($9000 \\div 450$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto parcialmente sumergido en agua desplaza exactamente $18\\text{ kg}$ de líquido en un lugar donde $g = 10\\text{ m/s}^2$. El empuje que experimenta el objeto es",
+      "opts": [
+        "1,8 N",
+        "18 N",
+        "90 N",
+        "1800 N",
+        "180 N"
+      ],
+      "correct": 4,
+      "explicacion": "El empuje equivale al peso del fluido desalojado: $E = m_f \\times g$. Sustituyendo $m_f = 18\\text{ kg}$ y $g = 10\\text{ m/s}^2$: $E = 18 \\times 10 = 180\\text{ N}$. Las demás opciones olvidan multiplicar por $g$ (18 N), dividen por $g$ (1,8 N) o aplican un factor erróneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una práctica donde $g = 10\\text{ m/s}^2$, un bloque sumergido recibe un empuje vertical de $240\\text{ N}$. La masa total del fluido desplazado por dicho bloque es",
+      "opts": [
+        "24 kg",
+        "2,4 kg",
+        "12 kg",
+        "240 kg",
+        "2400 kg"
+      ],
+      "correct": 0,
+      "explicacion": "Despejando de $E = m_f \\times g$ se obtiene $m_f = \\frac{E}{g}$. Con $E = 240\\text{ N}$ y $g = 10\\text{ m/s}^2$: $m_f = 240 \\div 10 = 24\\text{ kg}$. Confundir fuerza con masa da 240 kg, y multiplicar en vez de dividir produce 2400 kg."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera desplaza $25\\text{ kg}$ de fluido y recibe un empuje de $245\\text{ N}$. A partir de esa relación, la aceleración de la gravedad en el sitio es",
+      "opts": [
+        "9,0 m/s²",
+        "9,8 m/s²",
+        "10,0 m/s²",
+        "9,6 m/s²",
+        "10,2 m/s²"
+      ],
+      "correct": 1,
+      "explicacion": "Se despeja $g = \\frac{E}{m_f}$. Sustituyendo $E = 245\\text{ N}$ y $m_f = 25\\text{ kg}$: $g = 245 \\div 25 = 9,8\\text{ m/s}^2$. Los otros valores reflejan divisiones inexactas o aproximaciones incorrectas respecto al cociente real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el registro experimental de un ensayo se anota $\\rho_f = 850\\text{ kg/m}^3$. Esta variable informa directamente acerca de",
+      "opts": [
+        "la densidad media del sólido.",
+        "el peso específico del líquido.",
+        "la densidad del fluido utilizado.",
+        "la masa total del recipiente.",
+        "el volumen sumergido del objeto."
+      ],
+      "correct": 2,
+      "explicacion": "La notación $\\rho_f$ con unidad $\\text{kg/m}^3$ representa exclusivamente la densidad del fluido en el cual se sumerge el cuerpo. No debe confundirse con la densidad del cuerpo ($\\rho_c$), ni con el peso específico ($P_e$, en $\\text{N/m}^3$), ni con masa o volumen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tronco cilíndrico flota dejando la mitad de su volumen fuera del agua. Si en la ecuación del empuje aparece la variable $V_s$, su valor en $\\text{m}^3$ corresponde a",
+      "opts": [
+        "la parte emergida del tronco.",
+        "el volumen total del recipiente.",
+        "el volumen total del tronco.",
+        "la parte sumergida del tronco.",
+        "la suma de ambos volúmenes."
+      ],
+      "correct": 3,
+      "explicacion": "La variable $V_s$ representa únicamente el volumen sumergido del cuerpo, que coincide con el volumen del fluido desalojado. La parte que sobresale en el aire no desplaza líquido y no genera empuje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo de campo evalúa dos líquidos distintos con el mismo volumen sumergido y detecta una leve variación del empuje en lugares de distinta altitud. En la fórmula $E = \\rho_f \\times g \\times V_s$, la variable $g$ en $\\text{m/s}^2$ representa",
+      "opts": [
+        "el peso específico del fluido.",
+        "la densidad del medio gaseoso.",
+        "la masa del fluido desalojado.",
+        "la fuerza resultante hacia abajo.",
+        "la aceleración de la gravedad."
+      ],
+      "correct": 4,
+      "explicacion": "La variable $g$, medida en $\\text{m/s}^2$, corresponde a la aceleración de la gravedad local, factor encargado de convertir la masa del fluido desalojado en fuerza de peso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante lee en una tabla el dato $P_e = 10\\,000\\text{ N/m}^3$ para un líquido. Esta magnitud física indica",
+      "opts": [
+        "el peso específico del fluido.",
+        "la densidad del fluido.",
+        "el empuje total recibido.",
+        "la presión en el fondo.",
+        "la aceleración de la gravedad."
+      ],
+      "correct": 0,
+      "explicacion": "El símbolo $P_e$ con unidad $\\text{N/m}^3$ identifica al peso específico del fluido, que indica cuántos newton pesa cada metro cúbico de dicho fluido en reposo. Las demás magnitudes tienen unidades y significados diferentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al introducir una piedra en una probeta con agua, se recoge el agua rebalsada y se mide $m_f = 0,4\\text{ kg}$. Dentro de la ecuación $E = m_f \\times g$, este valor representa",
+      "opts": [
+        "la masa de la piedra.",
+        "la masa del fluido desalojado.",
+        "el peso de la piedra.",
+        "la masa total del agua.",
+        "el volumen de agua rebalsada."
+      ],
+      "correct": 1,
+      "explicacion": "La variable $m_f$, medida en kilogramos, corresponde únicamente a la masa del fluido que el cuerpo empujó fuera de su posición original al sumergirse, y no a la masa del objeto ni al total del depósito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reportar correctamente el resultado de un cálculo de empuje en el Sistema Internacional (SI), la unidad física que debe acompañar al valor numérico es el",
+      "opts": [
+        "kilogramo (kg).",
+        "metro cúbico (m³).",
+        "newton (N).",
+        "newton por metro cúbico.",
+        "kilogramo por metro cúbico."
+      ],
+      "correct": 2,
+      "explicacion": "Como el empuje es una fuerza ejercida por el fluido sobre el cuerpo, en el Sistema Internacional (SI) se expresa en newton (N). Las otras opciones son unidades de masa, volumen, peso específico o densidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque irregular flota parcialmente sumergido y un ingeniero debe ubicar el punto de aplicación del vector empuje en un plano. Dicho punto se sitúa en",
+      "opts": [
+        "la superficie superior del bloque.",
+        "el fondo del recipiente contenedor.",
+        "el centro del volumen emergido.",
+        "el centro de carena sumergido.",
+        "el punto más bajo sumergido."
+      ],
+      "correct": 3,
+      "explicacion": "El empuje se aplica en el centro de carena, que es el centroide geométrico únicamente de la porción sumergida del cuerpo. No coincide con el centro de la parte emergida ni con los bordes del recipiente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sumergen por completo dos esferas del mismo volumen en un mismo recipiente con agua: una de plomo muy pesada y otra de plástico ligero. Respecto al empuje recibido por ambas esferas, se concluye que",
+      "opts": [
+        "la de plomo recibe mayor empuje.",
+        "la de plástico recibe mayor empuje.",
+        "la más pesada duplica el empuje.",
+        "depende del color del material.",
+        "ambas reciben el mismo empuje."
+      ],
+      "correct": 4,
+      "explicacion": "El empuje no depende del peso ni del material del objeto sumergido, sino únicamente de la densidad del fluido, la gravedad y el volumen sumergido. Como ambas esferas desplazan igual volumen en el mismo fluido, reciben idéntico empuje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sostener con la mano una piedra sumergida en un río, una persona la siente notablemente más liviana que en la orilla. Esa fuerza resultante percibida dentro del agua se denomina",
+      "opts": [
+        "peso aparente.",
+        "peso real.",
+        "centro de carena.",
+        "peso específico.",
+        "fracción sumergida."
+      ],
+      "correct": 0,
+      "explicacion": "Cuando un cuerpo está sumergido en un fluido, la fuerza resultante hacia abajo que se percibe o registra recibe el nombre de peso aparente, y resulta menor por la oposición del empuje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto cuyo peso real en el aire es $320\\text{ N}$ se sumerge en un líquido donde recibe un empuje de $90\\text{ N}$. Su peso aparente dentro de dicho fluido será",
+      "opts": [
+        "410 N",
+        "230 N",
+        "290 N",
+        "180 N",
+        "90 N"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica $P_a = P - E$. Sustituyendo $P = 320\\text{ N}$ y $E = 90\\text{ N}$: $P_a = 320 - 90 = 230\\text{ N}$. Sumar ambos valores genera el distractor 410 N, y restar equivocadamente produce los demás valores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque pesa $420\\text{ N}$ en el aire, pero al sumergirlo totalmente en un depósito registra un peso aparente de $310\\text{ N}$. El empuje ejercido por el fluido es",
+      "opts": [
+        "730 N",
+        "310 N",
+        "110 N",
+        "420 N",
+        "120 N"
+      ],
+      "correct": 2,
+      "explicacion": "A partir de $P_a = P - E$ se despeja $E = P - P_a$. Sustituyendo $P = 420\\text{ N}$ y $P_a = 310\\text{ N}$: $E = 420 - 310 = 110\\text{ N}$. Sumar da 730 N y confundir el empuje con alguna lectura origina 310 N o 420 N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Mientras una esfera metálica está sumergida en agua, su peso aparente es $260\\text{ N}$ y el fluido le ejerce un empuje de $85\\text{ N}$. El peso real de la esfera en el aire es",
+      "opts": [
+        "175 N",
+        "260 N",
+        "355 N",
+        "345 N",
+        "195 N"
+      ],
+      "correct": 3,
+      "explicacion": "De $P_a = P - E$ se despeja $P = P_a + E$. Sustituyendo $P_a = 260\\text{ N}$ y $E = 85\\text{ N}$: $P = 260 + 85 = 345\\text{ N}$. Restar en vez de sumar lleva al distractor 175 N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una ficha de medición donde figura $P_a = P - E$, la lectura $P = 150\\text{ N}$ tomada antes de sumergir el bloque representa",
+      "opts": [
+        "el empuje máximo del fluido.",
+        "la lectura aparente en el agua.",
+        "la masa del bloque en aire.",
+        "el peso del agua desalojada.",
+        "el peso real en el aire."
+      ],
+      "correct": 4,
+      "explicacion": "La variable $P$, medida en newton (N), corresponde al peso real del cuerpo en el aire, equivalente a la fuerza gravitatoria ejercida por la Tierra sobre él antes de sumergirlo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al colgar un cuerpo de un dinamómetro dentro de un tanque con aceite, el instrumento marca $P_a = 95\\text{ N}$. Respecto a su peso real en el aire, $P_a$ representa",
+      "opts": [
+        "el peso aparente en el fluido.",
+        "el empuje ejercido por el aceite.",
+        "la fuerza gravitatoria real total.",
+        "el peso del aceite desalojado.",
+        "el valor real antes de sumergirlo."
+      ],
+      "correct": 0,
+      "explicacion": "La variable $P_a$ mide el peso aparente dentro del fluido en newton (N), y siempre resulta menor que el peso real cuando actúa un empuje ascendente distinto de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza por qué disminuye el peso aparente de un bloque al introducirlo en agua y propone tres enunciados:\nI. El empuje actúa en sentido opuesto al peso real.\nII. La fuerza resultante hacia abajo se reduce en valor igual al empuje.\nIII. La masa del bloque desaparece parcialmente en el líquido.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "El peso aparente disminuye porque el empuje actúa opuesto al peso real sobre la misma línea vertical (I), reduciendo la resultante hacia abajo en una magnitud igual al empuje (II). La masa no desaparece al sumergirse (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de hierro pesa $200\\text{ N}$ en el aire y registra $160\\text{ N}$ al estar sumergida en agua. Respecto a la fuerza gravitatoria que la Tierra ejerce sobre la esfera bajo el agua, se afirma que",
+      "opts": [
+        "disminuye exactamente en 40 N.",
+        "se reduce a cero en reposo.",
+        "permanece constante sin cambiar.",
+        "aumenta al entrar en el fluido.",
+        "se iguala con el empuje recibido."
+      ],
+      "correct": 2,
+      "explicacion": "La disminución de peso al sumergirse es solo aparente; la atracción gravitatoria que la Tierra ejerce sobre la masa de la esfera no cambia al entrar al fluido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al soltar tres bloques diferentes dentro de un tanque de agua, cada uno adopta una posición vertical distinta. Para predecir qué ocurrirá con cada bloque, basta comparar",
+      "opts": [
+        "el color con la profundidad.",
+        "la forma con la temperatura.",
+        "el tamaño con la presión.",
+        "su peso real con el empuje.",
+        "su masa con el área total."
+      ],
+      "correct": 3,
+      "explicacion": "Las condiciones de flotación se determinan comparando el peso real del cuerpo con el empuje que recibe (o de modo equivalente, comparando sus densidades)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pieza compacta se suelta dentro de una piscina llena de agua y desciende continuamente hasta posarse en el fondo. Respecto a la pieza, es correcto concluir que",
+      "opts": [
+        "su densidad iguala a la del fluido.",
+        "su peso es menor que el empuje.",
+        "desaloja solo parte de su volumen.",
+        "recibe un empuje igual a cero.",
+        "su peso supera al empuje recibido."
+      ],
+      "correct": 4,
+      "explicacion": "Un cuerpo se hunde cuando su peso real supera al empuje (su densidad es mayor que la del fluido), desplazando un volumen igual al suyo completo mientras desciende."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto queda completamente cubierto por agua y permanece en reposo a media profundidad sin subir ni bajar. De esta observación se infiere que",
+      "opts": [
+        "su peso iguala al empuje.",
+        "es más denso que el agua.",
+        "es menos denso que el agua.",
+        "su volumen desalojado es parcial.",
+        "su peso supera al empuje."
+      ],
+      "correct": 0,
+      "explicacion": "Cuando el cuerpo queda suspendido en equilibrio en el interior del fluido, su peso real iguala exactamente al empuje y su densidad coincide con la del líquido, desalojando todo su volumen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un trozo de madera sumergido por la fuerza asciende rápidamente al soltarlo y queda flotando parcialmente en la superficie del agua. Antes de equilibrarse en la superficie, ocurrió que",
+      "opts": [
+        "su peso superó al empuje.",
+        "el empuje superó a su peso.",
+        "la madera era más densa que agua.",
+        "no hubo fluido desalojado.",
+        "la gravedad actuó hacia arriba."
+      ],
+      "correct": 1,
+      "explicacion": "Cuando el empuje supera al peso real (cuerpo menos denso que el fluido), el objeto asciende hasta la superficie y se equilibra desalojando solo una parte de su volumen total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero reporta que la fracción sumergida de una boya en agua es $0,75$. Este número representa",
+      "opts": [
+        "la diferencia entre peso y empuje.",
+        "el peso específico del líquido.",
+        "la relación volumen sumergido sobre total.",
+        "el volumen emergido en metros cúbicos.",
+        "la masa desplazada por la boya."
+      ],
+      "correct": 2,
+      "explicacion": "La fracción sumergida es la razón adimensional entre el volumen sumergido ($V_s$) y el volumen total del cuerpo ($V_c$), indicando qué proporción permanece bajo la superficie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta aplicar la igualdad $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$ a varios cuerpos en un tanque y plantea estos enunciados:\nI. Un bloque que flota en reposo en la superficie.\nII. Una piedra que cae acelerando hacia el fondo.\nIII. Un cilindro empujado hacia abajo por una prensa.\nSolo es válido aplicarla en",
+      "opts": [
+        "Solo II",
+        "I y II",
+        "I y III",
+        "Solo I",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La relación $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$ es válida únicamente cuando el cuerpo flota en equilibrio en la superficie, donde el empuje iguala a su peso real (I). En II y III no hay flotación en equilibrio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cubo de madera con densidad media de $750\\text{ kg/m}^3$ flota en equilibrio sobre agua de densidad $1000\\text{ kg/m}^3$. La fracción del volumen del cubo que permanece sumergida es",
+      "opts": [
+        "0,25",
+        "0,50",
+        "0,60",
+        "0,85",
+        "0,75"
+      ],
+      "correct": 4,
+      "explicacion": "Se aplica $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$. Sustituyendo $\\rho_c = 750\\text{ kg/m}^3$ y $\\rho_f = 1000\\text{ kg/m}^3$: $\\frac{V_s}{V_c} = 750 \\div 1000 = 0,75$ (75% sumergido). El distractor 0,25 corresponde a la parte emergida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de $0,25\\text{ m}^3$ y densidad media $800\\text{ kg/m}^3$ flota tranquilamente en agua ($1000\\text{ kg/m}^3$). El volumen del bloque que queda debajo del nivel del agua es",
+      "opts": [
+        "0,20 m³",
+        "0,05 m³",
+        "0,25 m³",
+        "0,15 m³",
+        "0,31 m³"
+      ],
+      "correct": 0,
+      "explicacion": "Se despeja $V_s = \\frac{\\rho_c \\times V_c}{\\rho_f}$. Con $\\rho_c = 800\\text{ kg/m}^3$, $V_c = 0,25\\text{ m}^3$ y $\\rho_f = 1000\\text{ kg/m}^3$: $V_s = (800 \\times 0,25) \\div 1000 = 200 \\div 1000 = 0,20\\text{ m}^3$. El valor 0,05 m³ es el volumen emergido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tronco de densidad media $600\\text{ kg/m}^3$ flota en agua ($1000\\text{ kg/m}^3$) manteniendo sumergidos $0,18\\text{ m}^3$. El volumen total del tronco es",
+      "opts": [
+        "0,18 m³",
+        "0,30 m³",
+        "0,108 m³",
+        "0,24 m³",
+        "0,48 m³"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando de $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$ se obtiene $V_c = \\frac{\\rho_f \\times V_s}{\\rho_c}$. Sustituyendo: $V_c = (1000 \\times 0,18) \\div 600 = 180 \\div 600 = 0,30\\text{ m}^3$. Los distractores multiplican al revés o confunden el volumen total con el sumergido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una balsa de $0,40\\text{ m}^3$ de volumen total flota en agua ($1000\\text{ kg/m}^3$) con $0,24\\text{ m}^3$ sumergidos. La densidad media de la balsa es",
+      "opts": [
+        "400 kg/m³",
+        "500 kg/m³",
+        "600 kg/m³",
+        "750 kg/m³",
+        "800 kg/m³"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $\\rho_c = \\frac{\\rho_f \\times V_s}{V_c}$. Sustituyendo $\\rho_f = 1000\\text{ kg/m}^3$, $V_s = 0,24\\text{ m}^3$ y $V_c = 0,40\\text{ m}^3$: $\\rho_c = (1000 \\times 0,24) \\div 0,40 = 240 \\div 0,40 = 600\\text{ kg/m}^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cilindro de $0,40\\text{ m}^3$ y densidad $900\\text{ kg/m}^3$ flota en un líquido desconocido dejando $0,36\\text{ m}^3$ sumergidos. La densidad de dicho líquido es",
+      "opts": [
+        "810 kg/m³",
+        "900 kg/m³",
+        "950 kg/m³",
+        "1000 kg/m³",
+        "1100 kg/m³"
+      ],
+      "correct": 3,
+      "explicacion": "Se despeja $\\rho_f = \\frac{\\rho_c \\times V_c}{V_s}$. Sustituyendo $\\rho_c = 900\\text{ kg/m}^3$, $V_c = 0,40\\text{ m}^3$ y $V_s = 0,36\\text{ m}^3$: $\\rho_f = (900 \\times 0,40) \\div 0,36 = 360 \\div 0,36 = 1000\\text{ kg/m}^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una boya que flota parcialmente en un lago, en la relación $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$ la variable $V_c$ medida en $\\text{m}^3$ abarca",
+      "opts": [
+        "únicamente el espacio bajo agua.",
+        "únicamente la parte fuera de agua.",
+        "la capacidad máxima del lago.",
+        "el fluido desplazado fuera del bote.",
+        "tanto la parte sumergida como emergida."
+      ],
+      "correct": 4,
+      "explicacion": "La variable $V_c$ representa el volumen total del cuerpo en $\\text{m}^3$, lo cual suma tanto la porción sumergida dentro del fluido como la porción que sobresale."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación de fracción sumergida $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$, la magnitud $\\rho_c$ en $\\text{kg/m}^3$ corresponde a",
+      "opts": [
+        "la densidad media del cuerpo.",
+        "la densidad propia del fluido.",
+        "el peso específico del cuerpo.",
+        "la masa del líquido desplazado.",
+        "el empuje por unidad de área."
+      ],
+      "correct": 0,
+      "explicacion": "La variable $\\rho_c$ representa la densidad media del cuerpo en $\\text{kg/m}^3$, tomada en promedio sobre todo el objeto para poder compararla con la densidad del fluido ($\\rho_f$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Diversos dispositivos tecnológicos y organismos aprovechan el principio de Arquímedes para operar en fluidos. Estos sistemas logran desplazarse verticalmente o medir propiedades porque",
+      "opts": [
+        "eliminan la gravedad dentro del medio.",
+        "ajustan su peso o densidad media.",
+        "anulan la presión hidrostática del fluido.",
+        "aumentan el empuje cambiando de material.",
+        "operan únicamente en líquidos en movimiento."
+      ],
+      "correct": 1,
+      "explicacion": "Según la teoría de aplicaciones, estos sistemas aprovechan o regulan el empuje ajustando su peso o su densidad media respecto al fluido circundante para ascender, descender o equilibrarse."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un submarino necesita descender a mayor profundidad y luego regresar a la superficie. Para ejecutar ambas maniobras, los tanques de lastre permiten",
+      "opts": [
+        "cambiar el volumen exterior del casco.",
+        "calentar el agua marina que rodea.",
+        "ingresar agua al bajar, expulsarla al subir.",
+        "expulsar agua al bajar, ingresarla al subir.",
+        "anular el empuje durante el descenso."
+      ],
+      "correct": 2,
+      "explicacion": "El submarino varía su peso admitiendo agua en los tanques de lastre para aumentarlo y descender, y expulsándola para reducirlo y permitir que el empuje lo eleve nuevamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un globo aerostático despega al amanecer después de encender su quemador durante varios minutos. El ascenso se produce porque calentar el aire interior logra",
+      "opts": [
+        "aumentar la densidad del aire interior.",
+        "disminuir la aceleración gravitatoria local.",
+        "eliminar el peso del aire exterior.",
+        "reducir su densidad respecto al exterior.",
+        "generar fuerzas horizontales hacia arriba."
+      ],
+      "correct": 3,
+      "explicacion": "Al calentarse el aire dentro del globo disminuye su densidad respecto al aire exterior, haciendo que el empuje ascendente ejercido por la atmósfera logre elevar al globo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un globo lleno de helio se eleva inmediatamente en el aire sin necesidad de ningún quemador. Este comportamiento ocurre porque",
+      "opts": [
+        "el helio carece totalmente de peso.",
+        "el helio es más denso que aire.",
+        "el aire caliente rodea al globo.",
+        "el empuje no actúa sobre gases.",
+        "el helio es menos denso que aire."
+      ],
+      "correct": 4,
+      "explicacion": "A diferencia del globo aerostático, el helio ya posee de forma natural una densidad menor que el aire circundante, lo que permite que el empuje supere al peso del globo y lo eleve."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorista coloca un mismo densímetro en dos frascos con líquidos distintos y observa que en el frasco A se hunde menos que en el frasco B. A partir de esta evidencia, se concluye que",
+      "opts": [
+        "el líquido A es más denso.",
+        "el líquido B es más denso.",
+        "ambos líquidos tienen igual densidad.",
+        "el densímetro cambió su peso real.",
+        "el frasco A carece de empuje."
+      ],
+      "correct": 0,
+      "explicacion": "El densímetro mide la densidad de un líquido según su nivel de inmersión: en líquidos más densos requiere menos volumen sumergido para equilibrarse, por lo que se hunde menos en el líquido A."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un pez se mantiene nadando tranquilamente a profundidad constante en una pecera sin subir a la superficie ni caer al fondo. Sobre su situación física se cumplen los enunciados:\nI. El empuje que recibe compensa su peso.\nII. Permanece en una situación de equilibrio vertical.\nIII. No experimenta fuerza gravitatoria dentro del agua.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Los peces controlan su posición dentro del agua sin flotar ni hundirse manteniendo un equilibrio vertical en el que el empuje compensa exactamente su peso (I y II). La gravedad terrestre sigue actuando (III falso)."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de $300\\text{ N}$ de peso real en el aire se sumerge por completo ocupando $0,02\\text{ m}^3$ en agua ($\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). La lectura de su peso aparente dentro del agua es",
+      "opts": [
+        "100 N",
+        "200 N",
+        "300 N",
+        "500 N",
+        "150 N"
+      ],
+      "correct": 0,
+      "explicacion": "1. Calculamos el empuje con $E = \\rho_f \\times g \\times V_s$: $E = 1000 \\times 10 \\times 0,02 = 200\\text{ N}$.\n2. Hallamos el peso aparente con $P_a = P - E$: $P_a = 300 - 200 = 100\\text{ N}$.\n3. Interpretación: el empuje ascendente reduce en 200 N la fuerza resultante hacia abajo."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un cuerpo compacto de densidad $1200\\text{ kg/m}^3$ se suelta totalmente dentro de un tanque con agua en reposo ($1000\\text{ kg/m}^3$). Evalúe las proposiciones sobre su comportamiento.",
+      "proposiciones": [
+        {
+          "texto": "Su peso real supera al empuje recibido.",
+          "correct": true
+        },
+        {
+          "texto": "Las fuerzas horizontales laterales se anulan entre sí.",
+          "correct": true
+        },
+        {
+          "texto": "Solo desaloja una fracción parcial de su volumen.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Al ser más denso que el agua, el cuerpo se hunde porque su peso supera al empuje (verdadero).\n2. En reposo, a cada profundidad las presiones horizontales opuestas tienen igual valor y se anulan (verdadero).\n3. Como queda totalmente sumergido, desaloja un volumen igual al suyo completo, no parcial (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un mismo ___1___ sumergido en aceite y en agua salada se hundirá menos en el líquido de ___2___ densidad.",
+      "opts": [
+        [
+          "densímetro",
+          "mayor"
+        ],
+        [
+          "densímetro",
+          "menor"
+        ],
+        [
+          "submarino",
+          "menor"
+        ],
+        [
+          "globo",
+          "mayor"
+        ],
+        [
+          "prisma",
+          "igual"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El instrumento diseñado para medir la densidad de un líquido según su inmersión es el densímetro.\n2. Por la relación $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$, a mayor densidad del fluido corresponde menor volumen sumergido, por lo que se hunde menos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un bloque desplaza $0,03\\text{ m}^3$ de un líquido de densidad $1200\\text{ kg/m}^3$ donde $g = 10\\text{ m/s}^2$. Relacione cada magnitud calculada con su valor correcto.",
+      "columnaA": [
+        "1. Empuje hidrostático",
+        "2. Masa de fluido desalojado",
+        "3. Peso específico del fluido"
+      ],
+      "columnaB": [
+        "a) 12 000 N/m³",
+        "b) 360 N",
+        "c) 36 kg"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Empuje: $E = 1200 \\times 10 \\times 0,03 = 360\\text{ N}$ (1b).\n2. Masa desalojada: $m_f = \\frac{E}{g} = 360 \\div 10 = 36\\text{ kg}$ (2c).\n3. Peso específico: $P_e = \\frac{E}{V_s} = 360 \\div 0,03 = 12\\,000\\text{ N/m}^3$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera pesa $500\\text{ N}$ en el aire y $380\\text{ N}$ al sumergirla totalmente en agua ($\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). El volumen de la esfera es",
+      "opts": [
+        "0,038 m³",
+        "0,050 m³",
+        "0,012 m³",
+        "0,12 m³",
+        "0,024 m³"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despejamos el empuje: $E = P - P_a = 500 - 380 = 120\\text{ N}$.\n2. Despejamos el volumen sumergido: $V_s = \\frac{E}{\\rho_f \\times g} = \\frac{120}{1000 \\times 10} = 0,012\\text{ m}^3$.\n3. Como está totalmente sumergida, su volumen total coincide con $V_s$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de $0,5\\text{ m}^3$ y densidad media $800\\text{ kg/m}^3$ flota en equilibrio sobre agua ($\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). El empuje que sostiene al bloque es",
+      "opts": [
+        "5000 N",
+        "800 N",
+        "2000 N",
+        "4000 N",
+        "3200 N"
+      ],
+      "correct": 3,
+      "explicacion": "1. Hallamos el volumen sumergido: $V_s = \\frac{\\rho_c \\times V_c}{\\rho_f} = \\frac{800 \\times 0,5}{1000} = 0,4\\text{ m}^3$.\n2. Calculamos el empuje con $E = \\rho_f \\times g \\times V_s$: $E = 1000 \\times 10 \\times 0,4 = 4000\\text{ N}$.\n3. Verificación: el empuje compensa el peso real del bloque flotante."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un festival despegan simultáneamente un globo aerostático con quemador encendido y un globo lleno de helio en aire en reposo. Evalúe las afirmaciones.",
+      "proposiciones": [
+        {
+          "texto": "El empuje atmosférico actúa en ambos casos.",
+          "correct": true
+        },
+        {
+          "texto": "El globo aerostático calienta aire para reducir densidad.",
+          "correct": true
+        },
+        {
+          "texto": "El globo de helio requiere calor para ascender.",
+          "correct": false
+        },
+        {
+          "texto": "El empuje supera al peso durante el ascenso.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El principio aplica tanto a líquidos como a gases en reposo (verdadero).\n2. Calentar el aire interior disminuye su densidad respecto al aire exterior (verdadero).\n3. El helio ya es menos denso que el aire sin calentamiento (falso).\n4. Para ascender, la fuerza de empuje debe superar al peso (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El empuje es una magnitud vectorial aplicada en el ___1___, cuyo sentido se opone al peso y produce una lectura de ___2___ menor al peso real.",
+      "opts": [
+        [
+          "centro de carena",
+          "peso específico"
+        ],
+        [
+          "fondo del tanque",
+          "peso aparente"
+        ],
+        [
+          "centro emergido",
+          "densidad media"
+        ],
+        [
+          "volumen total",
+          "empuje neto"
+        ],
+        [
+          "centro de carena",
+          "peso aparente"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. El punto de aplicación del vector empuje es el centro de carena (centroide del volumen sumergido).\n2. Por oponerse al peso real, la resultante percibida dentro del fluido se denomina peso aparente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cilindro de $0,04\\text{ m}^3$ y peso real $600\\text{ N}$ se sumerge completamente en agua ($\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). Evalúe los enunciados:\nI. El empuje ejercido por el agua vale $400\\text{ N}$.\nII. El peso aparente dentro del agua es $200\\text{ N}$.\nIII. Si se suelta libremente, el cilindro flota en equilibrio.\nSon correctos",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Empuje: $E = 1000 \\times 10 \\times 0,04 = 400\\text{ N}$ (I correcto).\n2. Peso aparente: $P_a = 600 - 400 = 200\\text{ N}$ (II correcto).\n3. Como el peso ($600\\text{ N}$) supera al empuje ($400\\text{ N}$), el cilindro se hunde y no flota (III falso)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En una práctica se analizan tres sistemas sumergidos en fluidos en reposo. Relacione cada sistema con el mecanismo físico que emplea.",
+      "columnaA": [
+        "1. Submarino descendiendo",
+        "2. Pez a profundidad constante",
+        "3. Globo aerostático elevándose"
+      ],
+      "columnaB": [
+        "a) Empuje compensa exactamente al peso",
+        "b) Calienta aire reduciendo su densidad",
+        "c) Ingresa agua aumentando su peso"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. El submarino deja entrar agua en los tanques de lastre para aumentar su peso y bajar (1c).\n2. El pez mantiene equilibrio vertical compensando su peso con el empuje (2a).\n3. El globo aerostático calienta su aire interior para hacerlo menos denso que el aire exterior (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de $500\\text{ N}$ de peso real y $0,05\\text{ m}^3$ se sumerge completamente en un líquido de densidad $800\\text{ kg/m}^3$ ($g = 10\\text{ m/s}^2$). Su peso aparente en dicho líquido es",
+      "opts": [
+        "400 N",
+        "300 N",
+        "100 N",
+        "200 N",
+        "0 N"
+      ],
+      "correct": 2,
+      "explicacion": "1. Calculamos el empuje: $E = \\rho_f \\times g \\times V_s = 800 \\times 10 \\times 0,05 = 400\\text{ N}$.\n2. Calculamos el peso aparente: $P_a = P - E = 500 - 400 = 100\\text{ N}$.\n3. Como $P_a > 0$, el bloque aún experimenta fuerza neta hacia abajo y tiende a hundirse."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos esferas del mismo volumen se sumergen totalmente en un mismo líquido: la esfera X pesa el doble que la esfera Y. Evalúe las proposiciones.",
+      "proposiciones": [
+        {
+          "texto": "Ambas esferas reciben exactamente igual empuje.",
+          "correct": true
+        },
+        {
+          "texto": "La gravedad terrestre sobre Y disminuye al sumergirse.",
+          "correct": false
+        },
+        {
+          "texto": "El peso aparente de X supera al de Y.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El empuje no depende del peso ni del material, solo de $\\rho_f$, $g$ y $V_s$ (verdadero).\n2. La fuerza gravitatoria terrestre real no cambia al entrar al fluido (falso).\n3. Como $P_a = P - E$, al tener igual empuje y mayor peso real, X tiene mayor peso aparente (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una balsa de $0,5\\text{ m}^3$ y densidad media $900\\text{ kg/m}^3$ flota en equilibrio sobre agua ($\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). La masa de agua desalojada por la balsa es",
+      "opts": [
+        "45 kg",
+        "500 kg",
+        "900 kg",
+        "450 kg",
+        "4500 kg"
+      ],
+      "correct": 3,
+      "explicacion": "1. Volumen sumergido: $V_s = \\frac{\\rho_c \\times V_c}{\\rho_f} = \\frac{900 \\times 0,5}{1000} = 0,45\\text{ m}^3$.\n2. Empuje recibido: $E = 1000 \\times 10 \\times 0,45 = 4500\\text{ N}$.\n3. Masa de agua desalojada: $m_f = \\frac{E}{g} = 4500 \\div 10 = 450\\text{ kg}$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La diferencia de ___1___ entre la base inferior y superior genera el empuje ascendente; si este iguala al peso real, el cuerpo permanece en ___2___.",
+      "opts": [
+        [
+          "masa",
+          "movimiento"
+        ],
+        [
+          "volumen",
+          "descenso"
+        ],
+        [
+          "densidad",
+          "superficie"
+        ],
+        [
+          "temperatura",
+          "ascenso"
+        ],
+        [
+          "presión hidrostática",
+          "equilibrio"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Como la presión hidrostática aumenta con la profundidad, la cara inferior soporta mayor presión y origina el empuje.\n2. Cuando la magnitud del empuje iguala exactamente al peso real, el cuerpo queda en equilibrio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de densidad $600\\text{ kg/m}^3$ flota en equilibrio sobre agua ($1000\\text{ kg/m}^3$). Respecto a este estado, evalúe:\nI. El 60% de su volumen permanece sumergido.\nII. Su centro de carena coincide con el centroide de la parte emergida.\nIII. La relación $\\frac{V_s}{V_c} = \\frac{\\rho_c}{\\rho_f}$ es válida aquí.\nSon correctos",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Fracción sumergida: $600 \\div 1000 = 0,6$ o 60% (I correcto).\n2. El centro de carena corresponde al volumen sumergido, no al emergido (II falso).\n3. Como flota en equilibrio en la superficie, la fórmula de fracción sumergida aplica (III correcto)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto de $0,02\\text{ m}^3$ está totalmente sumergido primero en agua ($1000\\text{ kg/m}^3$) y luego en un líquido de $1200\\text{ kg/m}^3$ ($g = 10\\text{ m/s}^2$). Al pasar al segundo líquido, su peso aparente",
+      "opts": [
+        "aumenta en 40 N.",
+        "disminuye en 40 N.",
+        "disminuye en 200 N.",
+        "aumenta en 240 N.",
+        "permanece sin cambio."
+      ],
+      "correct": 1,
+      "explicacion": "1. Empuje en agua: $E_1 = 1000 \\times 10 \\times 0,02 = 200\\text{ N}$.\n2. Empuje en el segundo líquido: $E_2 = 1200 \\times 10 \\times 0,02 = 240\\text{ N}$.\n3. El empuje aumenta en $240 - 200 = 40\\text{ N}$; como $P_a = P - E$, el peso aparente disminuye en 40 N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una piedra registra $250\\text{ N}$ en el aire y $150\\text{ N}$ sumergida en agua ($\\rho_f = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). Evalúe los enunciados:\nI. El empuje del agua vale $100\\text{ N}$.\nII. El volumen de la piedra es $0,01\\text{ m}^3$.\nIII. La masa de agua desalojada es $25\\text{ kg}$.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Empuje: $E = 250 - 150 = 100\\text{ N}$ (I correcto).\n2. Volumen: $V_s = \\frac{100}{1000 \\times 10} = 0,01\\text{ m}^3$ (II correcto).\n3. Masa desalojada: $m_f = \\frac{100}{10} = 10\\text{ kg}$, no 25 kg (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cilindro de $0,30\\text{ m}^3$ y densidad media $600\\text{ kg/m}^3$ flota en equilibrio en agua ($1000\\text{ kg/m}^3$). El volumen que sobresale fuera del agua es",
+      "opts": [
+        "0,18 m³",
+        "0,06 m³",
+        "0,15 m³",
+        "0,12 m³",
+        "0,20 m³"
+      ],
+      "correct": 3,
+      "explicacion": "1. Volumen sumergido: $V_s = \\frac{600 \\times 0,30}{1000} = 0,18\\text{ m}^3$.\n2. Volumen emergido (total menos sumergido): $0,30 - 0,18 = 0,12\\text{ m}^3$.\n3. El valor 0,18 m³ corresponde a la porción bajo agua, no a la que sobresale."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Tres bloques A, B y C se colocan en agua en reposo y adoptan distintos estados finales. Relacione cada observación con su consecuencia física.",
+      "columnaA": [
+        "1. Densidad mayor que el agua",
+        "2. Densidad igual al agua",
+        "3. Densidad menor que el agua"
+      ],
+      "columnaB": [
+        "a) Flota desalojando volumen parcial",
+        "b) Se hunde desalojando volumen total",
+        "c) Suspendido con empuje igual a peso"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Cuerpo más denso que el agua: se hunde y desaloja todo su volumen (1b).\n2. Igual densidad: queda suspendido en equilibrio interior con empuje igual al peso (2c).\n3. Menor densidad: flota en superficie desalojando solo parte de su volumen (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tanque contiene un líquido de peso específico $10\\,000\\text{ N/m}^3$ en una zona con $g = 10\\text{ m/s}^2$, y se sumerge totalmente un cuerpo de $0,03\\text{ m}^3$. Evalúe:\nI. El empuje ejercido es $300\\text{ N}$.\nII. La masa del fluido desalojado es $30\\text{ kg}$.\nIII. Si el cuerpo pesa $250\\text{ N}$, tiende a hundirse.\nSon correctos",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Empuje: $E = P_e \\times V_s = 10\\,000 \\times 0,03 = 300\\text{ N}$ (I correcto).\n2. Masa desalojada: $m_f = \\frac{E}{g} = 300 \\div 10 = 30\\text{ kg}$ (II correcto).\n3. Como el empuje ($300\\text{ N}$) supera al peso ($250\\text{ N}$), el cuerpo tiende a ascender y flotar, no a hundirse (III falso)."
+    }
+  ]
+}

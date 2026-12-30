@@ -2696,8 +2696,8 @@ ${bloques.join("\n\n\n")}`;
 
   const hora = new Date().getHours();
   const saludo =
-    hora < 12 ? "Buenos días" : hora < 19 ? "Buenas tardes" : "Buenas noches";
-  const momento = hora < 12 ? "manana" : hora < 19 ? "tarde" : "noche";
+    hora >= 5 && hora < 12 ? "Buenos días" : hora >= 12 && hora < 19 ? "Buenas tardes" : "Buenas noches";
+  const momento = hora >= 5 && hora < 12 ? "manana" : hora >= 12 && hora < 19 ? "tarde" : "noche";
   let nombreInicio = "";
   try {
     const n = JSON.parse(localStorage.getItem("miEstudio_nombreUsuario"));
@@ -3242,7 +3242,11 @@ ${bloques.join("\n\n\n")}`;
                   preserveAspectRatio="xMaxYMax slice"
                   aria-hidden="true"
                 >
-                  <circle className="escena__astro" cx="980" cy="150" r="62" />
+                  {momento === "noche" ? (
+                    <path className="escena__astro" d="M1000 91 A62 62 0 1 0 1039 170 A50 50 0 0 1 1000 91 Z" transform="translate(0 -40)" />
+                  ) : (
+                    <circle className="escena__astro" cx="980" cy="150" r="62" />
+                  )}
                   <path
                     fill="#2f6f8f"
                     opacity="0.55"
@@ -3567,6 +3571,10 @@ ${bloques.join("\n\n\n")}`;
                               onPedirExamen={
                                 pedirExamenChatGpt
                               }
+                              consulta={{
+                                curso: topicData?.curso || "",
+                                tema: topicData?.tema || ""
+                              }}
                               placeholder="Escribe lo que buscas..."
                               flatPuntos={
                                 puntosTeoria

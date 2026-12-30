@@ -1,0 +1,1645 @@
+{
+  "curso": "Física",
+  "tema": "Vectores, Sistema de referencia y Vector de posición y desplazamiento",
+  "glosario": {
+    "Vector": "Segmento de recta orientado con módulo, dirección y sentido.",
+    "Módulo": "Tamaño o longitud positiva de un vector.",
+    "Dirección": "Recta que contiene al vector o su ángulo.",
+    "Sentido": "Lado hacia el cual apunta la flecha.",
+    "Resultante": "Vector único que reemplaza a varios vectores.",
+    "Vector unitario": "Vector de módulo uno que indica dirección.",
+    "Ortogonal": "Perpendicular, que forma un ángulo de noventa grados.",
+    "Sistema de referencia": "Coordenadas desde donde se observa un movimiento.",
+    "Posición": "Vector desde el origen hasta el cuerpo.",
+    "Desplazamiento": "Vector que une posición inicial y final.",
+    "Trayectoria": "Camino completo seguido por un cuerpo móvil.",
+    "Sistema inercial": "Sistema fijo o con movimiento relativo uniforme."
+  },
+  "theory": [
+    {
+      "titulo": "Vectores",
+      "puntos": [
+        {
+          "texto": "Un «vector» es un segmento de recta orientado.",
+          "explicacion": "Esta representación geométrica permite visualizar en el espacio no solo cuánto vale una cantidad, sino también cómo se orienta respecto a una línea y hacia qué lado actúa."
+        },
+        {
+          "texto": "Los vectores representan «magnitudes vectoriales» como fuerza, velocidad y desplazamiento.",
+          "explicacion": "A diferencia de una cantidad escalar que queda definida solo con un número, estas magnitudes físicas necesitan además dirección y sentido para describir completamente el fenómeno."
+        },
+        {
+          "texto": "El «módulo» indica el tamaño o longitud del vector.",
+          "explicacion": "Expresa la intensidad de la magnitud representada y siempre toma un valor positivo o cero porque mide una longitud geométrica que nunca puede ser negativa."
+        },
+        {
+          "texto": "La «dirección» corresponde a la recta que contiene al vector.",
+          "explicacion": "También se identifica mediante el ángulo que forma el vector con el semieje positivo, lo que fija la inclinación exacta de su línea de acción."
+        },
+        {
+          "texto": "El «sentido» muestra el lado hacia donde actúa el vector.",
+          "explicacion": "Se señala gráficamente con la cabeza de la flecha y distingue dos orientaciones opuestas que comparten exactamente la misma recta o línea de acción."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de vectores",
+      "puntos": [
+        {
+          "texto": "Los vectores se clasifican según su geometría y aplicación.",
+          "explicacion": "Esta clasificación ordena las relaciones entre distintos vectores según compartan o diferencien su módulo, dirección, sentido o el punto donde comienzan."
+        },
+        {
+          "texto": "Los «vectores equipolentes» tienen igual módulo, dirección y sentido.",
+          "explicacion": "Aunque estén ubicados en lugares distintos del plano o espacio, sus tres elementos coinciden plenamente y por ello describen la misma magnitud orientada."
+        },
+        {
+          "texto": "Un «vector libre» cambia su origen sin alterar su significado.",
+          "explicacion": "Se puede trasladar paralelamente a cualquier punto porque el efecto físico que representa depende únicamente de su módulo, dirección y sentido."
+        },
+        {
+          "texto": "Un «vector fijo» conserva igual módulo, dirección, sentido y origen.",
+          "explicacion": "En este caso el punto donde inicia es determinante, de modo que desplazarlo a otro lugar cambiaría la situación que representa."
+        },
+        {
+          "texto": "Los «vectores opuestos» comparten módulo y dirección con distinto sentido.",
+          "explicacion": "Apuntan en sentidos contrarios sobre la misma línea de acción; por esa razón, al sumarlos sus efectos se anulan mutuamente."
+        },
+        {
+          "texto": "Los «vectores concurrentes» comparten el mismo origen o aplicación.",
+          "explicacion": "Sus líneas de acción parten o coinciden en un punto común, lo cual permite combinarlos directamente para hallar su efecto total en ese lugar."
+        },
+        {
+          "texto": "Los «vectores ortogonales» son perpendiculares y su producto escalar anula.",
+          "explicacion": "Como forman un ángulo de 90° entre sí, el coseno de ese ángulo vale cero y por eso su producto escalar resulta exactamente cero."
+        },
+        {
+          "texto": "Un «vector unitario» tiene módulo uno e indica dirección.",
+          "explicacion": "Se obtiene dividiendo un vector entre su propio módulo, pues así conserva su dirección y sentido mientras su tamaño queda reducido exactamente a la unidad."
+        },
+        {
+          "texto": "El vector unitario se calcula con $\\vec{u} = \\frac{\\vec{A}}{|\\vec{A}|}$.",
+          "explicacion": "Supón un vector de módulo $|\\vec{A}| = 5\\text{ m}$ con componente en un eje $\\vec{A} = 5\\hat{i}\\text{ m}$. Sustituimos en la fórmula: $\\vec{u} = \\frac{5\\hat{i}\\text{ m}}{5\\text{ m}}$. Al dividir, el número 5 y la unidad metro se cancelan, dando $\\vec{u} = \\hat{i}$, un vector sin unidades de módulo 1."
+        },
+        {
+          "texto": "Despeje del vector: $\\vec{A} = |\\vec{A}|\\vec{u}$.",
+          "explicacion": "Partimos de $\\vec{u} = \\frac{\\vec{A}}{|\\vec{A}|}$. Necesitamos hallar $\\vec{A}$ con $|\\vec{A}| = 8\\text{ m}$ y $\\vec{u} = \\hat{j}$. Multiplicamos ambos lados por $|\\vec{A}|$ para eliminar el divisor: $|\\vec{A}|\\vec{u} = \\vec{A}$. Sustituimos: $\\vec{A} = (8\\text{ m})\\hat{j} = 8\\hat{j}\\text{ m}$, lo que reconstruye el vector completo."
+        }
+      ]
+    },
+    {
+      "titulo": "Suma de vectores",
+      "puntos": [
+        {
+          "texto": "La suma reemplaza varios vectores por un «vector resultante».",
+          "explicacion": "Ese único vector produce el mismo efecto conjunto que todos los vectores originales actuando simultáneamente, simplificando el análisis del sistema."
+        },
+        {
+          "texto": "El «método del paralelogramo» usa la diagonal desde origen común.",
+          "explicacion": "Se unen los dos vectores por su origen y se trazan líneas paralelas para formar un paralelogramo; la diagonal trazada desde ese origen representa la resultante."
+        },
+        {
+          "texto": "La «ley de cosenos» calcula $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$.",
+          "explicacion": "Sea $A = 3\\text{ N}$, $B = 4\\text{ N}$ y $\\theta = 60^\\circ$ (donde $\\cos 60^\\circ = 0{,}5$). Sustituimos: $R = \\sqrt{3^2 + 4^2 + 2(3)(4)(0{,}5)}$. Calculamos cada término: $R = \\sqrt{9 + 16 + 12} = \\sqrt{37} \\approx 6{,}08\\text{ N}$, que es el módulo del vector resultante."
+        },
+        {
+          "texto": "Despeje del coseno: $\\cos\\theta = \\frac{R^2 - A^2 - B^2}{2AB}$.",
+          "explicacion": "Partimos de $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$. Queremos hallar $\\cos\\theta$ con $A = 3\\text{ N}$, $B = 4\\text{ N}$ y $R = \\sqrt{37}\\text{ N}$. Elevamos ambos lados al cuadrado: $R^2 = A^2 + B^2 + 2AB\\cos\\theta$. Restamos $A^2 + B^2$ a ambos lados: $R^2 - A^2 - B^2 = 2AB\\cos\\theta$. Dividimos ambos lados entre $2AB$: $\\cos\\theta = \\frac{R^2 - A^2 - B^2}{2AB}$. Sustituimos: $\\cos\\theta = \\frac{37 - 9 - 16}{2(3)(4)} = \\frac{12}{24} = 0{,}5$, lo que corresponde a $\\theta = 60^\\circ$."
+        },
+        {
+          "texto": "La «resultante máxima» ocurre a $0^\\circ$ con $R = A + B$.",
+          "explicacion": "Cuando los vectores forman $0^\\circ$, tienen igual dirección y sentido, por lo que sus efectos se suman directamente. Con $A = 5\\text{ m}$ y $B = 3\\text{ m}$, sustituimos: $R = 5 + 3 = 8\\text{ m}$, el mayor módulo posible."
+        },
+        {
+          "texto": "Despeje en resultante máxima: $A = R - B$.",
+          "explicacion": "Partimos de $R = A + B$ para hallar $A$ cuando $R = 12\\text{ m}$ y $B = 7\\text{ m}$. Restamos $B$ en ambos lados para aislar $A$: $R - B = A$. Sustituimos: $A = 12 - 7 = 5\\text{ m}$, valor necesario del primer vector."
+        },
+        {
+          "texto": "La «resultante mínima» ocurre a $180^\\circ$ con $R = A - B$.",
+          "explicacion": "Cuando forman $180^\\circ$, los vectores apuntan en sentidos opuestos y se contrarrestan. Con $A = 9\\text{ m}$ y $B = 4\\text{ m}$, sustituimos: $R = 9 - 4 = 5\\text{ m}$, el menor módulo posible."
+        },
+        {
+          "texto": "Despeje en resultante mínima: $A = R + B$.",
+          "explicacion": "Partimos de $R = A - B$ para hallar $A$ con $R = 6\\text{ m}$ y $B = 4\\text{ m}$. Sumamos $B$ en ambos lados para aislar $A$: $R + B = A$. Sustituimos: $A = 6 + 4 = 10\\text{ m}$."
+        },
+        {
+          "texto": "Vectores perpendiculares forman $90^\\circ$ y cumplen $R = \\sqrt{A^2 + B^2}$.",
+          "explicacion": "Como $\\cos 90^\\circ = 0$, el término cruzado de la ley de cosenos se anula. Con $A = 6\\text{ m}$ y $B = 8\\text{ m}$, sustituimos: $R = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\\text{ m}$."
+        },
+        {
+          "texto": "Despeje perpendicular: $A = \\sqrt{R^2 - B^2}$.",
+          "explicacion": "Partimos de $R = \\sqrt{A^2 + B^2}$ para hallar $A$ con $R = 10\\text{ m}$ y $B = 6\\text{ m}$. Elevamos ambos lados al cuadrado: $R^2 = A^2 + B^2$. Restamos $B^2$: $R^2 - B^2 = A^2$. Extraemos raíz cuadrada positiva (el módulo nunca es negativo): $A = \\sqrt{R^2 - B^2}$. Sustituimos: $A = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8\\text{ m}$."
+        },
+        {
+          "texto": "Dos vectores de igual módulo a $60^\\circ$ dan $R = a\\sqrt{3}$.",
+          "explicacion": "Al reemplazar $A = B = a$ y $\\cos 60^\\circ = 0{,}5$ en la ley de cosenos se obtiene $a\\sqrt{3}$. Con $a = 5\\text{ m}$, sustituimos: $R = 5\\sqrt{3} \\approx 8{,}66\\text{ m}$."
+        },
+        {
+          "texto": "Dos vectores de igual módulo a $120^\\circ$ dan $R = a$.",
+          "explicacion": "Al reemplazar $A = B = a$ y $\\cos 120^\\circ = -0{,}5$ en la ley de cosenos se obtiene $a$. Con $a = 7\\text{ m}$, la resultante vale $R = 7\\text{ m}$, igual a cada vector."
+        },
+        {
+          "texto": "El «método del polígono» une vectores consecutivos de inicio a final.",
+          "explicacion": "Se coloca el origen de cada vector en la punta del anterior; el vector resultante se traza uniendo directamente el inicio del primero con el extremo del último."
+        }
+      ]
+    },
+    {
+      "titulo": "Descomposición rectangular",
+      "puntos": [
+        {
+          "texto": "Un vector se expresa en dos componentes perpendiculares sobre ejes cartesianos.",
+          "explicacion": "Dividir el vector a lo largo de los ejes horizontal y vertical permite sumar cada eje por separado antes de recomponer la resultante total."
+        },
+        {
+          "texto": "La «componente horizontal» se calcula con $A_x = A\\cos\\theta$.",
+          "explicacion": "Representa la proyección sobre el eje horizontal usando el coseno del ángulo $\\theta$. Con $A = 10\\text{ m}$ y $\\theta = 60^\\circ$ ($\\cos 60^\\circ = 0{,}5$), sustituimos: $A_x = 10 \\times 0{,}5 = 5\\text{ m}$."
+        },
+        {
+          "texto": "Despeje horizontal del módulo: $A = \\frac{A_x}{\\cos\\theta}$.",
+          "explicacion": "Partimos de $A_x = A\\cos\\theta$ para hallar $A$ con $A_x = 5\\text{ m}$ y $\\theta = 60^\\circ$ ($\\cos 60^\\circ = 0{,}5$). Dividimos ambos lados entre $\\cos\\theta$ (siendo distinto de cero): $A = \\frac{A_x}{\\cos\\theta}$. Sustituimos: $A = \\frac{5}{0{,}5} = 10\\text{ m}$."
+        },
+        {
+          "texto": "La «componente vertical» se calcula con $A_y = A\\operatorname{sen}\\theta$.",
+          "explicacion": "Representa la proyección sobre el eje vertical usando el seno del ángulo $\\theta$. Con $A = 10\\text{ m}$ y $\\theta = 30^\\circ$ ($\\operatorname{sen} 30^\\circ = 0{,}5$), sustituimos: $A_y = 10 \\times 0{,}5 = 5\\text{ m}$."
+        },
+        {
+          "texto": "Despeje vertical del módulo: $A = \\frac{A_y}{\\operatorname{sen}\\theta}$.",
+          "explicacion": "Partimos de $A_y = A\\operatorname{sen}\\theta$ para hallar $A$ con $A_y = 6\\text{ m}$ y $\\theta = 30^\\circ$ ($\\operatorname{sen} 30^\\circ = 0{,}5$). Dividimos ambos lados entre $\\operatorname{sen}\\theta$ (siendo distinto de cero): $A = \\frac{A_y}{\\operatorname{sen}\\theta}$. Sustituimos: $A = \\frac{6}{0{,}5} = 12\\text{ m}$."
+        },
+        {
+          "texto": "El módulo por componentes es $R = \\sqrt{R_x^2 + R_y^2}$.",
+          "explicacion": "Las sumas en ambos ejes forman un triángulo rectángulo cuya hipotenusa es la resultante. Con $R_x = 3\\text{ m}$ y $R_y = 4\\text{ m}$, sustituimos: $R = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de componente horizontal: $R_x = \\sqrt{R^2 - R_y^2}$.",
+          "explicacion": "Partimos de $R = \\sqrt{R_x^2 + R_y^2}$ para hallar la magnitud de $R_x$ con $R = 5\\text{ m}$ y $R_y = 3\\text{ m}$. Elevamos al cuadrado: $R^2 = R_x^2 + R_y^2$. Restamos $R_y^2$: $R^2 - R_y^2 = R_x^2$. Extraemos raíz (puede ser positiva o negativa según el sentido en el eje): $R_x = \\pm\\sqrt{5^2 - 3^2} = \\pm\\sqrt{16} = \\pm 4\\text{ m}$."
+        },
+        {
+          "texto": "La dirección por componentes usa la «tangente» de $R_y$ sobre $R_x$.",
+          "explicacion": "Al dividir la componente vertical entre la horizontal se obtiene la inclinación del vector resultante respecto al eje horizontal mediante una razón trigonométrica directa."
+        },
+        {
+          "texto": "En tres dimensiones se usan los «vectores unitarios» i, j y k.",
+          "explicacion": "Cada uno señala la dirección positiva de uno de los tres ejes cartesianos perpendiculares, permitiendo escribir cualquier vector espacial como suma de sus tres componentes."
+        }
+      ]
+    },
+    {
+      "titulo": "Producto de vectores",
+      "puntos": [
+        {
+          "texto": "El producto entre vectores genera un resultado escalar o vectorial.",
+          "explicacion": "A diferencia de los números comunes, existen dos multiplicaciones distintas entre vectores según si la magnitud resultante carece de dirección o sí la posee."
+        },
+        {
+          "texto": "El «producto escalar» vale $\\vec{A} \\cdot \\vec{B} = AB\\cos\\varphi$.",
+          "explicacion": "Entrega únicamente un número real sin dirección. Con $A = 5\\text{ m}$, $B = 4\\text{ m}$ y $\\varphi = 60^\\circ$ ($\\cos 60^\\circ = 0{,}5$), sustituimos: $\\vec{A} \\cdot \\vec{B} = 5 \\times 4 \\times 0{,}5 = 10\\text{ m}^2$."
+        },
+        {
+          "texto": "Despeje en producto escalar: $\\cos\\varphi = \\frac{\\vec{A} \\cdot \\vec{B}}{AB}$.",
+          "explicacion": "Partimos de $\\vec{A} \\cdot \\vec{B} = AB\\cos\\varphi$ para hallar $\\cos\\varphi$ con $\\vec{A} \\cdot \\vec{B} = 10\\text{ m}^2$, $A = 5\\text{ m}$ y $B = 4\\text{ m}$. Dividimos ambos lados entre $AB$: $\\cos\\varphi = \\frac{\\vec{A} \\cdot \\vec{B}}{AB}$. Sustituimos: $\\cos\\varphi = \\frac{10}{5 \\times 4} = \\frac{10}{20} = 0{,}5$, indicando $\\varphi = 60^\\circ$."
+        },
+        {
+          "texto": "El producto escalar cartesiano suma $A_xB_x + A_yB_y + A_zB_z$.",
+          "explicacion": "Se multiplican las componentes correspondientes de cada eje y se suman. Con $A = (2, 3, 1)\\text{ m}$ y $B = (4, 1, 5)\\text{ m}$, sustituimos: $(2)(4) + (3)(1) + (1)(5) = 8 + 3 + 5 = 16\\text{ m}^2$."
+        },
+        {
+          "texto": "El «producto vectorial» tiene módulo $|\\vec{A} \\times \\vec{B}| = AB\\operatorname{sen}\\varphi$.",
+          "explicacion": "Genera un vector perpendicular al plano de los originales. Con $A = 5\\text{ m}$, $B = 4\\text{ m}$ y $\\varphi = 30^\\circ$ ($\\operatorname{sen} 30^\\circ = 0{,}5$), sustituimos: $|\\vec{A} \\times \\vec{B}| = 5 \\times 4 \\times 0{,}5 = 10\\text{ m}^2$."
+        },
+        {
+          "texto": "Despeje en producto vectorial: $\\operatorname{sen}\\varphi = \\frac{|\\vec{A} \\times \\vec{B}|}{AB}$.",
+          "explicacion": "Partimos de $|\\vec{A} \\times \\vec{B}| = AB\\operatorname{sen}\\varphi$ para hallar $\\operatorname{sen}\\varphi$ con $|\\vec{A} \\times \\vec{B}| = 10\\text{ m}^2$, $A = 5\\text{ m}$ y $B = 4\\text{ m}$. Dividimos ambos lados entre $AB$: $\\operatorname{sen}\\varphi = \\frac{10}{5 \\times 4} = \\frac{10}{20} = 0{,}5$, lo que corresponde a $\\varphi = 30^\\circ$."
+        },
+        {
+          "texto": "El módulo del producto vectorial equivale al área del «paralelogramo».",
+          "explicacion": "La altura del paralelogramo formado por ambos vectores es $B\\operatorname{sen}\\varphi$; al multiplicarla por la base $A$ resulta precisamente el módulo del producto vectorial."
+        },
+        {
+          "texto": "La dirección del producto vectorial sigue la «mano derecha».",
+          "explicacion": "Al orientar los dedos desde el primer vector hacia el segundo, el pulgar extendido señala el sentido del vector resultante perpendicular a ambos."
+        }
+      ]
+    },
+    {
+      "titulo": "Sistema de referencia",
+      "puntos": [
+        {
+          "texto": "El «sistema de referencia» son coordenadas para estudiar un movimiento.",
+          "explicacion": "Establece el marco espacial necesario para medir dónde se encuentra un cuerpo y determinar si cambia de lugar con el transcurso del tiempo."
+        },
+        {
+          "texto": "Estudiar el movimiento requiere ubicar al «observador» respecto al fenómeno.",
+          "explicacion": "La descripción de la posición depende del lugar desde donde mide el observador, ya que un mismo cuerpo puede ubicarse distinto desde otro origen."
+        },
+        {
+          "texto": "Un sistema tridimensional usa tres ejes perpendiculares x, y y z.",
+          "explicacion": "Permite localizar con precisión cualquier punto dentro del espacio mediante tres coordenadas independientes."
+        },
+        {
+          "texto": "Un sistema bidimensional usa dos ejes perpendiculares x y y.",
+          "explicacion": "Se emplea cuando el fenómeno ocurre sobre un plano, simplificando el análisis al prescindir de la tercera coordenada."
+        },
+        {
+          "texto": "Un sistema unidimensional emplea un solo eje sobre una recta.",
+          "explicacion": "Resulta suficiente cuando el movimiento se desarrolla estrictamente en línea recta, como ocurre a lo largo del eje x."
+        },
+        {
+          "texto": "Un «sistema inercial» permanece fijo o con movimiento relativo uniforme.",
+          "explicacion": "En este marco no existe aceleración propia del observador respecto al entorno de referencia."
+        },
+        {
+          "texto": "Un «sistema no inercial» se encuentra sometido a una aceleración.",
+          "explicacion": "El propio observador acelera mientras describe el fenómeno, lo que diferencia este marco de un sistema inercial."
+        }
+      ]
+    },
+    {
+      "titulo": "Vector de posición",
+      "puntos": [
+        {
+          "texto": "El «vector de posición» une el origen con el cuerpo.",
+          "explicacion": "Indica exactamente dónde se halla ubicado un objeto en el espacio respecto al origen elegido en el sistema de referencia."
+        },
+        {
+          "texto": "La posición es vectorial y se mide en «metros» (m).",
+          "explicacion": "En el Sistema Internacional (SI) su unidad básica es el metro porque cuantifica la separación geométrica orientada desde el origen."
+        },
+        {
+          "texto": "En tres dimensiones la posición es $\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$.",
+          "explicacion": "Las letras $x$, $y$ y $z$ representan las coordenadas del punto ocupado por el cuerpo, multiplicadas por los vectores unitarios de cada eje cartesiano."
+        },
+        {
+          "texto": "Su «módulo» equivale a la distancia del cuerpo al origen.",
+          "explicacion": "Mide en línea recta cuánto separa al objeto del punto $(0, 0, 0)$ del sistema de referencia elegido."
+        },
+        {
+          "texto": "El módulo en el plano vale $|\\vec{r}| = \\sqrt{x^2 + y^2}$.",
+          "explicacion": "Con un cuerpo ubicado en $x = 3\\text{ m}$ y $y = 4\\text{ m}$, sustituimos: $|\\vec{r}| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\text{ m}$ desde el origen."
+        },
+        {
+          "texto": "Despeje en posición plana: $x = \\pm\\sqrt{|\\vec{r}|^2 - y^2}$.",
+          "explicacion": "Partimos de $|\\vec{r}| = \\sqrt{x^2 + y^2}$ para hallar $x$ con $|\\vec{r}| = 5\\text{ m}$ y $y = 4\\text{ m}$. Elevamos al cuadrado: $|\\vec{r}|^2 = x^2 + y^2$. Restamos $y^2$: $|\\vec{r}|^2 - y^2 = x^2$. Extraemos raíz cuadrada (dos signos posibles según el lado del eje): $x = \\pm\\sqrt{5^2 - 4^2} = \\pm\\sqrt{9} = \\pm 3\\text{ m}$."
+        },
+        {
+          "texto": "El módulo espacial vale $|\\vec{r}| = \\sqrt{x^2 + y^2 + z^2}$.",
+          "explicacion": "Con coordenadas $x = 2\\text{ m}$, $y = 3\\text{ m}$ y $z = 6\\text{ m}$, sustituimos: $|\\vec{r}| = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7\\text{ m}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Vector desplazamiento",
+      "puntos": [
+        {
+          "texto": "El «vector desplazamiento» une posición inicial con posición final.",
+          "explicacion": "Describe de forma directa hacia dónde y cuánto cambió de lugar un cuerpo entre dos instantes distintos."
+        },
+        {
+          "texto": "El desplazamiento es vectorial y se mide en «metros» (m).",
+          "explicacion": "En el Sistema Internacional (SI) comparte la unidad del vector de posición porque representa una variación directa de esta magnitud."
+        },
+        {
+          "texto": "El desplazamiento se calcula como $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i$.",
+          "explicacion": "Donde $\\vec{r}_f$ es la posición final y $\\vec{r}_i$ la inicial. Con $\\vec{r}_i = 2\\hat{i}\\text{ m}$ y $\\vec{r}_f = 7\\hat{i}\\text{ m}$, sustituimos: $\\Delta\\vec{r} = 7\\hat{i} - 2\\hat{i} = 5\\hat{i}\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de posición final: $\\vec{r}_f = \\Delta\\vec{r} + \\vec{r}_i$.",
+          "explicacion": "Partimos de $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i$ para hallar $\\vec{r}_f$ con $\\Delta\\vec{r} = 5\\hat{i}\\text{ m}$ y $\\vec{r}_i = 3\\hat{i}\\text{ m}$. Sumamos $\\vec{r}_i$ a ambos lados: $\\Delta\\vec{r} + \\vec{r}_i = \\vec{r}_f$. Sustituimos: $\\vec{r}_f = 5\\hat{i} + 3\\hat{i} = 8\\hat{i}\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de posición inicial: $\\vec{r}_i = \\vec{r}_f - \\Delta\\vec{r}$.",
+          "explicacion": "Partimos de $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i$ para hallar $\\vec{r}_i$ con $\\vec{r}_f = 9\\hat{j}\\text{ m}$ y $\\Delta\\vec{r} = 4\\hat{j}\\text{ m}$. Sumamos $\\vec{r}_i$ y restamos $\\Delta\\vec{r}$ en ambos lados: $\\vec{r}_i = \\vec{r}_f - \\Delta\\vec{r}$. Sustituimos: $\\vec{r}_i = 9\\hat{j} - 4\\hat{j} = 5\\hat{j}\\text{ m}$."
+        },
+        {
+          "texto": "El desplazamiento depende únicamente de los puntos inicial y final.",
+          "explicacion": "Sin importar las curvas o desvíos realizados durante el trayecto, dos recorridos que inicien y terminen en los mismos puntos producen exactamente el mismo desplazamiento."
+        },
+        {
+          "texto": "Su «módulo» mide la distancia recta entre ambas posiciones.",
+          "explicacion": "Corresponde a la longitud más corta posible que conecta el punto de partida con el punto de llegada."
+        },
+        {
+          "texto": "El módulo plano vale $|\\Delta\\vec{r}| = \\sqrt{(x_f - x_i)^2 + (y_f - y_i)^2}$.",
+          "explicacion": "Con posición inicial $(2, 3)\\text{ m}$ y final $(5, 7)\\text{ m}$, sustituimos: $|\\Delta\\vec{r}| = \\sqrt{(5 - 2)^2 + (7 - 3)^2} = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\text{ m}$."
+        },
+        {
+          "texto": "La «distancia recorrida» es escalar y mide toda la trayectoria.",
+          "explicacion": "A diferencia del vector desplazamiento, carece de dirección y acumula toda la longitud del camino efectivamente seguido por el cuerpo."
+        },
+        {
+          "texto": "En recta sin retroceso, distancia iguala al módulo del desplazamiento.",
+          "explicacion": "Cuando el móvil no cambia de dirección ni regresa sobre sus pasos, el camino recorrido coincide exactamente con el segmento recto entre el inicio y el final."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico representa en un plano el empuje ejercido sobre una caja mediante un trazo recto terminado en punta de flecha; a partir de esta representación gráfica, se concluye que dicho elemento corresponde a un",
+      "opts": [
+        "número escalar positivo",
+        "segmento de recta orientado",
+        "ángulo de referencia fijo",
+        "eje cartesiano perpendicular",
+        "camino curvo recorrido"
+      ],
+      "correct": 1,
+      "explicacion": "La evidencia clave es el trazo recto con punta de flecha. Un vector es un segmento de recta orientado que visualiza magnitud, inclinación y lado de acción. Las otras opciones describen escalares, ángulos, ejes o trayectorias, ninguno de los cuales posee la estructura orientada completa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una prueba de arrastre, un ingeniero anota tres registros: 20 N hacia el este, 5 m/s hacia el norte y 12 m hacia el oeste. Respecto a la naturaleza de estos datos, evalúe:\nI. Todos requieren dirección y sentido.\nII. Solo la fuerza es vectorial.\nIII. El desplazamiento es magnitud vectorial.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Fuerza, velocidad y desplazamiento son magnitudes vectoriales porque exigen módulo, dirección y sentido. Por ello I y III son correctos, mientras que II falla al limitar lo vectorial únicamente a la fuerza."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos flechas dibujadas a la misma escala sobre un plano muestran longitudes de 4 cm y 9 cm para dos fuerzas distintas; respecto al valor de la intensidad representada por cada flecha, se puede afirmar que",
+      "opts": [
+        "la segunda tiene mayor módulo",
+        "el módulo es siempre negativo",
+        "ambas tienen igual módulo",
+        "el módulo carece de tamaño",
+        "la primera tiene mayor módulo"
+      ],
+      "correct": 0,
+      "explicacion": "El módulo mide el tamaño o longitud del vector y siempre es positivo o cero. Como la segunda flecha mide 9 cm frente a 4 cm de la primera, representa mayor módulo. Las demás opciones contradicen el carácter positivo o la proporcionalidad del tamaño."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un viento empuja un velero formando un ángulo de 37° con el semieje positivo horizontal; si el capitán mantiene constante esa recta de acción mientras cambia solo la intensidad del viento, el elemento que permanece invariable es",
+      "opts": [
+        "el origen del plano",
+        "el módulo del vector",
+        "la escala del dibujo",
+        "la longitud de flecha",
+        "la dirección del vector"
+      ],
+      "correct": 4,
+      "explicacion": "La dirección corresponde a la recta que contiene al vector o al ángulo con el semieje positivo. Aunque varíe la intensidad (módulo y longitud), mantener la misma recta de acción conserva la dirección."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos operarios empujan un riel sobre la misma línea recta horizontal: uno hacia la derecha y otro hacia la izquierda con igual tamaño de flecha; el elemento que distingue ambas acciones es",
+      "opts": [
+        "el módulo de la fuerza",
+        "la recta de acción",
+        "el sentido del vector",
+        "el tamaño del riel",
+        "la inclinación del eje"
+      ],
+      "correct": 2,
+      "explicacion": "Ambos comparten módulo (igual tamaño) y dirección (misma línea recta horizontal). El sentido, indicado por la punta de la flecha, distingue hacia qué lado de esa dirección actúa cada uno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un esquema de laboratorio se comparan varios pares de vectores considerando si comparten origen, línea de acción, tamaño y punta de flecha; este procedimiento responde a que los vectores se clasifican según",
+      "opts": [
+        "su geometría y aplicación",
+        "su color y grosor",
+        "su temperatura y masa",
+        "su escala de tiempo",
+        "su material de origen"
+      ],
+      "correct": 0,
+      "explicacion": "Los tipos de vectores se definen según sus relaciones geométricas (módulo, dirección, sentido) y su punto de aplicación. Color, grosor, temperatura o material no forman parte de esta clasificación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En dos esquinas distintas de un patio se dibujan dos vectores desplazamiento de 6 m apuntando ambos hacia el norte; la relación entre dichos vectores permite clasificarlos como",
+      "opts": [
+        "vectores opuestos entre sí",
+        "vectores ortogonales",
+        "vectores equipolentes",
+        "vectores fijos en origen",
+        "vectores de módulo nulo"
+      ],
+      "correct": 2,
+      "explicacion": "Aunque inicien en puntos diferentes del patio, ambos tienen igual módulo (6 m), igual dirección (norte-sur) e igual sentido (norte). Esa coincidencia total los define como vectores equipolentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un análisis gráfico, un estudiante traslada paralelamente un vector desde la esquina izquierda hasta el centro del plano sin cambiar su efecto físico; esto es válido únicamente cuando se trata de un",
+      "opts": [
+        "vector fijo en el origen",
+        "vector de módulo cero",
+        "vector opuesto nulo",
+        "vector ortogonal único",
+        "vector libre"
+      ],
+      "correct": 4,
+      "explicacion": "Un vector libre permite cambiar su punto de origen sin alterar su significado físico, porque este solo depende de su módulo, dirección y sentido. Los vectores fijos no admiten dicho traslado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una acción física cambia su efecto al trasladar su punto de aplicación hacia otra ubicación, aunque se conserven su tamaño, recta y punta de flecha, estamos frente a un",
+      "opts": [
+        "vector libre trasladable",
+        "vector fijo",
+        "vector unitario puro",
+        "vector opuesto directo",
+        "vector nulo en reposo"
+      ],
+      "correct": 1,
+      "explicacion": "Un vector fijo mantiene invariables sus cuatro rasgos: módulo, dirección, sentido y origen. Cambiar el origen altera la situación física representada, diferenciándolo de un vector libre."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cables tiran de una argolla sobre la misma recta horizontal, ambos con 15 N, uno hacia el este y otro hacia el oeste; según esta descripción, dichos vectores son",
+      "opts": [
+        "vectores unitarios",
+        "vectores equipolentes",
+        "vectores ortogonales",
+        "vectores opuestos",
+        "vectores de igual sentido"
+      ],
+      "correct": 3,
+      "explicacion": "Comparten igual módulo (15 N) y misma dirección (recta horizontal), pero apuntan en sentidos contrarios. Por definición, esa combinación corresponde a vectores opuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres cuerdas sujetan un mismo nudo metálico y desde ese punto salen las tres tensiones en distintas inclinaciones; en el plano, estos tres vectores reciben el nombre de",
+      "opts": [
+        "vectores opuestos",
+        "vectores equipolentes",
+        "vectores concurrentes",
+        "vectores unitarios",
+        "vectores paralelos"
+      ],
+      "correct": 2,
+      "explicacion": "El rasgo decisivo es que las tres tensiones parten de un mismo origen o punto de aplicación (el nudo metálico), condición que define a los vectores concurrentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista comprueba que dos vectores no nulos $\\vec{A}$ y $\\vec{B}$ cumplen $\\vec{A} \\cdot \\vec{B} = 0$. A partir de este resultado, evalúe:\nI. Ambos forman un ángulo recto.\nII. Los vectores son ortogonales.\nIII. Sus sentidos son opuestos.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Los vectores ortogonales son perpendiculares (forman 90°) y su producto escalar vale cero porque cos 90° = 0. Por ello I y II son correctos; III falla porque vectores opuestos forman 180° y su producto escalar es negativo, no cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita únicamente indicar la orientación exacta de una trayectoria recta en el espacio sin alterar la magnitud de otra cantidad al multiplicarla; para cumplir ese propósito debe emplear un",
+      "opts": [
+        "vector opuesto de igual módulo",
+        "vector de módulo cero",
+        "vector concurrente fijo",
+        "vector unitario",
+        "vector de doble módulo"
+      ],
+      "correct": 3,
+      "explicacion": "Un vector unitario posee módulo igual a uno y su función específica es indicar dirección y sentido sin modificar el tamaño numérico al escalarse."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene el vector $\\vec{A} = (6\\hat{i} + 8\\hat{j})\\text{ m}$, cuyo módulo es $10\\text{ m}$. Al determinar el módulo del vector unitario $\\vec{u} = \\frac{\\vec{A}}{|\\vec{A}|}$ en la misma dirección, se obtiene",
+      "opts": [
+        "0,6 m",
+        "1",
+        "0,8 m",
+        "10 m",
+        "14"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $\\vec{u} = \\frac{\\vec{A}}{|\\vec{A}|}$.\n2. Sustitución: $\\vec{u} = \\frac{(6\\hat{i} + 8\\hat{j})\\text{ m}}{10\\text{ m}} = 0,6\\hat{i} + 0,8\\hat{j}$ (sin unidades).\n3. Módulo: $|\\vec{u}| = \\sqrt{0,6^2 + 0,8^2} = \\sqrt{0,36 + 0,64} = \\sqrt{1} = 1$.\nLos distractores confunden una componente, el módulo original o la suma de componentes con el módulo unitario adimensional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil avanza siguiendo el vector unitario $\\vec{u} = 0,6\\hat{i} + 0,8\\hat{j}$. Si el módulo de su desplazamiento es $|\\vec{A}| = 15\\text{ m}$, al usar $\\vec{A} = |\\vec{A}|\\vec{u}$ el valor de la componente vertical es",
+      "opts": [
+        "9 m",
+        "10 m",
+        "21 m",
+        "15 m",
+        "12 m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $\\vec{A} = |\\vec{A}|\\vec{u}$.\n2. Sustitución: $\\vec{A} = 15\\text{ m} \\times (0,6\\hat{i} + 0,8\\hat{j}) = (9\\hat{i} + 12\\hat{j})\\text{ m}$.\n3. Interpretación: la componente vertical (j) vale 12 m. El distractor 9 m corresponde a la componente horizontal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres fuerzas actúan simultáneamente sobre una argolla. Un ingeniero reemplaza las tres por una sola fuerza que produce exactamente el mismo efecto físico; esa única fuerza se denomina",
+      "opts": [
+        "vector unitario",
+        "vector resultante",
+        "vector opuesto",
+        "componente vertical",
+        "vector fijo"
+      ],
+      "correct": 1,
+      "explicacion": "El vector resultante reemplaza a todo un conjunto de vectores produciendo el mismo efecto conjunto. Las demás opciones cumplen funciones distintas y no sustituyen el efecto total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para sumar gráficamente dos fuerzas que comparten un mismo punto de origen, se trazan rectas paralelas desde el extremo de cada una; el vector resultante queda determinado por",
+      "opts": [
+        "el lado menor del paralelogramo",
+        "la recta perpendicular a ambos",
+        "el ángulo entre ambos vectores",
+        "la diagonal desde el origen común",
+        "la diferencia de sus longitudes"
+      ],
+      "correct": 3,
+      "explicacion": "En el método del paralelogramo, los dos vectores se colocan con el mismo origen y la resultante es la diagonal que parte desde ese origen común hasta el vértice opuesto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos fuerzas concurrentes de módulos $A = 3\\text{ N}$ y $B = 5\\text{ N}$ forman un ángulo de $60^\\circ$ ($\\cos 60^\\circ = 0,5$). El módulo de la fuerza resultante sobre el cuerpo es",
+      "opts": [
+        "7 N",
+        "4 N",
+        "6 N",
+        "2 N",
+        "8 N"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$.\n2. Sustitución: $R = \\sqrt{3^2 + 5^2 + 2(3)(5)(0,5)}$.\n3. Operaciones: $R = \\sqrt{9 + 25 + 15} = \\sqrt{49} = 7\\text{ N}$.\nLos valores 8 N y 2 N corresponden a resultante máxima y mínima, y 4 N surge de omitir o restar mal el término cruzado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos vectores de módulos $A = 3\\text{ m}$ y $B = 5\\text{ m}$ producen una resultante de módulo $R = 7\\text{ m}$. A partir de $\\cos\\theta = \\frac{R^2 - A^2 - B^2}{2AB}$, el ángulo $\\theta$ entre ambos vectores es",
+      "opts": [
+        "0°",
+        "30°",
+        "120°",
+        "90°",
+        "60°"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $\\cos\\theta = \\frac{R^2 - A^2 - B^2}{2AB}$.\n2. Sustitución: $\\cos\\theta = \\frac{7^2 - 3^2 - 5^2}{2(3)(5)} = \\frac{49 - 9 - 25}{30}$.\n3. Operación: $\\cos\\theta = \\frac{15}{30} = 0,5$.\n4. Interpretación: $\\cos 60^\\circ = 0,5$, por tanto $\\theta = 60^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos remolcadores jalan una barcaza con fuerzas de 14 N y 11 N. Si se busca obtener la máxima fuerza resultante posible alineando ambos cables en el mismo sentido, dicho valor será",
+      "opts": [
+        "3 N",
+        "15 N",
+        "25 N",
+        "18 N",
+        "30 N"
+      ],
+      "correct": 2,
+      "explicacion": "La resultante máxima ocurre cuando los vectores forman $0^\\circ$ (igual dirección y sentido): $R = A + B = 14 + 11 = 25\\text{ N}$. El valor 3 N corresponde a la resultante mínima ($180^\\circ$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos vectores paralelos del mismo sentido producen una resultante máxima de $19\\text{ N}$. Si uno de ellos tiene un módulo de $B = 7\\text{ N}$, el módulo del otro vector es",
+      "opts": [
+        "12 N",
+        "11 N",
+        "10 N",
+        "13 N",
+        "26 N"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: en resultante máxima $R = A + B$, despejando $A = R - B$.\n2. Sustitución: $A = 19 - 7 = 12\\text{ N}$.\nEl distractor 26 N resulta de sumar en vez de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos operarios tiran de un cable en sentidos contrarios sobre la misma recta con fuerzas de 18 N y 11 N. El módulo de la mínima fuerza resultante obtenida es",
+      "opts": [
+        "5 N",
+        "11 N",
+        "7 N",
+        "18 N",
+        "29 N"
+      ],
+      "correct": 2,
+      "explicacion": "La resultante mínima se produce a $180^\\circ$ (sentidos opuestos): $R = A - B = 18 - 11 = 7\\text{ N}$. El distractor 29 N corresponde a sumarlos (resultante máxima)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando dos vectores opuestos actúan sobre una misma recta, producen una resultante mínima de $8\\text{ N}$. Si el vector menor mide $B = 6\\text{ N}$, el módulo del vector mayor $A$ es",
+      "opts": [
+        "2 N",
+        "8 N",
+        "10 N",
+        "16 N",
+        "14 N"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: en resultante mínima $R = A - B$, despejando $A = R + B$.\n2. Sustitución: $A = 8 + 6 = 14\\text{ N}$.\nVerificación: $14 - 6 = 8\\text{ N}$. El valor 2 N proviene de restar en lugar de sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una embarcación avanza $9\\text{ m}$ hacia el este y luego $12\\text{ m}$ hacia el norte, formando un ángulo de $90^\\circ$. El módulo del desplazamiento resultante es",
+      "opts": [
+        "3 m",
+        "15 m",
+        "12 m",
+        "18 m",
+        "21 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: para vectores perpendiculares ($90^\\circ$), $R = \\sqrt{A^2 + B^2}$.\n2. Sustitución: $R = \\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15\\text{ m}$.\nLos distractores 21 m y 3 m surgen de sumar o restar directamente sin aplicar Pitágoras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos fuerzas perpendiculares producen una resultante de módulo $R = 13\\text{ N}$. Si una de las fuerzas mide $B = 5\\text{ N}$, el módulo de la otra fuerza $A$ es",
+      "opts": [
+        "8 N",
+        "10 N",
+        "14 N",
+        "12 N",
+        "18 N"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $A = \\sqrt{R^2 - B^2}$.\n2. Sustitución: $A = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = \\sqrt{144} = 12\\text{ N}$.\nLos valores 8 N y 18 N provienen de restar o sumar directamente los módulos sin elevarlos al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos vectores de igual módulo $a = 5\\text{ N}$ concurren formando un ángulo de $60^\\circ$. A partir del caso particular correspondiente, el módulo de la resultante equivale a",
+      "opts": [
+        "5 N",
+        "$5\\sqrt{2}$ N",
+        "$5\\sqrt{3}$ N",
+        "10 N",
+        "15 N"
+      ],
+      "correct": 2,
+      "explicacion": "Para dos vectores de igual módulo $a$ que forman $60^\\circ$, la resultante vale $R = a\\sqrt{3}$. Con $a = 5\\text{ N}$, se obtiene $5\\sqrt{3}\\text{ N}$. El distractor 5 N corresponde a $120^\\circ$ y 10 N a $0^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos fuerzas concurrentes de igual módulo $a = 8\\text{ N}$ forman un ángulo de $120^\\circ$ entre sí. Según el caso particular de suma vectorial, el módulo de su resultante es",
+      "opts": [
+        "8 N",
+        "4 N",
+        "0 N",
+        "$8\\sqrt{2}$ N",
+        "$8\\sqrt{3}$ N"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando dos vectores de igual módulo $a$ forman $120^\\circ$, su resultante mantiene exactamente el mismo valor: $R = a = 8\\text{ N}$. El distractor $8\\sqrt{3}\\text{ N}$ corresponde a un ángulo de $60^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un gráfico se colocan tres desplazamientos consecutivos uno tras otro uniendo punta con origen; el vector que se traza para obtener la resultante debe conectar",
+      "opts": [
+        "los orígenes de los dos primeros vectores",
+        "el final del último con el origen del primero",
+        "el punto medio del primero con el segundo",
+        "el origen del primero con el final del último",
+        "el final del primero con el inicio del segundo"
+      ],
+      "correct": 3,
+      "explicacion": "En el método del polígono los vectores se ordenan de forma consecutiva y la resultante es el vector que une directamente el inicio del primero con el final del último en ese mismo sentido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para facilitar la suma de varias fuerzas inclinadas en un plano, un estudiante sustituye cada una por un par de vectores sobre los ejes x e y; estos nuevos vectores se caracterizan por",
+      "opts": [
+        "formar un ángulo agudo entre sí",
+        "ser perpendiculares sobre ejes cartesianos",
+        "apuntar siempre en sentidos opuestos",
+        "tener igual módulo en todo ángulo",
+        "carecer de dirección definida"
+      ],
+      "correct": 1,
+      "explicacion": "La descomposición rectangular expresa un vector en dos componentes perpendiculares (formando 90°) sobre los ejes cartesianos para analizar cada eje por separado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuerza de $A = 12\\text{ N}$ se aplica formando $60^\\circ$ respecto al semieje positivo horizontal ($\\cos 60^\\circ = 0,5$). El valor de su componente horizontal $A_x$ es",
+      "opts": [
+        "3 N",
+        "12 N",
+        "8 N",
+        "10 N",
+        "6 N"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $A_x = A\\cos\\theta$.\n2. Sustitución: $A_x = 12 \\times 0,5 = 6\\text{ N}$.\nLos demás valores no resultan de multiplicar el módulo por $\\cos 60^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rampa ejerce un empuje inclinado $60^\\circ$ respecto a la horizontal ($\\cos 60^\\circ = 0,5$). Si su componente horizontal es $A_x = 9\\text{ N}$, el módulo total $A$ de la fuerza es",
+      "opts": [
+        "4,5 N",
+        "18 N",
+        "12 N",
+        "9 N",
+        "27 N"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $A = \\frac{A_x}{\\cos\\theta}$.\n2. Sustitución: $A = \\frac{9}{0,5} = 18\\text{ N}$.\nEl distractor 4,5 N surge de multiplicar en lugar de dividir entre $\\cos 60^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un vector desplazamiento de $A = 14\\text{ m}$ forma $30^\\circ$ con el eje horizontal ($\\operatorname{sen} 30^\\circ = 0,5$). El valor de su componente vertical $A_y$ es",
+      "opts": [
+        "5 m",
+        "14 m",
+        "10 m",
+        "7 m",
+        "28 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $A_y = A\\operatorname{sen}\\theta$.\n2. Sustitución: $A_y = 14 \\times 0,5 = 7\\text{ m}$.\nEl valor 28 m proviene de dividir en lugar de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La componente vertical de una tensión inclinada $30^\\circ$ respecto a la horizontal ($\\operatorname{sen} 30^\\circ = 0,5$) mide $A_y = 8\\text{ N}$. El módulo total $A$ de la tensión es",
+      "opts": [
+        "16 N",
+        "8 N",
+        "12 N",
+        "4 N",
+        "24 N"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $A = \\frac{A_y}{\\operatorname{sen}\\theta}$.\n2. Sustitución: $A = \\frac{8}{0,5} = 16\\text{ N}$.\nEl distractor 4 N se obtiene multiplicando por 0,5 en vez de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras descomponer un sistema de fuerzas en el plano se obtiene una componente resultante horizontal $R_x = 6\\text{ N}$ y una vertical $R_y = 8\\text{ N}$. El módulo del vector resultante $R$ es",
+      "opts": [
+        "2 N",
+        "7 N",
+        "14 N",
+        "12 N",
+        "10 N"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $R = \\sqrt{R_x^2 + R_y^2}$.\n2. Sustitución: $R = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\\text{ N}$.\nLos valores 14 N y 2 N surgen de sumar o restar las componentes linealmente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un vector resultante tiene módulo $R = 10\\text{ N}$ y componente vertical $R_y = 6\\text{ N}$. La magnitud de la componente horizontal $R_x$ vale",
+      "opts": [
+        "4 N",
+        "6 N",
+        "8 N",
+        "12 N",
+        "16 N"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $R_x = \\sqrt{R^2 - R_y^2}$.\n2. Sustitución: $R_x = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8\\text{ N}$.\nLos distractores 4 N y 16 N provienen de operar sin cuadrados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Conocidas las componentes resultantes $R_x$ y $R_y$ de un vector en el plano, la función trigonométrica empleada para determinar la dirección del vector resultante respecto al eje horizontal es",
+      "opts": [
+        "la tangente de $R_y$ sobre $R_x$",
+        "la secante de ambas sumas",
+        "el producto de $R_x$ por $R_y$",
+        "la raíz de su diferencia",
+        "la suma lineal sin ángulo"
+      ],
+      "correct": 0,
+      "explicacion": "En el triángulo rectángulo formado por las componentes perpendiculares, la inclinación o dirección respecto al eje horizontal se obtiene mediante la razón tangente entre $R_y$ y $R_x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para representar un vector en el espacio tridimensional usando sus tres componentes cartesianas independientes, los vectores unitarios asignados a cada eje son",
+      "opts": [
+        "a, b y c",
+        "x, y y z",
+        "i, j y k",
+        "R, A y B",
+        "m, s y N"
+      ],
+      "correct": 2,
+      "explicacion": "En tres dimensiones se utilizan los vectores unitarios i, j y k asociados a los ejes cartesianos perpendiculares x, y y z, respectivamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno evalúa distintas multiplicaciones entre dos vectores en física. Respecto a la naturaleza del resultado obtenido, evalúe:\nI. El producto escalar da un número.\nII. El producto vectorial da un vector.\nIII. Ambos productos siempre dan vectores.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "El producto de vectores puede generar un resultado escalar (producto escalar) o vectorial (producto vectorial). Por eso I y II son correctos, mientras que III es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos vectores de módulos $A = 5\\text{ m}$ y $B = 8\\text{ m}$ forman un ángulo $\\varphi = 60^\\circ$ ($\\cos 60^\\circ = 0,5$). El valor del producto escalar $\\vec{A} \\cdot \\vec{B}$ es",
+      "opts": [
+        "13 m²",
+        "20 m²",
+        "26 m²",
+        "40 m²",
+        "80 m²"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $\\vec{A} \\cdot \\vec{B} = AB\\cos\\varphi$.\n2. Sustitución: $\\vec{A} \\cdot \\vec{B} = 5 \\times 8 \\times 0,5 = 20\\text{ m}^2$.\nEl valor 40 m² omite multiplicar por $\\cos 60^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos vectores de módulos $A = 4\\text{ m}$ y $B = 6\\text{ m}$ tienen un producto escalar de $12\\text{ m}^2$. Aplicando $\\cos\\varphi = \\frac{\\vec{A} \\cdot \\vec{B}}{AB}$, el ángulo $\\varphi$ entre ellos es",
+      "opts": [
+        "0°",
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $\\cos\\varphi = \\frac{\\vec{A} \\cdot \\vec{B}}{AB}$.\n2. Sustitución: $\\cos\\varphi = \\frac{12}{4 \\times 6} = \\frac{12}{24} = 0,5$.\n3. Interpretación: $\\cos 60^\\circ = 0,5$, por tanto $\\varphi = 60^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados los vectores espaciales $\\vec{A} = (2, 4, 5)\\text{ m}$ y $\\vec{B} = (3, 1, 2)\\text{ m}$, el valor de su producto escalar cartesiano es",
+      "opts": [
+        "10 m²",
+        "15 m²",
+        "20 m²",
+        "25 m²",
+        "30 m²"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $\\vec{A} \\cdot \\vec{B} = A_xB_x + A_yB_y + A_zB_z$.\n2. Sustitución: $(2)(3) + (4)(1) + (5)(2) = 6 + 4 + 10 = 20\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos vectores de módulos $A = 6\\text{ m}$ y $B = 4\\text{ m}$ forman un ángulo $\\varphi = 30^\\circ$ ($\\operatorname{sen} 30^\\circ = 0,5$). El módulo del producto vectorial $|\\vec{A} \\times \\vec{B}|$ es",
+      "opts": [
+        "12 m²",
+        "10 m²",
+        "18 m²",
+        "24 m²",
+        "48 m²"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $|\\vec{A} \\times \\vec{B}| = AB\\operatorname{sen}\\varphi$.\n2. Sustitución: $|\\vec{A} \\times \\vec{B}| = 6 \\times 4 \\times 0,5 = 12\\text{ m}^2$.\nEl distractor 24 m² omite multiplicar por $\\operatorname{sen} 30^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El módulo del producto vectorial entre dos vectores de $A = 5\\text{ m}$ y $B = 8\\text{ m}$ resulta $20\\text{ m}^2$. Con $\\operatorname{sen}\\varphi = \\frac{|\\vec{A} \\times \\vec{B}|}{AB}$, el ángulo agudo $\\varphi$ es",
+      "opts": [
+        "0°",
+        "60°",
+        "45°",
+        "30°",
+        "90°"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $\\operatorname{sen}\\varphi = \\frac{|\\vec{A} \\times \\vec{B}|}{AB}$.\n2. Sustitución: $\\operatorname{sen}\\varphi = \\frac{20}{5 \\times 8} = \\frac{20}{40} = 0,5$.\n3. Interpretación: $\\operatorname{sen} 30^\\circ = 0,5$, por tanto $\\varphi = 30^\\circ$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En geometría vectorial, dos vectores $\\vec{A}$ y $\\vec{B}$ concurrentes forman los lados adyacentes de una figura plana. El módulo $|\\vec{A} \\times \\vec{B}|$ coincide numéricamente con",
+      "opts": [
+        "el perímetro del triángulo formado",
+        "el área del paralelogramo",
+        "la diagonal menor del rombo",
+        "la suma de sus módulos",
+        "el ángulo entre los lados"
+      ],
+      "correct": 1,
+      "explicacion": "El módulo del producto vectorial equivale geométricamente al área del paralelogramo que definen ambos vectores al compartir el mismo origen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar la dirección y el sentido exacto del vector perpendicular obtenido al multiplicar vectorialmente $\\vec{A} \\times \\vec{B}$, se utiliza la convención conocida como",
+      "opts": [
+        "método del polígono cerrado",
+        "cálculo de módulo máximo",
+        "teorema de los cosenos",
+        "descomposición en eje horizontal",
+        "regla de la mano derecha"
+      ],
+      "correct": 4,
+      "explicacion": "La dirección del producto vectorial es perpendicular al plano formado por los dos vectores y su sentido se determina mediante la regla de la mano derecha."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita describir rigurosamente si un objeto cambia de lugar respecto a una mesa de laboratorio. Para lograrlo debe definir primero un",
+      "opts": [
+        "valor escalar puro",
+        "sistema de referencia",
+        "módulo sin dirección",
+        "ángulo recto aislado",
+        "camino sin origen"
+      ],
+      "correct": 1,
+      "explicacion": "Un sistema de referencia es el conjunto de coordenadas desde el cual se estudia un movimiento, permitiendo ubicar al objeto en cada instante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos personas describen la ubicación de una misma señal vial: una está parada junto a ella y otra observa desde una esquina lejana. Esta diferencia ilustra que estudiar el movimiento exige",
+      "opts": [
+        "ignorar la posición inicial",
+        "usar solo vectores opuestos",
+        "eliminar todos los ejes",
+        "ubicar al observador respecto al fenómeno",
+        "medir únicamente el área"
+      ],
+      "correct": 3,
+      "explicacion": "La descripción de la posición depende del lugar del observador respecto al fenómeno observado, pues orígenes distintos generan registros distintos de un mismo cuerpo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para rastrear la ubicación exacta de un dron que sube, avanza hacia el norte y se desplaza hacia el este simultáneamente, el sistema de referencia apropiado requiere",
+      "opts": [
+        "tres ejes perpendiculares",
+        "dos ejes en un plano",
+        "un solo eje recto",
+        "ningún eje coordenado",
+        "cuatro ejes paralelos"
+      ],
+      "correct": 0,
+      "explicacion": "Un movimiento en el espacio requiere un sistema tridimensional compuesto por tres ejes perpendiculares (x, y, z) para especificar las tres coordenadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al estudiar una pieza que se desliza únicamente sobre la superficie plana de una mesa horizontal, resulta suficiente simplificar el sistema de referencia empleando",
+      "opts": [
+        "tres ejes en el espacio",
+        "un eje vertical aislado",
+        "un solo punto fijo",
+        "dos rectas paralelas",
+        "dos ejes perpendiculares"
+      ],
+      "correct": 4,
+      "explicacion": "El movimiento confinado a un plano se modela con un sistema bidimensional formado por dos ejes perpendiculares (x e y)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera rueda exclusivamente a lo largo de un riel recto horizontal. La forma más simple de elegir el sistema de referencia para ubicarla consiste en usar",
+      "opts": [
+        "tres ejes tridimensionales",
+        "dos ejes perpendiculares",
+        "un solo eje sobre la recta",
+        "un plano curvo abierto",
+        "dos ejes paralelos iguales"
+      ],
+      "correct": 2,
+      "explicacion": "Un sistema unidimensional emplea un solo eje sobre una recta (x), lo cual basta cuando el cuerpo se mueve exclusivamente en línea recta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un observador analiza el movimiento de una pelota desde el interior de un tren que avanza con movimiento relativo uniforme. Respecto al tipo de sistema de referencia, evalúe:\nI. Es un sistema inercial.\nII. Carece de aceleración propia.\nIII. Está sometido a aceleración.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Un sistema inercial permanece fijo o con movimiento relativo uniforme, por lo que no está acelerado. I y II son correctos; III describe un sistema no inercial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un observador describe la trayectoria de un objeto desde la cabina de un vehículo que se encuentra frenando bruscamente, el marco de referencia empleado es",
+      "opts": [
+        "un sistema inercial fijo",
+        "un vector libre nulo",
+        "un sistema no inercial",
+        "un sistema unidimensional puro",
+        "un vector ortogonal fijo"
+      ],
+      "correct": 2,
+      "explicacion": "Frenar implica estar sometido a una aceleración; por definición, todo sistema de referencia acelerado es un sistema no inercial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un mapa con origen en una plaza central, se traza una flecha desde el origen hasta una ambulancia estacionada; esta flecha representa específicamente",
+      "opts": [
+        "la distancia total recorrida",
+        "un sistema no inercial",
+        "el producto escalar nulo",
+        "la componente vertical sola",
+        "el vector de posición"
+      ],
+      "correct": 4,
+      "explicacion": "El vector de posición une el origen del sistema de referencia con el lugar ocupado por el cuerpo observado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reportar la posición de un cuerpo en el Sistema Internacional (SI), el registro debe expresar una magnitud",
+      "opts": [
+        "escalar medida en segundos",
+        "vectorial medida en metros",
+        "escalar medida en metros",
+        "vectorial medida en segundos",
+        "adimensional sin unidad"
+      ],
+      "correct": 1,
+      "explicacion": "La posición es una magnitud vectorial y su unidad básica en el Sistema Internacional (SI) es el metro (m)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor registra un dron en las coordenadas espaciales $x = 2\\text{ m}$, $y = -3\\text{ m}$ y $z = 5\\text{ m}$. La expresión correcta de su vector de posición tridimensional es",
+      "opts": [
+        "$\\vec{r} = (2\\hat{i} + 3\\hat{j} + 5\\hat{k})\\text{ m}$",
+        "$\\vec{r} = (5\\hat{i} - 3\\hat{j} + 2\\hat{k})\\text{ m}$",
+        "$\\vec{r} = (-2\\hat{i} + 3\\hat{j} - 5\\hat{k})\\text{ m}$",
+        "$\\vec{r} = (2\\hat{i} - 3\\hat{j} + 5\\hat{k})\\text{ m}$",
+        "$\\vec{r} = (2\\hat{j} - 3\\hat{i} + 5\\hat{k})\\text{ m}$"
+      ],
+      "correct": 3,
+      "explicacion": "En tres dimensiones el vector de posición se escribe $\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$, respetando el signo de cada coordenada y asociándola a su vector unitario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bote se acerca gradualmente hacia el origen $(0, 0)$ del sistema de referencia elegido. Según el significado del módulo del vector de posición, ocurre que",
+      "opts": [
+        "su módulo aumenta sin límite",
+        "su módulo se vuelve negativo",
+        "su módulo disminuye hacia cero",
+        "su módulo permanece constante",
+        "carece de relación con distancia"
+      ],
+      "correct": 2,
+      "explicacion": "El módulo del vector de posición equivale a la distancia entre el cuerpo y el origen; al acercarse el bote al origen, dicha distancia disminuye hacia cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una baliza en un plano cartesiano está ubicada en el punto $(6, 8)\\text{ m}$ respecto al origen. La distancia directa desde el origen hasta la baliza es",
+      "opts": [
+        "10 m",
+        "7 m",
+        "2 m",
+        "14 m",
+        "48 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $|\\vec{r}| = \\sqrt{x^2 + y^2}$.\n2. Sustitución: $|\\vec{r}| = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo en el plano se halla a $|\\vec{r}| = 13\\text{ m}$ del origen con coordenada vertical $y = 5\\text{ m}$. Aplicando el despeje $x = \\pm\\sqrt{|\\vec{r}|^2 - y^2}$, los valores posibles de $x$ son",
+      "opts": [
+        "±6 m",
+        "±8 m",
+        "±10 m",
+        "±12 m",
+        "±18 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $x = \\pm\\sqrt{|\\vec{r}|^2 - y^2}$.\n2. Sustitución: $x = \\pm\\sqrt{13^2 - 5^2} = \\pm\\sqrt{169 - 25} = \\pm\\sqrt{144} = \\pm 12\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto aéreo se encuentra en la posición $(3, 4, 12)\\text{ m}$ respecto a una torre en el origen. El módulo de su vector de posición espacial es",
+      "opts": [
+        "7 m",
+        "13 m",
+        "11 m",
+        "16 m",
+        "19 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $|\\vec{r}| = \\sqrt{x^2 + y^2 + z^2}$.\n2. Sustitución: $|\\vec{r}| = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un repartidor sale de un almacén y llega a un cliente siguiendo varias calles curvas; la flecha recta dibujada desde el almacén hasta el cliente representa",
+      "opts": [
+        "la distancia total recorrida",
+        "el vector de posición inicial",
+        "la longitud de trayectoria",
+        "un sistema de referencia",
+        "el vector desplazamiento"
+      ],
+      "correct": 4,
+      "explicacion": "El vector desplazamiento une directamente la posición inicial (almacén) con la posición final (cliente), indicando cuánto y hacia dónde cambió de lugar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para registrar correctamente el desplazamiento de un móvil en el Sistema Internacional (SI), debe considerarse una magnitud",
+      "opts": [
+        "escalar expresada en metros",
+        "vectorial expresada en metros",
+        "vectorial expresada en segundos",
+        "escalar expresada en kilogramos",
+        "vectorial sin unidad física"
+      ],
+      "correct": 1,
+      "explicacion": "El desplazamiento es una magnitud vectorial cuya unidad en el Sistema Internacional (SI) es el metro (m), igual que el vector de posición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una partícula pasa desde la posición inicial $\\vec{r}_i = (3\\hat{i} + 2\\hat{j})\\text{ m}$ hasta la posición final $\\vec{r}_f = (9\\hat{i} + 10\\hat{j})\\text{ m}$. El módulo del vector desplazamiento es",
+      "opts": [
+        "6 m",
+        "8 m",
+        "12 m",
+        "10 m",
+        "14 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i$.\n2. Sustitución: $\\Delta\\vec{r} = (9 - 3)\\hat{i} + (10 - 2)\\hat{j} = (6\\hat{i} + 8\\hat{j})\\text{ m}$.\n3. Módulo: $|\\Delta\\vec{r}| = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil parte de $\\vec{r}_i = 4\\hat{i}\\text{ m}$ y experimenta un desplazamiento $\\Delta\\vec{r} = 7\\hat{i}\\text{ m}$. Aplicando $\\vec{r}_f = \\Delta\\vec{r} + \\vec{r}_i$, su posición final es",
+      "opts": [
+        "$11\\hat{i}$ m",
+        "$-3\\hat{i}$ m",
+        "$7\\hat{i}$ m",
+        "$3\\hat{i}$ m",
+        "$28\\hat{i}$ m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $\\vec{r}_f = \\Delta\\vec{r} + \\vec{r}_i$.\n2. Sustitución: $\\vec{r}_f = 7\\hat{i} + 4\\hat{i} = 11\\hat{i}\\text{ m}$.\nEl distractor $3\\hat{i}$ m proviene de restar en lugar de sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras desplazarse $\\Delta\\vec{r} = 5\\hat{j}\\text{ m}$, una caja queda ubicada en $\\vec{r}_f = 13\\hat{j}\\text{ m}$. Mediante $\\vec{r}_i = \\vec{r}_f - \\Delta\\vec{r}$, su posición inicial era",
+      "opts": [
+        "$5\\hat{j}$ m",
+        "$-8\\hat{j}$ m",
+        "$13\\hat{j}$ m",
+        "$18\\hat{j}$ m",
+        "$8\\hat{j}$ m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $\\vec{r}_i = \\vec{r}_f - \\Delta\\vec{r}$.\n2. Sustitución: $\\vec{r}_i = 13\\hat{j} - 5\\hat{j} = 8\\hat{j}\\text{ m}$.\nVerificación: $8\\hat{j} + 5\\hat{j} = 13\\hat{j}\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos ciclistas salen juntos de un parque y llegan a la misma plaza: uno por una avenida recta y otro por varias calles laterales sinuosas. Respecto a sus desplazamientos, se concluye que",
+      "opts": [
+        "el de la calle curva es mayor",
+        "el de la avenida recta es mayor",
+        "ambos desplazamientos son iguales",
+        "ambos desplazamientos valen cero",
+        "no pueden compararse sin tiempo"
+      ],
+      "correct": 2,
+      "explicacion": "El desplazamiento depende únicamente de los puntos inicial y final, sin importar la trayectoria seguida; por compartir inicio y llegada, ambos ciclistas tienen el mismo desplazamiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un explorador camina por un sendero montañoso lleno de curvas desde el campamento A hasta el refugio B. El módulo de su vector desplazamiento representa exactamente",
+      "opts": [
+        "la distancia recta entre A y B",
+        "la longitud total del sendero curvo",
+        "el promedio de las coordenadas",
+        "el tiempo empleado en el viaje",
+        "el doble del camino recorrido"
+      ],
+      "correct": 0,
+      "explicacion": "El módulo del desplazamiento mide la distancia en línea recta entre la posición inicial y la posición final, siendo la separación más corta entre ambos puntos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un robot se mueve desde el punto inicial $(2, 2)\\text{ m}$ hasta el punto final $(6, 5)\\text{ m}$. Usando la fórmula del módulo plano, $|\\Delta\\vec{r}|$ equivale a",
+      "opts": [
+        "3 m",
+        "4 m",
+        "5 m",
+        "7 m",
+        "9 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $|\\Delta\\vec{r}| = \\sqrt{(x_f - x_i)^2 + (y_f - y_i)^2}$.\n2. Sustitución: $|\\Delta\\vec{r}| = \\sqrt{(6 - 2)^2 + (5 - 2)^2} = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un corredor da tres vueltas completas a una pista circular regresando al punto de partida. Respecto a la distancia recorrida y el desplazamiento, evalúe:\nI. La distancia recorrida es escalar.\nII. Mide toda la trayectoria seguida.\nIII. El desplazamiento resulta nulo.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "La distancia recorrida es escalar y acumula toda la longitud de la trayectoria (las tres vueltas). Como regresa al punto inicial, posición inicial y final coinciden y el desplazamiento vale cero. Todas son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carro de juguete avanza por una pista recta horizontal sin cambiar de sentido ni retroceder. En esta condición específica, la distancia recorrida",
+      "opts": [
+        "es menor que el desplazamiento",
+        "iguala al módulo del desplazamiento",
+        "resulta siempre igual a cero",
+        "se vuelve magnitud vectorial",
+        "duplica el módulo del desplazamiento"
+      ],
+      "correct": 1,
+      "explicacion": "En una trayectoria recta sin retroceso, el camino total seguido coincide exactamente con el segmento recto entre el punto inicial y el final."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dron avanza $6\\text{ m}$ al este y luego $8\\text{ m}$ al norte desde el origen. Al determinar el módulo del desplazamiento resultante y luego el vector unitario en esa dirección, la componente horizontal de dicho vector unitario es",
+      "opts": [
+        "0,4",
+        "0,5",
+        "0,6",
+        "0,8",
+        "1,0"
+      ],
+      "correct": 2,
+      "explicacion": "1. Los desplazamientos son perpendiculares: $\\Delta\\vec{r} = (6\\hat{i} + 8\\hat{j})\\text{ m}$.\n2. Módulo: $|\\Delta\\vec{r}| = \\sqrt{6^2 + 8^2} = 10\\text{ m}$.\n3. Vector unitario: $\\vec{u} = \\frac{6\\hat{i} + 8\\hat{j}}{10} = 0,6\\hat{i} + 0,8\\hat{j}$.\n4. La componente horizontal es 0,6 (sin unidades). El distractor 0,8 es la componente vertical."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un cuerpo parte desde $\\vec{r}_i = (2\\hat{i} + 3\\hat{j})\\text{ m}$, viaja siguiendo un camino curvo y termina en $\\vec{r}_f = (8\\hat{i} + 11\\hat{j})\\text{ m}$. Respecto a esta situación, determine la veracidad de las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El vector desplazamiento mide $(6\\hat{i} + 8\\hat{j})$ m.",
+          "correct": true
+        },
+        {
+          "texto": "El módulo del desplazamiento resulta 10 m.",
+          "correct": true
+        },
+        {
+          "texto": "La distancia recorrida es necesariamente 10 m.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i = (8-2)\\hat{i} + (11-3)\\hat{j} = (6\\hat{i} + 8\\hat{j})\\text{ m}$ (verdadera).\n2. $|\\Delta\\vec{r}| = \\sqrt{6^2 + 8^2} = 10\\text{ m}$ (verdadera).\n3. Como la trayectoria es curva, la distancia recorrida no iguala al módulo del desplazamiento sino que mide toda la curva (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para estudiar un objeto que cae dentro de un tren acelerado, el observador en el tren usa un sistema ___1___, mientras que un poste fijo en tierra corresponde a un sistema ___2___; ambos emplean en el plano ___3___ ejes perpendiculares.",
+      "opts": [
+        [
+          "no inercial",
+          "inercial",
+          "dos"
+        ],
+        [
+          "inercial",
+          "no inercial",
+          "dos"
+        ],
+        [
+          "no inercial",
+          "inercial",
+          "tres"
+        ],
+        [
+          "inercial",
+          "no inercial",
+          "uno"
+        ],
+        [
+          "no inercial",
+          "inercial",
+          "uno"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Un tren acelerado está sometido a aceleración (sistema no inercial); un poste fijo está en reposo (sistema inercial). Un análisis en el plano (bidimensional) emplea dos ejes perpendiculares."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación geométrica con la clasificación o propiedad vectorial correspondiente:",
+      "columnaA": [
+        "1. Dos fuerzas de 10 N a 180°",
+        "2. Dos vectores con producto escalar cero",
+        "3. Dos vectores de igual módulo a 120°"
+      ],
+      "columnaB": [
+        "a) Resultante igual a un solo vector",
+        "b) Vectores ortogonales entre sí",
+        "c) Resultante mínima nula"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1 con c: igual módulo a 180° son opuestos y su resultante mínima es 10 − 10 = 0. 2 con b: producto escalar cero indica ortogonalidad. 3 con a: igual módulo a 120° da resultante igual al módulo individual."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuerza de $12\\text{ N}$ forma $60^\\circ$ con la horizontal ($\\cos 60^\\circ = 0,5$) y otra de $9\\text{ N}$ apunta en el sentido positivo horizontal. Al sumar las componentes horizontales se obtiene un valor en newtons igual a",
+      "opts": [
+        "3 N",
+        "15 N",
+        "12 N",
+        "6 N",
+        "21 N"
+      ],
+      "correct": 1,
+      "explicacion": "1. Componente horizontal de la primera fuerza: $A_x = 12\\cos 60^\\circ = 12(0,5) = 6\\text{ N}$.\n2. La segunda fuerza ya es horizontal en sentido positivo: $B_x = 9\\text{ N}$.\n3. Como ambas apuntan en el mismo sentido horizontal ($0^\\circ$), se suman: $R_x = 6 + 9 = 15\\text{ N}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos vectores en el plano $\\vec{A} = (3\\hat{i} + 4\\hat{j})\\text{ m}$ y $\\vec{B} = (4\\hat{i} - 3\\hat{j})\\text{ m}$ parten del mismo origen. A partir del cálculo de sus módulos y producto escalar, evalúe:\nI. Ambos tienen módulo igual a 5 m.\nII. Su producto escalar vale cero.\nIII. Son vectores ortogonales entre sí.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Módulos: $|\\vec{A}| = \\sqrt{3^2 + 4^2} = 5\\text{ m}$ y $|\\vec{B}| = \\sqrt{4^2 + (-3)^2} = 5\\text{ m}$ (I verdadera).\n2. Producto escalar: $(3)(4) + (4)(-3) = 12 - 12 = 0$ (II verdadera).\n3. Como su producto escalar es cero, son ortogonales (III verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos fuerzas de igual módulo $a = 6\\text{ N}$ actúan sobre un nudo. Según el ángulo $\\theta$ que formen entre sí, determine si las siguientes proposiciones son verdaderas o falsas:",
+      "proposiciones": [
+        {
+          "texto": "Si forman 0°, la resultante es 12 N.",
+          "correct": true
+        },
+        {
+          "texto": "Si forman 120°, la resultante es 6 N.",
+          "correct": true
+        },
+        {
+          "texto": "Si forman 180°, la resultante es 6 N.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. A 0° (resultante máxima): $R = 6 + 6 = 12\\text{ N}$ (verdadera).\n2. A 120° con igual módulo: $R = a = 6\\text{ N}$ (verdadera).\n3. A 180° (resultante mínima): $R = 6 - 6 = 0\\text{ N}$, no 6 N (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El producto ___1___ entrega un número usando el coseno del ángulo, mientras que el producto ___2___ genera un vector perpendicular cuya dirección sigue la ___3___.",
+      "opts": [
+        [
+          "escalar",
+          "vectorial",
+          "mano derecha"
+        ],
+        [
+          "vectorial",
+          "escalar",
+          "mano derecha"
+        ],
+        [
+          "escalar",
+          "vectorial",
+          "resultante mínima"
+        ],
+        [
+          "escalar",
+          "cartesiano",
+          "ley de cosenos"
+        ],
+        [
+          "vectorial",
+          "escalar",
+          "resultante máxima"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "El producto escalar da un número con $AB\\cos\\varphi$; el producto vectorial produce un vector perpendicular cuyo sentido se obtiene con la regla de la mano derecha."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada objetivo de cálculo físico con la operación que permite resolverlo directamente:",
+      "columnaA": [
+        "1. Área del paralelogramo de dos vectores",
+        "2. Distancia recta entre origen y punto",
+        "3. Cambio neto de posición entre dos instantes"
+      ],
+      "columnaB": [
+        "a) Módulo del vector de posición",
+        "b) Diferencia de vectores de posición",
+        "c) Módulo del producto vectorial"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1 con c: $|\\vec{A} \\times \\vec{B}|$ equivale al área del paralelogramo. 2 con a: $|\\vec{r}|$ mide la distancia del cuerpo al origen. 3 con b: $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i$ calcula el desplazamiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil en el plano parte desde el origen y alcanza un punto de coordenada vertical $y = 6\\text{ m}$ cuya distancia al origen es $|\\vec{r}| = 10\\text{ m}$ (con $x$ positivo). Si luego retrocede $3\\text{ m}$ en el eje horizontal, su coordenada horizontal final es",
+      "opts": [
+        "3 m",
+        "4 m",
+        "11 m",
+        "8 m",
+        "5 m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Posición intermedia horizontal: $x = \\sqrt{|\\vec{r}|^2 - y^2} = \\sqrt{10^2 - 6^2} = 8\\text{ m}$.\n2. Retrocede $3\\text{ m}$ en x: $x_f = 8 - 3 = 5\\text{ m}$.\nEl distractor 8 m corresponde a olvidar el retroceso y 11 m a sumarlo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen dos fuerzas de $5\\text{ N}$ cada una formando $60^\\circ$ entre sí ($\\cos 60^\\circ = 0,5$). Evalúe las siguientes afirmaciones:\nI. La resultante mide $5\\sqrt{3}$ N.\nII. Su producto escalar vale 12,5 N².\nIII. La resultante mínima posible con ellas es 10 N.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Igual módulo a $60^\\circ$: $R = 5\\sqrt{3}\\text{ N}$ (I verdadera).\n2. Producto escalar: $5 \\times 5 \\times 0,5 = 12,5\\text{ N}^2$ (II verdadera).\n3. Resultante mínima: $5 - 5 = 0\\text{ N}$, no 10 N (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un dron pasa del origen a la posición $\\vec{r}_f = (2\\hat{i} + 3\\hat{j} + 6\\hat{k})\\text{ m}$. Respecto a su vector posición y desplazamiento, determine la veracidad de:",
+      "proposiciones": [
+        {
+          "texto": "El desplazamiento equivale a su posición final.",
+          "correct": true
+        },
+        {
+          "texto": "Su distancia recta al origen es 7 m.",
+          "correct": true
+        },
+        {
+          "texto": "Solo se requieren dos ejes perpendiculares.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como parte del origen $(0,0,0)$, $\\Delta\\vec{r} = \\vec{r}_f - 0 = \\vec{r}_f$ (verdadera).\n2. $|\\vec{r}| = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7\\text{ m}$ (verdadera).\n3. Por tener componentes i, j y k, requiere tres ejes (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos fuerzas de módulos $A$ y $B$ alcanzan su resultante máxima a ___1___, su resultante mínima a ___2___, y si son perpendiculares se hallan con la ___3___ de la suma de sus cuadrados.",
+      "opts": [
+        [
+          "0°",
+          "90°",
+          "mitad"
+        ],
+        [
+          "180°",
+          "0°",
+          "raíz cuadrada"
+        ],
+        [
+          "90°",
+          "180°",
+          "raíz cuadrada"
+        ],
+        [
+          "0°",
+          "180°",
+          "raíz cuadrada"
+        ],
+        [
+          "60°",
+          "120°",
+          "raíz cuadrada"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "A $0^\\circ$ la resultante es máxima ($A + B$); a $180^\\circ$ es mínima ($A - B$); a $90^\\circ$ se aplica $R = \\sqrt{A^2 + B^2}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada relación física con el despeje algebraico correcto que permite aislar la variable solicitada:",
+      "columnaA": [
+        "1. $A_x = A\\cos\\theta$ para hallar $A$",
+        "2. $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i$ para hallar $\\vec{r}_f$",
+        "3. $\\vec{u} = \\vec{A} / |\\vec{A}|$ para hallar $\\vec{A}$"
+      ],
+      "columnaB": [
+        "a) $\\vec{A} = |\\vec{A}|\\vec{u}$",
+        "b) $\\vec{r}_f = \\Delta\\vec{r} + \\vec{r}_i$",
+        "c) $A = A_x / \\cos\\theta$"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1 con c: se divide ambos lados entre $\\cos\\theta$. 2 con b: se suma $\\vec{r}_i$ a ambos lados. 3 con a: se multiplica ambos lados por $|\\vec{A}|$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuerza de $10\\text{ N}$ forma $30^\\circ$ con el eje horizontal ($\\operatorname{sen} 30^\\circ = 0,5$). Su componente vertical actúa junto a otra fuerza horizontal de $6\\text{ N}$ formando $30^\\circ$ entre ellas. El área del paralelogramo que ambas forman vale",
+      "opts": [
+        "15 N²",
+        "10 N²",
+        "20 N²",
+        "30 N²",
+        "60 N²"
+      ],
+      "correct": 0,
+      "explicacion": "1. Componente vertical: $A_y = 10\\operatorname{sen} 30^\\circ = 10(0,5) = 5\\text{ N}$.\n2. Área del paralelogramo (módulo del producto vectorial): $|\\vec{A}_y \\times \\vec{B}| = 5 \\times 6 \\times \\operatorname{sen} 30^\\circ = 30 \\times 0,5 = 15\\text{ N}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos desplazamientos $\\vec{d}_1$ y $\\vec{d}_2$ de $5\\text{ m}$ cada uno actúan desde el origen. Si su resultante mide $5\\text{ m}$, a partir de la teoría vectorial evalúe:\nI. Forman un ángulo de 120° entre sí.\nII. Su coseno de ángulo vale −0,5.\nIII. La distancia total si se recorren uno tras otro es 10 m.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. $\\cos\\theta = \\frac{5^2 - 5^2 - 5^2}{2(5)(5)} = \\frac{-25}{50} = -0,5$ (II verdadera).\n2. Por caso particular o valor del coseno, $\\theta = 120^\\circ$ (I verdadera).\n3. La distancia recorrida suma las longitudes seguidas: $5 + 5 = 10\\text{ m}$ (III verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un objeto recorre una trayectoria recta desde $\\vec{r}_i = (2\\hat{i} + 2\\hat{j})\\text{ m}$ hasta $\\vec{r}_f = (6\\hat{i} + 5\\hat{j})\\text{ m}$ sin retroceder. Determine la veracidad de:",
+      "proposiciones": [
+        {
+          "texto": "La distancia recorrida mide 5 m.",
+          "correct": true
+        },
+        {
+          "texto": "El desplazamiento es independiente del origen elegido.",
+          "correct": true
+        },
+        {
+          "texto": "El vector posición inicial mide 2 m.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $|\\Delta\\vec{r}| = \\sqrt{(6-2)^2 + (5-2)^2} = \\sqrt{16 + 9} = 5\\text{ m}$; en recta sin retroceso iguala a la distancia (verdadera).\n2. El desplazamiento solo depende de los puntos inicial y final (verdadera).\n3. $|\\vec{r}_i| = \\sqrt{2^2 + 2^2} = \\sqrt{8} \\approx 2,83\\text{ m}$, no 2 m (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El módulo del desplazamiento se expresa en ___1___ en el Sistema Internacional; si dos desplazamientos son ___2___, su producto escalar vale ___3___.",
+      "opts": [
+        [
+          "metros",
+          "equipolentes",
+          "cero"
+        ],
+        [
+          "metros",
+          "ortogonales",
+          "cero"
+        ],
+        [
+          "segundos",
+          "ortogonales",
+          "cero"
+        ],
+        [
+          "metros",
+          "opuestos",
+          "uno"
+        ],
+        [
+          "metros",
+          "ortogonales",
+          "uno"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "El desplazamiento se mide en metros (m) en el SI. Dos vectores ortogonales son perpendiculares y su producto escalar es cero."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición observada en el movimiento o en un sistema de vectores con su consecuencia física:",
+      "columnaA": [
+        "1. Inicio y final coinciden tras una curva",
+        "2. Trayectoria recta sin retroceso alguno",
+        "3. Dos vectores paralelos en igual sentido"
+      ],
+      "columnaB": [
+        "a) Resultante igual a la suma de módulos",
+        "b) Desplazamiento resultante nulo",
+        "c) Distancia igual al módulo del desplazamiento"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1 con b: $\\vec{r}_f = \\vec{r}_i$ implica $\\Delta\\vec{r} = 0$. 2 con c: en recta sin retroceso distancia y módulo del desplazamiento coinciden. 3 con a: a $0^\\circ$ se obtiene resultante máxima $A + B$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un explorador se halla en $\\vec{r}_1 = 4\\hat{i}\\text{ m}$, se desplaza $\\Delta\\vec{r}_1 = 2\\hat{i} + 8\\hat{j}\\text{ m}$ hasta $\\vec{r}_2$ y luego camina de regreso al punto $(0, 0)\\text{ m}$. La magnitud del desplazamiento total en este último tramo desde $\\vec{r}_2$ al origen es",
+      "opts": [
+        "6 m",
+        "8 m",
+        "10 m",
+        "12 m",
+        "14 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Posición intermedia: $\\vec{r}_2 = \\vec{r}_1 + \\Delta\\vec{r}_1 = 4\\hat{i} + (2\\hat{i} + 8\\hat{j}) = (6\\hat{i} + 8\\hat{j})\\text{ m}$.\n2. Tramo final hasta $(0,0)$: $\\Delta\\vec{r}_2 = (0,0) - (6,8) = (-6\\hat{i} - 8\\hat{j})\\text{ m}$.\n3. Módulo: $|\\Delta\\vec{r}_2| = \\sqrt{(-6)^2 + (-8)^2} = \\sqrt{36 + 64} = 10\\text{ m}$."
+    }
+  ]
+}
