@@ -1,0 +1,1163 @@
+{
+  "curso": "Álgebra",
+  "tema": "Función raíz cuadrada",
+  "glosario": {
+    "radicando": "Expresión algebraica ubicada dentro del signo radical.",
+    "raíz principal": "Resultado no negativo de una raíz cuadrada real.",
+    "dominio": "Conjunto de valores permitidos para la variable x.",
+    "rango": "Conjunto de valores resultantes que toma la función.",
+    "vértice": "Punto inicial o extremo donde comienza la curva.",
+    "traslación": "Desplazamiento rígido de una gráfica sin cambiar forma.",
+    "dilatación": "Cambio en la rapidez de crecimiento vertical.",
+    "reflexión": "Inversión simétrica de una gráfica sobre un eje.",
+    "intersección": "Punto donde la gráfica corta un eje coordenado.",
+    "paridad": "Propiedad que clasifica funciones en pares o impares.",
+    "función biyectiva": "Función que cumple ser inyectiva y sobreyectiva.",
+    "función inversa": "Función que deshace la correspondencia de otra función."
+  },
+  "theory": [
+    {
+      "titulo": "Función básica",
+      "puntos": [
+        {
+          "texto": "La regla básica es $f(x) = \\sqrt{x}$ con raíz principal.",
+          "explicacion": "Esta expresión constituye el modelo de referencia para analizar cualquier variación de la curva. Por ejemplo, al evaluar $x = 9$ se obtiene $f(9) = \\sqrt{9} = 3$, descartando el valor negativo."
+        },
+        {
+          "texto": "La «raíz principal» solo toma valores positivos o cero.",
+          "explicacion": "Esta convención garantiza que cada entrada real no negativa produzca una única salida. Así se evita obtener resultados imaginarios y se cumple la definición de función."
+        },
+        {
+          "texto": "El «dominio» abarca todos los reales con $x \\geq 0$.",
+          "explicacion": "No se admiten números negativos porque no tienen raíz cuadrada en el conjunto de los números reales. Si se elige un valor menor que cero, la expresión deja de estar definida."
+        },
+        {
+          "texto": "El «rango» abarca todos los reales con $y \\geq 0$.",
+          "explicacion": "Como el radical sin signo negativo delante nunca devuelve números menores que cero, todas las imágenes se ubican en el semieje vertical no negativo."
+        },
+        {
+          "texto": "La gráfica semeja media parábola acostada de lado.",
+          "explicacion": "Al elevar al cuadrado la igualdad básica resulta $y^2 = x$, que corresponde a una parábola horizontal. La función conserva únicamente la rama superior por usar la raíz principal."
+        },
+        {
+          "texto": "La curva inicia en el punto $(0, 0)$.",
+          "explicacion": "Al evaluar $x = 0$ se obtiene $f(0) = \\sqrt{0} = 0$, y si $f(x) = 0$ entonces $x = 0$. Por eso el origen es la única intersección con ambos ejes coordenados."
+        },
+        {
+          "texto": "La función es «creciente» en todo su dominio.",
+          "explicacion": "A medida que aumentan los valores permitidos de la variable x, el resultado de su raíz cuadrada también aumenta de forma continua, por ejemplo de $f(1) = 1$ a $f(4) = 2$."
+        },
+        {
+          "texto": "La función no es «par» ni «impar».",
+          "explicacion": "Al no existir valores reales para x menor que cero, su dominio carece de simetría respecto al origen. Por ello no puede cumplir ninguna de las dos condiciones de paridad."
+        }
+      ]
+    },
+    {
+      "titulo": "Forma general",
+      "puntos": [
+        {
+          "texto": "La «forma general» es $f(x) = a\\sqrt{x - h} + k$.",
+          "explicacion": "Los parámetros h y k ubican el punto inicial, mientras que a modifica la dirección y la abertura vertical. Por ejemplo, en $f(x) = 2\\sqrt{x - 1} + 3$ se identifica $a = 2$, $h = 1$ y $k = 3$."
+        },
+        {
+          "texto": "El coeficiente $a$ debe ser distinto de cero.",
+          "explicacion": "Si $a$ fuera igual a cero, el radical desaparecería y la expresión se reduciría a una recta horizontal constante $f(x) = k$, perdiendo su naturaleza de función raíz cuadrada."
+        }
+      ]
+    },
+    {
+      "titulo": "Vértice",
+      "puntos": [
+        {
+          "texto": "El «vértice» de la gráfica es el punto $(h, k)$.",
+          "explicacion": "Este punto funciona como extremo inicial desde el cual nace la curva en el plano. Por ejemplo, para $f(x) = \\sqrt{x - 4} + 2$, el vértice se localiza en $(4, 2)$."
+        },
+        {
+          "texto": "El radicando se anula cuando $x$ iguala a $h$.",
+          "explicacion": "Al sustituir $x = h$ en la forma general se obtiene $f(h) = a\\sqrt{h - h} + k = k$. Ese cálculo directo explica por qué el punto inicial siempre tiene coordenadas $(h, k)$."
+        }
+      ]
+    },
+    {
+      "titulo": "Desplazamientos",
+      "puntos": [
+        {
+          "texto": "Sumar dentro del radicando desplaza hacia la izquierda.",
+          "explicacion": "Al escribir $\\sqrt{x + 2}$, el radicando se hace cero en $x = -2$ en lugar de cero. Por eso el inicio de la curva se corre dos unidades a la izquierda."
+        },
+        {
+          "texto": "Restar dentro del radicando desplaza hacia la derecha.",
+          "explicacion": "Al escribir $\\sqrt{x - 3}$, la condición de existencia exige $x \\geq 3$. Así el dominio y el arranque de la gráfica se trasladan tres unidades a la derecha."
+        },
+        {
+          "texto": "Sumar fuera del radical desplaza hacia arriba.",
+          "explicacion": "Agregar una constante positiva fuera de la raíz incrementa cada imagen en esa misma cantidad. La forma curva no cambia, pero toda la gráfica sube verticalmente."
+        },
+        {
+          "texto": "Restar fuera del radical desplaza hacia abajo.",
+          "explicacion": "Restar una constante positiva fuera de la raíz disminuye cada valor de salida en esa misma medida, trasladando la curva hacia la parte inferior del plano."
+        },
+        {
+          "texto": "Los desplazamientos permiten graficar sin construir una tabla.",
+          "explicacion": "Se ubica primero el vértice usando los corrimientos horizontal y vertical, y luego se traza la curva según la dirección del radical, ahorrando tiempo frente a evaluar múltiples puntos."
+        }
+      ]
+    },
+    {
+      "titulo": "Dominio",
+      "puntos": [
+        {
+          "texto": "La «condición de existencia» exige radicando mayor o igual a cero.",
+          "explicacion": "Solo los números no negativos admiten raíz cuadrada real. Por tanto, antes de graficar o evaluar cualquier función radical se debe asegurar que la expresión interior sea $\\geq 0$."
+        },
+        {
+          "texto": "En radicandos lineales se resuelve $ax + b \\geq 0$.",
+          "explicacion": "Esta desigualdad entrega un intervalo cerrado hacia infinito que marca el conjunto válido de entradas. Por ejemplo, en $\\sqrt{x + 2}$ se plantea $x + 2 \\geq 0$, resultando $x \\geq -2$."
+        },
+        {
+          "texto": "Anular el radicando identifica exactamente el caso límite.",
+          "explicacion": "Cuando el interior de la raíz vale cero, la función alcanza la abscisa de su vértice. Más allá de ese borde hacia el lado prohibido no existe gráfica real."
+        }
+      ]
+    },
+    {
+      "titulo": "Rango",
+      "puntos": [
+        {
+          "texto": "Toda raíz cuadrada real produce valor mayor o igual a cero.",
+          "explicacion": "Esta propiedad fija el piso o techo de la gráfica según el signo que antecede al radical. Por ejemplo, en $f(x) = \\sqrt{x + 1} + 1$, como $\\sqrt{x + 1} \\geq 0$, se cumple $f(x) \\geq 1$."
+        },
+        {
+          "texto": "Cuando $a > 0$, el rango inicia en $k$ hasta $+\\infty$.",
+          "explicacion": "Al multiplicar un radical no negativo por un coeficiente positivo se suma una cantidad mayor o igual a cero a $k$. Por ello $k$ representa el valor mínimo de la función."
+        },
+        {
+          "texto": "Cuando $a < 0$, la gráfica se refleja respecto al eje x.",
+          "explicacion": "El signo negativo invierte el signo de todas las salidas del radical antes de sumar $k$. De ese modo, la curva apunta hacia abajo en lugar de crecer hacia arriba."
+        },
+        {
+          "texto": "Cuando $a < 0$, el rango va desde $-\\infty$ hasta $k$.",
+          "explicacion": "Al restar una cantidad no negativa a $k$, ningún valor de salida supera dicho número. Por ejemplo, en $f(x) = -\\sqrt{x - 3} + 2$, el valor máximo es 2 y el rango es $(-\\infty, 2]$."
+        }
+      ]
+    },
+    {
+      "titulo": "Dilatación",
+      "puntos": [
+        {
+          "texto": "Multiplicar por una constante altera la rapidez de crecimiento.",
+          "explicacion": "Este factor modifica la separación vertical entre la curva y la horizontal del vértice. Al evaluar $f(x) = 3\\sqrt{x}$ en $x = 4$ se obtiene 6 en lugar de 2, estirando la gráfica."
+        },
+        {
+          "texto": "Un factor entre 0 y 1 vuelve más lento el crecimiento.",
+          "explicacion": "Las imágenes resultan una fracción de la raíz básica, lo que aplana la inclinación de la curva sin alterar su dominio ni su punto inicial."
+        }
+      ]
+    },
+    {
+      "titulo": "Orientación",
+      "puntos": [
+        {
+          "texto": "La forma $\\sqrt{x - h} + k$ crece hacia la derecha.",
+          "explicacion": "Su dominio es $[h, +\\infty)$ y su rango es $[k, +\\infty)$. Al aumentar $x$ desde $h$, el radicando crece y también lo hace la salida desde $k$."
+        },
+        {
+          "texto": "La forma $-\\sqrt{x - h} + k$ decrece hacia la derecha.",
+          "explicacion": "Su dominio es $[h, +\\infty)$ y su rango es $(-\\infty, k]$. El signo negativo delante del radical hace que las salidas bajen desde el máximo $k$ al aumentar $x$."
+        },
+        {
+          "texto": "La forma $\\sqrt{h - x} + k$ decrece hacia la izquierda.",
+          "explicacion": "La condición $h - x \\geq 0$ limita el dominio a $(-\\infty, h]$ y mantiene el rango en $[k, +\\infty)$. Al avanzar $x$ hacia $h$, el radicando se reduce hacia cero."
+        },
+        {
+          "texto": "La forma $-\\sqrt{h - x} + k$ crece hacia la izquierda.",
+          "explicacion": "Su dominio es $(-\\infty, h]$ y su rango es $(-\\infty, k]$. Resulta de reflejar respecto al eje x la forma anterior, de modo que sube al acercarse $x$ al vértice."
+        }
+      ]
+    },
+    {
+      "titulo": "Intersecciones",
+      "puntos": [
+        {
+          "texto": "Cada «intersección» se obtiene anulando la otra variable.",
+          "explicacion": "En el plano cartesiano, los puntos sobre el eje horizontal tienen ordenada nula y los del eje vertical tienen abscisa nula. Esto determina las ecuaciones de corte."
+        },
+        {
+          "texto": "El corte con el eje x resuelve $f(x) = 0$.",
+          "explicacion": "Se iguala la función a cero y se despeja la variable. Por ejemplo, para $\\sqrt{x - 3} = 0$ se obtiene $x = 3$, dando el punto $(3, 0)$."
+        },
+        {
+          "texto": "El corte con el eje y evalúa $x = 0$.",
+          "explicacion": "Sustituir cero en la regla de correspondencia entrega la ordenada al origen siempre que esa operación resulte válida dentro del conjunto de números reales."
+        },
+        {
+          "texto": "Si cero queda fuera del dominio no hay corte vertical.",
+          "explicacion": "Cuando evaluar $x = 0$ genera un radicando negativo, el punto no existe en el plano real. Así, $\\sqrt{x - 3}$ carece de intersección con el eje vertical."
+        }
+      ]
+    },
+    {
+      "titulo": "Función inversa",
+      "puntos": [
+        {
+          "texto": "La función raíz cuadrada invierte a una función cuadrática.",
+          "explicacion": "Al intercambiar las variables en una parábola vertical y despejar la nueva ordenada se obtiene una expresión radical. Por eso ambas familias de funciones se deshacen entre sí."
+        },
+        {
+          "texto": "La cuadrática requiere dominio restringido para ser «biyectiva».",
+          "explicacion": "Una parábola completa repite valores de salida en ambos lados de su vértice. Solo al tomar una rama desde el vértice cumple ser inyectiva y sobreyectiva para admitir inversa."
+        },
+        {
+          "texto": "Las gráficas inversas son simétricas respecto a $y = x$.",
+          "explicacion": "Al intercambiar la primera y la segunda coordenada de cada punto, la recta diagonal actúa como un espejo que refleja una curva exactamente sobre la otra."
+        },
+        {
+          "texto": "Si $(a, b)$ pertenece a $f$, entonces $(b, a)$ está en su inversa.",
+          "explicacion": "Esta inversión de coordenadas permite trazar la función inversa directamente desde puntos conocidos. Por ejemplo, $(2, 4)$ en $f(x) = x^2$ corresponde a $(4, 2)$ en su inversa $\\sqrt{x}$."
+        },
+        {
+          "texto": "El dominio de la inversa iguala al rango original.",
+          "explicacion": "Los valores de salida de la función de partida se convierten en las entradas permitidas de la función inversa. Este ajuste mantiene la correspondencia exacta entre ambos conjuntos."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante modela una relación con la regla básica $f(x) = \\sqrt{x}$ usando la raíz principal. Si evalúa un número cuya raíz exacta es $7$ y luego evalúa $x = 16$, la suma de ambos resultados obtenidos es",
+      "opts": [
+        "11",
+        "9",
+        "14",
+        "18",
+        "53"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: regla básica $f(x) = \\sqrt{x}$ con raíz principal, un primer valor con resultado 7 y un segundo valor $x = 16$. 2. Procedimiento: $f(16) = \\sqrt{16} = 4$. 3. Operación: $7 + 4 = 11$. 4. Validez: se usa solo la raíz principal positiva. 5. Distractores: 9 resulta de restar 7 y 4 más 6 o confundir $\\sqrt{16}$ con 2; 14 duplica 7; 18 suma $7 + 11$ mal; 53 resulta de sumar 49 y 4 sin sacar la raíz al primero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular $f(25)$ en la función raíz cuadrada básica, un alumno analiza los siguientes enunciados:\nI. El resultado de $f(25)$ es únicamente $5$.\nII. El valor $-5$ también es imagen de $25$ en la función.\nIII. Para $x = 0$, la raíz principal produce $0$.\nLos enunciados correctos son",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: evaluación en $x = 25$ y $x = 0$ bajo raíz principal. 2. Análisis: I es verdadero porque la raíz principal solo toma valores positivos o cero; II es falso porque no admite $-5$ como imagen de la función; III es verdadero porque $\\sqrt{0} = 0$. 3. Distractores: incluyen II como correcto ignorando la unicidad de la raíz principal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se prueban los valores $-9$, $-1$, $0$, $4$ y $16$ en la función raíz cuadrada básica $f(x) = \\sqrt{x}$. La cantidad de valores que sí pertenecen al dominio real de esta función es",
+      "opts": [
+        "1",
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: lista $\\{-9, -1, 0, 4, 16\\}$. 2. Condición: el dominio exige $x \\geq 0$. 3. Evaluación: solo $0$, $4$ y $16$ cumplen la condición, es decir, 3 valores. 4. Validez: $-9$ y $-1$ son negativos y no tienen raíz cuadrada real. 5. Distractores: 2 excluye erróneamente el cero; 4 o 5 incluyen valores negativos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico afirma que la función básica $f(x) = \\sqrt{x}$ entregó una salida negativa en cierta lectura. De acuerdo con el rango de la función, la conclusión correcta es que",
+      "opts": [
+        "la lectura es válida si x crece",
+        "ocurre solo cuando x vale cero",
+        "corresponde a una entrada negativa",
+        "el rango admite negativos pequeños",
+        "la salida negativa resulta imposible"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: supuesta salida negativa en $f(x) = \\sqrt{x}$. 2. Propiedad: el rango es $y \\geq 0$. 3. Conclusión: una salida negativa es imposible porque el radical sin signo negativo delante nunca devuelve valores menores que cero. 4. Distractores: admiten negativos o los vinculan a entradas no permitidas en el dominio real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al elevar al cuadrado la igualdad $y = \\sqrt{x}$ para reconocer la forma geométrica de la función raíz cuadrada básica, se obtiene la curva correspondiente a",
+      "opts": [
+        "una recta creciente desde el origen",
+        "una parábola vertical completa",
+        "media parábola acostada hacia arriba",
+        "dos ramas simétricas respecto al eje",
+        "una circunferencia centrada en cero"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $y = \\sqrt{x}$ equivale a $y^2 = x$ con $y \\geq 0$. 2. Geometría: $y^2 = x$ es una parábola horizontal acostada de lado, pero la raíz principal conserva solo la rama superior. 3. Distractores: confunden la curva con una recta, una parábola vertical, dos ramas completas o una circunferencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el plano cartesiano se traza la función básica $f(x) = \\sqrt{x}$. El único punto donde la curva inicia y corta simultáneamente ambos ejes coordenados tiene coordenadas",
+      "opts": [
+        "(0, 1)",
+        "(0, 0)",
+        "(1, 1)",
+        "(1, 0)",
+        "(-1, 0)"
+      ],
+      "correct": 1,
+      "explicacion": "1. Condición: corte simultáneo con eje x y eje y. 2. Procedimiento: $f(0) = \\sqrt{0} = 0$ y $f(x) = 0$ implica $x = 0$. 3. Resultado: el punto es $(0, 0)$. 4. Distractores: $(0, 1)$, $(1, 0)$ y $(1, 1)$ no anulan ambas coordenadas; $(-1, 0)$ está fuera del dominio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos entradas permitidas $a$ y $b$ de la función básica $f(x) = \\sqrt{x}$ tales que $0 \\leq a < b$, la relación correcta entre sus imágenes es",
+      "opts": [
+        "$f(a) = f(b)$ siempre",
+        "$f(a) > f(b)$ siempre",
+        "$f(a) = -f(b)$ siempre",
+        "$f(a) + f(b) = 0$",
+        "$f(a) < f(b)$ siempre"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: $0 \\leq a < b$ en el dominio. 2. Propiedad: la función raíz cuadrada básica es creciente en todo su dominio. 3. Conclusión: al aumentar la entrada, aumenta la salida, por lo que $f(a) < f(b)$. 4. Distractores: describen función constante, decreciente o valores negativos no pertenecientes al rango."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la paridad de la función básica $f(x) = \\sqrt{x}$, se evalúan los siguientes enunciados:\nI. Es una función par porque tiene valores positivos.\nII. No es par ni impar por falta de dominio negativo.\nIII. Es impar porque inicia en el origen.\nLos enunciados correctos son",
+      "opts": [
+        "Solo II",
+        "Solo I",
+        "Solo III",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Propiedad: la paridad requiere simetría del dominio respecto al origen. 2. Análisis: I es falso porque tener valores positivos no define paridad; II es verdadero porque $x < 0$ no pertenece al dominio; III es falso porque iniciar en $(0, 0)$ no basta para ser impar. 3. Resultado: Solo II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función $f(x) = 3\\sqrt{x - 5} + 2$, identificada con la forma general $f(x) = a\\sqrt{x - h} + k$, el valor numérico de la expresión $a + h - k$ es",
+      "opts": [
+        "0",
+        "4",
+        "6",
+        "10",
+        "-4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Identificación: comparando con $a\\sqrt{x - h} + k$ se tiene $a = 3$, $h = 5$ y $k = 2$. 2. Operación: $a + h - k = 3 + 5 - 2 = 6$. 3. Distractores: $-4$ toma $h = -5$; $0$ calcula $3 - 5 + 2$; $4$ suma mal $3 + 5 - 4$; $10$ suma $3 + 5 + 2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión $f(x) = (m - 4)\\sqrt{x - 1} + 7$, se desea garantizar que siga siendo una función raíz cuadrada. La condición que debe cumplir el parámetro $m$ es",
+      "opts": [
+        "$m = 4$",
+        "$m = 0$",
+        "$m > 7$",
+        "$m \\neq 4$",
+        "$m < 1$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Propiedad: en la forma general $a\\sqrt{x - h} + k$, el coeficiente $a$ debe ser distinto de cero. 2. Planteamiento: $a = m - 4 \\neq 0$, entonces $m \\neq 4$. 3. Validez: si $m = 4$, el radical desaparece y queda la constante $7$. 4. Distractores: $m = 4$ anula la raíz; las otras restringen innecesariamente a $m$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil sigue una trayectoria inicial modelada por $f(x) = 2\\sqrt{x - 4} + 5$, donde el punto inicial corresponde al vértice $(h, k)$. La suma de las coordenadas del vértice es",
+      "opts": [
+        "9",
+        "7",
+        "1",
+        "11",
+        "-1"
+      ],
+      "correct": 0,
+      "explicacion": "1. Forma: $a\\sqrt{x - h} + k$ con $h = 4$ y $k = 5$. 2. Vértice: $(4, 5)$. 3. Operación: $4 + 5 = 9$. 4. Distractores: $1$ resulta de $5 - 4$; $-1$ toma $h = -4$ y suma mal; $7$ usa $a = 2$ más $k = 5$; $11$ suma $2 + 4 + 5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la función $f(x) = 5\\sqrt{x + 3} - 8$, el valor de la variable $x$ que anula el radicando y el valor resultante de $f$ en ese punto son, respectivamente,",
+      "opts": [
+        "3 y -8",
+        "3 y 8",
+        "-3 y 8",
+        "-3 y -8",
+        "0 y -8"
+      ],
+      "correct": 3,
+      "explicacion": "1. Radicando: $x + 3 = 0$ produce $x = -3$. 2. Evaluación: $f(-3) = 5\\sqrt{0} - 8 = -8$. 3. Resultado: $-3$ y $-8$. 4. Distractores: cambian el signo de $h$ o $k$, o sustituyen $x = 0$ en lugar de anular el interior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La gráfica básica $f(x) = \\sqrt{x}$ se transforma en $g(x) = \\sqrt{x + 6}$. El desplazamiento que sufre el punto inicial respecto al origen es",
+      "opts": [
+        "6 unidades hacia arriba",
+        "6 unidades hacia la izquierda",
+        "6 unidades hacia la derecha",
+        "6 unidades hacia abajo",
+        "no sufre ningún desplazamiento"
+      ],
+      "correct": 1,
+      "explicacion": "1. Regla: sumar una constante positiva dentro del radicando desplaza la curva hacia la izquierda. 2. Verificación: $x + 6 = 0$ da $x = -6$. 3. Distractores: confunden izquierda con derecha o desplazan verticalmente como si el 6 estuviera fuera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se compara la función básica $f(x) = \\sqrt{x}$ con $g(x) = \\sqrt{x - 7}$. Si el inicio de $g$ se ubica ahora en $(7, 0)$, el desplazamiento producido fue",
+      "opts": [
+        "7 unidades en diagonal",
+        "7 unidades hacia la izquierda",
+        "7 unidades hacia arriba",
+        "7 unidades hacia abajo",
+        "7 unidades hacia la derecha"
+      ],
+      "correct": 4,
+      "explicacion": "1. Regla: restar una constante positiva dentro del radicando desplaza la gráfica hacia la derecha. 2. Verificación: la condición $x - 7 \\geq 0$ mueve el dominio a $x \\geq 7$. 3. Distractores: invierten el sentido horizontal o confunden con desplazamiento vertical."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La curva $f(x) = \\sqrt{x}$ pasa a ser $g(x) = \\sqrt{x} + 4$. Respecto a cualquier punto $(x, y)$ de la curva original, el punto correspondiente en $g$ cumple",
+      "opts": [
+        "se mueve 4 unidades a la derecha",
+        "se mueve 4 unidades a la izquierda",
+        "se mueve 4 unidades hacia arriba",
+        "se mueve 4 unidades hacia abajo",
+        "multiplica su altura por cuatro"
+      ],
+      "correct": 2,
+      "explicacion": "1. Regla: sumar una constante positiva fuera del radical desplaza la gráfica hacia arriba. 2. Efecto: cada imagen aumenta en 4 unidades sin alterar la forma ni el dominio. 3. Distractores: confunden desplazamiento vertical con horizontal o con dilatación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador baja 5 unidades toda la gráfica de $f(x) = \\sqrt{x}$ sin cambiar su forma ni su dominio. La nueva regla de correspondencia que representa esta curva es",
+      "opts": [
+        "$g(x) = \\sqrt{x + 5}$",
+        "$g(x) = \\sqrt{x} - 5$",
+        "$g(x) = \\sqrt{x} + 5$",
+        "$g(x) = \\sqrt{x - 5}$",
+        "$g(x) = -5\\sqrt{x}$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Regla: restar fuera del radical desplaza hacia abajo. 2. Resultado: $g(x) = \\sqrt{x} - 5$. 3. Distractores: $\\sqrt{x \\pm 5}$ desplazan horizontalmente; $\\sqrt{x} + 5$ sube; $-5\\sqrt{x}$ refleja y dilata."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar $f(x) = \\sqrt{x - 2} + 3$ sin construir una tabla de valores, analice los enunciados:\nI. Primero se ubica el punto $(2, 3)$.\nII. El desplazamiento horizontal es 2 unidades a la derecha.\nIII. El desplazamiento vertical es 3 unidades hacia abajo.\nLos enunciados correctos son",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $h = 2$ y $k = 3$. 2. Análisis: I es verdadero porque $(2, 3)$ es el vértice; II es verdadero porque restar 2 dentro del radical mueve a la derecha; III es falso porque sumar 3 fuera sube la gráfica. 3. Resultado: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se necesita asegurar que la expresión $f(x) = \\sqrt{2x - 8}$ arroje únicamente valores reales. La desigualdad que expresa la condición de existencia correcta es",
+      "opts": [
+        "$2x - 8 \\geq 0$",
+        "$2x - 8 < 0$",
+        "$2x - 8 > 0$",
+        "$2x - 8 \\leq 0$",
+        "$2x - 8 = 0$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Propiedad: el radicando debe ser mayor o igual a cero. 2. Planteamiento: $2x - 8 \\geq 0$. 3. Distractores: $> 0$ excluye erróneamente el cero válido; $\\leq 0$ y $< 0$ admiten negativos; $= 0$ solo encuentra el vértice."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al determinar el dominio de la función $f(x) = \\sqrt{3x + 12}$, el menor número real que pertenece a dicho dominio es",
+      "opts": [
+        "-12",
+        "0",
+        "-4",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Condición: $3x + 12 \\geq 0$. 2. Despeje: $3x \\geq -12$, entonces $x \\geq -4$. 3. Resultado: el menor valor permitido es $-4$. 4. Distractores: $-12$ olvida dividir entre 3; $4$ cambia el signo al despejar; $0$ y $3$ son valores mayores que el borde real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $f(x) = \\sqrt{10 - 2x}$, al anular el radicando se obtiene el caso límite del dominio. El valor límite hallado y su significado gráfico son",
+      "opts": [
+        "2, pendiente inicial",
+        "-5, abscisa del vértice",
+        "10, ordenada del vértice",
+        "5, abscisa del vértice",
+        "0, origen del plano"
+      ],
+      "correct": 3,
+      "explicacion": "1. Planteamiento: $10 - 2x = 0$ produce $x = 5$. 2. Interpretación: anular el radicando identifica exactamente la abscisa del vértice, donde inicia la curva. 3. Distractores: $-5$ falla el signo; $10$, $2$ y $0$ no anulan el interior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para cualquier valor permitido de $x$ en $f(x) = \\sqrt{4x - 4}$, la expresión radical entrega necesariamente un número que cumple",
+      "opts": [
+        "ser mayor o igual a cero",
+        "ser estrictamente positivo",
+        "ser menor o igual a cero",
+        "ser mayor o igual a cuatro",
+        "ser cualquier número real"
+      ],
+      "correct": 0,
+      "explicacion": "1. Propiedad: toda raíz cuadrada real produce un valor mayor o igual a cero. 2. Verificación: cuando $x = 1$, $\\sqrt{0} = 0$, por lo que cero sí se incluye. 3. Distractores: excluyen cero, admiten negativos o confunden el resultado con el coeficiente 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea $f(x) = 2\\sqrt{x - 3} + 5$. Dado que el coeficiente $a = 2$ es positivo, el rango de esta función es el intervalo",
+      "opts": [
+        "$[3, +\\infty)$",
+        "$[2, +\\infty)$",
+        "$(-\\infty, 5]$",
+        "$[5, +\\infty)$",
+        "$(-\\infty, 3]$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $a = 2 > 0$ y $k = 5$. 2. Regla: si $a > 0$, el rango va desde $k$ hasta $+\\infty$. 3. Resultado: $[5, +\\infty)$. 4. Distractores: $[3, +\\infty)$ confunde rango con dominio; $(-\\infty, 5]$ corresponde a $a < 0$; $[2, +\\infty)$ usa $a$ en vez de $k$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si a la función $g(x) = \\sqrt{x - 1}$ se le antepone un signo negativo para obtener $h(x) = -\\sqrt{x - 1}$, el efecto geométrico sobre la gráfica es",
+      "opts": [
+        "una traslación hacia la izquierda",
+        "una reflexión respecto al eje x",
+        "una reflexión respecto al eje y",
+        "un estiramiento vertical sin giro",
+        "un desplazamiento de una unidad abajo"
+      ],
+      "correct": 1,
+      "explicacion": "1. Propiedad: un coeficiente negativo delante del radical refleja la gráfica respecto al eje x. 2. Mecanismo: cada salida cambia de signo, apuntando la curva hacia abajo. 3. Distractores: confunden reflexión vertical con horizontal, traslación o dilatación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $f(x) = -3\\sqrt{x - 1} + 6$, evalúe los siguientes enunciados:\nI. Como $a = -3 < 0$, el valor $6$ es el máximo.\nII. El rango de la función es $(-\\infty, 6]$.\nIII. El rango de la función es $[6, +\\infty)$.\nLos enunciados correctos son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $a = -3 < 0$ y $k = 6$. 2. Análisis: I es verdadero porque se resta una cantidad no negativa a 6; II es verdadero porque el rango va de $-\\infty$ hasta $k = 6$; III es falso porque corresponde a $a > 0$. 3. Resultado: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comparan $f(x) = \\sqrt{x}$ y $g(x) = 3\\sqrt{x}$ al evaluar ambas en $x = 9$. La diferencia positiva entre las dos alturas obtenidas en ese punto es",
+      "opts": [
+        "3",
+        "9",
+        "6",
+        "12",
+        "2"
+      ],
+      "correct": 2,
+      "explicacion": "1. Evaluación: $f(9) = \\sqrt{9} = 3$ y $g(9) = 3\\sqrt{9} = 9$. 2. Operación: $9 - 3 = 6$. 3. Interpretación: el factor 3 altera la rapidez de crecimiento vertical. 4. Distractores: 3 es la altura de $f$; 9 es la altura de $g$; 12 suma ambas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista grafica $f(x) = \\sqrt{x}$ y $h(x) = 0,5\\sqrt{x}$ en el mismo plano. Al comparar ambas curvas para valores positivos de $x$, se observa que $h$",
+      "opts": [
+        "crece con mayor rapidez vertical",
+        "crece con menor rapidez vertical",
+        "se desplaza medio punto arriba",
+        "se refleja bajo el eje horizontal",
+        "tiene distinto vértice inicial"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: factor $0,5$ entre $0$ y $1$. 2. Propiedad: un factor entre 0 y 1 vuelve más lento el crecimiento. 3. Distractores: invierten el efecto, lo confunden con traslación, reflexión o cambio de vértice."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función $f(x) = \\sqrt{x - 4} + 1$ tiene dominio $[4, +\\infty)$ y rango $[1, +\\infty)$. A medida que $x$ aumenta desde $4$, su gráfica",
+      "opts": [
+        "se mantiene horizontal constante",
+        "decrece hacia la derecha",
+        "decrece hacia la izquierda",
+        "crece hacia la izquierda",
+        "crece hacia la derecha"
+      ],
+      "correct": 4,
+      "explicacion": "1. Forma: $\\sqrt{x - h} + k$ con $h = 4$, $k = 1$. 2. Comportamiento: el signo positivo del radical y del término en $x$ indican que crece hacia la derecha. 3. Distractores: corresponden a las otras tres combinaciones de signos o a una constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un modelo se define como $f(x) = -\\sqrt{x - 2} + 5$. Su dominio y su comportamiento gráfico desde el vértice $(2, 5)$ son",
+      "opts": [
+        "$[2, +\\infty)$ y decrece a la derecha",
+        "$[2, +\\infty)$ y crece a la derecha",
+        "$(-\\infty, 2]$ y decrece a la izquierda",
+        "$(-\\infty, 2]$ y crece a la izquierda",
+        "$[5, +\\infty)$ y decrece a la derecha"
+      ],
+      "correct": 0,
+      "explicacion": "1. Forma: $-\\sqrt{x - h} + k$ con $h = 2$, $k = 5$. 2. Condición: $x - 2 \\geq 0$ da dominio $[2, +\\infty)$. 3. Orientación: el signo menos delante del radical hace que decrezca hacia la derecha. 4. Distractores: confunden el sentido o usan $k$ como dominio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice la función $f(x) = \\sqrt{6 - x} + 2$ a través de los siguientes enunciados:\nI. Su dominio es $(-\\infty, 6]$.\nII. Su rango es $[2, +\\infty)$.\nIII. La curva decrece hacia la izquierda.\nIV. Su vértice está en $(6, 2)$.\nLos enunciados correctos son",
+      "opts": [
+        "I y II",
+        "I y IV",
+        "I, II, III y IV",
+        "II, III y IV",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Forma: $\\sqrt{h - x} + k$ con $h = 6$, $k = 2$. 2. Análisis: $6 - x \\geq 0$ da $(-\\infty, 6]$ (I verdadero); el radical es no negativo así que $y \\geq 2$ (II verdadero); esta forma decrece hacia la izquierda al acercarse a 6 (III verdadero); su vértice es $(6, 2)$ (IV verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función raíz cuadrada presenta dominio $(-\\infty, 3]$, rango $(-\\infty, 4]$ y sube conforme $x$ se acerca a $3$ desde la izquierda, su regla corresponde a",
+      "opts": [
+        "$f(x) = \\sqrt{x - 3} + 4$",
+        "$f(x) = -\\sqrt{x - 3} + 4$",
+        "$f(x) = \\sqrt{3 - x} + 4$",
+        "$f(x) = -\\sqrt{3 - x} + 4$",
+        "$f(x) = -\\sqrt{3 - x} - 4$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: dominio $(-\\infty, 3]$ exige $3 - x \\geq 0$; rango $(-\\infty, 4]$ exige signo menos delante del radical y $k = 4$. 2. Regla: $-\\sqrt{3 - x} + 4$, que crece hacia la izquierda. 3. Distractores: cambian el signo del radicando, del radical o de $k$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para ubicar ambos cortes de una función raíz cuadrada con los ejes cartesianos, el criterio general que corresponde aplicar es",
+      "opts": [
+        "anular una variable por vez",
+        "anular ambas variables simultáneamente",
+        "igualar la variable x con y",
+        "elevar el radicando al cuadrado",
+        "tomar solo el vértice inicial"
+      ],
+      "correct": 0,
+      "explicacion": "1. Propiedad: cada intersección se obtiene anulando la otra variable. 2. Aplicación: $y = 0$ halla el corte en eje x y $x = 0$ halla el corte en eje y. 3. Distractores: anular ambas solo prueba el origen; igualar $x = y$ busca simetría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función $f(x) = \\sqrt{x + 5} - 2$ corta al eje horizontal en cierto punto $(x_0, 0)$. El valor de $x_0$ es",
+      "opts": [
+        "-5",
+        "3",
+        "1",
+        "-1",
+        "7"
+      ],
+      "correct": 3,
+      "explicacion": "1. Procedimiento: para el corte con eje x se resuelve $f(x) = 0$. 2. Operación: $\\sqrt{x + 5} - 2 = 0$, entonces $\\sqrt{x + 5} = 2$, elevando al cuadrado $x + 5 = 4$, luego $x = -1$. 3. Verificación: $-1 \\geq -5$ pertenece al dominio. 4. Distractores: $-5$ anula el radicando; $1$ y $3$ cometen errores de signo; $7$ suma mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una gráfica se modela mediante $f(x) = 3\\sqrt{x + 4} - 1$. La ordenada del punto donde esta curva corta al eje vertical es",
+      "opts": [
+        "-1",
+        "5",
+        "3",
+        "1",
+        "11"
+      ],
+      "correct": 1,
+      "explicacion": "1. Procedimiento: para el corte con eje y se evalúa $x = 0$. 2. Operación: $f(0) = 3\\sqrt{0 + 4} - 1 = 3(2) - 1 = 5$. 3. Validez: $x = 0$ está en el dominio $[-4, +\\infty)$. 4. Distractores: $-1$ ignora la raíz; $1$ hace $\\sqrt{4} = 2$ sin multiplicar por 3; $11$ usa 4 en vez de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la función $f(x) = \\sqrt{x - 5} + 2$, evalúe los siguientes enunciados:\nI. El dominio excluye a $x = 0$.\nII. No presenta intersección con el eje y.\nIII. Su corte con el eje y es $(0, 2)$.\nLos enunciados correctos son",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dominio: $x - 5 \\geq 0$ implica $x \\geq 5$, por lo que $0$ queda fuera (I verdadero). 2. Consecuencia: al no existir valor real para $x = 0$, no hay corte vertical (II verdadero, III falso). 3. Resultado: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el estudio de funciones reales, la función raíz cuadrada corresponde naturalmente a la inversa de una función",
+      "opts": [
+        "lineal con pendiente positiva",
+        "constante en todo su dominio",
+        "cuadrática con dominio restringido",
+        "valor absoluto sin restricciones",
+        "lineal con pendiente negativa"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: al intercambiar variables en una parábola vertical y despejar se obtiene una expresión radical. 2. Condición: la cuadrática requiere restringir su dominio para ser biyectiva. 3. Distractores: lineales o valor absoluto no generan función raíz cuadrada al invertirse."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta hallar la inversa de $f(x) = x^2$ considerando todos los reales, pero nota que falla. Para que sea biyectiva y admita inversa raíz cuadrada, debe",
+      "opts": [
+        "eliminar únicamente el punto cero",
+        "restringir el dominio desde el vértice",
+        "multiplicar toda la función por dos",
+        "sumar una constante fuera del cuadrado",
+        "cambiar el signo al término principal"
+      ],
+      "correct": 1,
+      "explicacion": "1. Motivo: la parábola completa repite salidas a ambos lados del vértice. 2. Solución: restringir el dominio a una rama desde el vértice la vuelve inyectiva y sobreyectiva. 3. Distractores: trasladar, dilatar o quitar solo el cero no elimina la repetición de imágenes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en un mismo plano se dibujan una función cuadrática con dominio restringido y su inversa raíz cuadrada, ambas gráficas se reflejan simétricamente respecto a",
+      "opts": [
+        "el eje horizontal x",
+        "el eje vertical y",
+        "la recta horizontal $y = 1$",
+        "la recta vertical $x = 1$",
+        "la recta diagonal $y = x$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Propiedad: las gráficas inversas son simétricas respecto a la recta $y = x$. 2. Motivo: hallar la inversa intercambia las coordenadas $x$ e $y$. 3. Distractores: reflejos respecto a los ejes o rectas desplazadas no corresponden a la inversión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que el punto $(3, 10)$ pertenece a una función cuadrática restringida $f$, el punto correspondiente que pertenece obligatoriamente a su función inversa raíz cuadrada es",
+      "opts": [
+        "(10, 3)",
+        "(-3, 10)",
+        "(3, -10)",
+        "(-10, -3)",
+        "(10, -3)"
+      ],
+      "correct": 0,
+      "explicacion": "1. Propiedad: si $(a, b)$ pertenece a $f$, entonces $(b, a)$ pertenece a su inversa. 2. Aplicación: intercambiando $(3, 10)$ se obtiene $(10, 3)$. 3. Distractores: cambian signos en lugar de intercambiar posiciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función cuadrática restringida tiene dominio $[2, +\\infty)$ y rango $[5, +\\infty)$, el dominio que corresponde a su función inversa raíz cuadrada es",
+      "opts": [
+        "$[2, +\\infty)$",
+        "$(-\\infty, 5]$",
+        "$[5, +\\infty)$",
+        "$(-\\infty, 2]$",
+        "$[0, +\\infty)$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Propiedad: el dominio de la inversa iguala al rango de la función original. 2. Aplicación: como el rango original es $[5, +\\infty)$, el dominio de la inversa es $[5, +\\infty)$. 3. Distractores: usan el dominio original o invierten el sentido del intervalo."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la función $f(x) = 2\\sqrt{x - 3} + 4$, se identifica primero el vértice $(h, k)$ y luego se evalúa la función en $x = 12$. La suma de la ordenada del vértice más el valor de $f(12)$ es",
+      "opts": [
+        "14",
+        "12",
+        "10",
+        "16",
+        "18"
+      ],
+      "correct": 0,
+      "explicacion": "1. Vértice: de $f(x) = 2\\sqrt{x - 3} + 4$ se obtiene $(h, k) = (3, 4)$, así $k = 4$. 2. Evaluación: $f(12) = 2\\sqrt{12 - 3} + 4 = 2\\sqrt{9} + 4 = 2(3) + 4 = 10$. 3. Suma solicitada: $4 + 10 = 14$. 4. Verificación: $x = 12$ cumple $x \\geq 3$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analiza la función raíz cuadrada $f(x) = -\\sqrt{x + 1} + 5$ considerando su dominio, rango y orientación.",
+      "proposiciones": [
+        {
+          "texto": "Su vértice se ubica en el punto $(-1, 5)$.",
+          "correct": true
+        },
+        {
+          "texto": "El dominio corresponde al intervalo $[1, +\\infty)$.",
+          "correct": false
+        },
+        {
+          "texto": "Como el coeficiente principal es negativo, el rango es $(-\\infty, 5]$.",
+          "correct": true
+        },
+        {
+          "texto": "La curva crece hacia la derecha desde su vértice.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Vértice: $x + 1 = 0$ da $h = -1$ y $k = 5$, luego $(-1, 5)$ es verdadero. 2. Dominio: $x + 1 \\geq 0$ da $[-1, +\\infty)$, no $[1, +\\infty)$ (falso). 3. Rango: como $a = -1 < 0$, el rango es $(-\\infty, 5]$ (verdadero). 4. Orientación: la forma $-\\sqrt{x - h} + k$ decrece hacia la derecha (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En la función $f(x) = \\sqrt{x - 4} + 3$, la condición de existencia exige $x \\geq$ ___1___, su vértice es ___2___ y su rango inicia en ___3___.",
+      "opts": [
+        [
+          "-4",
+          "(4, 3)",
+          "3"
+        ],
+        [
+          "3",
+          "(4, 3)",
+          "4"
+        ],
+        [
+          "4",
+          "(-4, 3)",
+          "3"
+        ],
+        [
+          "4",
+          "(4, 3)",
+          "3"
+        ],
+        [
+          "3",
+          "(3, 4)",
+          "4"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Dominio: $x - 4 \\geq 0$ da $x \\geq 4$. 2. Vértice: $(h, k) = (4, 3)$. 3. Rango: como el signo delante del radical es positivo, inicia en $k = 3$ hasta $+\\infty$. 4. Combo correcto: 4, (4, 3) y 3."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada función raíz cuadrada con su dominio y comportamiento correspondiente.",
+      "columnaA": [
+        "1. $f(x) = \\sqrt{x - 2} + 1$",
+        "2. $g(x) = \\sqrt{2 - x} + 1$",
+        "3. $h(x) = -\\sqrt{x - 2} + 1$"
+      ],
+      "columnaB": [
+        "a) Dominio $(-\\infty, 2]$, decrece a la izquierda",
+        "b) Dominio $[2, +\\infty)$, decrece a la derecha",
+        "c) Dominio $[2, +\\infty)$, crece a la derecha"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Para $f$: $x - 2 \\geq 0$ da $[2, +\\infty)$ y signo positivo crece a la derecha (1c). 2. Para $g$: $2 - x \\geq 0$ da $(-\\infty, 2]$ y decrece a la izquierda (2a). 3. Para $h$: dominio $[2, +\\infty)$ y signo negativo decrece a la derecha (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Halle el producto entre el corte con el eje x y el corte con el eje y de la función $f(x) = \\sqrt{x + 4} - 1$. Tomando solo la abscisa del primero y la ordenada del segundo, el producto es",
+      "opts": [
+        "4",
+        "-1",
+        "0",
+        "3",
+        "-3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Corte con eje x: $\\sqrt{x + 4} - 1 = 0$ implica $\\sqrt{x + 4} = 1$, entonces $x + 4 = 1$, luego $x = -3$. 2. Corte con eje y: $f(0) = \\sqrt{0 + 4} - 1 = 2 - 1 = 1$. 3. Producto: $(-3) \\times 1 = -3$. 4. Verificación: ambos valores cumplen el dominio $x \\geq -4$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un taller modela el costo auxiliar $C(x) = 3\\sqrt{x - 1} + 20$ (en soles) según la cantidad $x$ de piezas.",
+      "proposiciones": [
+        {
+          "texto": "La menor cantidad permitida de piezas es $x = 1$.",
+          "correct": true
+        },
+        {
+          "texto": "Para $x = 10$ piezas, el costo auxiliar es 29 soles.",
+          "correct": true
+        },
+        {
+          "texto": "El costo mínimo posible ocurre cuando el radicando vale 1.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Dominio: $x - 1 \\geq 0$ exige $x \\geq 1$ (verdadero). 2. Evaluación: $C(10) = 3\\sqrt{10 - 1} + 20 = 3(3) + 20 = 29$ soles (verdadero). 3. Mínimo: ocurre cuando el radicando vale 0, es decir, en $x = 1$ (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La altura de una planta se modela con $H(t) = 2\\sqrt{t} + 5$. Al iniciar en $t = 0$ mide ___1___; al crecer 4 días aumenta en ___2___ respecto al inicio; y si el factor fuera $0,5$ crecería con ___3___ rapidez.",
+      "opts": [
+        [
+          "2",
+          "4",
+          "mayor"
+        ],
+        [
+          "5",
+          "2",
+          "menor"
+        ],
+        [
+          "5",
+          "4",
+          "menor"
+        ],
+        [
+          "5",
+          "4",
+          "mayor"
+        ],
+        [
+          "0",
+          "4",
+          "menor"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. En $t = 0$: $H(0) = 2\\sqrt{0} + 5 = 5$. 2. En $t = 4$: $H(4) = 2\\sqrt{4} + 5 = 9$, aumentando $9 - 5 = 4$. 3. Factor $0,5$ entre 0 y 1: el crecimiento ocurre con menor rapidez."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una señal de temperatura parte de $f(x) = \\sqrt{x}$ y recibe transformaciones. Relacione cada nueva expresión con su cambio geométrico respecto al origen.",
+      "columnaA": [
+        "1. $g_1(x) = \\sqrt{x + 3} - 2$",
+        "2. $g_2(x) = \\sqrt{x - 3} + 2$",
+        "3. $g_3(x) = -\\sqrt{x + 3} + 2$"
+      ],
+      "columnaB": [
+        "a) Izquierda 3, arriba 2 y reflejada",
+        "b) Derecha 3 y arriba 2",
+        "c) Izquierda 3 y abajo 2"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. $g_1$: sumar 3 dentro mueve izquierda 3 y restar 2 fuera baja 2 (1c). 2. $g_2$: restar 3 dentro mueve derecha 3 y sumar 2 fuera sube 2 (2b). 3. $g_3$: sumar 3 dentro mueve izquierda 3, sumar 2 fuera sube 2 y el menos refleja sobre eje x (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La rapidez $v(x) = 4\\sqrt{x - 2} - 8$ (en m/s) de un carrito depende de la posición $x$ (en metros). Si la posición mínima es $h$ y la posición donde la rapidez se anula es $x_0$, el valor de $h + x_0$ es",
+      "opts": [
+        "4",
+        "6",
+        "12",
+        "10",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dominio: $x - 2 \\geq 0$, así la posición mínima es $h = 2$. 2. Anulación de rapidez (corte con eje x): $4\\sqrt{x - 2} - 8 = 0$, luego $4\\sqrt{x - 2} = 8$, entonces $\\sqrt{x - 2} = 2$, elevando al cuadrado $x - 2 = 4$, así $x_0 = 6$. 3. Suma: $h + x_0 = 2 + 6 = 8$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un terreno rectangular tiene una curva de borde modelada por $y = \\sqrt{9 - x} + 1$, con $x$ e $y$ medidos en metros.",
+      "proposiciones": [
+        {
+          "texto": "El borde cruza el eje vertical en el punto $(0, 4)$.",
+          "correct": true
+        },
+        {
+          "texto": "La curva solo existe para valores $x \\leq 9$.",
+          "correct": true
+        },
+        {
+          "texto": "El borde corta al eje horizontal en $x = 10$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Corte eje y: en $x = 0$, $y = \\sqrt{9} + 1 = 4$, dando $(0, 4)$ (verdadero). 2. Dominio: $9 - x \\geq 0$ implica $x \\leq 9$ (verdadero). 3. Corte eje x: como $y = \\sqrt{9 - x} + 1 \\geq 1 > 0$, nunca corta el eje horizontal (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar $f(x) = -2\\sqrt{x - 4} + 6$, un estudiante determina primero su vértice $(h, k)$ y luego su corte con el eje horizontal $x_0$. El valor de $x_0 - (h + k)$ es",
+      "opts": [
+        "3",
+        "0",
+        "-3",
+        "5",
+        "13"
+      ],
+      "correct": 0,
+      "explicacion": "1. Vértice: $h = 4$ y $k = 6$, así $h + k = 10$. 2. Corte con eje x: $-2\\sqrt{x - 4} + 6 = 0$, entonces $2\\sqrt{x - 4} = 6$, luego $\\sqrt{x - 4} = 3$, elevando al cuadrado $x - 4 = 9$, así $x_0 = 13$. 3. Diferencia: $13 - 10 = 3$. 4. Verificación: $x_0 = 13 \\geq 4$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para hallar la inversa de $f(x) = (x - 2)^2 + 5$ con $x \\geq 2$, su dominio restringido permite que sea ___1___; el dominio de la inversa coincide con el rango original, es decir, $x \\geq$ ___2___; y el punto $(4, 9)$ de $f$ se transforma en ___3___.",
+      "opts": [
+        [
+          "creciente",
+          "5",
+          "(4, 9)"
+        ],
+        [
+          "biyectiva",
+          "2",
+          "(9, 4)"
+        ],
+        [
+          "biyectiva",
+          "5",
+          "(9, 4)"
+        ],
+        [
+          "biyectiva",
+          "5",
+          "(4, 9)"
+        ],
+        [
+          "creciente",
+          "2",
+          "(9, 4)"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Condición de inversa: restringir el dominio desde el vértice vuelve a la cuadrática biyectiva. 2. Dominio de la inversa: iguala al rango original $[5, +\\infty)$, es decir $x \\geq 5$. 3. Simetría: $(4, 9)$ en $f$ pasa a $(9, 4)$ en la inversa."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Al analizar una función raíz cuadrada, relacione cada condición o procedimiento con la consecuencia matemática correcta.",
+      "columnaA": [
+        "1. Resolver $ax + b \\geq 0$",
+        "2. Evaluar $x = 0$ cuando $0$ está fuera del dominio",
+        "3. Cambiar el signo de $a$ de positivo a negativo"
+      ],
+      "columnaB": [
+        "a) Refleja la curva y cambia el rango hacia $-\\infty$",
+        "b) Determina el intervalo de entradas reales permitidas",
+        "c) Confirma que no existe intersección con el eje y"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Desigualdad del radicando: define el dominio real (1b). 2. Cero fuera del dominio: impide hallar un corte real con eje y (2c). 3. Cambio de signo en $a$: refleja respecto al eje x e invierte el rango a $(-\\infty, k]$ (3a)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se compara la función $f(x) = \\sqrt{2x - 6} + 1$ con su intersección respecto a los ejes coordenados.",
+      "proposiciones": [
+        {
+          "texto": "El caso límite del dominio se ubica en $x = 3$.",
+          "correct": true
+        },
+        {
+          "texto": "La gráfica corta al eje vertical en $(0, 1)$.",
+          "correct": false
+        },
+        {
+          "texto": "El rango de la función es $[1, +\\infty)$.",
+          "correct": true
+        },
+        {
+          "texto": "La curva no corta al eje horizontal.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Dominio: $2x - 6 \\geq 0$ da $x \\geq 3$, límite en 3 (verdadero). 2. Eje y: $x = 0$ no pertenece a $[3, +\\infty)$, así no hay corte vertical (falso). 3. Rango: como el radical es no negativo, $y \\geq 1$ (verdadero). 4. Eje x: $y \\geq 1$ nunca llega a 0 (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función cuadrática $f(x) = x^2 + 3$ con dominio $[0, +\\infty)$ tiene una inversa raíz cuadrada $g(x)$. Si el menor valor del dominio de $g$ es $p$, y la imagen $g(19)$ es $q$, el valor de $p + q$ es",
+      "opts": [
+        "7",
+        "5",
+        "4",
+        "11",
+        "16"
+      ],
+      "correct": 0,
+      "explicacion": "1. Rango de $f$: como $x \\geq 0$, $x^2 \\geq 0$, luego $f(x) \\geq 3$. Por propiedad, el dominio de $g$ es $[3, +\\infty)$, así $p = 3$. 2. Hallando $q$: $g(19) = q$ implica $f(q) = 19$, entonces $q^2 + 3 = 19$, luego $q^2 = 16$, tomando $q \\geq 0$ resulta $q = 4$. 3. Suma: $p + q = 3 + 4 = 7$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para la función $f(x) = -\\sqrt{4 - x} + 2$, el dominio termina en $x =$ ___1___, su comportamiento es ___2___ hacia la izquierda y el punto $(0, 0)$ ___3___ pertenece a su gráfica.",
+      "opts": [
+        [
+          "4",
+          "creciente",
+          "no"
+        ],
+        [
+          "4",
+          "decreciente",
+          "sí"
+        ],
+        [
+          "-4",
+          "creciente",
+          "no"
+        ],
+        [
+          "4",
+          "creciente",
+          "sí"
+        ],
+        [
+          "2",
+          "decreciente",
+          "sí"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Dominio: $4 - x \\geq 0$ da $x \\leq 4$, terminando en 4. 2. Orientación: la forma $-\\sqrt{h - x} + k$ es creciente hacia la izquierda. 3. Verificación en $(0, 0)$: $f(0) = -\\sqrt{4 - 0} + 2 = -2 + 2 = 0$, luego sí pertenece."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "A partir de la función $f(x) = a\\sqrt{x - h} + k$, relacione cada caso con el rango y la existencia de corte en el eje x.",
+      "columnaA": [
+        "1. $a > 0$ y $k > 0$",
+        "2. $a > 0$ y $k < 0$",
+        "3. $a < 0$ y $k < 0$"
+      ],
+      "columnaB": [
+        "a) Rango $(-\\infty, k]$, sin corte en eje x",
+        "b) Rango $[k, +\\infty)$, con corte en eje x",
+        "c) Rango $[k, +\\infty)$, sin corte en eje x"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. Con $a > 0$ y $k > 0$: rango $[k, +\\infty)$ siempre positivo, nunca llega a 0 (1c). 2. Con $a > 0$ y $k < 0$: parte bajo el eje x y sube hacia $+\\infty$, así sí cruza eje x (2b). 3. Con $a < 0$ y $k < 0$: rango $(-\\infty, k]$ siempre negativo, no cruza eje x (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen dos funciones: $f(x) = 3\\sqrt{x - 1} + 2$ y $g(x) = -\\sqrt{x - 1} + 10$. Ambas parten de $x = 1$ y sus gráficas se cortan en un único punto $(x_c, y_c)$. El valor de $x_c + y_c$ es",
+      "opts": [
+        "9",
+        "11",
+        "17",
+        "15",
+        "13"
+      ],
+      "correct": 4,
+      "explicacion": "1. Igualación: $3\\sqrt{x - 1} + 2 = -\\sqrt{x - 1} + 10$. 2. Despeje: $4\\sqrt{x - 1} = 8$, entonces $\\sqrt{x - 1} = 2$, elevando al cuadrado $x - 1 = 4$, así $x_c = 5$. 3. Ordenada: $y_c = 3(2) + 2 = 8$. 4. Verificación en $g$: $-2 + 10 = 8$. 5. Suma: $x_c + y_c = 5 + 8 = 13$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante afirma que $f(x) = \\sqrt{x - 4}$ y $g(x) = x^2 + 4$ con $x \\geq 0$ son funciones inversas entre sí.",
+      "proposiciones": [
+        {
+          "texto": "El dominio de $f$ coincide con el rango de $g$.",
+          "correct": true
+        },
+        {
+          "texto": "El punto $(2, 8)$ de $g$ corresponde al punto $(8, 2)$ en $f$.",
+          "correct": true
+        },
+        {
+          "texto": "Si $g$ no restringe su dominio a $x \\geq 0$, sigue teniendo a $f$ como inversa.",
+          "correct": false
+        },
+        {
+          "texto": "Ambas gráficas son simétricas respecto a la recta $y = x$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Dominio/rango: $Dom(f) = [4, +\\infty) = Ran(g)$ (verdadero). 2. Puntos inversos: $g(2) = 2^2 + 4 = 8$ y $f(8) = \\sqrt{8 - 4} = 2$ (verdadero). 3. Biyectividad: sin restringir el dominio desde el vértice, la cuadrática no es biyectiva (falso). 4. Simetría: las gráficas inversas se reflejan en $y = x$ (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función de la forma $f(x) = a\\sqrt{x - h} + k$ tiene vértice $(2, 6)$, corta al eje x en $(11, 0)$ y es decreciente hacia la derecha. El valor de $a + h + k$ es",
+      "opts": [
+        "4",
+        "8",
+        "6",
+        "10",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: vértice $(2, 6)$ da $h = 2$ y $k = 6$, así $f(x) = a\\sqrt{x - 2} + 6$. 2. Corte en eje x: $f(11) = 0$ implica $a\\sqrt{11 - 2} + 6 = 0$, entonces $a(3) + 6 = 0$, resultando $a = -2$. 3. Verificación: como $a = -2 < 0$, efectivamente decrece hacia la derecha. 4. Suma: $a + h + k = -2 + 2 + 6 = 6$."
+    }
+  ]
+}

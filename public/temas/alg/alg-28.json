@@ -1,0 +1,1268 @@
+{
+  "curso": "Álgebra",
+  "tema": "Función par e impar",
+  "glosario": {
+    "Dominio simétrico": "Conjunto donde cada elemento incluye su opuesto.",
+    "Simetría axial": "Reflejo exacto de una gráfica respecto al eje vertical.",
+    "Simetría central": "Invariancia gráfica al girar 180 grados sobre el origen.",
+    "Función nula": "Función cuyo valor es cero en todo su dominio.",
+    "Función inyectiva": "Función donde distintos valores producen imágenes distintas.",
+    "Función invertible": "Función que admite una inversa bien definida.",
+    "Composición de funciones": "Aplicación sucesiva de una función sobre otra.",
+    "Término independiente": "Término constante que no contiene la variable."
+  },
+  "theory": [
+    {
+      "titulo": "Función par",
+      "puntos": [
+        {
+          "texto": "Una «función par» cumple f(-x) = f(x) en su dominio.",
+          "explicacion": "Esta igualdad establece que invertir el signo de la variable de entrada no altera el resultado obtenido, por lo que dos entradas opuestas siempre generan exactamente la misma imagen."
+        },
+        {
+          "texto": "Toda función par exige un «dominio simétrico» respecto al origen.",
+          "explicacion": "Para poder evaluar f(-x) y compararlo con f(x), resulta indispensable que cada vez que un valor x pertenezca al dominio, su opuesto -x también esté incluido en él."
+        },
+        {
+          "texto": "La gráfica par presenta «simetría axial» respecto al eje y.",
+          "explicacion": "Como x y -x comparten la misma altura en el plano cartesiano, la curva del lado izquierdo es el reflejo exacto de la curva ubicada al lado derecho del eje vertical."
+        },
+        {
+          "texto": "La regla se comprueba sustituyendo x por -x.",
+          "explicacion": "Se aplica cuando se quiere verificar paridad de manera algebraica sin necesidad de trazar la curva, comprobando que la expresión resultante conserve su forma original tras simplificar signos."
+        },
+        {
+          "texto": "Ninguna función par es inyectiva sin restringir su dominio.",
+          "explicacion": "Al asignar la misma imagen a cada par de valores opuestos x y -x, incumple la unicidad de preimágenes y tampoco admite inversa a menos que se limite previamente el dominio."
+        }
+      ]
+    },
+    {
+      "titulo": "Función impar",
+      "puntos": [
+        {
+          "texto": "Una «función impar» cumple f(-x) = -f(x) en su dominio.",
+          "explicacion": "Esta condición indica que cambiar el signo de la entrada provoca también el cambio de signo en la salida, generando imágenes opuestas para valores opuestos de x."
+        },
+        {
+          "texto": "Toda función impar requiere un «dominio simétrico» respecto al origen.",
+          "explicacion": "La comparación entre f(-x) y -f(x) carece de sentido si el opuesto de un elemento del dominio no pertenece al mismo conjunto de valores permitidos."
+        },
+        {
+          "texto": "La gráfica impar tiene «simetría central» respecto al origen.",
+          "explicacion": "Si se gira toda la curva 180° tomando el punto (0, 0) como eje de rotación, la figura resultante coincide exactamente con la gráfica inicial."
+        },
+        {
+          "texto": "Si cero pertenece al dominio impar, entonces f(0) = 0.",
+          "explicacion": "Al reemplazar x por 0 en la igualdad f(-x) = -f(x) se obtiene f(0) = -f(0), lo que obliga a que la gráfica pase por el origen y permite descartar paridad impar cuando esto falla."
+        },
+        {
+          "texto": "Algunas funciones impares logran ser inyectivas en todo su dominio.",
+          "explicacion": "A diferencia de las pares, valores opuestos no repiten imagen sino que cambian de signo; sin embargo, no toda función impar garantiza esta propiedad en todos los casos."
+        }
+      ]
+    },
+    {
+      "titulo": "Función sin paridad",
+      "puntos": [
+        {
+          "texto": "Una «función sin paridad» incumple ambas igualdades de paridad.",
+          "explicacion": "Se clasifica así cuando al evaluar f(-x) en el dominio no se obtiene ni la expresión original f(x) ni su opuesto exacto -f(x)."
+        },
+        {
+          "texto": "Un dominio no simétrico descarta de inmediato cualquier paridad.",
+          "explicacion": "Cuando existe al menos un valor x en el dominio cuyo opuesto -x queda fuera de él, no es posible comparar las imágenes opuestas ni clasificar la función como par o impar."
+        }
+      ]
+    },
+    {
+      "titulo": "Función nula",
+      "puntos": [
+        {
+          "texto": "La «función nula» f(x) = 0 es par e impar.",
+          "explicacion": "Es la única función real sobre un dominio simétrico que satisface de forma simultánea ambas definiciones de paridad."
+        },
+        {
+          "texto": "Igualar f(x) con -f(x) deduce que 2f(x) = 0.",
+          "explicacion": "Al exigir que una misma función sea par e impar a la vez, se cumple f(x) = f(-x) = -f(x); al sumar f(x) en ambos lados se concluye que f(x) vale cero en todo el dominio."
+        }
+      ]
+    },
+    {
+      "titulo": "Constante no nula",
+      "puntos": [
+        {
+          "texto": "La «constante no nula» f(x) = k siempre es par.",
+          "explicacion": "Al no depender de la variable x, reemplazar x por -x mantiene intacto el valor constante k, cumpliéndose siempre f(-x) = f(x) en cualquier dominio simétrico."
+        }
+      ]
+    },
+    {
+      "titulo": "Paridad polinómica",
+      "puntos": [
+        {
+          "texto": "Un «polinomio par» solo tiene exponentes pares y término independiente.",
+          "explicacion": "Funciona porque toda potencia de exponente par elimina el signo negativo de x, mientras que el término constante no cambia al sustituir x por -x."
+        },
+        {
+          "texto": "Un «polinomio impar» solo tiene exponentes impares sin término independiente.",
+          "explicacion": "Funciona porque cada potencia impar conserva el signo negativo y permite factorizarlo delante de toda la expresión; un término constante rompería esta inversión de signo."
+        },
+        {
+          "texto": "Un «polinomio mixto» combina exponentes pares e impares sin paridad.",
+          "explicacion": "Al cambiar x por -x, una parte de los términos conserva su signo y otra parte lo invierte, impidiendo recuperar tanto f(x) como -f(x)."
+        }
+      ]
+    },
+    {
+      "titulo": "Funciones de referencia",
+      "puntos": [
+        {
+          "texto": "La función cuadrática x² es una función par.",
+          "explicacion": "Al elevar -x al cuadrado el signo negativo desaparece y devuelve el mismo valor x², sirviendo como referencia rápida de simetría axial sin necesidad de graficar."
+        },
+        {
+          "texto": "La función valor absoluto |x| es una función par.",
+          "explicacion": "Tanto x como su opuesto -x tienen la misma distancia al origen, por lo que sus imágenes coinciden exactamente en todo el conjunto de los números reales."
+        },
+        {
+          "texto": "La función coseno es una función par de referencia.",
+          "explicacion": "Su expresión conserva la misma imagen al cambiar el signo del argumento, manteniendo simetría respecto al eje vertical."
+        },
+        {
+          "texto": "La función lineal pura mx es una función impar.",
+          "explicacion": "Al no presentar término independiente, multiplicar m por -x produce exactamente el opuesto de mx y garantiza simetría respecto al origen."
+        },
+        {
+          "texto": "La función cúbica x³ es una función impar.",
+          "explicacion": "Elevar -x al cubo conserva el signo negativo y genera -x³, produciendo imágenes opuestas para valores opuestos del dominio."
+        },
+        {
+          "texto": "La función seno es una función impar de referencia.",
+          "explicacion": "Invertir el signo de su entrada cambia también el signo de su salida, reflejando simetría rotacional de 180° alrededor del origen."
+        },
+        {
+          "texto": "La función recíproca 1 ÷ x es impar sin incluir cero.",
+          "explicacion": "Aunque el origen no pertenece al dominio, todo real no nulo tiene su opuesto en él y dividir 1 entre -x equivale a negar la función original."
+        },
+        {
+          "texto": "La lineal mx + b con b no nulo pierde paridad.",
+          "explicacion": "La presencia del término independiente b impide que f(-x) sea igual a -f(x) y también impide que iguale a f(x), anulando ambas simetrías."
+        },
+        {
+          "texto": "La raíz cuadrada √x carece de paridad.",
+          "explicacion": "Su dominio real no incluye valores negativos, por lo que no es simétrico respecto al origen e imposibilita evaluar f(-x)."
+        },
+        {
+          "texto": "Las funciones exponencial y logaritmo natural carecen de paridad.",
+          "explicacion": "Estas funciones de referencia no satisfacen la igualdad par ni la impar en sus dominios habituales, por lo que no exhiben simetría axial ni central."
+        }
+      ]
+    },
+    {
+      "titulo": "Operaciones algebraicas",
+      "puntos": [
+        {
+          "texto": "La suma o resta de funciones pares resulta par.",
+          "explicacion": "Cada sumando conserva su propio signo al evaluar en -x, de modo que la combinación total permanece idéntica a la original."
+        },
+        {
+          "texto": "La suma o resta de funciones impares resulta impar.",
+          "explicacion": "Cada término invierte su signo al evaluar en -x, lo que permite extraer el signo negativo como factor común de toda la suma o diferencia."
+        },
+        {
+          "texto": "Sumar una par con una impar no garantiza paridad.",
+          "explicacion": "Al evaluar en -x una parte conserva su signo y la otra lo invierte, por lo que en general no se obtiene paridad definida salvo en casos excepcionales."
+        },
+        {
+          "texto": "El producto de dos pares o dos impares es par.",
+          "explicacion": "En el caso de dos pares ninguno cambia de signo; en el de dos impares ambos se niegan y el producto de dos signos negativos vuelve a ser positivo."
+        },
+        {
+          "texto": "El producto de par e impar resulta impar.",
+          "explicacion": "Uno de los factores mantiene su signo y el otro lo invierte al evaluar en -x, dejando un solo signo negativo en el resultado final."
+        },
+        {
+          "texto": "El cociente de igual paridad resulta siempre par.",
+          "explicacion": "Tanto numerador como denominador conservan su signo si ambos son pares, o se niegan juntos si ambos son impares y sus signos se cancelan."
+        },
+        {
+          "texto": "El cociente de par e impar resulta impar.",
+          "explicacion": "Un único signo negativo queda presente en el numerador o en el denominador tras evaluar en -x, invirtiendo el signo de toda la fracción."
+        },
+        {
+          "texto": "El cociente exige excluir donde el denominador vale cero.",
+          "explicacion": "Antes de afirmar la paridad de una división de funciones, es necesario asegurar que la restricción del denominador preserve un dominio simétrico."
+        },
+        {
+          "texto": "Un múltiplo constante conserva la paridad original.",
+          "explicacion": "Multiplicar una función por un número real constante no altera cómo se comporta el signo al sustituir x por -x."
+        }
+      ]
+    },
+    {
+      "titulo": "Composición de funciones",
+      "puntos": [
+        {
+          "texto": "Componer dos funciones pares produce una función par.",
+          "explicacion": "Al evaluar f(g(-x)), la función interna g absorbe el signo negativo y entrega el mismo argumento g(x) a la función externa f."
+        },
+        {
+          "texto": "Componer dos funciones impares produce una función impar.",
+          "explicacion": "La función interna g saca un signo negativo como f(-g(x)), y al ser f también impar vuelve a extraerlo hasta obtener -f(g(x))."
+        },
+        {
+          "texto": "Componer una función par y una impar es par.",
+          "explicacion": "Si la interna es impar, la externa par anula el signo negativo; si la interna es par, elimina el signo antes de que actúe la externa."
+        },
+        {
+          "texto": "Toda composición con interna par resulta siempre par.",
+          "explicacion": "Funciona porque g(-x) = g(x) neutraliza el signo negativo desde el primer paso, sin importar la paridad que tenga la función externa f."
+        }
+      ]
+    },
+    {
+      "titulo": "Descomposición en paridad",
+      "puntos": [
+        {
+          "texto": "Toda función en dominio simétrico equivale a P(x) + I(x).",
+          "explicacion": "Se aplica para separar expresiones mixtas sin paridad en la suma de una componente par y una componente impar que se pueden analizar por separado."
+        },
+        {
+          "texto": "La «parte par» es P(x) = (f(x) + f(-x)) ÷ 2.",
+          "explicacion": "Al sustituir x por -x se intercambian los dos términos de la suma en el numerador, dejando el resultado idéntico y garantizando su paridad par."
+        },
+        {
+          "texto": "La «parte impar» es I(x) = (f(x) - f(-x)) ÷ 2.",
+          "explicacion": "Al sustituir x por -x se invierte el orden de la resta en el numerador, lo que equivale a cambiar el signo de toda la fracción."
+        },
+        {
+          "texto": "Sumar P(x) y I(x) recupera exactamente f(x).",
+          "explicacion": "Funciona porque al unir ambas fracciones los términos f(-x) y -f(-x) se cancelan entre sí, quedando 2f(x) ÷ 2 que se simplifica en f(x)."
+        },
+        {
+          "texto": "Esta descomposición es única para cada función.",
+          "explicacion": "Sobre un mismo dominio simétrico no existen dos pares distintos de funciones par e impar cuya suma reproduzca la misma función original f(x)."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función con dominio simétrico cumple f(4) = 11 y se sabe que es par. Si un estudiante evalúa la función en x = -4, el valor que obtiene es",
+      "opts": [
+        "-11",
+        "4",
+        "11",
+        "-4",
+        "0"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: dominio simétrico, f(4) = 11 y f es par. 2. Relación: por definición par, f(-x) = f(x). 3. Operación: sustituyendo x = 4 se obtiene f(-4) = f(4) = 11. 4. Válido porque conserva el signo. 5. Errores: -11 aplica regla impar; 4 y -4 confunden la entrada con la imagen; 0 asume que pasa por el origen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea determinar si una función definida en el intervalo cerrado [-3, 5] puede ser par. Considerando únicamente la condición sobre su conjunto de entradas, se concluye que",
+      "opts": [
+        "Sí es par en todo intervalo",
+        "No puede ser par por asimetría",
+        "Es par si f(0) vale cero",
+        "Solo cambia signo en el tres",
+        "Su dominio sí incluye todo opuesto"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: dominio [-3, 5]. 2. Condición: una función par exige dominio simétrico respecto al origen. 3. Verificación: x = 4 pertenece al dominio, pero -4 no pertenece. 4. Conclusión: no puede ser par. 5. Errores: afirmar que sí es par ignora la simetría; f(0) = 0 corresponde a impares; las demás contradicen el intervalo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La gráfica de una función par contiene el punto P(-2, 7) en el plano cartesiano. Por la propiedad geométrica de este tipo de funciones, otro punto que necesariamente pertenece a la gráfica es",
+      "opts": [
+        "(2, -7)",
+        "(-2, -7)",
+        "(7, -2)",
+        "(2, 7)",
+        "(0, 7)"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: punto (-2, 7) en gráfica par. 2. Propiedad: simetría axial respecto al eje y. 3. Operación: al reflejar (-2, 7) sobre el eje y cambia el signo de la abscisa y se mantiene la ordenada, dando (2, 7). 4. Válido porque f(2) = f(-2) = 7. 5. Errores: (2, -7) usa simetría central; (-2, -7) refleja en el eje x; (7, -2) invierte ejes; (0, 7) asume valor constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comprobar algebraicamente la función f(x) = x² + 5, se evalúan las siguientes afirmaciones:\nI. Reemplazar x por -x da (-x)² + 5.\nII. Al simplificar se obtiene x² + 5.\nIII. Como cambia el signo de 5, no es par.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f(x) = x² + 5. 2. Procedimiento: sustituir x por -x produce f(-x) = (-x)² + 5. 3. Simplificación: (-x)² = x², luego f(-x) = x² + 5 = f(x). 4. Válido: I y II son correctas. 5. Error: III es falsa porque el término constante 5 no depende de x y no cambia de signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico intenta construir la función inversa de una función par definida en [-6, 6] sin cambiar su dominio. La razón por la cual no puede hacerlo directamente es que",
+      "opts": [
+        "Dos opuestos comparten la misma imagen",
+        "Su gráfica no cruza el eje",
+        "Carece de valores positivos en salida",
+        "Falla al evaluar el número cero",
+        "Siempre es una función constante nula"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: función par en [-6, 6]. 2. Propiedad: ninguna función par es inyectiva ni invertible sin restringir dominio. 3. Razonamiento: cada par x y -x genera el mismo valor de salida, impidiendo una inversa única. 4. Válido: opción 0. 5. Errores: las demás opciones son falsas respecto a las funciones pares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función impar definida en los reales satisface f(-3) = 8. Si se requiere calcular el valor exacto de f(3), el resultado correspondiente es",
+      "opts": [
+        "8",
+        "3",
+        "-3",
+        "-8",
+        "0"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: f impar y f(-3) = 8. 2. Relación: f(-x) = -f(x). 3. Operación: sustituyendo x = 3 resulta f(-3) = -f(3), entonces 8 = -f(3) y f(3) = -8. 4. Válido: entradas opuestas dan imágenes opuestas. 5. Errores: 8 usa regla par; 3 y -3 confunden variable con imagen; 0 supone función nula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza si una función definida en el dominio [-4, 4] excepto en x = 2 puede ser impar. A partir del dominio dado, se afirma correctamente que",
+      "opts": [
+        "Sí cumple por incluir casi todo",
+        "Solo es impar para números pares",
+        "Es par por faltar el dos",
+        "Necesita excluir también al cero real",
+        "No es impar por faltar simetría"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: dominio [-4, 4] sin el 2. 2. Condición: toda función impar requiere dominio simétrico. 3. Verificación: x = -2 pertenece al dominio, pero su opuesto 2 fue excluido. 4. Conclusión: no puede ser impar. 5. Errores: aceptar simetría parcial, exigir exclusión del cero o confundir con par violan la condición de dominio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La curva de una función impar pasa por el punto Q(5, -9). Si se aplica la rotación que caracteriza a estas gráficas alrededor del origen, el punto donde debe ubicarse su simétrico es",
+      "opts": [
+        "(-5, 9)",
+        "(-5, -9)",
+        "(5, 9)",
+        "(-9, 5)",
+        "(9, -5)"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: punto (5, -9) en gráfica impar. 2. Propiedad: simetría central por rotación de 180° respecto al origen. 3. Operación: cambian de signo ambas coordenadas, obteniéndose (-5, 9). 4. Válido porque f(-5) = -f(5) = 9. 5. Errores: (-5, -9) aplica simetría axial eje y; (5, 9) refleja eje x; (-9, 5) y (9, -5) intercambian coordenadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función h tiene como dominio todos los reales y su gráfica corta al eje vertical en (0, 2). Respecto a la posible paridad impar de h, se evalúa:\nI. Como 0 está en el dominio, debería cumplir h(0) = 0.\nII. El corte en (0, 2) descarta que h sea impar.\nIII. La función h es obligatoriamente par.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: dominio real y h(0) = 2. 2. Regla: en toda función impar que contiene al cero se cumple f(0) = 0. 3. Evaluación: h(0) = 2 contradice h(0) = 0, descartando paridad impar. 4. Válido: I y II son correctas. 5. Error: III es falsa porque no cumplir imparidad no obliga a que sea par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar el comportamiento de distintas funciones impares respecto a la inyectividad, la conclusión válida es que",
+      "opts": [
+        "Ninguna función impar puede ser inyectiva",
+        "Toda función impar es siempre inyectiva",
+        "Solo son inyectivas fuera del origen",
+        "Algunas impares son inyectivas en dominio",
+        "Las impares repiten siempre igual imagen"
+      ],
+      "correct": 3,
+      "explicacion": "1. Concepto: relación entre paridad impar e inyectividad. 2. Principio: una función impar puede ser inyectiva, pero no todas lo son. 3. Razonamiento: valores opuestos no repiten imagen sino que cambian de signo, permitiendo casos inyectivos sin garantizarlo para todas. 4. Válido: opción 3. 5. Errores: generalizar a ninguna o todas contradice la teoría; repetir imagen describe funciones pares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúa una función f de dominio real en x = 2 y x = -2, obteniéndose f(2) = 5 y f(-2) = 3. Con estos resultados, la clasificación correcta de f es",
+      "opts": [
+        "Función par por dar positivos",
+        "Función sin paridad por incumplir igualdades",
+        "Función impar por cambiar el valor",
+        "Función nula en ese intervalo dado",
+        "Función constante con valor igual cinco"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f(2) = 5 y f(-2) = 3. 2. Criterio: par exige f(-2) = 5; impar exige f(-2) = -5. 3. Comparación: 3 no es igual a 5 ni a -5. 4. Conclusión: f no tiene paridad. 5. Errores: el signo positivo no define paridad y cambiar el valor no basta para ser impar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función g está definida únicamente para los números reales mayores o iguales que 1. Antes de operar g(-x), el análisis correcto determina que g",
+      "opts": [
+        "Es par por iniciar en uno",
+        "Es impar si excluye al cero",
+        "Requiere evaluar solo valores muy grandes",
+        "Carece de paridad por dominio asimétrico",
+        "Cumple ambas paridades en su dominio"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: dominio [1, +∞). 2. Condición: paridad exige dominio simétrico respecto al origen. 3. Verificación: ningún elemento positivo del dominio tiene su opuesto negativo dentro de él. 4. Conclusión: carece de paridad. 5. Errores: iniciar en 1 o excluir 0 no crea simetría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante busca una función definida en los reales que sea simétrica respecto al eje y y también respecto al origen. Respecto a este caso se afirma:\nI. La única solución es f(x) = 0.\nII. Esta función es la función nula.\nIII. Cualquier constante f(x) = k sirve.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: función con ambas simetrías (par e impar) en dominio simétrico. 2. Teoría: la función nula f(x) = 0 es la única con ambas paridades simultáneamente. 3. Evaluación: I y II son correctas. 4. Error: III es falsa porque una constante no nula solo es par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al asumir que una función f en dominio simétrico cumple simultáneamente f(-x) = f(x) y f(-x) = -f(x), el paso algebraico inmediato que demuestra f(x) = 0 es",
+      "opts": [
+        "Restar ambos lados para obtener dos",
+        "Dividir f(x) entre el número cero",
+        "Igualar f(x) con -f(x) y sumar",
+        "Sustituir f(x) por x al cuadrado",
+        "Eliminar el dominio del origen real"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f(-x) = f(x) y f(-x) = -f(x). 2. Procedimiento: por transitividad se iguala f(x) = -f(x). 3. Operación: al sumar f(x) en ambos lados se deduce 2f(x) = 0, de donde f(x) = 0. 4. Válido: opción 2. 5. Errores: dividir entre cero es inválido; las otras no se deducen de ambas igualdades."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para modelar un cargo fijo, se usa la función f(x) = 15 en un dominio simétrico. Si un alumno evalúa f(-8), el valor correcto y la paridad correspondiente son",
+      "opts": [
+        "-15 y función impar",
+        "15 y función sin paridad",
+        "0 y función nula",
+        "-15 y función par",
+        "15 y función par"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: f(x) = 15 en dominio simétrico. 2. Regla: toda constante no nula f(x) = k es par. 3. Operación: al no depender de x, f(-8) = 15 = f(8). 4. Válido: opción 4. 5. Errores: -15 cambia erróneamente el signo de una constante; 0 confunde con función nula; sin paridad ignora que sí cumple f(-x) = f(x)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio real tiene la forma P(x) = 4x⁴ - 2x² + 7. Al analizar la estructura de sus exponentes y su término independiente, se determina que P(x) es",
+      "opts": [
+        "Par por exponentes pares y constante",
+        "Impar por tener coeficiente negativo dos",
+        "Mixto por incluir el número siete",
+        "Nulo por compensar sus dos términos",
+        "Sin paridad por ser grado cuatro"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: exponentes 4 y 2 (pares) y término independiente 7. 2. Regla: un polinomio par solo tiene exponentes pares y término independiente. 3. Mecanismo: toda potencia par elimina el signo de -x y 7 no cambia. 4. Válido: es par. 5. Errores: el signo del coeficiente no altera paridad; el término constante no rompe la paridad par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que el polinomio Q(x) = 3x⁵ - 2x + c resulte una función impar en todos los reales, la condición indispensable sobre la constante c es",
+      "opts": [
+        "c = 3",
+        "c = 1",
+        "c = 0",
+        "c = -2",
+        "c = 5"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: Q(x) = 3x⁵ - 2x + c. 2. Regla: un polinomio impar solo contiene exponentes impares y carece de término independiente. 3. Operación: para anular el término independiente se exige c = 0. 4. Válido: 3x⁵ - 2x es impar. 5. Errores: cualquier c no nulo rompe la condición Q(-x) = -Q(x)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el polinomio R(x) = x³ + 5x² se proponen los siguientes enunciados:\nI. Combina exponentes pares e impares.\nII. Al evaluar R(-x) se obtiene -x³ + 5x².\nIII. Cumple la definición de función impar.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: R(x) = x³ + 5x². 2. Evaluación: R(-x) = (-x)³ + 5(-x)² = -x³ + 5x². 3. Comparación: no coincide con R(x) ni con -R(x) = -x³ - 5x². 4. Válido: I y II son correctas. 5. Error: III es falsa porque un polinomio mixto pierde toda paridad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al usar la función cuadrática f(x) = x² como referencia para verificar simetría, la igualdad que siempre resulta cierta para todo número real a es",
+      "opts": [
+        "f(-a) = -f(a) siempre",
+        "f(-a) = f(a) siempre",
+        "f(a) = 0 para todo a",
+        "f(-a) no existe si a > 0",
+        "f(a) pierde paridad al elevar"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: función cuadrática f(x) = x². 2. Propiedad: es una función par de referencia. 3. Mecanismo: (-a)² = a², cumpliendo f(-a) = f(a). 4. Válido: opción 1. 5. Errores: las demás confunden paridad par con impar, nula o dominio restringido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función valor absoluto f(x) = |x| se evalúa en un punto negativo x = -9 y en su opuesto x = 9. El motivo por el cual ambos resultados coinciden es que",
+      "opts": [
+        "Ambos están a igual distancia cero",
+        "El signo negativo anula el dominio",
+        "Su gráfica gira ciento ochenta grados",
+        "Es una función impar de referencia",
+        "Solo admite entradas de tipo entero"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: f(x) = |x| en -9 y 9. 2. Propiedad: valor absoluto es par. 3. Razonamiento: tanto -9 como 9 están a distancia 9 del origen, por lo que |-9| = |9| = 9. 4. Válido: opción 0. 5. Errores: girar 180° e impar corresponden a simetría central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que la función coseno es una función par de referencia, si para cierto ángulo α se cumple cos(α) = 0,6, el valor de cos(-α) es",
+      "opts": [
+        "-0,6",
+        "0,4",
+        "0,6",
+        "-0,4",
+        "0"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato: cos(α) = 0,6 y coseno es par. 2. Relación: cos(-α) = cos(α). 3. Operación: cos(-α) = 0,6. 4. Válido: mantiene imagen y signo. 5. Errores: -0,6 aplica la regla impar del seno; 0,4 y -0,4 restan a 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función lineal pura f(x) = 3x, se sabe que f(2) = 6. Al evaluar en el valor opuesto x = -2, se cumple correctamente que",
+      "opts": [
+        "f(-2) = 6 por ser par",
+        "f(-2) = 0 por cruzar origen",
+        "f(-2) = 2 por cancelar tres",
+        "f(-2) = -6 por ser impar",
+        "f(-2) no existe en reales"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: f(x) = 3x y f(2) = 6. 2. Regla: toda lineal pura mx es impar. 3. Operación: f(-2) = 3(-2) = -6 = -f(2). 4. Válido: opción 3. 5. Errores: 6 confunde con función par; 0 y 2 son errores de sustitución."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza la función cúbica de referencia f(x) = x³ en valores opuestos:\nI. f(-2) = -8.\nII. f(-2) = -f(2).\nIII. Su gráfica es simétrica al eje y.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: f(x) = x³ es impar. 2. Operaciones: f(2) = 8 y f(-2) = (-2)³ = -8 = -f(2). 3. Válido: I y II son correctas. 4. Error: III es falsa porque la función cúbica tiene simetría central respecto al origen, no axial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función seno es impar de referencia. Si para un valor real β se cumple sen(-β) = -0,8, el valor que corresponde a sen(β) es",
+      "opts": [
+        "-0,8",
+        "0,2",
+        "-0,2",
+        "0",
+        "0,8"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: sen(-β) = -0,8 y seno es impar. 2. Relación: sen(-β) = -sen(β). 3. Operación: -0,8 = -sen(β), entonces sen(β) = 0,8. 4. Válido: opción 4. 5. Errores: -0,8 aplica paridad par; 0,2 y -0,2 calculan complementos innecesarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre la función recíproca f(x) = 1 ÷ x, cuyo dominio excluye al cero, la afirmación correcta respecto a su paridad es que",
+      "opts": [
+        "Es impar porque su dominio es simétrico",
+        "Carece de paridad por faltar el cero",
+        "Es par por mantener siempre el uno",
+        "Es nula al evaluar valores opuestos",
+        "Solo es impar para enteros positivos"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: f(x) = 1 ÷ x con dominio real sin cero. 2. Verificación: todo real no nulo tiene su opuesto en el dominio y 1 ÷ (-x) = -(1 ÷ x). 3. Conclusión: es impar aunque 0 no pertenezca. 4. Válido: opción 0. 5. Errores: excluir el cero no destruye la simetría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función lineal tiene la forma g(x) = 2x + 3. Al compararla con una lineal pura, el efecto del término +3 sobre su paridad es que",
+      "opts": [
+        "La convierte en una función par",
+        "Mantiene intacta su paridad impar",
+        "Hace que pierda cualquier paridad",
+        "La transforma en la función nula",
+        "Restringe el dominio a positivos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato: g(x) = 2x + 3 con término independiente b = 3 no nulo. 2. Comprobación: g(-x) = -2x + 3, que no iguala a g(x) ni a -g(x) = -2x - 3. 3. Conclusión: pierde paridad. 4. Válido: opción 2. 5. Errores: +3 impide tanto simetría axial como central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que f(x) = √x es par porque su resultado nunca es negativo. El error en ese razonamiento consiste en ignorar que",
+      "opts": [
+        "Toda raíz cuadrada es siempre impar",
+        "El signo del resultado decide paridad",
+        "Su valor en cero no existe",
+        "Su dominio no es simétrico al origen",
+        "Es igual a la función valor absoluto"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: f(x) = √x. 2. Regla: su dominio real es [0, +∞), sin números negativos. 3. Análisis: al no ser simétrico respecto al origen, no se puede evaluar f(-x) y carece de paridad. 4. Válido: opción 3. 5. Errores: que la salida sea no negativa no define paridad par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre las siguientes funciones de referencia, señale las afirmaciones correctas sobre su paridad:\nI. La función exponencial carece de paridad.\nII. El logaritmo natural carece de paridad.\nIII. Ambas exhiben simetría axial.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: funciones exponencial y logaritmo natural. 2. Teoría: ambas carecen de paridad en sus dominios habituales. 3. Evaluación: I y II son verdaderas. 4. Error: III es falsa porque no exhiben simetría axial ni central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si f y g son dos funciones pares con el mismo dominio simétrico, al formar la nueva función h(x) = f(x) - g(x), el comportamiento de h(-x) es siempre igual a",
+      "opts": [
+        "-h(x)",
+        "0",
+        "f(x) + g(x)",
+        "h(x)",
+        "-f(x) - g(x)"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: f y g pares, h(x) = f(x) - g(x). 2. Regla: la suma o resta de funciones pares resulta par. 3. Operación: h(-x) = f(-x) - g(-x) = f(x) - g(x) = h(x). 4. Válido: opción 3. 5. Errores: -h(x) supone paridad impar; las demás cambian erróneamente los signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos funciones impares p y q cumplen p(2) = 4 y q(2) = -7. Si se define s(x) = p(x) + q(x), entonces el valor de s(-2) resulta",
+      "opts": [
+        "3",
+        "-3",
+        "-11",
+        "11",
+        "0"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: p y q impares, p(2) = 4, q(2) = -7. 2. Regla: la suma de impares es impar. 3. Operación: s(2) = 4 + (-7) = -3; luego s(-2) = -s(2) = 3. 4. Válido: opción 0. 5. Errores: -3 olvida cambiar el signo; -11 y 11 restan o suman mal los signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sumar una función par f con una función impar g sobre el mismo dominio simétrico, se puede asegurar con certeza que f + g",
+      "opts": [
+        "Resulta siempre una función par",
+        "Resulta siempre una función impar",
+        "No garantiza tener paridad definida",
+        "Equivale a la función nula",
+        "Se vuelve una constante no nula"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f par y g impar. 2. Procedimiento: (f + g)(-x) = f(x) - g(x). 3. Análisis: una parte mantiene su signo y otra lo invierte, por lo que no garantiza paridad. 4. Válido: opción 2. 5. Errores: asumir par o impar generaliza reglas que solo aplican a igual paridad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los siguientes productos de funciones en dominio simétrico:\nI. El producto de dos pares es par.\nII. El producto de dos impares es par.\nIII. El producto de dos impares es impar.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: productos de funciones de igual paridad. 2. Propiedad: (-1)(-1) = +1 en dos impares, y (+1)(+1) = +1 en dos pares. 3. Válido: I y II son correctas. 4. Error: III es falsa porque confunde la regla del producto con la de la suma de impares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si f es una función par con f(3) = 4 y g es una función impar con g(3) = 5, al definir el producto M(x) = f(x) × g(x), el valor de M(-3) es",
+      "opts": [
+        "20",
+        "-20",
+        "9",
+        "-9",
+        "1"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f par, g impar, f(3) = 4, g(3) = 5. 2. Regla: producto de par e impar es impar. 3. Operación: M(3) = 4 × 5 = 20, luego M(-3) = -M(3) = -20. 4. Válido: opción 1. 5. Errores: 20 ignora el signo negativo de g(-3); 9, -9 y 1 suman o restan en vez de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos funciones impares u y v se dividen formando C(x) = u(x) ÷ v(x) en un dominio simétrico donde v(x) no es cero. La paridad de C es",
+      "opts": [
+        "Impar por dividir dos impares",
+        "Sin paridad por ser fracción",
+        "Nula en todo el dominio",
+        "Par por cancelarse ambos signos",
+        "Constante igual a menos uno"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: u y v impares, v(x) no nulo. 2. Operación: C(-x) = (-u(x)) ÷ (-v(x)) = u(x) ÷ v(x) = C(x). 3. Conclusión: el cociente de igual paridad resulta siempre par. 4. Válido: opción 3. 5. Errores: llamar impar al cociente aplica la regla de la suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f una función par y g una función impar tales que Q(x) = f(x) ÷ g(x) está bien definida. Si Q(2) = -6, el valor de Q(-2) es",
+      "opts": [
+        "6",
+        "-6",
+        "3",
+        "-3",
+        "0"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: f par, g impar y Q(2) = -6. 2. Regla: cociente de par e impar resulta impar. 3. Operación: Q(-2) = -Q(2) = -(-6) = 6. 4. Válido: opción 0. 5. Errores: -6 aplica regla par; 3 y -3 dividen entre 2 sin razón."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al formar el cociente h(x) = f(x) ÷ g(x) entre dos funciones definidas en los reales, antes de clasificar su paridad es obligatorio",
+      "opts": [
+        "Sumar uno a todo el denominador",
+        "Excluir los ceros del denominador g",
+        "Cambiar el signo del numerador f",
+        "Eliminar todos los valores negativos",
+        "Restringir el dominio solo al cero"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: cociente f(x) ÷ g(x). 2. Condición: el cociente exige excluir los valores donde el denominador g vale cero. 3. Finalidad: verificar que la función exista y que el dominio resultante siga siendo simétrico. 4. Válido: opción 1. 5. Errores: las demás alteran la función o destruyen el dominio simétrico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función impar f cumple f(4) = -5 y se construye g(x) = -3 × f(x), entonces el valor de g(-4) es",
+      "opts": [
+        "15",
+        "-5",
+        "5",
+        "0",
+        "-15"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: f impar, f(4) = -5, g(x) = -3 × f(x). 2. Regla: un múltiplo constante conserva la paridad original (g sigue siendo impar). 3. Operación: g(4) = -3 × (-5) = 15, luego g(-4) = -g(4) = -15. 4. Válido: opción 4. 5. Errores: 15 olvida el signo impar; 5 y -5 ignoran el factor 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si f y g son dos funciones pares tales que f(g(x)) está definida en dominio simétrico, la igualdad que satisface la composición es",
+      "opts": [
+        "f(g(-x)) = -f(g(x)) siempre",
+        "f(g(-x)) = 0 para todo x",
+        "f(g(-x)) = f(g(x)) siempre",
+        "f(g(-x)) = g(-f(x)) siempre",
+        "No tiene paridad ni simetría"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f y g pares. 2. Operación: f(g(-x)) = f(g(x)) porque g(-x) = g(x) absorbe el signo negativo desde dentro. 3. Conclusión: componer dos funciones pares produce una función par. 4. Válido: opción 2. 5. Errores: las demás asignan paridad impar, nula o invierten la composición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean f y g dos funciones impares. Sobre la función compuesta h(x) = f(g(x)) se evalúan los enunciados:\nI. g(-x) equivale a -g(x).\nII. f(-g(x)) equivale a -f(g(x)).\nIII. La composición h resulta una función impar.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: f y g impares. 2. Procedimiento: primero g(-x) = -g(x); luego al ser f impar, f(-g(x)) = -f(g(x)). 3. Conclusión: h(-x) = -h(x), por lo que es impar. 4. Válido: I, II y III son correctas. 5. Errores: descartar cualquiera rompe la cadena de evaluación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función f es par y otra función g es impar, al componer f(g(x)) en un dominio simétrico, la función resultante es",
+      "opts": [
+        "Par porque f anula el signo",
+        "Impar porque g saca un signo",
+        "Sin paridad por ser distintas",
+        "Nula por cancelar ambos signos",
+        "Constante por depender solo de f"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: f par y g impar. 2. Procedimiento: f(g(-x)) = f(-g(x)) = f(g(x)), pues la externa f absorbe el signo negativo que extrae g. 3. Conclusión: la composición es par. 4. Válido: opción 0. 5. Errores: pensar que es impar ignora la acción de la función externa par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene una función externa f cuya paridad es desconocida y una función interna g que es par. Al analizar la composición f(g(x)), se asegura que",
+      "opts": [
+        "Depende siempre de si f es impar",
+        "Es par sin importar qué es f",
+        "Carece de paridad por no conocer f",
+        "Es impar si f es polinomio mixto",
+        "Solo es par cuando f es constante"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: g interna par y f externa cualquiera. 2. Mecanismo: g(-x) = g(x) neutraliza el signo antes de que actúe f, dando f(g(-x)) = f(g(x)). 3. Conclusión: siempre es par. 4. Válido: opción 1. 5. Errores: no se necesita conocer la paridad de f."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que una función f en dominio simétrico se descompone como f(x) = P(x) + I(x), donde P es par e I es impar. Si P(3) = 5 e I(3) = -2, el valor de f(-3) es",
+      "opts": [
+        "3",
+        "-3",
+        "-7",
+        "7",
+        "10"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: P par con P(3) = 5, I impar con I(3) = -2. 2. Relaciones: P(-3) = P(3) = 5 y I(-3) = -I(3) = 2. 3. Operación: f(-3) = 5 + 2 = 7. 4. Válido: opción 3. 5. Errores: 3 calcula f(3); -3 niega f(3); -7 cambia mal el signo de P."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para cierta función f en dominio simétrico se conoce que f(4) = 10 y f(-4) = 2. El valor de su componente par P(4) es",
+      "opts": [
+        "6",
+        "4",
+        "12",
+        "8",
+        "-4"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: f(4) = 10 y f(-4) = 2. 2. Fórmula: P(x) = (f(x) + f(-x)) ÷ 2. 3. Operación: P(4) = (10 + 2) ÷ 2 = 12 ÷ 2 = 6. 4. Válido: opción 0. 5. Errores: 4 calcula la parte impar; 12 omite dividir entre 2; 8 omite dividir la resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los datos f(5) = 14 y f(-5) = -2 en una función con dominio simétrico, el valor que toma su componente impar I(5) es",
+      "opts": [
+        "6",
+        "16",
+        "8",
+        "12",
+        "-8"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f(5) = 14 y f(-5) = -2. 2. Fórmula: I(x) = (f(x) - f(-x)) ÷ 2. 3. Operación: I(5) = (14 - (-2)) ÷ 2 = 16 ÷ 2 = 8. 4. Válido: opción 2. 5. Errores: 6 calcula la parte par; 16 olvida dividir entre 2; 12 resta 14 - 2 olvidando el signo negativo; -8 calcula I(-5)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sumar las fórmulas de la parte par P(x) y la parte impar I(x) de una función f, el motivo algebraico por el que se recupera exactamente f(x) es que",
+      "opts": [
+        "Se anulan f(x) y -f(x) arriba",
+        "El denominador se multiplica por dos",
+        "Se eliminan los dos f(x) iguales",
+        "Se cancelan f(-x) y -f(-x)",
+        "Solo queda el valor del término cero"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: P(x) = (f(x) + f(-x)) ÷ 2 e I(x) = (f(x) - f(-x)) ÷ 2. 2. Operación: al sumar se obtiene (2f(x) + f(-x) - f(-x)) ÷ 2. 3. Mecanismo: f(-x) y -f(-x) se cancelan, quedando 2f(x) ÷ 2 = f(x). 4. Válido: opción 3. 5. Errores: anular f(x) dejaría cero o f(-x)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un docente pide expresar f(x) = x³ + 2x² + 1 como suma de una función par y una impar en los reales. Respecto a las soluciones posibles, se cumple que",
+      "opts": [
+        "Existen infinitas parejas de funciones",
+        "La descomposición es única para f",
+        "No admite descomposición por el uno",
+        "Solo existe si f no tiene x³",
+        "Depende del valor asignado a x"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: polinomio en dominio simétrico real. 2. Teoría: la descomposición en parte par más parte impar es única para cada función en dominio simétrico. 3. Aplicación: P(x) = 2x² + 1 e I(x) = x³ es la única pareja posible. 4. Válido: opción 1. 5. Errores: las demás niegan el teorema de unicidad."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea el polinomio impar f(x) = ax³ + (b - 2)x² + 4x + c definido en todos los reales. Si además f(1) = 7, el valor numérico de a + b + c es",
+      "opts": [
+        "3",
+        "5",
+        "6",
+        "9",
+        "11"
+      ],
+      "correct": 1,
+      "explicacion": "1. Al ser f impar en los reales, carece de término independiente (f(0) = 0), así que c = 0. 2. También carece de términos de exponente par, por lo que b - 2 = 0 y b = 2. 3. Queda f(x) = ax³ + 4x; como f(1) = 7, se obtiene a + 4 = 7, entonces a = 3. 4. Sumamos: a + b + c = 3 + 2 + 0 = 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una función f está definida en [-5, 5] y satisface f(-x) = f(x) para todo x de su dominio. Evalúa las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La función f no puede ser inyectiva en [-5, 5] sin restringir su dominio.",
+          "correct": true
+        },
+        {
+          "texto": "Si f(x) también cumple ser impar, entonces necesariamente f(x) = 0 en [-5, 5].",
+          "correct": true
+        },
+        {
+          "texto": "Si se excluye únicamente x = 3 del dominio, la función sigue siendo par.",
+          "correct": false
+        },
+        {
+          "texto": "Al reflejar la gráfica respecto al eje y se obtiene la misma curva.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Toda función par asigna la misma imagen a x y -x, impidiendo inyectividad en [-5, 5] (V). 2. La función nula es la única par e impar simultáneamente (V). 3. Excluir solo el 3 deja al -3 sin opuesto y rompe la simetría del dominio (F). 4. Por simetría axial, el eje y actúa como espejo exacto (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dada f(x) en dominio simétrico con f(2) = 9 y f(-2) = 3, su parte par en 2 vale ___1___ y su parte impar en 2 vale ___2___; al sumar ambas se recupera ___3___.",
+      "opts": [
+        [
+          "6",
+          "3",
+          "9"
+        ],
+        [
+          "3",
+          "6",
+          "9"
+        ],
+        [
+          "6",
+          "3",
+          "12"
+        ],
+        [
+          "12",
+          "6",
+          "9"
+        ],
+        [
+          "6",
+          "-3",
+          "3"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Calculamos P(2) = (f(2) + f(-2)) ÷ 2 = (9 + 3) ÷ 2 = 6. 2. Calculamos I(2) = (f(2) - f(-2)) ÷ 2 = (9 - 3) ÷ 2 = 3. 3. Verificamos: P(2) + I(2) = 6 + 3 = 9 = f(2)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada combinación de funciones de referencia con la paridad que resulta en su dominio simétrico:",
+      "columnaA": [
+        "1. f(x) = x² × sen(x)",
+        "2. g(x) = |x| + cos(x)",
+        "3. h(x) = x³ × (1 ÷ x)"
+      ],
+      "columnaB": [
+        "a) Función par con dominio real sin cero",
+        "b) Función par con dominio todos los reales",
+        "c) Función impar con dominio todos los reales"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. x² es par y sen(x) es impar; su producto es impar en todos los reales (1c). 2. |x| y cos(x) son pares; su suma es par en todos los reales (2b). 3. x³ y 1 ÷ x son impares; su producto es par excluyendo x = 0 por la recíproca (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si f es par con f(3) = 5 y g es impar con g(3) = -2, al definir H(x) = 2 × f(x) × g(x) + 4, el valor numérico de H(-3) es",
+      "opts": [
+        "-16",
+        "-24",
+        "24",
+        "16",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Por ser f par, f(-3) = f(3) = 5. 2. Por ser g impar, g(-3) = -g(3) = -(-2) = 2. 3. Sustituimos en H(-3): 2 × 5 × 2 + 4 = 20 + 4 = 24."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un modelo evalúa la señal compuesta S(x) = f(g(x)) + 5 en un dominio simétrico, sabiendo que g es una función par y f no es nula. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "La composición f(g(x)) es siempre par sin importar la paridad de f.",
+          "correct": true
+        },
+        {
+          "texto": "Sumar la constante 5 convierte a S(x) en una función sin paridad.",
+          "correct": false
+        },
+        {
+          "texto": "Se cumple que S(-x) = S(x) en todo el dominio de la señal.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al ser la función interna g par, g(-x) = g(x) anula el signo antes de aplicar f, por lo que f(g(x)) es par (V). 2. La constante 5 es una función par; sumar dos pares da par, no sin paridad (F). 3. Al ser S par, S(-x) = S(x) siempre se cumple (V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se modela una curva con h(x) = (x⁴ + 2) ÷ (x³ - x) excluyendo -1, 0 y 1. Respecto a sus propiedades:\nI. Su dominio es simétrico respecto al origen.\nII. El numerador es par y el denominador es impar.\nIII. La función h es par.\nIV. Se cumple h(-2) = -h(2).\nSon correctas",
+      "opts": [
+        "I y II",
+        "II y IV",
+        "I, II y III",
+        "I, II y IV",
+        "Solo IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Al excluir -1, 0 y 1, cada elemento restante tiene su opuesto en el dominio (I es V). 2. x⁴ + 2 solo tiene exponente par y constante; x³ - x solo tiene exponentes impares (II es V). 3. Cociente de par entre impar resulta impar, no par (III es F). 4. Por ser impar, h(-2) = -h(2) (IV es V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una gráfica con simetría central respecto al origen que incluye al cero cumple f(0) = ___1___. Si contiene el punto (4, -6), también contiene el punto ___2___ y su parte par vale ___3___.",
+      "opts": [
+        [
+          "0",
+          "(-4, 6)",
+          "0"
+        ],
+        [
+          "0",
+          "(-4, -6)",
+          "0"
+        ],
+        [
+          "1",
+          "(-4, 6)",
+          "4"
+        ],
+        [
+          "0",
+          "(4, 6)",
+          "-6"
+        ],
+        [
+          "6",
+          "(-4, 6)",
+          "0"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Toda función impar definida en cero cumple f(0) = 0. 2. Por simetría central de 180° respecto al origen, (4, -6) se refleja en (-4, 6). 3. Como f(-x) = -f(x), su parte par es P(x) = (f(x) - f(x)) ÷ 2 = 0."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada función real con su parte impar I(x) obtenida al descomponerla:",
+      "columnaA": [
+        "1. f(x) = 3x + 7",
+        "2. g(x) = x² - 5x + 2",
+        "3. h(x) = x⁴ + |x|"
+      ],
+      "columnaB": [
+        "a) I(x) = 0",
+        "b) I(x) = 3x",
+        "c) I(x) = -5x"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. En 3x + 7, la parte constante 7 es par y la lineal pura 3x es impar (1b). 2. En x² - 5x + 2, x² + 2 es par y -5x es impar (2c). 3. En x⁴ + |x|, ambos términos son pares, por lo que su parte impar es nula (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor combina f impar con f(2) = -3 y g par con g(2) = 6. Si el indicador mide R(x) = (g(x) ÷ f(x)) × 4, el valor que registra en x = -2 es",
+      "opts": [
+        "-8",
+        "4",
+        "2",
+        "-2",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "1. El cociente g ÷ f es de par entre impar, por lo que resulta impar. 2. El múltiplo constante 4 conserva esa paridad impar, así que R(-2) = -R(2). 3. Calculamos R(2) = (6 ÷ (-3)) × 4 = (-2) × 4 = -8. 4. Finalmente R(-2) = -(-8) = 8."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sean f(x) = x³ + x² (mixta) y g(x) = |x| (par). Se construyen las funciones compuestas p(x) = f(g(x)) y q(x) = g(f(x)). Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "p(x) es una función par porque su función interna g es par.",
+          "correct": true
+        },
+        {
+          "texto": "q(x) = |x³ + x²| es necesariamente una función par en los reales.",
+          "correct": false
+        },
+        {
+          "texto": "Evaluar p(-2) entrega exactamente el mismo resultado que p(2).",
+          "correct": true
+        },
+        {
+          "texto": "En q(x), al reemplazar x por -1 se obtiene q(-1) = q(1).",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como g es par, p(-x) = f(g(-x)) = f(g(x)) = p(x) (V). 2. En q(-x) = |-x³ + x²|, no coincide con |x³ + x²| ni su opuesto (F). 3. Por ser p par, p(-2) = p(2) (V). 4. q(1) = |1 + 1| = 2 y q(-1) = |-1 + 1| = 0, no coinciden (F)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La descomposición de una función en dominio simétrico cumple P(3) - I(3) = 4 y f(3) = 12. El valor numérico de f(-3) es",
+      "opts": [
+        "4",
+        "8",
+        "-4",
+        "16",
+        "-8"
+      ],
+      "correct": 0,
+      "explicacion": "1. Sabemos que f(x) = P(x) + I(x) para todo x del dominio. 2. Al evaluar en -x resulta f(-x) = P(-x) + I(-x) = P(x) - I(x). 3. Por lo tanto, f(-3) = P(3) - I(3) = 4."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si f es par y g es impar, entonces f(x) × g(x) resulta ___1___, g(g(x)) resulta ___2___ y f(g(x)) resulta ___3___.",
+      "opts": [
+        [
+          "impar",
+          "par",
+          "par"
+        ],
+        [
+          "par",
+          "impar",
+          "par"
+        ],
+        [
+          "impar",
+          "impar",
+          "par"
+        ],
+        [
+          "impar",
+          "impar",
+          "impar"
+        ],
+        [
+          "par",
+          "par",
+          "impar"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. El producto de par por impar da impar. 2. Componer dos impares da impar porque g(-x) = -g(x) y la externa vuelve a sacar el signo. 3. Componer externa par con interna impar da par porque f absorbe el signo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada función con el motivo correcto que impide clasificarla como función impar:",
+      "columnaA": [
+        "1. f(x) = √x",
+        "2. g(x) = 2x + 1",
+        "3. h(x) = x² + 3"
+      ],
+      "columnaB": [
+        "a) Tiene f(0) distinto de cero y es par",
+        "b) Su dominio carece de simetría respecto al origen",
+        "c) Su término constante le hace perder toda paridad"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. √x tiene dominio [0, +∞), sin simetría (1b). 2. 2x + 1 es lineal con término independiente no nulo, pierde toda paridad (2c). 3. x² + 3 cumple h(0) = 3 y es par, no impar (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada una función f no nula definida en [-4, 4] con f(-x) = -f(x) y una función par g en el mismo dominio:\nI. f(0) = 0.\nII. f(x) × g(x) es impar y vale 0 en x = 0.\nIII. f(x) + g(x) es siempre par.\nIV. g(f(-x)) = g(f(x)).\nSon correctas",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "I, II y IV",
+        "II y IV",
+        "Solo I"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como f es impar y 0 está en [-4, 4], f(0) = 0 (I es V). 2. Producto de impar por par es impar; evaluado en 0 da f(0)g(0) = 0 (II es V). 3. Suma de impar y par no garantiza paridad (III es F). 4. Externa par g con interna impar f da función par, cumpliendo g(f(-x)) = g(f(x)) (IV es V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el polinomio f(x) = x³ - 2x² + 5x + 6, sea P(x) su parte par e I(x) su parte impar. El valor numérico de P(2) - I(1) es",
+      "opts": [
+        "8",
+        "4",
+        "-2",
+        "-4",
+        "-8"
+      ],
+      "correct": 4,
+      "explicacion": "1. Separamos términos pares: P(x) = -2x² + 6. 2. Evaluamos P(2) = -2(4) + 6 = -8 + 6 = -2. 3. Separamos términos impares: I(x) = x³ + 5x. 4. Evaluamos I(1) = 1 + 5 = 6. 5. Restamos: P(2) - I(1) = -2 - 6 = -8."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se conocen dos funciones f y g definidas en todos los reales tales que f + g es par y f - g es impar. Evalúa las siguientes inferencias:",
+      "proposiciones": [
+        {
+          "texto": "f(x) equivale al promedio de f + g y f - g.",
+          "correct": true
+        },
+        {
+          "texto": "Como suma y resta combinan par e impar, f no tiene paridad garantizada.",
+          "correct": true
+        },
+        {
+          "texto": "Al multiplicar (f + g) por (f - g) se obtiene una función impar.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. ((f + g) + (f - g)) ÷ 2 = 2f ÷ 2 = f (V). 2. La suma de una función par y una impar no garantiza paridad definida (V). 3. El producto de una función par con una impar resulta siempre impar (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para estudiar la paridad de q(x) = (x³ + x) ÷ (x² - 9), primero se excluyen -3 y ___1___ para mantener dominio simétrico; luego, como numerador es ___2___ y denominador es par, q resulta ___3___.",
+      "opts": [
+        [
+          "3",
+          "par",
+          "par"
+        ],
+        [
+          "3",
+          "impar",
+          "impar"
+        ],
+        [
+          "9",
+          "impar",
+          "impar"
+        ],
+        [
+          "3",
+          "impar",
+          "par"
+        ],
+        [
+          "0",
+          "impar",
+          "impar"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. El denominador x² - 9 se anula en -3 y 3; excluir ambos mantiene dominio simétrico. 2. x³ + x solo tiene exponentes impares sin constante, por lo que es impar. 3. Cociente de impar entre par resulta impar."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación sobre funciones en [-3, 3] con su consecuencia directa:",
+      "columnaA": [
+        "1. f es par y no constante",
+        "2. g es par e impar a la vez",
+        "3. h es impar con h(-1) = 4"
+      ],
+      "columnaB": [
+        "a) Necesariamente h(0) = 0 y h(1) = -4",
+        "b) Necesariamente g(x) = 0 en todo [-3, 3]",
+        "c) No es inyectiva ni invertible en [-3, 3]"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. Toda función par requiere restringir su dominio para ser inyectiva o invertible (1c). 2. La única función par e impar simultáneamente es la nula (2b). 3. Al ser impar en [-3, 3], h(0) = 0 y h(1) = -h(-1) = -4 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f(x) = 2x³ - 4x² + 6 una función en los reales con descomposición f(x) = P(x) + I(x). Analiza:\nI. P(x) = -4x² + 6 y es simétrica respecto al eje y.\nII. I(x) = 2x³ y cumple I(-x) = -I(x).\nIII. f(1) + f(-1) equivale a 2 × P(1).\nIV. Como P(x) es par, la suma P(x) + I(x) también es par.\nSon correctas",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II, III y IV",
+        "I, III y IV",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. P(x) agrupa el término cuadrático y la constante, siendo par con simetría axial (I es V). 2. I(x) agrupa el término cúbico, siendo impar (II es V). 3. f(1) + f(-1) = (P(1) + I(1)) + (P(1) - I(1)) = 2 × P(1) (III es V). 4. Sumar una par con una impar no resulta par (IV es F)."
+    }
+  ]
+}

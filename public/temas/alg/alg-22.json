@@ -1,0 +1,1180 @@
+{
+  "curso": "Álgebra",
+  "tema": "Raíces de un polinomio",
+  "glosario": {
+    "polinomio": "Expresión algebraica formada por términos con variable.",
+    "raíz": "Valor numérico que hace valer cero al polinomio.",
+    "cero": "Nombre alternativo para la raíz de un polinomio.",
+    "polinomio mónico": "Polinomio cuyo coeficiente principal vale uno.",
+    "polinomio irreducible": "Polinomio que no admite factores de menor grado.",
+    "multiplicidad": "Cantidad de veces que se repite una raíz.",
+    "raíz simple": "Raíz cuyo factor lineal aparece solo una vez.",
+    "coeficiente principal": "Número que multiplica al término de mayor grado.",
+    "término independiente": "Término constante que no contiene a la variable.",
+    "número conjugado": "Número que invierte el signo de una parte.",
+    "primos relativos": "Enteros cuyo único divisor común positivo es uno."
+  },
+  "theory": [
+    {
+      "titulo": "Definición de raíz",
+      "puntos": [
+        {
+          "texto": "Una «raíz» es el valor r que cumple P(r) = 0.",
+          "explicacion": "Se obtiene al sustituir la variable por un número y verificar que el resultado total sea nulo. Este concepto también recibe el nombre de cero del polinomio."
+        },
+        {
+          "texto": "Hallar las raíces equivale a resolver la ecuación P(x) = 0.",
+          "explicacion": "Al igualar el polinomio a cero se transforma la evaluación de valores en la búsqueda de incógnitas. Los valores que satisfacen la igualdad coinciden exactamente con las raíces."
+        },
+        {
+          "texto": "El término «cero» nombra a la raíz del polinomio.",
+          "explicacion": "Recibe esa denominación porque anula por completo el valor numérico de la expresión cuando se evalúa en dicho punto."
+        },
+        {
+          "texto": "Un polinomio «mónico» tiene coeficiente principal aₙ = 1.",
+          "explicacion": "Esta condición simplifica el cálculo de divisores y las relaciones entre raíces y coeficientes, porque el divisor principal se vuelve la unidad."
+        },
+        {
+          "texto": "Un polinomio «irreducible» no se descompone en menor grado.",
+          "explicacion": "No puede escribirse como producto de polinomios más simples dentro del conjunto considerado, por lo que no admite más divisiones exactas."
+        },
+        {
+          "texto": "Si falta el «término independiente», entonces x = 0 es raíz.",
+          "explicacion": "Cuando a₀ no aparece en el polinomio, todos los términos contienen a la variable x. Por eso, al evaluar en cero, cada término se anula y el resultado es cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema del factor",
+      "puntos": [
+        {
+          "texto": "El factor (x − r) divide a P(x) si P(r) = 0.",
+          "explicacion": "Funciona como el inverso directo del teorema del resto: cuando el residuo de dividir entre (x − r) resulta cero, la división es exacta y (x − r) es un factor."
+        },
+        {
+          "texto": "La «forma factorizada» es P(x) = aₙ(x − x₁)(x − x₂)...(x − xₙ).",
+          "explicacion": "Se vincula directamente con la factorización al expresar el polinomio como el producto de su coeficiente principal por los factores lineales asociados a cada una de sus raíces."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema fundamental",
+      "puntos": [
+        {
+          "texto": "Un polinomio de grado n tiene exactamente «n raíces complejas».",
+          "explicacion": "El teorema fundamental asegura que el grado determina el total de raíces cuando se consideran todos los números complejos. En esta cuenta cada raíz entra tantas veces como indique su multiplicidad."
+        },
+        {
+          "texto": "Un polinomio de grado n nunca supera las «n raíces».",
+          "explicacion": "Como el grado fija el máximo número de factores lineales posibles en la descomposición, no pueden existir más valores que anulen al polinomio contando sus repeticiones."
+        }
+      ]
+    },
+    {
+      "titulo": "Multiplicidad de raíces",
+      "puntos": [
+        {
+          "texto": "La «multiplicidad k» es el exponente del factor (x − r)ᵏ.",
+          "explicacion": "Indica cuántas veces aparece repetida la raíz r en la forma factorizada del polinomio. Cada raíz se contabiliza tantas veces como señala dicho exponente."
+        },
+        {
+          "texto": "Una «raíz simple» posee multiplicidad igual a 1.",
+          "explicacion": "Su factor lineal aparece una sola vez en la factorización, por lo que no se repite al contar el total de raíces del polinomio."
+        },
+        {
+          "texto": "La suma de multiplicidades es igual al «grado n».",
+          "explicacion": "Al sumar los exponentes de todos los factores lineales se obtiene exactamente el grado total. Contar solo las raíces distintas no refleja el grado si existen repeticiones."
+        },
+        {
+          "texto": "Raíces y «soluciones» difieren cuando existe multiplicidad mayor que 1.",
+          "explicacion": "En el conteo de raíces se suman las repeticiones de cada factor, mientras que una solución repetida representa un único valor distinto dentro del conjunto de soluciones."
+        },
+        {
+          "texto": "La multiplicidad «impar» hace que la gráfica cruce el eje.",
+          "explicacion": "Al tener un exponente impar en el factor (x − r)ᵏ, el signo del polinomio cambia alrededor de la raíz, provocando el cruce geométrico."
+        },
+        {
+          "texto": "La multiplicidad «par» hace que la gráfica rebote en el eje.",
+          "explicacion": "Como el exponente es par, el factor mantiene su signo a ambos lados de la raíz, de modo que la curva toca el eje y regresa sin cruzarlo."
+        }
+      ]
+    },
+    {
+      "titulo": "Relaciones de Cardano-Vieta",
+      "puntos": [
+        {
+          "texto": "«Cardano-Vieta» vincula sumas y productos de raíces con coeficientes.",
+          "explicacion": "Se aplica cuando se requiere hallar combinaciones entre las raíces sin necesidad de calcular cada una por separado. Funciona al igualar coeficientes entre la forma general desarrollada y la forma factorizada."
+        },
+        {
+          "texto": "En grado 2, la suma de raíces es −b ÷ a.",
+          "explicacion": "Para la ecuación ax² + bx + c = 0, el cociente entre el segundo coeficiente cambiado de signo y el coeficiente principal entrega directamente x₁ + x₂."
+        },
+        {
+          "texto": "En grado 2, el producto de raíces es c ÷ a.",
+          "explicacion": "En ax² + bx + c = 0, dividir el término independiente entre el coeficiente principal permite obtener x₁ × x₂ sin resolver la ecuación."
+        },
+        {
+          "texto": "En grado 3, la suma de raíces es −b ÷ a.",
+          "explicacion": "Para ax³ + bx² + cx + d = 0, esta primera relación toma el coeficiente cuadrático con signo negativo y lo divide entre el coeficiente principal."
+        },
+        {
+          "texto": "En grado 3, la suma binaria es c ÷ a.",
+          "explicacion": "Corresponde a la suma de todos los productos de raíces tomadas de dos en dos: x₁x₂ + x₁x₃ + x₂x₃. En este segundo paso el signo del cociente es positivo."
+        },
+        {
+          "texto": "En grado 3, el producto de raíces es −d ÷ a.",
+          "explicacion": "Al multiplicar las tres raíces x₁ × x₂ × x₃, se divide el término independiente entre el coeficiente principal anteponiendo signo negativo."
+        },
+        {
+          "texto": "Los signos de las relaciones «alternan» empezando por negativo.",
+          "explicacion": "A medida que se avanza en las combinaciones de raíces desde la suma individual hasta el producto total, cada nuevo cociente cambia de signo respecto al anterior."
+        },
+        {
+          "texto": "En un polinomio mónico se omite dividir entre «a».",
+          "explicacion": "Como el coeficiente principal vale uno en estos polinomios, la división no modifica el valor de las sumas ni de los productos."
+        },
+        {
+          "texto": "Si falta un término, su «coeficiente» correspondiente vale cero.",
+          "explicacion": "Esta excepción impide saltar posiciones al aplicar las relaciones, ya que el término ausente ocupa un lugar fijo que anula la suma o producto asociado."
+        }
+      ]
+    },
+    {
+      "titulo": "Paridad de raíces complejas",
+      "puntos": [
+        {
+          "texto": "Si a + bi es raíz, entonces «a − bi» también lo es.",
+          "explicacion": "Se aplica junto con números complejos para deducir raíces no reales que no se han indicado explícitamente en el polinomio."
+        },
+        {
+          "texto": "La paridad compleja exige que todos los coeficientes sean «reales».",
+          "explicacion": "Funciona porque al conjugar toda la ecuación, los coeficientes reales permanecen inalterados y la igualdad a cero se conserva."
+        },
+        {
+          "texto": "El par conjugado genera el factor x² − 2ax + (a² + b²).",
+          "explicacion": "Al multiplicar los dos factores lineales asociados a a + bi y a − bi, las partes imaginarias se cancelan y se obtiene un factor cuadrático con coeficientes reales."
+        },
+        {
+          "texto": "Las raíces conjugadas comparten exactamente la misma «multiplicidad».",
+          "explicacion": "Cada vez que el factor de una raíz compleja aparece en la factorización de un polinomio real, el factor de su conjugada debe repetirse la misma cantidad de veces."
+        },
+        {
+          "texto": "Todo polinomio real de grado «impar» tiene alguna raíz real.",
+          "explicacion": "Debido a que las raíces complejas no reales se agrupan en pares, siempre ocupan una cantidad par del grado total y dejan al menos una raíz real."
+        },
+        {
+          "texto": "Con algún coeficiente «complejo», la paridad conjugada no aplica.",
+          "explicacion": "Si un coeficiente no es real, al conjugar la ecuación dicho coeficiente cambia y deja de garantizarse la presencia de la raíz conjugada."
+        }
+      ]
+    },
+    {
+      "titulo": "Paridad de raíces irracionales",
+      "puntos": [
+        {
+          "texto": "Si a + √b es raíz, entonces «a − √b» también lo es.",
+          "explicacion": "Se aplica en polinomios de coeficientes racionales para completar raíces desconocidas que contienen radicales cuadráticos."
+        },
+        {
+          "texto": "Esta paridad exige coeficientes «racionales» y √b irracional.",
+          "explicacion": "Solo bajo esa condición se asegura que el término radical aparezca acompañado por su expresión de signo opuesto en la parte irracional."
+        },
+        {
+          "texto": "Con coeficientes «irracionales», no se garantiza la raíz conjugada.",
+          "explicacion": "Si el polinomio presenta coeficientes que no son racionales, pierde validez el teorema y la raíz puede aparecer aislada sin su pareja."
+        },
+        {
+          "texto": "La raíz √a + √b irracional trae otras «tres combinaciones» de signos.",
+          "explicacion": "Cuando una raíz contiene dos radicales cuya suma es irracional en un polinomio racional, también se incorporan sus restantes variantes cambiando los signos de cada raíz cuadrada."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema de raíz racional",
+      "puntos": [
+        {
+          "texto": "Una «raíz racional» es una fracción irreductible p ÷ q.",
+          "explicacion": "Es un cociente simplificado que anula al polinomio cuando se evalúa en la variable. El teorema permite listar únicamente los candidatos posibles."
+        },
+        {
+          "texto": "Exige coeficientes «enteros» con extremos a₀ y aₙ no nulos.",
+          "explicacion": "Los coeficientes deben pertenecer a los enteros y tanto el término independiente como el principal deben ser distintos de cero para formar divisores válidos."
+        },
+        {
+          "texto": "El numerador p divide a «a₀» y q divide a «aₙ».",
+          "explicacion": "Esta restricción funciona porque reduce una búsqueda entre infinitos números a un conjunto finito de combinaciones creadas con divisores del término independiente y del principal."
+        },
+        {
+          "texto": "Los enteros p y q deben ser «primos relativos».",
+          "explicacion": "Exigir que no compartan divisores mayores que uno asegura que la fracción esté completamente simplificada y evita repetir el mismo candidato racional."
+        },
+        {
+          "texto": "En polinomios mónicos, la posible raíz racional es «entera».",
+          "explicacion": "Como el coeficiente principal vale uno, el denominador q solo puede tomar el valor uno y las posibles raíces racionales quedan reducidas a divisores del término independiente."
+        },
+        {
+          "texto": "Se combina con «Ruffini» para descartar candidatos antes de dividir.",
+          "explicacion": "Al probar los divisores obtenidos con el método de Ruffini, se comprueba con rapidez cuáles dejan residuo cero y forman factores exactos."
+        },
+        {
+          "texto": "Los coeficientes racionales se transforman primero en «enteros».",
+          "explicacion": "Multiplicar todo el polinomio por un número adecuado elimina fracciones sin alterar las raíces, permitiendo aplicar luego la condición del teorema."
+        },
+        {
+          "texto": "Puede ocurrir que ningún candidato racional resulte «raíz».",
+          "explicacion": "El teorema proporciona únicamente los posibles valores racionales, pero no garantiza que alguno de ellos anule al polinomio."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela la ganancia neta de un lote mediante P(x) = x² − 5x + 6. Si evalúa el modelo para distintos niveles x de producción, el valor que actúa como raíz del polinomio es",
+      "opts": [
+        "x = 1",
+        "x = 6",
+        "x = 4",
+        "x = 5",
+        "x = 2"
+      ],
+      "correct": 4,
+      "explicacion": "Una raíz es el valor r que cumple P(r) = 0. Al sustituir x = 2 en P(x) = x² − 5x + 6 se obtiene 4 − 10 + 6 = 0, por lo que 2 es raíz. En cambio, P(1) = 2, P(4) = 2, P(5) = 6 y P(6) = 12."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para encontrar el instante x en que la altura de un dron descrita por P(x) = 3x − 12 toca el suelo, se plantea la ecuación P(x) = 0. Bajo este criterio, el instante obtenido es",
+      "opts": [
+        "x = 2",
+        "x = 3",
+        "x = 6",
+        "x = 4",
+        "x = 12"
+      ],
+      "correct": 3,
+      "explicacion": "Hallar las raíces equivale a resolver P(x) = 0. Al igualar 3x − 12 = 0 y despejar x resulta 3x = 12, de donde x = 4. Los distractores provienen de restar o dividir mal: 12 ÷ 6 = 2, 12 ÷ 4 = 3, o confundir coeficientes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante verifica que en Q(x) = x³ − 8 se cumple Q(2) = 0 y comenta tres afirmaciones sobre dicho resultado:\nI. El número 2 es un cero del polinomio.\nII. El término independiente se anula cuando x = 0.\nIII. El valor numérico de Q en 2 es nulo.\nRespecto a lo anterior, son correctas",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "I y II",
+        "Solo I",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Como Q(2) = 0, el valor 2 es raíz o cero del polinomio (I verdadera) y su valor numérico en 2 es nulo (III verdadera). En cambio, Q(0) = −8, no cero (II falsa). Por ello son correctas I y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una hoja de cálculo aparecen los siguientes polinomios para modelar costos de envío. Para elegir uno que sea mónico y simplifique las operaciones posteriores, debe seleccionarse",
+      "opts": [
+        "2x³ − x + 4",
+        "x³ − 6x² + 5",
+        "−x² + 4x − 1",
+        "3x² + x + 1",
+        "4x − 8"
+      ],
+      "correct": 1,
+      "explicacion": "Un polinomio mónico tiene coeficiente principal aₙ = 1. En x³ − 6x² + 5 el término de mayor grado es x³, cuyo coeficiente es 1. Los demás tienen coeficientes principales 2, −1, 3 y 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar si los polinomios pueden descomponerse en factores reales de menor grado, el polinomio que resulta irreducible dentro de los números reales es",
+      "opts": [
+        "x² − 9",
+        "x² − 4",
+        "x² − 1",
+        "x² + 1",
+        "x² − 2x"
+      ],
+      "correct": 3,
+      "explicacion": "Un polinomio irreducible no se descompone en factores de menor grado en el conjunto considerado. En los reales, x² + 1 no posee raíces reales ni factores lineales reales. Los otros se factorizan: (x−3)(x+3), (x−2)(x+2), (x−1)(x+1) y x(x−2)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El saldo de una cuenta se modela con S(x) = x³ − 7x² + 10x. Sin realizar divisiones ni probar valores arbitrarios, se afirma que una raíz garantizada del polinomio es",
+      "opts": [
+        "x = 3",
+        "x = 1",
+        "x = −1",
+        "x = 0",
+        "x = 7"
+      ],
+      "correct": 3,
+      "explicacion": "Como falta el término independiente a₀, todos los términos contienen la variable x. Al evaluar S(0) = 0 − 0 + 0 = 0, queda garantizado que x = 0 es raíz. En cambio, S(1) = 4, S(−1) = −18, S(3) = −6 y S(7) = 70."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comprueba que al evaluar P(x) = x³ − 4x² + x + 6 en x = 3 se obtiene P(3) = 0. Por el teorema del factor, una división exacta asegurada es entre",
+      "opts": [
+        "x + 3",
+        "x − 6",
+        "x − 3",
+        "x + 1",
+        "x − 4"
+      ],
+      "correct": 2,
+      "explicacion": "Según el teorema del factor, si P(r) = 0 entonces (x − r) divide exactamente a P(x). Como r = 3, el divisor exacto es x − 3. Confundir el signo produce el distractor x + 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio cuadrático tiene coeficiente principal 3 y raíces x₁ = 2 y x₂ = −4. Su forma factorizada completa es",
+      "opts": [
+        "3(x − 2)(x + 4)",
+        "3(x + 2)(x − 4)",
+        "(x − 2)(x + 4)",
+        "3(x − 2)(x − 4)",
+        "−3(x − 2)(x + 4)"
+      ],
+      "correct": 0,
+      "explicacion": "La forma factorizada es P(x) = aₙ(x − x₁)(x − x₂). Sustituyendo aₙ = 3, x₁ = 2 y x₂ = −4 se obtiene 3(x − 2)(x + 4). Los distractores omiten el coeficiente principal o invierten los signos de las raíces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un modelo de temperatura usa un polinomio de grado 5 con coeficientes reales. Contando cada raíz según su multiplicidad dentro de los números complejos, el total exacto de raíces es",
+      "opts": [
+        "3 raíces",
+        "4 raíces",
+        "10 raíces",
+        "6 raíces",
+        "5 raíces"
+      ],
+      "correct": 4,
+      "explicacion": "El teorema fundamental establece que un polinomio de grado n tiene exactamente n raíces complejas contando sus multiplicidades. Al ser de grado 5, posee exactamente 5 raíces complejas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al intentar resolver la ecuación P(x) = 0 donde P(x) es de grado 4, un analista obtiene la lista {−2, 0, 1, 3, 5}. La conclusión válida sobre esta lista es que",
+      "opts": [
+        "Es correcta si hay multiplicidad",
+        "Sobran al menos dos raíces",
+        "Solo falla el valor cero",
+        "Contiene al menos un error",
+        "Falta una raíz compleja"
+      ],
+      "correct": 3,
+      "explicacion": "Un polinomio de grado n nunca tiene más de n raíces. Como P(x) es de grado 4, no puede poseer 5 raíces distintas; por lo tanto, la lista contiene al menos un error."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el polinomio factorizado P(x) = 2(x − 5)³(x + 1)², la multiplicidad correspondiente a la raíz x = 5 es",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct": 2,
+      "explicacion": "La multiplicidad k de una raíz r es el exponente del factor (x − r)ᵏ. En (x − 5)³ el exponente es 3, por lo que la multiplicidad de x = 5 es 3. Los distractores confunden la raíz (5), el otro exponente (2) o el grado total (5)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el polinomio Q(x) = (x − 1)(x + 4)²(x − 2)³, se afirma respecto a las raíces:\nI. La raíz 1 es simple.\nII. La raíz −4 es simple.\nIII. La raíz 2 tiene multiplicidad 3.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "I y II",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Una raíz simple tiene multiplicidad 1. El factor (x − 1) tiene exponente 1 (I verdadera); (x + 4)² tiene exponente 2, no 1 (II falsa); y (x − 2)³ tiene exponente 3 (III verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio P(x) presenta tres raíces distintas con multiplicidades 2, 1 y 4 respectivamente. El grado total del polinomio P(x) es",
+      "opts": [
+        "3",
+        "4",
+        "6",
+        "8",
+        "7"
+      ],
+      "correct": 4,
+      "explicacion": "La suma de las multiplicidades equivale exactamente al grado n del polinomio. Sumando 2 + 1 + 4 se obtiene grado 7. El distractor 3 cuenta solo las raíces distintas y 8 resulta de multiplicar 2 × 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere la ecuación (x − 3)²(x + 2) = 0. Si R es la cantidad de raíces contadas con multiplicidad y S es la cantidad de soluciones distintas, entonces R − S vale",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "correct": 1,
+      "explicacion": "Contando multiplicidades hay R = 2 + 1 = 3 raíces (3, 3 y −2). En cambio, las soluciones distintas son {3, −2}, es decir S = 2. Por lo tanto R − S = 3 − 2 = 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar P(x) = (x − 1)³(x + 2)², el comportamiento de la curva en el punto donde corta al eje horizontal en x = 1 indica que",
+      "opts": [
+        "Rebota sin cruzar",
+        "No toca el eje",
+        "Cruza el eje",
+        "Es paralela al eje",
+        "Termina en ese punto"
+      ],
+      "correct": 2,
+      "explicacion": "La raíz x = 1 tiene multiplicidad 3, que es impar. Por ello el signo cambia a ambos lados y la gráfica cruza el eje horizontal en dicho punto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el mismo polinomio P(x) = (x − 1)³(x + 2)², cuando x toma el valor −2, la gráfica del polinomio",
+      "opts": [
+        "Cruza el eje",
+        "Se detiene allí",
+        "Cambia de signo",
+        "No corta al eje",
+        "Rebota en el eje"
+      ],
+      "correct": 4,
+      "explicacion": "La raíz x = −2 proviene del factor (x + 2)², cuya multiplicidad es 2 (par). Al ser par, el signo no cambia alrededor de −2, por lo que la gráfica toca el eje y rebota."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para analizar el balance de una ecuación polinomial sin calcular sus raíces individuales, un ingeniero necesita determinar la suma y el producto de sus raíces directamente a partir de los coeficientes. La herramienta teórica adecuada es",
+      "opts": [
+        "Teorema del resto",
+        "Relaciones de Cardano-Vieta",
+        "Paridad de raíces",
+        "Regla de Ruffini",
+        "Teorema fundamental"
+      ],
+      "correct": 1,
+      "explicacion": "Las relaciones de Cardano-Vieta vinculan sumas y productos de raíces directamente con los coeficientes del polinomio, permitiendo obtener combinaciones sin resolver las raíces por separado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación cuadrática 2x² − 10x + 7 = 0 de raíces x₁ y x₂, el valor de la suma x₁ + x₂ es",
+      "opts": [
+        "−5",
+        "3.5",
+        "5",
+        "10",
+        "−10"
+      ],
+      "correct": 2,
+      "explicacion": "En grado 2, x₁ + x₂ = −b ÷ a. Aquí a = 2 y b = −10, por lo que −(−10) ÷ 2 = 5. Los distractores olvidan cambiar el signo (−5), omiten dividir entre a (10) o usan c ÷ a (3.5)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la ecuación cuadrática 3x² + 5x − 12 = 0 con raíces x₁ y x₂, el valor del producto x₁ × x₂ es",
+      "opts": [
+        "4",
+        "−5/3",
+        "−4",
+        "5/3",
+        "−12"
+      ],
+      "correct": 2,
+      "explicacion": "En grado 2, el producto es c ÷ a. Con c = −12 y a = 3 se obtiene −12 ÷ 3 = −4. Los distractores cambian el signo (4), confunden con la suma (−5/3) u omiten dividir entre a (−12)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación cúbica 2x³ − 8x² + 5x − 6 = 0 de raíces x₁, x₂ y x₃, la suma x₁ + x₂ + x₃ vale",
+      "opts": [
+        "−4",
+        "2.5",
+        "3",
+        "4",
+        "8"
+      ],
+      "correct": 3,
+      "explicacion": "En grado 3, la suma de raíces es −b ÷ a. Con a = 2 y b = −8 resulta −(−8) ÷ 2 = 4. Usar c ÷ a da 2.5, usar −d ÷ a da 3 y no cambiar el signo da −4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación 2x³ + 4x² − 10x + 8 = 0 de raíces x₁, x₂ y x₃, el valor de la suma binaria x₁x₂ + x₁x₃ + x₂x₃ es",
+      "opts": [
+        "4",
+        "−4",
+        "−2",
+        "−5",
+        "5"
+      ],
+      "correct": 3,
+      "explicacion": "En grado 3, la suma de productos binarios es c ÷ a (signo positivo). Con c = −10 y a = 2 se obtiene −10 ÷ 2 = −5. Cambiar el signo por error da 5 y usar −d ÷ a da −4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la misma ecuación cúbica 2x³ + 4x² − 10x + 8 = 0 de raíces x₁, x₂ y x₃, el producto x₁ × x₂ × x₃ es",
+      "opts": [
+        "−4",
+        "−8",
+        "2",
+        "4",
+        "8"
+      ],
+      "correct": 0,
+      "explicacion": "En grado 3, el producto es −d ÷ a. Con d = 8 y a = 2 se obtiene −8 ÷ 2 = −4. Omitir el signo negativo produce 4 y no dividir entre 2 produce −8."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un polinomio mónico de grado 3, x³ + px² + qx + r = 0, respecto a los signos de las tres relaciones de Cardano-Vieta se afirma:\nI. La suma de raíces lleva signo negativo ante p.\nII. La suma binaria lleva signo positivo ante q.\nIII. El producto lleva signo negativo ante r.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Los signos alternan empezando por negativo al avanzar entre coeficientes: suma = −p (I verdadera), suma binaria = +q (II verdadera) y producto = −r (III verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la ecuación mónica x³ − 6x² + 11x − 6 = 0 de raíces x₁, x₂ y x₃, el valor de la expresión (x₁ + x₂ + x₃) + (x₁x₂x₃) es",
+      "opts": [
+        "0",
+        "5",
+        "6",
+        "17",
+        "12"
+      ],
+      "correct": 4,
+      "explicacion": "Por ser mónica (a = 1), se omite dividir entre a. Así x₁ + x₂ + x₃ = −(−6) = 6 y x₁x₂x₃ = −(−6) = 6. Sumando ambos resultados se obtiene 6 + 6 = 12."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación cúbica x³ − 7x + 6 = 0 de raíces x₁, x₂ y x₃, el valor de x₁ + x₂ + x₃ es",
+      "opts": [
+        "0",
+        "−6",
+        "−7",
+        "6",
+        "7"
+      ],
+      "correct": 0,
+      "explicacion": "Como falta el término cuadrático x², su coeficiente b vale cero. Por lo tanto, la suma de raíces es −b ÷ a = −0 ÷ 1 = 0. Un error común es tomar −7 como si fuera b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que un polinomio cúbico con coeficientes reales tiene como raíz al número complejo 3 + 2i. Otra raíz obligatoria de dicho polinomio es",
+      "opts": [
+        "−3 + 2i",
+        "−3 − 2i",
+        "2 − 3i",
+        "2 + 3i",
+        "3 − 2i"
+      ],
+      "correct": 4,
+      "explicacion": "Por paridad compleja, en todo polinomio con coeficientes reales, si a + bi es raíz entonces su conjugada a − bi también lo es. Para 3 + 2i, su conjugada es 3 − 2i."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante quiere asegurar que si 1 + i es raíz de P(x), entonces 1 − i también lo sea. La condición obligatoria que deben cumplir los coeficientes de P(x) es ser",
+      "opts": [
+        "Todos enteros positivos",
+        "Todos números reales",
+        "Todos números primos",
+        "Todos imaginarios puros",
+        "Todos impares distintos"
+      ],
+      "correct": 1,
+      "explicacion": "La paridad compleja exige únicamente que todos los coeficientes del polinomio sean reales. Al conjugar la ecuación, los coeficientes reales no cambian y la igualdad a cero se mantiene."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio real posee el par de raíces conjugadas 2 + 3i y 2 − 3i. El factor cuadrático real que genera dicho par es",
+      "opts": [
+        "x² − 4x + 5",
+        "x² − 4x + 13",
+        "x² + 4x + 13",
+        "x² − 2x + 13",
+        "x² − 4x − 5"
+      ],
+      "correct": 1,
+      "explicacion": "El par conjugado a + bi y a − bi genera x² − 2ax + (a² + b²). Con a = 2 y b = 3 se obtiene x² − 2(2)x + (4 + 9) = x² − 4x + 13. Los distractores fallan en el signo o en sumar a² + b²."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio real tiene a 1 − 4i como raíz de multiplicidad 2. Respecto al grado mínimo que debe tener dicho polinomio se concluye que es",
+      "opts": [
+        "Grado 4",
+        "Grado 3",
+        "Grado 2",
+        "Grado 5",
+        "Grado 6"
+      ],
+      "correct": 0,
+      "explicacion": "Las raíces conjugadas comparten exactamente la misma multiplicidad. Como 1 − 4i tiene multiplicidad 2, su conjugada 1 + 4i también tiene multiplicidad 2. Por ello el grado mínimo es 2 + 2 = 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los grados de varios polinomios con coeficientes reales para asegurar que al menos una raíz sea real, sin conocer los coeficientes. El polinomio que lo garantiza siempre es de grado",
+      "opts": [
+        "2",
+        "7",
+        "6",
+        "4",
+        "8"
+      ],
+      "correct": 1,
+      "explicacion": "Las raíces complejas no reales aparecen siempre en pares conjugados, ocupando una cantidad par del grado. Un polinomio real de grado impar como 7 tiene necesariamente al menos una raíz real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se considera el polinomio P(x) = x² − ix + (1 + i) y se afirma:\nI. Tiene algún coeficiente complejo no real.\nII. Si 2i fuera raíz, −2i estaría garantizada.\nIII. La paridad compleja no es aplicable.\nSon correctas",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "I y II",
+        "Solo I",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "El polinomio contiene coeficientes complejos no reales como −i y 1+i (I verdadera), por lo que la paridad conjugada no aplica (III verdadera) y −2i no queda garantizada (II falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un polinomio con coeficientes racionales admite como raíz al número 4 + √5, otra raíz garantizada es",
+      "opts": [
+        "−4 + √5",
+        "−4 − √5",
+        "4 − √5",
+        "5 − √4",
+        "4 + √5"
+      ],
+      "correct": 2,
+      "explicacion": "Por paridad irracional en polinomios con coeficientes racionales, si a + √b es raíz con √b irracional, entonces a − √b también es raíz. Para 4 + √5, corresponde 4 − √5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aplicar la paridad irracional a la raíz 2 − √3 en un polinomio P(x), se necesita que todos los coeficientes sean",
+      "opts": [
+        "Números reales cualesquiera",
+        "Números complejos",
+        "Números racionales",
+        "Solo enteros positivos",
+        "Solo múltiplos de tres"
+      ],
+      "correct": 2,
+      "explicacion": "La paridad irracional exige obligatoriamente coeficientes racionales y que el radical √b sea irracional. Ser solo real no basta porque podría contener coeficientes irracionales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio mónico tiene el coeficiente irracional −√2 en el término lineal: P(x) = x − √2. Si √2 es raíz, sobre −√2 se concluye que",
+      "opts": [
+        "No es raíz garantizada",
+        "Es raíz obligatoria",
+        "Es raíz de multiplicidad 2",
+        "Anula al coeficiente principal",
+        "Es una raíz compleja"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando existen coeficientes irracionales en el polinomio, no se garantiza la raíz conjugada. En efecto, P(−√2) = −2√2, que es distinto de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio con coeficientes racionales admite la raíz √2 + √5. Si no tiene otras raíces distintas de las exigidas por la paridad irracional, el grado mínimo posible es",
+      "opts": [
+        "2",
+        "3",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "Con raíz √a + √b irracional en coeficientes racionales, aparecen también sus otras tres combinaciones de signos: √2 − √5, −√2 + √5 y −√2 − √5. En total son 4 raíces, dando grado mínimo 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar el teorema de la raíz racional, la forma correcta de representar cada candidato racional p ÷ q exige que sea",
+      "opts": [
+        "Una fracción impropia",
+        "Una fracción irreductible",
+        "Un decimal periódico",
+        "Un entero negativo",
+        "Una raíz cuadrada"
+      ],
+      "correct": 1,
+      "explicacion": "Una raíz racional se expresa como una fracción irreductible p ÷ q que anula al polinomio, evitando repetir candidatos equivalentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aplicar directamente el teorema de la raíz racional, se revisan tres polinomios:\nI. P(x) = 2x³ + 3x − 5\nII. Q(x) = x³ + (1/2)x − 3\nIII. R(x) = 4x³ − 2x\nCumplen la condición obligatoria de coeficientes enteros y extremos no nulos",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "I y II",
+        "Solo I",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Se exigen coeficientes enteros y extremos a₀ y aₙ distintos de cero. Solo P(x) cumple ambas (I verdadera). Q(x) tiene coeficiente fraccionario y R(x) carece de término independiente a₀."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el polinomio P(x) = 2x³ − 5x² + x + 3, el conjunto de valores que puede tomar el candidato positivo p ÷ q según el teorema de la raíz racional es",
+      "opts": [
+        "1, 2, 3, 2/3",
+        "1, 3, 1/3, 2/3",
+        "1, 2, 1/3, 2/3",
+        "2, 3, 1/2, 3/2",
+        "1, 3, 1/2, 3/2"
+      ],
+      "correct": 4,
+      "explicacion": "p divide al término independiente a₀ = 3 (divisores positivos 1 y 3) y q divide al coeficiente principal aₙ = 2 (divisores positivos 1 y 2). Formando p ÷ q se obtienen 1, 3, 1/2 y 3/2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al generar candidatos racionales p ÷ q para un polinomio entero, se descarta escribir 2/4 como candidato distinto de 1/2 porque p y q deben ser",
+      "opts": [
+        "Primos relativos entre sí",
+        "Números enteros pares",
+        "Divisores solo de a₀",
+        "Mayores que la unidad",
+        "De signo siempre opuesto"
+      ],
+      "correct": 0,
+      "explicacion": "El teorema exige que p y q sean números primos relativos, lo que garantiza fracciones simplificadas y evita evaluar el mismo valor numérico dos veces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el polinomio mónico P(x) = x³ − 2x² − 5x + 6, las posibles raíces racionales se reducen necesariamente a",
+      "opts": [
+        "Fracciones propias positivas",
+        "Múltiplos enteros de 6",
+        "Enteros divisores de 6",
+        "Enteros divisores de 5",
+        "Solo el valor 1"
+      ],
+      "correct": 2,
+      "explicacion": "Al ser mónico, el coeficiente principal vale 1, por lo que q = 1. Así las posibles raíces racionales son necesariamente enteras y corresponden a los divisores del término independiente 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante ya listó los divisores posibles de P(x) = x³ − 4x² + x + 6 usando el teorema de la raíz racional. Para descartar rápidamente cuáles no dan residuo cero antes de factorizar, le conviene combinarlo con",
+      "opts": [
+        "Paridad compleja",
+        "Método de Ruffini",
+        "Fórmula de grado 2",
+        "Suma de coeficientes",
+        "Gráfica con rebote"
+      ],
+      "correct": 1,
+      "explicacion": "El teorema de la raíz racional se aplica junto con Ruffini para evaluar los candidatos y descartar aquellos que no dejan residuo cero, obteniendo al mismo tiempo el cociente exacto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se presenta la ecuación (1/2)x³ − (3/4)x + 1 = 0. Para poder aplicar el teorema de la raíz racional de forma válida, la primera acción correcta es",
+      "opts": [
+        "Eliminar el término constante",
+        "Aplicar paridad irracional",
+        "Multiplicar toda por 4",
+        "Suponer que q = 1",
+        "Cambiar signos al polinomio"
+      ],
+      "correct": 2,
+      "explicacion": "Cuando existen coeficientes racionales, primero se multiplica toda la ecuación para volverlos enteros sin alterar sus raíces. Multiplicar por 4 produce 2x³ − 3x + 4 = 0, ya con coeficientes enteros."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras listar los candidatos ±1 y ±2 para P(x) = x² − 2 y comprobar que ninguno anula al polinomio, la conclusión correcta es que",
+      "opts": [
+        "No tiene raíces racionales",
+        "Se omitió algún divisor",
+        "El grado es incorrecto",
+        "Tiene solo raíces nulas",
+        "Falla el teorema fundamental"
+      ],
+      "correct": 0,
+      "explicacion": "Es un caso límite válido: puede ocurrir que ningún candidato racional resulte raíz. En este polinomio, las raíces existen pero no son racionales, sin contradecir el teorema."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio mónico de segundo grado tiene raíces x₁ y x₂ cuya suma es 7 y cuyo producto es 10. El valor numérico de P(6), siendo P(x) dicho polinomio, es",
+      "opts": [
+        "2",
+        "12",
+        "6",
+        "8",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por Cardano-Vieta en un polinomio mónico de grado 2, b = −(x₁ + x₂) = −7 y c = x₁ × x₂ = 10.\n2. El polinomio es P(x) = x² − 7x + 10.\n3. Evaluando en x = 6: P(6) = 36 − 42 + 10 = 4."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un polinomio real de grado 3 tiene forma factorizada P(x) = 2(x − 1)²(x + 3). Analiza las siguientes proposiciones sobre sus raíces y comportamiento:",
+      "proposiciones": [
+        {
+          "texto": "Tiene 3 raíces contadas con multiplicidad.",
+          "correct": true
+        },
+        {
+          "texto": "La gráfica rebota en el punto x = 1.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto de soluciones tiene 3 elementos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La suma de multiplicidades es 2 + 1 = 3, por lo que tiene 3 raíces contadas con multiplicidad (verdadera).\n2. En x = 1 la multiplicidad es 2 (par), por lo que la gráfica rebota (verdadera).\n3. Las soluciones distintas son {1, −3}, solo 2 elementos, no 3 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un polinomio real tiene como raíz a 1 + 2i, por lo que su otra raíz obligatoria es ___1___ y el factor cuadrático real que ambas forman es x² − 2x + ___2___.",
+      "opts": [
+        [
+          "−1 + 2i",
+          "5"
+        ],
+        [
+          "1 − 2i",
+          "3"
+        ],
+        [
+          "1 − 2i",
+          "5"
+        ],
+        [
+          "1 + 2i",
+          "4"
+        ],
+        [
+          "−1 − 2i",
+          "5"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Por paridad compleja, la raíz conjugada de 1 + 2i es 1 − 2i.\n2. El factor cuadrático real es x² − 2ax + (a² + b²).\n3. Con a = 1 y b = 2 se obtiene a² + b² = 1 + 4 = 5."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocia cada polinomio con la propiedad garantizada de sus raíces:",
+      "columnaA": [
+        "1. P(x) = x³ − 5x² + 2x",
+        "2. Q(x) = x³ + 2x + 5 (real)",
+        "3. R(x) = (x − 2)²(x + 1)"
+      ],
+      "columnaB": [
+        "a) Posee al menos una raíz real",
+        "b) Tiene a x = 0 como raíz",
+        "c) Su gráfica rebota en x = 2"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. P(x) carece de término independiente, por lo que x = 0 es raíz (1b).\n2. Q(x) es real de grado impar (3), así que tiene al menos una raíz real (2a).\n3. R(x) tiene multiplicidad par (2) en x = 2, por lo que rebota en el eje (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El polinomio mónico cúbico P(x) = x³ + bx² + cx + d tiene raíces 2, −1 y 4. El valor de b + d es",
+      "opts": [
+        "−13",
+        "−3",
+        "3",
+        "5",
+        "13"
+      ],
+      "correct": 2,
+      "explicacion": "1. Por Cardano-Vieta en polinomio mónico de grado 3, la suma es −b = 2 + (−1) + 4 = 5, entonces b = −5.\n2. El producto es −d = 2 × (−1) × 4 = −8, entonces d = 8.\n3. Por lo tanto, b + d = −5 + 8 = 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El ingreso neto en soles según x unidades vendidas se modela con I(x) = x³ − 3x² − 4x + 12, con raíz conocida x = 3. Sobre este modelo se afirma:\nI. El factor (x − 3) divide exactamente a I(x).\nII. La suma de las tres raíces del polinomio es 3.\nIII. La gráfica cruza el eje en x = 3 por ser raíz simple.\nSon correctas",
+      "opts": [
+        "I, II y III",
+        "I y II",
+        "I y III",
+        "II y III",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "1. Como x = 3 es raíz, por el teorema del factor (x − 3) divide a I(x) (I verdadera).\n2. Por Cardano-Vieta, la suma de raíces es −(−3) ÷ 1 = 3 (II verdadera).\n3. La suma de las otras dos raíces es 0 y su producto −4, siendo 2 y −2; así 3 es raíz simple (multiplicidad impar 1) y cruza el eje (III verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el polinomio entero P(x) = 3x³ − 2x² + x + 5, todo candidato racional irreductible p ÷ q cumple que p divide a ___1___ y q divide a ___2___.",
+      "opts": [
+        [
+          "5",
+          "3"
+        ],
+        [
+          "3",
+          "5"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "5",
+          "2"
+        ],
+        [
+          "3",
+          "1"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Según el teorema de la raíz racional, el numerador p divide al término independiente a₀ = 5.\n2. El denominador q divide al coeficiente principal aₙ = 3."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El costo residual de una máquina sigue un polinomio P(x) con coeficientes racionales de grado 4. Una de sus raíces es 2 + √3 y otra es 5. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El número 2 − √3 también es raíz de P(x).",
+          "correct": true
+        },
+        {
+          "texto": "La suma de 2 + √3, 2 − √3 y 5 es 9.",
+          "correct": true
+        },
+        {
+          "texto": "El producto de 2 + √3 y 2 − √3 es 7.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Por paridad irracional en coeficientes racionales, 2 − √3 es raíz (verdadera).\n2. Sumando: (2 + √3) + (2 − √3) + 5 = 4 + 5 = 9 (verdadera).\n3. Producto: (2 + √3)(2 − √3) = 4 − 3 = 1, no 7 (falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular tiene largo y ancho (en metros) iguales a las raíces de x² − 11x + 24 = 0. Si el costo por metro lineal de cerca es 10 soles, el costo total para cercar el perímetro del terreno en soles es",
+      "opts": [
+        "110",
+        "160",
+        "240",
+        "220",
+        "480"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por Cardano-Vieta, la suma del largo y el ancho es x₁ + x₂ = −(−11) ÷ 1 = 11 metros.\n2. El perímetro es el doble de esa suma: 2 × 11 = 22 metros.\n3. A 10 soles por metro, el costo total es 22 × 10 = 220 soles."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En una planta de producción se analizan tres modelos polinomiales. Relaciona cada dato con su consecuencia matemática:",
+      "columnaA": [
+        "1. Ecuación mónica x³ + 2x − 9 = 0",
+        "2. Raíz compleja 2 − i en polinomio real",
+        "3. Multiplicidad 4 en x = 3"
+      ],
+      "columnaB": [
+        "a) Genera el factor x² − 4x + 5",
+        "b) La suma de raíces vale 0",
+        "c) La curva rebota en x = 3"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Falta el término cuadrático x², por lo que b = 0 y la suma de raíces es 0 (1b).\n2. El par conjugado 2 − i y 2 + i produce x² − 4x + (4 + 1) = x² − 4x + 5 (2a).\n3. Como 4 es par, la curva rebota en x = 3 (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio real mónico de grado 3 tiene a 1 + i y −2 como raíces. El término independiente de dicho polinomio es",
+      "opts": [
+        "−4",
+        "−2",
+        "2",
+        "4",
+        "6"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por paridad compleja, la tercera raíz es 1 − i.\n2. El producto de las tres raíces es (1 + i)(1 − i)(−2) = (1² + 1²)(−2) = 2 × (−2) = −4.\n3. Por Cardano-Vieta en polinomio mónico de grado 3, el producto es −d, por lo que −d = −4 y d = 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea P(x) = x³ − 2x² − x + 2. Tras listar posibles raíces racionales y evaluar con el teorema del factor se afirma:\nI. El conjunto de candidatos positivos es {1, 2}.\nII. El polinomio se factoriza como (x − 1)(x + 1)(x − 2).\nIII. La suma de sus raíces es −2.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Al ser mónico con a₀ = 2, los candidatos positivos son los divisores de 2: 1 y 2 (I verdadera).\n2. Evaluando: P(1) = 0, P(−1) = 0 y P(2) = 0, por lo que P(x) = (x − 1)(x + 1)(x − 2) (II verdadera).\n3. Por Cardano-Vieta la suma es −(−2) ÷ 1 = 2, no −2 (III falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para P(x) = x³ − 6x² + 11x − 6 de raíces 1, 2 y 3, la suma binaria x₁x₂ + x₁x₃ + x₂x₃ vale ___1___ y el producto total x₁ × x₂ × x₃ vale ___2___.",
+      "opts": [
+        [
+          "11",
+          "6"
+        ],
+        [
+          "6",
+          "11"
+        ],
+        [
+          "−11",
+          "−6"
+        ],
+        [
+          "11",
+          "−6"
+        ],
+        [
+          "6",
+          "−11"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. En un polinomio mónico de grado 3, la suma binaria es +c = 11 (comprobación: 1×2 + 1×3 + 2×3 = 2 + 3 + 6 = 11).\n2. El producto es −d = −(−6) = 6 (comprobación: 1×2×3 = 6)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un polinomio P(x) con coeficientes racionales de grado 3 tiene a 3 + √2 como raíz y carece de término independiente:",
+      "proposiciones": [
+        {
+          "texto": "Las tres raíces de P(x) son 0, 3 + √2 y 3 − √2.",
+          "correct": true
+        },
+        {
+          "texto": "El coeficiente principal debe ser igual a 1.",
+          "correct": false
+        },
+        {
+          "texto": "La suma de las tres raíces del polinomio es 6.",
+          "correct": true
+        },
+        {
+          "texto": "El producto de las tres raíces es 7.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Sin término independiente, x = 0 es raíz; por paridad irracional, 3 − √2 también lo es (verdadera).\n2. El coeficiente principal puede ser cualquier racional no nulo, no necesariamente 1 (falsa).\n3. Suma: 0 + (3 + √2) + (3 − √2) = 6 (verdadera).\n4. Producto: 0 × (3 + √2) × (3 − √2) = 0, no 7 (falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio cúbico real P(x) = 2x³ + bx² + cx + d tiene como raíces a 2, 1 + √3 y 1 − √3. El valor de c − d es",
+      "opts": [
+        "12",
+        "0",
+        "4",
+        "8",
+        "−4"
+      ],
+      "correct": 4,
+      "explicacion": "1. Suma binaria: 2(1+√3) + 2(1−√3) + (1+√3)(1−√3) = 4 + (1 − 3) = 2. Como c ÷ 2 = 2, entonces c = 4.\n2. Producto: 2(1+√3)(1−√3) = 2(−2) = −4. Como −d ÷ 2 = −4, entonces d = 8.\n3. Por lo tanto, c − d = 4 − 8 = −4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio real mónico de grado 4 tiene a 2 + i como raíz y a −1 como raíz doble. Si todas sus raíces son esas, el valor del coeficiente lineal (el que acompaña a x) es",
+      "opts": [
+        "−6",
+        "−2",
+        "2",
+        "10",
+        "6"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por paridad compleja, 2 − i también es raíz; además −1 aparece con multiplicidad 2.\n2. Factores: (x² − 4x + 5)(x + 1)² = (x² − 4x + 5)(x² + 2x + 1).\n3. El término en x proviene de (−4x)(1) + (5)(2x) = −4x + 10x = 6x, por lo que el coeficiente lineal es 6."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de verificación de raíces con su conclusión correcta:",
+      "columnaA": [
+        "1. P(x) = x⁴ + 1 con coeficientes reales",
+        "2. Q(x) = x³ − 3x + 2 con Q(1) = 0",
+        "3. R(x) = 2x³ − x − 1 evaluado en p ÷ q"
+      ],
+      "columnaB": [
+        "a) Puede probarse con x = 1 o −1 o ±1/2",
+        "b) Tiene exactamente 4 raíces complejas",
+        "c) Es divisible exactamente entre x − 1"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por teorema fundamental, P(x) de grado 4 posee exactamente 4 raíces complejas (1b).\n2. Por teorema del factor, Q(1) = 0 implica que x − 1 divide exactamente a Q(x) (2c).\n3. Por teorema de la raíz racional, p divide a −1 y q divide a 2, dando candidatos ±1 y ±1/2 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se factoriza P(x) = (x² − 2x + 2)(x − 3)² para analizar sus raíces en los reales y complejos:\nI. El polinomio tiene grado 4 y suma de multiplicidades igual a 4.\nII. Las dos raíces de x² − 2x + 2 son complejas conjugadas.\nIII. La gráfica cruza el eje horizontal en x = 3.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. El grado total es 2 + 2 = 4, igual a la suma de multiplicidades (I verdadera).\n2. Como x² − 2x + 2 = (x − 1)² + 1, sus raíces son 1 + i y 1 − i, complejas conjugadas (II verdadera).\n3. La raíz x = 3 tiene multiplicidad par (2), por lo que la gráfica rebota en lugar de cruzar (III falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el polinomio mónico P(x) = x³ − 4x² + 5x + k con coeficientes reales, si x = 1 es raíz de multiplicidad 2, entonces la tercera raíz es ___1___ y el valor de k es ___2___.",
+      "opts": [
+        [
+          "−2",
+          "2"
+        ],
+        [
+          "2",
+          "−2"
+        ],
+        [
+          "2",
+          "2"
+        ],
+        [
+          "1",
+          "−2"
+        ],
+        [
+          "3",
+          "−3"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Por Cardano-Vieta, la suma de las tres raíces es −(−4) ÷ 1 = 4. Como 1 tiene multiplicidad 2, la tercera raíz es 4 − 2 = 2.\n2. El producto de las tres raíces es 1 × 1 × 2 = 2 = −k, de modo que k = −2."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una ecuación racional (1/2)x³ − (3/2)x² + x = 0 se multiplica por 2 para obtener x³ − 3x² + 2x = 0. Analiza las afirmaciones finales:",
+      "proposiciones": [
+        {
+          "texto": "Multiplicar por 2 no altera las raíces del polinomio.",
+          "correct": true
+        },
+        {
+          "texto": "El valor x = 0 es raíz garantizada.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de todas las raíces es 3.",
+          "correct": true
+        },
+        {
+          "texto": "Las otras dos raíces son distintas entre sí.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Multiplicar por una constante no nula conserva las raíces (verdadera).\n2. Al faltar el término independiente, x = 0 es raíz (verdadera).\n3. Por Cardano-Vieta, −(−3) ÷ 1 = 3 (verdadera).\n4. Factorizando: x(x² − 3x + 2) = x(x − 1)(x − 2), cuyas otras raíces son 1 y 2, distintas entre sí (verdadera)."
+    }
+  ]
+}

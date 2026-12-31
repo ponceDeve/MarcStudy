@@ -22,12 +22,9 @@ import { CampoBusqueda, OpcionLista } from "../../components/Buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import useEntradaChat from "../../hooks/useEntradaChat";
 import GlossaryText from "./Glossarytext";
-import ToastChatGpt from "../../components/ToastChatGpt";
 import {
+  URL_CHATGPT,
   construirPromptConsulta,
-  copiarAlPortapapeles,
-  abrirChatGpt,
-  ESPERA_ABRIR_MS,
 } from "../../lib/chatgpt";
 const MIN_LARGO_QUERY_TEXTO = 2;
 // Detecta si el texto pide examen, ejercicios o ambos.
@@ -42,6 +39,33 @@ function tipoPedidoExamen(texto) {
   if (pideExamen) return "examen";
   if (pideEjercicio) return "ejercicio";
   return null;
+}
+// Si el texto empieza así, termina en "que es" o lleva "?", es una duda.
+// Van sin tildes porque el texto se compara sin ellas.
+const PALABRAS_DUDA = [
+  "que", "como", "por que", "para que", "cual", "cuales", "cuando",
+  "cuanto", "cuanta", "cuantos", "cuantas", "donde", "quien", "quienes",
+  "explica", "explicame", "ayudame", "no entiendo", "resuelve",
+  "diferencia entre",
+];
+function esDuda(texto) {
+  const t = String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/¿/g, "")
+    .trim();
+  return (
+    t.includes("?") ||
+    / (que es|que son|como es|como se hace)$/.test(t) ||
+    PALABRAS_DUDA.some((p) => t === p || t.startsWith(`${p} `))
+  );
+}
+// En la teoría se busca solo el tema, sin las palabras de la pregunta.
+const RELLENO =
+  /^¿?\s*(qu[eé] (es|son)|c[oó]mo (es|se hace)|expl[ií]came)\s+((el|la|los|las|un|una)\s+)?|\s+(qu[eé] (es|son)|c[oó]mo (es|se hace))\s*\??$|\?/gi;
+function sinRelleno(texto) {
+  return texto.replace(RELLENO, "").trim() || texto.trim();
 }
 const MIN_LARGO_QUERY_SEMANTICO = 4;
 const UMBRAL_SIMILITUD = 0.60;
@@ -171,6 +195,8 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
   ref
 ) {
   const [modoElegirTema, setModoElegirTema] = useState(false);
+  // Opción marcada a mano en el menú; vale solo para el texto con que se marcó.
+  const [eleccion, setEleccion] = useState(null);
   const [temaTemporal, setTemaTemporal] = useState(null);
   const [temasEncontrados, setTemasEncontrados] = useState([]);
   const [cargandoTema, setCargandoTema] = useState(false);
@@ -214,11 +240,14 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
   const [busquedaLista, setBusquedaLista] = useState(false);
   const [tituloSeleccionado, setTituloSeleccionado] = useState(null);
   const hayQuery = queryBuscada.trim() !== "";
+  const terminoBuscado = tituloSeleccionado
+    ? queryBuscada
+    : sinRelleno(queryBuscada);
   /* ============================================================
      BÚSQUEDA TEXTUAL
      ============================================================ */
   const candidatosTexto = useMemo(() => {
-    const queryLimpia = queryBuscada.trim();
+    const queryLimpia = terminoBuscado.trim();
     if (
       !hayQuery ||
       queryLimpia.length < MIN_LARGO_QUERY_TEXTO
@@ -251,15 +280,15 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
       .map((punto) => {
         const scoreTitulo = puntajeDeTexto(
           punto.seccionTitulo || "",
-          queryBuscada
+          terminoBuscado
         );
         const scoreTexto = puntajeDeTexto(
           punto.texto || "",
-          queryBuscada
+          terminoBuscado
         );
         const scoreExplicacion = puntajeDeTexto(
           punto.explicacion || "",
-          queryBuscada
+          terminoBuscado
         );
         const textScore = Math.max(
           scoreTitulo,
@@ -300,6 +329,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
   }, [
     flatPuntos,
     queryBuscada,
+    terminoBuscado,
     hayQuery,
     tituloSeleccionado,
   ]);
@@ -410,7 +440,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
      ============================================================ */
   function elegir(resultado) {
     const { punto } = resultado;
-    const queryLimpia = queryBuscada.trim();
+    const queryLimpia = terminoBuscado.trim();
     const matchTexto =
       buscarCoincidencia(punto.texto || "", queryLimpia) ||
       buscarTypo(punto.texto || "", queryLimpia);
@@ -591,13 +621,13 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
       return undefined;
     }
     if (
-      queryBuscada.length < MIN_LARGO_QUERY_SEMANTICO
+      terminoBuscado.length < MIN_LARGO_QUERY_SEMANTICO
     ) {
       setBusquedaLista(true);
       return undefined;
     }
     let cancelado = false;
-    buscarSemantico(queryBuscada).then((r) => {
+    buscarSemantico(terminoBuscado).then((r) => {
       if (cancelado) return;
       setResultadoSemantico(r);
       setBusquedaLista(true);
@@ -629,9 +659,19 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
       setBuscadorFocus(false);
       return;
     }
+    if (mostrarMenu && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      e.preventDefault();
+      if (!pideExamen) {
+        setEleccion({
+          texto: query,
+          opcion: opcion === "chatgpt" ? "teoria" : "chatgpt",
+        });
+      }
+      return;
+    }
     if (e.key === "Enter") {
       e.preventDefault();
-      buscarConEnter();
+      enviar();
       return;
     }
     handleKeyDown(e);
@@ -702,49 +742,66 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
   /* ============================================================
      CONSULTAR CON CHATGPT (solo modo chat)
      ============================================================ */
-  // null = sin aviso; true = copiado; false = falló la copia.
-  const [copiado, setCopiado] = useState(null);
-  const esperaRef = useRef(null);
-  const montadoRef = useRef(false);
-  const consultandoRef = useRef(false);
-  useEffect(() => {
-    montadoRef.current = true;
-    // Al cerrar el chat se cancela la apertura pendiente.
-    return () => {
-      montadoRef.current = false;
-      clearTimeout(esperaRef.current);
-    };
-  }, []);
-  // Lo último buscado. Tocar una sección no cuenta como pregunta.
-  const pregunta = tituloSeleccionado ? "" : queryBuscada.trim();
+  // Lo que está escrito o, si el campo está vacío, lo último buscado.
+  // Tocar una sección no cuenta como pregunta.
+  const pregunta =
+    query.trim() || (tituloSeleccionado ? "" : queryBuscada.trim());
 
-  async function consultarChatGpt() {
-    if (!consulta || !pregunta || consultandoRef.current) return;
-    consultandoRef.current = true;
-    clearTimeout(esperaRef.current);
-    setCopiado(null);
-    const ok = await copiarAlPortapapeles(
-      construirPromptConsulta({
-        curso: consulta.curso,
-        tema: temaTemporal?.tema || consulta.tema,
-        puntos: flatPuntos,
-        pregunta,
-      })
+  // Abre ChatGPT con la pregunta ya puesta: no hay que copiar ni pegar.
+  function consultarChatGpt() {
+    if (!consulta || !pregunta) return;
+    const prompt = construirPromptConsulta({
+      curso: consulta.curso,
+      tema: temaTemporal?.tema || consulta.tema,
+      pregunta,
+    });
+    window.open(
+      `${URL_CHATGPT}?q=${encodeURIComponent(prompt)}`,
+      "_blank",
+      "noopener,noreferrer"
     );
-    consultandoRef.current = false;
-    if (!montadoRef.current) return;
-    setCopiado(ok);
-    if (ok) esperaRef.current = setTimeout(abrirChatGpt, ESPERA_ABRIR_MS);
   }
 
-  function abrirAhora() {
-    clearTimeout(esperaRef.current);
-    abrirChatGpt();
+  // Menú sobre el campo: muestra qué hará Enter antes de presionarlo.
+  const pideExamen =
+    modoChat && !!onPedirExamen && !!tipoPedidoExamen(query);
+  const mostrarMenu =
+    modoChat &&
+    !modoElegirTema &&
+    (!!consulta || pideExamen) &&
+    query.trim().length >= MIN_LARGO_QUERY_TEXTO;
+  const opcion = pideExamen
+    ? "chatgpt"
+    : eleccion?.texto === query
+      ? eleccion.opcion
+      : esDuda(query)
+        ? "chatgpt"
+        : "teoria";
+  const vaAChatGpt = mostrarMenu && opcion === "chatgpt";
+
+  function enviar(elegida = opcion) {
+    // Los pedidos de examen ya abren ChatGPT desde buscarConEnter.
+    if (mostrarMenu && !pideExamen && elegida === "chatgpt") {
+      consultarChatGpt();
+      return;
+    }
+    buscarConEnter();
   }
 
-  function cerrarAviso() {
-    clearTimeout(esperaRef.current);
-    setCopiado(null);
+  function renderOpcion(valor, icono, texto) {
+    const activa = opcion === valor;
+    return (
+      <button
+        type="button"
+        className={`chat-menu__opcion ${activa ? "is-activa" : ""}`}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => enviar(valor)}
+      >
+        <i className={`fa-solid ${icono}`} aria-hidden="true" />
+        <span>{texto}</span>
+        {activa && <kbd>Enter</kbd>}
+      </button>
+    );
   }
 
   /* ============================================================
@@ -774,8 +831,8 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
         ? extraerFragmento(punto.explicacion, matchExplicacion.indice)
         : punto.explicacion;
       const matchExplicacionMostrado = esTriple
-        ? buscarCoincidencia(textoExplicacion, queryBuscada) ||
-          buscarTypo(textoExplicacion, queryBuscada)
+        ? buscarCoincidencia(textoExplicacion, terminoBuscado) ||
+          buscarTypo(textoExplicacion, terminoBuscado)
         : matchExplicacion;
       return (
         <button
@@ -792,7 +849,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
               <strong>
                 <ResaltarCoincidencia
                   texto={punto.seccionTitulo}
-                  query={queryBuscada}
+                  query={terminoBuscado}
                   match={matchTitulo}
                   glosario={glosario}
                   interactivo={false}
@@ -804,7 +861,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
             <span className="theory-search__item-seccion">
               <ResaltarCoincidencia
                 texto={punto.texto}
-                query={r.esSemantico ? "" : queryBuscada}
+                query={r.esSemantico ? "" : terminoBuscado}
                 match={r.esSemantico ? null : matchTexto}
                 glosario={glosario}
                   interactivo={false}
@@ -815,7 +872,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
             <span className="theory-search__item-texto">
               <ResaltarCoincidencia
                 texto={textoExplicacion}
-                query={r.esSemantico ? "" : queryBuscada}
+                query={r.esSemantico ? "" : terminoBuscado}
                 match={
                   r.esSemantico ? null : matchExplicacionMostrado
                 }
@@ -892,7 +949,9 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
       placeholder={
         modoElegirTema
           ? "Escribe el nombre de un tema de este curso"
-          : placeholder
+          : modoChat && consulta
+            ? "Tema o duda"
+            : placeholder
       }
     />
   );
@@ -911,6 +970,19 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
               <div className="theory-search__burbuja theory-search__burbuja--usuario">
                 {queryBuscada}
               </div>
+              {consulta && !tituloSeleccionado && (
+                <button
+                  type="button"
+                  className="chat-consultar"
+                  onClick={consultarChatGpt}
+                >
+                  Preguntar esto a ChatGPT
+                  <i
+                    className="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
               {resultadosVisibles.length > 0 ? (
                 renderItems()
               ) : busquedaLista && !buscandoSemantico ? (
@@ -922,15 +994,6 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                 <div className="theory-search__burbuja">
                   Buscando la coincidencia más parecida...
                 </div>
-              )}
-              {consulta && pregunta && busquedaLista && !buscandoSemantico && (
-                <button
-                  type="button"
-                  className="consultar-chatgpt"
-                  onClick={consultarChatGpt}
-                >
-                  ¿Te quedó la duda? <strong>Preguntar a ChatGPT</strong>
-                </button>
               )}
             </>
           ) : (
@@ -953,7 +1016,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                     {temasDelCurso && temasDelCurso.length > 0
                       ? " u otro tema"
                       : ""}
-                    .
+                    .{consulta && " Si escribes una duda, puedes preguntarle a ChatGPT."}
                   </div>
                 ))}
               {temaTemporal && (
@@ -1115,24 +1178,41 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
             </>
           )}
         </div>
-        {copiado !== null && (
-          <ToastChatGpt
-            copiado={copiado}
-            onAbrir={abrirAhora}
-            onCerrar={cerrarAviso}
-          />
-        )}
         <div className="theory-search__pie">
-          {inputEl}
-          <button
-            type="button"
-            className="theory-search__enviar"
-            onClick={buscarConEnter}
-            aria-label="Buscar"
-            title="Buscar"
-          >
-            <i className="fa-solid fa-paper-plane" />
-          </button>
+          <div className="chat-redactor">
+            {mostrarMenu && (
+              <div className="chat-menu">
+                {!pideExamen &&
+                  renderOpcion(
+                    "teoria",
+                    "fa-magnifying-glass",
+                    "Buscar en la teoría"
+                  )}
+                {renderOpcion(
+                  "chatgpt",
+                  "fa-arrow-up-right-from-square",
+                  pideExamen ? "Crear en ChatGPT" : "Preguntar a ChatGPT"
+                )}
+              </div>
+            )}
+            {inputEl}
+            <button
+              type="button"
+              className="theory-search__enviar"
+              onClick={() => enviar()}
+              aria-label={vaAChatGpt ? "Preguntar a ChatGPT" : "Buscar"}
+              title={vaAChatGpt ? "Preguntar a ChatGPT" : "Buscar"}
+            >
+              <i
+                className={`fa-solid ${
+                  vaAChatGpt
+                    ? "fa-arrow-up-right-from-square"
+                    : "fa-magnifying-glass"
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
       </div>
     );

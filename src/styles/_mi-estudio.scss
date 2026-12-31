@@ -2714,21 +2714,20 @@ span.teoria-busqueda-resaltado {
   display: contents;
 }
 
+// Panel lateral derecho, debajo del header.
 .teoria-chat {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
   z-index: 997;
-  width: min(340px, calc(100vw - 36px));
-  height: min(420px, calc(100dvh - var(--header-h) - 36px));
+  // En pantallas angostas queda una franja visible a la izquierda.
+  width: calc(100vw - 48px);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   background: var(--surface);
-  border: 1px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
+  border-left: 1px solid var(--border);
 
   &__head {
     flex: none;
@@ -4160,4 +4159,24 @@ span.teoria-busqueda-resaltado {
   margin: 0;
   background: #fff;
   border-color: #fff;
+}
+// En pantallas anchas el panel va encima, sin mover el contenido.
+@media (min-width: 900px) {
+  .teoria-chat {
+    width: 360px;
+  }
+
+}
+
+// Si el header se oculta al hacer scroll, el panel ocupa también su lugar.
+.teoria-chat {
+  transition: top 0.3s linear;
+
+  .theory-search__mensajes {
+    overscroll-behavior: contain;
+  }
+}
+
+body.is-header-oculto .teoria-chat {
+  top: 0;
 }

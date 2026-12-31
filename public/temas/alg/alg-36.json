@@ -1,0 +1,879 @@
+{
+  "curso": "Álgebra",
+  "tema": "Inecuaciones exponenciales",
+  "glosario": {
+    "base": "Número que se eleva a un exponente.",
+    "exponente": "Expresión que indica cuántas veces se multiplica.",
+    "desigualdad": "Relación de orden entre dos expresiones matemáticas.",
+    "función creciente": "Función donde a mayor entrada corresponde mayor salida.",
+    "función decreciente": "Función donde a mayor entrada corresponde menor salida.",
+    "cambio de variable": "Sustitución temporal de una expresión por otra incógnita.",
+    "inecuación incompatible": "Desigualdad que no admite ninguna solución real.",
+    "logaritmo": "Operación inversa que permite despejar un exponente.",
+    "exponente fraccionario": "Potencia cuyo exponente expresa una raíz."
+  },
+  "theory": [
+    {
+      "titulo": "Base mayor que uno",
+      "puntos": [
+        {
+          "texto": "La forma básica compara $a^{f(x)} > a^{g(x)}$ cuando «a > 1».",
+          "explicacion": "Esta estructura aparece cuando ambos miembros tienen una sola potencia con la misma base positiva superior a uno y exponentes que dependen de la incógnita x."
+        },
+        {
+          "texto": "La «regla de exponentes» conserva el sentido y produce $f(x) > g(x)$.",
+          "explicacion": "Al eliminar la base común mayor que uno, la desigualdad original no se invierte porque la comparación entre potencias refleja exactamente el mismo orden que existe entre sus exponentes."
+        },
+        {
+          "texto": "Esta regla funciona porque la «función creciente» mantiene el orden.",
+          "explicacion": "Cuando la base supera la unidad, aumentar el exponente siempre produce una potencia mayor; por eso, el único modo de que una potencia supere a otra es que su exponente también sea mayor."
+        },
+        {
+          "texto": "El criterio aplica igual para los signos «<, ≤ y ≥».",
+          "explicacion": "Ya sea una desigualdad estricta o no estricta, la dirección del signo se traslada sin alteraciones hacia la comparación final entre los exponentes."
+        },
+        {
+          "texto": "Eliminar la base deriva en «inecuaciones algebraicas» más simples.",
+          "explicacion": "Una vez comparados los exponentes, el problema se reduce según el grado de f(x) y g(x) a inecuaciones de primer grado o de segundo grado."
+        }
+      ]
+    },
+    {
+      "titulo": "Base menor que uno",
+      "puntos": [
+        {
+          "texto": "La forma básica compara $a^{f(x)} > a^{g(x)}$ cuando «0 < a < 1».",
+          "explicacion": "Corresponde a desigualdades con dos potencias de igual base positiva y fraccionaria, estrictamente comprendida entre cero y la unidad."
+        },
+        {
+          "texto": "La «regla de exponentes» invierte el sentido y produce $f(x) < g(x)$.",
+          "explicacion": "Al comparar directamente los exponentes de una base entre cero y uno, el signo de la desigualdad original cambia al opuesto para preservar la equivalencia lógica."
+        },
+        {
+          "texto": "Esta inversión ocurre porque la «función decreciente» cambia el orden.",
+          "explicacion": "Con una base positiva menor que uno, al aumentar el exponente el valor de la potencia disminuye; por lo tanto, la potencia mayor corresponde al exponente menor."
+        },
+        {
+          "texto": "Las bases fraccionarias se reescriben con «exponente negativo» como atajo.",
+          "explicacion": "Transformar la fracción en una potencia con base mayor que uno y exponente negativo evita errores al permitir aplicar directamente la regla que conserva el sentido de la desigualdad."
+        }
+      ]
+    },
+    {
+      "titulo": "Comparación con uno",
+      "puntos": [
+        {
+          "texto": "Una potencia «$a^{P(x)}$» puede compararse directamente con el número 1.",
+          "explicacion": "Este tipo de desigualdad surge cuando un miembro es una expresión exponencial y el otro miembro contiene únicamente la constante unitaria."
+        },
+        {
+          "texto": "Con «a > 1», la desigualdad $a^{P(x)} > 1$ equivale a $P(x) > 0$.",
+          "explicacion": "Como la base es mayor que uno, se conserva el sentido al comparar el exponente P(x) contra cero, lo que aplica igual para los otros signos de orden."
+        },
+        {
+          "texto": "Con «0 < a < 1», $a^{P(x)} > 1$ equivale a $P(x) < 0$.",
+          "explicacion": "Al ser la base una fracción positiva menor que uno, la comparación con el cero invierte el sentido de la desigualdad respecto al signo inicial."
+        },
+        {
+          "texto": "El atajo funciona porque «1» equivale a la potencia $a^{0}$.",
+          "explicacion": "Sustituir el número uno por la potencia de exponente cero permite igualar las bases en ambos miembros sin alterar el valor de la desigualdad."
+        }
+      ]
+    },
+    {
+      "titulo": "Bases diferentes",
+      "puntos": [
+        {
+          "texto": "Algunos problemas presentan «bases distintas» en ambos miembros.",
+          "explicacion": "Cuando los términos exponenciales no comparten la misma base a simple vista, no es posible comparar los exponentes de inmediato."
+        },
+        {
+          "texto": "Las «bases reducibles» se descomponen para igualar una sola base.",
+          "explicacion": "Si ambas bases son potencias de un mismo número, se reescriben mediante propiedades de potenciación para aplicar luego la regla según si esa base común es mayor o menor que uno."
+        },
+        {
+          "texto": "Las raíces involucradas se convierten en potencias con «exponente fraccionario».",
+          "explicacion": "Expresar los radicales como exponentes en forma de fracción unifica la notación exponencial y permite comparar los exponentes directamente una vez igualada la base."
+        },
+        {
+          "texto": "Las bases no reducibles se resuelven aplicando «logaritmos».",
+          "explicacion": "Cuando resulta imposible llevar ambos miembros a una base común, se toma logaritmo en los dos lados respetando el sentido de la desigualdad según la base del logaritmo elegido."
+        }
+      ]
+    },
+    {
+      "titulo": "Más de dos términos",
+      "puntos": [
+        {
+          "texto": "La forma básica reúne «sumas o restas» de potencias variables.",
+          "explicacion": "Ocurre cuando la desigualdad contiene tres o más términos con potencias de la misma base y exponente que depende de x, lo que impide dejar una sola potencia por lado."
+        },
+        {
+          "texto": "El «cambio de variable» sustituye la expresión $a^{x}$ por la incógnita y.",
+          "explicacion": "Primero se reescriben todas las potencias variables en función de una misma potencia básica $a^{x}$ para transformar la inecuación exponencial en una inecuación algebraica en y."
+        },
+        {
+          "texto": "La «condición obligatoria» restringe la nueva incógnita a valores $y > 0$.",
+          "explicacion": "Esta restricción es indispensable porque toda potencia real de base positiva resulta siempre mayor que cero, por lo que no puede igualarse ni ser inferior a números no positivos."
+        },
+        {
+          "texto": "Al deshacer el cambio se descartan «valores negativos o nulos».",
+          "explicacion": "Solo los intervalos o valores estrictamente positivos de y permiten regresar a la incógnita original x; cualquier parte negativa o igual a cero se rechaza."
+        }
+      ]
+    },
+    {
+      "titulo": "Casos límite",
+      "puntos": [
+        {
+          "texto": "Toda potencia «$a^{x}$» con base positiva es mayor que cero.",
+          "explicacion": "La positividad universal se cumple para cualquier número real x siempre que la base a sea estrictamente positiva, sin importar el signo o magnitud del exponente."
+        },
+        {
+          "texto": "La desigualdad $a^{x} \\le c$ con «c ≤ 0» es incompatible.",
+          "explicacion": "Este caso límite no admite solución real porque no existe ningún exponente x que haga a una potencia de base positiva igual a cero o negativa."
+        },
+        {
+          "texto": "Ninguna potencia de «base positiva» produce cero o negativos.",
+          "explicacion": "Esta propiedad fundamental permite identificar al instante inecuaciones sin solución y justifica por qué se descartan los valores no positivos en un cambio de variable."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara dos registros de potencia de igual base: $2^{x+1} > 2^{3}$. Para identificar la condición que cumple la incógnita bajo la estructura básica de base mayor que uno, la relación correcta que se debe analizar es",
+      "opts": [
+        "$x + 1 > 3$ porque base supera uno",
+        "$x + 1 < 3$ por inversión obligatoria",
+        "$2x + 2 > 3$ multiplicando exponente",
+        "$x + 1 > 8$ usando potencia desarrollada",
+        "$x + 1 \\le 3$ cambiando el sentido"
+      ],
+      "correct": 0,
+      "explicacion": "1. Los datos son dos potencias con igual base $2 > 1$. 2. Se aplica la forma básica $a^{f(x)} > a^{g(x)}$ con $a > 1$. 3. Al comparar directamente los exponentes se obtiene $x + 1 > 3$. 4. Es válida porque la base 2 es mayor que uno. 5. Invertir el signo corresponde a bases entre 0 y 1; usar 8 mezcla base y resultado; multiplicar el exponente altera la expresión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al modelar un crecimiento se obtiene $3^{2x-1} > 3^{x+4}$. Tras aplicar la regla de exponentes para bases mayores que uno, el conjunto solución que corresponde a x es",
+      "opts": [
+        "$x < 5$",
+        "$x > 3$",
+        "$x > 5$",
+        "$x \\ge 5$",
+        "$x < 3$"
+      ],
+      "correct": 2,
+      "explicacion": "1. La base es $3 > 1$, por lo que el sentido se conserva. 2. Se aplica $f(x) > g(x)$, obteniendo $2x - 1 > x + 4$. 3. Despejando x resulta $x > 5$. 4. El resultado satisface la desigualdad estricta inicial. 5. $x < 5$ proviene de invertir el signo; $x > 3$ y $x < 3$ surgen de restar mal los términos independientes; $x \\ge 5$ cambia innecesariamente la desigualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la expresión $5^{m} > 5^{n}$ y el comportamiento de la función exponencial con base mayor que uno, analiza:\nI. Al aumentar el exponente, la potencia disminuye.\nII. La base 5 define una función creciente.\nIII. Se mantiene el orden $m > n$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Se evalúa por qué se conserva el sentido cuando $a > 1$. 2. I es falsa porque con base mayor que uno, mayor exponente produce mayor potencia. 3. II es verdadera porque $5 > 1$ hace que la función exponencial sea creciente. 4. III es verdadera porque una función creciente conserva el orden $m > n$. 5. Los distractores incluyen I, contradiciendo el crecimiento exponencial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un control de capacidad queda descrito por $4^{x-2} \\le 4^{5}$. Al trasladar la desigualdad no estricta a los exponentes, el mayor valor entero que puede tomar x es",
+      "opts": [
+        "6",
+        "3",
+        "8",
+        "5",
+        "7"
+      ],
+      "correct": 4,
+      "explicacion": "1. La base común es $4 > 1$ con signo no estricto $\\le$. 2. La regla conserva el mismo signo: $x - 2 \\le 5$. 3. Sumando 2 resulta $x \\le 7$. 4. Como el signo incluye igualdad, el mayor entero es 7. 5. El valor 6 omite la igualdad; 8 excede el límite; 5 olvida sumar 2; 3 resta 2 en lugar de sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se plantea la relación $2^{x^{2}} > 2^{2x+3}$. Al eliminar la base mayor que uno, la inecuación algebraica que resulta directamente para continuar la resolución es",
+      "opts": [
+        "$x^{2} - 2x - 3 < 0$",
+        "$x^{2} - 2x - 3 > 0$",
+        "$x^{2} + 2x + 3 > 0$",
+        "$x^{2} - 2x + 3 \\ge 0$",
+        "$2x - 2x - 3 > 0$"
+      ],
+      "correct": 1,
+      "explicacion": "1. La base 2 supera la unidad. 2. Al eliminarla se conserva el sentido y se obtiene la cuadrática $x^{2} > 2x + 3$. 3. Pasando todo a un miembro queda $x^{2} - 2x - 3 > 0$. 4. Esto ilustra cómo una exponencial deriva en una inecuación de segundo grado. 5. Los distractores invierten el signo de orden o fallan al cambiar signos al transponer."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de atenuación se cumple $(0,5)^{x+1} > (0,5)^{4}$. Considerando la condición sobre la base, la desigualdad correcta para x es",
+      "opts": [
+        "$x > 3$",
+        "$x < 5$",
+        "$x \\le 3$",
+        "$x < 3$",
+        "$x > 5$"
+      ],
+      "correct": 3,
+      "explicacion": "1. La base es 0,5, que cumple $0 < 0,5 < 1$. 2. En este caso se invierte el sentido de la desigualdad entre exponentes: $x + 1 < 4$. 3. Al restar 1 resulta $x < 3$. 4. La desigualdad estricta se mantiene como estricta. 5. $x > 3$ olvida invertir el signo; $x < 5$ y $x > 5$ suman 1 en lugar de restar; $x \\le 3$ cambia el tipo de signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la relación $(1/3)^{2x} < (1/3)^{x+5}$, al aplicar correctamente la regla de exponentes para bases entre cero y uno, el intervalo obtenido para x es",
+      "opts": [
+        "$x < 5$",
+        "$x > 5$",
+        "$x > -5$",
+        "$x < -5$",
+        "$x \\ge 5$"
+      ],
+      "correct": 1,
+      "explicacion": "1. La base $1/3$ está comprendida entre cero y uno. 2. La regla invierte el signo menor que a mayor que: $2x > x + 5$. 3. Restando x se obtiene $x > 5$. 4. Es válido porque el sentido se invirtió al quitar la base fraccionaria. 5. $x < 5$ conserva el signo por error; $-5$ viene de errores al despejar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se sabe que $(0,2)^{a} > (0,2)^{b}$, evalúa las siguientes afirmaciones sobre el comportamiento de la función:\nI. La base $0,2$ produce una función decreciente.\nII. Al aumentar el exponente, la potencia disminuye.\nIII. Necesariamente se cumple $a < b$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. La base 0,2 cumple $0 < 0,2 < 1$. 2. I es verdadera porque toda base en ese intervalo genera una función decreciente. 3. II es verdadera porque en una función decreciente mayores exponentes dan menores potencias. 4. III es verdadera porque al invertir el orden resulta $a < b$. 5. Todos los distractores omiten alguna proposición válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para evitar invertir signos en $(1/5)^{x-2} \\ge 5^{x-6}$, un estudiante reescribe la base fraccionaria con exponente negativo. La expresión equivalente con base 5 que obtiene es",
+      "opts": [
+        "$5^{2-x} \\ge 5^{x-6}$",
+        "$5^{x-2} \\ge 5^{x-6}$",
+        "$5^{-x-2} \\ge 5^{x-6}$",
+        "$5^{x+2} \\le 5^{x-6}$",
+        "$5^{2-x} \\le 5^{x-6}$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se aplica el atajo $1/5 = 5^{-1}$. 2. Al elevar $5^{-1}$ a $(x - 2)$, se multiplica el signo negativo por todo el exponente: $-(x - 2) = 2 - x$. 3. Queda $5^{2-x} \\ge 5^{x-6}$, conservando el signo $\\ge$ porque solo se reescribió la base. 4. Ahora se puede aplicar la regla de base mayor que uno. 5. Los distractores olvidan distribuir el signo negativo o invierten el signo $\\ge$ antes de tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una condición energética se obtiene $6^{3x-9} \\ge 1$. Para aplicar el método de comparación con la unidad, el primer paso equivalente correcto consiste en escribir",
+      "opts": [
+        "$6^{3x-9} \\ge 6^{1}$",
+        "$6^{3x-9} \\le 6^{0}$",
+        "$6^{3x-9} \\ge 6^{0}$",
+        "$3x - 9 \\ge 1$",
+        "$6^{3x-9} > 6^{0}$"
+      ],
+      "correct": 2,
+      "explicacion": "1. El miembro derecho es la constante 1. 2. Para comparar con la potencia de base 6, se sustituye 1 por $6^{0}$. 3. Así se obtiene $6^{3x-9} \\ge 6^{0}$ manteniendo el signo original. 4. Es válido porque toda base positiva elevada a cero vale uno. 5. Usar $6^{1}$ cambia 1 por 6; comparar con 1 en el exponente omite el paso; cambiar el signo altera la desigualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un límite de temperatura cumple $7^{2x-8} > 1$. Aplicando la regla de comparación con la unidad para base mayor que uno, el conjunto de valores para x es",
+      "opts": [
+        "$x < 4$",
+        "$x \\ge 4$",
+        "$x > 2$",
+        "$x > 8$",
+        "$x > 4$"
+      ],
+      "correct": 4,
+      "explicacion": "1. La base es $7 > 1$ y se compara con 1. 2. Por la regla correspondiente, $7^{2x-8} > 1$ equivale a $2x - 8 > 0$. 3. Despejando x se obtiene $2x > 8$, luego $x > 4$. 4. El signo se conserva respecto a cero. 5. $x < 4$ invierte el sentido; $x \\ge 4$ incluye igualdad no dada; $8$ y $2$ provienen de despejes incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una señal cumple $(1/4)^{x-3} > 1$. Considerando que la base es positiva y menor que uno, la condición equivalente sobre x es",
+      "opts": [
+        "$x > 3$",
+        "$x \\le 3$",
+        "$x < -3$",
+        "$x < 3$",
+        "$x > -3$"
+      ],
+      "correct": 3,
+      "explicacion": "1. La base $1/4$ satisface $0 < 1/4 < 1$. 2. Al comparar con 1 se invierte el sentido respecto a cero: $x - 3 < 0$. 3. Sumando 3 resulta $x < 3$. 4. El resultado mantiene la desigualdad estricta. 5. $x > 3$ no invierte el sentido; $-3$ resulta de despejar mal; $x \\le 3$ cambia el signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el reemplazo de la unidad en $a^{P(x)} < 1$ con $a > 0$, analiza:\nI. El número 1 se reescribe como $a^{0}$.\nII. Esto permite igualar las bases en ambos miembros.\nIII. Si $a > 1$, entonces $P(x) < 1$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se evalúa el fundamento del atajo de comparación con la unidad. 2. I es verdadera porque 1 equivale a $a^{0}$. 3. II es verdadera porque al escribir $a^{0}$ ambos miembros comparten base a. 4. III es falsa porque el exponente se compara con 0, no con 1 ($P(x) < 0$). 5. Los distractores incluyen III por confundir el número 1 con el exponente 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se presenta la desigualdad $9^{x} > 3^{x+4}$. Para poder comparar directamente los exponentes, la decisión inicial más adecuada es",
+      "opts": [
+        "igualar $x > x + 4$ de inmediato",
+        "restar las bases y mantener exponentes",
+        "expresar $9^{x}$ como potencia de base 3",
+        "invertir el sentido sin cambiar bases",
+        "reemplazar ambos miembros por cero"
+      ],
+      "correct": 2,
+      "explicacion": "1. Las bases 9 y 3 son distintas a simple vista. 2. Antes de comparar exponentes se deben igualar las bases. 3. Como $9 = 3^{2}$, se reescribe $9^{x} = 3^{2x}$. 4. Es válido porque ambos términos son potencias reducibles a base 3. 5. Comparar exponentes directamente o restar bases viola las leyes de potenciación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al descomponer las bases reducibles en $8^{x} \\le 4^{x+2}$ para llevar ambos miembros a base 2, la desigualdad resultante en los exponentes es",
+      "opts": [
+        "$3x \\le 2x + 4$",
+        "$3x \\le 2x + 2$",
+        "$3x \\ge 2x + 4$",
+        "$2x \\le 3x + 6$",
+        "$8x \\le 4x + 8$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se expresan ambas bases en potencias de 2: $8 = 2^{3}$ y $4 = 2^{2}$. 2. Se sustituye y multiplica exponentes: $2^{3x} \\le 2^{2x+4}$. 3. Como la base común es $2 > 1$, se conserva el signo y queda $3x \\le 2x + 4$. 4. El error $2x + 2$ olvida distribuir el 2; invertir $\\le$ a $\\ge$ trata la base como menor que uno; $8x$ no descompone la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la inecuación $\\sqrt{2^{x}} > 2^{3}$, al transformar la raíz involucrada a exponente fraccionario y resolver para x, se obtiene",
+      "opts": [
+        "$x \\ge 6$",
+        "$x > 3$",
+        "$x < 6$",
+        "$x > 1,5$",
+        "$x > 6$"
+      ],
+      "correct": 4,
+      "explicacion": "1. La raíz cuadrada de $2^{x}$ se escribe como $2^{x/2}$. 2. La inecuación queda $2^{x/2} > 2^{3}$. 3. Como la base es $2 > 1$, se mantiene el sentido: $x/2 > 3$, entonces $x > 6$. 4. $x > 3$ omite dividir entre 2; $x < 6$ invierte el signo; $1,5$ divide en lugar de multiplicar por 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la inecuación $2^{x} > 5$, donde las bases 2 y 5 no pueden reducirse a una misma base entera, el recurso correcto para despejar x consiste en",
+      "opts": [
+        "comparar directamente x con 5",
+        "aplicar exponente fraccionario a ambos lados",
+        "declarar la inecuación incompatible siempre",
+        "aplicar logaritmos en ambos miembros",
+        "sustituir $2^{x}$ por cero"
+      ],
+      "correct": 3,
+      "explicacion": "1. Las bases 2 y 5 no son potencias de una misma base simple. 2. Cuando las bases no son reducibles, se aplican logaritmos en ambos miembros respetando el sentido según la base del logaritmo. 3. Esto permite bajar el exponente x y resolver la desigualdad. 4. Comparar x con 5 ignora la base 2; declararla incompatible es falso porque $5 > 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene $2^{2x} - 5\\cdot 2^{x} + 4 < 0$. Esta expresión no permite dejar una sola potencia por miembro porque",
+      "opts": [
+        "presenta bases menores que cero",
+        "reúne sumas o restas de potencias variables",
+        "tiene solo exponentes fraccionarios",
+        "carece de solución real positiva",
+        "utiliza únicamente números impares"
+      ],
+      "correct": 1,
+      "explicacion": "1. La expresión tiene tres términos conectados por restas y sumas. 2. Reúne potencias de la misma base con exponente variable ($2^{2x}$ y $2^{x}$) junto a un término constante. 3. Por ello no puede resolverse igualando solo dos potencias, sino preparando un cambio de variable. 4. Los distractores inventan condiciones ausentes en el enunciado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la inecuación $3^{2x} - 4\\cdot 3^{x} + 3 \\le 0$, al aplicar el cambio de variable $3^{x} = y$, la inecuación algebraica equivalente en y es",
+      "opts": [
+        "$y^{2} - 4y + 3 \\le 0$",
+        "$2y - 4y + 3 \\le 0$",
+        "$y^{2} - 4y + 3 \\ge 0$",
+        "$y^{2} + 4y + 3 \\le 0$",
+        "$3y - 4y + 3 \\le 0$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se expresa $3^{2x}$ como $(3^{x})^{2}$. 2. Al sustituir $3^{x} = y$, $(3^{x})^{2}$ se convierte en $y^{2}$. 3. La inecuación transformada es $y^{2} - 4y + 3 \\le 0$. 4. El error $2y$ confunde potencia con producto; cambiar signos altera la desigualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al usar la sustitución $y = 2^{x}$ en una inecuación de varios términos, sobre la condición que debe cumplir y, analiza:\nI. Solo se admiten valores $y > 0$.\nII. El valor $y = 0$ es válido siempre.\nIII. La restricción surge porque toda potencia positiva supera cero.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. La nueva variable representa a $2^{x}$. 2. I es verdadera porque toda potencia con base positiva es estrictamente positiva ($y > 0$). 3. II es falsa porque ninguna potencia positiva vale cero. 4. III es verdadera porque esa positividad es la razón de la restricción. 5. Los distractores incluyen II ignorando la propiedad fundamental."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras resolver una inecuación con el cambio $y = 5^{x}$, se obtiene el intervalo $-3 \\le y \\le 5$. Al deshacer el cambio, el intervalo válido para continuar hacia x es",
+      "opts": [
+        "$-3 \\le 5^{x} \\le 5$",
+        "$0 \\le 5^{x} \\le 5$",
+        "$-3 < 5^{x} \\le 5$",
+        "$0 < 5^{x} \\le 5$",
+        "$5^{x} \\ge 5$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Se obtienen valores entre $-3$ y $5$ para y. 2. Como $y = 5^{x} > 0$, se descartan todos los valores negativos y también el cero. 3. Al deshacer el cambio solo permanece $0 < 5^{x} \\le 5$. 4. Incluir $-3$ o el $0$ viola la positividad de la potencia; $5^{x} \\ge 5$ pierde las soluciones válidas menores que 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide evaluar el signo de la expresión $3^{x}$ para cualquier número real x, incluido $x = -100$. Según la positividad universal de las potencias de base positiva, se cumple que",
+      "opts": [
+        "resulta negativa por el exponente",
+        "siempre es estrictamente mayor que cero",
+        "tiende a valer exactamente cero",
+        "puede ser menor o igual que cero",
+        "depende de si x es par"
+      ],
+      "correct": 1,
+      "explicacion": "1. La base 3 es estrictamente positiva ($3 > 0$). 2. La positividad universal garantiza que $a^{x} > 0$ para todo número real x, incluso si el exponente es negativo muy grande. 3. No se vuelve negativa ni cero. 4. Los distractores confunden el signo del exponente con el signo del resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta hallar el conjunto solución de $4^{x} \\le -2$ y de $2^{x} \\le 0$. Considerando los casos límite con cero y negativos, la conclusión correcta es que",
+      "opts": [
+        "solo la primera es incompatible",
+        "solo la segunda es incompatible",
+        "la primera tiene una solución negativa",
+        "ambas admiten todo real x",
+        "ambas desigualdades son incompatibles"
+      ],
+      "correct": 4,
+      "explicacion": "1. Ambas inecuaciones tienen la forma $a^{x} \\le c$ con base positiva y constante $c \\le 0$ ($-2$ y $0$). 2. Por el caso límite, ninguna potencia de base positiva resulta cero o negativa. 3. Por lo tanto, ambas son inecuaciones incompatibles sin solución real. 4. Los distractores admiten erróneamente cero o negativos como resultado de una potencia positiva."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la desigualdad $(1/2)^{x} \\le 0$, identifica las afirmaciones correctas:\nI. La base es positiva aunque sea menor que uno.\nII. Ninguna potencia real de base positiva produce cero o negativos.\nIII. Existe un exponente negativo que la hace cero.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se analiza el caso límite con base fraccionaria positiva. 2. I es verdadera porque $1/2 > 0$. 3. II es verdadera porque toda potencia real de base positiva es mayor que cero. 4. III es falsa porque ningún exponente real convierte a $(1/2)^{x}$ en cero. 5. Los distractores aceptan III como si existiera un exponente que anule la potencia."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un modelo requiere que se cumplan simultáneamente las condiciones $4^{x+1} \\le 8^{x-1}$ y $3^{x-2} > 1$, el menor valor entero que satisface ambas desigualdades es",
+      "opts": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $4^{x+1} \\le 8^{x-1}$ las bases son reducibles a 2: $2^{2(x+1)} \\le 2^{3(x-1)}$. 2. Como $2 > 1$, se conserva el signo: $2x + 2 \\le 3x - 3$, de donde $x \\ge 5$. 3. En $3^{x-2} > 1$ la base supera 1, entonces $x - 2 > 0$, es decir $x > 2$. 4. Intersecando $x \\ge 5$ y $x > 2$ queda $x \\ge 5$. 5. El menor entero válido es 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dada la inecuación $(1/2)^{2x-1} > (1/4)^{x+1}$, se analizan sus pasos y condiciones:",
+      "proposiciones": [
+        {
+          "texto": "La base $1/4$ puede expresarse como $(1/2)^{2}$ para igualar las bases.",
+          "correct": true
+        },
+        {
+          "texto": "Al eliminar la base $1/2$ se conserva el sentido mayor que.",
+          "correct": false
+        },
+        {
+          "texto": "Al reescribir con base 2 se obtiene $2^{1-2x} > 2^{-2x-2}$, que cumple todo real x.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Primera proposición verdadera: $1/4 = (1/2)^{2}$ permite unificar la base. 2. Segunda proposición falsa: como $0 < 1/2 < 1$, el sentido debe invertirse al comparar exponentes. 3. Tercera proposición verdadera: $(1/2)^{2x-1} = 2^{1-2x}$ y $(1/4)^{x+1} = 2^{-2x-2}$; al conservar sentido queda $1 - 2x > -2x - 2$, que da $1 > -2$, cierto para todo real x."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para resolver $9^{x} \\le 1$ se reescribe 1 como ___1___, se comparan exponentes manteniendo el sentido porque la base es mayor que ___2___ y se concluye que x es ___3___ que 0.",
+      "opts": [
+        [
+          "$9^{0}$",
+          "1",
+          "menor o igual"
+        ],
+        [
+          "$9^{1}$",
+          "1",
+          "mayor o igual"
+        ],
+        [
+          "$9^{0}$",
+          "0",
+          "menor o igual"
+        ],
+        [
+          "$9^{0}$",
+          "1",
+          "mayor"
+        ],
+        [
+          "$9^{1}$",
+          "0",
+          "menor"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El número 1 se sustituye por $9^{0}$ para igualar bases. 2. El sentido se conserva porque $9 > 1$. 3. Como $9^{x} \\le 9^{0}$ implica $x \\le 0$, x resulta menor o igual que 0."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada inecuación exponencial con la conclusión correcta sobre su resolución:",
+      "columnaA": [
+        "1. $5^{x} \\le -3$",
+        "2. $(1/3)^{x-2} > 1$",
+        "3. $\\sqrt{2^{x}} \\ge 2^{4}$"
+      ],
+      "columnaB": [
+        "a) se transforma a $2^{x/2} \\ge 2^{4}$",
+        "b) resulta incompatible sin solución",
+        "c) equivale a $x - 2 < 0$"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. $5^{x} \\le -3$ es incompatible (1b) porque una potencia de base positiva nunca es negativa. 2. $(1/3)^{x-2} > 1$ tiene base entre 0 y 1, por lo que invierte el sentido frente a 0: $x - 2 < 0$ (2c). 3. $\\sqrt{2^{x}} \\ge 2^{4}$ convierte la raíz en exponente fraccionario $2^{x/2} \\ge 2^{4}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La cantidad de valores enteros de x que cumplen simultáneamente $(1/2)^{x-4} \\ge (1/4)^{x-1}$ y $5^{3-x} > 1$ es",
+      "opts": [
+        "3",
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "correct": 1,
+      "explicacion": "1. Reescribiendo con base 2: $2^{4-x} \\ge 2^{2-2x}$. 2. Como $2 > 1$, se conserva el signo: $4 - x \\ge 2 - 2x$, de donde $x \\ge -2$. 3. En $5^{3-x} > 1$, como $5 > 1$, se obtiene $3 - x > 0$, es decir $x < 3$. 4. Intersecando queda $-2 \\le x < 3$. 5. Los enteros válidos son -2, -1, 0, 1 y 2; en total 5 valores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio evalúa tres desigualdades sobre un parámetro t de cultivo:\nI. $3^{t} \\le 0$ no tiene solución real.\nII. $(1/2)^{t-1} > 1$ equivale a $t < 1$.\nIII. $2^{2t} > 4^{t+1}$ equivale a $t > 1$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "II y III",
+        "I y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. I es verdadera porque una potencia de base positiva no puede ser menor o igual que cero. 2. II es verdadera porque $0 < 1/2 < 1$ invierte el sentido al comparar con 1: $t - 1 < 0$, luego $t < 1$. 3. III es falsa porque $4^{t+1} = 2^{2t+2}$, dando $2t > 2t + 2$, es decir $0 > 2$, lo cual es incompatible."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El nivel de reserva x (en horas) cumple $2^{2x} - 5\\cdot 2^{x} + 4 \\le 0$ y $3^{x} > 1$:",
+      "proposiciones": [
+        {
+          "texto": "Con el cambio $y = 2^{x}$, la condición obligatoria es $y > 0$.",
+          "correct": true
+        },
+        {
+          "texto": "Al factorizar se obtiene $1 \\le y \\le 4$, y ambos extremos son válidos.",
+          "correct": true
+        },
+        {
+          "texto": "La condición $3^{x} > 1$ obliga a descartar el valor $x = 0$.",
+          "correct": true
+        },
+        {
+          "texto": "El único valor entero posible para las horas de reserva es 1.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Primera verdadera: $y = 2^{x}$ siempre es mayor que cero. 2. Segunda verdadera: $y^{2} - 5y + 4 \\le 0$ da $(y-1)(y-4) \\le 0$, es decir $1 \\le y \\le 4$, todo positivo. 3. Tercera verdadera: $3^{x} > 1$ da $x > 0$, por lo que $x = 0$ queda excluido; de $1 \\le 2^{x} \\le 4$ queda $0 < x \\le 2$. 4. Cuarta falsa: los enteros válidos son 1 y 2, no solo 1."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el control $(1/5)^{x-3} \\ge 1$, al usar el atajo de exponente negativo resulta $5^{3-x} \\ge$ ___1___; como la base 5 supera 1, se obtiene ___2___ y si además $2^{x} > 0$, esta segunda condición se cumple para ___3___ real.",
+      "opts": [
+        [
+          "$5^{0}$",
+          "$x \\ge 3$",
+          "ningún"
+        ],
+        [
+          "$5^{1}$",
+          "$x \\le 3$",
+          "todo"
+        ],
+        [
+          "$5^{0}$",
+          "$x \\le 3$",
+          "todo"
+        ],
+        [
+          "$5^{0}$",
+          "$x \\le 3$",
+          "ningún"
+        ],
+        [
+          "$5^{1}$",
+          "$x \\ge 3$",
+          "todo"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. El número 1 se reescribe como $5^{0}$. 2. Al ser $5 > 1$, se conserva el signo: $3 - x \\ge 0$, entonces $x \\le 3$. 3. Por positividad universal, $2^{x} > 0$ se cumple para todo número real x."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema de memoria tiene un índice entero x que satisface $2^{2x} - 6\\cdot 2^{x} + 8 \\le 0$. La suma de todos los valores enteros posibles de x es",
+      "opts": [
+        "3",
+        "2",
+        "1",
+        "4",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Sea $y = 2^{x}$ con $y > 0$. 2. Sustituyendo queda $y^{2} - 6y + 8 \\le 0$, que factoriza como $(y - 2)(y - 4) \\le 0$. 3. Entonces $2 \\le y \\le 4$, todo positivo y válido. 4. Deshaciendo el cambio: $2^{1} \\le 2^{x} \\le 2^{2}$, de donde $1 \\le x \\le 2$ porque $2 > 1$. 5. Los enteros son 1 y 2, cuya suma es 3."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En un análisis de costos exponenciales, relaciona cada condición con su interpretación correcta:",
+      "columnaA": [
+        "1. $y^{2} + 4y + 3 \\le 0$ con $y = 2^{x}$",
+        "2. $3^{x} > 7$",
+        "3. $(1/2)^{x} < 8$"
+      ],
+      "columnaB": [
+        "a) requiere aplicar logaritmos por bases no reducibles",
+        "b) se descarta completa al exigir $y > 0$",
+        "c) iguala bases a 2 y obtiene $x > -3$"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 3,
+      "explicacion": "1. $y^{2} + 4y + 3 \\le 0$ da $-3 \\le y \\le -1$; como $y > 0$, se descarta por completo (1b). 2. $3^{x} > 7$ tiene bases no reducibles a una base común simple y requiere logaritmos (2a). 3. $(1/2)^{x} < 8$ se escribe $2^{-x} < 2^{3}$, de donde $-x < 3$, es decir $x > -3$ (3c)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante resuelve $9^{x} - 4\\cdot 3^{x} - 5 \\le 0$ usando $y = 3^{x}$ y llega a $(y - 5)(y + 1) \\le 0$:",
+      "proposiciones": [
+        {
+          "texto": "La transformación de $9^{x}$ en $y^{2}$ utiliza reducción de base.",
+          "correct": true
+        },
+        {
+          "texto": "El intervalo completo $-1 \\le y \\le 5$ sirve para despejar x.",
+          "correct": false
+        },
+        {
+          "texto": "Descartando no positivos queda $0 < 3^{x} \\le 5$.",
+          "correct": true
+        },
+        {
+          "texto": "Para despejar el límite superior en $3^{x} \\le 5$ se aplican logaritmos.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Primera verdadera: $9^{x} = (3^{2})^{x} = (3^{x})^{2} = y^{2}$. 2. Segunda falsa: $-1$ y $0$ no son válidos porque $y = 3^{x} > 0$. 3. Tercera verdadera: solo permanece la parte positiva $0 < 3^{x} \\le 5$. 4. Cuarta verdadera: como 3 y 5 no son bases reducibles, despejar x en $3^{x} \\le 5$ requiere logaritmos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el procedimiento para resolver $\\sqrt{4^{x}} \\ge (1/2)^{x-6}$ y verificar $5^{x} > 0$, evalúa:\nI. $\\sqrt{4^{x}}$ se reduce a $2^{x}$ mediante exponente fraccionario.\nII. $(1/2)^{x-6}$ equivale a $2^{6-x}$ por exponente negativo.\nIII. La desigualdad combinada se reduce a $x \\ge 3$.\nIV. La condición $5^{x} > 0$ restringe la solución a $x > 0$.\nSon correctas",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II, III y IV",
+        "I, III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. I es verdadera: $\\sqrt{4^{x}} = 4^{x/2} = (2^{2})^{x/2} = 2^{x}$. 2. II es verdadera: $(1/2)^{x-6} = 2^{-(x-6)} = 2^{6-x}$. 3. III es verdadera: $2^{x} \\ge 2^{6-x}$ con base $2 > 1$ da $x \\ge 6 - x$, luego $2x \\ge 6$ y $x \\ge 3$. 4. IV es falsa: $5^{x} > 0$ se cumple para todo real x, no solo $x > 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver la inecuación $2^{2x} - 10\\cdot 2^{x} + 16 \\le 0$ mediante cambio de variable y aplicar la condición sobre y, la suma de los valores enteros que puede tomar x es",
+      "opts": [
+        "3",
+        "4",
+        "5",
+        "8",
+        "6"
+      ],
+      "correct": 4,
+      "explicacion": "1. Con $y = 2^{x}$ ($y > 0$), la inecuación se transforma en $y^{2} - 10y + 16 \\le 0$. 2. Factorizando: $(y - 2)(y - 8) \\le 0$, entonces $2 \\le y \\le 8$. 3. Todo el intervalo es positivo, así que se mantiene íntegro: $2^{1} \\le 2^{x} \\le 2^{3}$. 4. Como la base $2 > 1$, se conserva el orden: $1 \\le x \\le 3$. 5. Los enteros son 1, 2 y 3; su suma es 6."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al resolver $4^{x} - 2^{x} - 2 > 0$ se reemplaza $2^{x}$ por y con la restricción ___1___; al factorizar resulta $y < -1$ o $y > 2$, se ___2___ la parte negativa y al volver a base 2 se obtiene ___3___.",
+      "opts": [
+        [
+          "$y > 0$",
+          "conserva",
+          "$x < 1$"
+        ],
+        [
+          "$y \\ge 0$",
+          "descarta",
+          "$x > 1$"
+        ],
+        [
+          "$y > 0$",
+          "descarta",
+          "$x > 1$"
+        ],
+        [
+          "$y > 0$",
+          "descarta",
+          "$x < 1$"
+        ],
+        [
+          "$y \\ge 0$",
+          "conserva",
+          "$x > 1$"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Por positividad de $2^{x}$, la restricción obligatoria es $y > 0$. 2. Los valores $y < -1$ se descartan por ser negativos. 3. Solo queda $2^{x} > 2^{1}$, que con base $2 > 1$ produce $x > 1$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada error de procedimiento con el concepto de la teoría que permite corregirlo:",
+      "columnaA": [
+        "1. Aceptar $y = -2$ al deshacer $y = 3^{x}$",
+        "2. Conservar signo en $(1/4)^{x} > (1/4)^{2}$",
+        "3. Igualar exponentes en $8^{x} > 2^{3}$ sin cambiar 8"
+      ],
+      "columnaB": [
+        "a) descomponer bases reducibles antes de comparar",
+        "b) invertir sentido en base menor que uno",
+        "c) descartar no positivos por positividad universal"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Aceptar $y = -2$ se corrige descartando valores no positivos porque $3^{x} > 0$ (1c). 2. Conservar el signo con base $1/4$ se corrige invirtiendo el sentido por ser función decreciente (2b). 3. Comparar exponentes de 8 y 2 sin unificar base se corrige reduciendo $8 = 2^{3}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma cuatro conclusiones sobre un sistema formado por $a^{P(x)} > 1$, $\\sqrt{a^{x}} > a^{2}$ y $a^{x} \\le 0$:\nI. La tercera inecuación hace incompatible todo el sistema si $a > 0$.\nII. Si $0 < a < 1$, la primera equivale a $P(x) < 0$.\nIII. Si $a > 1$, la segunda equivale a $x > 4$.\nIV. Si $0 < a < 1$, la segunda equivale a $x > 4$.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "II, III y IV",
+        "I, III y IV",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. I es verdadera: $a^{x} \\le 0$ no tiene solución si $a > 0$, invalidando el sistema. 2. II es verdadera: con $0 < a < 1$, comparar con 1 invierte el sentido respecto a 0. 3. III es verdadera: $\\sqrt{a^{x}} = a^{x/2} > a^{2}$ con $a > 1$ da $x/2 > 2$, entonces $x > 4$. 4. IV es falsa: con $0 < a < 1$ se invierte el sentido y resulta $x < 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un parámetro entero x de calibración debe cumplir simultáneamente tres restricciones: $4^{x} - 17\\cdot 2^{x} + 16 \\le 0$, $(1/5)^{x-3} \\ge 1$ y $3^{x-1} > 1$. La suma de todos los valores enteros posibles de x es",
+      "opts": [
+        "3",
+        "5",
+        "4",
+        "6",
+        "9"
+      ],
+      "correct": 1,
+      "explicacion": "1. En $4^{x} - 17\\cdot 2^{x} + 16 \\le 0$, sea $y = 2^{x}$ ($y > 0$): $y^{2} - 17y + 16 \\le 0$, factoriza $(y - 1)(y - 16) \\le 0$, dando $1 \\le 2^{x} \\le 16$, es decir $0 \\le x \\le 4$. 2. En $(1/5)^{x-3} \\ge 1$, como $0 < 1/5 < 1$, se invierte respecto a cero: $x - 3 \\le 0$, luego $x \\le 3$. 3. En $3^{x-1} > 1$, como $3 > 1$, resulta $x - 1 > 0$, es decir $x > 1$. 4. Intersecando las tres condiciones: $1 < x \\le 3$. 5. Los enteros válidos son 2 y 3, cuya suma es 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan las soluciones de $3^{2x} - 3^{x} - 6 > 0$ comparada con $3^{x} \\le -2$ y $3^{x} > 1$:",
+      "proposiciones": [
+        {
+          "texto": "En la primera, con $y = 3^{x}$, se factoriza $(y - 3)(y + 2) > 0$.",
+          "correct": true
+        },
+        {
+          "texto": "La parte $y < -2$ equivale a la desigualdad incompatible $3^{x} < -2$.",
+          "correct": true
+        },
+        {
+          "texto": "La solución final de la primera inecuación es $x > 1$.",
+          "correct": true
+        },
+        {
+          "texto": "Agregar $3^{x} > 1$ cambia el conjunto solución $x > 1$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Primera verdadera: $y^{2} - y - 6 = (y - 3)(y + 2) > 0$. 2. Segunda verdadera: $y < -2$ da $3^{x} < -2$, que es incompatible por positividad universal. 3. Tercera verdadera: solo queda $3^{x} > 3^{1}$, entonces $x > 1$. 4. Cuarta falsa: $3^{x} > 1$ da $x > 0$, y la intersección con $x > 1$ sigue siendo $x > 1$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para que $a^{x} > a^{2}$ implique $x < 2$ se requiere que la base cumpla ___1___; si además $a^{2x} + a^{x} \\le -1$, el sistema es ___2___ porque toda potencia de base positiva es ___3___.",
+      "opts": [
+        [
+          "$0 < a < 1$",
+          "incompatible",
+          "igual a cero"
+        ],
+        [
+          "$a > 1$",
+          "incompatible",
+          "mayor que cero"
+        ],
+        [
+          "$0 < a < 1$",
+          "compatible",
+          "menor que cero"
+        ],
+        [
+          "$0 < a < 1$",
+          "incompatible",
+          "mayor que cero"
+        ],
+        [
+          "$a > 1$",
+          "compatible",
+          "mayor que cero"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Invertir el sentido de $a^{x} > a^{2}$ a $x < 2$ exige una función decreciente: $0 < a < 1$. 2. La suma de dos potencias positivas jamás puede ser menor o igual que $-1$, volviendo el sistema incompatible. 3. La razón es la positividad universal: toda potencia real de base positiva es mayor que cero."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación combinada con la inferencia correcta para su conjunto solución:",
+      "columnaA": [
+        "1. $2^{x} > 3$ junto con $2^{x} \\le -1$",
+        "2. $(1/3)^{x-1} > 1$ junto con $4^{x} > 1$",
+        "3. $y^{2} - 3y + 2 \\le 0$ con $y = 2^{x}$"
+      ],
+      "columnaB": [
+        "a) da $1 \\le y \\le 2$ y por base 2 resulta $0 \\le x \\le 1$",
+        "b) incompatible porque la segunda exige valores no positivos",
+        "c) da $x < 1$ y $x > 0$, es decir $0 < x < 1$"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. $2^{x} \\le -1$ no tiene solución real, haciendo incompatible todo el sistema (1b). 2. $(1/3)^{x-1} > 1$ da $x < 1$ y $4^{x} > 1$ da $x > 0$, cuya intersección es $0 < x < 1$ (2c). 3. $(y-1)(y-2) \\le 0$ da $1 \\le 2^{x} \\le 2$, que con base $2 > 1$ se reduce a $0 \\le x \\le 1$ (3a)."
+    }
+  ]
+}

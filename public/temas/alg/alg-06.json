@@ -1,0 +1,1030 @@
+{
+  "curso": "Álgebra",
+  "tema": "Inecuaciones de segundo grado",
+  "glosario": {
+    "discriminante": "Expresión b² - 4ac que determina raíces reales.",
+    "coeficiente principal": "Número que multiplica al término cuadrático.",
+    "raíz real doble": "Única solución real repetida dos veces.",
+    "puntos críticos": "Raíces reales que dividen la recta numérica.",
+    "trinomio positivo": "Polinomio cuadrático siempre mayor que cero.",
+    "trinomio no negativo": "Polinomio cuadrático siempre mayor o igual que cero.",
+    "cardinal uno": "Conjunto solución con un solo elemento.",
+    "desigualdad estricta": "Usa signos menor o mayor sin igualdad."
+  },
+  "theory": [
+    {
+      "titulo": "Forma general",
+      "puntos": [
+        {
+          "texto": "Una inecuación cuadrática compara «ax² + bx + c» con cero.",
+          "explicacion": "Esta estructura estándar permite identificar los coeficientes y aplicar el criterio del discriminante. El término de segundo grado determina la naturaleza cuadrática de la desigualdad y exige llevar todos los términos a un mismo lado antes de analizar el signo."
+        },
+        {
+          "texto": "La desigualdad usa los signos <, >, ≤ o ≥.",
+          "explicacion": "Los signos < y > indican desigualdades estrictas que no admiten que el trinomio valga cero. Los signos ≤ y ≥ sí admiten la igualdad, lo que decide después si los extremos reales entran en la respuesta."
+        },
+        {
+          "texto": "El coeficiente principal «a» debe ser distinto de cero.",
+          "explicacion": "Si a fuese cero, el término x² desaparecería y la expresión dejaría de ser de segundo grado. Esa restricción garantiza que el polinomio mantenga comportamiento cuadrático y permite clasificarlo mediante su discriminante."
+        },
+        {
+          "texto": "Los coeficientes a, b y c son números reales.",
+          "explicacion": "Al pertenecer a los números reales, las raíces y el signo del polinomio pueden estudiarse sobre la recta real. Esto también asegura que el discriminante Δ sea un número real comparable con cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Reducción previa",
+      "puntos": [
+        {
+          "texto": "Conviene tener «coeficiente principal positivo» antes de clasificar.",
+          "explicacion": "Fijar a > 0 unifica las reglas de los puntos críticos y las tablas de solución para los tres casos del discriminante. Así se evita alternar criterios opuestos y se reduce el riesgo de invertir zonas o conjuntos solución."
+        },
+        {
+          "texto": "Multiplicar por -1 invierte el sentido de la desigualdad.",
+          "explicacion": "Se aplica cuando el coeficiente principal es negativo para obtener una inecuación equivalente con a > 0. Al cambiar el signo de todos los términos, las relaciones de orden se invierten y mantienen intacto el conjunto solución original."
+        }
+      ]
+    },
+    {
+      "titulo": "Discriminante",
+      "puntos": [
+        {
+          "texto": "La clasificación depende del «discriminante» Δ = b² - 4ac.",
+          "explicacion": "Este valor proviene de la ecuación cuadrática asociada y se calcula antes de buscar soluciones. Sirve porque indica cuántas raíces reales tiene el trinomio, separando tres escenarios distintos: positivo, nulo o negativo."
+        }
+      ]
+    },
+    {
+      "titulo": "Discriminante positivo",
+      "puntos": [
+        {
+          "texto": "Con Δ > 0, el polinomio se factoriza como a(x - x₁)(x - x₂).",
+          "explicacion": "Un discriminante mayor que cero asegura dos raíces reales distintas, ordenadas como x₁ < x₂. Esta factorización permite conocer con exactitud dónde el trinomio se anula y cambia de signo sobre la recta real."
+        },
+        {
+          "texto": "El «método de puntos críticos» se aplica cuando a > 0.",
+          "explicacion": "Funciona porque las dos raíces reales dividen la recta en tres intervalos donde el signo del trinomio se mantiene constante. Al ubicar x₁ y x₂ en orden, basta elegir las zonas cuyo signo coincide con la desigualdad."
+        },
+        {
+          "texto": "Los signos zonales de izquierda a derecha son +, - y +.",
+          "explicacion": "Esta distribución vale siempre que el coeficiente principal sea positivo y existan dos raíces reales distintas. Los extremos externos dan valores positivos porque ambos factores mantienen el mismo signo, mientras el tramo central da negativo."
+        },
+        {
+          "texto": "Los signos estrictos excluyen extremos y los no estrictos los incluyen.",
+          "explicacion": "En la notación de intervalos, una desigualdad estricta (< o >) utiliza extremos abiertos porque las raíces anulan el trinomio. Cuando aparece la igualdad (≤ o ≥), las raíces satisfacen la expresión y quedan cerradas dentro de la solución."
+        },
+        {
+          "texto": "Con ax² + bx + c > 0, la solución es «〈-∞; x₁〉 ∪ 〈x₂; +∞〉».",
+          "explicacion": "Se eligen las dos zonas externas positivas porque se exige que el trinomio sea estrictamente mayor que cero. Las raíces x₁ y x₂ quedan abiertas porque en ellas la expresión vale exactamente cero y no cumple la desigualdad."
+        },
+        {
+          "texto": "Con ax² + bx + c ≥ 0, la solución es «〈-∞; x₁] ∪ [x₂; +∞〉».",
+          "explicacion": "Corresponde a las mismas zonas externas positivas que en el caso estricto, pero ahora se admite el valor cero. Por esa razón, los extremos finitos x₁ y x₂ se incluyen como intervalos cerrados."
+        },
+        {
+          "texto": "Con ax² + bx + c < 0, la solución es «〈x₁; x₂〉».",
+          "explicacion": "Se toma únicamente la zona central negativa porque el trinomio debe resultar menor que cero. Ambos extremos son abiertos, ya que en x₁ y x₂ la expresión se anula."
+        },
+        {
+          "texto": "Con ax² + bx + c ≤ 0, la solución es «[x₁; x₂]».",
+          "explicacion": "Abarca la zona central donde el trinomio es negativo junto con los puntos donde vale cero. Al admitir la igualdad, tanto x₁ como x₂ forman parte del conjunto solución como extremos cerrados."
+        }
+      ]
+    },
+    {
+      "titulo": "Discriminante nulo",
+      "puntos": [
+        {
+          "texto": "Con Δ = 0 y a > 0, el trinomio es un cuadrado perfecto.",
+          "explicacion": "La expresión adopta la forma a(x - r)², lo que evita usar zonas alternadas de signos. Funciona porque todo cuadrado de un número real siempre es positivo o igual a cero, reduciendo el análisis a la condición de signo pedida."
+        },
+        {
+          "texto": "Una «raíz real doble» r ocurre cuando Δ es cero.",
+          "explicacion": "Significa que las dos raíces de la ecuación cuadrática asociada coinciden en un mismo valor real r. Ese único punto es el único lugar de la recta donde el trinomio se anula sin cambiar de signo."
+        },
+        {
+          "texto": "Si a < 0 sin invertir, las soluciones se intercambian.",
+          "explicacion": "Cuando no se multiplica por -1, la expresión a(x - r)² pasa a ser siempre negativa o cero. Por eso los conjuntos solución que daban ℝ o ∅ se invierten respecto al caso con coeficiente principal positivo."
+        },
+        {
+          "texto": "Con a(x - r)² ≥ 0, la solución es «ℝ».",
+          "explicacion": "Como a > 0 y el cuadrado nunca es negativo, cualquier número real hace que la expresión sea positiva o cero. Incluso en x = r se obtiene cero, lo cual satisface la igualdad."
+        },
+        {
+          "texto": "Con a(x - r)² > 0, la solución es «ℝ - {r}».",
+          "explicacion": "Todo número real distinto de r genera un cuadrado estrictamente positivo que cumple la desigualdad. El único valor excluido es la raíz r, porque al sustituirla el resultado es exactamente cero."
+        },
+        {
+          "texto": "Con a(x - r)² ≤ 0, la solución es «{r}».",
+          "explicacion": "Un cuadrado real multiplicado por un positivo jamás resulta negativo, de modo que solo queda disponible la igualdad a cero. Ese único valor se alcanza exclusivamente cuando x toma el valor r."
+        },
+        {
+          "texto": "Con a(x - r)² < 0, la solución es «∅».",
+          "explicacion": "Ningún número real elevado al cuadrado y multiplicado por a > 0 puede ser estrictamente menor que cero. Al no existir ningún valor que cumpla la condición, el conjunto solución es vacío."
+        }
+      ]
+    },
+    {
+      "titulo": "Discriminante negativo",
+      "puntos": [
+        {
+          "texto": "Sin raíces reales, el trinomio conserva siempre el signo de «a».",
+          "explicacion": "Al no existir valores reales donde el polinomio valga cero, no puede cruzar de positivo a negativo en ningún punto. En consecuencia, su signo para todo real coincide con el signo de su coeficiente principal."
+        },
+        {
+          "texto": "Un «trinomio positivo» en todo ℝ equivale a a > 0 y Δ < 0.",
+          "explicacion": "Este teorema se aplica cuando una desigualdad estricta mayor que cero debe cumplirse para cualquier número real. Funciona porque Δ < 0 elimina raíces reales y a > 0 garantiza que el signo constante sea positivo."
+        },
+        {
+          "texto": "Un «trinomio no negativo» en todo ℝ equivale a a > 0 y Δ ≤ 0.",
+          "explicacion": "A diferencia del trinomio positivo, aquí se acepta que el discriminante sea cero porque la desigualdad admite el valor cero. Ambos requisitos impiden que el trinomio tome valores negativos para algún real."
+        },
+        {
+          "texto": "Los teoremas del trinomio resuelven condiciones para todo real.",
+          "explicacion": "Son útiles cuando se busca restringir un parámetro para que la inecuación sea universalmente válida. Evitan intentar factorizaciones inexistentes y traducen directamente la condición en desigualdades sobre a y Δ."
+        },
+        {
+          "texto": "Con a > 0 y Δ < 0, signo menor o igual da «∅».",
+          "explicacion": "Al ser el trinomio estrictamente positivo para todo número real, nunca alcanza ni valores negativos ni el valor cero. Por eso tanto la desigualdad < 0 como ≤ 0 carecen de solución real."
+        },
+        {
+          "texto": "Con a < 0 y Δ < 0, signo menor o igual da «ℝ».",
+          "explicacion": "Si el coeficiente principal es negativo sin raíces reales, el trinomio permanece siempre por debajo de cero. En consecuencia, cualquier número real satisface pedir que sea menor que cero o menor o igual que cero."
+        },
+        {
+          "texto": "«Completar cuadrados» sirve como alternativa cuando no se recuerda el teorema.",
+          "explicacion": "Reescribir el trinomio como un cuadrado más una constante positiva permite ver de inmediato que nunca cambia de signo. Así se deduce por simple inspección si la solución corresponde a todos los reales o al vacío."
+        }
+      ]
+    },
+    {
+      "titulo": "Desigualdades encadenadas",
+      "puntos": [
+        {
+          "texto": "Las «desigualdades encadenadas» se resuelven intersectando soluciones individuales.",
+          "explicacion": "Una cadena de desigualdades o un sistema exige que todas las condiciones se cumplan de manera simultánea. Por esa razón, se resuelve cada inecuación por separado y solo se conservan los valores reales comunes a todas."
+        }
+      ]
+    },
+    {
+      "titulo": "Problemas inversos",
+      "puntos": [
+        {
+          "texto": "En «problemas inversos», los extremos finitos coinciden con raíces asociadas.",
+          "explicacion": "Cuando se conoce el conjunto solución y se buscan coeficientes desconocidos, los límites numéricos finitos marcan dónde el trinomio se anula. Identificarlos como raíces permite relacionarlos directamente con la ecuación cuadrática correspondiente."
+        }
+      ]
+    },
+    {
+      "titulo": "Señales del discriminante",
+      "puntos": [
+        {
+          "texto": "Un conjunto solución de «cardinal uno» en ≤ 0 indica Δ = 0.",
+          "explicacion": "Que exista un único valor real satisfaciendo una desigualdad no estricta muestra que el trinomio solo toca el cero en una raíz doble. Este caso límite descarta dos raíces distintas o ausencia de raíces reales."
+        },
+        {
+          "texto": "Un conjunto solución «ℝ - {r}» en > 0 indica Δ = 0.",
+          "explicacion": "Excluir un solo número real r significa que el trinomio es positivo en todas partes excepto en esa única raíz doble donde se anula. Esta forma del conjunto solución confirma de inmediato que el polinomio es un cuadrado perfecto."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ordenar la expresión x² + 3x ≥ 4 para analizarla como inecuación cuadrática en su forma estándar, la desigualdad equivalente que se obtiene es",
+      "opts": [
+        "x² + 3x - 4 ≥ 0",
+        "x² + 3x + 4 ≥ 0",
+        "x² + 3x - 4 ≤ 0",
+        "x² - 3x - 4 ≥ 0",
+        "x² + 3x - 4 = 0"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: x² + 3x ≥ 4. 2. Procedimiento: trasladar todos los términos al primer miembro para comparar el polinomio ax² + bx + c con cero. 3. Operación: restar 4 en ambos lados da x² + 3x - 4 ≥ 0. 4. Validez: conserva el signo ≥ y queda comparada con cero. 5. Errores: la segunda suma 4 al despejar; la tercera invierte el signo sin multiplicar por -1; la cuarta altera el signo de 3x; la quinta la convierte en ecuación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza las siguientes desigualdades cuadráticas para determinar cuáles son estrictas:\nI. 2x² - 5x + 1 < 0\nII. x² + 4x - 3 ≥ 0\nIII. 3x² - 7 > 0\nSeñale cuáles cumplen dicha condición.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: tres desigualdades con distintos signos. 2. Procedimiento: identificar las que usan < o >, que no admiten igualdad a cero. 3. Análisis: I usa < (estricta); II usa ≥ (no estricta); III usa > (estricta). 4. Validez: solo I y III son estrictas. 5. Errores: incluir II confunde desigualdad no estricta con estricta; omitir I o III deja fuera una expresión válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión (m - 3)x² + 4x - 5 < 0, para que represente efectivamente una inecuación de segundo grado, el parámetro m debe cumplir que",
+      "opts": [
+        "m sea mayor que cero",
+        "m sea distinto de tres",
+        "m sea igual a tres",
+        "m sea menor que tres",
+        "m sea distinto de cero"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: coeficiente principal a = m - 3. 2. Condición: una inecuación cuadrática exige a distinto de cero. 3. Operación: m - 3 distinto de 0 implica m distinto de 3. 4. Validez: así se preserva el término x². 5. Errores: m > 0 o m < 3 restringen de más sin razón de grado; m = 3 elimina el término cuadrático; m distinto de 0 ignora el -3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión ax² + bx + c > 0 estudiada sobre la recta real, el conjunto al que deben pertenecer necesariamente los coeficientes a, b y c es el de los",
+      "opts": [
+        "números enteros positivos",
+        "números reales distintos de cero",
+        "números reales",
+        "números naturales",
+        "números irracionales"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: forma general ax² + bx + c > 0. 2. Relación: solo el coeficiente principal a debe ser distinto de cero; b y c pueden ser cualquier real, incluido cero. 3. Validez: los coeficientes reales permiten estudiar el signo y el discriminante sobre la recta real. 4. Errores: enteros positivos y naturales excluyen negativos y fracciones; reales distintos de cero excluye innecesariamente b = 0 o c = 0; irracionales omite racionales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al iniciar el análisis de -2x² + 7x - 3 ≤ 0 antes de calcular el discriminante o aplicar las tablas de solución, la estrategia más conveniente consiste en",
+      "opts": [
+        "evaluar primero en cero",
+        "eliminar el término independiente",
+        "mantener negativo el coeficiente principal",
+        "ignorar el signo del término cuadrático",
+        "lograr coeficiente principal positivo"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: coeficiente principal a = -2 (negativo). 2. Procedimiento: conviene trabajar con coeficiente principal positivo antes de clasificar. 3. Validez: unificar a > 0 permite aplicar directamente los criterios de puntos críticos y tablas de signo. 4. Errores: evaluar en cero no reduce la desigualdad; eliminar -3 altera la expresión; mantener a negativo o ignorar su signo induce errores al aplicar las tablas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al multiplicar ambos miembros de la inecuación -3x² + 5x + 2 > 0 por -1 para obtener un coeficiente principal positivo, la desigualdad equivalente correcta es",
+      "opts": [
+        "3x² - 5x - 2 < 0",
+        "3x² - 5x - 2 > 0",
+        "3x² + 5x + 2 < 0",
+        "3x² - 5x + 2 < 0",
+        "-3x² - 5x - 2 < 0"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: -3x² + 5x + 2 > 0. 2. Procedimiento: multiplicar todos los términos por -1 e invertir el signo > a <. 3. Operación: 3x² - 5x - 2 < 0. 4. Validez: el sentido invertido conserva intacto el conjunto solución. 5. Errores: la segunda olvida invertir el signo; la tercera no cambia 5x ni 2; la cuarta no cambia +2; la quinta deja negativo -3x²."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el estudio de la inecuación 2x² - 5x + 3 > 0, el valor del discriminante Δ = b² - 4ac que determina su clasificación es",
+      "opts": [
+        "49",
+        "1",
+        "-1",
+        "24",
+        "19"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: a = 2, b = -5, c = 3. 2. Fórmula: Δ = b² - 4ac. 3. Operación: Δ = (-5)² - 4(2)(3) = 25 - 24 = 1. 4. Validez: al ser positivo, indica dos raíces reales distintas. 5. Errores: 49 suma 25 + 24; -1 invierte la resta; 24 solo calcula 4ac; 19 resta 6 en lugar de 24."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado que el trinomio x² - 7x + 10 tiene discriminante positivo, la factorización que muestra sus raíces reales distintas x₁ < x₂ es",
+      "opts": [
+        "(x + 2)(x + 5)",
+        "(x - 1)(x - 10)",
+        "(x - 2)(x + 5)",
+        "(x - 2)(x - 5)",
+        "(x + 2)(x - 5)"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: a = 1, b = -7, c = 10. 2. Relación: con Δ > 0, se expresa como a(x - x₁)(x - x₂). 3. Verificación: (x - 2)(x - 5) = x² - 5x - 2x + 10 = x² - 7x + 10. 4. Validez: raíces reales 2 y 5 con 2 < 5. 5. Errores: las demás opciones no reproducen simultáneamente -7x y +10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe los siguientes enunciados sobre el método de puntos críticos en inecuaciones cuadráticas con Δ > 0:\nI. Se aplica directamente cuando el coeficiente principal es positivo.\nII. Divide la recta real en tres intervalos de signo constante.\nIII. Exige que las dos raíces reales sean iguales.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: método de puntos críticos con Δ > 0. 2. Análisis: I es verdadero (se aplica con a > 0); II es verdadero (dos raíces distintas forman tres zonas); III es falso (raíces iguales corresponden a Δ = 0). 3. Validez: I y II son correctos. 4. Errores: elegir III confunde Δ > 0 con discriminante nulo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ubicar en la recta real las raíces x₁ = -1 y x₂ = 4 de una cuadrática con a > 0, los signos asignados de izquierda a derecha a las tres zonas son",
+      "opts": [
+        "+, - y +",
+        "-, + y -",
+        "+, + y -",
+        "-, - y +",
+        "+, - y -"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: a > 0 y dos raíces distintas -1 y 4. 2. Regla: con coeficiente principal positivo y Δ > 0, los signos zonales van +, - y + de izquierda a derecha. 3. Validez: en los extremos ambos factores tienen igual signo y en el centro difieren. 4. Errores: -, + y - corresponde a a < 0; las demás no alternan correctamente en cada raíz simple."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando una inecuación cuadrática con Δ > 0 y a > 0 tiene el signo ≤ en lugar de <, el efecto sobre los extremos finitos x₁ y x₂ es que",
+      "opts": [
+        "se excluyen ambos extremos",
+        "se incluye solo el menor",
+        "se incluyen ambos extremos",
+        "se incluye solo el mayor",
+        "se elimina el intervalo central"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: cambio de signo estricto (<) a no estricto (≤). 2. Regla: los signos estrictos excluyen extremos y los no estrictos los incluyen. 3. Validez: en x₁ y x₂ el trinomio vale cero, lo cual satisface ≤ 0. 4. Errores: excluir ambos es para <; incluir solo uno rompe la simetría de las raíces; eliminar el centro corresponde a > o ≥."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considerando la factorización (x - 1)(x - 4) > 0, el conjunto solución que corresponde a esta inecuación es",
+      "opts": [
+        "〈1; 4〉",
+        "[1; 4]",
+        "〈-∞; 1] ∪ [4; +∞〉",
+        "〈-∞; 1〉 ∪ 〈4; +∞〉",
+        "〈-∞; 4〉"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: a = 1 > 0, raíces 1 y 4, signo estricto >. 2. Regla: ax² + bx + c > 0 da 〈-∞; x₁〉 ∪ 〈x₂; +∞〉. 3. Operación: zonas positivas externas con extremos abiertos. 4. Validez: 〈-∞; 1〉 ∪ 〈4; +∞〉. 5. Errores: 〈1; 4〉 y [1; 4] toman la zona negativa; los corchetes incluyen raíces que anulan el trinomio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver la inecuación cuadrática (x - 2)(x - 4) ≥ 0, el conjunto solución obtenido en notación de intervalos es",
+      "opts": [
+        "〈-∞; 2〉 ∪ 〈4; +∞〉",
+        "[2; 4]",
+        "〈-∞; 2] ∪ [4; +∞〉",
+        "〈2; 4〉",
+        "〈-∞; 2]"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: a = 1 > 0, raíces 2 y 4, signo ≥. 2. Regla: ax² + bx + c ≥ 0 da 〈-∞; x₁] ∪ [x₂; +∞〉. 3. Operación: se toman zonas positivas externas incluyendo extremos. 4. Validez: 〈-∞; 2] ∪ [4; +∞〉. 5. Errores: paréntesis angulares excluyen las raíces; [2; 4] y 〈2; 4〉 corresponden a la zona negativa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la desigualdad x² - 4x - 5 < 0, cuya factorización es (x + 1)(x - 5) < 0, el conjunto solución es",
+      "opts": [
+        "〈-1; 5〉",
+        "[-1; 5]",
+        "〈-∞; -1〉 ∪ 〈5; +∞〉",
+        "〈-∞; -1] ∪ [5; +∞〉",
+        "〈1; 5〉"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: a = 1 > 0, raíces -1 y 5, signo estricto <. 2. Regla: ax² + bx + c < 0 da 〈x₁; x₂〉. 3. Operación: se elige la zona negativa central abierta. 4. Validez: 〈-1; 5〉. 5. Errores: [-1; 5] incluye extremos; las uniones infinitas toman zonas positivas; 〈1; 5〉 cambia el signo de la raíz -1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la inecuación x² - 2x - 8 ≤ 0, que se factoriza como (x + 2)(x - 4) ≤ 0, su conjunto solución es",
+      "opts": [
+        "〈-2; 4〉",
+        "〈-∞; -2] ∪ [4; +∞〉",
+        "〈-∞; -2〉 ∪ 〈4; +∞〉",
+        "[-2; 4]",
+        "[-4; 2]"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: a = 1 > 0, raíces -2 y 4, signo ≤. 2. Regla: ax² + bx + c ≤ 0 da [x₁; x₂]. 3. Operación: se toma la zona central negativa incluyendo los extremos. 4. Validez: [-2; 4]. 5. Errores: 〈-2; 4〉 excluye extremos; las uniones toman zonas positivas; [-4; 2] invierte el signo de ambas raíces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el trinomio x² - 10x + 25 con a = 1 > 0 y Δ = 0, la forma que permite analizar directamente cualquier desigualdad cuadrática es",
+      "opts": [
+        "(x + 5)²",
+        "(x - 5)(x + 5)",
+        "(x - 5)²",
+        "(x - 10)²",
+        "-(x - 5)²"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: x² - 10x + 25, a = 1 > 0, Δ = (-10)² - 4(1)(25) = 0. 2. Regla: con Δ = 0 y a > 0, el polinomio es un cuadrado perfecto a(x - r)². 3. Verificación: (x - 5)² = x² - 10x + 25. 4. Validez: queda listo para evaluar signos. 5. Errores: (x + 5)² da +10x; diferencia de cuadrados da -25; -(x - 5)² invierte el signo de a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La expresión x² + 6x + 9 tiene discriminante nulo, por lo que su raíz real doble r es",
+      "opts": [
+        "3",
+        "-6",
+        "6",
+        "9",
+        "-3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: x² + 6x + 9 con Δ = 6² - 4(1)(9) = 0. 2. Operación: factorizando como cuadrado perfecto se obtiene (x + 3)² = 0. 3. Resultado: la única raíz real doble es r = -3. 4. Validez: (-3)² + 6(-3) + 9 = 0. 5. Errores: 3 cambia el signo; -6 y 6 confunden el término lineal con la raíz; 9 toma el término independiente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes afirmaciones sobre -(x - 4)² ≥ 0 cuando no se multiplica previamente por -1:\nI. El coeficiente principal es negativo.\nII. Las soluciones se intercambian respecto a a > 0.\nIII. La única solución real es x = 4.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I, II y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: -(x - 4)² ≥ 0 con a = -1 < 0. 2. Análisis: I es verdadera (a = -1); II es verdadera (sin invertir, se intercambian los casos de a > 0); III es verdadera (-(x - 4)² nunca es positivo, solo vale 0 en x = 4). 3. Validez: I, II y III son correctas. 4. Errores: omitir cualquiera pierde parte del comportamiento de a < 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver la inecuación cuadrática 3(x - 2)² ≥ 0, el conjunto solución que se obtiene es",
+      "opts": [
+        "ℝ",
+        "ℝ - {2}",
+        "{2}",
+        "∅",
+        "[2; +∞〉"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: a = 3 > 0, cuadrado perfecto (x - 2)², signo ≥. 2. Regla: con a(x - r)² ≥ 0 y a > 0, la solución es ℝ. 3. Validez: todo número real produce un cuadrado positivo o cero, incluso x = 2. 4. Errores: ℝ - {2} excluye erróneamente la raíz; {2} es para ≤ 0; ∅ es para < 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la inecuación 2(x + 1)² > 0, el valor real que queda excluido del conjunto solución es únicamente -1, por lo que dicho conjunto es",
+      "opts": [
+        "ℝ",
+        "{-1}",
+        "∅",
+        "ℝ - {-1}",
+        "〈-1; +∞〉"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: a = 2 > 0, raíz doble r = -1, signo estricto >. 2. Regla: a(x - r)² > 0 tiene conjunto solución ℝ - {r}. 3. Validez: todo real distinto de -1 da resultado positivo, y en -1 da cero. 4. Errores: ℝ incluye el cero; {-1} y ∅ corresponden a ≤ 0 y < 0; 〈-1; +∞〉 omite los menores que -1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la desigualdad 5(x - 7)² ≤ 0, el conjunto solución que satisface la condición pedida es",
+      "opts": [
+        "∅",
+        "{7}",
+        "ℝ",
+        "ℝ - {7}",
+        "〈-∞; 7]"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: a = 5 > 0, raíz doble r = 7, signo ≤. 2. Regla: a(x - r)² ≤ 0 tiene solución única {r}. 3. Validez: el producto nunca es negativo, solo alcanza cero cuando x = 7. 4. Errores: ∅ descarta la igualdad; ℝ y ℝ - {7} corresponden a ≥ y >; 〈-∞; 7] confunde con inecuación lineal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considerando la inecuación 4(x + 5)² < 0 sobre los números reales, el conjunto solución correcto es",
+      "opts": [
+        "{-5}",
+        "ℝ - {-5}",
+        "ℝ",
+        "〈-∞; -5〉",
+        "∅"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: a = 4 > 0, expresión 4(x + 5)² y signo estricto <. 2. Regla: a(x - r)² < 0 tiene conjunto solución vacío ∅. 3. Validez: ningún cuadrado real multiplicado por un positivo es menor que cero. 4. Errores: {-5} vale solo con ≤ 0; ℝ y ℝ - {-5} corresponden a ≥ y >."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El trinomio P(x) = -x² + 2x - 5 tiene discriminante negativo. Por esta razón, para todo número real x, el valor de P(x) es",
+      "opts": [
+        "siempre positivo",
+        "siempre negativo",
+        "positivo solo en cero",
+        "nulo en dos puntos",
+        "variable según el intervalo"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: a = -1 < 0 y Δ = 2² - 4(-1)(-5) = 4 - 20 = -16 < 0. 2. Regla: sin raíces reales, el trinomio conserva siempre el signo de a. 3. Validez: al ser a < 0, P(x) es negativo para todo real. 4. Errores: siempre positivo asume a > 0; las demás opciones contradicen Δ < 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que la desigualdad x² + 2x + k > 0 se verifique para todo número real x, aplicando el teorema del trinomio positivo se exige que",
+      "opts": [
+        "k > 1",
+        "k ≥ 1",
+        "k < 1",
+        "k ≤ 1",
+        "k = 1"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: a = 1 > 0, b = 2, c = k. 2. Regla: trinomio positivo en ℝ equivale a a > 0 y Δ < 0. 3. Operación: 2² - 4(1)(k) < 0 implica 4 - 4k < 0, entonces k > 1. 4. Validez: para k > 1 no hay raíces reales y siempre es positivo. 5. Errores: k ≥ 1 permite Δ = 0 (trinomio no negativo); k < 1 y k ≤ 1 invierten la desigualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se desea que x² - 4x + k ≥ 0 se cumpla para todo número real x, el teorema del trinomio no negativo impone la condición",
+      "opts": [
+        "k > 4",
+        "k < 4",
+        "k ≤ 4",
+        "k ≥ 4",
+        "k = 0"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: a = 1 > 0, b = -4, c = k. 2. Regla: trinomio no negativo en ℝ equivale a a > 0 y Δ ≤ 0. 3. Operación: (-4)² - 4(1)(k) ≤ 0 da 16 - 4k ≤ 0, entonces k ≥ 4. 4. Validez: se admite Δ = 0 porque ≥ incluye el valor cero. 5. Errores: k > 4 excluye k = 4 sin necesidad; k < 4 y k ≤ 4 invierten el sentido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe las afirmaciones sobre el uso de los teoremas del trinomio:\nI. Resuelven condiciones que deben cumplirse para todo real.\nII. Evitan buscar factorizaciones reales inexistentes.\nIII. Exigen que el discriminante sea siempre positivo.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: teoremas del trinomio positivo y no negativo. 2. Análisis: I es verdadera (se aplican para todo x real); II es verdadera (cuando Δ < 0 no hay factorización real); III es falsa (exigen Δ < 0 o Δ ≤ 0). 3. Validez: I y II son correctas. 4. Errores: incluir III confunde con el caso de puntos críticos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la inecuación x² + 2x + 5 ≤ 0, se comprueba que a = 1 > 0 y Δ = -16 < 0. Por lo tanto, su conjunto solución es",
+      "opts": [
+        "ℝ",
+        "{-1}",
+        "〈-∞; -1]",
+        "[-1; +∞〉",
+        "∅"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: a = 1 > 0, Δ = -16 < 0, signo ≤. 2. Regla: con a > 0 y Δ < 0, pedir < 0 o ≤ 0 da conjunto vacío ∅. 3. Validez: el trinomio es estrictamente positivo para todo real y nunca es menor ni igual que cero. 4. Errores: ℝ confunde con > o ≥; las demás inventan una raíz real inexistente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la inecuación -x² + 2x - 3 ≤ 0, donde a = -1 < 0 y Δ = -8 < 0, el conjunto solución en los reales es",
+      "opts": [
+        "∅",
+        "{1}",
+        "ℝ",
+        "ℝ - {1}",
+        "〈-∞; 1]"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: a = -1 < 0, Δ = -8 < 0, signo ≤. 2. Regla: con a < 0 y Δ < 0, pedir < 0 o ≤ 0 da ℝ. 3. Validez: el trinomio siempre es negativo, por lo que todo real cumple ≤ 0. 4. Errores: ∅ asume a > 0; las demás suponen erróneamente una raíz real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si no se recuerda el teorema del trinomio, una alternativa directa para comprobar que x² - 6x + 11 > 0 se cumple siempre es reescribirlo como",
+      "opts": [
+        "(x - 3)² + 2 > 0",
+        "(x - 3)² - 2 > 0",
+        "(x + 3)² + 2 > 0",
+        "(x - 6)² + 11 > 0",
+        "(x - 3)² > 0"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: x² - 6x + 11 > 0. 2. Procedimiento: completar cuadrados permite ver que el trinomio es un cuadrado más una constante positiva. 3. Verificación: (x - 3)² + 2 = x² - 6x + 9 + 2 = x² - 6x + 11. 4. Validez: al sumar 2 a un cuadrado no negativo, siempre resulta positivo. 5. Errores: las demás opciones no equivalen al trinomio original."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la desigualdad encadenada 0 < x² - 3x ≤ 4, el procedimiento correcto para hallar el conjunto solución final consiste en",
+      "opts": [
+        "unir ambas soluciones",
+        "resolver solo la segunda",
+        "sumar los extremos finitos",
+        "intersectar ambas soluciones",
+        "restar ambas desigualdades"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: cadena 0 < x² - 3x ≤ 4. 2. Procedimiento: se separa en 0 < x² - 3x y x² - 3x ≤ 4; como ambas deben cumplirse simultáneamente, se intersectan sus conjuntos solución. 3. Validez: la intersección conserva únicamente los reales comunes. 4. Errores: unir admite valores que solo cumplen una parte; ignorar una o operar extremos no respeta la simultaneidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el conjunto solución de la inecuación x² + bx + c < 0 es el intervalo 〈-2; 5〉, los valores de los coeficientes b y c se obtienen sabiendo que -2 y 5 son las raíces asociadas, dando respectivamente",
+      "opts": [
+        "b = 3 y c = -10",
+        "b = -3 y c = -10",
+        "b = -3 y c = 10",
+        "b = 3 y c = 10",
+        "b = -7 y c = 10"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: CS = 〈-2; 5〉 y a = 1. 2. Procedimiento: los extremos finitos coinciden con las raíces de la ecuación cuadrática asociada. 3. Operación: (x + 2)(x - 5) = x² - 3x - 10, de donde b = -3 y c = -10. 4. Validez: ambos extremos anulan el trinomio. 5. Errores: cambiar signos de b o c o sumar mal produce las otras parejas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una inecuación cuadrática de la forma x² - kx + 16 ≤ 0 posee un conjunto solución de cardinal uno, se deduce necesariamente que",
+      "opts": [
+        "el discriminante es positivo",
+        "el discriminante es negativo",
+        "el coeficiente a es cero",
+        "la solución es vacía",
+        "el discriminante es cero"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: x² - kx + 16 ≤ 0 con un único elemento en su conjunto solución. 2. Relación: un conjunto solución de cardinal uno en ≤ 0 implica Δ = 0 (cuadrado perfecto con raíz doble). 3. Validez: aquí k² - 64 = 0 da una raíz doble única. 4. Errores: Δ > 0 daría un intervalo infinito; Δ < 0 daría ∅; a = 0 deja de ser cuadrática."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre la inecuación x² + bx + 9 > 0 cuyo conjunto solución es ℝ - {3}, evalúe las siguientes proposiciones:\nI. Su discriminante es igual a cero.\nII. El trinomio forma un cuadrado perfecto.\nIII. La única raíz excluida es x = -3.\nSon correctas:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: CS = ℝ - {3} en x² + bx + 9 > 0. 2. Análisis: I es verdadera (ℝ - {r} en > 0 indica Δ = 0); II es verdadera (a > 0 y Δ = 0 implican cuadrado perfecto (x - 3)²); III es falsa (la raíz excluida es r = 3, no -3). 3. Validez: solo I y II. 4. Errores: marcar III confunde el signo dentro de (x - 3)² con la raíz."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver la inecuación cuadrática -x² + 5x - 6 ≥ 0, la suma de todos los valores enteros que pertenecen a su conjunto solución es",
+      "opts": [
+        "5",
+        "6",
+        "4",
+        "3",
+        "7"
+      ],
+      "correct": 0,
+      "explicacion": "1. Multiplicar por -1 e invertir el signo para lograr a > 0: x² - 5x + 6 ≤ 0. 2. Calcular discriminante: Δ = (-5)² - 4(1)(6) = 1 > 0. 3. Factorizar: (x - 2)(x - 3) ≤ 0, con raíces 2 y 3. 4. Por signo ≤, CS = [2; 3]. 5. Enteros en el intervalo: 2 y 3. Su suma es 2 + 3 = 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante intenta resolver la inecuación -x² + 4x - 3 > 0 y la multiplica por -1 para aplicar puntos críticos.",
+      "proposiciones": [
+        {
+          "texto": "La inecuación equivalente con coeficiente principal positivo es x² - 4x + 3 < 0.",
+          "correct": true
+        },
+        {
+          "texto": "Las raíces reales que dividen la recta son 1 y 3.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto solución final incluye a los extremos 1 y 3.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Al multiplicar -x² + 4x - 3 > 0 por -1 se invierte el signo y queda x² - 4x + 3 < 0 (primera verdadera). 2. Se factoriza como (x - 1)(x - 3) < 0, cuyas raíces son 1 y 3 (segunda verdadera). 3. Como la desigualdad es estricta (<), el CS es 〈1; 3〉 y excluye ambos extremos (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para la inecuación 2(x - 5)² ≤ 0, como el discriminante es ___1___ y el coeficiente principal es ___2___, el conjunto solución es ___3___.",
+      "opts": [
+        [
+          "cero",
+          "negativo",
+          "∅"
+        ],
+        [
+          "positivo",
+          "cero",
+          "{5}"
+        ],
+        [
+          "cero",
+          "positivo",
+          "{5}"
+        ],
+        [
+          "negativo",
+          "positivo",
+          "ℝ"
+        ],
+        [
+          "cero",
+          "positivo",
+          "ℝ - {5}"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Al tener la forma de cuadrado perfecto 2(x - 5)², su discriminante es cero. 2. Su coeficiente principal es a = 2, que es positivo. 3. Con a > 0, Δ = 0 y signo ≤, solo se cumple la igualdad en la raíz doble, dando CS = {5}."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada inecuación cuadrática con su conjunto solución correspondiente en los números reales:",
+      "columnaA": [
+        "1. x² - 4x + 4 ≤ 0",
+        "2. x² + 2x + 5 < 0",
+        "3. x² - 4x + 4 > 0"
+      ],
+      "columnaB": [
+        "a) ℝ - {2}",
+        "b) {2}",
+        "c) ∅"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. x² - 4x + 4 = (x - 2)² con Δ = 0 y signo ≤ da {2} (1b). 2. x² + 2x + 5 tiene a = 1 > 0 y Δ = 4 - 20 = -16 < 0; pedir < 0 da ∅ (2c). 3. (x - 2)² > 0 excluye solo la raíz doble 2, dando ℝ - {2} (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere la inecuación cuadrática (x - 1)(x - 5) ≤ 0. Evalúe los siguientes enunciados:\nI. El discriminante asociado es mayor que cero.\nII. Su conjunto solución es 〈1; 5〉.\nIII. La suma de sus soluciones enteras es 15.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dos raíces reales distintas (1 y 5) indican Δ > 0 (I verdadera). 2. Al ser signo ≤, incluye extremos: CS = [1; 5], no abierto (II falsa). 3. Los enteros en [1; 5] son 1, 2, 3, 4 y 5, cuya suma es 1 + 2 + 3 + 4 + 5 = 15 (III verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un terreno rectangular tiene ancho x metros y largo (10 - x) metros, y su área debe ser de al menos 16 m², es decir, x(10 - x) ≥ 16.",
+      "proposiciones": [
+        {
+          "texto": "Al ordenar con coeficiente principal positivo se obtiene x² - 10x + 16 ≤ 0.",
+          "correct": true
+        },
+        {
+          "texto": "Las raíces de la ecuación cuadrática asociada son 2 y 8.",
+          "correct": true
+        },
+        {
+          "texto": "El ancho x puede valer 1 metro y cumplir la condición.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Desarrollando 10x - x² ≥ 16 y multiplicando por -1 se obtiene x² - 10x + 16 ≤ 0 (primera verdadera). 2. Factorizando: (x - 2)(x - 8) ≤ 0, con raíces 2 y 8 (segunda verdadera). 3. El CS es [2; 8]; como 1 está fuera del intervalo (1×9 = 9 < 16), la tercera es falsa."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para que ax² + bx + c > 0 se cumpla para todo real, el coeficiente principal debe ser ___1___ y el discriminante debe ser ___2___, lo cual garantiza que el trinomio nunca cambie de ___3___.",
+      "opts": [
+        [
+          "positivo",
+          "negativo",
+          "signo"
+        ],
+        [
+          "negativo",
+          "positivo",
+          "signo"
+        ],
+        [
+          "positivo",
+          "cero",
+          "raíz"
+        ],
+        [
+          "positivo",
+          "positivo",
+          "valor"
+        ],
+        [
+          "cero",
+          "negativo",
+          "signo"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El teorema del trinomio positivo exige a > 0 (positivo). 2. También exige Δ < 0 (negativo) para que no existan raíces reales. 3. Al no anularse en ningún punto, el polinomio conserva siempre su signo positivo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre el discriminante y el signo de «a» con el tipo de conjunto solución obtenido en la inecuación indicada:",
+      "columnaA": [
+        "1. a < 0 y Δ < 0 en P(x) ≤ 0",
+        "2. a > 0 y Δ < 0 en P(x) < 0",
+        "3. a > 0 y Δ = 0 en P(x) ≥ 0"
+      ],
+      "columnaB": [
+        "a) Todos los reales (ℝ)",
+        "b) Conjunto vacío (∅)",
+        "c) Todos los reales (ℝ), incluso en la raíz doble"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. Con a < 0 y Δ < 0, P(x) es siempre negativo, así que P(x) ≤ 0 da ℝ (1a). 2. Con a > 0 y Δ < 0, P(x) es siempre positivo, así que P(x) < 0 da ∅ (2b). 3. Con a > 0 y Δ = 0, P(x) = a(x - r)² ≥ 0 se cumple en todo ℝ, incluida r (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema formado por x² - 6x + 5 ≤ 0 y x² - 8x + 12 < 0, la suma de los valores enteros que pertenecen al conjunto solución común es",
+      "opts": [
+        "10",
+        "11",
+        "14",
+        "12",
+        "15"
+      ],
+      "correct": 3,
+      "explicacion": "1. Resolver la primera: (x - 1)(x - 5) ≤ 0 da CS₁ = [1; 5]. 2. Resolver la segunda: (x - 2)(x - 6) < 0 da CS₂ = 〈2; 6〉. 3. Intersectar ambas soluciones: CS = [1; 5] ∩ 〈2; 6〉 = 〈2; 5]. 4. Los valores enteros comunes son 3, 4 y 5. 5. Suma: 3 + 4 + 5 = 12."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "La ganancia diaria de un taller al producir x unidades está dada por G(x) = -x² + 12x - 20. El taller busca que la ganancia sea estrictamente positiva (G(x) > 0).",
+      "proposiciones": [
+        {
+          "texto": "Al reducir la inecuación con a > 0 se obtiene x² - 12x + 20 < 0.",
+          "correct": true
+        },
+        {
+          "texto": "Los puntos críticos obtenidos al factorizar son 2 y 10.",
+          "correct": true
+        },
+        {
+          "texto": "Producir 2 unidades genera una ganancia estrictamente positiva.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Multiplicar -x² + 12x - 20 > 0 por -1 da x² - 12x + 20 < 0 (primera verdadera). 2. Factorizando: (x - 2)(x - 10) < 0, con raíces 2 y 10 (segunda verdadera). 3. El CS es 〈2; 10〉; con x = 2 la ganancia es exactamente cero, no positiva (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al completar cuadrados en x² - 6x + 11 > 0 se obtiene (x - 3)² + ___1___ > 0, lo cual demuestra que su discriminante es ___2___ y su conjunto solución es ___3___.",
+      "opts": [
+        [
+          "2",
+          "negativo",
+          "ℝ"
+        ],
+        [
+          "2",
+          "positivo",
+          "∅"
+        ],
+        [
+          "3",
+          "negativo",
+          "ℝ"
+        ],
+        [
+          "2",
+          "cero",
+          "ℝ - {3}"
+        ],
+        [
+          "11",
+          "negativo",
+          "∅"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. (x - 3)² + 2 = x² - 6x + 9 + 2 = x² - 6x + 11, así el primer blanco es 2. 2. Al sumar una constante positiva a un cuadrado nunca se anula, por lo que Δ es negativo (Δ = 36 - 44 = -8). 3. Al pedir > 0 con a = 1 > 0, todo real cumple la desigualdad: ℝ."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La inecuación cuadrática ax² + bx + 6 < 0 tiene por conjunto solución el intervalo 〈1; 3〉. El valor numérico de la suma a + b es",
+      "opts": [
+        "-5",
+        "-6",
+        "-4",
+        "-8",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Como el CS es 〈1; 3〉 para < 0, se deduce a > 0 y que 1 y 3 son las raíces asociadas. 2. El trinomio tiene la forma a(x - 1)(x - 3) = a(x² - 4x + 3) = ax² - 4ax + 3a. 3. Comparando el término independiente: 3a = 6, entonces a = 2. 4. Comparando el coeficiente lineal: b = -4a = -4(2) = -8. 5. Suma: a + b = 2 + (-8) = -6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide determinar el parámetro k para que x² + 4x + k > 0 se cumpla para todo número real x. Evalúe:\nI. El discriminante debe ser menor que cero.\nII. La condición resultante sobre k es k > 4.\nIII. Si k = 4, la desigualdad sigue cumpliéndose para todo real.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por teorema del trinomio positivo, con a = 1 > 0 se exige Δ < 0 (I verdadera). 2. Calculando: 4² - 4(1)(k) < 0 da 16 - 4k < 0, entonces k > 4 (II verdadera). 3. Si k = 4, queda (x + 2)² > 0 cuyo CS es ℝ - {-2}, excluyendo x = -2 (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere la inecuación cuadrática -2x² + 4x - 5 < 0.",
+      "proposiciones": [
+        {
+          "texto": "Al multiplicar por -1 se transforma en 2x² - 4x + 5 > 0.",
+          "correct": true
+        },
+        {
+          "texto": "El discriminante de 2x² - 4x + 5 es negativo.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto solución de la inecuación original es ∅.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Multiplicar por -1 invierte < a >, quedando 2x² - 4x + 5 > 0 (primera verdadera). 2. Δ = (-4)² - 4(2)(5) = 16 - 40 = -24 < 0 (segunda verdadera). 3. Con a = 2 > 0 y Δ < 0, pedir > 0 da CS = ℝ, no ∅ (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si la inecuación x² - 8x + c ≤ 0 tiene un conjunto solución de cardinal uno, entonces su discriminante vale ___1___, el valor de c es ___2___ y su único elemento es ___3___.",
+      "opts": [
+        [
+          "cero",
+          "16",
+          "4"
+        ],
+        [
+          "cero",
+          "8",
+          "4"
+        ],
+        [
+          "negativo",
+          "16",
+          "8"
+        ],
+        [
+          "cero",
+          "16",
+          "-4"
+        ],
+        [
+          "positivo",
+          "16",
+          "4"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Un CS de cardinal uno en ≤ 0 implica Δ = 0 (cero). 2. Δ = (-8)² - 4(1)(c) = 0 da 64 = 4c, entonces c = 16. 3. El trinomio queda (x - 4)² ≤ 0, cuya única solución es 4."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada conjunto solución observado en una inecuación con coeficiente principal positivo con la característica que se infiere del discriminante:",
+      "columnaA": [
+        "1. CS = {r} al resolver ≤ 0",
+        "2. CS = ℝ - {r} al resolver > 0",
+        "3. CS = ∅ al resolver ≤ 0"
+      ],
+      "columnaB": [
+        "a) Δ < 0 (sin raíces reales)",
+        "b) Δ = 0 con raíz doble r incluida",
+        "c) Δ = 0 con raíz doble r excluida"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Cardinal uno en ≤ 0 señala Δ = 0 con la raíz doble incluida (1b). 2. ℝ - {r} en > 0 señala Δ = 0 con la raíz doble excluida (2c). 3. Conjunto vacío en ≤ 0 con a > 0 indica Δ < 0 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La desigualdad 2x² - kx + 8 > 0 se verifica para todo número real x. La cantidad de valores enteros positivos que puede tomar el parámetro k es",
+      "opts": [
+        "8",
+        "6",
+        "7",
+        "15",
+        "9"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como a = 2 > 0, por teorema del trinomio positivo se exige Δ < 0. 2. Calcular discriminante: (-k)² - 4(2)(8) < 0, es decir, k² - 64 < 0. 3. Factorizando por puntos críticos: (k + 8)(k - 8) < 0, por lo que k ∈ 〈-8; 8〉. 4. Los valores enteros positivos en ese intervalo son 1, 2, 3, 4, 5, 6 y 7. 5. En total son 7 valores."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "La inecuación x² + (m - 2)x + 9 ≤ 0 tiene un conjunto solución de cardinal uno.",
+      "proposiciones": [
+        {
+          "texto": "La condición que debe cumplirse es Δ = (m - 2)² - 36 = 0.",
+          "correct": true
+        },
+        {
+          "texto": "El único valor real posible para m es 8.",
+          "correct": false
+        },
+        {
+          "texto": "La suma de todos los valores posibles de m es 4.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Cardinal uno en ≤ 0 implica Δ = 0: (m - 2)² - 4(1)(9) = 0, es decir, (m - 2)² - 36 = 0 (primera verdadera). 2. De (m - 2)² = 36 salen m - 2 = 6 o m - 2 = -6, dando m = 8 y m = -4; no es único (segunda falsa). 3. La suma es 8 + (-4) = 4 (tercera verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Compare las inecuaciones x² - 4x + 4 > 0 y -x² + 4x - 4 > 0. Evalúe las afirmaciones:\nI. Ambas tienen discriminante igual a cero.\nII. La primera tiene por solución ℝ - {2}.\nIII. La segunda tiene por solución {2}.\nIV. La segunda tiene conjunto solución vacío ∅.\nSon correctas:",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II y IV",
+        "I, II y IV",
+        "I, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Ambas poseen discriminante nulo: (-4)² - 4(1)(4) = 0 y 4² - 4(-1)(-4) = 0 (I verdadera). 2. La primera es (x - 2)² > 0, con CS = ℝ - {2} (II verdadera). 3. La segunda es -(x - 2)² > 0; un valor no positivo jamás es mayor que cero, así que CS = ∅ (III falsa, IV verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La inecuación (m - 1)x² - 6x + 9 ≤ 0 tiene conjunto solución unitario {r}. Siendo m un número real, el valor de la suma m + r es",
+      "opts": [
+        "3",
+        "4",
+        "6",
+        "5",
+        "7"
+      ],
+      "correct": 3,
+      "explicacion": "1. Para que el CS sea {r} en ≤ 0, debe cumplirse a > 0 y Δ = 0. 2. De Δ = 0: (-6)² - 4(m - 1)(9) = 0, entonces 36 - 36(m - 1) = 0, de donde m - 1 = 1 y m = 2 (cumple a = 1 > 0). 3. Sustituyendo m = 2: x² - 6x + 9 ≤ 0 equivale a (x - 3)² ≤ 0. 4. La única raíz doble es r = 3. 5. Suma: m + r = 2 + 3 = 5."
+    }
+  ]
+}

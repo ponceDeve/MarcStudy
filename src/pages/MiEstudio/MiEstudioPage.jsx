@@ -231,23 +231,7 @@ export default function MiEstudioPage() {
   const [mostrarBarraTeoria, setMostrarBarraTeoria] = useState(false);
   // Función del botón "volver" de la cabecera del chat (null = no se muestra).
   const [volverChat, setVolverChat] = useState(null);
-  const barraTeoriaRef = useRef(null);
   const { setFooterHidden } = useFooterVisibility();
-  useEffect(() => {
-    if (!mostrarBarraTeoria) return;
-    const manejarClickFuera = (e) => {
-      if (
-        barraTeoriaRef.current &&
-        !barraTeoriaRef.current.contains(e.target)
-      ) {
-        setMostrarBarraTeoria(false);
-      }
-    };
-    document.addEventListener("pointerdown", manejarClickFuera);
-    return () => {
-      document.removeEventListener("pointerdown", manejarClickFuera);
-    };
-  }, [mostrarBarraTeoria]);
   useEffect(() => {
     const ocultar =
       Boolean(topicData) &&
@@ -3522,7 +3506,6 @@ ${bloques.join("\n\n\n")}`;
                 flatPuntos.length > 0 && (
                   <div className="mi-estudio__theory-wrap">
                     <div
-                      ref={barraTeoriaRef}
                       className="teoria-buscador-wrap"
                     >
                       {mostrarBarraTeoria && (

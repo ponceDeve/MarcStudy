@@ -1,0 +1,1074 @@
+{
+  "curso": "Álgebra",
+  "tema": "Funciones inversas",
+  "glosario": {
+    "Función inversa": "Función que revierte la correspondencia de otra función.",
+    "Inyectiva": "Función donde entradas distintas producen salidas distintas.",
+    "Biyectiva": "Función inyectiva y sobreyectiva simultáneamente.",
+    "Dominio": "Conjunto de entradas válidas de una función.",
+    "Rango": "Conjunto de salidas obtenidas de una función.",
+    "Codominio": "Conjunto de salidas posibles de una función.",
+    "Monótona": "Función estrictamente creciente o estrictamente decreciente.",
+    "Composición": "Aplicación sucesiva de una función dentro de otra.",
+    "Simetría": "Reflexión de puntos equidistantes respecto a una recta.",
+    "Inversa multiplicativa": "Recíproco de una función bajo el producto."
+  },
+  "theory": [
+    {
+      "titulo": "Definición",
+      "puntos": [
+        {
+          "texto": "La función inversa revierte la correspondencia de f.",
+          "explicacion": "Toma cada valor de salida obtenido al aplicar f y lo devuelve a su valor de entrada original, deshaciendo la transformación inicial."
+        },
+        {
+          "texto": "La inversa se denota como «f⁻¹» en notación estándar.",
+          "explicacion": "El superíndice -1 indica inversión respecto a la composición de funciones y no representa un exponente numérico que divida a la función."
+        },
+        {
+          "texto": "La inversa también se denota como «f*» en algunos textos.",
+          "explicacion": "Ambas escrituras representan exactamente la misma función inversa, por lo que deben reconocerse como equivalentes al leer expresiones algebraicas."
+        },
+        {
+          "texto": "Si f(a) = b, entonces se cumple f⁻¹(b) = a.",
+          "explicacion": "Esta equivalencia define la relación directa entre una función y su inversa: la salida b de f pasa a ser la entrada de f⁻¹, y la entrada a pasa a ser su salida."
+        },
+        {
+          "texto": "La función inversa actúa sobre la composición, no el producto.",
+          "explicacion": "A diferencia de la inversa multiplicativa 1/f, que busca dar 1 al multiplicar, la función inversa busca devolver la variable original al componer ambas funciones."
+        },
+        {
+          "texto": "No se debe confundir «f⁻¹» con la inversa multiplicativa.",
+          "explicacion": "Escribir 1/f significa dividir 1 entre el valor de la función, mientras que f⁻¹ invierte el sentido de asignación entre entrada y salida."
+        }
+      ]
+    },
+    {
+      "titulo": "Existencia",
+      "puntos": [
+        {
+          "texto": "Una función admite inversa únicamente si es «inyectiva».",
+          "explicacion": "Si dos entradas distintas compartieran la misma salida, al revertir el proceso esa salida tendría dos destinos posibles y dejaría de ser función."
+        },
+        {
+          "texto": "Respecto a su codominio, la función debe ser «biyectiva».",
+          "explicacion": "La condición biyectiva garantiza que cada elemento del codominio tenga un único antecedente en el dominio, permitiendo que la inversa esté definida en todo el codominio."
+        },
+        {
+          "texto": "La función inversa es «única» cuando existe en un dominio.",
+          "explicacion": "Al estar determinada por la correspondencia uno a uno entre cada entrada y su salida, no pueden existir dos reglas inversas distintas para la misma función en ese dominio."
+        },
+        {
+          "texto": "Existe inversa si toda «recta horizontal» corta una sola vez.",
+          "explicacion": "En el plano cartesiano, si una recta horizontal corta la gráfica en dos o más puntos, significa que distintas entradas comparten la misma salida y la función no es inyectiva."
+        },
+        {
+          "texto": "Una función «estrictamente creciente» admite inversa en ese intervalo.",
+          "explicacion": "Al aumentar siempre sus salidas cuando aumentan sus entradas, nunca repite un mismo valor de salida en dos puntos distintos del intervalo."
+        },
+        {
+          "texto": "Una función «estrictamente decreciente» admite inversa en ese intervalo.",
+          "explicacion": "Al disminuir siempre sus salidas cuando aumentan sus entradas, mantiene una correspondencia única que permite revertir cada asignación sin ambigüedad."
+        }
+      ]
+    },
+    {
+      "titulo": "Dominio de la inversa",
+      "puntos": [
+        {
+          "texto": "El dominio de «f⁻¹» es igual al rango de f.",
+          "explicacion": "Como la inversa recibe las salidas que produjo la función original, solo puede evaluarse en aquellos valores que pertenecen al rango de f."
+        },
+        {
+          "texto": "El rango de f se halla con el dominio de f⁻¹.",
+          "explicacion": "Esta equivalencia resulta útil en funciones inyectivas cuando despejar la variable de entrada permite identificar qué valores de salida son válidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Rango de la inversa",
+      "puntos": [
+        {
+          "texto": "El rango de «f⁻¹» es igual al dominio de f.",
+          "explicacion": "Al revertir la correspondencia, las salidas que entrega la función inversa coinciden exactamente con los valores de entrada permitidos en la función original."
+        }
+      ]
+    },
+    {
+      "titulo": "Pares ordenados",
+      "puntos": [
+        {
+          "texto": "A cada par (a, b) de f corresponde (b, a) en f⁻¹.",
+          "explicacion": "Cuando una función se expresa como conjunto de pares ordenados, obtener su inversa consiste en intercambiar la primera y la segunda componente de cada par."
+        }
+      ]
+    },
+    {
+      "titulo": "Evaluación puntual",
+      "puntos": [
+        {
+          "texto": "Para hallar «f⁻¹(b)» se busca x tal que f(x) = b.",
+          "explicacion": "La igualdad f⁻¹(b) = x equivale directamente a f(x) = b, por lo que basta encontrar qué entrada del dominio de f produce la salida b."
+        },
+        {
+          "texto": "Este método evita despejar la regla general de f⁻¹.",
+          "explicacion": "Se aplica cuando solo interesa conocer el valor de la inversa en un punto específico, ahorrando operaciones algebraicas innecesarias."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla de correspondencia",
+      "puntos": [
+        {
+          "texto": "Primero se escribe y = f(x) y luego se despeja x.",
+          "explicacion": "Despejar x en función de y permite expresar la entrada original a partir de la salida, invirtiendo algebraicamente la dependencia de la función."
+        },
+        {
+          "texto": "Después se intercambian las variables x e y.",
+          "explicacion": "El intercambio mantiene la convención habitual de escribir la variable independiente como x y la dependiente como y en la expresión final f⁻¹(x)."
+        },
+        {
+          "texto": "Siempre se declara el dominio de f⁻¹ como rango original.",
+          "explicacion": "La fórmula algebraica por sí sola podría aceptar valores que f nunca produjo, por lo que restringir el dominio garantiza que f⁻¹ sea verdaderamente la inversa de f."
+        },
+        {
+          "texto": "Para f(x) = ax + b, la inversa es $(x - b) \\div a$.",
+          "explicacion": "Esta forma directa invierte primero la suma restando b y luego la multiplicación dividiendo entre a, siendo válida siempre que la pendiente a sea distinta de cero."
+        },
+        {
+          "texto": "La regla lineal requiere pendiente «a» distinta de cero.",
+          "explicacion": "Si a fuese cero, la función sería constante y no inyectiva, además de que la división entre a dejaría de estar definida."
+        }
+      ]
+    },
+    {
+      "titulo": "Restricción de dominio",
+      "puntos": [
+        {
+          "texto": "Una función no inyectiva admite inversa al «restringir su dominio».",
+          "explicacion": "Al limitar los valores de entrada a una zona donde ninguna salida se repite, se recupera la condición de inyectividad necesaria para definir la inversa."
+        },
+        {
+          "texto": "Cada «tramo inyectivo» posee una función inversa propia.",
+          "explicacion": "Si una función se divide en intervalos separados donde sí es inyectiva, cada tramo genera una regla inversa distinta asociada a su propio dominio restringido."
+        },
+        {
+          "texto": "En funciones cuadráticas, el signo de la raíz depende del tramo.",
+          "explicacion": "Al despejar una potencia cuadrada aparecen dos posibles signos, y el dominio restringido original determina si la salida de la inversa toma el signo positivo o el negativo."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades algebraicas",
+      "puntos": [
+        {
+          "texto": "La inversa de la inversa devuelve la función f.",
+          "explicacion": "Se expresa como $(f^{-1})^{-1} = f$, porque revertir dos veces la correspondencia entre entradas y salidas regresa exactamente a la asignación original."
+        },
+        {
+          "texto": "La composición f(f⁻¹(x)) = x vale en el dominio de f⁻¹.",
+          "explicacion": "Aplicar primero la inversa y luego la función original deja intacto el valor de entrada, siempre que x pertenezca al dominio donde f⁻¹ está definida."
+        },
+        {
+          "texto": "La composición f⁻¹(f(x)) = x vale en el dominio de f.",
+          "explicacion": "Aplicar primero f y luego su inversa cancela el efecto de f y devuelve x, sirviendo además para comprobar si dos funciones son inversas entre sí."
+        },
+        {
+          "texto": "La inversa de $(f \\circ g)$ es igual a $g^{-1} \\circ f^{-1}$.",
+          "explicacion": "Al deshacer una composición se invierte el orden de las operaciones: primero se revierte la última función aplicada y luego la primera."
+        },
+        {
+          "texto": "La inversa de composición requiere que ambas admitan inversa.",
+          "explicacion": "La igualdad solo puede aplicarse cuando tanto f como g son invertibles, pues cada una necesita su propia función inversa bien definida."
+        }
+      ]
+    },
+    {
+      "titulo": "Simetría gráfica",
+      "puntos": [
+        {
+          "texto": "La gráfica de f⁻¹ refleja a f sobre la recta «y = x».",
+          "explicacion": "La recta y = x funciona como eje de simetría porque intercambiar las coordenadas x e y produce el reflejo exacto de cada curva respecto a esa diagonal."
+        },
+        {
+          "texto": "El punto (a, b) de f refleja al punto (b, a).",
+          "explicacion": "Al invertir las coordenadas de un punto de la gráfica original se obtiene inmediatamente su punto correspondiente en la gráfica de la función inversa."
+        },
+        {
+          "texto": "Ambos puntos mantienen igual distancia respecto a la recta y = x.",
+          "explicacion": "La simetría geométrica garantiza que el segmento entre (a, b) y (b, a) queda dividido en partes iguales por la recta y = x."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una máquina procesa un dato con la función f: ingresa 4 y sale 11. Si se acopla una segunda máquina con la función inversa de f y se ingresa 11, el resultado que devuelve es",
+      "opts": [
+        "7",
+        "11",
+        "4",
+        "15",
+        "0"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f transforma 4 en 11 y luego actúa la función inversa. 2. Relación: la función inversa revierte la correspondencia de f. 3. Operación: al ingresar 11, la inversa devuelve la entrada original 4. 4. Es válida porque deshace la transformación inicial. 5. 11 repite la salida; 7 resta 11 menos 4; 15 suma ambos; 0 anula el dato."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una guía de laboratorio se registra que la función f asigna 2 a 9 y se pide expresar simbólicamente la función que devuelve 9 a 2. La notación estándar correcta para dicha función es",
+      "opts": [
+        "1/f",
+        "f⁻¹",
+        "f²",
+        "-f",
+        "f+1"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: se busca la notación estándar de la función inversa de f. 2. Relación: el superíndice -1 indica inversión respecto a la composición. 3. Conclusión: se escribe f⁻¹. 4. Es válida porque es la notación estándar. 5. 1/f es inversa multiplicativa; f² eleva al cuadrado; -f cambia signo; f+1 desplaza la salida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante lee en dos libros distintos las expresiones f⁻¹(7) = 3 y f*(7) = 3 referidas a la misma función f invertible. Respecto a ambas escrituras, la conclusión correcta es que",
+      "opts": [
+        "f* exige dividir uno entre f",
+        "f* indica siempre el producto por siete",
+        "solo f⁻¹ puede evaluarse en siete",
+        "f* equivale al opuesto de f⁻¹",
+        "representan exactamente la misma función inversa"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: se comparan f⁻¹(7) = 3 y f*(7) = 3 para una misma f. 2. Relación: algunos textos usan f* como notación equivalente de f⁻¹. 3. Conclusión: ambas denotan la misma función inversa. 4. Es válida por equivalencia notacional. 5. Las demás confunden la notación con producto, restricción, signo opuesto o inversa multiplicativa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función invertible f cumple f(5) = 13 y f(8) = 21, el valor de f⁻¹(13) + f⁻¹(21) que se obtiene directamente es",
+      "opts": [
+        "13",
+        "26",
+        "34",
+        "18",
+        "3"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f(5) = 13 y f(8) = 21. 2. Relación: si f(a) = b, entonces f⁻¹(b) = a. 3. Operación: f⁻¹(13) = 5 y f⁻¹(21) = 8; luego 5 + 8 = 13. 4. Es válido por correspondencia inversa. 5. 34 suma salidas; 26 duplica 13; 18 mezcla 13+5; 3 resta 8-5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si g es la función inversa de f, un alumno analiza las siguientes afirmaciones:\nI. La función inversa actúa sobre la composición.\nII. El producto de f por g debe dar 1.\nIII. Se busca recuperar la variable original.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: tres criterios para identificar la función inversa. 2. Relación: la función inversa actúa sobre la composición, no el producto. 3. Análisis: I es correcta; II describe la inversa multiplicativa (falsa); III es correcta porque al componer devuelve la variable original. 4. Por tanto, I y III. 5. Los distractores incluyen II o descartan I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función f(x) = 2x, un alumno afirma que f⁻¹(4) vale 1/8 porque sustituye en 1/f(4). El error cometido por el alumno consiste en",
+      "opts": [
+        "cambiar el signo de la variable x",
+        "dividir entre cuatro en lugar de dos",
+        "usar la inversa multiplicativa en vez de f⁻¹",
+        "evaluar primero en cero antes de cuatro",
+        "omitir la raíz cuadrada al despejar"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f(x) = 2x y el cálculo erróneo 1/f(4) = 1/8. 2. Relación: f⁻¹ no significa 1/f. 3. Análisis: 1/f(4) calcula la inversa multiplicativa, mientras f⁻¹(4) = 2 porque f(2) = 4. 4. Es válido porque distingue ambos conceptos. 5. Los demás describen errores ajenos al cálculo realizado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función h asigna los pares (1, 5), (2, 8) y (3, 5). Al intentar formar su inversa invirtiendo los pares, se concluye que h no admite inversa porque",
+      "opts": [
+        "no contiene el origen de coordenadas",
+        "tiene solo tres pares ordenados finitos",
+        "la entrada 2 es menor que 3",
+        "sus salidas no son números negativos",
+        "no es inyectiva al repetir la salida 5"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: pares (1, 5), (2, 8) y (3, 5). 2. Relación: una función admite inversa únicamente si es inyectiva. 3. Análisis: al invertir, el 5 tendría dos salidas (1 y 3), rompiendo la condición de función. 4. Por ello no admite inversa. 5. Los distractores citan condiciones que no impiden tener inversa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que una función f definida hacia todo su codominio B tenga una función inversa cuyo dominio sea todo B, la condición que debe cumplir f es ser",
+      "opts": [
+        "biyectiva en todo su codominio B",
+        "constante para cada elemento de B",
+        "mayor que cero en todo su dominio",
+        "par respecto al eje vertical",
+        "lineal con pendiente nula"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: f va hacia todo su codominio B y f⁻¹ debe tener dominio B. 2. Relación: respecto a su codominio, la función debe ser biyectiva. 3. Análisis: requiere ser inyectiva y sobreyectiva a la vez para asignar un único antecedente a cada elemento de B. 4. Es la condición exacta. 5. Las demás no garantizan existencia de inversa sobre todo B."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, dos estudiantes calculan correctamente la inversa de la misma función inyectiva f sobre el dominio [0; 4] y obtienen expresiones g y h. Respecto a g y h se cumple que",
+      "opts": [
+        "tienen dominios opuestos respecto a cero",
+        "difieren siempre en un término constante",
+        "solo coinciden en los extremos del intervalo",
+        "son necesariamente la misma función",
+        "una es la inversa multiplicativa de otra"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: g y h son inversas correctas de la misma f en [0; 4]. 2. Relación: la función inversa es única cuando existe en un dominio. 3. Conclusión: g y h representan necesariamente la misma función. 4. Es válido por unicidad de la inversa. 5. Las demás opciones contradicen la unicidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan las gráficas de tres funciones en el plano cartesiano:\nI. Una recta horizontal corta la gráfica de f en dos puntos.\nII. Toda recta horizontal corta la gráfica de g a lo sumo una vez.\nIII. La recta y = 3 corta la gráfica de h en tres puntos.\nAdmiten función inversa",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: cortes de rectas horizontales sobre f, g y h. 2. Relación: existe inversa si toda recta horizontal corta a lo sumo una vez. 3. Análisis: I falla (dos cortes); II cumple; III falla (tres cortes). 4. Solo g admite inversa. 5. Los demás incluyen funciones no inyectivas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un experimento, la temperatura T(t) aumenta sin detenerse cada minuto entre t = 0 y t = 10. Respecto a la existencia de su función inversa en [0; 10], se afirma que",
+      "opts": [
+        "carece de inversa en intervalos cerrados",
+        "no admite inversa porque es creciente",
+        "solo admite inversa cuando T sea negativa",
+        "necesita cambiar a decreciente en t = 5",
+        "sí admite inversa porque nunca repite valores"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: T(t) aumenta sin detenerse en [0; 10]. 2. Relación: toda función estrictamente creciente admite inversa en ese intervalo. 3. Análisis: al subir siempre, dos tiempos distintos no comparten temperatura. 4. Por tanto existe inversa. 5. Las demás niegan erróneamente la existencia o inventan condiciones falsas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El nivel de agua de un tanque baja continuamente a cada instante entre t = 1 y t = 6. Sobre la función inversa del nivel respecto al tiempo en [1; 6], es correcto afirmar que",
+      "opts": [
+        "existe únicamente si el nivel llega a cero",
+        "no existe porque el nivel disminuye siempre",
+        "sí existe por ser estrictamente decreciente",
+        "deja de existir por ser monótona",
+        "se anula al invertir el tiempo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: nivel estrictamente decreciente en [1; 6]. 2. Relación: toda función estrictamente decreciente admite inversa en ese intervalo. 3. Análisis: dos instantes distintos tienen niveles distintos. 4. Por ello sí existe inversa. 5. Los distractores contradicen la propiedad de monotonía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función inyectiva f tiene dominio [2; 7] y rango [5; 20]. Si se desea evaluar su función inversa f⁻¹ en un número real k, el intervalo al que debe pertenecer k es",
+      "opts": [
+        "[5; 20]",
+        "[2; 7]",
+        "[2; 20]",
+        "[5; 7]",
+        "[0; 20]"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: Dom(f) = [2; 7] y Ran(f) = [5; 20]. 2. Relación: el dominio de f⁻¹ es igual al rango de f. 3. Conclusión: k debe pertenecer a [5; 20]. 4. Es válido porque f⁻¹ recibe las salidas de f. 5. [2; 7] es el rango de f⁻¹; los demás mezclan extremos sin sustento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita hallar el rango de una función inyectiva f, pero no logra acotarla directamente. Según la teoría de funciones inversas, la estrategia válida consiste en",
+      "opts": [
+        "invertir el signo de toda la función",
+        "evaluar f únicamente en cero y uno",
+        "calcular el rango de la inversa f⁻¹",
+        "calcular el dominio de su inversa f⁻¹",
+        "dividir uno entre la regla de f"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: f es inyectiva y se pide Ran(f). 2. Relación: Ran(f) = Dom(f⁻¹). 3. Estrategia: al hallar el dominio de f⁻¹ se obtiene el rango de f. 4. Es válido por reciprocidad entre dominio y rango. 5. El rango de f⁻¹ da Dom(f); las otras no obtienen el rango."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que una función invertible f posee dominio [-3; 4] y rango [1; 15], el conjunto de valores que puede tomar como salida la función f⁻¹ es",
+      "opts": [
+        "[1; 15]",
+        "[-3; 4]",
+        "[-3; 15]",
+        "[1; 4]",
+        "[-4; 3]"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: Dom(f) = [-3; 4] y Ran(f) = [1; 15]. 2. Relación: el rango de f⁻¹ es igual al dominio de f. 3. Conclusión: las salidas de f⁻¹ están en [-3; 4]. 4. Es válido por inversión de correspondencia. 5. [1; 15] es el dominio de f⁻¹; los otros alteran signos o extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función invertible f está dada por los pares {(1, 4), (2, 9), (3, 16)}. Si un punto (9, m) pertenece a f⁻¹, entonces el valor de m que corresponde es",
+      "opts": [
+        "4",
+        "9",
+        "2",
+        "16",
+        "1"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: (2, 9) pertenece a f y (9, m) pertenece a f⁻¹. 2. Relación: a cada par (a, b) de f corresponde (b, a) en f⁻¹. 3. Operación: al invertir (2, 9) se obtiene (9, 2), luego m = 2. 4. Es válido por definición en pares ordenados. 5. 9 repite la primera componente; 4, 16 y 1 pertenecen a otros pares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función inyectiva f(x) = 3x + 2, se necesita determinar el valor de f⁻¹(17). Al plantear directamente f(x) = 17, el valor que resulta es",
+      "opts": [
+        "19/3",
+        "53",
+        "6",
+        "4",
+        "5"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: f(x) = 3x + 2 y se pide f⁻¹(17). 2. Relación: f⁻¹(b) = x equivale a f(x) = b. 3. Operación: 3x + 2 = 17, luego 3x = 15, por lo que x = 5. 4. Verificación: f(5) = 17. 5. 53 evalúa f(17); 6 y 4 son errores de despeje; 19/3 suma 2 en vez de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes afirmaciones sobre el cálculo de f⁻¹(b) igualando f(x) = b:\nI. Permite hallar un valor puntual sin despejar la regla general.\nII. Obliga siempre a intercambiar x e y antes de operar.\nIII. Se apoya en que f⁻¹(b) = x equivale a f(x) = b.\nSon correctas",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "II y III",
+        "I y II",
+        "Solo II"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: tres afirmaciones sobre evaluación puntual. 2. Relación: igualar f(x) = b evita despejar la regla general de f⁻¹. 3. Análisis: I es correcta; II es falsa porque no exige intercambio previo; III es correcta por equivalencia de inversa. 4. Por tanto, I y III. 5. Los distractores incluyen II o descartan una verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular la regla de correspondencia de la inversa de una función biyectiva f, el primer paso algebraico que debe ejecutarse correctamente es",
+      "opts": [
+        "reemplazar x por cero en la fórmula",
+        "escribir y = f(x) y despejar x",
+        "multiplicar toda la expresión por menos uno",
+        "elevar ambos miembros al cuadrado",
+        "invertir el signo de la variable y"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: inicio del procedimiento para hallar f⁻¹(x). 2. Relación: primero se escribe y = f(x) y luego se despeja x en función de y. 3. Propósito: expresar la entrada original a partir de la salida. 4. Es el orden correcto. 5. Las demás no invierten la dependencia funcional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante partió de y = 4x - 1 y despejó correctamente x = (y + 1)/4. Para concluir la escritura convencional de la función inversa f⁻¹(x), el paso siguiente consiste en",
+      "opts": [
+        "sustituir x por el número uno",
+        "restar uno nuevamente a la fracción",
+        "multiplicar la expresión obtenida por cuatro",
+        "intercambiar las variables x e y",
+        "omitir el denominador de la fracción"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: ya se despejó x = (y + 1)/4. 2. Relación: después de despejar se intercambian x e y. 3. Operación: se obtiene y = (x + 1)/4, es decir, f⁻¹(x) = (x + 1)/4. 4. Es válido por convención de variable independiente x. 5. Los demás alteran la igualdad obtenida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función f está definida para x ∈ [0; 3] con rango [1; 10]. Al entregar la expresión final de f⁻¹(x), es indispensable indicar adicionalmente que",
+      "opts": [
+        "la variable x debe ser negativa",
+        "el dominio de f⁻¹ es [0; 3]",
+        "f⁻¹ admite cualquier número real",
+        "el rango de f⁻¹ es [1; 10]",
+        "el dominio de f⁻¹ es [1; 10]"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: Dom(f) = [0; 3] y Ran(f) = [1; 10]. 2. Relación: siempre se declara el dominio de f⁻¹ igual al rango original. 3. Conclusión: Dom(f⁻¹) = [1; 10]. 4. Es necesario porque la fórmula sola podría aceptar valores no producidos por f. 5. Los demás confunden dominio con rango o amplían indebidamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función lineal viene dada por f(x) = 5x - 3, la regla de correspondencia que corresponde a su función inversa f⁻¹(x) es",
+      "opts": [
+        "(x - 3)/5",
+        "(x + 3)/5",
+        "(x + 5)/3",
+        "5x + 3",
+        "(3 - x)/5"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f(x) = 5x - 3, donde a = 5 y b = -3. 2. Relación: f⁻¹(x) = (x - b)/a. 3. Operación: (x - (-3))/5 = (x + 3)/5. 4. Verificación: f⁻¹(f(x)) = ((5x - 3) + 3)/5 = x. 5. (x - 3)/5 erra el signo de b; (x + 5)/3 intercambia a y b; 5x + 3 no divide; (3 - x)/5 invierte signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función f(x) = ax + 7 no admite inversa usando la fórmula (x - 7)/a para un cierto valor real de a. El valor que impide aplicar dicha regla es",
+      "opts": [
+        "-7",
+        "7",
+        "0",
+        "1",
+        "-1"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f(x) = ax + 7 y regla inversa (x - 7)/a. 2. Relación: la regla lineal requiere pendiente a distinta de cero. 3. Análisis: si a = 0, f sería constante (no inyectiva) y habría división entre cero. 4. Por tanto, a = 0 impide su aplicación. 5. Los otros valores permiten despejar sin indeterminación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función f no es inyectiva en todo su dominio natural porque repite algunas salidas. Para poder construir una función inversa válida a partir de f, se debe",
+      "opts": [
+        "restringir su dominio a una parte inyectiva",
+        "sumar una constante grande a f(x)",
+        "multiplicar toda la gráfica por dos",
+        "eliminar el término independiente únicamente",
+        "evaluar f en todos los reales"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: f no es inyectiva en todo su dominio. 2. Relación: una función no inyectiva admite inversa al restringir su dominio. 3. Análisis: al limitar las entradas a una zona sin repeticiones se recupera la inyectividad. 4. Así se obtiene una inversa válida. 5. Las demás no eliminan la repetición de salidas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función cuadrática se separa en dos tramos donde sí es inyectiva: tramo A con x ≥ 0 y tramo B con x < 0. Sobre las inversas resultantes se cumple que",
+      "opts": [
+        "ningún tramo admite inversa por ser cuadrática",
+        "ambos tramos comparten exactamente la misma inversa",
+        "solo el tramo positivo puede tener inversa",
+        "cada tramo posee una función inversa propia",
+        "la inversa existe únicamente en x = 0"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: dos tramos inyectivos distintos (x ≥ 0 y x < 0). 2. Relación: cada tramo inyectivo posee una función inversa propia. 3. Conclusión: se obtienen dos reglas inversas asociadas a cada dominio restringido. 4. Es válido por separación en tramos. 5. Los distractores unifican o niegan injustificadamente las inversas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f(x) = x² + 1 definida para x ≤ 0. Al despejar x para hallar su inversa f⁻¹(x) con x ≥ 1, la expresión correcta que se obtiene es",
+      "opts": [
+        "$\\sqrt{x - 1}$",
+        "$-\\sqrt{x - 1}$",
+        "$\\sqrt{x + 1}$",
+        "$-\\sqrt{x + 1}$",
+        "$x - 1$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: y = x² + 1 con dominio x ≤ 0. 2. Relación: el signo de la raíz depende del tramo restringido. 3. Operación: x² = y - 1; como x ≤ 0, se elige x = -√(y - 1) y al intercambiar resulta f⁻¹(x) = -√(x - 1). 4. Es válida porque sus salidas son ≤ 0. 5. La raíz positiva corresponde al tramo x ≥ 0; los demás yerran el signo o pierden la raíz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f una función biyectiva tal que f(3) = 10. Si g es la inversa de f y h es la inversa de g, entonces el valor de h(3) es",
+      "opts": [
+        "30",
+        "3",
+        "1/10",
+        "1/3",
+        "10"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: g = f⁻¹, h = g⁻¹ y f(3) = 10. 2. Relación: la inversa de la inversa devuelve f, es decir (f⁻¹)⁻¹ = f. 3. Operación: h = (f⁻¹)⁻¹ = f, por lo que h(3) = f(3) = 10. 4. Es válido por propiedad de involución. 5. 3 confunde h con g; 1/10 y 1/3 usan recíprocos; 30 multiplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para comprobar si dos funciones f y g son inversas entre sí, un estudiante evalúa f(g(x)) = x. Respecto a esta igualdad, es correcto afirmar que",
+      "opts": [
+        "exige que f y g sean constantes",
+        "vale en todos los reales sin excepción",
+        "vale únicamente en el dominio de f⁻¹",
+        "se cumple solo cuando x vale cero",
+        "requiere dividir f entre g primero"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: composición f(f⁻¹(x)) = x. 2. Relación: la igualdad vale en el dominio de f⁻¹. 3. Análisis: f⁻¹ debe estar definida primero en x para luego aplicar f. 4. Es válido por condición de dominio de composición. 5. Extenderla a todos los reales sin verificar el dominio es incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes proposiciones sobre f⁻¹(f(x)) = x:\nI. Permite comprobar si dos funciones son inversas entre sí.\nII. Vale para todo x que pertenece al dominio de f.\nIII. Se cumple aunque f no esté definida en x.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "I y III",
+        "Solo III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: tres afirmaciones sobre f⁻¹(f(x)) = x. 2. Relación: f⁻¹(f(x)) = x vale en el dominio de f. 3. Análisis: I y II son correctas; III es falsa porque requiere evaluar f primero. 4. Por tanto, I y II. 5. Los distractores incluyen III o descartan una verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dadas dos funciones invertibles f y g, un alumno necesita expresar la inversa de la composición $(f \\circ g)$. La equivalencia correcta que debe aplicar es",
+      "opts": [
+        "$g \\circ f^{-1}$",
+        "$f^{-1} \\circ g^{-1}$",
+        "$f \\circ g^{-1}$",
+        "$g^{-1} \\circ f^{-1}$",
+        "$1/(f \\circ g)$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: inversa de la composición (f ∘ g). 2. Relación: (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹. 3. Análisis: se invierte el orden porque primero se deshace la última función aplicada (f) y luego g. 4. Es la identidad correcta. 5. f⁻¹ ∘ g⁻¹ olvida invertir el orden; los otros no invierten ambas o usan recíproco."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aplicar la propiedad $(f \\circ g)^{-1} = g^{-1} \\circ f^{-1}$ en un problema, la condición indispensable que deben cumplir las funciones f y g es que",
+      "opts": [
+        "las dos sean funciones cuadráticas puras",
+        "tengan la misma pendiente numérica",
+        "ambas funciones admitan su propia inversa",
+        "el rango de ambas contenga al cero",
+        "solo f necesite ser inyectiva"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: aplicación de (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹. 2. Relación: la propiedad requiere que tanto f como g admitan inversa. 3. Análisis: si una carece de inversa, su término en el lado derecho no existe. 4. Por tanto ambas deben ser invertibles. 5. Las demás son requisitos inexistentes o insuficientes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el plano cartesiano se traza la gráfica de una función invertible f y se desea dibujar la gráfica de f⁻¹ sin calcular su fórmula. Esto se logra reflejando la gráfica de f respecto a",
+      "opts": [
+        "el origen de coordenadas (0, 0)",
+        "el eje horizontal de abscisas",
+        "el eje vertical de ordenadas",
+        "la recta diagonal y = -x",
+        "la recta diagonal y = x"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: construcción gráfica de f⁻¹ a partir de f. 2. Relación: la gráfica de f⁻¹ refleja a f sobre la recta y = x. 3. Análisis: intercambiar coordenadas equivale a reflejar respecto a esa diagonal. 4. Es la transformación exacta. 5. Los otros ejes y puntos generan simetrías distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La gráfica de una función invertible f pasa por el punto P = (-2, 7). Al reflejar dicho punto para ubicar su correspondiente en la gráfica de f⁻¹, se obtiene el punto",
+      "opts": [
+        "(-7, 2)",
+        "(7, -2)",
+        "(2, -7)",
+        "(-2, -7)",
+        "(7, 2)"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: P = (-2, 7) pertenece a la gráfica de f. 2. Relación: el punto (a, b) refleja al punto (b, a) en f⁻¹. 3. Operación: se intercambian las coordenadas, obteniendo (7, -2). 4. Es válido por simetría respecto a y = x. 5. Las demás opciones alteran signos sin realizar el intercambio correcto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes afirmaciones sobre el punto A = (2, 6) de f y su reflejo B = (6, 2) en f⁻¹:\nI. Ambos equidistan de la recta y = x.\nII. La recta y = x divide al segmento AB en partes iguales.\nIII. B está más cerca de y = x que A.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "I y III",
+        "Solo III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: A = (2, 6) y su reflejo B = (6, 2). 2. Relación: ambos puntos mantienen igual distancia respecto a la recta y = x. 3. Análisis: I y II son consecuencia directa de la simetría; III contradice la equidistancia. 4. Por tanto, I y II. 5. Los distractores incluyen III o descartan I o II."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función lineal inyectiva satisface f(x) = 2x + 3. Al calcular el valor de f⁻¹(11) y sumarle f⁻¹(7), el resultado numérico obtenido es",
+      "opts": [
+        "7",
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "correct": 2,
+      "explicacion": "1. Usamos la equivalencia f⁻¹(b) = x cuando f(x) = b. 2. Para f⁻¹(11): 2x + 3 = 11, entonces 2x = 8 y x = 4. 3. Para f⁻¹(7): 2x + 3 = 7, entonces 2x = 4 y x = 2. 4. Sumamos: 4 + 2 = 6."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una función f es estrictamente creciente en su dominio [1; 5] y posee rango [3; 15]. Respecto a su función inversa f⁻¹, analice cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "f admite función inversa porque es estrictamente creciente.",
+          "correct": true
+        },
+        {
+          "texto": "El dominio de f⁻¹ coincide con el intervalo [1; 5].",
+          "correct": false
+        },
+        {
+          "texto": "El rango de f⁻¹ coincide con el intervalo [1; 5].",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al ser estrictamente creciente, f no repite salidas y es inyectiva, por lo que admite inversa. 2. Dom(f⁻¹) = Ran(f) = [3; 15], no [1; 5]. 3. Ran(f⁻¹) = Dom(f) = [1; 5]."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para hallar la inversa de f(x) = 3x - 4 con x ∈ [2; 6], primero despejamos x = (y + ___1___) ÷ ___2___ y su dominio final es [___3___; 14].",
+      "opts": [
+        [
+          "4",
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "4",
+          "2"
+        ],
+        [
+          "4",
+          "3",
+          "6"
+        ],
+        [
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "4",
+          "3",
+          "2"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. De y = 3x - 4 despejamos x = (y + 4) ÷ 3. 2. El rango de f para x ∈ [2; 6] va de f(2) = 2 hasta f(6) = 14. 3. Por tanto, Dom(f⁻¹) = [2; 14]."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Sabiendo que f es invertible y contiene el par (2, 7), relacione cada expresión o punto con su resultado correcto:",
+      "columnaA": [
+        "1. Punto reflejo en f⁻¹",
+        "2. Valor de f⁻¹(7)",
+        "3. Valor de (f⁻¹)⁻¹(2)"
+      ],
+      "columnaB": [
+        "a) 7",
+        "b) 2",
+        "c) (7, 2)"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. El punto (2, 7) de f refleja a (7, 2) en f⁻¹. 2. Como f(2) = 7, se cumple f⁻¹(7) = 2. 3. Por involución, (f⁻¹)⁻¹ = f, así que f(2) = 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f(x) = x² + 1 con dominio restringido x ≥ 0. Si g es la función inversa de f, el valor numérico de g(10) + f(g(5)) es",
+      "opts": [
+        "8",
+        "7",
+        "6",
+        "9",
+        "10"
+      ],
+      "correct": 0,
+      "explicacion": "1. Para g(10): x² + 1 = 10 con x ≥ 0, entonces x² = 9 y x = 3. 2. Por propiedad de composición, f(g(5)) = 5 porque 5 ∈ Dom(g) = [1; +∞). 3. Sumamos: 3 + 5 = 8."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un tarifario cobra f(x) = 4x soles por x horas de uso. Dos clientes discuten sobre f⁻¹(20) y la notación de la inversa:",
+      "proposiciones": [
+        {
+          "texto": "f⁻¹(20) indica que se usaron 5 horas.",
+          "correct": true
+        },
+        {
+          "texto": "f⁻¹(20) equivale a calcular 1 ÷ 80.",
+          "correct": false
+        },
+        {
+          "texto": "Escribir f*(20) representa lo mismo que f⁻¹(20).",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Resolver 4x = 20 da x = 5 horas. 2. 1 ÷ 80 corresponde a la inversa multiplicativa 1/f(20), no a la función inversa. 3. f* es notación equivalente a f⁻¹."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dadas dos funciones invertibles f y g, la inversa de $(f \\circ g)$ se expresa como ___1___ ∘ ___2___, y si f(2) = 5 entonces f⁻¹(5) = ___3___.",
+      "opts": [
+        [
+          "f",
+          "g",
+          "5"
+        ],
+        [
+          "f⁻¹",
+          "g⁻¹",
+          "2"
+        ],
+        [
+          "g⁻¹",
+          "f⁻¹",
+          "5"
+        ],
+        [
+          "g⁻¹",
+          "f⁻¹",
+          "2"
+        ],
+        [
+          "g⁻¹",
+          "f",
+          "2"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. La inversa de una composición invierte el orden: (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹. 2. Por equivalencia de inversa, si f(2) = 5 entonces f⁻¹(5) = 2."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un sensor registra una relación invertible f(x) = 2x + 1 para x ∈ [0; 4]. Relacione cada elemento de f⁻¹ con su valor correspondiente:",
+      "columnaA": [
+        "1. Dominio de f⁻¹",
+        "2. Rango de f⁻¹",
+        "3. Valor de f⁻¹(7)"
+      ],
+      "columnaB": [
+        "a) [0; 4]",
+        "b) 3",
+        "c) [1; 9]"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. Ran(f) para x ∈ [0; 4] va de 2(0)+1 = 1 a 2(4)+1 = 9, así que Dom(f⁻¹) = [1; 9]. 2. Ran(f⁻¹) = Dom(f) = [0; 4]. 3. 2x + 1 = 7 da x = 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tarifa se calcula aplicando primero g(x) = x - 5 y luego f(x) = 2x + 3. Si el monto final fue 9, el valor inicial x calculado mediante $(g^{-1} \\circ f^{-1})(9)$ es",
+      "opts": [
+        "4",
+        "6",
+        "7",
+        "9",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "1. Hallamos f⁻¹(9): 2u + 3 = 9, entonces u = 3. 2. Hallamos g⁻¹(3): x - 5 = 3, entonces x = 8. 3. Verificación: g(8) = 3 y f(3) = 9."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sea la función f(x) = x² - 4 en su dominio real. Se analiza su posibilidad de inversión separándola en tramos:",
+      "proposiciones": [
+        {
+          "texto": "En todo su dominio real f no es inyectiva.",
+          "correct": true
+        },
+        {
+          "texto": "En el tramo x ≤ 0, f⁻¹(x) toma el signo negativo de la raíz.",
+          "correct": true
+        },
+        {
+          "texto": "En ambos tramos la inversa devuelve el mismo valor positivo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Valores opuestos como 2 y -2 producen la misma salida 0, así que f no es inyectiva en todos los reales. 2. Para x ≤ 0 se obtiene f⁻¹(x) = -√(x + 4). 3. Cada tramo tiene su propia inversa con signo distinto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada f(x) = x² - 4 restringida al tramo x ≤ 0, al hallar el valor de f⁻¹(5) y restarle f⁻¹(0), el resultado numérico que se obtiene es",
+      "opts": [
+        "1",
+        "-5",
+        "-1",
+        "5",
+        "-3"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como x ≤ 0, f⁻¹(x) = -√(x + 4). 2. f⁻¹(5) = -√9 = -3. 3. f⁻¹(0) = -√4 = -2. 4. Restamos: -3 - (-2) = -1."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para invertir f(x) = x² + 2 con x ≥ 0, el dominio de f⁻¹ es [___1___; +∞), su regla es $f^{-1}(x) = \\sqrt{x - \\text{___2___}}$ y f⁻¹(11) = ___3___.",
+      "opts": [
+        [
+          "2",
+          "2",
+          "3"
+        ],
+        [
+          "0",
+          "2",
+          "3"
+        ],
+        [
+          "2",
+          "2",
+          "9"
+        ],
+        [
+          "2",
+          "1",
+          "3"
+        ],
+        [
+          "0",
+          "1",
+          "9"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Para x ≥ 0, el mínimo valor de x² + 2 es 2, así que Dom(f⁻¹) = [2; +∞). 2. Despejando x se obtiene x = √(y - 2) por ser x ≥ 0. 3. f⁻¹(11) = √(11 - 2) = √9 = 3."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un alumno verifica dos funciones f(x) = 3x - 2 y g(x) = (x + 2) ÷ 3 en sus dominios reales:",
+      "proposiciones": [
+        {
+          "texto": "f(g(x)) = x confirma que g es inversa de f.",
+          "correct": true
+        },
+        {
+          "texto": "Sus gráficas son simétricas respecto al eje vertical.",
+          "correct": false
+        },
+        {
+          "texto": "Si (2, 4) está en f, entonces (4, 2) está en g.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. f(g(x)) = 3((x + 2)/3) - 2 = x y g(f(x)) = x confirman la inversión. 2. La simetría ocurre respecto a la recta y = x, no al eje vertical. 3. Las coordenadas se intercambian entre f y su inversa."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada caso planteado con la condición o propiedad que resuelve correctamente la situación:",
+      "columnaA": [
+        "1. f(x) = 0x + 5",
+        "2. Recta horizontal corta 2 veces",
+        "3. Dos inversas para igual f"
+      ],
+      "columnaB": [
+        "a) No es inyectiva",
+        "b) Pendiente nula impide regla lineal",
+        "c) Contradice la unicidad"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Con a = 0 no se puede dividir entre a en (x - b)/a. 2. Dos cortes horizontales prueban que f no es inyectiva. 3. La función inversa es única en un dominio dado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f(x) = 4x - 5 y g = f⁻¹. Si h = g⁻¹, entonces el valor numérico de f⁻¹(11) + h(2) es",
+      "opts": [
+        "9",
+        "6",
+        "8",
+        "5",
+        "7"
+      ],
+      "correct": 4,
+      "explicacion": "1. Hallamos f⁻¹(11): 4x - 5 = 11, entonces 4x = 16 y x = 4. 2. Por involución, h = (f⁻¹)⁻¹ = f, así que h(2) = f(2) = 4(2) - 5 = 3. 3. Sumamos: 4 + 3 = 7."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se conoce que f es biyectiva, estrictamente decreciente en [0; 3] y pasa por los puntos (0, 8) y (3, 2). Analice las inferencias:",
+      "proposiciones": [
+        {
+          "texto": "El dominio de f⁻¹ es el intervalo [2; 8].",
+          "correct": true
+        },
+        {
+          "texto": "Los puntos (8, 0) y (2, 3) pertenecen a la gráfica de f⁻¹.",
+          "correct": true
+        },
+        {
+          "texto": "La distancia de (0, 8) a y = x difiere de la de (8, 0) a y = x.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como f es decreciente en [0; 3], su rango va de f(3) = 2 a f(0) = 8; luego Dom(f⁻¹) = [2; 8]. 2. Invertimos coordenadas: (8, 0) y (2, 3) están en f⁻¹. 3. Ambos puntos equidistan de la recta y = x."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si f(x) = 2x + 1 en [1; 5], el punto (3, ___1___) de f refleja a (___2___, 3) en f⁻¹ y ambos equidistan de la recta ___3___.",
+      "opts": [
+        [
+          "6",
+          "6",
+          "y = -x"
+        ],
+        [
+          "7",
+          "3",
+          "y = x"
+        ],
+        [
+          "7",
+          "7",
+          "y = x"
+        ],
+        [
+          "7",
+          "7",
+          "y = 0"
+        ],
+        [
+          "5",
+          "5",
+          "y = x"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Evaluamos f(3) = 2(3) + 1 = 7, dando el punto (3, 7). 2. Al reflejar en f⁻¹ se intercambian coordenadas: (7, 3). 3. La simetría ocurre respecto a la recta y = x."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación o verificación con su fundamento teórico correspondiente:",
+      "columnaA": [
+        "1. Igualar f(x) = b",
+        "2. Evaluar f(f⁻¹(x)) = x",
+        "3. Aplicar (f ∘ g)⁻¹"
+      ],
+      "columnaB": [
+        "a) Exige que f y g sean invertibles",
+        "b) Evita despejar la regla general",
+        "c) Vale solo en el dominio de f⁻¹"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Igualar f(x) = b halla un valor puntual sin despejar f⁻¹(x). 2. f(f⁻¹(x)) = x requiere x en el dominio de f⁻¹. 3. (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹ exige que ambas funciones admitan inversa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función lineal invertible pasa por los puntos (1, 5) y (2, 8). Si f⁻¹(k) = 4, el valor numérico de k que satisface esta condición es",
+      "opts": [
+        "15",
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "correct": 3,
+      "explicacion": "1. De (1, 5) y (2, 8) en una recta: al aumentar x en 1, y aumenta en 3, así que f(x) = 3x + 2. 2. Por equivalencia, f⁻¹(k) = 4 equivale a f(4) = k. 3. Evaluamos: k = 3(4) + 2 = 14."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una revisión final se evalúan cuatro conclusiones sobre una función f(x) = ax + b con a ≠ 0 y su inversa:",
+      "proposiciones": [
+        {
+          "texto": "Su inversa tiene regla (x - b) ÷ a válida para todo real.",
+          "correct": true
+        },
+        {
+          "texto": "f⁻¹(f(x)) = x se cumple en todo el dominio de f.",
+          "correct": true
+        },
+        {
+          "texto": "La inversa de f es equivalente a 1 ÷ (ax + b).",
+          "correct": false
+        },
+        {
+          "texto": "Si f(x) es estrictamente creciente, entonces sí admite inversa.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como a ≠ 0, la regla lineal (x - b) ÷ a es válida en todos los reales. 2. f⁻¹(f(x)) = x vale en todo el dominio de f. 3. 1 ÷ (ax + b) es la inversa multiplicativa, no la función inversa. 4. Toda función estrictamente creciente admite inversa."
+    }
+  ]
+}

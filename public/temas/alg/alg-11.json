@@ -1,0 +1,1116 @@
+{
+  "curso": "Álgebra",
+  "tema": "Sistema de inecuaciones de primer grado con dos variables e Introducción a la programación lineal",
+  "glosario": {
+    "Inecuación lineal": "Desigualdad de primer grado con dos variables reales.",
+    "Semiplano": "Cada mitad del plano dividida por una recta.",
+    "Frontera": "Recta que separa los dos semiplanos.",
+    "Línea continua": "Trazo sólido que incluye los puntos frontera.",
+    "Línea punteada": "Trazo discontinuo que excluye los puntos frontera.",
+    "Intersección": "Zona común donde se cumplen todas las desigualdades.",
+    "Región convexa": "Zona que contiene todo segmento entre sus puntos.",
+    "Primer cuadrante": "Zona del plano con coordenadas no negativas.",
+    "Región acotada": "Región completamente encerrada por sus fronteras.",
+    "Región no acotada": "Región abierta que se extiende sin límite.",
+    "Programación lineal": "Optimización de función lineal sujeta a restricciones.",
+    "Función objetivo": "Expresión lineal que se maximiza o minimiza.",
+    "Variables de decisión": "Incógnitas x e y del modelo lineal.",
+    "Restricciones": "Desigualdades lineales que limitan las variables.",
+    "Región factible": "Conjunto gráfico de todas las soluciones válidas.",
+    "Par óptimo": "Punto factible que maximiza o minimiza la función.",
+    "Vértice": "Punto donde se cruzan fronteras cumpliendo restricciones.",
+    "Línea de nivel": "Recta paralela donde la función es constante."
+  },
+  "theory": [
+    {
+      "titulo": "Inecuación con dos variables",
+      "puntos": [
+        {
+          "texto": "Una «inecuación lineal» tiene la forma ax + by ≤ c.",
+          "explicacion": "Expresa una relación de orden de primer grado entre dos incógnitas en el plano bidimensional. Su sentido puede invertirse o volverse estricto según el signo de desigualdad empleado."
+        },
+        {
+          "texto": "Los coeficientes a, b y c son números reales.",
+          "explicacion": "Permiten que las variables y el término independiente adopten cualquier valor real dentro del modelo. Sus magnitudes determinan la inclinación y posición de la recta asociada."
+        },
+        {
+          "texto": "La desigualdad también admite los signos ≥, < o >.",
+          "explicacion": "El signo seleccionado define si la igualdad forma parte de la solución o queda fuera. Así se distingue entre desigualdades inclusivas y estrictas al graficar."
+        },
+        {
+          "texto": "Su solución gráfica es un «semiplano» del plano bidimensional.",
+          "explicacion": "En lugar de un solo punto o un intervalo lineal, todos los pares ordenados que cumplen la condición llenan una mitad completa del plano cartesiano."
+        },
+        {
+          "texto": "La recta ax + by = c actúa como «frontera».",
+          "explicacion": "Se obtiene al reemplazar temporalmente el signo de desigualdad por una igualdad. Sirve como límite geométrico que separa el plano en dos lados con signos opuestos."
+        },
+        {
+          "texto": "Los signos ≤ y ≥ se grafican con «línea continua».",
+          "explicacion": "Se aplica cuando la desigualdad incluye la igualdad. Funciona porque los puntos situados exactamente sobre la recta también satisfacen la condición original."
+        },
+        {
+          "texto": "Los signos < y > se grafican con «línea punteada».",
+          "explicacion": "Se emplea en desigualdades estrictas donde no se admite la igualdad. Indica visualmente que los puntos sobre la frontera no pertenecen al conjunto solución."
+        },
+        {
+          "texto": "Un punto externo define qué semiplano resulta solución.",
+          "explicacion": "Se aplica eligiendo un punto fuera de la recta porque cada lado conserva un mismo signo de desigualdad. Si satisface la relación, todo ese lado es válido."
+        },
+        {
+          "texto": "Multiplicar o dividir por negativo invierte el signo.",
+          "explicacion": "Al cambiar de signo ambos miembros de la desigualdad, la relación de orden se revierte para preservar la equivalencia lógica entre los pares ordenados que la cumplen."
+        }
+      ]
+    },
+    {
+      "titulo": "Sistema de inecuaciones",
+      "puntos": [
+        {
+          "texto": "Un «sistema de inecuaciones» agrupa dos o más desigualdades.",
+          "explicacion": "Reúne varias condiciones lineales que deben cumplirse de manera simultánea sobre las mismas dos variables. Cada desigualdad aporta una restricción geométrica propia."
+        },
+        {
+          "texto": "Su solución es la «intersección» de todos los semiplanos.",
+          "explicacion": "Solo los puntos que pertenecen a cada semiplano individual verifican el sistema completo. La zona superpuesta concentra todas las respuestas válidas."
+        },
+        {
+          "texto": "La región resultante siempre es una «región convexa».",
+          "explicacion": "Al unir cualquier par de puntos dentro de ella, el segmento entero permanece en su interior. Esta propiedad surge directamente de intersectar semiplanos lineales."
+        },
+        {
+          "texto": "Los vértices surgen al cruzar rectas frontera.",
+          "explicacion": "Las esquinas de la región se calculan mediante sistemas de ecuaciones lineales formados por las igualdades asociadas a las fronteras que se intersectan."
+        },
+        {
+          "texto": "Un cruce es vértice si cumple todas las restricciones.",
+          "explicacion": "Intersecar dos rectas no garantiza que el punto pertenezca al conjunto solución. Debe verificarse que no quede fuera de ninguna otra desigualdad del sistema."
+        },
+        {
+          "texto": "Las condiciones x ≥ 0 e y ≥ 0 limitan al «primer cuadrante».",
+          "explicacion": "Impiden que las dos variables adopten valores negativos. En consecuencia, toda la zona válida queda encerrada en la parte positiva de ambos ejes."
+        },
+        {
+          "texto": "Una región «acotada» queda encerrada por sus fronteras.",
+          "explicacion": "Sus bordes forman un contorno cerrado que impide que la zona se extienda al infinito. Esto delimita completamente el conjunto de puntos posibles."
+        },
+        {
+          "texto": "Una región «no acotada» se extiende sin límite.",
+          "explicacion": "Al menos una dirección de la zona carece de frontera que la cierre. Sus coordenadas pueden crecer o decrecer indefinidamente manteniendo validez."
+        }
+      ]
+    },
+    {
+      "titulo": "Elementos de programación lineal",
+      "puntos": [
+        {
+          "texto": "La «programación lineal» optimiza una función lineal con restricciones.",
+          "explicacion": "Busca el valor máximo o mínimo posible de una expresión de primer grado cuando sus variables están sometidas a un sistema de desigualdades lineales."
+        },
+        {
+          "texto": "La «función objetivo» tiene la forma f(x, y) = ax + by.",
+          "explicacion": "Representa la cantidad lineal que se desea maximizar o minimizar dentro del problema. Su valor cambia según el par ordenado seleccionado en la región válida."
+        },
+        {
+          "texto": "Las letras x e y son «variables de decisión».",
+          "explicacion": "Son las dos incógnitas cuyos valores numéricos se eligen para lograr el mejor resultado posible en la función objetivo sin infringir las condiciones."
+        },
+        {
+          "texto": "Las «restricciones» son desigualdades lineales que limitan variables.",
+          "explicacion": "Establecen los límites permitidos para x e y dentro del modelo. En conjunto definen qué combinaciones son aceptables y cuáles quedan descartadas."
+        },
+        {
+          "texto": "Las «restricciones de no negatividad» exigen valores no negativos.",
+          "explicacion": "Corresponden a exigir x ≥ 0 e y ≥ 0 de forma explícita o implícita. Con ello se asegura que ninguna variable de decisión resulte negativa."
+        },
+        {
+          "texto": "La «región factible» reúne todas las restricciones simultáneas.",
+          "explicacion": "Se obtiene como la intersección gráfica de todas las desigualdades del problema. Permite concentrar toda solución válida posible en un único conjunto convexo."
+        },
+        {
+          "texto": "Un «par óptimo» optimiza la función dentro de la región.",
+          "explicacion": "Cumple dos requisitos a la vez: pertenece a la región factible y hace que la función objetivo alcance el mayor o menor valor buscado."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema fundamental",
+      "puntos": [
+        {
+          "texto": "Toda «solución óptima» se ubica en un «vértice».",
+          "explicacion": "Funciona porque la función lineal varía de forma constante en cada dirección, de modo que su extremo se alcanza en las esquinas de la región factible."
+        },
+        {
+          "texto": "El óptimo nunca aparece únicamente en el interior.",
+          "explicacion": "Desde cualquier punto interior siempre es posible desplazarse en la dirección que mejora la función hasta chocar con una frontera y finalmente con un vértice."
+        },
+        {
+          "texto": "Toda región convexa acotada tiene máximo y mínimo.",
+          "explicacion": "Se aplica cuando la zona es cerrada y conserva todos sus bordes. Al ser finita y continua, la función objetivo queda necesariamente limitada en ambos extremos."
+        },
+        {
+          "texto": "Una región no acotada puede carecer de óptimo finito.",
+          "explicacion": "Como la zona no está cerrada en todas las direcciones, la función objetivo puede crecer o decrecer indefinidamente sin alcanzar jamás un valor extremo."
+        },
+        {
+          "texto": "Si existe óptimo no acotado, también está en un vértice.",
+          "explicacion": "Aunque la región sea abierta, cuando la función sí logra detenerse en un máximo o mínimo, este se ubica en alguna esquina válida de la frontera."
+        },
+        {
+          "texto": "Dos vértices empatados hacen óptimo todo su segmento.",
+          "explicacion": "Si la función alcanza igual valor extremo en dos esquinas contiguas, todos los puntos intermedios que las unen producen exactamente ese mismo resultado óptimo."
+        }
+      ]
+    },
+    {
+      "titulo": "Líneas de nivel",
+      "puntos": [
+        {
+          "texto": "Una «línea de nivel» cumple la ecuación f(x, y) = c.",
+          "explicacion": "Reúne todos los puntos del plano donde la función objetivo mantiene un mismo valor constante. Sirve para visualizar el comportamiento de la función sobre la región."
+        },
+        {
+          "texto": "La constante real c genera rectas paralelas entre sí.",
+          "explicacion": "Al variar únicamente c sin cambiar los coeficientes de x e y, la inclinación de la recta se conserva intacta y solo cambia su posición en el plano."
+        },
+        {
+          "texto": "Desplazar las rectas paralelas ubica el extremo deseado.",
+          "explicacion": "Se aplica como criterio gráfico para hallar el último vértice que toca la recta al moverla sobre la región factible hacia el valor buscado."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de solución",
+      "puntos": [
+        {
+          "texto": "Un modelo lineal presenta cuatro casos de solución.",
+          "explicacion": "El escenario resultante depende de cómo se forma la región factible a partir de las restricciones y de su relación con la recta de la función objetivo."
+        },
+        {
+          "texto": "La solución «óptima única» ocurre en un solo vértice.",
+          "explicacion": "Una única esquina de la región factible alcanza el valor extremo de la función objetivo, generando un único par ordenado óptimo."
+        },
+        {
+          "texto": "La solución «óptima múltiple» tiene infinitas soluciones en un segmento.",
+          "explicacion": "Se presenta cuando la recta de la función objetivo es paralela a una restricción del borde, haciendo que dos vértices y todo su segmento empaten en el óptimo."
+        },
+        {
+          "texto": "La solución «no acotada» carece de óptimo finito.",
+          "explicacion": "Ocurre en regiones abiertas donde la función objetivo puede crecer o decrecer sin límite, impidiendo fijar un máximo o mínimo real."
+        },
+        {
+          "texto": "La solución «no factible» surge con restricciones incompatibles.",
+          "explicacion": "Las desigualdades no comparten ninguna zona en común al intersectarse. Al estar vacía la región factible, no existe ningún punto válido."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller fabrica sillas (x) y mesas (y) y solo cuenta con 24 tablas. Si cada silla usa 2 tablas y cada mesa usa 3 tablas, la condición que modela el límite de madera es:",
+      "opts": [
+        "2x + 3y ≤ 24",
+        "2x + 3y ≥ 24",
+        "3x + 2y ≤ 24",
+        "2x + 3y < 24",
+        "2x - 3y ≤ 24"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos relevantes son el consumo por silla (2 tablas), por mesa (3 tablas) y el límite disponible (24 tablas). Al sumar el gasto total e indicar que no puede exceder 24, se plantea 2x + 3y ≤ 24. Usar ≥ exigiría gastar al menos 24, intercambiar 2 y 3 altera los consumos, usar < excluye usar exactamente las 24 tablas y el signo menos no representa suma de materiales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la relación lineal ax + by ≤ 10, un estudiante afirma que los coeficientes a y b deben ser necesariamente enteros positivos. Si en un caso se obtiene 0,5x - 1,5y ≤ 10, entonces se concluye que:",
+      "opts": [
+        "la relación deja de ser lineal",
+        "solo b admite valores decimales",
+        "a y b son números reales",
+        "c debería volverse también negativo",
+        "a nunca puede ser menor que uno"
+      ],
+      "correct": 2,
+      "explicacion": "La teoría establece que los coeficientes a, b y c en una inecuación lineal son números reales. Por ello, 0,5 y -1,5 son totalmente válidos y la expresión sigue siendo de primer grado. Afirmar que solo b admite decimales, que pierde linealidad, que c cambia o que a debe ser mayor o igual que uno contradice esa condición general."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa exige que la producción conjunta de dos artículos x e y supere estrictamente 15 unidades diarias. La expresión correcta para representar esta exigencia es:",
+      "opts": [
+        "x + y ≤ 15",
+        "x + y = 15",
+        "x + y ≥ 15",
+        "x + y < 15",
+        "x + y > 15"
+      ],
+      "correct": 4,
+      "explicacion": "La frase «supere estrictamente» excluye la igualdad y exige valores mayores a 15. Por eso corresponde el signo > en x + y > 15. La opción con ≥ incluiría el 15, las opciones con < y ≤ indican no superar o ser menor, y la igualdad fija únicamente el valor 15."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al representar gráficamente todos los pares (x, y) que verifican x + y ≤ 6 en el plano cartesiano, la forma que adopta el conjunto solución corresponde a:",
+      "opts": [
+        "un solo punto en el origen",
+        "un semiplano del plano bidimensional",
+        "una recta inclinada únicamente",
+        "un segmento sobre el eje horizontal",
+        "una circunferencia de radio seis"
+      ],
+      "correct": 1,
+      "explicacion": "La solución de una inecuación lineal con dos variables no es un punto ni solo la recta frontera, sino una mitad completa del plano bidimensional llamada semiplano. Las otras opciones describen figuras distintas que no abarcan todos los pares (x, y) cuya suma es menor o igual que 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para graficar la inecuación 3x + 2y ≥ 12 se traza primero la recta que divide el plano en dos regiones. La ecuación de dicha recta frontera es:",
+      "opts": [
+        "3x + 2y = 0",
+        "3x - 2y = 12",
+        "2x + 3y = 12",
+        "3x + 2y = 12",
+        "x + y = 12"
+      ],
+      "correct": 3,
+      "explicacion": "La recta frontera se obtiene reemplazando el signo de desigualdad por el signo de igualdad, conservando los mismos coeficientes y el término independiente: 3x + 2y = 12. Igualar a cero desplaza la recta al origen, intercambiar coeficientes o cambiar signos produce otra recta diferente y omitir los coeficientes cambia su inclinación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice la inecuación 2x - y ≤ 8 y evalúe los siguientes enunciados:\nI. El punto (4, 0) satisface la desigualdad.\nII. Su recta frontera se traza con línea continua.\nIII. Los puntos sobre 2x - y = 8 quedan excluidos.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Sustituyendo (4, 0) se obtiene 2(4) - 0 = 8 ≤ 8, por lo que I es correcto. Como el signo es ≤, la frontera se traza con línea continua (II correcto) y los puntos de la recta sí pertenecen a la solución (III falso). El distractor «I, II y III» falla por no excluir III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar x + 3y > 9 en el plano cartesiano, un estudiante marca un punto sobre la recta x + 3y = 9 y lo considera solución. El error consiste en ignorar que:",
+      "opts": [
+        "la frontera se traza punteada y excluida",
+        "el punto debe estar en otro cuadrante",
+        "el signo > usa línea continua",
+        "los coeficientes deben volverse negativos",
+        "la igualdad se cumple solo en origen"
+      ],
+      "correct": 0,
+      "explicacion": "Las desigualdades estrictas como > y < se representan con línea punteada porque los puntos sobre la frontera no cumplen la relación (en este caso dan 9, no mayor que 9). Las demás opciones son falsas respecto a las reglas de graficación de semiplanos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Ya se trazó la recta frontera x + 2y = 4 correspondiente a x + 2y ≤ 4. Al probar el punto externo (0, 0), se obtiene 0 ≤ 4, lo cual indica que la solución es:",
+      "opts": [
+        "únicamente el punto evaluado",
+        "la recta frontera sin ningún lado",
+        "el semiplano opuesto al origen",
+        "el semiplano que contiene al origen",
+        "ninguna región del plano cartesiano"
+      ],
+      "correct": 3,
+      "explicacion": "Como cada lado de la frontera conserva un mismo signo de desigualdad, si un punto externo como (0, 0) verifica 0 ≤ 4, entonces todo el semiplano que lo contiene es solución. Elegir el lado opuesto o solo el punto evaluado interpreta erróneamente la prueba."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno despeja y en -2y ≥ 6 - 4x y divide ambos miembros entre -2, escribiendo y ≥ 2x - 3. Al corregir únicamente el sentido de la desigualdad, la expresión correcta resulta:",
+      "opts": [
+        "y ≤ -2x - 3",
+        "y > 2x - 3",
+        "y ≥ -2x + 3",
+        "y = 2x - 3",
+        "y ≤ 2x - 3"
+      ],
+      "correct": 4,
+      "explicacion": "Al dividir ambos lados de -2y ≥ 6 - 4x entre el número negativo -2, los cocientes son y y 2x - 3, y el sentido ≥ debe invertirse obligatoriamente a ≤, obteniendo y ≤ 2x - 3. Mantener ≥ o cambiar a > sin incluir la igualdad altera el conjunto solución."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si el par (2, 1) pertenece al sistema formado por x + y ≤ 5 y 2x - y ≥ 2, se debe comprobar que:",
+      "opts": [
+        "cumpla únicamente la primera desigualdad",
+        "cumpla ambas desigualdades al mismo tiempo",
+        "anule las dos rectas frontera",
+        "sea mayor que el término cinco",
+        "cumpla al menos una desigualdad"
+      ],
+      "correct": 1,
+      "explicacion": "Un sistema agrupa desigualdades que deben verificarse simultáneamente. Para (2, 1): 2 + 1 = 3 ≤ 5 y 2(2) - 1 = 3 ≥ 2, ambas ciertas. Exigir solo una o anular las fronteras desconoce el carácter simultáneo del sistema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dadas las desigualdades x + y ≤ 4 y x - y ≥ 0, cada una genera un semiplano en el plano. La región que resuelve el sistema corresponde a:",
+      "opts": [
+        "la unión de ambos semiplanos",
+        "la diferencia entre ambas rectas",
+        "el exterior de los dos semiplanos",
+        "la recta donde se cruzan fronteras",
+        "la intersección de ambos semiplanos"
+      ],
+      "correct": 4,
+      "explicacion": "La solución de un sistema de inecuaciones es la intersección de todos los semiplanos individuales, porque solo allí se cumplen todas las desigualdades a la vez. La unión aceptaría puntos que fallan en alguna condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa una figura poligonal con forma de L (con una muesca entrante) y afirma que podría ser la solución de un sistema de inecuaciones lineales. La razón por la que se equivoca es que:",
+      "opts": [
+        "las fronteras deben ser líneas curvas",
+        "todo sistema solo tiene un punto",
+        "la solución siempre es región convexa",
+        "los vértices nunca pueden ser enteros",
+        "el sistema carece de rectas paralelas"
+      ],
+      "correct": 2,
+      "explicacion": "Intersectar semiplanos lineales produce siempre una región convexa: el segmento que une cualquier par de puntos interiores queda completamente dentro. Una figura con muesca entrante no es convexa, por lo que no puede resultar de un sistema lineal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema x + y ≤ 6, x ≥ 0 y y ≥ 0, las rectas frontera x + y = 6 y y = 0 se cruzan para formar un vértice. Las coordenadas de dicho cruce son:",
+      "opts": [
+        "(6, 0)",
+        "(0, 6)",
+        "(3, 3)",
+        "(6, 6)",
+        "(0, 0)"
+      ],
+      "correct": 0,
+      "explicacion": "Los vértices se obtienen resolviendo el sistema de ecuaciones de las fronteras: al sustituir y = 0 en x + y = 6 resulta x = 6, obteniendo el vértice (6, 0). Los pares (0, 6) y (0, 0) corresponden a otros cruces de fronteras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un sistema con restricciones x + y ≤ 5, x ≤ 3, x ≥ 0 y y ≥ 0, dos fronteras se cruzan en (5, 0). Respecto a si (5, 0) es vértice de la región solución, se cumple que:",
+      "opts": [
+        "no es vértice por tener ordenada cero",
+        "sí es vértice por cruzar dos rectas",
+        "sí es vértice pues cumple x + y ≤ 5",
+        "no es vértice pues incumple x ≤ 3",
+        "es vértice con línea punteada"
+      ],
+      "correct": 3,
+      "explicacion": "Un cruce de dos fronteras solo es vértice de la región si satisface todas las restricciones del sistema. Aunque (5, 0) cumple x + y ≤ 5, x ≥ 0 y y ≥ 0, falla en x ≤ 3 (5 no es ≤ 3), por lo que queda descartado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe los siguientes enunciados sobre un sistema que incluye x ≥ 0 y y ≥ 0:\nI. Los puntos con x = -2 quedan descartados.\nII. Toda la solución queda en el primer cuadrante.\nIII. Se excluye por completo el origen (0, 0).\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 1,
+      "explicacion": "Con x ≥ 0 y y ≥ 0 se impiden valores negativos, por lo que x = -2 queda fuera (I correcto) y la región se limita al primer cuadrante (II correcto). El origen (0, 0) sí cumple ambas igualdades, así que III es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El sistema x ≥ 0, y ≥ 0 y x + y ≤ 5 determina un triángulo cerrado con vértices (0, 0), (5, 0) y (0, 5). Por estar encerrada por sus tres fronteras, dicha región se clasifica como:",
+      "opts": [
+        "vacía",
+        "no acotada",
+        "abierta",
+        "acotada",
+        "lineal"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando las fronteras forman un contorno cerrado que impide que la zona se extienda al infinito, la región es acotada. El triángulo de vértices (0, 0), (5, 0) y (0, 5) queda completamente limitado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema x ≥ 0, y ≥ 0 y x + y ≥ 5, los puntos (10, 10), (50, 20) y (1000, 0) pertenecen todos a la solución. Esto confirma que la región resultante es:",
+      "opts": [
+        "un único segmento",
+        "una región acotada",
+        "un punto aislado",
+        "una región vacía",
+        "una región no acotada"
+      ],
+      "correct": 4,
+      "explicacion": "Al no existir una frontera superior que cierre la zona, las coordenadas pueden crecer indefinidamente satisfaciendo todas las desigualdades. Por lo tanto, se trata de una región no acotada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una panadería desea obtener la mayor ganancia diaria produciendo panes y tortas dentro de sus límites de harina y horno. El enfoque algebraico que resuelve este propósito corresponde a:",
+      "opts": [
+        "una ecuación cuadrática simple",
+        "la programación lineal",
+        "un sistema incompatible",
+        "una recta sin restricciones",
+        "una desigualdad estricta aislada"
+      ],
+      "correct": 1,
+      "explicacion": "La programación lineal busca maximizar o minimizar una función lineal (como la ganancia) sujeta a un conjunto de restricciones lineales (límites de harina y horno). Las demás opciones no modelan optimización con restricciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cada camisa (x) deja una utilidad de 20 soles y cada pantalón (y) deja 35 soles. Si se desea maximizar la utilidad total, la función objetivo que modela la situación es:",
+      "opts": [
+        "f(x, y) = 20x - 35y",
+        "f(x, y) = 35x + 20y",
+        "f(x, y) = 20x + 35y",
+        "20x + 35y ≤ 0",
+        "x + y = 55"
+      ],
+      "correct": 2,
+      "explicacion": "La función objetivo tiene la forma f(x, y) = ax + by. Multiplicando cada cantidad por su utilidad unitaria se obtiene f(x, y) = 20x + 35y. Intercambiar coeficientes, restar o convertirla en inecuación distorsiona la ganancia total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el modelo donde f(x, y) = 40x + 60y representa el ingreso por vender x mesas y y sillas, el papel que cumplen las letras x e y dentro del problema es:",
+      "opts": [
+        "variables de decisión",
+        "vértices del polígono",
+        "constantes de frontera",
+        "valores del óptimo final",
+        "líneas de nivel paralelas"
+      ],
+      "correct": 0,
+      "explicacion": "Las letras x e y son las variables de decisión cuyos valores numéricos se eligen para lograr el mejor resultado en la función objetivo sin violar las restricciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un taller dispone de hasta 18 horas de máquina y cada producto A (x) requiere 2 horas mientras cada producto B (y) requiere 3 horas, la desigualdad 2x + 3y ≤ 18 actúa como:",
+      "opts": [
+        "una restricción del modelo",
+        "la función objetivo principal",
+        "la solución óptima única",
+        "una línea de nivel constante",
+        "un vértice descartado"
+      ],
+      "correct": 0,
+      "explicacion": "Las restricciones son desigualdades lineales que limitan los valores permitidos para x e y. Aquí 2x + 3y ≤ 18 impide exceder las 18 horas disponibles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante resuelve un modelo de producción de cuadernos y lapiceros e incluye el punto (-2, 5) como posible solución. Dicho punto debe rechazarse inmediatamente porque incumple:",
+      "opts": [
+        "la ecuación de la recta frontera",
+        "el paralelismo de las líneas",
+        "la restricción de no negatividad",
+        "el carácter acotado del plano",
+        "la suma de la función objetivo"
+      ],
+      "correct": 2,
+      "explicacion": "Las restricciones de no negatividad exigen x ≥ 0 e y ≥ 0. Como -2 es negativo, el punto (-2, 5) no es válido dentro del modelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice un modelo cuyas restricciones son x ≥ 0, y ≥ 0, x ≤ 4 y y ≤ 3. Respecto a la región factible, evalúe:\nI. El punto (3, 2) pertenece a la región factible.\nII. El punto (5, 1) pertenece a la región factible.\nIII. La región reúne toda solución válida simultánea.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "El punto (3, 2) satisface las cuatro restricciones (I correcto). El punto (5, 1) incumple x ≤ 4 (II falso). Por definición, la región factible concentra todas las soluciones que cumplen las restricciones simultáneas (III correcto)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para maximizar f(x, y) = 2x + y en una región cuyos vértices son (0, 0), (4, 0) y (1, 3), se evalúa cada esquina obteniendo 0, 8 y 5. Entonces el par óptimo es:",
+      "opts": [
+        "(0, 0)",
+        "(4, 0)",
+        "(1, 3)",
+        "(4, 3)",
+        "(2, 1)"
+      ],
+      "correct": 1,
+      "explicacion": "Un par óptimo pertenece a la región factible y maximiza la función objetivo. Evaluando: f(0, 0) = 0, f(4, 0) = 8 y f(1, 3) = 5. El mayor valor es 8 y ocurre en (4, 0). Los pares (4, 3) y (2, 1) no son vértices."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al maximizar f(x, y) = 3x + 2y sobre una región factible triangular de vértices (0, 0), (4, 0) y (0, 3), el valor máximo se alcanza en:",
+      "opts": [
+        "el punto interior (1, 1)",
+        "el vértice (0, 0)",
+        "el vértice (0, 3)",
+        "el vértice (4, 0)",
+        "el punto medio (2, 1,5)"
+      ],
+      "correct": 3,
+      "explicacion": "Por el teorema fundamental, el óptimo se ubica en un vértice. Evaluando los vértices: f(0, 0) = 0, f(4, 0) = 12 y f(0, 3) = 6. El máximo es 12 en (4, 0). Los puntos interiores como (1, 1) dan valores menores (5)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno asegura que en un problema de maximización lineal el único máximo posible está en el centro interior del polígono factible. Esta afirmación es falsa porque:",
+      "opts": [
+        "los puntos interiores siempre son negativos",
+        "la región factible carece de puntos interiores",
+        "el óptimo no es solo interior",
+        "solo las rectas verticales tienen máximo",
+        "el centro siempre produce valor cero"
+      ],
+      "correct": 2,
+      "explicacion": "En programación lineal, desde cualquier punto interior es posible moverse en la dirección que mejora la función objetivo hasta alcanzar una frontera y luego un vértice. Por eso el óptimo nunca aparece únicamente en el interior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una región factible tiene la forma de un cuadrilátero cerrado con todos sus bordes incluidos. Según el teorema fundamental, respecto a f(x, y) = ax + by se garantiza que:",
+      "opts": [
+        "alcanza siempre un máximo y un mínimo",
+        "carece tanto de máximo como de mínimo",
+        "posee máximo pero nunca mínimo",
+        "solo admite soluciones con coordenadas iguales",
+        "requiere una línea punteada en todo borde"
+      ],
+      "correct": 0,
+      "explicacion": "Al ser una región convexa, acotada y cerrada con bordes incluidos, la función lineal queda necesariamente limitada en ambos extremos y alcanza siempre tanto su valor máximo como su valor mínimo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la región no acotada definida por x ≥ 0, y ≥ 0 y x + y ≥ 4, al intentar maximizar f(x, y) = x + y se comprueba que:",
+      "opts": [
+        "el máximo exacto es igual a 4",
+        "el sistema resulta ser no factible",
+        "el máximo se halla en (0, 0)",
+        "puede carecer de un máximo finito",
+        "el máximo ocurre en (2, 2)"
+      ],
+      "correct": 3,
+      "explicacion": "Como la región se extiende sin límite hacia valores cada vez mayores de x e y, la suma x + y crece indefinidamente y no alcanza un máximo finito. El valor 4 en (4, 0) y (0, 4) es el mínimo, no el máximo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe los siguientes enunciados sobre la región no acotada x ≥ 0, y ≥ 0 y x + y ≥ 6 con f(x, y) = 2x + 3y:\nI. El mínimo se ubica en el vértice (6, 0).\nII. Si existe mínimo en región no acotada, está en un vértice.\nIII. La función alcanza su valor mínimo en (0, 6).\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "Los vértices de la región son (6, 0) y (0, 6). Evaluando: f(6, 0) = 2(6) + 3(0) = 12 y f(0, 6) = 2(0) + 3(6) = 18. El mínimo es 12 en (6, 0), por lo que I es correcto y III es falso. Además, II es correcto según el teorema fundamental."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una región factible convexa, la función objetivo f(x, y) = 2x + 2y alcanza su valor máximo igual a 10 tanto en el vértice (5, 0) como en el vértice contiguo (0, 5). Entonces para el punto (2, 3) del segmento que los une se cumple que:",
+      "opts": [
+        "supera necesariamente el valor 10",
+        "también alcanza el máximo 10",
+        "resulta ser menor que 10",
+        "queda fuera de la región",
+        "el modelo es no factible"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando dos vértices contiguos empatan en el óptimo, todo el segmento entre ellos produce el mismo valor óptimo. Verificando: f(2, 3) = 2(2) + 2(3) = 10, exactamente el mismo máximo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función objetivo f(x, y) = 3x + y, la línea de nivel correspondiente a un valor constante igual a 12 agrupa todos los puntos que cumplen:",
+      "opts": [
+        "3x + y ≤ 12",
+        "3x + y > 12",
+        "x + 3y = 12",
+        "3x - y = 12",
+        "3x + y = 12"
+      ],
+      "correct": 4,
+      "explicacion": "Una línea de nivel se forma igualando la función objetivo a una constante c: f(x, y) = c. Aquí da la ecuación 3x + y = 12. Las desigualdades representan semiplanos y las otras ecuaciones cambian la función."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la función f(x, y) = 2x + 3y se dibujan las líneas de nivel 2x + 3y = 6, 2x + 3y = 12 y 2x + 3y = 18. Geométricamente, estas tres rectas son:",
+      "opts": [
+        "perpendiculares entre sí",
+        "secantes en el origen",
+        "paralelas entre sí",
+        "coincidentes en una sola línea",
+        "curvas sin dirección fija"
+      ],
+      "correct": 2,
+      "explicacion": "Al variar únicamente la constante c sin alterar los coeficientes 2 y 3 de las variables, la inclinación se conserva intacta. Por ello todas las líneas de nivel resultan rectas paralelas entre sí."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al usar líneas de nivel para maximizar f(x, y) = x + y sobre una región acotada en el primer cuadrante, se desplaza la recta x + y = c hacia valores mayores de c hasta el último contacto. Ese contacto identifica:",
+      "opts": [
+        "el vértice donde se alcanza el máximo",
+        "el punto interior más cercano al origen",
+        "una restricción redundante del modelo",
+        "el eje donde ambas variables son nulas",
+        "el valor mínimo de la región factible"
+      ],
+      "correct": 0,
+      "explicacion": "Al desplazar la familia de rectas paralelas en la dirección en que crece c, el último punto de la región factible que toca la recta antes de salir de ella señala el vértice donde la función objetivo es máxima."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe los siguientes enunciados sobre los escenarios que admite un modelo de programación lineal:\nI. Puede tener solución óptima única o múltiple.\nII. Puede carecer de solución si las restricciones son incompatibles.\nIII. Siempre posee un único par óptimo finito.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Un modelo lineal admite cuatro casos: óptima única, óptima múltiple, no acotada y no factible. Por tanto I y II son correctos, mientras que III es falso porque no siempre existe una única solución finita."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una región factible triangular, la función f(x, y) = 4x + y produce los valores 0, 16 y 3 en sus tres vértices (0, 0), (4, 0) y (0, 3). Al pedir el máximo, el problema presenta:",
+      "opts": [
+        "solución no factible",
+        "solución óptima única",
+        "solución óptima múltiple",
+        "solución no acotada",
+        "infinitas soluciones en origen"
+      ],
+      "correct": 1,
+      "explicacion": "Solo un vértice, (4, 0), alcanza el valor extremo máximo igual a 16. Cuando una única esquina logra el óptimo, la solución se clasifica como óptima única."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para maximizar f(x, y) = 2x + 4y se tiene la restricción del borde x + 2y ≤ 10. Como la recta de la función objetivo es paralela a dicha restricción y ambos vértices del borde maximizan f, se concluye que hay:",
+      "opts": [
+        "solución no factible",
+        "solución óptima única",
+        "solución no acotada",
+        "solución óptima múltiple",
+        "ninguna solución en frontera"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando la recta de la función objetivo es paralela a una restricción del borde donde se alcanza el óptimo, los dos vértices extremos y todo el segmento que los une son óptimos, dando infinitas soluciones (óptima múltiple)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un modelo lineal con región factible abierta permite aumentar x e y indefinidamente, logrando que f(x, y) = 3x + 2y crezca sin límite. Este escenario corresponde a una solución:",
+      "opts": [
+        "óptima única",
+        "nula en el origen",
+        "no factible",
+        "óptima múltiple",
+        "no acotada"
+      ],
+      "correct": 4,
+      "explicacion": "En una región abierta donde la función objetivo puede crecer o decrecer sin detenerse en un tope real, no existe óptimo finito y el problema presenta una solución no acotada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema exige simultáneamente x + y ≤ 3 y x + y ≥ 8 con x ≥ 0 y y ≥ 0. Al intentar optimizar una función objetivo bajo estas condiciones, se obtiene un caso de solución:",
+      "opts": [
+        "óptima única",
+        "no factible",
+        "óptima múltiple",
+        "no acotada",
+        "en el primer vértice"
+      ],
+      "correct": 1,
+      "explicacion": "Ningún par (x, y) puede sumar al mismo tiempo 3 o menos y 8 o más. Al ser incompatibles las restricciones, la región factible está vacía y el modelo es no factible."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una región factible está determinada por x ≥ 0, y ≥ 0, x ≤ 4 y y ≤ 3. Si la función objetivo es f(x, y) = 2x + 5y, el valor máximo que alcanza f en dicha región es:",
+      "opts": [
+        "15",
+        "18",
+        "20",
+        "23",
+        "25"
+      ],
+      "correct": 3,
+      "explicacion": "1. Determinamos los vértices cruzando fronteras: (0, 0), (4, 0), (0, 3) y (4, 3). Todos cumplen las cuatro restricciones.\n2. Evaluamos f(x, y) = 2x + 5y en cada vértice:\n- f(0, 0) = 0\n- f(4, 0) = 2(4) + 5(0) = 8\n- f(0, 3) = 2(0) + 5(3) = 15\n- f(4, 3) = 2(4) + 5(3) = 8 + 15 = 23.\n3. Por el teorema fundamental, el máximo es 23 (en el vértice (4, 3)). Los distractores surgen de evaluar otro vértice o sumar mal 8 + 15."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere el sistema de inecuaciones formado por x + y ≤ 6, x ≥ 0 y y ≥ 0.",
+      "proposiciones": [
+        {
+          "texto": "La recta frontera x + y = 6 se grafica con línea continua.",
+          "correct": true
+        },
+        {
+          "texto": "El punto (4, 3) pertenece a la región factible del sistema.",
+          "correct": false
+        },
+        {
+          "texto": "El vértice (6, 0) cumple todas las restricciones del sistema.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como x + y ≤ 6 incluye igualdad, su frontera se traza con línea continua (verdadero).\n2. Evaluando (4, 3) en x + y ≤ 6 resulta 4 + 3 = 7, que no es ≤ 6 (falso).\n3. Evaluando (6, 0): 6 + 0 = 6 ≤ 6, 6 ≥ 0 y 0 ≥ 0; cumple las tres restricciones (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al resolver un sistema lineal con x + y ≤ 5 y x - y > 1, la primera frontera se traza con línea ___1___ y la segunda con línea ___2___; la región solución es la ___3___ de sus semiplanos.",
+      "opts": [
+        [
+          "continua",
+          "punteada",
+          "intersección"
+        ],
+        [
+          "punteada",
+          "continua",
+          "intersección"
+        ],
+        [
+          "continua",
+          "punteada",
+          "unión"
+        ],
+        [
+          "punteada",
+          "continua",
+          "unión"
+        ],
+        [
+          "continua",
+          "continua",
+          "intersección"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. La desigualdad x + y ≤ 5 admite igualdad, por lo que lleva línea continua.\n2. La desigualdad estricta x - y > 1 excluye la frontera, por lo que lleva línea punteada.\n3. La solución simultánea de todo sistema es la intersección de los semiplanos individuales."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre una región y una función objetivo con el tipo de solución que produce:",
+      "columnaA": [
+        "1. Región vacía por restricciones incompatibles",
+        "2. Un solo vértice alcanza el extremo",
+        "3. Región abierta donde f crece sin límite"
+      ],
+      "columnaB": [
+        "a) Óptima única",
+        "b) No acotada",
+        "c) No factible"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Si las restricciones no comparten zona en común, no existe solución válida (1c: no factible).\n2. Cuando únicamente un vértice logra el máximo o mínimo, la solución es óptima única (2a).\n3. Si la región es abierta y f puede crecer indefinidamente, la solución es no acotada (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea la región factible definida por x + y ≤ 5, x ≥ 1 y y ≥ 1. El valor mínimo de la función objetivo f(x, y) = 3x + 2y sobre dicha región es:",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "13",
+        "14"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallamos los vértices del triángulo factible: (1, 1) del cruce de x = 1 y y = 1; (4, 1) de x + y = 5 y y = 1; (1, 4) de x + y = 5 y x = 1.\n2. Evaluamos f(x, y) = 3x + 2y:\n- f(1, 1) = 3(1) + 2(1) = 5\n- f(4, 1) = 3(4) + 2(1) = 14\n- f(1, 4) = 3(1) + 2(4) = 11.\n3. El valor mínimo es 5. Los valores 13 y 14 provienen de errores o de tomar el máximo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero fabrica x mesas y y sillas. Cuenta con 12 tablones (2 por mesa, 1 por silla) y 10 horas de trabajo (1 por mesa, 1 por silla), con x ≥ 0 y y ≥ 0. Si gana 40 soles por mesa y 30 soles por silla, la ganancia máxima en soles es:",
+      "opts": [
+        "240",
+        "300",
+        "320",
+        "360",
+        "400"
+      ],
+      "correct": 2,
+      "explicacion": "1. Restricciones: 2x + y ≤ 12, x + y ≤ 10, x ≥ 0, y ≥ 0. Función objetivo: f(x, y) = 40x + 30y.\n2. Hallamos los vértices:\n- (0, 0) da f = 0\n- (6, 0) cumple 6 + 0 ≤ 10 y da f = 40(6) = 240\n- (0, 10) cumple 0 + 10 ≤ 12 y da f = 30(10) = 300\n- Cruce de 2x + y = 12 y x + y = 10: restando da x = 2, luego y = 8. Verificamos: 2(2)+8=12 y 2+8=10. Evaluando: f(2, 8) = 40(2) + 30(8) = 80 + 240 = 320.\n3. La ganancia máxima es 320."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una pastelería vende x tortas y y pasteles con función de ingreso f(x, y) = 50x + 25y sujeta a x + y ≤ 8, x ≥ 0 y y ≥ 0.",
+      "proposiciones": [
+        {
+          "texto": "Las rectas f(x, y) = 100 y f(x, y) = 200 son paralelas entre sí.",
+          "correct": true
+        },
+        {
+          "texto": "El par (-1, 9) es válido porque cumple la suma x + y ≤ 8.",
+          "correct": false
+        },
+        {
+          "texto": "El ingreso máximo ocurre en el vértice (8, 0).",
+          "correct": true
+        },
+        {
+          "texto": "El ingreso máximo en la región es 400 soles.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al variar solo la constante c, las líneas de nivel 50x + 25y = c mantienen igual inclinación y son paralelas (verdadero).\n2. (-1, 9) incumple la restricción de no negatividad x ≥ 0 (falso).\n3. Vértices: (0, 0) da 0; (0, 8) da 200; (8, 0) da 50(8) = 400. El máximo es 400 en (8, 0) (ambas verdaderas)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén guarda x cajas grandes y y cajas pequeñas cumpliendo x + y ≤ 6, x ≤ 4, x ≥ 0 y y ≥ 0, con utilidad f(x, y) = 20x + 10y. Analice:\nI. El punto (5, 1) es un vértice de la región factible.\nII. La utilidad máxima se alcanza en (4, 2).\nIII. El valor máximo de la utilidad es 100 soles.\nIV. La solución es óptima única.\nSon correctos:",
+      "opts": [
+        "Solo I y II",
+        "II y III",
+        "I, II y IV",
+        "I, III y IV",
+        "II, III y IV"
+      ],
+      "correct": 4,
+      "explicacion": "1. (5, 1) incumple x ≤ 4, por lo que no es vértice (I falso).\n2. Los vértices válidos son (0, 0), (4, 0), (4, 2) y (0, 6).\n3. Evaluando f(x, y) = 20x + 10y: f(0,0)=0, f(4,0)=80, f(4,2)=80+20=100, f(0,6)=60.\n4. El máximo único es 100 en (4, 2), por lo que II, III y IV son correctos."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una fábrica maximiza f(x, y) = 10x + 20y en una región ___1___ donde los vértices (6, 0) y (0, 3) empatan con valor ___2___; por ello todo el ___3___ entre ambos contiene soluciones óptimas.",
+      "opts": [
+        [
+          "acotada",
+          "60",
+          "segmento"
+        ],
+        [
+          "no acotada",
+          "60",
+          "segmento"
+        ],
+        [
+          "acotada",
+          "30",
+          "segmento"
+        ],
+        [
+          "acotada",
+          "60",
+          "interior"
+        ],
+        [
+          "no acotada",
+          "30",
+          "interior"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Como el teorema garantiza máximo y mínimo en vértices, la región es acotada.\n2. Evaluando: f(6, 0) = 10(6) + 0 = 60 y f(0, 3) = 0 + 20(3) = 60.\n3. Cuando dos vértices contiguos empatan en el óptimo, todo el segmento que los une es óptimo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación de producción de dos bienes (x ≥ 0, y ≥ 0) con su interpretación matemática:",
+      "columnaA": [
+        "1. Se exige producir x + y ≤ 5 y x + y ≥ 9",
+        "2. Beneficio f = 2x + 2y con tope x + y ≤ 10",
+        "3. Costo f = 3x + 5y con mínimo en x + y ≥ 4"
+      ],
+      "columnaB": [
+        "a) Óptimo múltiple sobre x + y = 10",
+        "b) Mínimo en vértice (4, 0) de región abierta",
+        "c) Región factible vacía (no factible)"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. x + y no puede ser simultáneamente ≤ 5 y ≥ 9 (1c: no factible).\n2. f = 2x + 2y es paralela a x + y = 10; (10, 0) y (0, 10) empatan en 20 (2a: óptimo múltiple).\n3. En la región abierta x + y ≥ 4, f(4, 0) = 12 < f(0, 4) = 20, mínimo en vértice (4, 0) (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al plantear un modelo se obtiene la restricción -x + 2y ≤ 4, junto con x + y ≤ 5, x ≥ 0 y y ≥ 0. Si se desea maximizar f(x, y) = x + 3y, el valor máximo que alcanza f es:",
+      "opts": [
+        "6",
+        "11",
+        "10",
+        "9",
+        "15"
+      ],
+      "correct": 1,
+      "explicacion": "1. Cruzamos -x + 2y = 4 y x + y = 5: sumando ambas ecuaciones resulta 3y = 9, entonces y = 3 y x = 2.\n2. Verificamos los vértices válidos en el primer cuadrante:\n- (0, 0) da f = 0\n- (5, 0) cumple -5 + 0 ≤ 4 y da f = 5\n- (0, 2) cumple 0 + 2 ≤ 5 y da f = 3(2) = 6\n- (2, 3) cumple ambas igualdades y da f = 2 + 3(3) = 11.\n3. El máximo es 11. El valor 9 o 10 proviene de errores al despejar o evaluar."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante resuelve x + y ≤ 6, x ≤ 4, y ≤ 4, x ≥ 0 y y ≥ 0 para maximizar f(x, y) = 3x + y.",
+      "proposiciones": [
+        {
+          "texto": "El cruce de x = 4 con y = 4 es un vértice de la región factible.",
+          "correct": false
+        },
+        {
+          "texto": "El cruce de x = 4 con x + y = 6 es el vértice (4, 2).",
+          "correct": true
+        },
+        {
+          "texto": "El máximo de f se obtiene en (4, 2) con valor 14.",
+          "correct": true
+        },
+        {
+          "texto": "El punto interior (2, 2) puede superar el valor de los vértices.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. El punto (4, 4) da 4 + 4 = 8, incumpliendo x + y ≤ 6 (falso).\n2. Si x = 4 en x + y = 6, entonces y = 2, obteniendo (4, 2) que cumple todas las restricciones (verdadero).\n3. Vértices: (0,0)->0, (4,0)->12, (4,2)->14, (2,4)->10, (0,4)->4. Máximo es 14 en (4, 2) (verdadero).\n4. El teorema fundamental prohíbe que un punto interior supere a los vértices (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante transforma -2x - y ≥ -6 multiplicando por -1 y obtiene 2x + y ≤ 6; además agrega x ≥ 0 y y ≥ 0. Evalúe:\nI. El cambio de sentido de ≥ a ≤ fue correcto.\nII. El punto (0, 0) satisface la inecuación transformada.\nIII. La región resultante es no acotada.\nIV. La frontera 2x + y = 6 lleva línea continua.\nSon correctos:",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "I, II y IV",
+        "II, III y IV",
+        "I, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Al multiplicar por -1, todos los signos cambian y ≥ se invierte a ≤ (I correcto).\n2. Evaluando (0, 0): 2(0) + 0 = 0 ≤ 6, verdadero (II correcto).\n3. Con x ≥ 0, y ≥ 0 y 2x + y ≤ 6 se forma el triángulo cerrado de vértices (0,0), (3,0) y (0,6), que es acotado (III falso).\n4. El signo ≤ usa línea continua (IV correcto)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para maximizar f(x, y) = x + y sobre el triángulo de vértices (0, 0), (5, 0) y (2, 4), las líneas de nivel x + y = c son rectas ___1___ que alcanzan su mayor valor c = ___2___ en el vértice ___3___.",
+      "opts": [
+        [
+          "paralelas",
+          "6",
+          "(5, 0)"
+        ],
+        [
+          "paralelas",
+          "5",
+          "(5, 0)"
+        ],
+        [
+          "secantes",
+          "6",
+          "(2, 4)"
+        ],
+        [
+          "paralelas",
+          "6",
+          "(2, 4)"
+        ],
+        [
+          "secantes",
+          "5",
+          "(5, 0)"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Al variar c en x + y = c, se obtiene una familia de rectas paralelas.\n2. Evaluamos c en cada vértice: (0, 0) da 0; (5, 0) da 5; (2, 4) da 2 + 4 = 6.\n3. El mayor valor es 6 y se ubica en (2, 4)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Dado el sistema x + y ≤ 8, x ≥ 0, y ≥ 0 y x ≤ 5, relacione cada punto con su condición geométrica:",
+      "columnaA": [
+        "1. Punto (2, 3)",
+        "2. Punto (5, 3)",
+        "3. Punto (8, 0)"
+      ],
+      "columnaB": [
+        "a) Cruce descartado por incumplir x ≤ 5",
+        "b) Vértice válido de la región factible",
+        "c) Punto interior de la región factible"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. (2, 3) cumple 2 + 3 = 5 < 8, 2 < 5, x > 0 e y > 0: es punto interior (1c).\n2. (5, 3) cumple 5 + 3 = 8, x = 5, x ≥ 0 e y ≥ 0: es vértice válido (2b).\n3. (8, 0) incumple x ≤ 5, así que queda descartado (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la región factible formada por x + y ≤ 7, x ≥ 1, y ≥ 2, se evalúa la función objetivo f(x, y) = 4x + y. La diferencia entre el valor máximo y el valor mínimo de f en dicha región es:",
+      "opts": [
+        "16",
+        "14",
+        "12",
+        "18",
+        "20"
+      ],
+      "correct": 0,
+      "explicacion": "1. Vértices del triángulo factible: (1, 2) del cruce x=1 y y=2; (5, 2) de x+y=7 y y=2; (1, 6) de x+y=7 y x=1.\n2. Evaluamos f(x, y) = 4x + y:\n- f(1, 2) = 4(1) + 2 = 6 (mínimo)\n- f(5, 2) = 4(5) + 2 = 22 (máximo)\n- f(1, 6) = 4(1) + 6 = 10.\n3. La diferencia es 22 - 6 = 16."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza minimizar y maximizar f(x, y) = 2x + y sobre la región x + y ≥ 5, x ≥ 0 y y ≥ 0. Evalúe:\nI. La región factible es no acotada.\nII. El valor mínimo existe y es 5 en (0, 5).\nIII. El valor máximo finito es 10 en (5, 0).\nIV. No existe máximo finito en la región.\nSon correctos:",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "I, II y IV",
+        "II, III y IV",
+        "I, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Al no haber frontera superior, la región es no acotada (I correcto).\n2. Evaluando vértices: f(0, 5) = 5 y f(5, 0) = 10; el mínimo existe y es 5 en (0, 5) (II correcto).\n3. Como la región es abierta, 2x + y crece sin límite, por lo que no existe máximo finito (III falso y IV correcto)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dada la región factible x + y ≤ 6, x ≥ 0, y ≥ 0 y la función objetivo f(x, y) = 5x + 5y:",
+      "proposiciones": [
+        {
+          "texto": "Los vértices (6, 0) y (0, 6) producen el mismo valor máximo.",
+          "correct": true
+        },
+        {
+          "texto": "El punto (2, 4) sobre el segmento también alcanza el máximo de 30.",
+          "correct": true
+        },
+        {
+          "texto": "El problema presenta una solución óptima única.",
+          "correct": false
+        },
+        {
+          "texto": "La recta f(x, y) = 30 es paralela a la frontera x + y = 6.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. f(6, 0) = 30 y f(0, 6) = 30 (verdadero).\n2. (2, 4) cumple 2 + 4 = 6 y f(2, 4) = 5(2) + 5(4) = 30 (verdadero).\n3. Al empatar dos vértices contiguos, hay infinitas soluciones óptimas en el segmento, no una única (falso).\n4. 5x + 5y = 30 equivale a x + y = 6, por lo que comparten inclinación (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si a las restricciones x ≥ 0, y ≥ 0 y x + y ≤ 4 se añade la desigualdad x + y ≥ 7, las restricciones resultan ___1___, la región factible queda ___2___ y el modelo presenta solución ___3___.",
+      "opts": [
+        [
+          "compatibles",
+          "vacía",
+          "no factible"
+        ],
+        [
+          "incompatibles",
+          "vacía",
+          "no factible"
+        ],
+        [
+          "incompatibles",
+          "acotada",
+          "no acotada"
+        ],
+        [
+          "incompatibles",
+          "vacía",
+          "no acotada"
+        ],
+        [
+          "compatibles",
+          "acotada",
+          "no factible"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Ningún par (x, y) cumple al mismo tiempo x + y ≤ 4 y x + y ≥ 7: son incompatibles.\n2. Al no haber puntos en común, la región factible queda vacía.\n3. Un modelo con región vacía tiene solución no factible."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre la región factible acotada por x + y ≤ 6, x ≥ 1, y ≥ 0 y y ≤ 3, se considera la función objetivo f(x, y) = 2x + 3y. La suma de los valores máximo y mínimo que alcanza f en dicha región es:",
+      "opts": [
+        "15",
+        "16",
+        "19",
+        "18",
+        "17"
+      ],
+      "correct": 4,
+      "explicacion": "1. Identificamos los vértices válidos cruzando las fronteras:\n- (1, 0) de x = 1 y y = 0\n- (6, 0) de x + y = 6 y y = 0\n- (3, 3) de x + y = 6 y y = 3\n- (1, 3) de x = 1 y y = 3.\n2. Verificamos que todos cumplan las cuatro restricciones.\n3. Evaluamos f(x, y) = 2x + 3y:\n- f(1, 0) = 2(1) + 0 = 2 (mínimo)\n- f(6, 0) = 2(6) + 0 = 12\n- f(3, 3) = 2(3) + 3(3) = 6 + 9 = 15 (máximo)\n- f(1, 3) = 2(1) + 3(3) = 11.\n4. La suma del máximo y mínimo es 15 + 2 = 17."
+    }
+  ]
+}

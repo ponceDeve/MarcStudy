@@ -5,10 +5,11 @@ export const URL_CHATGPT = "https://chatgpt.com/";
 export const ESPERA_ABRIR_MS = 1500;
 
 export function construirPromptConsulta({ curso, tema, pregunta }) {
-  return `CURSO: ${curso}
-TEMA: ${tema}
+  return `Tengo una duda del curso de ${curso}, tema «${tema}».
 
-${pregunta}`;
+${pregunta}
+
+Explícamelo de forma sencilla y con un ejemplo.`;
 }
 
 // true si el texto quedó en el portapapeles.

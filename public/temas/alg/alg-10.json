@@ -1,0 +1,1206 @@
+{
+  "curso": "Álgebra",
+  "tema": "Sistemas de ecuaciones lineales, Método de Cramer y Método de Gauss",
+  "glosario": {
+    "sistema lineal": "Conjunto de ecuaciones de primer grado simultáneas.",
+    "solución": "Valores numéricos que verifican todas las ecuaciones.",
+    "conjunto solución": "Reunión de pares, ternas o cuaternas válidas.",
+    "sistemas equivalentes": "Sistemas distintos con igual conjunto solución.",
+    "compatible determinado": "Sistema lineal con una única solución.",
+    "compatible indeterminado": "Sistema lineal con infinitas soluciones.",
+    "incompatible": "Sistema lineal sin ninguna solución válida.",
+    "ecuación dependiente": "Ecuación eliminable sin alterar las soluciones.",
+    "determinante del sistema": "Determinante formado solo con coeficientes de incógnitas.",
+    "sistema homogéneo": "Sistema cuyos términos independientes valen cero.",
+    "solución trivial": "Solución donde todas las incógnitas valen cero.",
+    "solución no trivial": "Solución con alguna incógnita diferente de cero.",
+    "matriz aumentada": "Matriz que une coeficientes y términos independientes.",
+    "forma escalonada": "Matriz con ceros debajo de cada pivote.",
+    "sustitución inversa": "Despeje progresivo desde la última ecuación."
+  },
+  "theory": [
+    {
+      "titulo": "Definición general",
+      "puntos": [
+        {
+          "texto": "Un «sistema lineal» agrupa ecuaciones de primer grado.",
+          "explicacion": "Reúne varias ecuaciones que comparten un grupo de incógnitas y deben cumplirse al mismo tiempo. Cada ecuación individual corresponde al estudio de las ecuaciones de primer grado, que aquí se analizan de forma conjunta."
+        },
+        {
+          "texto": "La «solución» verifica todas las ecuaciones simultáneamente.",
+          "explicacion": "Se compone de valores numéricos concretos asignados a cada incógnita. No basta con satisfacer una sola ecuación; los mismos valores deben validar cada igualdad del sistema."
+        },
+        {
+          "texto": "El «conjunto solución» reúne las tuplas numéricas válidas.",
+          "explicacion": "Según la cantidad de incógnitas del sistema, los elementos de este conjunto se presentan como pares, ternas o cuaternas ordenadas. Si no existe ningún grupo de valores que cumpla las ecuaciones, el conjunto queda vacío."
+        },
+        {
+          "texto": "Los «sistemas equivalentes» comparten igual conjunto solución.",
+          "explicacion": "Aunque tengan expresiones algebraicas diferentes, arrojan exactamente los mismos valores válidos para las incógnitas. Esta propiedad permite transformar un sistema complejo en otro más sencillo sin alterar su resultado final."
+        }
+      ]
+    },
+    {
+      "titulo": "Clasificación de sistemas",
+      "puntos": [
+        {
+          "texto": "Un sistema «compatible determinado» posee única solución.",
+          "explicacion": "Ocurre cuando existe exactamente un valor para cada incógnita que cumple todas las ecuaciones. En el plano cartesiano con dos variables, sus ecuaciones representan dos rectas secantes que se cortan en un único punto."
+        },
+        {
+          "texto": "Un sistema «compatible indeterminado» tiene infinitas soluciones.",
+          "explicacion": "Existen múltiples combinaciones de valores que satisfacen todas las igualdades a la vez. Gráficamente, para dos variables, las ecuaciones corresponden a dos rectas coincidentes que comparten todos sus puntos."
+        },
+        {
+          "texto": "Un sistema «incompatible» carece de toda solución.",
+          "explicacion": "Su conjunto solución es vacío porque ningún grupo de valores cumple simultáneamente las ecuaciones. En dos variables, las ecuaciones representan rectas paralelas que nunca se intersecan."
+        }
+      ]
+    },
+    {
+      "titulo": "Análisis de coeficientes",
+      "puntos": [
+        {
+          "texto": "Un sistema lineal tiene forma $a_1x + b_1y = c_1$.",
+          "explicacion": "Al trabajar con dos variables se acompaña de una segunda ecuación $a_2x + b_2y = c_2$. Las letras $a_1, b_1, a_2, b_2$ representan los coeficientes de las incógnitas y $c_1, c_2$ son los términos independientes."
+        },
+        {
+          "texto": "Las proporciones exigen denominadores $a_2$, $b_2$ y $c_2$ no nulos.",
+          "explicacion": "Esta condición es necesaria antes de comparar los cocientes entre coeficientes correspondientes. Evita divisiones entre cero al clasificar el sistema con las razones de proporcionalidad."
+        },
+        {
+          "texto": "Es determinado cuando $a_1 \\div a_2$ difiere de $b_1 \\div b_2$.",
+          "explicacion": "La falta de proporcionalidad entre los coeficientes de las variables garantiza que las dos ecuaciones no sean paralelas ni coincidentes. Por ello, ambas rectas se cruzan en un solo punto."
+        },
+        {
+          "texto": "Es indeterminado cuando $a_1 \\div a_2 = b_1 \\div b_2 = c_1 \\div c_2$.",
+          "explicacion": "Cuando los coeficientes de las incógnitas y los términos independientes mantienen la misma proporción, ambas ecuaciones expresan la misma relación. En consecuencia, una ecuación resulta redundante respecto a la otra."
+        },
+        {
+          "texto": "Es incompatible cuando $a_1 \\div a_2 = b_1 \\div b_2$ difiere de $c_1 \\div c_2$.",
+          "explicacion": "Los coeficientes de las variables son proporcionales, pero los términos independientes rompen esa proporción. Esto produce una contradicción algebraica que impide hallar valores simultáneos para las incógnitas."
+        },
+        {
+          "texto": "Toda «ecuación dependiente» se elimina sin alterar soluciones.",
+          "explicacion": "En sistemas equivalentes, una ecuación que depende linealmente de otras no aporta información nueva. Retirarla simplifica el análisis manteniendo intacto el conjunto solución original."
+        }
+      ]
+    },
+    {
+      "titulo": "Método de Cramer",
+      "puntos": [
+        {
+          "texto": "La «regla de Cramer» calcula $x = \\Delta_x \\div \\Delta_s$.",
+          "explicacion": "Expresa el valor de cada incógnita como un cociente directo entre determinantes. Funciona porque cada determinante relaciona la matriz de coeficientes original con el vector de términos independientes."
+        },
+        {
+          "texto": "Con tres variables cumple $y = \\Delta_y \\div \\Delta_s$ y $z = \\Delta_z \\div \\Delta_s$.",
+          "explicacion": "El denominador es siempre el determinante del sistema, mientras que el numerador cambia según la incógnita buscada. Así se obtiene cada variable de forma independiente usando la misma estructura de cociente."
+        },
+        {
+          "texto": "Exige igual cantidad de ecuaciones y de incógnitas.",
+          "explicacion": "Esta condición asegura que la matriz de coeficientes sea cuadrada y pueda calcularse su determinante. Sin una matriz cuadrada no es posible aplicar la fórmula de Cramer."
+        },
+        {
+          "texto": "Requiere un determinante del sistema $\\Delta_s$ diferente de cero.",
+          "explicacion": "Al ir en el denominador de cada cociente, $\\Delta_s$ no puede anularse. Además, que sea distinto de cero garantiza la existencia de una solución única."
+        },
+        {
+          "texto": "El «determinante del sistema» usa solo coeficientes de incógnitas.",
+          "explicacion": "Se construye ordenando en filas y columnas únicamente los números que multiplican a las variables. Los términos independientes no forman parte de este determinante base."
+        },
+        {
+          "texto": "Cada determinante de incógnita reemplaza su columna correspondiente.",
+          "explicacion": "Para formar el numerador de una variable específica, se sustituye la columna de sus coeficientes por la columna de términos independientes. Las demás columnas de coeficientes permanecen en su posición original."
+        }
+      ]
+    },
+    {
+      "titulo": "Determinantes",
+      "puntos": [
+        {
+          "texto": "En orden 2×2 se restan «diagonales» principal y secundaria.",
+          "explicacion": "Se calcula multiplicando los elementos de la diagonal principal y restando el producto de los elementos de la diagonal secundaria. Es la regla básica necesaria para aplicar Cramer en sistemas de dos incógnitas."
+        },
+        {
+          "texto": "En orden 3×3 se repiten las dos columnas iniciales.",
+          "explicacion": "Ampliar la matriz de coeficientes con sus dos primeras columnas permite identificar las diagonales descendentes y ascendentes. Operar y combinar sus productos entrega el valor exacto del determinante para sistemas de tres variables."
+        },
+        {
+          "texto": "Filas o columnas iguales o nulas anulan el determinante.",
+          "explicacion": "Cuando una matriz presenta una fila o columna completa de ceros, o dos líneas idénticas, su determinante es exactamente cero. Reconocer este patrón permite descartar la existencia de solución única de inmediato."
+        }
+      ]
+    },
+    {
+      "titulo": "Casos límite",
+      "puntos": [
+        {
+          "texto": "Cuando $\\Delta_s = 0$, no hay solución única por Cramer.",
+          "explicacion": "La división entre cero impide aplicar las fórmulas de la regla de Cramer. En este punto el sistema deja de ser compatible determinado y pasa a requerir el análisis de los numeradores."
+        },
+        {
+          "texto": "Con algún determinante de incógnita no nulo, es «incompatible».",
+          "explicacion": "Si el denominador $\\Delta_s$ se anula pero al menos un numerador como $\\Delta_x$, $\\Delta_y$ o $\\Delta_z$ es diferente de cero, no existe solución. Esto refleja la imposibilidad de satisfacer las ecuaciones simultáneamente."
+        },
+        {
+          "texto": "Si todos los determinantes valen cero, suele ser indeterminado.",
+          "explicacion": "Cuando tanto $\\Delta_s$ como cada determinante de incógnita resultan iguales a cero, el sistema es por lo general compatible indeterminado. Presenta infinitas soluciones porque las ecuaciones suelen ser dependientes entre sí."
+        }
+      ]
+    },
+    {
+      "titulo": "Sistemas homogéneos",
+      "puntos": [
+        {
+          "texto": "Un «sistema homogéneo» tiene términos independientes iguales a cero.",
+          "explicacion": "Todas las ecuaciones están igualadas a cero en su segundo miembro. Esta estructura particular determina un comportamiento especial respecto a la existencia de soluciones."
+        },
+        {
+          "texto": "Todo sistema homogéneo resulta siempre «compatible».",
+          "explicacion": "Nunca puede ser incompatible porque reemplazar todas las incógnitas por cero satisface automáticamente cada ecuación. Por lo tanto, siempre cuenta con al menos una solución."
+        },
+        {
+          "texto": "La «solución trivial» ocurre cuando todas las incógnitas valen cero.",
+          "explicacion": "Corresponde al conjunto donde cada variable toma el valor nulo de manera simultánea. Todo sistema homogéneo admite esta solución, ya sea como única o dentro de infinitas posibilidades."
+        },
+        {
+          "texto": "La solución trivial es única con determinante no nulo.",
+          "explicacion": "Si el determinante de la matriz de coeficientes es diferente de cero, el sistema es compatible determinado. En consecuencia, no existen otros valores aparte del cero para sus incógnitas."
+        },
+        {
+          "texto": "Las «soluciones no triviales» contienen alguna incógnita no nula.",
+          "explicacion": "Son soluciones donde al menos una variable asume un valor diferente de cero. Implican necesariamente que el sistema sea compatible indeterminado y posea infinitas soluciones."
+        },
+        {
+          "texto": "Existen soluciones no triviales si el determinante vale cero.",
+          "explicacion": "La anulación del determinante de coeficientes es la condición que abre paso a soluciones distintas de la trivial. En representación matricial, esto también sucede cuando el rango de la matriz es menor que el número de incógnitas."
+        }
+      ]
+    },
+    {
+      "titulo": "Método de Gauss",
+      "puntos": [
+        {
+          "texto": "El «método de Gauss» lleva el sistema a forma escalonada.",
+          "explicacion": "Transforma el sistema original en otro equivalente cuyas ecuaciones se ordenan progresivamente con menos incógnitas. Es un enfoque general que resulta eficaz tanto en sistemas pequeños como en sistemas grandes con muchas variables."
+        },
+        {
+          "texto": "Usa una «matriz aumentada» con coeficientes y términos independientes.",
+          "explicacion": "En esta representación matricial se separan los coeficientes de las variables y los términos independientes. Permite operar de forma ordenada sobre toda la estructura del sistema sin reescribir las incógnitas."
+        },
+        {
+          "texto": "Las filas de solo ceros quedan en la parte inferior.",
+          "explicacion": "Esta regla de ordenamiento es propia de la forma escalonada por filas. Agrupa las ecuaciones nulas al final para aislar las relaciones independientes en la parte superior."
+        },
+        {
+          "texto": "Los elementos bajo cada entrada principal valen cero.",
+          "explicacion": "Al eliminar las entradas situadas debajo de cada pivote principal se construye una estructura triangular superior. Esto permite despejar las incógnitas de manera ordenada de abajo hacia arriba."
+        },
+        {
+          "texto": "Las filas nulas, iguales, proporcionales o combinadas se eliminan.",
+          "explicacion": "Cuando una fila es idéntica, proporcional o combinación lineal de otras, representa una ecuación dependiente. Suprimirla no altera el conjunto solución y reduce el sistema a sus ecuaciones esenciales."
+        },
+        {
+          "texto": "La forma triangular superior se resuelve con «sustitución inversa».",
+          "explicacion": "Una vez obtenida la última variable en la fila inferior, se reemplaza hacia arriba en las filas precedentes. Este despeje progresivo entrega el valor de cada incógnita."
+        },
+        {
+          "texto": "A diferencia de «Gauss-Jordan», no anula entradas superiores.",
+          "explicacion": "El método de Gauss se detiene al conseguir ceros debajo de cada pivote y luego aplica sustitución inversa. En cambio, Gauss-Jordan continúa reduciendo las entradas ubicadas por encima de cada pivote."
+        }
+      ]
+    },
+    {
+      "titulo": "Operaciones elementales",
+      "puntos": [
+        {
+          "texto": "Tres «operaciones elementales» preservan el conjunto solución original.",
+          "explicacion": "Son transformaciones válidas sobre las filas de la matriz aumentada. Garantizan que cada sistema intermedio siga siendo equivalente al sistema inicial."
+        },
+        {
+          "texto": "Se permite intercambiar dos filas entre sí.",
+          "explicacion": "Cambiar el orden en que aparecen dos ecuaciones no afecta los valores que las satisfacen. Suele hacerse para ubicar un pivote conveniente en la parte superior."
+        },
+        {
+          "texto": "Se permite multiplicar una fila por constante no nula.",
+          "explicacion": "Escalar toda una ecuación por un mismo número distinto de cero mantiene intacta la igualdad. Nunca se multiplica por cero porque eliminaría la información de la ecuación."
+        },
+        {
+          "texto": "Se permite sumar a una fila el múltiplo de otra.",
+          "explicacion": "Sustituir una fila por su suma con un múltiplo de otra ecuación permite crear ceros debajo de los pivotes. Es la operación clave para alcanzar la forma escalonada."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un comerciante plantea dos condiciones sobre las cantidades x e y de dos productos: $x + 2y = 10$ y $x^2 + y = 8$. Respecto a la agrupación de ambas ecuaciones como sistema lineal, la afirmación correcta es",
+      "opts": [
+        "Forma un sistema lineal válido",
+        "No es lineal por la variable y",
+        "No es lineal por el término $x^2$",
+        "Es lineal si se elimina el diez",
+        "Carece de relación con primer grado"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: ecuaciones $x + 2y = 10$ y $x^2 + y = 8$. 2. Relación: un sistema lineal agrupa únicamente ecuaciones de primer grado. 3. Análisis: la primera ecuación es de primer grado, pero la segunda incluye $x^2$ (segundo grado). 4. Por qué es válida: el término cuadrático impide que sea un sistema lineal. 5. Distractores: considerar que sí es lineal ignora el exponente dos; culpar a y o al diez es un error de identificación; decir que no tiene relación con primer grado ignora la primera ecuación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el sistema $2x + y = 7$ y $x - y = 2$, se prueba el par $(2; 3)$. Según la condición de solución de un sistema, este par",
+      "opts": [
+        "Es solución por cumplir la primera",
+        "Verifica ambas ecuaciones al mismo tiempo",
+        "No es solución por fallar ambas",
+        "Resulta válido cambiando el signo final",
+        "Falla únicamente en la segunda ecuación"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $2x + y = 7$, $x - y = 2$ y par $(2; 3)$. 2. Procedimiento: sustituir $x = 2$ e $y = 3$ en ambas ecuaciones. 3. Operaciones: en la primera da $2(2) + 3 = 7$ (sí cumple); en la segunda da $2 - 3 = -1$, distinto de $2$ (no cumple). 4. Validez: no es solución porque debe verificar todas las ecuaciones simultáneamente, fallando solo en la segunda. 5. Distractores: decir que es solución por cumplir una ignora la simultaneidad; afirmar que falla ambas o cumple ambas proviene de errores de sustitución o signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema con tres incógnitas x, y, z admite exactamente el valor $x = 1$, $y = 2$, $z = 3$ para satisfacer sus ecuaciones. La representación correcta de su conjunto solución corresponde a",
+      "opts": [
+        "Un par ordenado $(1; 2)$",
+        "Una terna ordenada $\\{(1; 2; 3)\\}$",
+        "Un conjunto vacío sin elementos",
+        "Tres números sueltos sin orden",
+        "Una cuaterna con valor nulo"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: tres incógnitas con valores $x = 1$, $y = 2$, $z = 3$. 2. Relación: el conjunto solución reúne las tuplas ordenadas según el número de incógnitas. 3. Análisis: al ser tres incógnitas, cada elemento es una terna ordenada. 4. Validez: $\\{(1; 2; 3)\\}$ expresa correctamente el conjunto solución. 5. Distractores: el par omite una incógnita; el conjunto vacío corresponde a sistemas sin solución; números sin orden ignoran qué variable toma cada valor; una cuaterna agrega una cuarta incógnita inexistente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen los sistemas A ($x + y = 5$, $x - y = 1$) y B ($2x + 2y = 10$, $x = 3$). Al analizar ambos conjuntos solución, evalúa los enunciados:\nI. El par $(3; 2)$ resuelve el sistema A.\nII. El sistema B exige el mismo par $(3; 2)$.\nIII. Ambos sistemas resultan equivalentes entre sí.\nIV. El sistema B tiene infinitas soluciones.\nSon correctos",
+      "opts": [
+        "Solo I y II",
+        "I, III y IV",
+        "Solo II y IV",
+        "I, II y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: sistema A y sistema B. 2. Operaciones: en A, sumando se obtiene $2x = 6$, así $x = 3$ e $y = 2$, verificando $3+2=5$ y $3-2=1$ (I correcta). En B, $x = 3$ reemplazado en $2(3) + 2y = 10$ da $2y = 4$, así $y = 2$ (II correcta). 3. Comparación: ambos comparten el mismo conjunto solución $\\{(3; 2)\\}$, por tanto son equivalentes (III correcta). 4. IV es falsa porque la solución es única. 5. Distractores: omitir III o incluir IV proviene de no comparar ambos conjuntos solución."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar dos condiciones lineales de presupuesto en el plano cartesiano, se obtienen dos rectas que se cortan exclusivamente en el punto $(4; 1)$. Esta situación describe un sistema",
+      "opts": [
+        "Compatible determinado con única solución",
+        "Incompatible sin punto de encuentro",
+        "Compatible indeterminado con infinitos puntos",
+        "Inconsistente de rectas paralelas",
+        "Dependiente de una sola recta"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: dos rectas secantes que se cortan en $(4; 1)$. 2. Relación: un sistema compatible determinado posee una única solución y sus rectas son secantes. 3. Interpretación: el único punto común equivale a un solo par $(x; y)$ válido. 4. Validez: corresponde a compatible determinado. 5. Distractores: indeterminado y dependiente requieren rectas coincidentes; incompatible e inconsistente requieren rectas paralelas sin intersección."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos técnicos escriben la misma relación de producción: $x + 2y = 6$ y $2x + 4y = 12$. En el plano cartesiano ambas rectas se superponen por completo, por lo que el sistema es",
+      "opts": [
+        "Compatible determinado con única solución",
+        "Inconsistente con conjunto vacío",
+        "Incompatible por repetir la relación",
+        "Compatible indeterminado con infinitas soluciones",
+        "Sin solución por ser coincidentes"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: dos ecuaciones coincidentes que representan la misma recta. 2. Relación: las rectas coincidentes corresponden a sistemas compatibles indeterminados. 3. Análisis: cada punto sobre la recta cumple simultáneamente ambas ecuaciones, generando infinitas soluciones. 4. Validez: compatible indeterminado con infinitas soluciones. 5. Distractores: determinado exige un único corte; incompatible, inconsistente y sin solución ocurren con rectas paralelas separadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al modelar dos tarifas lineales se obtiene $x + y = 8$ y $x + y = 12$. Considerando que ningún par numérico puede sumar simultáneamente ocho y doce, el sistema se clasifica como",
+      "opts": [
+        "Compatible determinado con dos cortes",
+        "Incompatible con conjunto solución vacío",
+        "Compatible indeterminado con infinitos valores",
+        "Equivalente por compartir coeficientes",
+        "Determinado al restar ambas constantes"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $x + y = 8$ y $x + y = 12$. 2. Relación: un sistema incompatible carece de solución y su conjunto solución es vacío. 3. Análisis: una misma suma $x + y$ no puede valer 8 y 12 a la vez (rectas paralelas). 4. Validez: incompatible con conjunto solución vacío. 5. Distractores: compatible o indeterminado omiten la contradicción; decir equivalente o determinado confunde la igualdad de coeficientes con existencia de solución."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema $3x - 2y = 5$ y $4x + y = 11$, escrito en la forma general $a_1x + b_1y = c_1$ y $a_2x + b_2y = c_2$, el valor de $b_1 + c_2$ resulta",
+      "opts": [
+        "11",
+        "13",
+        "16",
+        "7",
+        "9"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: primera ecuación $3x - 2y = 5$ y segunda $4x + y = 11$. 2. Identificación: $b_1 = -2$ (incluyendo su signo) y $c_2 = 11$. 3. Operaciones: $b_1 + c_2 = -2 + 11 = 9$. 4. Validez: 9 respeta el signo negativo de $b_1$. 5. Distractores: 13 ignora el signo de $b_1$ ($2+11$); 16 usa $c_1+c_2$; 7 suma $a_1+a_2$; 11 omite $b_1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta clasificar el sistema $2x + 3y = 6$ y $4x + 0y = 0$ dividiendo coeficientes término a término. Antes de formar esas razones, se debe advertir que",
+      "opts": [
+        "Los cocientes existen porque $a_2$ no es cero",
+        "Solo $a_2$ debe ser distinto de cero",
+        "No puede dividir entre $b_2$ ni $c_2$",
+        "Todas las constantes pueden ser nulas",
+        "Basta que $c_1$ sea distinto de cero"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $a_2 = 4$, $b_2 = 0$, $c_2 = 0$. 2. Condición: las proporciones de clasificación exigen que $a_2$, $b_2$ y $c_2$ sean diferentes de cero. 3. Análisis: dividir entre $b_2 = 0$ o $c_2 = 0$ genera divisiones indefinidas. 4. Validez: no puede dividir entre $b_2$ ni $c_2$. 5. Distractores: exigir solo $a_2$ o $c_1$ ignora los otros denominadores; permitir ceros viola la restricción básica de la razón."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que el sistema $kx + 4y = 8$ y $2x + 8y = 16$ sea compatible determinado, el parámetro $k$ debe cumplir necesariamente la condición",
+      "opts": [
+        "$k$ diferente de 1",
+        "$k = 1$",
+        "$k = 4$",
+        "$k$ diferente de 4",
+        "$k = 0$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $a_1=k, b_1=4, c_1=8$ y $a_2=2, b_2=8, c_2=16$. 2. Relación: compatible determinado exige $a_1 \\div a_2$ diferente de $b_1 \\div b_2$. 3. Operaciones: $k \\div 2$ diferente de $4 \\div 8 = 1/2$, entonces $k$ debe ser diferente de 1. 4. Validez: cualquier $k$ distinto de 1 garantiza rectas secantes. 5. Distractores: $k = 1$ lo vuelve indeterminado; 4 y diferente de 4 confunden $4$ con el cociente; 0 es un caso particular válido pero no la condición general."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El sistema $2x + my = 6$ y $6x + 9y = n$ resulta compatible indeterminado. Con base en las proporciones de sus coeficientes, el valor de $m + n$ es",
+      "opts": [
+        "15",
+        "18",
+        "21",
+        "24",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $a_1=2, b_1=m, c_1=6$ y $a_2=6, b_2=9, c_2=n$. 2. Relación: indeterminado exige $2 \\div 6 = m \\div 9 = 6 \\div n$. 3. Operaciones: la razón común es $1/3$. Así $m \\div 9 = 1/3$ da $m = 3$; y $6 \\div n = 1/3$ da $n = 18$. Sumando: $m + n = 3 + 18 = 21$. 4. Validez: verifica $2/6 = 3/9 = 6/18 = 1/3$. 5. Distractores: 18 omite sumar $m$; 15 y 12 provienen de usar mala razón; 24 confunde $n$ con $m$ o duplica un término."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene el sistema $3x + 6y = 12$ y $x + 2y = p$. Para que el sistema carezca de solución (incompatible), analiza los enunciados:\nI. La razón $a_1 \\div a_2$ es igual a 3.\nII. La razón $b_1 \\div b_2$ es igual a 3.\nIII. El valor $p$ debe ser igual a 4.\nIV. El valor $p$ debe ser diferente de 4.\nSon correctos",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "Solo IV",
+        "Solo III y IV",
+        "I, II y IV"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $3x + 6y = 12$ y $x + 2y = p$. 2. Operaciones: $a_1 \\div a_2 = 3/1 = 3$ (I correcta); $b_1 \\div b_2 = 6/2 = 3$ (II correcta). 3. Condición: incompatible exige $12 \\div p$ diferente de 3, es decir, $p$ diferente de 4 (IV correcta; III falsa porque lo hace indeterminado). 4. Validez: I, II y IV cumplen la definición de incompatibilidad. 5. Distractores: incluir III confunde indeterminado con incompatible; omitir I o II deja incompleto el análisis."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema contiene tres ecuaciones: $x + y = 4$, $2x - y = 2$ y $2x + 2y = 8$. Si se decide suprimir la tercera ecuación antes de resolver, esta acción",
+      "opts": [
+        "Elimina la mitad de las soluciones",
+        "Mantiene intacto el conjunto solución original",
+        "Altera el valor final de la incógnita y",
+        "Convierte el sistema en incompatible",
+        "Exige cambiar también la primera ecuación"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: la tercera ecuación $2x + 2y = 8$ es el doble de la primera ($x + y = 4$). 2. Relación: es una ecuación dependiente que no aporta información nueva. 3. Análisis: suprimir una ecuación dependiente produce un sistema equivalente. 4. Validez: mantiene intacto el conjunto solución original. 5. Distractores: las otras opciones suponen erróneamente que quitar una redundancia altera o invalida soluciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la regla de Cramer al sistema $2x + y = 7$ y $x - y = 2$, el determinante del sistema resulta $\\Delta_s = -3$ y $\\Delta_x = -9$. El valor de x obtenido es",
+      "opts": [
+        "-3",
+        "-12",
+        "1/3",
+        "3",
+        "6"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $\\Delta_s = -3$ y $\\Delta_x = -9$. 2. Fórmula: $x = \\Delta_x \\div \\Delta_s$. 3. Operaciones: $x = (-9) \\div (-3) = 3$. 4. Validez: verificar signo menos entre menos da más; además $2(3)+1=7$ y $3-1=2$. 5. Distractores: -3 ignora la regla de signos; 1/3 invierte el cociente ($\\Delta_s \\div \\Delta_x$); -12 y 6 suman o restan determinantes en vez de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un sistema lineal de tres variables, los determinantes calculados son $\\Delta_s = 6$, $\\Delta_y = 12$ y $\\Delta_z = 18$. El valor correspondiente a la suma $y + z$ es",
+      "opts": [
+        "5",
+        "3",
+        "6",
+        "30",
+        "4"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $\\Delta_s = 6$, $\\Delta_y = 12$, $\\Delta_z = 18$. 2. Fórmulas: $y = \\Delta_y \\div \\Delta_s$ y $z = \\Delta_z \\div \\Delta_s$. 3. Operaciones: $y = 12 \\div 6 = 2$ y $z = 18 \\div 6 = 3$; luego $y + z = 2 + 3 = 5$. 4. Validez: ambos valores resultan de dividir su determinante entre $\\Delta_s$. 5. Distractores: 30 suma numeradores sin dividir; 3 y 4 usan solo una variable o restan mal; 6 es solo el valor de $\\Delta_s$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista plantea dos ecuaciones lineales con tres incógnitas ($x + y + z = 4$ y $2x - y + z = 1$) e intenta aplicar la regla de Cramer directamente. No puede hacerlo porque",
+      "opts": [
+        "Los términos independientes no son iguales",
+        "Los coeficientes deben ser todos positivos",
+        "La regla solo funciona con números negativos",
+        "No coincide la cantidad de ecuaciones e incógnitas",
+        "El método prohíbe usar tres incógnitas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: 2 ecuaciones y 3 incógnitas. 2. Condición: la regla de Cramer exige igual cantidad de ecuaciones y de incógnitas para formar una matriz cuadrada. 3. Análisis: una matriz 2×3 no tiene determinante. 4. Validez: no coincide la cantidad de ecuaciones e incógnitas. 5. Distractores: Cramer sí acepta términos distintos, coeficientes positivos o negativos y tres incógnitas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema $3x + 6y = 10$ y $x + 2y = 5$, el determinante del sistema resulta cero. Por esta razón, la regla de Cramer no puede entregarnos una solución única porque",
+      "opts": [
+        "El término independiente diez es par",
+        "Obliga a dividir entre cero en cada incógnita",
+        "Solo funciona con coeficientes decimales",
+        "Cramer exige que $\\Delta_s$ sea mayor que diez",
+        "Falta una tercera ecuación obligatoria"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $\\Delta_s = 3(2) - 6(1) = 0$. 2. Condición: Cramer requiere $\\Delta_s$ diferente de cero. 3. Análisis: como $\\Delta_s$ va en el denominador de $x = \\Delta_x \\div \\Delta_s$, si vale cero se genera una división entre cero. 4. Validez: impide obtener solución única. 5. Distractores: la paridad de los términos independientes, el tipo decimal o exigir $\\Delta_s > 10$ son reglas inventadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para construir el determinante del sistema $\\Delta_s$ en las ecuaciones $4x - y = 9$ y $2x + 3y = 5$, los números que se ubican en la matriz son",
+      "opts": [
+        "9 y 5 en la primera columna",
+        "Todos los números incluyendo 9 y 5",
+        "Únicamente los términos independientes 9 y 5",
+        "Coeficientes de x junto a términos independientes",
+        "Solo los coeficientes 4, -1, 2 y 3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $4x - y = 9$ y $2x + 3y = 5$. 2. Definición: el determinante del sistema usa únicamente los coeficientes de las incógnitas ordenados por filas y columnas. 3. Análisis: primera fila (4, -1) y segunda fila (2, 3). 4. Validez: excluye correctamente los términos independientes 9 y 5. 5. Distractores: incluir 9 y 5 forma determinantes de incógnitas o mezcla columnas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el sistema $2x + 3y = 8$ y $x - 4y = -5$, para formar el determinante $\\Delta_y$ según la regla de Cramer se debe",
+      "opts": [
+        "Reemplazar la columna de x por 8 y -5",
+        "Eliminar los coeficientes de la incógnita x",
+        "Reemplazar la columna de y por 8 y -5",
+        "Colocar 8 y -5 en ambas columnas",
+        "Multiplicar los coeficientes de y por cero"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: columna x = (2, 1), columna y = (3, -4), independientes = (8, -5). 2. Regla: cada determinante de incógnita sustituye su propia columna por la de términos independientes. 3. Análisis: para $\\Delta_y$, se conserva la columna x y se sustituye la columna y por (8, -5). 4. Validez: produce la matriz correcta para hallar y. 5. Distractores: reemplazar x calcula $\\Delta_x$; colocar en ambas anula el determinante; eliminar o anular cambia el sistema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar el determinante de orden 2×2 con primera fila $(3; -2)$ y segunda fila $(5; 4)$, el valor numérico correcto es",
+      "opts": [
+        "22",
+        "2",
+        "-22",
+        "12",
+        "-2"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: matriz con filas $(3; -2)$ y $(5; 4)$. 2. Regla: diagonal principal menos diagonal secundaria. 3. Operaciones: $(3 \\times 4) - ((-2) \\times 5) = 12 - (-10) = 12 + 10 = 22$. 4. Validez: se respeta el doble signo negativo. 5. Distractores: 2 resulta de hacer $12 - 10$ olvidando el signo de -2; -22 invierte el orden de la resta; 12 omite la diagonal secundaria; -2 mezcla signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita calcular un determinante 3×3 ampliando la matriz horizontalmente antes de operar diagonales. Sobre este procedimiento, evalúa los enunciados:\nI. Se repiten las dos primeras columnas a la derecha.\nII. Se obtienen tres diagonales principales descendentes.\nIII. Solo se multiplican elementos de la primera fila.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II y III",
+        "Solo I y II",
+        "I, II y III",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Regla: en orden 3×3 se repiten las dos columnas iniciales. 2. Análisis: repetir las dos primeras columnas (I correcta) permite trazar tres diagonales descendentes y tres ascendentes (II correcta). III es falsa porque intervienen todas las filas y columnas. 3. Validez: I y II describen correctamente el esquema de ampliación. 4. Distractores: incluir III ignora las otras filas; dejar solo I o solo III incompleta el método."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sin realizar multiplicaciones largas, se observa que un determinante 3×3 tiene su primera columna idéntica a su tercera columna: $(2; 5; -1)$. El valor de dicho determinante es",
+      "opts": [
+        "1",
+        "-1",
+        "Depende de la segunda columna",
+        "6",
+        "0"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: dos columnas idénticas en la matriz. 2. Propiedad: filas o columnas iguales o nulas anulan el determinante. 3. Aplicación: no importa qué valores contenga la segunda columna, el resultado siempre será cero. 4. Validez: el determinante es 0. 5. Distractores: 1, -1 y 6 ignoran la propiedad de anulación; afirmar que depende de la segunda columna desconoce el criterio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al examinar un sistema cuadrado 2×2 se encuentra que $\\Delta_s = 0$. Con este único dato, se puede asegurar inmediatamente que el sistema",
+      "opts": [
+        "Tiene exactamente dos soluciones reales",
+        "No posee solución única por Cramer",
+        "Es obligatoriamente compatible indeterminado",
+        "Resulta necesariamente incompatible siempre",
+        "Admite solución única si se invierten filas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $\\Delta_s = 0$. 2. Regla: cuando $\\Delta_s = 0$, el sistema deja de ser de Cramer y pierde solución única. 3. Análisis: con solo ese dato aún no se distingue entre incompatible o indeterminado; se requiere revisar $\\Delta_x$ y $\\Delta_y$. 4. Validez: solo se asegura que no tiene solución única por Cramer. 5. Distractores: afirmar incompatible o indeterminado sin revisar numeradores es apresurado; decir que tiene dos soluciones es imposible en sistemas lineales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un sistema lineal de dos incógnitas se calculan los determinantes y se obtienen $\\Delta_s = 0$, $\\Delta_x = 5$ y $\\Delta_y = 0$. De estos resultados se deduce que el sistema es",
+      "opts": [
+        "Compatible determinado",
+        "Compatible indeterminado",
+        "De solución trivial nula",
+        "Incompatible sin solución",
+        "Equivalente a una sola recta"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $\\Delta_s = 0$, $\\Delta_x = 5$, $\\Delta_y = 0$. 2. Regla: si $\\Delta_s = 0$ y al menos un determinante de incógnita es diferente de cero, el sistema es incompatible. 3. Análisis: basta que $\\Delta_x = 5$ sea no nulo, aunque $\\Delta_y = 0$. 4. Validez: el sistema es incompatible. 5. Distractores: indeterminado exige todos los determinantes nulos; determinado exige $\\Delta_s$ diferente de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para un sistema lineal 3×3 se verifica que $\\Delta_s = 0$, $\\Delta_x = 0$, $\\Delta_y = 0$ y $\\Delta_z = 0$. Según el comportamiento límite de Cramer, el sistema",
+      "opts": [
+        "Suele ser compatible indeterminado",
+        "Resulta siempre incompatible",
+        "Posee una única solución positiva",
+        "Exige aplicar solo una división",
+        "Tiene exactamente tres soluciones"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: los cuatro determinantes ($\\Delta_s, \\Delta_x, \\Delta_y, \\Delta_z$) son iguales a cero. 2. Regla: cuando el determinante del sistema y todos los determinantes de incógnitas valen cero, el sistema suele ser compatible indeterminado. 3. Análisis: esto refleja generalmente dependencia entre las ecuaciones. 4. Validez: suele ser compatible indeterminado. 5. Distractores: decir siempre incompatible contradice la regla; única solución o tres soluciones no corresponden a $\\Delta_s = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De los siguientes pares de ecuaciones, el único que constituye un sistema lineal homogéneo es",
+      "opts": [
+        "$x + y = 0$ y $2x - y = 1$",
+        "$x = 5$ y $y = 0$",
+        "$x + y = 2$ y $x - y = 2$",
+        "$3x - y = 0$ y $x + 4y = 0$",
+        "$2x + 3y = 6$ y $x - y = 0$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Definición: un sistema homogéneo tiene todos sus términos independientes iguales a cero. 2. Análisis: solo $3x - y = 0$ y $x + 4y = 0$ tienen cero en el segundo miembro de todas sus ecuaciones. 3. Validez: ambas cumplen la condición. 4. Distractores: las otras opciones contienen al menos un término independiente no nulo (1, 2, 5 o 6)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema homogéneo de tres incógnitas presenta coeficientes muy complejos en sus tres ecuaciones. Aun sin calcular determinantes, se puede afirmar con certeza que este sistema",
+      "opts": [
+        "Resulta incompatible casi siempre",
+        "Siempre es compatible",
+        "No admite el valor cero en x",
+        "Solo tiene solución si los coeficientes suman cero",
+        "Carece de toda relación con matrices"
+      ],
+      "correct": 1,
+      "explicacion": "1. Propiedad: todo sistema homogéneo siempre es compatible. 2. Por qué: al reemplazar todas las incógnitas por cero, cada ecuación queda $0 = 0$, lo cual siempre es verdadero. 3. Validez: garantiza la existencia de al menos una solución sin importar cuán complejos sean los coeficientes. 4. Distractores: nunca es incompatible; el cero siempre funciona como solución."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema homogéneo $5x - 2y + z = 0$, $x + y + z = 0$ y $2x - y + 3z = 0$, la terna $(0; 0; 0)$ se denomina",
+      "opts": [
+        "Solución incompatible",
+        "Solución no trivial",
+        "Conjunto vacío",
+        "Valor independiente",
+        "Solución trivial"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: terna $(0; 0; 0)$ en un sistema homogéneo. 2. Definición: la solución trivial ocurre cuando todas las incógnitas valen cero. 3. Validez: verifica simultáneamente las tres igualdades a cero. 4. Distractores: no trivial exige alguna incógnita diferente de cero; incompatible y vacío niegan la solución; valor independiente refiere a constantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema homogéneo $2x + y = 0$ y $3x - y = 0$, el determinante de coeficientes es $-5$. De este dato se concluye que",
+      "opts": [
+        "Tiene infinitas soluciones no triviales",
+        "No posee ninguna solución real",
+        "Su única solución es la trivial $(0; 0)$",
+        "Admite $x = 1$ e $y = -2$ como solución",
+        "El sistema es incompatible"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: sistema homogéneo con $\\Delta_s = 2(-1) - 1(3) = -5$, diferente de cero. 2. Regla: en un sistema homogéneo, si el determinante es diferente de cero, la solución trivial es única. 3. Validez: $(0; 0)$ es la única solución posible. 4. Distractores: soluciones no triviales requieren determinante igual a cero; nunca es incompatible; $(1; -2)$ no cumple $3(1)-(-2)=5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conoce que un sistema homogéneo con incógnitas x, y, z admite una solución no trivial. Sobre sus valores se puede afirmar que",
+      "opts": [
+        "Al menos una incógnita difiere de cero",
+        "Todas las incógnitas valen cero",
+        "Ninguna incógnita puede valer cero",
+        "Solo x debe ser un número negativo",
+        "El sistema tiene únicamente dos soluciones"
+      ],
+      "correct": 0,
+      "explicacion": "1. Definición: una solución no trivial contiene al menos una incógnita diferente de cero. 2. Análisis: algunas variables sí pueden valer cero siempre que no sean todas nulas a la vez. 3. Validez: al menos una incógnita difiere de cero. 4. Distractores: todas nulas es la solución trivial; exigir que ninguna sea cero es demasiado estricto; no se limita a signos ni a dos soluciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que el sistema homogéneo $kx + 2y = 0$ y $3x + (k - 1)y = 0$ admita soluciones no triviales, analiza los enunciados:\nI. El determinante de coeficientes debe valer cero.\nII. Se plantea la igualdad $k(k - 1) - 6 = 0$.\nIII. El valor $k = 3$ cumple la condición.\nIV. El valor $k = 0$ también cumple la condición.\nSon correctos",
+      "opts": [
+        "Solo I y II",
+        "II, III y IV",
+        "I, II y III",
+        "I, III y IV",
+        "Solo III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Condición: existen soluciones no triviales si el determinante de coeficientes vale cero (I correcta). 2. Planteamiento: $k(k - 1) - 2(3) = 0$, es decir $k(k - 1) - 6 = 0$ (II correcta). 3. Verificación: para $k = 3$, $3(2) - 6 = 0$ (III correcta); para $k = 0$, $0(-1) - 6 = -6$ (IV falsa). 4. Validez: I, II y III son correctos. 5. Distractores: incluir IV omite evaluar $k=0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante resuelve un sistema de cuatro ecuaciones con cuatro incógnitas usando el método de Gauss. El objetivo central de esta transformación es",
+      "opts": [
+        "Eliminar todas las incógnitas de una vez",
+        "Igualar todos los coeficientes principales a cinco",
+        "Convertir los términos independientes en cero",
+        "Calcular cuatro determinantes de orden cuatro",
+        "Llevar el sistema a una forma escalonada equivalente"
+      ],
+      "correct": 4,
+      "explicacion": "1. Definición: el método de Gauss transforma el sistema a una forma escalonada equivalente. 2. Alcance: funciona eficazmente tanto en sistemas pequeños como grandes con muchas incógnitas. 3. Validez: mantiene el conjunto solución original al simplificar la estructura. 4. Distractores: calcular determinantes corresponde a Cramer; anular términos independientes lo vuelve homogéneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al escribir el sistema $2x - y = 3$ y $x + 4y = 5$ en la matriz aumentada para aplicar Gauss, la primera fila queda compuesta por los números",
+      "opts": [
+        "2, 1 y 3",
+        "2, -1 y 3",
+        "2 y -1 únicamente",
+        "1, 4 y 5",
+        "2, -1 y 5"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: primera ecuación $2x - y = 3$. 2. Estructura: la matriz aumentada reúne en cada fila los coeficientes de las incógnitas separados del término independiente. 3. Aplicación: coeficientes 2 y -1, término independiente 3. 4. Validez: la primera fila es $(2, -1 | 3)$. 5. Distractores: $(2, 1, 3)$ pierde el signo negativo; $(2, -1)$ omite el independiente; $(1, 4, 5)$ corresponde a la segunda fila; $(2, -1, 5)$ cruza términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una reducción por Gauss en un sistema 3×3 surge una fila completa de ceros $(0, 0, 0 | 0)$ en la segunda posición. Para cumplir la forma escalonada se debe",
+      "opts": [
+        "Colocarla en la parte superior",
+        "Cambiar el último cero por uno",
+        "Multiplicarla por diez para cambiarla",
+        "Ubicarla en la parte inferior",
+        "Dejarla siempre en medio de ambas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: fila nula $(0, 0, 0 | 0)$ en posición intermedia. 2. Regla: en la forma escalonada por filas, las filas de solo ceros quedan en la parte inferior. 3. Validez: reubicarla abajo permite aislar las ecuaciones útiles arriba. 4. Distractores: dejarla arriba o en medio rompe el escalonamiento; cambiar el último cero altera el sistema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una matriz escalonada obtenida por Gauss, el pivote de la primera fila está en la columna 1 y el de la segunda fila en la columna 2. Los elementos ubicados debajo de cada entrada principal deben ser",
+      "opts": [
+        "Todos iguales a cero",
+        "Todos iguales a uno",
+        "Mayores que el pivote",
+        "Iguales al término independiente",
+        "Siempre números negativos"
+      ],
+      "correct": 0,
+      "explicacion": "1. Estructura: forma escalonada por filas. 2. Condición: los elementos debajo de cada entrada principal (pivote) valen cero. 3. Propósito: esto crea una forma triangular superior que facilita el despeje. 4. Validez: todos son ceros. 5. Distractores: pedir unos, mayores o negativos no define la forma escalonada de Gauss."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al inspeccionar la matriz aumentada de un sistema 3×3, se nota que la fila 3 es exactamente el triple de la fila 1. Para simplificar por Gauss, esta fila 3",
+      "opts": [
+        "Impide usar operaciones de fila",
+        "Se conserva para hallar tres incógnitas",
+        "Convierte el sistema en incompatible",
+        "Se elimina por ser proporcional",
+        "Anula automáticamente las otras filas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: fila 3 proporcional a la fila 1. 2. Regla: las filas nulas, iguales, proporcionales o que sean combinación lineal se eliminan. 3. Análisis: al ser proporcional, representa una ecuación dependiente. 4. Validez: eliminarla no altera el conjunto solución. 5. Distractores: no produce incompatibilidad ni anula las demás ecuaciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras escalonar un sistema 3×3 por Gauss se obtiene: $z = 2$, $y + z = 5$ y $x + y - z = 1$. Aplicando sustitución inversa, el valor de $x$ es",
+      "opts": [
+        "2",
+        "0",
+        "3",
+        "4",
+        "-2"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: forma triangular superior con $z = 2$, $y + z = 5$ y $x + y - z = 1$. 2. Procedimiento: despejar hacia arriba mediante sustitución inversa. 3. Operaciones: con $z = 2$, en la segunda $y + 2 = 5$ da $y = 3$. En la primera $x + 3 - 2 = 1$ da $x + 1 = 1$, por lo tanto $x = 0$. 4. Validez: verifica $0 + 3 - 2 = 1$. 5. Distractores: 2 confunde $x$ con $z$; 3 confunde $x$ con $y$; 4 y -2 resultan de errores de signo al despejar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante compara el método de Gauss con el de Gauss-Jordan al reducir una matriz aumentada. Evalúa los enunciados:\nI. Gauss se detiene en la forma triangular superior.\nII. Gauss utiliza sustitución inversa al final.\nIII. Gauss también anula las entradas por encima de cada pivote.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "Solo II y III",
+        "I, II y III",
+        "Solo I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Comparación: Gauss vs Gauss-Jordan. 2. Análisis: Gauss consigue ceros debajo de cada pivote (I correcta) y luego resuelve con sustitución inversa (II correcta). III es falsa porque quien reduce también las entradas superiores sobre cada pivote es Gauss-Jordan, no Gauss. 3. Validez: solo I y II. 4. Distractores: incluir III confunde ambos métodos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar operaciones elementales válidas sobre las filas de una matriz aumentada, el conjunto solución de cada sistema intermedio",
+      "opts": [
+        "Cambia en cada paso realizado",
+        "Se reduce a la mitad por fila",
+        "Permanece igual al sistema original",
+        "Solo conserva el valor de x",
+        "Se convierte en conjunto vacío"
+      ],
+      "correct": 2,
+      "explicacion": "1. Propiedad: las tres operaciones elementales preservan el conjunto solución original. 2. Por qué: generan sistemas equivalentes que permiten simplificar el cálculo sin cambiar las respuestas. 3. Validez: el conjunto solución permanece intacto. 4. Distractores: cambiar o reducir el conjunto invalidaría el método de Gauss."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la matriz aumentada de un sistema, la fila 1 tiene un cero en la columna de x mientras la fila 2 tiene un 1. La operación elemental más directa para ubicar un pivote conveniente arriba es",
+      "opts": [
+        "Intercambiar la fila 1 y la fila 2",
+        "Multiplicar la fila 1 por cero",
+        "Borrar la fila 1 completamente",
+        "Intercambiar solo dos columnas cualesquiera",
+        "Sumar uno al término independiente"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: cero en pivote de fila 1 y 1 en fila 2. 2. Operación elemental: se permite intercambiar dos filas entre sí. 3. Propósito: ubicar el pivote conveniente en la parte superior sin alterar el conjunto solución. 4. Validez: intercambiar filas conserva la equivalencia. 5. Distractores: multiplicar por cero elimina información; borrar o alterar un solo término cambia las ecuaciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al escalonar una matriz, se propone multiplicar toda la fila 2 por una constante $k$ para simplificar fracciones. Para que el nuevo sistema siga siendo equivalente al original, $k$ debe ser",
+      "opts": [
+        "Obligatoriamente igual a cero",
+        "Exclusivamente un número entero positivo",
+        "Cualquier constante diferente de cero",
+        "Mayor que el término independiente",
+        "Siempre una fracción menor que uno"
+      ],
+      "correct": 2,
+      "explicacion": "1. Regla: se permite multiplicar una fila por una constante no nula. 2. Análisis: multiplicar por cero destruye la ecuación convirtiéndola en $0 = 0$. En cambio, cualquier número real distinto de cero (positivo, negativo o fracción) mantiene la igualdad. 3. Validez: constante diferente de cero. 4. Distractores: 0 es prohibido; restringir solo a positivos o fracciones innecesariamente limita la operación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para eliminar el número 2 que aparece debajo del pivote 1 en la matriz aumentada, la operación elemental válida que se aplica a la fila 2 es",
+      "opts": [
+        "Dividir la fila 2 entre la incógnita",
+        "Restar 2 solo al primer elemento",
+        "Multiplicar únicamente el pivote por cero",
+        "Intercambiar la fila 2 con el independiente",
+        "Sumar la fila 1 multiplicada por -2"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: pivote 1 en fila 1, valor 2 debajo en fila 2. 2. Operación elemental: se permite sumar a una fila un múltiplo de otra fila. 3. Operaciones: fila 2 + $(-2) \\times$ fila 1 da $2 + (-2)(1) = 0$ en esa posición sin alterar la equivalencia. 4. Validez: transforma toda la fila respetando la igualdad. 5. Distractores: restar solo al primer elemento rompe la ecuación; multiplicar por cero o dividir por variable no son operaciones elementales."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema $2x + 3y = 13$ y $3x - y = 3$, primero comprueba si admite solución única mediante su determinante $\\Delta_s$ y luego aplica la regla de Cramer para hallar sus incógnitas. Considerando dichos valores, la expresión $4x + 5y$ resulta",
+      "opts": [
+        "19",
+        "23",
+        "21",
+        "25",
+        "27"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: Calculamos el determinante del sistema: $\\Delta_s = (2)(-1) - (3)(3) = -2 - 9 = -11$. Como es diferente de cero, admite solución única. Paso 2: Calculamos $\\Delta_x = (13)(-1) - (3)(3) = -13 - 9 = -22$, luego $x = -22 \\div -11 = 2$. Paso 3: Calculamos $\\Delta_y = (2)(3) - (13)(3) = 6 - 39 = -33$, luego $y = -33 \\div -11 = 3$. Paso 4: Verificamos en ambas ecuaciones: $2(2)+3(3)=13$ y $3(2)-3=3$. Paso 5: Evaluamos $4(2) + 5(3) = 8 + 15 = 23$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se presenta el sistema lineal $x + 2y = 5$ y $2x + 4y = 10$ junto al determinante de su matriz de coeficientes. Analiza la veracidad de cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "El determinante del sistema es igual a cero.",
+          "correct": true
+        },
+        {
+          "texto": "Las proporciones de coeficientes indican rectas paralelas separadas.",
+          "correct": false
+        },
+        {
+          "texto": "La segunda ecuación es dependiente y puede eliminarse.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto solución es el conjunto vacío.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: Calculamos $\\Delta_s = 1(4) - 2(2) = 0$ (proposición 1 verdadera). Paso 2: Evaluamos proporciones $a_1 \\div a_2 = 1/2$, $b_1 \\div b_2 = 2/4 = 1/2$, $c_1 \\div c_2 = 5/10 = 1/2$. Como las tres razones son iguales, el sistema es compatible indeterminado (rectas coincidentes, no paralelas; proposición 2 falsa). Paso 3: La segunda ecuación es el doble de la primera, es decir dependiente y eliminable sin alterar soluciones (proposición 3 verdadera). Paso 4: Al ser indeterminado tiene infinitas soluciones, no conjunto vacío (proposición 4 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un sistema lineal de dos incógnitas con $a_2, b_2, c_2$ no nulos, si el determinante del sistema resulta ___1___ y además $a_1 \\div a_2 = b_1 \\div b_2$ difiere de $c_1 \\div c_2$, entonces el sistema se clasifica como ___2___ y su conjunto solución es ___3___.",
+      "opts": [
+        [
+          "0",
+          "determinado",
+          "único"
+        ],
+        [
+          "0",
+          "indeterminado",
+          "infinito"
+        ],
+        [
+          "1",
+          "incompatible",
+          "vacío"
+        ],
+        [
+          "0",
+          "incompatible",
+          "vacío"
+        ],
+        [
+          "diferente de 0",
+          "incompatible",
+          "vacío"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Cuando $a_1 \\div a_2 = b_1 \\div b_2$, los coeficientes de las incógnitas son proporcionales, lo que hace que $\\Delta_s = 0$. Paso 2: Al diferir esa razón de $c_1 \\div c_2$, no hay valores simultáneos que satisfagan ambas ecuaciones, por lo que el sistema es incompatible. Paso 3: Todo sistema incompatible carece de solución, es decir, su conjunto solución es vacío."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición de un sistema lineal con su consecuencia directa según el método correspondiente:",
+      "columnaA": [
+        "1. Sistema homogéneo con $\\Delta_s$ diferente de 0",
+        "2. Matriz con dos filas idénticas",
+        "3. $\\Delta_s = 0$ con $\\Delta_x$ diferente de 0"
+      ],
+      "columnaB": [
+        "a) Sistema incompatible sin solución",
+        "b) Única solución trivial nula",
+        "c) Determinante del sistema igual a cero"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1b: En todo sistema homogéneo, si $\\Delta_s$ es diferente de cero, la única solución es la trivial (todas las incógnitas cero). 2c: Dos filas iguales en una matriz anulan su determinante. 3a: Si $\\Delta_s = 0$ y algún determinante de incógnita no es cero, el sistema resulta incompatible."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el sistema $2x + y + z = 9$, $x + 2y + z = 8$ y $x + y + 2z = 7$, usa el determinante $\\Delta_s = 4$ y los determinantes $\\Delta_x = 12$, $\\Delta_y = 8$ y $\\Delta_z = 4$. Verifica las soluciones y calcula $2x + 3y + z$.",
+      "opts": [
+        "11",
+        "12",
+        "14",
+        "13",
+        "15"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Como $\\Delta_s = 4$ es diferente de cero, Cramer entrega solución única. Paso 2: Calculamos $x = 12 \\div 4 = 3$, $y = 8 \\div 4 = 2$ y $z = 4 \\div 4 = 1$. Paso 3: Verificamos: $2(3)+2+1=9$, $3+2(2)+1=8$ y $3+2+2(1)=7$. Paso 4: Evaluamos $2x + 3y + z = 2(3) + 3(2) + 1 = 6 + 6 + 1 = 13$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A una función asisten 25 personas entre adultos y niños. Cada adulto paga 20 soles y cada niño 10 soles, recaudando 370 soles en total. Tras plantear el sistema y resolverlo por Cramer, determina la diferencia entre la cantidad de niños y adultos.",
+      "opts": [
+        "2",
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: Sean $x$ adultos e $y$ niños. Ecuaciones: $x + y = 25$ y $20x + 10y = 370$. Paso 2: $\\Delta_s = (1)(10) - (1)(20) = -10$. Paso 3: $\\Delta_x = (25)(10) - (1)(370) = 250 - 370 = -120$, así $x = -120 \\div -10 = 12$. Paso 4: $\\Delta_y = (1)(370) - (25)(20) = 370 - 500 = -130$, así $y = -130 \\div -10 = 13$. Paso 5: Verificación: $12+13=25$ y $20(12)+10(13)=240+130=370$. Paso 6: Diferencia $y - x = 13 - 12 = 1$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un taller verifica tres pedidos diarios mediante Gauss usando una matriz aumentada. Tras aplicar operaciones elementales obtiene dos filas útiles arriba y la fila $(0, 0, 0 | 5)$ abajo. Analiza cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "La última fila refleja una contradicción matemática.",
+          "correct": true
+        },
+        {
+          "texto": "El sistema de pedidos resulta compatible indeterminado.",
+          "correct": false
+        },
+        {
+          "texto": "Intercambiar filas inicialmente no altera la solución.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: La fila $(0, 0, 0 | 5)$ equivale a la ecuación $0x + 0y + 0z = 5$, lo cual es imposible (proposición 1 verdadera). Paso 2: Como existe una contradicción, el sistema carece de solución y es incompatible, no indeterminado (proposición 2 falsa). Paso 3: El intercambio de filas es una operación elemental válida que preserva siempre el conjunto solución original (proposición 3 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al resolver un sistema de mezcla en laboratorio mediante el método de Gauss, primero se construye la ___1___ uniendo coeficientes e independientes, luego se busca una forma ___2___ y finalmente se obtienen las cantidades aplicando ___3___ desde la última ecuación.",
+      "opts": [
+        [
+          "matriz aumentada",
+          "homogénea",
+          "determinante nulo"
+        ],
+        [
+          "matriz de Cramer",
+          "escalonada",
+          "sustitución inversa"
+        ],
+        [
+          "matriz aumentada",
+          "homogénea",
+          "sustitución inversa"
+        ],
+        [
+          "matriz aumentada",
+          "escalonada",
+          "determinante nulo"
+        ],
+        [
+          "matriz aumentada",
+          "escalonada",
+          "sustitución inversa"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: El método de Gauss organiza los datos en una matriz aumentada separando coeficientes de términos independientes. Paso 2: Con operaciones elementales se lleva a forma escalonada (triangular superior). Paso 3: Desde la última fila despejada se retrocede hacia arriba mediante sustitución inversa para hallar todas las incógnitas."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un negocio evalúa tres modelos lineales de ingresos y costos representados como sistemas de dos variables. Relaciona cada hallazgo con la interpretación comercial correcta:",
+      "columnaA": [
+        "1. $a_1 \\div a_2$ difiere de $b_1 \\div b_2$",
+        "2. $a_1 \\div a_2 = b_1 \\div b_2 = c_1 \\div c_2$",
+        "3. $a_1 \\div a_2 = b_1 \\div b_2$ difiere de $c_1 \\div c_2$"
+      ],
+      "columnaB": [
+        "a) Las dos condiciones describen exactamente lo mismo",
+        "b) Existe un único punto de equilibrio",
+        "c) Las condiciones se contradicen sin equilibrio posible"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1b: El sistema compatible determinado posee una única solución (rectas secantes, un único punto de equilibrio). 2a: El sistema compatible indeterminado tiene infinitas soluciones por ser rectas coincidentes (misma condición). 3c: El sistema incompatible carece de solución por ser rectas paralelas contradictorias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de calidad, el balance químico genera el sistema homogéneo $x + y + z = 0$, $2x + y - z = 0$ y $x - y + 2z = 0$. Evaluando si existen soluciones distintas de la trivial, evalúa los enunciados:\nI. El sistema siempre es compatible por tener términos independientes cero.\nII. Admite necesariamente la terna $(0; 0; 0)$.\nIII. Si el determinante de coeficientes no es cero, carece de soluciones no triviales.\nIV. Si el determinante vale cero, el sistema se vuelve incompatible.\nSon correctos",
+      "opts": [
+        "I, II y III",
+        "Solo I y II",
+        "Solo II y IV",
+        "Solo I",
+        "I, III y IV"
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: Todo sistema homogéneo tiene términos independientes nulos y siempre es compatible (I correcta). Paso 2: Por ello siempre admite la solución trivial $(0; 0; 0)$ (II correcta). Paso 3: Con determinante no nulo la única solución es la trivial, por lo que no hay no triviales (III correcta). Paso 4: IV es falsa porque si el determinante vale cero admite infinitas soluciones no triviales, nunca es incompatible."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considera el sistema $(k+1)x + 2y = 6$ y $3x + (k+2)y = 9$. Se requiere que el sistema sea incompatible analizando tanto el determinante $\\Delta_s$ como la proporción con los términos independientes. El valor entero de $k$ que cumple la condición es",
+      "opts": [
+        "0",
+        "-2",
+        "-4",
+        "1",
+        "3"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: Para no tener solución única, igualamos $\\Delta_s = 0$: $(k+1)(k+2) - 2(3) = 0$. Paso 2: Desarrollando: $k^2 + 3k + 2 - 6 = 0$, así $k^2 + 3k - 4 = 0$, factorizando $(k+4)(k-1) = 0$, obteniendo $k = -4$ o $k = 1$. Paso 3: Evaluamos $k = 1$: queda $2x + 2y = 6$ y $3x + 3y = 9$, donde $2/3 = 2/3 = 6/9$ (indeterminado). Paso 4: Evaluamos $k = -4$: queda $-3x + 2y = 6$ y $3x - 2y = 9$, donde $-3/3 = 2/(-2) = -1$ pero difiere de $6/9 = 2/3$ (incompatible). Por tanto $k = -4$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al comparar la reducción de una matriz aumentada 3×3 por Gauss frente a Gauss-Jordan, analiza las siguientes afirmaciones sobre sus procedimientos:",
+      "proposiciones": [
+        {
+          "texto": "Gauss y Gauss-Jordan emplean operaciones elementales equivalentes.",
+          "correct": true
+        },
+        {
+          "texto": "Gauss reduce también las entradas sobre cada pivote.",
+          "correct": false
+        },
+        {
+          "texto": "Gauss culmina usando sustitución inversa hacia arriba.",
+          "correct": true
+        },
+        {
+          "texto": "Multiplicar una fila por cero preserva la equivalencia.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: Ambos métodos operan mediante transformaciones válidas de fila (proposición 1 verdadera). Paso 2: Solo Gauss-Jordan anula las entradas superiores sobre cada pivote; Gauss solo anula las inferiores (proposición 2 falsa). Paso 3: Gauss llega a forma triangular superior y resuelve por sustitución inversa (proposición 3 verdadera). Paso 4: Multiplicar una fila por cero está prohibido porque elimina la información de la ecuación (proposición 4 falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El sistema homogéneo $x + y + z = 0$, $2x + ky + z = 0$ y $x + 2y + 2z = 0$ debe admitir soluciones no triviales. Aplicando la condición de determinante nulo en orden 3×3, el valor exacto que debe tomar $k$ es",
+      "opts": [
+        "-1",
+        "0",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: Para admitir soluciones no triviales, el determinante de coeficientes debe ser igual a cero. Paso 2: Calculamos $\\Delta_s$ de las filas $(1, 1, 1)$, $(2, k, 1)$ y $(1, 2, 2)$ repitiendo las dos primeras columnas: diagonales descendentes $2k + 1 + 4 = 2k + 5$; diagonales ascendentes $k + 2 + 4 = k + 6$. Paso 3: Restamos: $(2k + 5) - (k + 6) = k - 1$. Paso 4: Igualamos a cero: $k - 1 = 0$, entonces $k = 1$. Verificamos: con $k=1$, el determinante vale 0."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cuando se resuelve un sistema 3×3 por Gauss y aparece una fila que es combinación lineal de otras dos, dicha fila se ___1___ por ser dependiente; si además el sistema original es homogéneo, entonces al quedar menos ecuaciones que incógnitas se garantiza la existencia de soluciones ___2___ y su determinante es ___3___.",
+      "opts": [
+        [
+          "elimina",
+          "triviales únicas",
+          "cero"
+        ],
+        [
+          "elimina",
+          "no triviales",
+          "cero"
+        ],
+        [
+          "conserva",
+          "no triviales",
+          "cero"
+        ],
+        [
+          "elimina",
+          "no triviales",
+          "diferente de cero"
+        ],
+        [
+          "multiplica",
+          "incompatibles",
+          "cero"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: Una fila que es combinación lineal de otras representa una ecuación dependiente y se elimina sin alterar las soluciones. Paso 2: En un sistema homogéneo con dependencia entre ecuaciones, el rango resulta menor que el número de incógnitas y el determinante es cero. Paso 3: Bajo esta condición aparecen infinitas soluciones no triviales."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada operación o hallazgo durante la reducción de un sistema por Gauss con su efecto real sobre el conjunto solución:",
+      "columnaA": [
+        "1. Sumar a la fila 2 el doble de la fila 1",
+        "2. Obtener la fila (0, 0, 0 | 0) abajo",
+        "3. Multiplicar toda la fila 3 por cero"
+      ],
+      "columnaB": [
+        "a) Elimina información y no es operación válida",
+        "b) Mantiene el conjunto solución equivalente",
+        "c) Indica ecuación dependiente eliminable"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a"
+      ],
+      "correct": 3,
+      "explicacion": "1b: Sumar a una fila un múltiplo de otra es operación elemental válida que preserva el conjunto solución. 2c: Una fila completa de ceros representa una ecuación dependiente que se ubica abajo y puede eliminarse. 3a: Multiplicar por constante nula está prohibido porque destruye la ecuación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el sistema $x + y + z = 4$, $2x + 3y + z = 7$ y $x + 2y + mz = 5$, se desea hallar el valor de $m$ para el cual no existe solución única y se produce una contradicción al escalonar. Tras igualar $\\Delta_s = 0$ y verificar por Gauss, el valor de $m$ es",
+      "opts": [
+        "0",
+        "-1",
+        "-2",
+        "1",
+        "2"
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: Calculamos el determinante $\\Delta_s$ con filas $(1, 1, 1)$, $(2, 3, 1)$ y $(1, 2, m)$. Descendentes: $3m + 1 + 4 = 3m + 5$. Ascendentes: $3 + 2 + 2m = 2m + 5$. Resta: $(3m + 5) - (2m + 5) = m$. Paso 2: Igualamos $\\Delta_s = 0$, resultando $m = 0$. Paso 3: Verificamos por Gauss con $m = 0$: fila 2 menos $2 \\times$ fila 1 da $(0, 1, -1 | -1)$; fila 3 menos fila 1 da $(0, 1, -1 | 1)$. Paso 4: Restamos estas dos filas nuevas: $(0, 0, 0 | 2)$, lo cual es una contradicción (sistema incompatible). Por tanto $m = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre dos sistemas lineales equivalentes S y T de orden 2×2 con $\\Delta_s$ diferente de cero, evalúa los enunciados:\nI. Ambos sistemas poseen exactamente el mismo conjunto solución.\nII. Pueden transformarse uno en otro usando operaciones elementales.\nIII. S y T tienen necesariamente los mismos coeficientes en sus ecuaciones.\nIV. La regla de Cramer entrega los mismos valores de x e y en ambos.\nSon correctos",
+      "opts": [
+        "Solo I y II",
+        "Solo II y III",
+        "I, III y IV",
+        "I, II y IV",
+        "Solo III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Por definición, dos sistemas equivalentes comparten igual conjunto solución (I correcta). Paso 2: Las operaciones elementales generan sistemas equivalentes (II correcta). Paso 3: III es falsa porque pueden tener coeficientes distintos y proporcionales o combinados. Paso 4: Como ambos tienen solución única igual, Cramer devuelve idénticos valores de x e y (IV correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un sistema lineal 3×3 se analiza tanto con la regla de Cramer como con el método de Gauss. Considera los resultados posibles al comparar ambos enfoques:",
+      "proposiciones": [
+        {
+          "texto": "Si el sistema tiene 2 ecuaciones y 3 incógnitas, Cramer no aplica directamente.",
+          "correct": true
+        },
+        {
+          "texto": "Si una columna de coeficientes se repite exactamente, el sistema tiene solución única.",
+          "correct": false
+        },
+        {
+          "texto": "Cuando $\\Delta_s = 0$, los numeradores de Cramer ayudan a detectar incompatibilidad.",
+          "correct": true
+        },
+        {
+          "texto": "Gauss siempre requiere calcular el determinante de la matriz aumentada.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: Cramer exige igual número de ecuaciones e incógnitas (proposición 1 verdadera). Paso 2: Dos columnas idénticas anulan el determinante, impidiendo solución única (proposición 2 falsa). Paso 3: Si $\\Delta_s = 0$ y algún $\\Delta_i$ difiere de cero, el sistema es incompatible (proposición 3 verdadera). Paso 4: Gauss trabaja con operaciones elementales de fila, sin necesidad de determinantes (proposición 4 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un sistema lineal cuadrado donde se sustituye la columna de la incógnita por los términos independientes se forma ___1___; si $\\Delta_s = 0$ y al menos uno de estos determinantes resulta ___2___, el sistema es incompatible, mientras que en un sistema homogéneo jamás ocurre incompatibilidad porque siempre verifica la ___3___.",
+      "opts": [
+        [
+          "el determinante del sistema",
+          "diferente de cero",
+          "solución trivial"
+        ],
+        [
+          "el determinante de la incógnita",
+          "diferente de cero",
+          "solución trivial"
+        ],
+        [
+          "el determinante de la incógnita",
+          "igual a cero",
+          "solución trivial"
+        ],
+        [
+          "el determinante de la incógnita",
+          "diferente de cero",
+          "sustitución inversa"
+        ],
+        [
+          "la matriz aumentada",
+          "igual a cero",
+          "solución no trivial"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: Reemplazar la columna de una variable por los términos independientes construye el determinante de dicha incógnita. Paso 2: Cuando $\\Delta_s = 0$ pero algún determinante de incógnita no es nulo, el sistema carece de solución (incompatible). Paso 3: Los sistemas homogéneos siempre son compatibles porque admiten la solución trivial donde todas las incógnitas valen cero."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Al evaluar la estrategia óptima ante tres escenarios distintos de sistemas lineales, relaciona cada escenario con su decisión matemática correcta:",
+      "columnaA": [
+        "1. Sistema cuadrado 2×2 con $\\Delta_s$ diferente de 0",
+        "2. Sistema homogéneo 3×3 con dos filas iguales",
+        "3. Sistema 4×4 con filas escalonables"
+      ],
+      "columnaB": [
+        "a) Tiene infinitas soluciones no triviales",
+        "b) Admite solución única mediante Cramer",
+        "c) Conviene reducirlo mediante el método de Gauss"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 4,
+      "explicacion": "1b: Con igual número de ecuaciones e incógnitas y $\\Delta_s$ no nulo, Cramer garantiza solución única. 2a: Dos filas iguales anulan el determinante, y al ser homogéneo implica infinitas soluciones no triviales. 3c: El método de Gauss es eficaz en sistemas grandes mediante matriz aumentada y forma escalonada."
+    }
+  ]
+}

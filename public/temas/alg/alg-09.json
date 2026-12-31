@@ -1,0 +1,1426 @@
+{
+  "curso": "Álgebra",
+  "tema": "Números complejos y Módulo y conjugado de complejos",
+  "glosario": {
+    "afijo": "Punto del plano que representa un complejo.",
+    "argumento": "Ángulo entre el eje real y el vector.",
+    "conjugado": "Complejo con signo opuesto en parte imaginaria.",
+    "complejo": "Número formado por parte real e imaginaria.",
+    "módulo": "Distancia desde el origen hasta el afijo.",
+    "opuesto": "Complejo con ambos signos de componentes invertidos.",
+    "unidad imaginaria": "Número cuyo cuadrado es igual a menos uno."
+  },
+  "theory": [
+    {
+      "titulo": "Forma binómica",
+      "puntos": [
+        {
+          "texto": "Un «número complejo» tiene la forma $z = a + bi$.",
+          "explicacion": "Esta expresión reúne un componente real $a$ y un componente imaginario $bi$ con $a$ y $b$ pertenecientes a los números reales. Permite operar con cantidades que amplían los reales usando la unidad imaginaria $i$."
+        },
+        {
+          "texto": "La «unidad imaginaria» $i$ cumple la igualdad $i^{2} = -1$.",
+          "explicacion": "A diferencia de cualquier número real cuyo cuadrado nunca es negativo, elevar $i$ al cuadrado produce $-1$. Esta propiedad fundamental permite reemplazar cada potencia $i^{2}$ al multiplicar o dividir complejos."
+        },
+        {
+          "texto": "La «parte real» de $z$ se denota como $\\operatorname{Re}(z) = a$.",
+          "explicacion": "Corresponde al término real que no acompaña a la unidad imaginaria $i$ en la forma binómica. Por ejemplo, en $z = 3 + 4i$, la parte real es $3$."
+        },
+        {
+          "texto": "La «parte imaginaria» de $z$ se denota como $\\operatorname{Im}(z) = b$.",
+          "explicacion": "Es el coeficiente real que multiplica a la unidad imaginaria $i$, sin incluir a $i$ en el resultado. Por ejemplo, en $z = 3 + 4i$, la parte imaginaria es $4$."
+        },
+        {
+          "texto": "Los números complejos no poseen una «relación de orden».",
+          "explicacion": "Al ampliar los reales para incluir $i$, no es posible establecer si un complejo es mayor o menor que otro de forma consistente. Por ello, nunca se escriben desigualdades directamente entre complejos."
+        }
+      ]
+    },
+    {
+      "titulo": "Plano complejo",
+      "puntos": [
+        {
+          "texto": "El «plano complejo» representa gráficamente a cada número complejo.",
+          "explicacion": "Como un complejo queda definido por dos valores reales $a$ y $b$, puede ubicarse en un sistema de dos ejes perpendiculares."
+        },
+        {
+          "texto": "El plano complejo también recibe el nombre de «plano de Argand».",
+          "explicacion": "Es la denominación equivalente para el plano cartesiano donde se grafican los números complejos mediante pares ordenados $(a, b)$."
+        },
+        {
+          "texto": "El punto $(a, b)$ en el plano se llama «afijo».",
+          "explicacion": "Cada complejo $z = a + bi$ corresponde de manera única al punto de coordenadas $(a, b)$, donde la primera componente es la parte real y la segunda es la parte imaginaria."
+        },
+        {
+          "texto": "El eje horizontal funciona como «eje real».",
+          "explicacion": "Sobre este eje se ubica el valor de $a = \\operatorname{Re}(z)$, de modo que los complejos con $b = 0$ quedan situados exactamente sobre la recta horizontal."
+        },
+        {
+          "texto": "El eje vertical funciona como «eje imaginario».",
+          "explicacion": "Sobre este eje se ubica el valor de $b = \\operatorname{Im}(z)$, de modo que los complejos con $a = 0$ quedan situados sobre la recta vertical."
+        }
+      ]
+    },
+    {
+      "titulo": "Clasificación",
+      "puntos": [
+        {
+          "texto": "Un «complejo real» cumple la condición $b = 0$.",
+          "explicacion": "Al anularse su parte imaginaria, toma la forma $z = a + 0i = a$. Así se comprueba que todo número real es un caso particular de número complejo."
+        },
+        {
+          "texto": "Un «imaginario puro» cumple la condición $a = 0$.",
+          "explicacion": "Al anularse su parte real, el número queda expresado como $z = 0 + bi = bi$. En el plano complejo, todos sus puntos se ubican sobre el eje imaginario."
+        },
+        {
+          "texto": "El «opuesto» de $z = a + bi$ es $-z = -a - bi$.",
+          "explicacion": "Se obtiene cambiando el signo tanto a la parte real como a la parte imaginaria. Al sumar $z$ con su opuesto $-z$, el resultado es siempre $0$."
+        }
+      ]
+    },
+    {
+      "titulo": "Igualdad",
+      "puntos": [
+        {
+          "texto": "Dos complejos son «iguales» si coinciden sus dos componentes.",
+          "explicacion": "Si $a + bi = c + di$, necesariamente se cumplen dos igualdades simultáneas entre reales: $a = c$ y $b = d$. Esto permite plantear ecuaciones separadas para la parte real y la imaginaria."
+        },
+        {
+          "texto": "El cociente $(a + bi) \\div (c + di)$ es «real» si $a \\div c = b \\div d$.",
+          "explicacion": "Esta condición evita desarrollar toda la división cuando solo se necesita asegurar que la parte imaginaria del resultado sea cero. Por ejemplo, en $(6 + 4i) \\div (3 + 2i)$, se cumple $6 \\div 3 = 2$ y $4 \\div 2 = 2$, por lo que el cociente es $2$."
+        },
+        {
+          "texto": "Una ecuación cuadrática con «discriminante negativo» tiene raíces complejas.",
+          "explicacion": "Cuando el término bajo la raíz cuadrada resulta negativo, no existe solución en los números reales, pero la unidad imaginaria $i$ permite expresar las dos raíces en el conjunto de los complejos."
+        }
+      ]
+    },
+    {
+      "titulo": "Potencias de i",
+      "puntos": [
+        {
+          "texto": "La potencia «cero» de la unidad imaginaria vale $i^{0} = 1$.",
+          "explicacion": "Sigue la convención general de potenciación y marca el punto de partida del ciclo de cuatro valores que se repite en todas las potencias enteras de $i$."
+        },
+        {
+          "texto": "La potencia «uno» de la unidad imaginaria vale $i^{1} = i$.",
+          "explicacion": "Aparece cada vez que el exponente entero deja resto $1$ al dividirse entre $4$, pues el factor $i^{4}$ equivale a $1$."
+        },
+        {
+          "texto": "La potencia «dos» de la unidad imaginaria vale $i^{2} = -1$.",
+          "explicacion": "Es la propiedad definitoria de $i$ y se obtiene siempre que el exponente entero deja resto $2$ al dividirse entre $4$."
+        },
+        {
+          "texto": "La potencia «tres» de la unidad imaginaria vale $i^{3} = -i$.",
+          "explicacion": "Resulta de multiplicar $i^{2} \\times i = (-1) \\times i = -i$. Aparece cuando el exponente entero deja resto $3$ al dividirse entre $4$."
+        },
+        {
+          "texto": "La potencia «cuatro» de la unidad imaginaria vale $i^{4} = 1$.",
+          "explicacion": "Se obtiene al multiplicar $i^{2} \\times i^{2} = (-1) \\times (-1) = 1$. A partir de este valor, las potencias enteras vuelven a repetirse en el mismo orden."
+        },
+        {
+          "texto": "Para reducir $i^{n}$ se divide el «exponente» $n$ entre cuatro.",
+          "explicacion": "Como $i^{4} = 1$, todo múltiplo de $4$ en el exponente desaparece y solo importa el resto $r$, quedando $i^{n} = i^{r}$. Por ejemplo, para $i^{27}$, se calcula $27 = 4 \\times 6 + 3$, por lo que $i^{27} = i^{3} = -i$."
+        },
+        {
+          "texto": "Cuatro «potencias consecutivas» de $i$ suman siempre cero.",
+          "explicacion": "En cualquier grupo de cuatro exponentes seguidos aparecen exactamente los cuatro valores del ciclo: $i + (-1) + (-i) + 1 = 0$. Esto permite cancelar bloques completos de cuatro términos consecutivos."
+        },
+        {
+          "texto": "Una potencia «negativa» cumple la igualdad $i^{-n} = 1 \\div i^{n}$.",
+          "explicacion": "Primero se expresa como fracción con exponente positivo y luego se reduce el denominador según el resto de dividir $n$ entre $4$. Por ejemplo, $i^{-2} = 1 \\div i^{2} = 1 \\div (-1) = -1$."
+        }
+      ]
+    },
+    {
+      "titulo": "Operaciones binómicas",
+      "puntos": [
+        {
+          "texto": "La «suma y resta» operan partes reales e imaginarias por separado.",
+          "explicacion": "Se agrupan los términos sin $i$ y los coeficientes de $i$ de forma independiente. Por ejemplo, $(2 + 3i) + (1 - i) = (2 + 1) + (3 - 1)i = 3 + 2i$."
+        },
+        {
+          "texto": "La «multiplicación» cumple $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$.",
+          "explicacion": "Se aplica la propiedad distributiva como con binomios y luego se sustituye $i^{2}$ por $-1$. Por ejemplo, $(2 + 3i)(1 - i) = (2 \\times 1 - 3 \\times (-1)) + (2 \\times (-1) + 3 \\times 1)i = 5 + i$."
+        },
+        {
+          "texto": "El producto $(a + bi)(a - bi)$ es igual a «$a^{2} + b^{2}$».",
+          "explicacion": "Al multiplicar un complejo por su conjugado, los términos imaginarios se cancelan y $-b^{2}i^{2}$ se convierte en $+b^{2}$. Por ejemplo, $(3 + 4i)(3 - 4i) = 3^{2} + 4^{2} = 9 + 16 = 25$."
+        },
+        {
+          "texto": "La «división» multiplica ambos términos por el conjugado del denominador.",
+          "explicacion": "Este paso elimina la unidad imaginaria del denominador porque lo transforma en un número real positivo. Por ejemplo, $(3 + i) \\div (1 - i) = ((3 + i)(1 + i)) \\div ((1 - i)(1 + i)) = (3 + 4i + i^{2}) \\div (1^{2} + 1^{2}) = (2 + 4i) \\div 2 = 1 + 2i$."
+        },
+        {
+          "texto": "El cuadrado notable «$(1 + i)^{2}$» es igual a $2i$.",
+          "explicacion": "Al desarrollar el binomio se obtiene $1^{2} + 2(1)(i) + i^{2} = 1 + 2i - 1 = 2i$. Sirve para simplificar potencias altas de $1 + i$ sin multiplicar factor por factor."
+        },
+        {
+          "texto": "El cuadrado notable «$(1 - i)^{2}$» es igual a $-2i$.",
+          "explicacion": "Al desarrollar el binomio se obtiene $1^{2} - 2(1)(i) + i^{2} = 1 - 2i - 1 = -2i$. Permite reducir rápidamente potencias pares de $1 - i$."
+        },
+        {
+          "texto": "La cuarta potencia «$(1 + i)^{4}$» es igual a $-4$.",
+          "explicacion": "Se deduce al elevar al cuadrado el resultado anterior: $((1 + i)^{2})^{2} = (2i)^{2} = 4i^{2} = 4(-1) = -4$."
+        },
+        {
+          "texto": "La cuarta potencia «$(1 - i)^{4}$» es igual a $-4$.",
+          "explicacion": "Se deduce de forma análoga: $((1 - i)^{2})^{2} = (-2i)^{2} = 4i^{2} = 4(-1) = -4$. Así ambas cuartas potencias coinciden en valor."
+        }
+      ]
+    },
+    {
+      "titulo": "Conjugado",
+      "puntos": [
+        {
+          "texto": "El «conjugado» de $z = a + bi$ es $\\bar{z} = a - bi$.",
+          "explicacion": "Consiste en conservar la parte real y cambiar únicamente el signo de la parte imaginaria. Por ejemplo, el conjugado de $z = 1 + 2i$ es $\\bar{z} = 1 - 2i$."
+        },
+        {
+          "texto": "Un complejo y su conjugado son «simétricos» respecto al eje real.",
+          "explicacion": "En el plano complejo comparten la misma coordenada horizontal $a$ y tienen coordenadas verticales opuestas $b$ y $-b$, quedando reflejados como espejo frente al eje real."
+        },
+        {
+          "texto": "La suma $z + \\bar{z}$ es igual a «$2 \\times \\operatorname{Re}(z)$».",
+          "explicacion": "Al sumar $(a + bi) + (a - bi)$, las partes imaginarias opuestas se cancelan y quedan dos veces la parte real. Por ejemplo, con $z = 3 + 2i$, se obtiene $(3 + 2i) + (3 - 2i) = 6 = 2 \\times 3$."
+        },
+        {
+          "texto": "La diferencia $z - \\bar{z}$ es igual a «$2i \\times \\operatorname{Im}(z)$».",
+          "explicacion": "Al restar $(a + bi) - (a - bi)$, las partes reales se cancelan y se duplica el término imaginario. Por ejemplo, con $z = 3 + 2i$, se obtiene $(3 + 2i) - (3 - 2i) = 4i = 2i \\times 2$."
+        },
+        {
+          "texto": "El producto $z \\times \\bar{z}$ resulta igual a «$a^{2} + b^{2}$».",
+          "explicacion": "El resultado es siempre un número real positivo cuando $z$ es distinto de cero, porque suma dos cuadrados. Por ejemplo, con $z = 3 + 4i$, se calcula $(3 + 4i)(3 - 4i) = 9 + 16 = 25$."
+        },
+        {
+          "texto": "El conjugado se «distribuye» sobre la suma, producto y división.",
+          "explicacion": "Se cumple que $\\overline{z_{1} + z_{2}} = \\bar{z}_{1} + \\bar{z}_{2}$, $\\overline{z_{1} \\times z_{2}} = \\bar{z}_{1} \\times \\bar{z}_{2}$ y $\\overline{z_{1} \\div z_{2}} = \\bar{z}_{1} \\div \\bar{z}_{2}$, siempre que el divisor $z_{2}$ sea distinto de cero."
+        },
+        {
+          "texto": "Un complejo es «real» cuando coincide con su conjugado.",
+          "explicacion": "La igualdad $z = \\bar{z}$ obliga a que $b = -b$, lo cual solo ocurre si $b = 0$. Es un criterio directo para identificar complejos reales sin despejar por separado."
+        }
+      ]
+    },
+    {
+      "titulo": "Módulo",
+      "puntos": [
+        {
+          "texto": "El «módulo» de $z = a + bi$ es $|z| = \\sqrt{a^{2} + b^{2}}$.",
+          "explicacion": "Toma únicamente los coeficientes reales $a$ y $b$, sin incluir la unidad imaginaria $i$. Por ejemplo, para $z = 3 + 4i$, se calcula $|z| = \\sqrt{3^{2} + 4^{2}} = \\sqrt{9 + 16} = \\sqrt{25} = 5$."
+        },
+        {
+          "texto": "El módulo mide la «distancia» del origen al punto $(a, b)$.",
+          "explicacion": "En el plano complejo, la parte real $a$ y la parte imaginaria $b$ forman los catetos de un triángulo rectángulo cuya hipotenusa es el segmento que une $(0, 0)$ con $(a, b)$."
+        },
+        {
+          "texto": "El módulo es «no negativo» y vale cero solo si $z = 0$.",
+          "explicacion": "Como proviene de una raíz cuadrada principal de una suma de cuadrados reales, siempre cumple $|z| \\geq 0$. La única forma de que la distancia al origen sea cero es que $a = 0$ y $b = 0$."
+        },
+        {
+          "texto": "Un complejo y su conjugado tienen el «mismo módulo».",
+          "explicacion": "Se cumple $|z| = |\\bar{z}|$ porque al elevar $b$ y $-b$ al cuadrado se obtiene el mismo número positivo $b^{2}$, por lo que ambos vectores miden lo mismo."
+        },
+        {
+          "texto": "El «cuadrado del módulo» cumple $|z|^{2} = z \\times \\bar{z}$.",
+          "explicacion": "Conecta directamente ambas operaciones: $|z|^{2} = a^{2} + b^{2} = (a + bi)(a - bi)$. Por ejemplo, si $z = 2 + 3i$, entonces $|z|^{2} = 2^{2} + 3^{2} = 13$."
+        },
+        {
+          "texto": "El «inverso multiplicativo» se calcula como $z^{-1} = \\bar{z} \\div |z|^{2}$.",
+          "explicacion": "Se deduce de $z \\times \\bar{z} = |z|^{2}$ al dividir entre $|z|^{2}$, por lo que requiere $z$ distinto de cero. Por ejemplo, para $z = 3 + 2i$, $|z|^{2} = 13$ y $z^{-1} = (3 - 2i) \\div 13$."
+        },
+        {
+          "texto": "El módulo del «producto» equivale al producto de los módulos.",
+          "explicacion": "La propiedad $|z_{1} \\times z_{2}| = |z_{1}| \\times |z_{2}|$ evita multiplicar complejos antes de hallar su longitud. Por ejemplo, $|(3 + 4i)(1 - i)| = \\sqrt{25} \\times \\sqrt{2} = 5\\sqrt{2}$."
+        },
+        {
+          "texto": "El módulo del «cociente» equivale al cociente de los módulos.",
+          "explicacion": "Se cumple $|z_{1} \\div z_{2}| = |z_{1}| \\div |z_{2}|$ siempre que el denominador $z_{2}$ sea distinto de cero. Por ejemplo, $|(3 + 4i) \\div (1 - i)| = 5 \\div \\sqrt{2}$."
+        },
+        {
+          "texto": "La «desigualdad triangular» establece que $|z_{1} + z_{2}| \\leq |z_{1}| + |z_{2}|$.",
+          "explicacion": "El módulo de una suma nunca supera la suma de los módulos individuales. Se convierte en igualdad solo cuando un complejo es múltiplo positivo del otro, es decir, comparten la misma semirrecta desde el origen."
+        }
+      ]
+    },
+    {
+      "titulo": "Forma polar",
+      "puntos": [
+        {
+          "texto": "La «forma trigonométrica» escribe $z = r(\\cos \\theta + i \\operatorname{sen} \\theta)$.",
+          "explicacion": "Expresa un complejo distinto de cero mediante su módulo $r = |z|$ y su ángulo $\\theta$ en lugar de sus componentes rectangulares $a$ y $b$. Se aplica cuando $z$ es distinto de cero."
+        },
+        {
+          "texto": "El número $r$ representa el «módulo» en forma trigonométrica.",
+          "explicacion": "Indica la longitud del vector desde el origen $(0, 0)$ hasta el afijo $(a, b)$ del complejo."
+        },
+        {
+          "texto": "El ángulo $\\theta$ representa el «argumento» del complejo.",
+          "explicacion": "Mide el ángulo que forma el vector del complejo con la parte positiva del eje real."
+        },
+        {
+          "texto": "El «argumento principal» pertenece al intervalo $(-\\pi, \\pi]$.",
+          "explicacion": "Como sumar vueltas completas de $2\\pi$ no cambia la posición del punto, se elige un único ángulo dentro de este intervalo para identificar al complejo sin ambigüedad."
+        },
+        {
+          "texto": "El ángulo se «ajusta» según el cuadrante del afijo $(a, b)$.",
+          "explicacion": "Si el punto está en el segundo cuadrante ($a < 0$ y $b > 0$) se suma $180^{\\circ}$ al ángulo obtenido con la tangente, y si está en el tercer cuadrante ($a < 0$ y $b < 0$) se resta $180^{\\circ}$."
+        },
+        {
+          "texto": "El «producto polar» multiplica módulos y suma argumentos.",
+          "explicacion": "En forma polar es más directo multiplicar complejos sin desarrollar binomios: si $z_{1}$ tiene módulo $r_{1}$ y ángulo $\\theta_{1}$, y $z_{2}$ tiene $r_{2}$ y $\\theta_{2}$, el producto tiene módulo $r_{1} \\times r_{2}$ y ángulo $\\theta_{1} + \\theta_{2}$."
+        },
+        {
+          "texto": "El «cociente polar» divide módulos y resta argumentos.",
+          "explicacion": "Para un divisor distinto de cero, el cociente obtiene un módulo igual a $r_{1} \\div r_{2}$ y un argumento igual a $\\theta_{1} - \\theta_{2}$."
+        },
+        {
+          "texto": "La «fórmula de De Moivre» calcula $z^{n} = r^{n}(\\cos(n\\theta) + i \\operatorname{sen}(n\\theta))$.",
+          "explicacion": "Permite obtener potencias enteras positivas elevando el módulo a la $n$ y multiplicando el argumento por $n$. Por ejemplo, con $r = \\sqrt{2}$ y $\\theta = 45^{\\circ}$, elevar al cuadrado da $r^{2} = 2$ y $2\\theta = 90^{\\circ}$, es decir $2(\\cos 90^{\\circ} + i \\operatorname{sen} 90^{\\circ}) = 2i$."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al modelar la impedancia de un circuito se obtiene $z = 5 - 3i$, donde $a$ y $b$ son reales. Según la forma binómica de un número complejo, el par $(a, b)$ que define a $z$ es",
+      "opts": [
+        "$(5, -3)$",
+        "$(5, 3)$",
+        "$(-3, 5)$",
+        "$(5, -3i)$",
+        "$(3, -5)$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $z = 5 - 3i$. 2. Relación: forma binómica $z = a + bi$ con $a, b$ reales. 3. Operación: al comparar, $a = 5$ y $b = -3$. 4. Respuesta válida: $(5, -3)$. 5. Distractores: $(5, 3)$ omite el signo de $b$; $(-3, 5)$ invierte el orden; $(5, -3i)$ incluye la unidad imaginaria $i$ dentro de $b$; $(3, -5)$ intercambia valores y signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al simplificar un producto algebraico surge la expresión $3i^{2} + 5$. Aplicando la propiedad fundamental de la unidad imaginaria $i$, el valor real que se obtiene es",
+      "opts": [
+        "$8$",
+        "$-2$",
+        "$2$",
+        "$-8$",
+        "$5$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $3i^{2} + 5$. 2. Relación: $i^{2} = -1$. 3. Operación: $3(-1) + 5 = -3 + 5 = 2$. 4. Respuesta válida: $2$. 5. Distractores: $8$ usa $i^{2} = 1$; $-2$ calcula $-3 + 5$ con signo incorrecto; $-8$ cambia ambos signos; $5$ omite el término con $i^{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la expresión $z = -7 + 2i + 4$, se requiere identificar $\\operatorname{Re}(z)$ antes de continuar el cálculo. El valor que corresponde a la parte real de $z$ es",
+      "opts": [
+        "$-7$",
+        "$2$",
+        "$4$",
+        "$-3$",
+        "$3$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $z = -7 + 2i + 4$. 2. Relación: $\\operatorname{Re}(z)$ es el término real sin $i$. 3. Operación: $-7 + 4 = -3$. 4. Respuesta válida: $-3$. 5. Distractores: $-7$ y $4$ toman solo uno de los términos reales; $2$ corresponde a $\\operatorname{Im}(z)$; $3$ comete error de signo al sumar $-7 + 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el complejo $w = 6 - 9i$, un estudiante debe registrar únicamente $\\operatorname{Im}(w)$ en una tabla de coeficientes reales. El dato correcto que debe anotar es",
+      "opts": [
+        "$-9i$",
+        "$-9$",
+        "$9$",
+        "$6$",
+        "$9i$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $w = 6 - 9i$. 2. Relación: $\\operatorname{Im}(w) = b$ es el coeficiente real de $i$, sin incluir $i$. 3. Operación: el coeficiente de $i$ es $-9$. 4. Respuesta válida: $-9$. 5. Distractores: $-9i$ y $9i$ incluyen indebidamente a $i$; $9$ pierde el signo negativo; $6$ corresponde a $\\operatorname{Re}(w)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere los complejos $z_{1} = 2 + 3i$ y $z_{2} = 5 + i$ y evalúe los siguientes enunciados:\nI. Es válido afirmar que $z_{1} < z_{2}$ porque $2 < 5$.\nII. No se puede escribir una desigualdad entre $z_{1}$ y $z_{2}$.\nIII. Solo se comparan con desigualdad sus componentes reales por separado.\n¿Cuáles de los enunciados anteriores son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $z_{1} = 2 + 3i$ y $z_{2} = 5 + i$. 2. Relación: los complejos carecen de relación de orden. 3. Análisis: I es falso porque no existe orden entre complejos; II es verdadero; III es verdadero porque las partes reales sí son números reales comparables. 4. Respuesta válida: II y III. 5. Distractores: las otras combinaciones aceptan I o descartan II o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico ubica señales representadas por $z_{1} = 3 + 2i$ y $z_{2} = 3 - 2i$ en el plano complejo. La posición relativa correcta entre ambos puntos en ese plano es",
+      "opts": [
+        "Coinciden en el mismo punto",
+        "Igual ordenada y abscisas opuestas",
+        "Igual abscisa y ordenadas opuestas",
+        "Ambos están sobre el eje real",
+        "Ambos están sobre el eje imaginario"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $z_{1} = 3 + 2i$ y $z_{2} = 3 - 2i$. 2. Relación: el plano complejo representa cada complejo con coordenadas $(a, b)$. 3. Operación: los puntos son $(3, 2)$ y $(3, -2)$. 4. Respuesta válida: igual abscisa ($3$) y ordenadas opuestas ($2$ y $-2$). 5. Distractores: invierten ejes, los superponen o anulan alguna coordenada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un gráfico de dos ejes perpendiculares muestra los puntos $(1, 4)$ y $(-2, 3)$ asociados a complejos. El nombre alternativo de este sistema de representación es",
+      "opts": [
+        "Plano de Argand",
+        "Eje de coordenadas reales",
+        "Recta numérica extendida",
+        "Plano de potencias",
+        "Diagrama de discriminantes"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: sistema cartesiano que representa complejos $(a, b)$. 2. Relación: el plano complejo recibe el nombre de plano de Argand. 3. Respuesta válida: Plano de Argand. 4. Distractores: los demás no nombran al plano complejo descrito en la teoría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en el plano complejo se representa $z = -4 + 7i$, las coordenadas exactas de su afijo corresponden al par ordenado",
+      "opts": [
+        "$(7, -4)$",
+        "$(4, -7)$",
+        "$(-4, -7)$",
+        "$(-4, 7)$",
+        "$(-4, 7i)$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $z = -4 + 7i$. 2. Relación: el afijo de $z = a + bi$ es el punto $(a, b)$. 3. Operación: $a = -4$ y $b = 7$, por lo que el afijo es $(-4, 7)$. 4. Respuesta válida: $(-4, 7)$. 5. Distractores: $(7, -4)$ invierte componentes; $(4, -7)$ y $(-4, -7)$ cambian signos; $(-4, 7i)$ incluye a $i$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el plano complejo se marcan los afijos $P(3, 0)$, $Q(0, 3)$ y $R(-5, 0)$. Los puntos que se ubican exactamente sobre el eje real son",
+      "opts": [
+        "Solo P",
+        "Solo Q",
+        "P y Q",
+        "Q y R",
+        "P y R"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $P(3, 0)$, $Q(0, 3)$, $R(-5, 0)$. 2. Relación: el eje real es el eje horizontal, donde $b = 0$. 3. Análisis: $P$ y $R$ tienen ordenada $0$; $Q$ tiene abscisa $0$. 4. Respuesta válida: P y R. 5. Distractores: incluyen $Q$ o excluyen uno de los puntos con $b = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dadas las ubicaciones $A(0, -6)$, $B(2, 0)$ y $C(0, 4)$ en el plano complejo, evalúe los enunciados:\nI. El afijo $A$ pertenece al eje imaginario.\nII. El afijo $B$ pertenece al eje imaginario.\nIII. El afijo $C$ pertenece al eje imaginario.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "I y II",
+        "Solo III",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $A(0, -6)$, $B(2, 0)$, $C(0, 4)$. 2. Relación: el eje imaginario es el eje vertical, donde $a = 0$. 3. Análisis: $A$ y $C$ cumplen $a = 0$ (verdaderos); $B$ tiene $a = 2$ (falso). 4. Respuesta válida: I y III. 5. Distractores: consideran $B$ en el eje vertical o descartan $A$ o $C$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que el complejo $z = (2m - 4) + (m - 3)i$ sea clasificado como un complejo real, el valor real de $m$ debe ser",
+      "opts": [
+        "$3$",
+        "$2$",
+        "$-3$",
+        "$0$",
+        "$4$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $z = (2m - 4) + (m - 3)i$. 2. Relación: complejo real implica parte imaginaria $b = 0$. 3. Operación: $m - 3 = 0$, luego $m = 3$. 4. Respuesta válida: $3$. 5. Distractores: $2$ anula la parte real; $-3$ cambia el signo al despejar; $0$ y $4$ no anulan $m - 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una expresión algebraica se tiene $w = (3k - 9) + (k + 2)i$. Si $w$ debe ser un imaginario puro, el valor real que debe tomar $k$ es",
+      "opts": [
+        "$-2$",
+        "$2$",
+        "$3$",
+        "$-3$",
+        "$9$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $w = (3k - 9) + (k + 2)i$. 2. Relación: imaginario puro implica parte real $a = 0$. 3. Operación: $3k - 9 = 0$, luego $k = 3$. 4. Respuesta válida: $3$. 5. Distractores: $-2$ anula la parte imaginaria; $2$ y $-3$ fallan en el signo; $9$ omite dividir entre $3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado $z = -5 + 8i$, el complejo que al sumarse con $z$ produce exactamente cero es",
+      "opts": [
+        "$5 + 8i$",
+        "$-5 - 8i$",
+        "$-8 + 5i$",
+        "$8 - 5i$",
+        "$5 - 8i$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $z = -5 + 8i$. 2. Relación: el opuesto es $-z = -a - bi$, y $z + (-z) = 0$. 3. Operación: $-z = -(-5) - 8i = 5 - 8i$. 4. Respuesta válida: $5 - 8i$. 5. Distractores: $5 + 8i$ y $-5 - 8i$ cambian solo un signo; los otros intercambian componentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se cumple la igualdad $(2x - 1) + 6i = 7 + (3y)i$ con $x, y$ reales, el valor de $x + y$ es",
+      "opts": [
+        "$5$",
+        "$6$",
+        "$7$",
+        "$4$",
+        "$8$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $(2x - 1) + 6i = 7 + 3yi$. 2. Relación: dos complejos son iguales si coinciden sus partes reales e imaginarias. 3. Operación: $2x - 1 = 7$ da $x = 4$; $3y = 6$ da $y = 2$. Luego $x + y = 4 + 2 = 6$. 4. Respuesta válida: $6$. 5. Distractores: $5$ usa $x = 3$; $7$ usa $y = 3$; $4$ y $8$ fallan en el despeje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que el cociente $(6 + ki) \\div (3 + 2i)$ resulte ser un número real, el valor de $k$ debe ser",
+      "opts": [
+        "$2$",
+        "$3$",
+        "$6$",
+        "$4$",
+        "$1$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: cociente $(6 + ki) \\div (3 + 2i)$. 2. Relación: $(a + bi) \\div (c + di)$ es real si $a \\div c = b \\div d$. 3. Operación: $6 \\div 3 = k \\div 2$, entonces $2 = k \\div 2$, de donde $k = 4$. 4. Respuesta válida: $4$. 5. Distractores: $2$ copia el cociente; $3$ y $6$ copian coeficientes; $1$ invierte la proporción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ecuación cuadrática real tiene discriminante igual a $-16$. Respecto a la naturaleza de sus soluciones, evalúe:\nI. No existen soluciones en el conjunto de los reales.\nII. Posee dos raíces en el conjunto de los complejos.\nIII. La unidad imaginaria permite expresar dichas raíces.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: discriminante negativo ($-16$). 2. Relación: discriminante negativo produce raíces complejas usando $i$. 3. Análisis: I, II y III son verdaderos. 4. Respuesta válida: I, II y III. 5. Distractores: omiten al menos una consecuencia directa de tener discriminante negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la expresión $7 \\times i^{0} - 2$ usando el convenio de la potencia cero de $i$, el resultado es",
+      "opts": [
+        "$5$",
+        "$-2$",
+        "$7$",
+        "$9$",
+        "$0$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $7 \\times i^{0} - 2$. 2. Relación: $i^{0} = 1$. 3. Operación: $7(1) - 2 = 5$. 4. Respuesta válida: $5$. 5. Distractores: $-2$ asume $i^{0} = 0$; $7$ omite restar $2$; $9$ suma en vez de restar; $0$ anula la expresión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una simplificación se obtiene $3i^{1} + 2i^{1} - 4i$. El valor simplificado que corresponde a esta suma es",
+      "opts": [
+        "$1$",
+        "$0$",
+        "$-i$",
+        "$5i$",
+        "$i$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $3i^{1} + 2i^{1} - 4i$. 2. Relación: $i^{1} = i$. 3. Operación: $(3 + 2 - 4)i = 1i = i$. 4. Respuesta válida: $i$. 5. Distractores: $1$ omite la unidad imaginaria; $-i$ cambia el signo; $5i$ omite restar $4i$; $0$ calcula mal $5 - 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en una reducción algebraica aparece $4i^{2} + 6$, el número real equivalente al evaluar la potencia es",
+      "opts": [
+        "$10$",
+        "$2$",
+        "$-2$",
+        "$-10$",
+        "$6$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $4i^{2} + 6$. 2. Relación: $i^{2} = -1$. 3. Operación: $4(-1) + 6 = -4 + 6 = 2$. 4. Respuesta válida: $2$. 5. Distractores: $10$ usa $i^{2} = 1$; $-2$ falla el signo de $6 - 4$; $-10$ niega ambos; $6$ anula $i^{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sustituir $i^{3}$ en la expresión $2i^{3} + 5i$, el término resultante es",
+      "opts": [
+        "$7i$",
+        "$-3i$",
+        "$-7i$",
+        "$3i$",
+        "$3$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $2i^{3} + 5i$. 2. Relación: $i^{3} = -i$. 3. Operación: $2(-i) + 5i = -2i + 5i = 3i$. 4. Respuesta válida: $3i$. 5. Distractores: $7i$ usa $i^{3} = i$; $-3i$ invierte el signo; $-7i$ cambia ambos; $3$ omite $i$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la expresión $9i^{4} - 4i^{4}$, el valor final obtenido es",
+      "opts": [
+        "$5i$",
+        "$-5$",
+        "$0$",
+        "$13$",
+        "$5$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $9i^{4} - 4i^{4}$. 2. Relación: $i^{4} = 1$. 3. Operación: $9(1) - 4(1) = 5$. 4. Respuesta válida: $5$. 5. Distractores: $5i$ conserva $i$ erróneamente; $-5$ invierte la resta; $13$ suma en vez de restar; $0$ asume $i^{4} = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reducir $i^{27} + i^{38}$ dividiendo cada exponente entre cuatro para hallar su resto, el resultado es",
+      "opts": [
+        "$-1 - i$",
+        "$1 + i$",
+        "$-1 + i$",
+        "$1 - i$",
+        "$0$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $i^{27} + i^{38}$. 2. Relación: $i^{n} = i^{r}$ donde $r$ es el resto de $n \\div 4$. 3. Operación: $27 = 4(6) + 3$, luego $i^{27} = i^{3} = -i$. $38 = 4(9) + 2$, luego $i^{38} = i^{2} = -1$. Suma: $-1 - i$. 4. Respuesta válida: $-1 - i$. 5. Distractores: surgen de errores en los restos o signos de $i^{2}$ e $i^{3}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la suma $S = i^{1} + i^{2} + i^{3} + \\dots + i^{41}$, aplicando la propiedad de cuatro potencias consecutivas, el valor de $S$ es",
+      "opts": [
+        "$0$",
+        "$1$",
+        "$i$",
+        "$-1$",
+        "$-i$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: suma desde $i^{1}$ hasta $i^{41}$. 2. Relación: cuatro potencias consecutivas de $i$ suman $0$. 3. Operación: los primeros $40$ términos forman $10$ grupos de cuatro que suman $0$, quedando solo $i^{41}$. Como $41 = 4(10) + 1$, $i^{41} = i^{1} = i$. 4. Respuesta válida: $i$. 5. Distractores: $0$ olvida el último término; $1$, $-1$ y $-i$ usan un resto incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para simplificar la potencia negativa $i^{-2}$ se aplica la regla $i^{-n} = 1 \\div i^{n}$. El valor que se obtiene al efectuar la operación es",
+      "opts": [
+        "$1$",
+        "$-1$",
+        "$i$",
+        "$-i$",
+        "$0$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $i^{-2}$. 2. Relación: $i^{-n} = 1 \\div i^{n}$ e $i^{2} = -1$. 3. Operación: $i^{-2} = 1 \\div i^{2} = 1 \\div (-1) = -1$. 4. Respuesta válida: $-1$. 5. Distractores: $1$ olvida el signo negativo de $i^{2}$; $i$ y $-i$ confunden con potencias impares; $0$ no corresponde."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la operación $(4 + 5i) - (1 - 2i)$, al restar por separado las partes reales e imaginarias se obtiene",
+      "opts": [
+        "$3 + 3i$",
+        "$3 - 7i$",
+        "$5 + 3i$",
+        "$3 + 7i$",
+        "$5 + 7i$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $(4 + 5i) - (1 - 2i)$. 2. Relación: se restan partes reales e imaginarias por separado. 3. Operación: $(4 - 1) + (5 - (-2))i = 3 + 7i$. 4. Respuesta válida: $3 + 7i$. 5. Distractores: $3 + 3i$ hace $5 - 2$ olvidando el signo; $5 + 3i$ y $5 + 7i$ suman $4 + 1$; $3 - 7i$ cambia signo imaginario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al efectuar la multiplicación $(2 + i)(3 - 2i)$ aplicando la regla del producto binómico, el resultado es",
+      "opts": [
+        "$8 - i$",
+        "$4 - i$",
+        "$8 + i$",
+        "$6 - 2i$",
+        "$4 + i$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $(2 + i)(3 - 2i)$. 2. Relación: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$. 3. Operación: $(2 \\times 3 - 1 \\times (-2)) + (2 \\times (-2) + 1 \\times 3)i = (6 + 2) + (-4 + 3)i = 8 - i$. 4. Respuesta válida: $8 - i$. 5. Distractores: $4 - i$ resta $2$ en vez de sumar; $8 + i$ cambia signo imaginario; $6 - 2i$ omite términos cruzados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el producto $(4 + 3i)(4 - 3i)$ sin desarrollar todos los términos cruzados, se aplica la identidad correspondiente y se obtiene",
+      "opts": [
+        "$7$",
+        "$1$",
+        "$16 - 9i$",
+        "$25i$",
+        "$25$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $(4 + 3i)(4 - 3i)$. 2. Relación: $(a + bi)(a - bi) = a^{2} + b^{2}$. 3. Operación: $4^{2} + 3^{2} = 16 + 9 = 25$. 4. Respuesta válida: $25$. 5. Distractores: $7$ calcula $16 - 9$; $16 - 9i$ deja $i$; $25i$ añade $i$; $1$ calcula $4 - 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir $(4 + 2i) \\div (1 - i)$ multiplicando ambos términos por el conjugado del denominador, el resultado simplificado es",
+      "opts": [
+        "$1 - 3i$",
+        "$3 + i$",
+        "$1 + 3i$",
+        "$2 + 6i$",
+        "$3 - i$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $(4 + 2i) \\div (1 - i)$. 2. Relación: multiplicar numerador y denominador por $1 + i$. 3. Operación: numerador $(4 + 2i)(1 + i) = 4 + 6i + 2i^{2} = 2 + 6i$. Denominador $(1 - i)(1 + i) = 1 + 1 = 2$. Cociente: $(2 + 6i) \\div 2 = 1 + 3i$. 4. Respuesta válida: $1 + 3i$. 5. Distractores: $2 + 6i$ olvida dividir entre $2$; los demás fallan signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Aplicando el cuadrado notable $(1 + i)^{2} = 2i$, el resultado de calcular $3(1 + i)^{2} + 4$ es",
+      "opts": [
+        "$4 - 6i$",
+        "$4 + 6i$",
+        "$10 + 6i$",
+        "$6i$",
+        "$10i$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $3(1 + i)^{2} + 4$. 2. Relación: $(1 + i)^{2} = 2i$. 3. Operación: $3(2i) + 4 = 4 + 6i$. 4. Respuesta válida: $4 + 6i$. 5. Distractores: $4 - 6i$ usa signo de $(1 - i)^{2}$; $10 + 6i$ suma $3(2) + 4$ como real; $6i$ omite el $4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evaluando el cuadrado notable $(1 - i)^{2} = -2i$, el valor equivalente de $(1 - i)^{2} + 5i$ es",
+      "opts": [
+        "$7i$",
+        "$2 + 3i$",
+        "$-3i$",
+        "$3i$",
+        "$3$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $(1 - i)^{2} + 5i$. 2. Relación: $(1 - i)^{2} = -2i$. 3. Operación: $-2i + 5i = 3i$. 4. Respuesta válida: $3i$. 5. Distractores: $7i$ usa $+2i$; $-3i$ invierte el signo; $2 + 3i$ deja parte real; $3$ omite $i$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reducir la expresión $(1 + i)^{4} + (1 + i)^{2}$ mediante resultados notables, se obtiene el complejo",
+      "opts": [
+        "$4 + 2i$",
+        "$-4 - 2i$",
+        "$-4 + 2i$",
+        "$4 - 2i$",
+        "$-2i$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $(1 + i)^{4} + (1 + i)^{2}$. 2. Relación: $(1 + i)^{4} = -4$ y $(1 + i)^{2} = 2i$. 3. Operación: $-4 + 2i$. 4. Respuesta válida: $-4 + 2i$. 5. Distractores: cambian el signo de $-4$ o de $2i$, o combinan mal los términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere las siguientes afirmaciones sobre potencias de binomios complejos:\nI. $(1 - i)^{4} = -4$.\nII. $(1 + i)^{4} = (1 - i)^{4}$.\nIII. $(1 - i)^{4} = 4$.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: tanto $(1 + i)^{4}$ como $(1 - i)^{4}$ valen $-4$. 2. Análisis: I y II son verdaderos; III es falso por el signo. 3. Respuesta válida: I y II. 4. Distractores: incluyen III o excluyen I o II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se tiene $z = -3 - 5i$, el complejo que corresponde exactamente a su conjugado $\\bar{z}$ es",
+      "opts": [
+        "$-3 + 5i$",
+        "$3 - 5i$",
+        "$3 + 5i$",
+        "$-5 - 3i$",
+        "$-3 - 5i$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $z = -3 - 5i$. 2. Relación: para $z = a + bi$, $\\bar{z} = a - bi$. 3. Operación: se conserva $a = -3$ y cambia el signo de $b = -5$ a $+5$, dando $-3 + 5i$. 4. Respuesta válida: $-3 + 5i$. 5. Distractores: $3 + 5i$ es el opuesto; $3 - 5i$ cambia solo la parte real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un punto $P(4, 3)$ en el plano complejo representa a $z$. Al ubicar el punto $Q$ que representa a su conjugado $\\bar{z}$, la relación geométrica entre $P$ y $Q$ es",
+      "opts": [
+        "Simétricos respecto al eje imaginario",
+        "Simétricos respecto al eje real",
+        "Simétricos respecto al origen",
+        "Ambos coinciden en el plano",
+        "Están sobre la misma recta vertical positiva"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $P(4, 3)$ y $Q(4, -3)$. 2. Relación: un complejo y su conjugado son simétricos respecto al eje real. 3. Respuesta válida: simétricos respecto al eje real. 4. Distractores: confunden la reflexión con el eje imaginario o el origen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $z + \\bar{z} = 14$ para un complejo $z = a + bi$, el valor exacto de la parte real $a$ es",
+      "opts": [
+        "$14$",
+        "$28$",
+        "$-7$",
+        "$7$",
+        "$0$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $z + \\bar{z} = 14$. 2. Relación: $z + \\bar{z} = 2 \\times \\operatorname{Re}(z) = 2a$. 3. Operación: $2a = 14$, entonces $a = 7$. 4. Respuesta válida: $7$. 5. Distractores: $14$ olvida dividir entre $2$; $28$ multiplica por $2$; $-7$ cambia signo; $0$ anula la parte real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un complejo $w = a + bi$ cumple la condición $w - \\bar{w} = -10i$, el valor de su parte imaginaria $b$ es",
+      "opts": [
+        "$-10$",
+        "$5$",
+        "$10$",
+        "$-5i$",
+        "$-5$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $w - \\bar{w} = -10i$. 2. Relación: $w - \\bar{w} = 2i \\times \\operatorname{Im}(w) = 2bi$. 3. Operación: $2bi = -10i$, de donde $b = -5$. 4. Respuesta válida: $-5$. 5. Distractores: $-10$ no divide entre $2$; $5$ y $10$ fallan el signo; $-5i$ incluye a $i$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el complejo $z = 5 - 2i$, el valor numérico exacto del producto $z \\times \\bar{z}$ es",
+      "opts": [
+        "$21$",
+        "$29i$",
+        "$29$",
+        "$7$",
+        "$3$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $z = 5 - 2i$. 2. Relación: $z \\times \\bar{z} = a^{2} + b^{2}$. 3. Operación: $5^{2} + (-2)^{2} = 25 + 4 = 29$. 4. Respuesta válida: $29$. 5. Distractores: $21$ calcula $25 - 4$; $29i$ agrega $i$; $7$ suma $5 + 2$; $3$ resta $5 - 2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean $z_{1}$ y $z_{2}$ complejos con $z_{2}$ distinto de cero. Evalúe los siguientes enunciados:\nI. $\\overline{z_{1} + z_{2}} = \\bar{z}_{1} + \\bar{z}_{2}$.\nII. $\\overline{z_{1} \\times z_{2}} = \\bar{z}_{1} \\times \\bar{z}_{2}$.\nIII. $\\overline{z_{1} \\div z_{2}} = \\bar{z}_{1} \\div \\bar{z}_{2}$.\n¿Cuáles son verdaderos?",
+      "opts": [
+        "I, II y III",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: el conjugado se distribuye sobre suma, multiplicación y división (con divisor distinto de cero). 2. Análisis: I, II y III son correctos. 3. Respuesta válida: I, II y III. 4. Distractores: descartan alguna propiedad distributiva válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número complejo $z = 3 + (2k - 8)i$ satisface la ecuación $z = \\bar{z}$. El valor real que debe tomar $k$ es",
+      "opts": [
+        "$2$",
+        "$8$",
+        "$-4$",
+        "$4$",
+        "$3$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $z = 3 + (2k - 8)i$ y $z = \\bar{z}$. 2. Relación: $z = \\bar{z}$ implica que $z$ es real, por lo que $b = 0$. 3. Operación: $2k - 8 = 0$, luego $k = 4$. 4. Respuesta válida: $4$. 5. Distractores: $2$ divide mal; $-4$ cambia signo; $8$ olvida dividir entre $2$; $3$ copia la parte real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el módulo del complejo $z = 6 - 8i$ en un problema de cálculo vectorial, el valor obtenido es",
+      "opts": [
+        "$2$",
+        "$10$",
+        "$14$",
+        "$100$",
+        "$\\sqrt{28}$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $z = 6 - 8i$. 2. Relación: $|z| = \\sqrt{a^{2} + b^{2}}$. 3. Operación: $\\sqrt{6^{2} + (-8)^{2}} = \\sqrt{36 + 64} = \\sqrt{100} = 10$. 4. Respuesta válida: $10$. 5. Distractores: $2$ resta $|8 - 6|$; $14$ suma $6 + 8$; $100$ olvida la raíz cuadrada; $\\sqrt{28}$ resta $64 - 36$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el plano complejo, un móvil parte del origen $(0, 0)$ en línea recta hacia el afijo de $z = 5 + 12i$. La distancia recorrida en unidades es",
+      "opts": [
+        "$17$",
+        "$7$",
+        "$13$",
+        "$169$",
+        "$12$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: afijo $(5, 12)$. 2. Relación: el módulo mide la distancia del origen al punto $(a, b)$. 3. Operación: $\\sqrt{5^{2} + 12^{2}} = \\sqrt{25 + 144} = \\sqrt{169} = 13$. 4. Respuesta válida: $13$. 5. Distractores: $17$ suma $5 + 12$; $7$ resta; $169$ omite la raíz; $12$ toma solo la ordenada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se sabe que $|z| = 0$ para el complejo $z = (x - 2) + (y + 5)i$ con $x, y$ reales, el valor de $x + y$ es",
+      "opts": [
+        "$-3$",
+        "$7$",
+        "$3$",
+        "$-7$",
+        "$0$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $|z| = 0$, $z = (x - 2) + (y + 5)i$. 2. Relación: $|z| = 0$ solo si $z = 0$, es decir $a = 0$ y $b = 0$. 3. Operación: $x = 2$ y $y = -5$, entonces $x + y = 2 + (-5) = -3$. 4. Respuesta válida: $-3$. 5. Distractores: $7$ suma $2 + 5$; $3$ invierte signo; $-7$ niega ambos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el módulo de un complejo $z$ es $13$, entonces el módulo de su conjugado $\\bar{z}$ es igual a",
+      "opts": [
+        "$-13$",
+        "$0$",
+        "$169$",
+        "$\\sqrt{13}$",
+        "$13$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $|z| = 13$. 2. Relación: $|z| = |\\bar{z}|$ porque $(-b)^{2} = b^{2}$. 3. Operación: $|\\bar{z}| = 13$. 4. Respuesta válida: $13$. 5. Distractores: $-13$ viola la no negatividad del módulo; $169$ eleva al cuadrado; $\\sqrt{13}$ extrae raíz sin necesidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado un complejo $z$ tal que $z \\times \\bar{z} = 49$, el valor positivo de su módulo $|z|$ es",
+      "opts": [
+        "$49$",
+        "$14$",
+        "$-7$",
+        "$7$",
+        "$24,5$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $z \\times \\bar{z} = 49$. 2. Relación: $|z|^{2} = z \\times \\bar{z}$. 3. Operación: $|z|^{2} = 49$, como $|z| \\geq 0$, se obtiene $|z| = 7$. 4. Respuesta válida: $7$. 5. Distractores: $49$ olvida sacar raíz; $-7$ viola no negatividad; $14$ duplica; $24,5$ divide entre $2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el inverso multiplicativo $z^{-1}$ del complejo $z = 3 + 4i$, se aplica la relación $z^{-1} = \\bar{z} \\div |z|^{2}$ y se obtiene",
+      "opts": [
+        "$(3 + 4i) \\div 25$",
+        "$(3 - 4i) \\div 25$",
+        "$(3 - 4i) \\div 5$",
+        "$(-3 + 4i) \\div 25$",
+        "$(3 - 4i) \\div 7$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $z = 3 + 4i$. 2. Relación: $z^{-1} = \\bar{z} \\div |z|^{2}$. 3. Operación: $\\bar{z} = 3 - 4i$ y $|z|^{2} = 3^{2} + 4^{2} = 25$. Resultado: $(3 - 4i) \\div 25$. 4. Respuesta válida: $(3 - 4i) \\div 25$. 5. Distractores: usan $z$ en lugar de $\\bar{z}$, dividen entre $|z|$ en vez de $|z|^{2}$, usan $-z$ o suman $3 + 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $|z_{1}| = 5$ y $z_{2} = 4 - 3i$, el módulo exacto del producto $z_{1} \\times z_{2}$ es",
+      "opts": [
+        "$10$",
+        "$5$",
+        "$1$",
+        "$50$",
+        "$25$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $|z_{1}| = 5$, $z_{2} = 4 - 3i$. 2. Relación: $|z_{1} \\times z_{2}| = |z_{1}| \\times |z_{2}|$. 3. Operación: $|z_{2}| = \\sqrt{4^{2} + (-3)^{2}} = 5$. Producto: $5 \\times 5 = 25$. 4. Respuesta válida: $25$. 5. Distractores: $10$ suma módulos; $1$ divide; $50$ multiplica por $2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $|z_{1}| = 20$ y $z_{2} = 3 + 4i$, aplicando la propiedad del módulo del cociente se obtiene $|z_{1} \\div z_{2}|$ igual a",
+      "opts": [
+        "$15$",
+        "$100$",
+        "$4$",
+        "$25$",
+        "$5$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $|z_{1}| = 20$, $z_{2} = 3 + 4i$. 2. Relación: $|z_{1} \\div z_{2}| = |z_{1}| \\div |z_{2}|$. 3. Operación: $|z_{2}| = \\sqrt{9 + 16} = 5$. Cociente: $20 \\div 5 = 4$. 4. Respuesta válida: $4$. 5. Distractores: $100$ multiplica; $15$ resta; $25$ suma; $5$ solo halla $|z_{2}|$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos complejos verifican $|z_{1}| = 6$ y $|z_{2}| = 9$. Respecto a $|z_{1} + z_{2}|$, evalúe:\nI. Puede ser igual a $15$.\nII. Puede ser igual a $17$.\nIII. Nunca supera el valor $15$.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "I y II",
+        "Solo I",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $|z_{1}| = 6$, $|z_{2}| = 9$. 2. Relación: desigualdad triangular $|z_{1} + z_{2}| \\leq |z_{1}| + |z_{2}| = 15$. 3. Análisis: I es verdadero (ocurre si uno es múltiplo positivo del otro); II es falso porque $17 > 15$; III es verdadero. 4. Respuesta válida: I y III. 5. Distractores: incluyen II o descartan I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un complejo tiene módulo $r = 4$ y argumento $\\theta = 60^{\\circ}$. Su expresión correcta en forma trigonométrica es",
+      "opts": [
+        "$4(\\operatorname{sen} 60^{\\circ} + i \\cos 60^{\\circ})$",
+        "$4(\\cos 60^{\\circ} + i \\operatorname{sen} 60^{\\circ})$",
+        "$4(\\cos 60^{\\circ} - i \\operatorname{sen} 60^{\\circ})$",
+        "$60(\\cos 4^{\\circ} + i \\operatorname{sen} 4^{\\circ})$",
+        "$4(\\cos 30^{\\circ} + i \\operatorname{sen} 30^{\\circ})$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $r = 4$ y $\\theta = 60^{\\circ}$. 2. Relación: $z = r(\\cos \\theta + i \\operatorname{sen} \\theta)$. 3. Operación: sustitución directa da $4(\\cos 60^{\\circ} + i \\operatorname{sen} 60^{\\circ})$. 4. Respuesta válida: segunda opción. 5. Distractores: intercambian seno y coseno, cambian el signo a menos o intercambian módulo y ángulo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la representación trigonométrica $z = 8(\\cos 45^{\\circ} + i \\operatorname{sen} 45^{\\circ})$, la longitud del vector desde el origen al afijo es",
+      "opts": [
+        "$45$",
+        "$8\\sqrt{2}$",
+        "$4$",
+        "$8$",
+        "$16$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $z = 8(\\cos 45^{\\circ} + i \\operatorname{sen} 45^{\\circ})$. 2. Relación: $r$ representa el módulo, es decir, la longitud del vector desde el origen. 3. Operación: $r = 8$. 4. Respuesta válida: $8$. 5. Distractores: $45$ confunde con el ángulo; los demás alteran $8$ sin motivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado $z = 5(\\cos 120^{\\circ} + i \\operatorname{sen} 120^{\\circ})$, el ángulo que forma el vector del complejo con la parte positiva del eje real es",
+      "opts": [
+        "$120^{\\circ}$",
+        "$60^{\\circ}$",
+        "$5^{\\circ}$",
+        "$240^{\\circ}$",
+        "$300^{\\circ}$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $z = 5(\\cos 120^{\\circ} + i \\operatorname{sen} 120^{\\circ})$. 2. Relación: $\\theta$ representa el argumento respecto al eje real positivo. 3. Operación: $\\theta = 120^{\\circ}$. 4. Respuesta válida: $120^{\\circ}$. 5. Distractores: $5^{\\circ}$ usa el módulo; los demás confunden con otros ángulos suplementarios o complementarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De los siguientes ángulos, evalúe cuáles pertenecen al intervalo del argumento principal $(-\\pi, \\pi]$:\nI. $-\\pi$.\nII. $\\pi$.\nIII. $\\pi \\div 2$.\nIV. $3\\pi \\div 2$.\n¿Cuáles cumplen la condición?",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II y III",
+        "II, III y IV",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: argumento principal pertenece a $(-\\pi, \\pi]$ (abierto en $-\\pi$, cerrado en $\\pi$). 2. Análisis: I ($-\\pi$) no pertenece; II ($\\pi$) sí pertenece; III ($\\pi/2$) sí pertenece; IV ($3\\pi/2 > \\pi$) no pertenece. 3. Respuesta válida: II y III. 4. Distractores: incluyen extremos excluidos o ángulos mayores que $\\pi$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ubicar $z = -1 - i$, su afijo está en el tercer cuadrante ($a < 0$ y $b < 0$). Si la tangente entrega $45^{\\circ}$, el ajuste correcto del ángulo es",
+      "opts": [
+        "Cambiar signo y obtener $-45^{\\circ}$",
+        "Sumar $180^{\\circ}$ y obtener $225^{\\circ}$",
+        "Mantener el ángulo de $45^{\\circ}$",
+        "Restar $90^{\\circ}$ y obtener $-45^{\\circ}$",
+        "Restar $180^{\\circ}$ y obtener $-135^{\\circ}$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $z = -1 - i$ ($a < 0$, $b < 0$), ángulo base $45^{\\circ}$. 2. Relación: en el tercer cuadrante se resta $180^{\\circ}$ al ángulo obtenido con la tangente (para quedar en $(-\\pi, \\pi]$). 3. Operación: $45^{\\circ} - 180^{\\circ} = -135^{\\circ}$. 4. Respuesta válida: restar $180^{\\circ}$ y obtener $-135^{\\circ}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $z_{1}$ tiene módulo $3$ y argumento $20^{\\circ}$, y $z_{2}$ tiene módulo $4$ y argumento $70^{\\circ}$, el producto $z_{1} \\times z_{2}$ en forma polar tiene módulo y ángulo iguales a",
+      "opts": [
+        "$7$ y $90^{\\circ}$",
+        "$12$ y $90^{\\circ}$",
+        "$12$ y $1400^{\\circ}$",
+        "$7$ y $50^{\\circ}$",
+        "$12$ y $50^{\\circ}$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $r_{1} = 3, \\theta_{1} = 20^{\\circ}$ y $r_{2} = 4, \\theta_{2} = 70^{\\circ}$. 2. Relación: el producto polar multiplica módulos y suma argumentos. 3. Operación: módulo $3 \\times 4 = 12$; ángulo $20^{\\circ} + 70^{\\circ} = 90^{\\circ}$. 4. Respuesta válida: $12$ y $90^{\\circ}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $z_{1}$ tiene módulo $10$ y argumento $110^{\\circ}$, y $z_{2}$ tiene módulo $2$ y argumento $50^{\\circ}$, el cociente $z_{1} \\div z_{2}$ posee módulo y ángulo iguales a",
+      "opts": [
+        "$20$ y $60^{\\circ}$",
+        "$8$ y $60^{\\circ}$",
+        "$5$ y $160^{\\circ}$",
+        "$5$ y $60^{\\circ}$",
+        "$5$ y $-60^{\\circ}$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $r_{1} = 10, \\theta_{1} = 110^{\\circ}$ y $r_{2} = 2, \\theta_{2} = 50^{\\circ}$. 2. Relación: el cociente polar divide módulos y resta argumentos. 3. Operación: módulo $10 \\div 2 = 5$; ángulo $110^{\\circ} - 50^{\\circ} = 60^{\\circ}$. 4. Respuesta válida: $5$ y $60^{\\circ}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Aplicando la fórmula de De Moivre al complejo $z = 2(\\cos 30^{\\circ} + i \\operatorname{sen} 30^{\\circ})$, el valor de $z^{3}$ es",
+      "opts": [
+        "$-8i$",
+        "$6i$",
+        "$8i$",
+        "$8$",
+        "$6$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $r = 2$, $\\theta = 30^{\\circ}$, $n = 3$. 2. Relación: $z^{n} = r^{n}(\\cos(n\\theta) + i \\operatorname{sen}(n\\theta))$. 3. Operación: $r^{3} = 2^{3} = 8$ y $3\\theta = 90^{\\circ}$. Como $\\cos 90^{\\circ} = 0$ y $\\operatorname{sen} 90^{\\circ} = 1$, $z^{3} = 8(0 + i) = 8i$. 4. Respuesta válida: $8i$."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al simplificar las potencias de la unidad imaginaria en la expresión $z = 3i^{17} + 4i^{24}$ y calcular la distancia desde el origen hasta el afijo de $z$, el valor numérico obtenido es",
+      "opts": [
+        "3",
+        "4",
+        "5",
+        "7",
+        "25"
+      ],
+      "correct": 2,
+      "explicacion": "1. Reducir potencias: $17 = 4(4) + 1$ entonces $i^{17} = i$; $24 = 4(6) + 0$ entonces $i^{24} = 1$. 2. Formar el complejo: $z = 4 + 3i$. 3. Hallar el módulo: $|z| = \\sqrt{4^{2} + 3^{2}} = \\sqrt{16 + 9} = \\sqrt{25} = 5$. Respuesta correcta: 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere los complejos $z = 3 - 4i$ y su conjugado $\\bar{z}$ ubicados en el plano complejo. Analice las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Los afijos de $z$ y $\\bar{z}$ son simétricos respecto al eje real.",
+          "correct": true
+        },
+        {
+          "texto": "La suma $z + \\bar{z}$ es igual a $8i$.",
+          "correct": false
+        },
+        {
+          "texto": "Ambos complejos tienen exactamente el mismo módulo igual a $5$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El conjugado es $\\bar{z} = 3 + 4i$, así que $(3, -4)$ y $(3, 4)$ son simétricos respecto al eje real (verdadero). 2. La suma es $z + \\bar{z} = 2 \\times \\operatorname{Re}(z) = 2(3) = 6$, no $8i$ (falso). 3. El módulo de ambos es $\\sqrt{3^{2} + 4^{2}} = 5$ (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para el complejo $z = (1 + i)^{2}$, al desarrollar el cuadrado notable se obtiene ___1___, por lo que su parte real vale ___2___ y su módulo es ___3___.",
+      "opts": [
+        [
+          "$-2i$",
+          "$0$",
+          "$2$"
+        ],
+        [
+          "$2i$",
+          "$0$",
+          "$2$"
+        ],
+        [
+          "$2i$",
+          "$2$",
+          "$0$"
+        ],
+        [
+          "$2$",
+          "$2$",
+          "$2$"
+        ],
+        [
+          "$2i$",
+          "$0$",
+          "$4$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Por cuadrado notable, $(1 + i)^{2} = 2i$. 2. En forma binómica es $0 + 2i$, así que $\\operatorname{Re}(z) = 0$. 3. El módulo es $|2i| = \\sqrt{0^{2} + 2^{2}} = 2$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación o condición con el resultado correspondiente según la teoría de números complejos:",
+      "columnaA": [
+        "1. $(1 + i)^{4}$",
+        "2. $z + \\bar{z}$ para $z = 5 - 3i$",
+        "3. $z \\times \\bar{z}$ para $z = 2 + i$"
+      ],
+      "columnaB": [
+        "a) $10$",
+        "b) $5$",
+        "c) $-4$"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. $(1 + i)^{4} = -4$ (1c). 2. $z + \\bar{z} = 2 \\times 5 = 10$ (2a). 3. $z \\times \\bar{z} = 2^{2} + 1^{2} = 5$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se define $z = (1 + i)^{4} \\times (3 - 4i)$, el módulo $|z|$ calculado mediante propiedades multiplicativas y potencias notables es",
+      "opts": [
+        "9",
+        "16",
+        "20",
+        "25",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Aplicamos $(1 + i)^{4} = -4$. 2. Por propiedad del módulo del producto: $|z| = |-4| \\times |3 - 4i|$. 3. Calculamos $|-4| = 4$ y $|3 - 4i| = \\sqrt{9 + 16} = 5$. 4. Resultado: $4 \\times 5 = 20$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico grafica en el plano complejo dos señales: $z_{1} = 4 + 2i$ y $z_{2} = 4 - 2i$, donde el módulo representa la intensidad de cada señal. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La señal $z_{2}$ es el conjugado de $z_{1}$.",
+          "correct": true
+        },
+        {
+          "texto": "La intensidad de $z_{1}$ es mayor que la de $z_{2}$.",
+          "correct": false
+        },
+        {
+          "texto": "La diferencia $z_{1} - z_{2}$ es un imaginario puro.",
+          "correct": true
+        },
+        {
+          "texto": "El producto $z_{1} \\times z_{2}$ resulta igual a $20$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $z_{2}$ cambia el signo de la parte imaginaria, es conjugado de $z_{1}$ (verdadero). 2. $|z_{1}| = |z_{2}| = \\sqrt{20}$, tienen igual intensidad (falso). 3. $z_{1} - z_{2} = 4i$, imaginario puro (verdadero). 4. $z_{1} \\times z_{2} = 4^{2} + 2^{2} = 20$ (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un diseño de coordenadas, el costo en cientos de soles equivale al módulo de $z = (1 + i)^{2}(3 + 4i)$. Evalúe los enunciados:\nI. El complejo $z$ es igual a $-8 + 6i$.\nII. El costo total es de $1000$ soles.\nIII. El conjugado de $z$ tiene módulo menor que $10$.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. $(1 + i)^{2} = 2i$, entonces $z = 2i(3 + 4i) = 6i + 8i^{2} = -8 + 6i$ (I verdadero). 2. $|z| = \\sqrt{(-8)^{2} + 6^{2}} = 10$ cientos de soles, es decir $1000$ soles (II verdadero). 3. $|\\bar{z}| = |z| = 10$, no menor que $10$ (III falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un móvil se ubica en el afijo de $z = -3 - 3i$. Por encontrarse en el tercer cuadrante, al ángulo base de $45^{\\circ}$ se le ___1___ $180^{\\circ}$ obteniendo ___2___, y su distancia al origen vale ___3___.",
+      "opts": [
+        [
+          "resta",
+          "$-135^{\\circ}$",
+          "$6$"
+        ],
+        [
+          "suma",
+          "$225^{\\circ}$",
+          "$\\sqrt{18}$"
+        ],
+        [
+          "resta",
+          "$-135^{\\circ}$",
+          "$\\sqrt{18}$"
+        ],
+        [
+          "suma",
+          "$-135^{\\circ}$",
+          "$\\sqrt{18}$"
+        ],
+        [
+          "resta",
+          "$225^{\\circ}$",
+          "$9$"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. En el tercer cuadrante se resta $180^{\\circ}$ al ángulo obtenido con la tangente. 2. $45^{\\circ} - 180^{\\circ} = -135^{\\circ}$ (dentro del intervalo principal $(-\\pi, \\pi]$). 3. La distancia es $|z| = \\sqrt{(-3)^{2} + (-3)^{2}} = \\sqrt{18}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La longitud de un cable en metros equivale a $|z|$ donde $z = (1 + i)^{2} \\times (3 + 4i)$. Considerando las operaciones binómicas y el módulo del producto, la longitud del cable en metros es",
+      "opts": [
+        "5",
+        "7",
+        "14",
+        "12",
+        "10"
+      ],
+      "correct": 4,
+      "explicacion": "1. $(1 + i)^{2} = 2i$, cuyo módulo es $|2i| = 2$. 2. $|3 + 4i| = \\sqrt{9 + 16} = 5$. 3. Por propiedad del módulo del producto: $|z| = 2 \\times 5 = 10$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un laboratorio etiqueta tres muestras con los complejos $z_{1} = 3i$, $z_{2} = 4$ y $z_{3} = 2 - 2i$. Relacione cada muestra con su característica gráfica y algebraica:",
+      "columnaA": [
+        "1. $z_{1} = 3i$",
+        "2. $z_{2} = 4$",
+        "3. $z_{3} = 2 - 2i$"
+      ],
+      "columnaB": [
+        "a) Complejo real ubicado en el eje horizontal",
+        "b) Imaginario puro con $z_{1} + \\bar{z}_{1} = 0$",
+        "c) Su conjugado es $2 + 2i$ con módulo $\\sqrt{8}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. $3i$ tiene $a = 0$, es imaginario puro y $3i + (-3i) = 0$ (1b). 2. $4$ tiene $b = 0$, es complejo real sobre el eje horizontal (2a). 3. El conjugado de $2 - 2i$ es $2 + 2i$ y su módulo es $\\sqrt{4 + 4} = \\sqrt{8}$ (3c)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al analizar la expresión $w = (a + 3i^{9}) \\div (2 + i)$ para que sea un número real, con $a$ real, evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La potencia $i^{9}$ se reduce a $i$ porque el resto de $9 \\div 4$ es $1$.",
+          "correct": true
+        },
+        {
+          "texto": "Para que $w$ sea real debe cumplirse $a \\div 2 = 3 \\div 1$, dando $a = 6$.",
+          "correct": true
+        },
+        {
+          "texto": "Al sustituir $a = 6$, el complejo $w$ cumple $w = \\bar{w}$.",
+          "correct": true
+        },
+        {
+          "texto": "El módulo de $a + 8i$ cuando $a = 6$ es $14$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $9 = 4(2) + 1$, luego $i^{9} = i$ (verdadero). 2. Cociente real exige $a/2 = 3/1$, luego $a = 6$ (verdadero). 3. Todo real cumple $w = \\bar{w}$ (verdadero). 4. $|6 + 8i| = \\sqrt{36 + 64} = 10$, no $14$ (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular el inverso de $z = 3 + 4i$, se halla su conjugado $\\bar{z} =$ ___1___ y el cuadrado de su módulo $|z|^{2} =$ ___2___, resultando $z^{-1} =$ ___3___.",
+      "opts": [
+        [
+          "$3 - 4i$",
+          "$25$",
+          "$(3 - 4i) \\div 25$"
+        ],
+        [
+          "$3 + 4i$",
+          "$25$",
+          "$(3 - 4i) \\div 25$"
+        ],
+        [
+          "$3 - 4i$",
+          "$5$",
+          "$(3 - 4i) \\div 5$"
+        ],
+        [
+          "$-3 - 4i$",
+          "$25$",
+          "$(3 + 4i) \\div 25$"
+        ],
+        [
+          "$3 - 4i$",
+          "$7$",
+          "$(3 - 4i) \\div 7$"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. $\\bar{z} = 3 - 4i$. 2. $|z|^{2} = z \\times \\bar{z} = 3^{2} + 4^{2} = 25$. 3. $z^{-1} = \\bar{z} \\div |z|^{2} = (3 - 4i) \\div 25$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el cociente $(a + 3i^{9}) \\div (2 + i)$ es un número real, tras reducir la potencia de $i$, aplicar la condición de cociente real y hallar el módulo de $a + 8i$, el resultado es",
+      "opts": [
+        "6",
+        "8",
+        "10",
+        "14",
+        "100"
+      ],
+      "correct": 2,
+      "explicacion": "1. $i^{9} = i^{1} = i$ porque $9 = 4(2) + 1$. 2. Para que $(a + 3i) \\div (2 + i)$ sea real: $a \\div 2 = 3 \\div 1$, entonces $a = 6$. 3. Calculamos $|6 + 8i| = \\sqrt{6^{2} + 8^{2}} = \\sqrt{36 + 64} = 10$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere $z = (1 + i)^{1} + (1 + i)^{2} + (i^{1} + i^{2} + i^{3} + i^{4})$ y evalúe los enunciados:\nI. La suma de las cuatro potencias consecutivas de $i$ es $0$.\nII. Al simplificar se obtiene $z = 1 + 3i$.\nIII. El conjugado de $z$ es $1 - 3i$ y su módulo es $\\sqrt{10}$.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. $i^{1} + i^{2} + i^{3} + i^{4} = 0$ (I verdadero). 2. $(1 + i) + 2i + 0 = 1 + 3i$ (II verdadero). 3. $\\bar{z} = 1 - 3i$ y $|\\bar{z}| = \\sqrt{1^{2} + (-3)^{2}} = \\sqrt{10}$ (III verdadero)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada complejo o expresión con su forma simplificada tras aplicar las propiedades de potencias, conjugado y módulo:",
+      "columnaA": [
+        "1. $i^{27} + (1 - i)^{2}$",
+        "2. $(2 + 3i) \\div (2 + 3i)$",
+        "3. $z \\times \\bar{z}$ si $|z| = 6$"
+      ],
+      "columnaB": [
+        "a) $1$ (complejo real)",
+        "b) $36$",
+        "c) $-3i$"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. $i^{27} = i^{3} = -i$ y $(1 - i)^{2} = -2i$, suma $-3i$ (1c). 2. Un complejo no nulo dividido por sí mismo da $1$ (2a). 3. $z \\times \\bar{z} = |z|^{2} = 6^{2} = 36$ (3b)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sean $z_{1} = 2(\\cos 30^{\\circ} + i \\operatorname{sen} 30^{\\circ})$ y $z_{2} = 3(\\cos 60^{\\circ} + i \\operatorname{sen} 60^{\\circ})$. Analice las proposiciones sobre su producto $w = z_{1} \\times z_{2}$:",
+      "proposiciones": [
+        {
+          "texto": "En forma polar, $w$ tiene módulo $6$ y argumento $90^{\\circ}$.",
+          "correct": true
+        },
+        {
+          "texto": "En forma binómica, $w$ es un imaginario puro igual a $6i$.",
+          "correct": true
+        },
+        {
+          "texto": "Si se calcula $w + 8$, entonces $|w + 8|$ vale $10$.",
+          "correct": true
+        },
+        {
+          "texto": "El producto $(w + 8) \\times (\\overline{w + 8})$ es igual a $14$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Producto polar: $r = 2 \\times 3 = 6$ y $\\theta = 30^{\\circ} + 60^{\\circ} = 90^{\\circ}$ (verdadero). 2. $6(\\cos 90^{\\circ} + i \\operatorname{sen} 90^{\\circ}) = 6i$ (verdadero). 3. $|8 + 6i| = \\sqrt{64 + 36} = 10$ (verdadero). 4. $(w + 8)(\\overline{w + 8}) = |w + 8|^{2} = 100$, no $14$ (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con $z = 2(\\cos 30^{\\circ} + i \\operatorname{sen} 30^{\\circ})$ y $w = 3(\\cos 60^{\\circ} + i \\operatorname{sen} 60^{\\circ})$, se define $u = (z \\times w) + 8$. El valor exacto del producto $u \\times \\bar{u}$ es",
+      "opts": [
+        "100",
+        "14",
+        "36",
+        "64",
+        "10"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por producto polar: $z \\times w = 6(\\cos 90^{\\circ} + i \\operatorname{sen} 90^{\\circ}) = 6i$. 2. Sumamos $8$: $u = 8 + 6i$. 3. Por propiedad de conjugado y módulo: $u \\times \\bar{u} = |u|^{2} = 8^{2} + 6^{2} = 64 + 36 = 100$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la fórmula de De Moivre a $z = \\sqrt{2}(\\cos 45^{\\circ} + i \\operatorname{sen} 45^{\\circ})$ para obtener $z^{6}$, y luego evaluar $|z^{6} + 6|$, el valor obtenido es",
+      "opts": [
+        "8",
+        "12",
+        "10",
+        "14",
+        "2"
+      ],
+      "correct": 2,
+      "explicacion": "1. Por De Moivre: $z^{6} = (\\sqrt{2})^{6}(\\cos 270^{\\circ} + i \\operatorname{sen} 270^{\\circ}) = 8(0 - i) = -8i$. 2. Sumamos $6$: $z^{6} + 6 = 6 - 8i$. 3. Hallamos el módulo: $|6 - 8i| = \\sqrt{6^{2} + (-8)^{2}} = \\sqrt{36 + 64} = 10$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $|z_{1}| = 3$ y $|z_{2}| = 4$, por la desigualdad triangular $|z_{1} + z_{2}|$ es menor o igual que ___1___. Dicha igualdad se cumple cuando un complejo es múltiplo ___2___ del otro, mientras que $|z_{1} \\times z_{2}|$ siempre vale ___3___.",
+      "opts": [
+        [
+          "$7$",
+          "nulo",
+          "$12$"
+        ],
+        [
+          "$12$",
+          "positivo",
+          "$7$"
+        ],
+        [
+          "$7$",
+          "negativo",
+          "$12$"
+        ],
+        [
+          "$1$",
+          "positivo",
+          "$12$"
+        ],
+        [
+          "$7$",
+          "positivo",
+          "$12$"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Desigualdad triangular: $|z_{1} + z_{2}| \\leq 3 + 4 = 7$. 2. La igualdad ocurre cuando un complejo es múltiplo positivo del otro. 3. Módulo del producto: $|z_{1} \\times z_{2}| = 3 \\times 4 = 12$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean $z = 3 + 4i$ y $w = (1 + i)^{4}$. Evalúe los enunciados:\nI. El módulo de $z$ es $5$ y el de $w$ es $4$.\nII. El cociente $|z \\div w|$ es igual a $5 \\div 4$.\nIII. El complejo $w$ cumple $w = \\bar{w}$.\nIV. $|z + w|$ puede superar el valor de $9$.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II, III y IV",
+        "I y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. $|z| = \\sqrt{9 + 16} = 5$ y $w = -4$ entonces $|w| = |-4| = 4$ (I verdadero). 2. $|z \\div w| = |z| \\div |w| = 5 \\div 4$ (II verdadero). 3. Como $w = -4$ es real, $w = \\bar{w}$ (III verdadero). 4. Por desigualdad triangular, $|z + w| \\leq |z| + |w| = 9$, nunca supera $9$ (IV falso)."
+    }
+  ]
+}
