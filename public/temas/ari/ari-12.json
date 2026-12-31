@@ -1,0 +1,1056 @@
+{
+  "curso": "Aritmética",
+  "tema": "Números primos y compuestos y Números primos entre sí",
+  "glosario": {
+    "número simple": "Entero positivo con máximo dos divisores.",
+    "unidad": "Entero positivo con un único divisor.",
+    "número primo": "Entero con exactamente dos divisores positivos.",
+    "número compuesto": "Entero con más de dos divisores positivos.",
+    "descomposición canónica": "Producto único de potencias de primos distintos.",
+    "primos entre sí": "Números cuyo único divisor común es 1.",
+    "coprimos": "Sinónimo de números primos entre sí.",
+    "primos relativos": "Sinónimo de números primos entre sí.",
+    "coprimos dos a dos": "Grupo donde cada pareja posible es coprima."
+  },
+  "theory": [
+    {
+      "titulo": "Clasificación de enteros positivos",
+      "puntos": [
+        {
+          "texto": "Los números «simples» tienen como máximo dos divisores.",
+          "explicacion": "Esta categoría agrupa a la unidad y a los números primos, separando los enteros positivos que poseen uno o dos divisores."
+        },
+        {
+          "texto": "La «unidad» posee exactamente un divisor positivo.",
+          "explicacion": "Su único divisor es el propio número 1, por lo que integra el grupo de los simples sin ser primo ni compuesto."
+        },
+        {
+          "texto": "Un «número primo» tiene exactamente dos divisores positivos.",
+          "explicacion": "Sus únicos divisores son el 1 y el propio número. Los primeros primos son 2, 3, 5, 7 y 11."
+        },
+        {
+          "texto": "Un «número compuesto» tiene más de dos divisores positivos.",
+          "explicacion": "Además del 1 y de sí mismo, admite al menos otro divisor entero positivo. Los primeros compuestos son 4, 6, 8, 9 y 10."
+        },
+        {
+          "texto": "La clasificación aplica únicamente a los enteros positivos.",
+          "explicacion": "Solo los números enteros positivos se dividen entre la unidad, los números primos y los números compuestos."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades de números primos",
+      "puntos": [
+        {
+          "texto": "El conjunto de los «primos absolutos» es infinito.",
+          "explicacion": "No existe un número primo mayor que todos los demás, pues la sucesión continúa indefinidamente después de 2, 3, 5, 7 y 11."
+        },
+        {
+          "texto": "El «número 2» es el único primo par.",
+          "explicacion": "Cualquier otro entero par mayor que 2 admite al 2 como divisor adicional, superando los dos divisores y siendo compuesto."
+        },
+        {
+          "texto": "Los números «2 y 3» son los únicos primos consecutivos.",
+          "explicacion": "En cualquier otro par de enteros consecutivos aparece un número par mayor que 2, que necesariamente es compuesto."
+        },
+        {
+          "texto": "Todo «primo impar» tiene forma 4n+1 o 4n+3.",
+          "explicacion": "Aplica a primos mayores que 2 porque las demás formas pares resultan múltiplos de 2 mayores que 2 y son compuestas."
+        },
+        {
+          "texto": "Todo «primo mayor que 3» tiene forma 6n+1 o 6n-1.",
+          "explicacion": "Aplica a primos mayores que 3 porque descarta múltiplos de 2 y de 3; sin embargo, el recíproco falla porque existen compuestos en esa progresión."
+        },
+        {
+          "texto": "Todo primo mayor que 5 termina en «1, 3, 7 o 9».",
+          "explicacion": "Rige en base diez para todo primo distinto de 2 y 5, pues otra cifra final vuelve al número divisible entre 2 o 5."
+        },
+        {
+          "texto": "El «lema de Euclides» relaciona primos con productos.",
+          "explicacion": "Cuando un número primo divide exactamente a un producto de enteros, divide necesariamente a alguno de sus factores."
+        },
+        {
+          "texto": "Todo «número compuesto» posee al menos un divisor primo.",
+          "explicacion": "Esta propiedad garantiza que siempre existe un factor primo que permite identificar o descomponer a cualquier compuesto."
+        }
+      ]
+    },
+    {
+      "titulo": "Identificación de un primo",
+      "puntos": [
+        {
+          "texto": "La «raíz cuadrada» acota los divisores a evaluar.",
+          "explicacion": "Aplica para enteros mayores que 1 y evita probar divisores innecesarios al limitar la búsqueda hasta la raíz cuadrada del número."
+        },
+        {
+          "texto": "Primero se comprueba la divisibilidad entre «2, 3 y 5».",
+          "explicacion": "Si alguno de esos tres primos divide exactamente al número evaluado, queda determinado como compuesto."
+        },
+        {
+          "texto": "Luego se calcula la «raíz cuadrada» del número.",
+          "explicacion": "Si la raíz cuadrada resulta exacta, el número es compuesto porque admite a esa raíz como divisor adicional."
+        },
+        {
+          "texto": "Después se divide entre cada primo menor que esa «raíz».",
+          "explicacion": "Se omiten 2, 3 y 5 por haberse evaluado antes; si ninguno divide exactamente al número, entonces es primo."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema fundamental aritmético",
+      "puntos": [
+        {
+          "texto": "Todo entero mayor que 1 tiene «descomposición canónica» única.",
+          "explicacion": "Expresa al número como producto de potencias de primos con exponentes positivos y excluye al 1 porque no es primo ni compuesto."
+        },
+        {
+          "texto": "La forma canónica es N = $p_1^a \\times p_2^b \\times \\dots \\times p_k^c$.",
+          "explicacion": "Las bases son números primos distintos con exponentes enteros positivos. El orden de los factores no altera esa representación única."
+        },
+        {
+          "texto": "La descomposición canónica permite calcular después los «divisores».",
+          "explicacion": "Funciona como base para determinar posteriormente los divisores de un número entero mayor que 1."
+        }
+      ]
+    },
+    {
+      "titulo": "Números primos entre sí",
+      "puntos": [
+        {
+          "texto": "Los «primos entre sí» comparten solo el divisor 1.",
+          "explicacion": "No es una clasificación individual porque requiere dos o más números, y cada elemento del grupo puede ser compuesto por separado."
+        },
+        {
+          "texto": "También se denominan «coprimos».",
+          "explicacion": "Es un término equivalente para referirse a dos o más números cuyo único divisor común es la unidad."
+        },
+        {
+          "texto": "Otra denominación equivalente es «primos relativos».",
+          "explicacion": "Indica la misma condición de compartir únicamente al 1 como divisor común entre los elementos considerados."
+        },
+        {
+          "texto": "Tener «máximo común divisor» igual a 1 equivale a ser coprimos.",
+          "explicacion": "Cuando el grupo tiene exactamente dos enteros, esta condición equivale también a que su fracción sea irreducible."
+        },
+        {
+          "texto": "Dos «enteros consecutivos» siempre son primos entre sí.",
+          "explicacion": "Al ser consecutivos, no comparten ningún divisor positivo mayor que 1 en ningún caso."
+        },
+        {
+          "texto": "Dos «impares consecutivos» siempre son primos entre sí.",
+          "explicacion": "Aunque su diferencia es 2, ninguno es divisible entre 2 y su único divisor común es la unidad."
+        },
+        {
+          "texto": "La «unidad» es coprima con cualquier entero.",
+          "explicacion": "Como el 1 solo se divide entre sí mismo, no puede compartir otro divisor mayor con ningún número entero."
+        },
+        {
+          "texto": "Un «primo» es coprimo con todo natural no múltiplo suyo.",
+          "explicacion": "Sus únicos divisores son 1 y él mismo, por lo que al no dividir al otro natural solo comparten al 1."
+        },
+        {
+          "texto": "Si dos elementos son coprimos, el «grupo» es coprimo.",
+          "explicacion": "Agregar más números a un par cuyo único divisor común es 1 no permite que surja un divisor común nuevo para todo el conjunto."
+        }
+      ]
+    },
+    {
+      "titulo": "Coprimos dos a dos",
+      "puntos": [
+        {
+          "texto": "Un grupo es «coprimo dos a dos» por parejas.",
+          "explicacion": "Se aplica a conjuntos de tres o más números enteros donde cada pareja formada tiene únicamente al 1 como divisor común."
+        },
+        {
+          "texto": "Ser coprimos dos a dos implica serlo en «conjunto».",
+          "explicacion": "Si ninguna pareja del grupo comparte divisores mayores que 1, tampoco habrá un divisor común mayor que 1 para todos los elementos."
+        },
+        {
+          "texto": "El «recíproco» no siempre se cumple en tres o más números.",
+          "explicacion": "Un grupo puede ser coprimo en conjunto y aun así tener un divisor común únicamente entre dos de sus elementos."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller agrupa códigos enteros positivos en una caja solo si son números simples. De los códigos 1, 2, 4, 5, 6 y 9, la cantidad total de códigos que deben colocarse en esa caja es",
+      "opts": [
+        "3",
+        "2",
+        "4",
+        "5",
+        "1"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: los códigos 1, 2, 4, 5, 6 y 9. 2. Relación: los números simples tienen como máximo dos divisores positivos. 3. Procedimiento: 1 tiene un divisor, 2 y 5 tienen dos divisores; en cambio 4, 6 y 9 tienen más de dos divisores. 4. Respuesta válida: entran tres códigos (1, 2 y 5). 5. Distractores: marcar 2 excluye erróneamente al 1; marcar 4 o 5 incluye compuestos; marcar 1 considera solo la unidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un juego se asignan puntos según los divisores positivos de cada ficha. Un participante obtiene la ficha con el número 1, por lo que respecto a su clasificación y cantidad de divisores se concluye que",
+      "opts": [
+        "es primo con un solo divisor",
+        "es simple con un único divisor",
+        "es compuesto con dos divisores distintos",
+        "no es simple ni tiene divisores",
+        "es simple con dos divisores positivos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: la ficha lleva el número 1. 2. Relación: la unidad tiene exactamente un divisor positivo y forma parte de los simples. 3. Análisis: no es primo (requiere dos divisores) ni compuesto (requiere más de dos). 4. Respuesta válida: es simple con un único divisor. 5. Distractores: llamarla primo o compuesto confunde la definición de la unidad; asignarle dos o cero divisores es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bodega etiqueta sus cajas con los enteros 1, 4, 7, 9, 11 y 15, y reserva únicamente las que tienen exactamente dos divisores positivos. Respecto a las etiquetas elegidas, se puede afirmar que",
+      "opts": [
+        "son 1, 7 y 11",
+        "son 4, 9 y 15",
+        "son 7 y 11 solamente",
+        "son 7, 11 y 15",
+        "son 1, 4 y 7"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: etiquetas 1, 4, 7, 9, 11 y 15. 2. Relación: tener exactamente dos divisores positivos define a un número primo. 3. Verificación: 7 (1 y 7) y 11 (1 y 11) cumplen; 1 solo tiene un divisor; 4, 9 y 15 tienen más de dos. 4. Respuesta válida: 7 y 11 solamente. 5. Distractores: incluir al 1 confunde unidad con primo; incluir 15 ignora que 3 y 5 lo dividen; elegir 4, 9 y 15 selecciona compuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes afirmaciones sobre el grupo de números 2, 3, 4, 6 y 9:\nI. Tres de ellos son números compuestos.\nII. El número 4 es el menor compuesto del grupo.\nIII. El número 9 posee exactamente dos divisores positivos.\nIV. Todos los compuestos del grupo son pares.\nSon correctas",
+      "opts": [
+        "Solo I y IV",
+        "Solo II y III",
+        "I, II y III",
+        "Solo I y II",
+        "I, II y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: 2, 3, 4, 6 y 9. 2. Relación: un número compuesto tiene más de dos divisores positivos. 3. Evaluación: I es verdadera (4, 6 y 9 son compuestos); II es verdadera (2 y 3 son primos, 4 es el menor compuesto); III es falsa (9 tiene 1, 3 y 9); IV es falsa (9 es impar). 4. Respuesta válida: Solo I y II. 5. Distractores: las demás opciones incluyen III o IV."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta clasificar los valores -5, 0, 1, 2 y 4 como primos, compuestos o la unidad. Respecto a qué valores admiten esa clasificación, la decisión correcta es",
+      "opts": [
+        "incluir todos los cinco valores dados",
+        "excluir únicamente al valor cero",
+        "excluir al 1 y al cero",
+        "clasificar -5 como un número primo",
+        "clasificar solamente 1, 2 y 4"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: -5, 0, 1, 2 y 4. 2. Relación: la clasificación entre unidad, primos y compuestos aplica únicamente a los enteros positivos. 3. Evaluación: -5 es negativo y 0 no es positivo; quedan 1, 2 y 4. 4. Respuesta válida: clasificar solamente 1, 2 y 4. 5. Distractores: incluir -5 o 0 viola el dominio positivo; excluir el 1 olvida que sí se clasifica como unidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un programador diseña un generador que guarda todos los números primos absolutos en una lista finita fija y afirma que ya no existen primos mayores que el último guardado. Esta afirmación es incorrecta porque",
+      "opts": [
+        "todo número impar es siempre primo",
+        "siempre existe un primo par mayor",
+        "los primos absolutos forman un conjunto infinito",
+        "la unidad reemplaza al último primo",
+        "los compuestos terminan en cierto valor"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: se afirma que los primos terminan en un último elemento. 2. Relación: el conjunto de los primos absolutos es infinito. 3. Análisis: no importa cuán grande sea el último primo guardado, siempre existirán primos mayores. 4. Respuesta válida: es un conjunto infinito. 5. Distractores: no todo impar es primo, no existe otro primo par mayor que 2 y las demás opciones no refutan la finitud."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para elegir una clave numérica se pide un número primo par que sea mayor que 1 y menor que 100. La cantidad de claves posibles que cumplen esta condición es",
+      "opts": [
+        "1",
+        "0",
+        "2",
+        "49",
+        "50"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: primo par entre 1 y 100. 2. Relación: el 2 es el único número primo par. 3. Análisis: cualquier otro par mayor que 2 es divisible entre 2 y resulta compuesto. 4. Respuesta válida: 1 clave (el número 2). 5. Distractores: 0 omite al 2; 2 incluye equivocadamente al 4; 49 o 50 confunden primo par con cualquier número par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se buscan dos edades enteras consecutivas que sean simultáneamente números primos. Si la menor de esas dos edades es a y la mayor es b, el valor de $a + b$ necesariamente es",
+      "opts": [
+        "24",
+        "8",
+        "12",
+        "18",
+        "5"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: dos enteros consecutivos primos a y b. 2. Relación: 2 y 3 son los únicos números primos consecutivos. 3. Operación: $a = 2$ y $b = 3$, por lo que $a + b = 2 + 3 = 5$. 4. Respuesta válida: 5. 5. Distractores: 8, 12, 18 y 24 provienen de sumar otros pares de primos no consecutivos o impares consecutivos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un código de seguridad corresponde a un número primo impar. De acuerdo con la forma que adoptan todos los primos mayores que 2, el residuo al dividir ese código entre 4 puede ser",
+      "opts": [
+        "solo 0 o 2",
+        "solo 1 o 3",
+        "solo 1 o 2",
+        "solo 2 o 3",
+        "cualquier entero entre 0 y 3"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: código primo impar. 2. Relación: todo primo impar tiene forma 4n+1 o 4n+3. 3. Análisis: al dividir 4n+1 o 4n+3 entre 4, los residuos posibles son únicamente 1 o 3. 4. Respuesta válida: solo 1 o 3. 5. Distractores: los residuos 0 y 2 corresponden a números pares mayores que 2, que serían compuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la forma $6n+1$ o $6n-1$ con n entero positivo, analice:\nI. Todo número primo mayor que 3 adopta alguna de esas formas.\nII. Todo número de la forma $6n+1$ es necesariamente primo.\nIII. El número 25 prueba que el recíproco no siempre se cumple.\nIV. El primo 3 también se obtiene para un entero positivo n.\nSon correctas",
+      "opts": [
+        "Solo I y II",
+        "I, III y IV",
+        "Solo II y IV",
+        "Solo I y III",
+        "Solo III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: formas $6n+1$ y $6n-1$. 2. Evaluación: I es verdadera por propiedad de primos mayores que 3; II es falsa porque el recíproco falla con compuestos; III es verdadera pues $25 = 6(4)+1$ es compuesto; IV es falsa porque la regla aplica a primos mayores que 3. 3. Respuesta válida: Solo I y III. 4. Distractores: incluyen II o IV, que desconocen la restricción o el contraejemplo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En base diez, se selecciona un número primo mayor que 5 cuya cifra de las unidades es desconocida. De los siguientes dígitos, el único conjunto que contiene todas las cifras finales posibles para ese primo es",
+      "opts": [
+        "0, 2, 4, 6 y 8",
+        "1, 3, 5, 7 y 9",
+        "1, 2, 3, 7 y 9",
+        "2, 3, 5 y 7",
+        "1, 3, 7 y 9"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: primo mayor que 5 en base diez. 2. Relación: todo primo distinto de 2 y 5 termina en 1, 3, 7 o 9. 3. Análisis: terminar en cifra par lo hace múltiplo de 2 y terminar en 5 lo hace múltiplo de 5. 4. Respuesta válida: 1, 3, 7 y 9. 5. Distractores: incluir 0, 2, 4, 5, 6 u 8 permite divisores adicionales distintos de 1 y del mismo número."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que el número primo 7 divide exactamente al producto de dos enteros positivos $A \\times B$, pero 7 no divide a A. Por el lema de Euclides, necesariamente se cumple que",
+      "opts": [
+        "el número A es múltiplo de 7",
+        "A y B son ambos números primos",
+        "el número 7 divide exactamente a B",
+        "B es necesariamente menor que 7",
+        "el producto $A \\times B$ es primo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: 7 es primo, 7 divide a $A \\times B$ y 7 no divide a A. 2. Relación: lema de Euclides indica que si un primo divide un producto, divide a alguno de los factores. 3. Deducción: como no divide a A, debe dividir obligatoriamente a B. 4. Respuesta válida: 7 divide exactamente a B. 5. Distractores: las demás opciones no se deducen del lema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja contiene una cantidad compuesta de fichas y se desea repartirlas exactamente en grupos iguales de tamaño primo. Al respecto, se afirma con seguridad que",
+      "opts": [
+        "existe al menos un divisor primo posible",
+        "solo el tamaño 2 logra repartirla siempre",
+        "ningún tamaño primo logra un reparto exacto",
+        "todos sus divisores son números primos",
+        "la cantidad debe ser múltiplo de 6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: la cantidad de fichas es un número compuesto. 2. Relación: todo número compuesto posee al menos un divisor primo. 3. Interpretación: ese divisor primo garantiza al menos un tamaño primo para repartir exactamente. 4. Respuesta válida: existe al menos un divisor primo posible. 5. Distractores: no todo compuesto es par ni múltiplo de 6, y también tiene divisores no primos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si un entero mayor que 1 es primo sin probar todos los divisores menores que él, la estrategia correcta consiste en evaluar divisores que no superen",
+      "opts": [
+        "la mitad exacta del número dado",
+        "el doble de su cifra final",
+        "la décima parte del número dado",
+        "la raíz cuadrada del número dado",
+        "la suma de todas sus cifras"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: verificar primalidad de un entero mayor que 1. 2. Relación: la raíz cuadrada acota los divisores necesarios a evaluar. 3. Razón: ahorra probar divisores mayores innecesarios. 4. Respuesta válida: la raíz cuadrada del número dado. 5. Distractores: la mitad evalúa demasiados números; las demás reglas no son válidas para acotar divisores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar el método para determinar si 115, 117 y 119 son primos, en el primer paso se comprueba la divisibilidad entre 2, 3 y 5. Como resultado de ese primer paso se descartan como compuestos",
+      "opts": [
+        "115 solamente",
+        "115 y 117",
+        "117 solamente",
+        "115 y 119",
+        "115, 117 y 119"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: 115, 117 y 119. 2. Procedimiento: primer paso es comprobar divisibilidad entre 2, 3 y 5. 3. Operaciones: 115 termina en 5 (divisible entre 5); 117 suma $1+1+7=9$ (divisible entre 3); 119 no es divisible entre 2, 3 ni 5. 4. Respuesta válida: 115 y 117. 5. Distractores: incluir 119 confunde su divisibilidad por 7 con el primer paso; omitir 115 o 117 falla en las pruebas básicas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno evalúa el número 169: confirma que no es divisible entre 2, 3 ni 5, y luego calcula su raíz cuadrada. Al obtener el resultado de esa raíz cuadrada, debe concluir inmediatamente que 169 es",
+      "opts": [
+        "primo por no dividirse entre 2",
+        "la unidad por ser cuadrado perfecto",
+        "primo porque su raíz es impar",
+        "compuesto porque su raíz es exacta",
+        "indeterminado hasta probar entre 7 y 11"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: 169 no es divisible entre 2, 3 ni 5. 2. Procedimiento: se calcula su raíz cuadrada. 3. Operación: $\\sqrt{169} = 13$, que es exacta. 4. Conclusión: si la raíz es exacta, el número es compuesto porque 13 es un divisor adicional. 5. Distractores: las demás opciones ignoran que una raíz exacta descarta de inmediato la primalidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea confirmar si 127 es primo. Ya se comprobó que no es divisible entre 2, 3 ni 5, y que su raíz cuadrada es mayor que 11 pero menor que 12. Los únicos primos que falta probar son",
+      "opts": [
+        "2, 3, 5, 7 y 11",
+        "5, 7 y 11",
+        "7, 9 y 11",
+        "7, 11 y 13",
+        "7 y 11 únicamente"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: 127 con $\\sqrt{127}$ entre 11 y 12, ya descartados 2, 3 y 5. 2. Procedimiento: probar cada primo menor que esa raíz, omitiendo 2, 3 y 5. 3. Análisis: los primos menores que 12 sin 2, 3 y 5 son 7 y 11 (el 9 es compuesto y el 13 excede la raíz). 4. Respuesta válida: 7 y 11 únicamente. 5. Distractores: repetir 2, 3 o 5 es redundante; incluir 9 agrega un compuesto; incluir 13 rebasa la raíz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al teorema fundamental de la aritmética aplicado a enteros positivos, analice:\nI. El número 1 carece de descomposición canónica.\nII. Todo entero mayor que 1 tiene una representación única salvo el orden.\nIII. Dos números distintos pueden compartir exactamente la misma descomposición canónica.\nIV. Los exponentes de los factores primos son enteros positivos.\nSon correctas",
+      "opts": [
+        "Solo I y II",
+        "Solo II y IV",
+        "I, II y IV",
+        "II, III y IV",
+        "I, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: teorema fundamental de la aritmética. 2. Evaluación: I es verdadera (excluye al 1 porque no es primo ni compuesto); II es verdadera (unicidad salvo el orden); III es falsa (la descomposición determina un único número); IV es verdadera (exponentes enteros positivos). 3. Respuesta válida: I, II y IV. 4. Distractores: incluir III contradice la unicidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante escribe 360 como $2^3 \\times 9 \\times 5$ y afirma que es su descomposición canónica. El error cometido al compararla con la forma $N = p_1^a \\times p_2^b \\times \\dots \\times p_k^c$ es que",
+      "opts": [
+        "el factor 9 no es número primo",
+        "el exponente del 2 debe ser 1",
+        "el producto no da como resultado 360",
+        "los factores deben ordenarse de mayor a menor",
+        "falta multiplicar por la unidad 1"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $2^3 \\times 9 \\times 5$. 2. Relación: en la forma canónica todas las bases $p_i$ deben ser números primos distintos con exponentes positivos. 3. Diagnóstico: $8 \\times 9 \\times 5 = 360$, pero 9 es compuesto ($3^2$), no primo. 4. Respuesta válida: el factor 9 no es primo. 5. Distractores: el producto sí es 360, el orden no altera la unicidad y no se agrega el factor 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Antes de estudiar el cálculo de la cantidad y otras propiedades de los divisores de un entero mayor que 1, el paso previo que habilita ese estudio según la teoría es",
+      "opts": [
+        "verificar si el entero es impar",
+        "hallar su descomposición canónica",
+        "sumar todas sus cifras decimales",
+        "expresarlo como suma de dos primos",
+        "dividirlo sucesivamente entre el número 1"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: objetivo de calcular después los divisores de un entero mayor que 1. 2. Relación: la descomposición canónica sirve como base para determinar posteriormente los divisores. 3. Respuesta válida: hallar su descomposición canónica. 4. Distractores: las otras acciones no permiten estructurar el cálculo posterior de divisores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador agrupa lotes de piezas con cantidades 8, 9 y 15. Aunque cada cantidad por separado no es prima, respecto a si forman un grupo de números primos entre sí se concluye que",
+      "opts": [
+        "no lo son porque 8 es compuesto",
+        "no lo son porque 9 y 15 comparten 3",
+        "sí lo son porque solo comparten el 1",
+        "no lo son porque 8 y 9 son seguidos",
+        "sí lo son porque todos son impares"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: grupo 8, 9 y 15. 2. Relación: los primos entre sí solo tienen al 1 como divisor común y cada elemento puede ser compuesto por separado. 3. Verificación: 8 tiene divisores (1, 2, 4, 8), 9 tiene (1, 3, 9) y 15 tiene (1, 3, 5, 15); el único divisor común a los tres es 1. 4. Respuesta válida: sí lo son porque solo comparten el 1. 5. Distractores: confundir con primalidad individual o exigir que no haya divisor en pareja es incorrecto para la definición grupal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba se pide identificar cuáles de las siguientes parejas están formadas por números coprimos:\nI. 10 y 21\nII. 12 y 18\nIII. 14 y 25\nIV. 9 y 27\nCumplen la condición",
+      "opts": [
+        "Solo I y II",
+        "I, III y IV",
+        "Solo II y IV",
+        "Solo I y III",
+        "Solo III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: cuatro parejas. 2. Relación: coprimos equivale a primos entre sí (único divisor común es 1). 3. Verificación: I (10 y 21) solo comparten el 1; II (12 y 18) comparten 2, 3 y 6; III (14 y 25) solo comparten el 1; IV (9 y 27) comparten 3 y 9. 4. Respuesta válida: Solo I y III. 5. Distractores: incluyen parejas con factores comunes mayores que 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan las parejas (6; 25), (15; 21) y (8; 27) para clasificarlas como primos relativos. La cantidad de parejas que cumplen ser primos relativos es",
+      "opts": [
+        "0",
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: tres parejas. 2. Relación: primos relativos es sinónimo de primos entre sí (único divisor común 1). 3. Evaluación: (6; 25) solo comparten 1; (15; 21) comparten 3 (no cumplen); (8; 27) solo comparten 1. 4. Respuesta válida: 2 parejas. 5. Distractores: 3 incluye (15; 21); 1 descarta equivocadamente una pareja válida; 0 o 4 son conteos erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico forma una fracción con dos enteros positivos cuyos únicos divisores comunes se reducen al 1. Sobre su máximo común divisor y la fracción formada se concluye que",
+      "opts": [
+        "su máximo común divisor es mayor que 1",
+        "su máximo común divisor es 1 y es irreducible",
+        "la fracción formada admite simplificación",
+        "ambos enteros deben ser necesariamente primos",
+        "el numerador debe ser mayor que el denominador"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: dos enteros positivos que solo comparten al 1 como divisor común. 2. Relación: ser coprimos equivale a tener máximo común divisor igual a 1 y, para dos enteros, a formar una fracción irreducible. 3. Respuesta válida: su máximo común divisor es 1 y es irreducible. 4. Distractores: las demás contradicen las equivalencias o añaden restricciones falsas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cajas vecinas guardan cantidades consecutivas de libros, representadas por k y k+1 para cualquier entero positivo k. El único divisor positivo común a ambas cantidades siempre es",
+      "opts": [
+        "1",
+        "2",
+        "k",
+        "k+1",
+        "Depende de k"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: dos enteros consecutivos k y k+1. 2. Relación: dos enteros consecutivos siempre son primos entre sí. 3. Conclusión: su único divisor común siempre es 1 sin importar el valor de k. 4. Respuesta válida: 1. 5. Distractores: pensar que depende de k o elegir 2 ignora la propiedad general."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se numeran dos turnos consecutivos con los impares 2n-1 y 2n+1 (n entero positivo). Respecto al máximo divisor positivo que comparten ambos números de turno, se afirma que",
+      "opts": [
+        "es igual a 2 por ser su diferencia",
+        "siempre es igual a 1",
+        "es igual a 3 cuando n es par",
+        "depende de si ambos son primos",
+        "es mayor que 1 si son compuestos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: dos impares consecutivos 2n-1 y 2n+1. 2. Relación: dos números impares consecutivos siempre son primos entre sí. 3. Análisis: su diferencia es 2, pero ambos son impares y no divisibles entre 2, por lo que solo comparten el 1. 4. Respuesta válida: siempre es igual a 1. 5. Distractores: elegir 2 confunde la diferencia con el divisor común; las otras niegan la propiedad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al formar parejas entre el número 1 y cualquier entero positivo m (como 1 y 12, o 1 y 25), la condición de coprimalidad entre ellos",
+      "opts": [
+        "se cumple solo si m es primo",
+        "se cumple solo si m es impar",
+        "falla únicamente cuando m vale 1",
+        "falla cuando m es un número compuesto",
+        "se cumple siempre para todo entero m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: parejas formadas por la unidad y cualquier entero m. 2. Relación: la unidad es coprima con cualquier entero. 3. Razón: su único divisor positivo es 1, así que no puede compartir otro divisor mayor con m. 4. Respuesta válida: se cumple siempre para todo entero m. 5. Distractores: restringir m a primo, impar o compuesto desconoce esta propiedad universal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si p es un número primo y m es un número natural que no es múltiplo de p, entonces al evaluar si p y m son primos entre sí se obtiene que",
+      "opts": [
+        "siempre son primos entre sí",
+        "no lo son si m es compuesto",
+        "solo lo son cuando m es primo",
+        "comparten al factor p obligatoriamente",
+        "falta saber si m es par"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: p primo y m natural no múltiplo de p. 2. Relación: un primo es coprimo con todo natural no múltiplo suyo. 3. Razón: como los divisores de p son 1 y p, y p no divide a m, su único divisor común es 1. 4. Respuesta válida: siempre son primos entre sí. 5. Distractores: exigir que m sea primo o par es innecesario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto inicial tiene los números 6, 12 y 18. Si se agrega al conjunto el número 25 (que es coprimo con 6), respecto al nuevo grupo de cuatro números se concluye que",
+      "opts": [
+        "sigue teniendo al 6 como divisor común",
+        "tiene al 2 como divisor común total",
+        "tiene al 3 como único divisor común",
+        "pasa a ser primo entre sí en conjunto",
+        "no puede clasificarse como grupo coprimo"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: 6, 12 y 18 a los que se añade 25; además 6 y 25 son coprimos. 2. Relación: si dos elementos de un grupo son coprimos, todo el grupo es coprimo. 3. Verificación: el único divisor común entre 6, 12, 18 y 25 es 1. 4. Respuesta válida: pasa a ser primo entre sí en conjunto. 5. Distractores: 2, 3 y 6 no dividen a 25."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúa si el trío 8, 9 y 25 es coprimo dos a dos. Al comprobar todas las parejas posibles dentro del trío, el veredicto correcto es",
+      "opts": [
+        "no, porque 9 y 25 son compuestos",
+        "no, porque 8 y 9 son seguidos",
+        "sí, cada pareja solo comparte el 1",
+        "no, porque todos son mayores que 5",
+        "solo la pareja 8 y 25 cumple"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: trío 8, 9 y 25. 2. Relación: es coprimo dos a dos si cada pareja posible tiene únicamente al 1 como divisor común. 3. Verificación: (8; 9), (8; 25) y (9; 25) tienen solo al 1 como divisor común. 4. Respuesta válida: sí, cada pareja solo comparte el 1. 5. Distractores: que sean compuestos o consecutivos no impide ser coprimos dos a dos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto de cuatro números enteros positivos cumple ser coprimo dos a dos. Sin conocer los valores exactos, se deduce con total seguridad que los cuatro números",
+      "opts": [
+        "son todos números primos absolutos",
+        "incluyen obligatoriamente al número 1",
+        "tienen al menos dos números impares",
+        "poseen exactamente dos divisores cada uno",
+        "son también primos entre sí en conjunto"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: cuatro enteros positivos coprimos dos a dos. 2. Relación: ser coprimos dos a dos implica serlo también en conjunto. 3. Razón: si ninguna pareja comparte un divisor mayor que 1, tampoco los cuatro juntos pueden compartir uno. 4. Respuesta válida: son también primos entre sí en conjunto. 5. Distractores: no necesitan ser primos absolutos ni contener al 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al trío de números 6, 10 y 15, analice:\nI. Son primos entre sí en conjunto.\nII. Son primos entre sí dos a dos.\nIII. Las parejas 6 con 10 y 10 con 15 tienen divisores mayores que 1.\nIV. Este caso confirma que el recíproco no siempre se cumple.\nSon correctas",
+      "opts": [
+        "Solo I y II",
+        "I, III y IV",
+        "Solo II y III",
+        "Solo I y IV",
+        "II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: trío 6, 10 y 15. 2. Evaluación: I es verdadera (el único divisor común a los tres es 1); II es falsa (6 y 10 comparten 2, 10 y 15 comparten 5, 6 y 15 comparten 3); III es verdadera; IV es verdadera (muestra que ser coprimo en conjunto no obliga a serlo dos a dos). 3. Respuesta válida: I, III y IV. 4. Distractores: incluyen II, que es falsa."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una lista se escriben los enteros positivos 1, 2, 3, 4, 6, 7 y 9. Si A es la cantidad de números primos y B es la cantidad de números compuestos de la lista, el valor de $2A + B$ es",
+      "opts": [
+        "9",
+        "7",
+        "8",
+        "6",
+        "10"
+      ],
+      "correct": 0,
+      "explicacion": "1. Clasificamos los elementos positivos: la unidad es 1 (ni primo ni compuesto). 2. Identificamos los primos (dos divisores): 2, 3 y 7, entonces $A = 3$. 3. Identificamos los compuestos (más de dos divisores): 4, 6 y 9, entonces $B = 3$. 4. Sustituimos en la expresión: $2A + B = 2(3) + 3 = 6 + 3 = 9$. 5. Verificación: el 1 queda excluido de A y de B porque solo posee un divisor."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se evalúa un número primo p mayor que 5 en base diez para confirmar sus propiedades:",
+      "proposiciones": [
+        {
+          "texto": "La cifra de las unidades de p puede ser 5.",
+          "correct": false
+        },
+        {
+          "texto": "El número p puede expresarse como 6n+1 o 6n-1 para algún entero positivo n.",
+          "correct": true
+        },
+        {
+          "texto": "Como p es primo, el número p+1 nunca puede ser primo.",
+          "correct": true
+        },
+        {
+          "texto": "Al aplicar la forma 4n+1 o 4n+3, p siempre resulta ser impar.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Todo primo mayor que 5 termina en 1, 3, 7 o 9; nunca en 5, por lo que la primera es falsa. 2. Todo primo mayor que 3 es 6n+1 o 6n-1, así que la segunda es verdadera. 3. Los únicos primos consecutivos son 2 y 3; como p > 5, p+1 es par mayor que 2 y compuesto (verdadera). 4. Todo primo impar tiene forma 4n+1 o 4n+3 (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un entero mayor que 1 tiene descomposición canónica única como producto de potencias de números ___1___ con exponentes ___2___. El número ___3___ queda excluido de esta representación porque no es primo ni compuesto.",
+      "opts": [
+        [
+          "compuestos",
+          "positivos",
+          "1"
+        ],
+        [
+          "primos distintos",
+          "positivos",
+          "1"
+        ],
+        [
+          "primos distintos",
+          "negativos",
+          "2"
+        ],
+        [
+          "primos distintos",
+          "positivos",
+          "0"
+        ],
+        [
+          "simples",
+          "positivos",
+          "1"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Por el teorema fundamental de la aritmética, las bases son primos distintos (no compuestos ni simples, porque los simples incluyen al 1). 2. Los exponentes deben ser enteros positivos. 3. El número 1 queda excluido por no ser primo ni compuesto."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada grupo de números con la condición matemática que lo caracteriza:",
+      "columnaA": [
+        "1. 8 y 9",
+        "2. 2 y 3",
+        "3. 6, 10 y 15"
+      ],
+      "columnaB": [
+        "a) Coprimos en conjunto, pero no dos a dos",
+        "b) Únicos números primos consecutivos",
+        "c) Enteros consecutivos siempre coprimos"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. 8 y 9 son enteros consecutivos y siempre son primos entre sí (1c). 2. 2 y 3 son los únicos primos consecutivos (2b). 3. 6, 10 y 15 solo comparten el 1 globalmente, pero cada pareja comparte 2, 3 o 5 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el grupo de números 4, 6, 9, 11 y 13, sea P la cantidad de primos mayores que 5 y C la cantidad de parejas que incluyen al número 11 y son coprimas con los demás números del grupo. El valor de $P + C$ es",
+      "opts": [
+        "4",
+        "5",
+        "7",
+        "6",
+        "8"
+      ],
+      "correct": 3,
+      "explicacion": "1. Primos mayores que 5 en la lista: 11 y 13, entonces $P = 2$. 2. Ninguno de los otros cuatro números (4, 6, 9 y 13) es múltiplo del primo 11. 3. Por la propiedad de primos y coprimos, 11 es coprimo con todo natural no múltiplo suyo; por tanto forma 4 parejas coprimas: (11;4), (11;6), (11;9) y (11;13), así que $C = 4$. 4. Suma pedida: $P + C = 2 + 4 = 6$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un almacén organiza tres lotes con 14, 15 y 22 cajas cada uno para verificar sus relaciones de divisibilidad:",
+      "proposiciones": [
+        {
+          "texto": "Los tres lotes juntos son primos entre sí.",
+          "correct": true
+        },
+        {
+          "texto": "Los tres lotes son coprimos dos a dos.",
+          "correct": false
+        },
+        {
+          "texto": "El número 14 y el número 15 son coprimos por ser consecutivos.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El único divisor común a 14, 15 y 22 es 1, por lo que son primos entre sí en conjunto (verdadera). 2. Sin embargo, 14 y 22 comparten el divisor 2, de modo que no son coprimos dos a dos (falsa). 3. 14 y 15 son enteros consecutivos, por lo que siempre son primos entre sí (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para comprobar si el código 143 es primo, primero se descarta divisibilidad entre ___1___. Luego se calcula su raíz cuadrada, que está entre 11 y 12. Como ___2___ divide exactamente a 143, se concluye que el código es ___3___.",
+      "opts": [
+        [
+          "2, 3 y 5",
+          "9",
+          "compuesto"
+        ],
+        [
+          "2, 3 y 5",
+          "13",
+          "primo"
+        ],
+        [
+          "2 y 3",
+          "7",
+          "compuesto"
+        ],
+        [
+          "3, 5 y 7",
+          "11",
+          "primo"
+        ],
+        [
+          "2, 3 y 5",
+          "11",
+          "compuesto"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. El algoritmo comienza descartando divisibilidad entre 2, 3 y 5 (143 no es divisible entre ninguno). 2. $\\sqrt{143}$ está entre 11 y 12; probando primos menores que la raíz (7 y 11), hallamos $143 = 11 \\times 13$. 3. Al tener al 11 como divisor adicional, 143 es compuesto."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada afirmación aplicada a códigos numéricos con su consecuencia correcta:",
+      "columnaA": [
+        "1. El código es la unidad (1)",
+        "2. El código es $2^2 \\times 5$",
+        "3. Dos turnos son 2n-1 y 2n+1"
+      ],
+      "columnaB": [
+        "a) Es coprimo con cualquier otro entero",
+        "b) Su máximo común divisor siempre es 1",
+        "c) Tiene descomposición canónica válida"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. La unidad es coprima con cualquier entero (1a). 2. $2^2 \\times 5$ es producto de potencias de primos distintos con exponentes positivos, así que es canónica válida (2c). 3. Dos impares consecutivos siempre son primos entre sí, con máximo común divisor igual a 1 (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una carrera se entregan medallas a los dorsales primos menores que 12 (A = suma de esos primos) y se revisa el menor número compuesto impar (B). El valor de $A - B$ es",
+      "opts": [
+        "17",
+        "25",
+        "21",
+        "23",
+        "19"
+      ],
+      "correct": 4,
+      "explicacion": "1. Los números primos menores que 12 son 2, 3, 5, 7 y 11. 2. Sumamos: $A = 2 + 3 + 5 + 7 + 11 = 28$. 3. Los compuestos son 4, 6, 8, 9, 10...; el menor compuesto impar es $B = 9$. 4. Restamos: $A - B = 28 - 9 = 19$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un sistema codifica una clave como el producto $M \\times N$ de dos enteros positivos, y se verifica que el primo 5 divide a ese producto:",
+      "proposiciones": [
+        {
+          "texto": "Si 5 no divide a M, entonces 5 debe dividir obligatoriamente a N.",
+          "correct": true
+        },
+        {
+          "texto": "Si 5 no divide a M, entonces 5 y M son primos entre sí.",
+          "correct": true
+        },
+        {
+          "texto": "Por ser producto de dos enteros, $M \\times N$ no puede tener divisores primos.",
+          "correct": false
+        },
+        {
+          "texto": "Si M = 1, entonces M es coprimo con N para cualquier valor de N.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Por el lema de Euclides, si el primo 5 divide a $M \\times N$ y no divide a M, debe dividir a N (verdadera). 2. Un primo es coprimo con todo natural no múltiplo suyo (verdadera). 3. Ya se sabe que el primo 5 es divisor del producto, así que es falsa. 4. La unidad es coprima con cualquier entero (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al evaluar si 121 es primo, primero se comprueba que no es divisible entre 2, 3 ni 5. Luego se obtiene su raíz cuadrada exacta, que es ___1___. Esto demuestra que 121 tiene al menos ___2___ divisores positivos y pertenece a los números ___3___.",
+      "opts": [
+        [
+          "11",
+          "tres",
+          "compuestos"
+        ],
+        [
+          "11",
+          "dos",
+          "primos"
+        ],
+        [
+          "12",
+          "tres",
+          "compuestos"
+        ],
+        [
+          "11",
+          "un",
+          "simples"
+        ],
+        [
+          "13",
+          "tres",
+          "compuestos"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. La raíz cuadrada exacta de 121 es 11 ($11 \\times 11 = 121$). 2. Por ello posee al menos tres divisores positivos (1, 11 y 121). 3. Tener más de dos divisores positivos clasifica a 121 como número compuesto."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada error en un análisis aritmético con la propiedad que permite corregirlo:",
+      "columnaA": [
+        "1. Afirmar que 25 es primo por ser 6(4)+1",
+        "2. Afirmar que 6, 10 y 15 no son coprimos",
+        "3. Escribir 36 = $2^2 \\times 9$ como canónica"
+      ],
+      "columnaB": [
+        "a) La forma canónica exige solo bases primas",
+        "b) El recíproco de 6n+1 no siempre se cumple",
+        "c) El único divisor común a los tres es 1"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. 25 muestra que ser 6n+1 no garantiza ser primo (1b). 2. Aunque fallan dos a dos, 6, 10 y 15 solo comparten el 1 en conjunto (2c). 3. 9 es compuesto, por lo que no cumple la descomposición canónica (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea $X = 2^3 \\times 3^2 \\times 5$ la descomposición canónica de un entero y $Y = 7^2 \\times 11$ la de otro entero. Si p es la cantidad de factores primos distintos de X, q es la de Y y r es la cantidad de divisores comunes positivos entre X e Y, el valor de $p \\times q + r$ es",
+      "opts": [
+        "5",
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "correct": 1,
+      "explicacion": "1. X tiene como bases primas distintas a 2, 3 y 5, así que $p = 3$. 2. Y tiene como bases primas distintas a 7 y 11, así que $q = 2$. 3. Como no comparten ningún factor primo, X e Y son primos entre sí y su único divisor común positivo es 1, por lo que $r = 1$. 4. Operamos: $p \\times q + r = 3 \\times 2 + 1 = 7$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante verifica la primalidad de 137 siguiendo el método de la raíz cuadrada y las propiedades de primos:",
+      "proposiciones": [
+        {
+          "texto": "Al terminar en 7, cumple la terminación posible para primos mayores que 5.",
+          "correct": true
+        },
+        {
+          "texto": "Como su raíz cuadrada está entre 11 y 12, basta descartar 2, 3, 5, 7 y 11.",
+          "correct": true
+        },
+        {
+          "texto": "Si se prueba también entre 13, se está haciendo una prueba necesaria.",
+          "correct": false
+        },
+        {
+          "texto": "Como 137 es impar, puede escribirse como 4n+1 o 4n+3.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Los primos mayores que 5 terminan en 1, 3, 7 o 9 (verdadera). 2. Los primos menores que $\\sqrt{137}$ (menor que 12) son 2, 3, 5, 7 y 11 (verdadera). 3. Probar 13 es innecesario porque supera la raíz cuadrada (falsa). 4. $137 = 4(34)+1$ y todo impar adopta forma 4n+1 o 4n+3 (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cuando se multiplican dos enteros positivos que no comparten ningún divisor primo en su descomposición canónica, su máximo común divisor es ___1___. Esto significa que ambos números son ___2___ y la fracción que forman es ___3___.",
+      "opts": [
+        [
+          "1",
+          "primos absolutos",
+          "exacta"
+        ],
+        [
+          "0",
+          "coprimos",
+          "reducible"
+        ],
+        [
+          "1",
+          "compuestos",
+          "irreducible"
+        ],
+        [
+          "2",
+          "primos relativos",
+          "irreducible"
+        ],
+        [
+          "1",
+          "coprimos",
+          "irreducible"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Sin factores primos comunes, el único divisor común es 1, así que su máximo común divisor es 1. 2. Eso define a dos números coprimos. 3. Para dos enteros, ser coprimos equivale a que su fracción sea irreducible."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre un conjunto de enteros positivos con la inferencia válida:",
+      "columnaA": [
+        "1. Dos elementos del grupo son coprimos",
+        "2. El grupo de tres es coprimo dos a dos",
+        "3. Todos son pares mayores que 2"
+      ],
+      "columnaB": [
+        "a) Todos los elementos son compuestos",
+        "b) Todo el grupo es coprimo en conjunto",
+        "c) Cada pareja comparte únicamente el 1"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Si dos elementos de un grupo son coprimos, todo el grupo es coprimo (1b). 2. Por definición, ser coprimo dos a dos exige que cada pareja comparta únicamente al 1 (2c). 3. Como 2 es el único primo par, todos los pares mayores que 2 son compuestos (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De los números 2, 3, 4, 5, 9, 10 y 15, se elige el único par que es primo (a), el mayor primo consecutivo con él (b) y el menor compuesto impar (c). El resultado de $a \\times b + c$ es",
+      "opts": [
+        "11",
+        "13",
+        "15",
+        "17",
+        "19"
+      ],
+      "correct": 2,
+      "explicacion": "1. El único número primo par es $a = 2$. 2. Los únicos primos consecutivos son 2 y 3, por lo que $b = 3$. 3. Entre los compuestos de la lista (4, 9, 10 y 15), el menor compuesto impar es $c = 9$. 4. Operamos: $a \\times b + c = 2 \\times 3 + 9 = 6 + 9 = 15$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan los tres enteros 9, 14 y 25 mediante sus descomposiciones canónicas $3^2$, $2 \\times 7$ y $5^2$:",
+      "proposiciones": [
+        {
+          "texto": "Los tres números son compuestos porque cada uno tiene más de dos divisores.",
+          "correct": true
+        },
+        {
+          "texto": "Son primos entre sí dos a dos porque no comparten factores primos por parejas.",
+          "correct": true
+        },
+        {
+          "texto": "Por ser coprimos dos a dos, necesariamente son coprimos en conjunto.",
+          "correct": true
+        },
+        {
+          "texto": "Como no son números primos individuales, no pueden ser primos entre sí.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. 9 (1,3,9), 14 (1,2,7,14) y 25 (1,5,25) son compuestos (verdadera). 2. Las bases primas de cada uno son distintas entre sí: (3), (2,7) y (5), así que cada pareja solo comparte al 1 (verdadera). 3. Ser coprimos dos a dos implica serlo en conjunto (verdadera). 4. Cada elemento puede ser compuesto y aun así formar un grupo coprimo (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si dos enteros positivos tienen forma $6n+1$ y $6n-1$, no basta saber eso para asegurar que son ___1___ porque existen compuestos con esa forma. Sin embargo, como su diferencia es ___2___ y ambos son impares, siempre serán ___3___ entre sí.",
+      "opts": [
+        [
+          "compuestos",
+          "2",
+          "primos"
+        ],
+        [
+          "primos",
+          "2",
+          "coprimos"
+        ],
+        [
+          "primos",
+          "1",
+          "coprimos"
+        ],
+        [
+          "coprimos",
+          "6",
+          "iguales"
+        ],
+        [
+          "simples",
+          "2",
+          "compuestos"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. El recíproco de la forma $6n+1$ o $6n-1$ falla con compuestos, así que no asegura que sean primos. 2. $(6n+1)-(6n-1) = 2$. 3. Dos números impares consecutivos (diferencia 2) siempre son primos entre sí (coprimos)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada afirmación de verificación sobre 1, 2, 12, 15 y 25 con su conclusión válida:",
+      "columnaA": [
+        "1. La pareja 12 y 25",
+        "2. El trío 12, 15 y 25",
+        "3. El número 1 con 15"
+      ],
+      "columnaB": [
+        "a) Es coprima porque la unidad es coprima con todo entero",
+        "b) Es coprima en conjunto, pero 12 y 15 comparten 3",
+        "c) No comparten factores primos, su fracción es irreducible"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. $12 = 2^2 \\times 3$ y $25 = 5^2$ no comparten primos, formando fracción irreducible (1c). 2. 12, 15 y 25 solo comparten 1 globalmente, pero 12 y 15 comparten 3 y 15 y 25 comparten 5 (2b). 3. La unidad es coprima con cualquier entero (3a)."
+    }
+  ]
+}

@@ -1,0 +1,1088 @@
+{
+  "curso": "Aritmética",
+  "tema": "División de Euclides",
+  "glosario": {
+    "dividendo": "Cantidad total que se reparte en grupos.",
+    "divisor": "Número de unidades que forman cada grupo.",
+    "cociente": "Cantidad de grupos obtenidos al dividir.",
+    "residuo": "Unidades que sobran o faltan al dividir.",
+    "divisibilidad": "Propiedad de un reparto con residuo cero.",
+    "enteros": "Conjunto de números positivos, negativos y cero.",
+    "naturales": "Números enteros usados para contar cantidades."
+  },
+  "theory": [
+    {
+      "titulo": "Algoritmo general",
+      "puntos": [
+        {
+          "texto": "Existen cociente y residuo para un dividendo y un divisor.",
+          "explicacion": "Esta regla exige que el divisor no sea cero, porque no se puede repartir en grupos nulos. A partir del dividendo (D) y el divisor (d) quedan determinados el cociente (q) y el residuo (r) en toda división euclidiana."
+        },
+        {
+          "texto": "La fórmula general en enteros es D = d × q + r.",
+          "explicacion": "El dividendo (D) equivale a multiplicar el divisor (d) por el cociente (q) y sumar el residuo (r). Esta igualdad permite comprobar que la partición reconstruye exactamente el valor inicial sin perder ni crear unidades."
+        },
+        {
+          "texto": "El residuo debe cumplir la condición 0 ≤ r < |d|.",
+          "explicacion": "El residuo (r) nunca puede ser negativo ni igualar o superar al valor absoluto del divisor (|d|). Esta acotación se aplica siempre en el conjunto de los enteros para mantener válido el algoritmo."
+        },
+        {
+          "texto": "Sin «residuo no negativo», cociente y resto pierden unicidad.",
+          "explicacion": "Cuando no se impone que el residuo (r) sea mayor o igual que cero, un mismo par de dividendo y divisor admite distintas parejas de cociente y resto. La restricción elimina esa ambigüedad y garantiza una sola respuesta."
+        },
+        {
+          "texto": "En naturales positivos, el residuo cumple 0 ≤ r < d.",
+          "explicacion": "Como el divisor (d) ya es positivo en este conjunto numérico, no hace falta escribir su valor absoluto. El residuo (r) varía desde cero hasta ser estrictamente menor que el divisor."
+        },
+        {
+          "texto": "El algoritmo aplica al repartir unidades en grupos iguales.",
+          "explicacion": "Se utiliza cuando se busca distribuir un total en partes equivalentes y controlar si sobran unidades. Funciona porque garantiza un reparto único y verificable mediante la multiplicación y la suma."
+        },
+        {
+          "texto": "La división euclidiana se vincula con enteros y máximo común divisor.",
+          "explicacion": "El estudio de los números enteros y el cálculo del máximo común divisor se apoyan en esta relación básica. Aquí solo se mencionan esos vínculos para ubicar el tema dentro de la aritmética."
+        }
+      ]
+    },
+    {
+      "titulo": "División exacta",
+      "puntos": [
+        {
+          "texto": "En una división exacta, el «residuo» vale cero.",
+          "explicacion": "Al agrupar las unidades del dividendo según el tamaño del divisor, no sobra ni falta ninguna unidad. Ese caso límite inferior de la condición general distingue el reparto perfecto del inexacto."
+        },
+        {
+          "texto": "La fórmula básica exacta es D = d × q.",
+          "explicacion": "Al ser nulo el residuo (r), el término restante desaparece de la igualdad general. El dividendo (D) queda expresado únicamente como el producto del divisor (d) por el cociente (q)."
+        },
+        {
+          "texto": "Aplica cuando el dividendo contiene un número entero de grupos.",
+          "explicacion": "Esta situación aparece siempre que el total pueda dividirse en partes iguales completas. Al no existir sobrante ni faltante, el cociente expresa exactamente cuántos grupos enteros se formaron."
+        },
+        {
+          "texto": "Halla el factor desconocido de una multiplicación exacta.",
+          "explicacion": "Como la igualdad D = d × q relaciona tres términos, conocer el producto y uno de sus factores permite recuperar el otro. Funciona por la relación directa entre reparto exacto y producto."
+        },
+        {
+          "texto": "La división exacta da paso a la noción de divisibilidad.",
+          "explicacion": "Cuando el residuo es cero se reconoce que un número contiene exactamente a otro. Esa idea sirve de puente hacia el estudio posterior de la divisibilidad, sin desarrollarlo en este apartado."
+        }
+      ]
+    },
+    {
+      "titulo": "División por defecto",
+      "puntos": [
+        {
+          "texto": "El «residuo por defecto» indica las unidades que sobran.",
+          "explicacion": "Ocurre cuando la división es inexacta y al armar grupos del tamaño del divisor queda un excedente. Ese resto positivo (r) no alcanza para formar un grupo adicional."
+        },
+        {
+          "texto": "La fórmula por defecto es D = d × q + r.",
+          "explicacion": "El dividendo (D) se reconstruye multiplicando el divisor (d) por el cociente por defecto (q) y sumando el residuo por defecto (r). Se suma porque esas unidades quedaron fuera de los grupos completos."
+        },
+        {
+          "texto": "Aplica cuando sobran unidades sin completar otro grupo.",
+          "explicacion": "Esta forma describe el conteo habitual por debajo del siguiente múltiplo del divisor. Permite saber cuántos grupos completos existen y exactamente cuántas unidades quedan sueltas."
+        },
+        {
+          "texto": "Si falta el tipo, se asume división por defecto.",
+          "explicacion": "En los enunciados donde solo se menciona una división inexacta sin aclarar modalidad, la convención fija el caso por defecto. Así se evita ambigüedad al plantear la igualdad principal."
+        },
+        {
+          "texto": "Un residuo o cociente sin apellido es por defecto.",
+          "explicacion": "Mientras no se indique expresamente la palabra exceso, los términos cociente y residuo representan a q y r. Esta convención mantiene coherencia al sustituir datos en la fórmula D = d × q + r."
+        }
+      ]
+    },
+    {
+      "titulo": "División por exceso",
+      "puntos": [
+        {
+          "texto": "El «residuo por exceso» indica las unidades que faltan.",
+          "explicacion": "En una división inexacta, este resto (rₑ) mide cuántas unidades deben agregarse al dividendo para completar un grupo adicional. Representa el faltante respecto al siguiente grupo lleno."
+        },
+        {
+          "texto": "La fórmula por exceso es D = d × (q + 1) - rₑ.",
+          "explicacion": "Se toma un grupo adicional multiplicando el divisor (d) por el cociente aumentado en uno (q + 1) y luego se resta el residuo por exceso (rₑ). Se resta porque ese grupo extra incluye unidades que realmente no están en el dividendo."
+        },
+        {
+          "texto": "Aplica al completar un grupo extra contando faltantes.",
+          "explicacion": "Resulta útil cuando interesa expresar el total en función de cuánto le falta para cerrar el siguiente grupo completo. Permite abordar el mismo reparto desde el límite superior inmediato."
+        },
+        {
+          "texto": "Comparte el mismo dividendo y divisor que por defecto.",
+          "explicacion": "Cambiar de modalidad por defecto a exceso no modifica el total repartido (D) ni el tamaño del grupo (d). Solo cambia la referencia entre contar lo que sobra o contar lo que falta."
+        }
+      ]
+    },
+    {
+      "titulo": "Límites del residuo",
+      "puntos": [
+        {
+          "texto": "En una división inexacta positiva se cumple 0 < r < d.",
+          "explicacion": "Al descartar el caso exacto, el residuo (r) ya no puede valer cero. Por el otro extremo, debe mantenerse estrictamente menor que el divisor positivo (d) para no formar otro grupo."
+        },
+        {
+          "texto": "El «residuo mínimo» siempre es igual a 1.",
+          "explicacion": "Dentro de los valores enteros estrictamente mayores que cero, la menor cantidad sobrante posible es la unidad. Este límite aparece cuando la división apenas deja de ser exacta."
+        },
+        {
+          "texto": "El «residuo máximo» siempre es igual a d - 1.",
+          "explicacion": "Es el mayor entero menor que el divisor positivo (d). Si el residuo llegara a una unidad más, igualaría al divisor y permitiría completar un grupo entero adicional."
+        },
+        {
+          "texto": "El «cociente por exceso» cumple qₑ = q + 1.",
+          "explicacion": "Al pasar de contar sobrantes a completar un grupo extra, el cociente aumenta exactamente en una unidad. Esta relación directa conecta ambos cocientes sin repetir la división."
+        },
+        {
+          "texto": "La «suma de residuos» cumple r + rₑ = d.",
+          "explicacion": "Funciona porque lo que sobra en el caso por defecto (r) y lo que falta en el caso por exceso (rₑ) completan juntos un grupo exacto de tamaño d. Esta propiedad permite reconstruir términos cuando faltan datos de la división."
+        }
+      ]
+    },
+    {
+      "titulo": "Alteraciones de la división",
+      "puntos": [
+        {
+          "texto": "Sumar una cantidad al dividendo la suma al residuo.",
+          "explicacion": "Mientras no se modifique el divisor, todo incremento aplicado al dividendo se traslada directamente al sobrante. Esta regla vale de inmediato si el residuo resultante sigue siendo menor que el divisor."
+        },
+        {
+          "texto": "Si el nuevo residuo alcanza al divisor, primero se divide.",
+          "explicacion": "Cuando el residuo aumentado iguala o supera al divisor, ya no cumple la condición de validez del algoritmo. Dividirlo entre el divisor extrae los grupos nuevos que se formaron con el incremento."
+        },
+        {
+          "texto": "Luego el nuevo cociente se suma al cociente inicial.",
+          "explicacion": "El cociente obtenido al ajustar el residuo representa cuántos grupos extra se añadieron al reparto original. El resto de esa división auxiliar se convierte en el nuevo residuo final válido."
+        },
+        {
+          "texto": "Multiplicar dividendo y divisor mantiene intacto el «cociente».",
+          "explicacion": "Si ambos términos se multiplican por una misma cantidad entera positiva, la proporción entre total y tamaño de grupo no varía. Por eso el número de grupos completos permanece idéntico."
+        },
+        {
+          "texto": "Multiplicar dividendo y divisor multiplica también el «residuo».",
+          "explicacion": "Funciona porque escalar tanto el total repartido como el tamaño de cada grupo escala en la misma proporción el sobrante. Al ser positiva la cantidad multiplicada, el nuevo residuo sigue siendo menor que el nuevo divisor."
+        },
+        {
+          "texto": "Multiplicar dividendo y cociente multiplica el valor del residuo.",
+          "explicacion": "Al escalar ambos términos por una misma cantidad, el sobrante inicial queda multiplicado por ella. Después debe ajustarse si alcanza o supera el valor del divisor para respetar la validez."
+        }
+      ]
+    },
+    {
+      "titulo": "Cifras del cociente",
+      "puntos": [
+        {
+          "texto": "Las cotas estiman cifras del cociente sin dividir completo.",
+          "explicacion": "Esta propiedad se aplica cuando solo interesa acotar el orden de magnitud del resultado. Evita efectuar la operación entera comparando únicamente las longitudes numéricas del dividendo y el divisor."
+        },
+        {
+          "texto": "El «mínimo de cifras» resta cifras del divisor al dividendo.",
+          "explicacion": "La menor cantidad posible de dígitos del cociente coincide con la diferencia entre el número de cifras del dividendo y el número de cifras del divisor. Constituye el límite inferior de esa acotación."
+        },
+        {
+          "texto": "El «máximo de cifras» suma uno a esa diferencia.",
+          "explicacion": "A la diferencia entre las cifras del dividendo y del divisor se le agrega una unidad para obtener el tope superior. Así se determina el intervalo exacto de posibles longitudes del cociente."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén necesita repartir 48 cajas en lotes iguales usando una división entera. Un operario propone fijar el divisor igual a cero para no armar lotes. Respecto a la validez de esa propuesta, se concluye que",
+      "opts": [
+        "es inválida porque el divisor no es cero",
+        "es válida si el cociente es cero",
+        "produce un residuo igual a las 48 cajas",
+        "permite elegir cualquier cociente entero positivo",
+        "solo funciona cuando el dividendo es par"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: dividendo 48 y divisor propuesto 0. 2. Regla: en la división euclidiana existen cociente y residuo únicamente cuando el divisor es no nulo. 3. Evaluación: fijar el divisor en cero invalida el algoritmo porque no pueden formarse grupos de cero unidades. 4. La opción correcta descarta el divisor nulo. 5. Los distractores confunden la nulidad del divisor con propiedades del cociente, residuo o paridad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller se empacan herramientas en cajas de 12 unidades. Al finalizar se completan 9 cajas y quedan 7 herramientas sin empacar. La cantidad total de herramientas con que contaba el taller al iniciar el reparto es",
+      "opts": [
+        "108 herramientas",
+        "115 herramientas",
+        "101 herramientas",
+        "122 herramientas",
+        "112 herramientas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: divisor d = 12, cociente q = 9 y residuo r = 7. 2. Relación: D = d × q + r. 3. Operación: D = 12 × 9 + 7 = 108 + 7 = 115. 4. Como 0 ≤ 7 < 12, el reparto es válido. 5. Distractores: 108 omite el residuo; 101 resta el residuo en lugar de sumarlo; 122 suma 14 en vez de 7; 112 surge de operar 12 × 9 + 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se realiza la división euclidiana en enteros con divisor d = -9. Analiza las siguientes proposiciones sobre el residuo r:\nI. El residuo puede tomar el valor -2.\nII. El residuo debe cumplir 0 ≤ r < 9.\nIII. Si r = 9, aún se mantiene válido el algoritmo.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: divisor d = -9, cuyo valor absoluto es |-9| = 9. 2. Regla: en enteros el residuo cumple 0 ≤ r < |d|, es decir, 0 ≤ r < 9. 3. Análisis: I es falsa porque r no puede ser negativo; II es verdadera; III es falsa porque r debe ser estrictamente menor que 9. 4. Distractores incluyen enunciados que violan el signo o el límite superior del residuo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir 29 entre 7, un estudiante obtiene cociente 4 y resto 1, mientras otro propone cociente 5 y resto -6. La razón por la que no se acepta la segunda pareja dentro del algoritmo euclidiano es que",
+      "opts": [
+        "el cociente debe ser siempre menor que 4",
+        "el dividendo debe superar al doble del divisor",
+        "sin residuo no negativo se pierde la unicidad",
+        "el resto negativo exige un divisor negativo",
+        "ambas parejas superan el valor del dividendo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: 29 = 7 × 4 + 1 y 29 = 7 × 5 + (-6). 2. Regla: el algoritmo exige residuo no negativo para asegurar una única pareja (q, r). 3. Análisis: aunque la igualdad aritmética se cumple, el resto -6 rompe la condición de unicidad. 4. Distractores atribuyen el fallo al tamaño del cociente, al dividendo o al signo del divisor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división de números naturales positivos con divisor d = 15, se conocen varios posibles valores para el residuo r. ¿Cuál de los siguientes valores viola la condición propia de este conjunto?",
+      "opts": [
+        "0",
+        "7",
+        "14",
+        "15",
+        "1"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: divisor positivo d = 15. 2. Regla: en naturales positivos el residuo cumple 0 ≤ r < d, es decir, 0 ≤ r < 15. 3. Análisis: los valores 0, 1, 7 y 14 cumplen la desigualdad, mientras que 15 iguala al divisor y la incumple. 4. Los demás valores son distractores válidos dentro del rango permitido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un coordinador reparte 53 folletos en paquetes de igual tamaño y logra 8 paquetes completos con un sobrante menor que el tamaño de cada paquete. ¿Qué tamaño de paquete corresponde a este reparto euclidiano?",
+      "opts": [
+        "5 folletos",
+        "7 folletos",
+        "8 folletos",
+        "4 folletos",
+        "6 folletos"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: D = 53, q = 8 y 0 ≤ r < d. 2. Relación: 53 = 8d + r. 3. Verificación: si d = 6, r = 53 - 48 = 5, cumpliendo 0 ≤ 5 < 6. 4. Distractores: d = 5 deja r = 13 (≥ 5); d = 4 deja r = 21 (≥ 4); d = 7 da 56 > 53; d = 8 da 64 > 53."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al clasificar los usos del algoritmo de la división euclidiana en aritmética, indica cuáles afirmaciones corresponden a sus vínculos naturales:\nI. Sirve de base dentro del estudio de los números enteros.\nII. Se relaciona con el cálculo del máximo común divisor.\nIII. Requiere obligatoriamente que el dividendo sea decimal.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Regla: la división euclidiana se vincula con los números enteros y con el máximo común divisor. 2. Análisis: I y II son verdaderas según esa relación; III es falsa porque el algoritmo opera con enteros, no exige decimales. 3. Distractores omiten un vínculo real o incluyen la exigencia falsa de decimales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fábrica se embolsan 84 tornillos en grupos de 12 sin que sobre ni falte ninguna pieza. Según el tipo de división realizada, el residuo de esta operación es",
+      "opts": [
+        "12",
+        "0",
+        "7",
+        "1",
+        "11"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: D = 84, d = 12. 2. Operación: 12 × 7 = 84, por lo que no sobran ni faltan unidades. 3. Regla: en toda división exacta el residuo vale cero. 4. Distractores: 12 es el divisor; 7 es el cociente; 1 y 11 corresponden al mínimo y máximo de una división inexacta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para distribuir mesas en filas de 14 unidades se forman exactamente 11 filas sin dejar mesas fuera. La cantidad total de mesas distribuidas es",
+      "opts": [
+        "144 mesas",
+        "165 mesas",
+        "154 mesas",
+        "140 mesas",
+        "156 mesas"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: d = 14 y q = 11 en división exacta. 2. Fórmula: D = d × q. 3. Operación: D = 14 × 11 = 154. 4. Es válida porque no hay sobrante. 5. Distractores: 144 resulta de sumar mal las decenas; 165 de usar 15 × 11; 140 de multiplicar 14 × 10; 156 añade un residuo inexistente de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una editorial quiere enviar 96 libros en cajas de igual capacidad sin dejar libros sueltos. Entre las siguientes capacidades, la que permite una división exacta con número entero de grupos es",
+      "opts": [
+        "10 libros",
+        "14 libros",
+        "18 libros",
+        "16 libros",
+        "15 libros"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: D = 96. 2. Regla: la división exacta aplica cuando el dividendo contiene un número entero de grupos sin sobrantes. 3. Verificación: 96 = 16 × 6, exacto. 4. Distractores: con 10 sobran 6; con 14 sobran 12; con 18 sobran 6; con 15 sobran 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El costo total de un lote de cuadernos del mismo precio fue 180 soles. Si se sabe que cada cuaderno costó 15 soles, la cantidad de cuadernos que representa el factor desconocido es",
+      "opts": [
+        "10 cuadernos",
+        "14 cuadernos",
+        "15 cuadernos",
+        "11 cuadernos",
+        "12 cuadernos"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: D = 180 y d = 15 en una multiplicación exacta D = d × q. 2. Procedimiento: hallar q = 180 ÷ 15. 3. Operación: 15 × 12 = 180, por lo que q = 12. 4. Distractores: 10 da 150; 11 da 165; 14 da 210; 15 da 225."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al vínculo de la división exacta con otros conceptos aritméticos, evalúa los siguientes enunciados:\nI. El residuo nulo indica que un número contiene exactamente a otro.\nII. Esta idea sirve de puente hacia la noción de divisibilidad.\nIII. La división exacta siempre genera un residuo positivo menor que el divisor.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Regla: la división exacta tiene residuo cero y da paso a la noción de divisibilidad. 2. Análisis: I y II son correctas; III es falsa porque el residuo es cero, no positivo. 3. Distractores mezclan el caso inexacto o descartan uno de los enunciados válidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un panadero ordena 67 panes en bandejas de 8 unidades. Si arma tantas bandejas completas como puede, el residuo por defecto que representa los panes sobrantes es",
+      "opts": [
+        "5 panes",
+        "3 panes",
+        "8 panes",
+        "4 panes",
+        "1 pan"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: D = 67 y d = 8. 2. Relación: D = d × q + r con 0 < r < 8. 3. Operación: 8 × 8 = 64, entonces r = 67 - 64 = 3 panes sobrantes. 4. Distractores: 5 corresponde a lo que falta para otra bandeja (exceso); 8 es el divisor; 4 y 1 son restas incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un inventario se registran paquetes de 13 piezas. Se formaron 6 paquetes completos y quedaron 10 piezas sueltas fuera de los paquetes. El total de piezas inventariadas es",
+      "opts": [
+        "78 piezas",
+        "68 piezas",
+        "88 piezas",
+        "81 piezas",
+        "91 piezas"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: d = 13, q = 6 y r = 10. 2. Fórmula por defecto: D = d × q + r. 3. Operación: D = 13 × 6 + 10 = 78 + 10 = 88. 4. Comprobación: 0 < 10 < 13. 5. Distractores: 78 omite el sobrante; 68 resta 10 en vez de sumar; 91 completa un séptimo paquete; 81 resulta de sumar 3 en vez de 10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico guarda cables en rollos de 9 metros con un total de 50 metros. Después de armar los rollos completos, analiza el resultado por defecto:\nI. Se obtienen 5 rollos completos.\nII. Sobran 5 metros sin completar otro rollo.\nIII. Se necesitarían 6 rollos completos con los 50 metros.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "Solo II",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: D = 50, d = 9. 2. Operación: 50 = 9 × 5 + 5. 3. Análisis: I y II son correctas porque se forman 5 grupos y sobran 5 metros; III es falsa porque 6 rollos requieren 54 metros. 4. Distractores combinan la afirmación errónea o dejan incompleta la respuesta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un problema plantea que cierta división inexacta tiene divisor 11, cociente 4 y residuo 6, sin indicar si es por defecto o por exceso. Según la convención establecida, el dividendo que corresponde es",
+      "opts": [
+        "38",
+        "49",
+        "55",
+        "44",
+        "50"
+      ],
+      "correct": 4,
+      "explicacion": "1. Regla: si no se especifica el tipo de división inexacta, se asume por defecto. 2. Datos: d = 11, q = 4, r = 6. 3. Operación: D = 11 × 4 + 6 = 44 + 6 = 50. 4. Distractores: 38 aplica por exceso con q = 4 (44 - 6); 49 usa q + 1 (55 - 6); 44 omite el resto; 55 ignora la resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba se lee: al dividir N entre 7 el cociente es 8 y el residuo es 5. Al no aclarar la modalidad de ambos términos, el valor de N es",
+      "opts": [
+        "61",
+        "51",
+        "58",
+        "56",
+        "63"
+      ],
+      "correct": 0,
+      "explicacion": "1. Regla: un cociente o residuo sin apellido corresponde al caso por defecto. 2. Fórmula: N = d × q + r. 3. Operación: N = 7 × 8 + 5 = 56 + 5 = 61. 4. Distractores: 51 resta el residuo (56 - 5); 58 calcula 7 × 9 - 5; 56 omite el residuo; 63 forma 9 grupos exactos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desean guardar 47 botellas en cajas de 6 unidades. Si se quiere completar una caja adicional, la cantidad de botellas que faltan (residuo por exceso) es",
+      "opts": [
+        "5 botellas",
+        "1 botella",
+        "6 botellas",
+        "2 botellas",
+        "3 botellas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: D = 47, d = 6. 2. Operación: 6 × 7 = 42 y 6 × 8 = 48. 3. Residuo por exceso: rₑ = 48 - 47 = 1 botella faltante para llenar la octava caja. 4. Distractores: 5 es el sobrante por defecto; 6 es el divisor; 2 y 3 son cálculos erróneos del siguiente múltiplo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para envasar una producción de frascos en cajas de 14 unidades, se requieren 9 cajas si se permite que falten 5 frascos para llenar la última. El total real de frascos es",
+      "opts": [
+        "126 frascos",
+        "131 frascos",
+        "121 frascos",
+        "117 frascos",
+        "112 frascos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: d = 14, cociente por exceso q + 1 = 9 y residuo por exceso rₑ = 5. 2. Fórmula por exceso: D = d × (q + 1) - rₑ. 3. Operación: D = 14 × 9 - 5 = 126 - 5 = 121. 4. Distractores: 126 omite restar rₑ; 131 suma 5 en lugar de restar; 117 usa 14 × 8 + 5; 112 es 14 × 8."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza una división por exceso donde faltan 4 unidades para completar el séptimo grupo de tamaño 11. Respecto a este planteamiento:\nI. El total real es menor que el de 7 grupos completos.\nII. El dividendo se obtiene restando 4 al producto de 11 y 7.\nIII. Faltan 4 unidades significa que sobran 4 fuera del grupo.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: d = 11, q + 1 = 7, rₑ = 4. 2. Fórmula: D = 11 × 7 - 4 = 73. 3. Análisis: I y II describen correctamente la lógica por exceso; III confunde faltante con sobrante. 4. Distractores incluyen III o dejan fuera una afirmación cierta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al expresar la misma división inexacta por defecto y luego por exceso, un estudiante pregunta qué términos se mantienen sin cambio entre ambas modalidades. La respuesta correcta es",
+      "opts": [
+        "el cociente y el residuo",
+        "el divisor y el cociente",
+        "el dividendo y el cociente",
+        "solo el residuo de la división",
+        "el dividendo y el divisor"
+      ],
+      "correct": 4,
+      "explicacion": "1. Regla: la división por defecto y la división por exceso mantienen el mismo dividendo y el mismo divisor. 2. Justificación: solo cambia la referencia entre sobrante y faltante, lo cual modifica cociente y residuo. 3. Distractores señalan términos que sí cambian entre ambas modalidades."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta positiva cuyo divisor es 10, un operario afirma que el residuo es un número entero válido. De las siguientes opciones, el par de valores imposibles para dicho residuo es",
+      "opts": [
+        "0 y 10",
+        "1 y 9",
+        "2 y 8",
+        "4 y 6",
+        "3 y 7"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: d = 10 en división inexacta positiva. 2. Regla: 0 < r < 10, por lo que r pertenece al conjunto de 1 a 9. 3. Análisis: 0 haría exacta la división y 10 iguala al divisor, así que ambos son imposibles. 4. Todas las demás parejas están dentro de 1 a 9."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén forma grupos de 17 objetos. Si la división es inexacta y el residuo toma su menor valor posible mientras el cociente es 6, el total de objetos es",
+      "opts": [
+        "102 objetos",
+        "103 objetos",
+        "118 objetos",
+        "104 objetos",
+        "119 objetos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: d = 17, q = 6 y residuo mínimo. 2. Regla: el residuo mínimo en una división inexacta siempre es 1. 3. Operación: D = 17 × 6 + 1 = 102 + 1 = 103. 4. Distractores: 102 usa residuo 0 (exacta); 118 usa residuo máximo (16); 104 usa residuo 2; 119 es 17 × 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta el divisor es 19 y el cociente es 4. Si el residuo alcanza su mayor valor permitido, el dividendo es",
+      "opts": [
+        "77",
+        "95",
+        "94",
+        "96",
+        "76"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: d = 19, q = 4 y residuo máximo. 2. Regla: el residuo máximo vale d - 1 = 19 - 1 = 18. 3. Operación: D = 19 × 4 + 18 = 76 + 18 = 94. 4. Distractores: 76 usa r = 0; 77 usa r mínimo (1); 95 usa r = 19 (divisor); 96 usa r = 20."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en una división inexacta el cociente por defecto es 13 y el cociente por exceso se denota como qₑ, evalúa las siguientes afirmaciones:\nI. El valor de qₑ es 14.\nII. Se cumple qₑ = q - 1.\nIII. La diferencia qₑ - q siempre es 1.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: cociente por defecto q = 13. 2. Regla: qₑ = q + 1. 3. Análisis: qₑ = 13 + 1 = 14 (I es verdadera); II resta 1 en vez de sumar (falsa); qₑ - q = 1 (III es verdadera). 4. Distractores incluyen la relación invertida II o son incompletos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al repartir una cantidad de libros en cajas iguales, sobran 7 libros por defecto y faltarían 11 libros por exceso para completar una caja más. El tamaño de cada caja es",
+      "opts": [
+        "4 libros",
+        "14 libros",
+        "17 libros",
+        "19 libros",
+        "18 libros"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: r = 7 y rₑ = 11. 2. Regla: la suma de residuos cumple r + rₑ = d. 3. Operación: d = 7 + 11 = 18 libros por caja. 4. Distractores: 4 resta ambos residuos; 17 y 19 suman/restan 1 por error; 14 surge de un mal cálculo de suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta con divisor 15 se obtiene residuo 4. Si se suman 9 unidades al dividendo sin cambiar el divisor, el nuevo residuo será",
+      "opts": [
+        "13",
+        "9",
+        "14",
+        "5",
+        "12"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: d = 15, r = 4, aumento al dividendo igual a 9. 2. Regla: sumar una cantidad al dividendo la suma al residuo. 3. Operación: nuevo residuo = 4 + 9 = 13. Como 13 < 15, no requiere ajuste adicional. 4. Distractores omiten el residuo inicial o restan valores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división de divisor 12 y residuo 7, se añaden 15 unidades al dividendo. Como la suma 7 + 15 = 22 supera al divisor, el primer paso válido para hallar el ajuste correcto es",
+      "opts": [
+        "restar 7 al divisor original",
+        "dividir 22 entre el divisor 12",
+        "multiplicar 22 por el divisor 12",
+        "sumar 15 al divisor original",
+        "conservar 22 como residuo final"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: d = 12, residuo acumulado 7 + 15 = 22. 2. Regla: cuando el nuevo residuo iguala o supera al divisor, primero se divide entre dicho divisor. 3. Operación: 22 = 12 × 1 + 10. 4. Distractores dejan un residuo inválido (22) o alteran el divisor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aumentar el dividendo en cierta cantidad, el residuo acumulado al dividirlo entre el divisor arroja cociente 2 y resto 3. Si el cociente inicial era 11, el nuevo cociente será",
+      "opts": [
+        "9",
+        "14",
+        "13",
+        "22",
+        "15"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: cociente inicial 11, cociente obtenido del ajuste 2. 2. Regla: luego de dividir el residuo excedido, el nuevo cociente se suma al inicial. 3. Operación: 11 + 2 = 13. 4. Distractores: 9 resta 2; 22 multiplica; 14 suma el resto; 15 suma ambos términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una división inexacta tiene cociente 14 y residuo 5. Si tanto el dividendo como el divisor se multiplican por 3, el cociente de la nueva división es",
+      "opts": [
+        "42",
+        "17",
+        "15",
+        "14",
+        "11"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: q = 14, r = 5, factor positivo 3. 2. Regla: al multiplicar dividendo y divisor por un mismo entero positivo, el cociente permanece intacto. 3. Resultado: el nuevo cociente sigue siendo 14. 4. Distractores multiplican (42), suman (17) o restan (11) el factor al cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta de divisor 11, cociente 8 y residuo 6, se multiplican el dividendo y el divisor por 4. El residuo de la nueva división es",
+      "opts": [
+        "6",
+        "10",
+        "18",
+        "32",
+        "24"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: d = 11, q = 8, r = 6, factor 4. 2. Regla: al multiplicar dividendo y divisor por un entero positivo, el residuo queda multiplicado por ese factor. 3. Operación: nuevo residuo = 6 × 4 = 24 (< 44). 4. Distractores dejan el residuo intacto (6), suman el factor (10) o multiplican el cociente (32)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene una división con divisor 15, cociente 4 y residuo 6. Se multiplican el dividendo y el cociente por 2 manteniendo el mismo divisor. Evalúa:\nI. El residuo se multiplica inicialmente por 2, obteniendo 12.\nII. Como 12 es menor que 15, queda como residuo final.\nIII. Si el producto hubiese alcanzado 15, no requeriría ajuste.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "I y III",
+        "Solo II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: d = 15, r = 6, factor 2 en dividendo y cociente. 2. Regla: el residuo se multiplica por 2 y luego se ajusta si alcanza o supera al divisor. 3. Análisis: 6 × 2 = 12 < 15 (I y II verdaderas); III es falsa porque al alcanzar 15 sí debe ajustarse. 4. Distractores omiten II o validan III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico desea conocer cuántas cifras podría tener el cociente al dividir un número de 5 cifras entre uno de 2 cifras sin ejecutar la operación completa. La afirmación válida sobre este procedimiento es que",
+      "opts": [
+        "siempre exige calcular primero el residuo exacto",
+        "las cotas estiman las cifras sin dividir completo",
+        "solo funciona cuando la división es exacta",
+        "el divisor debe tener más cifras que el dividendo",
+        "el cociente siempre iguala cifras del dividendo"
+      ],
+      "correct": 1,
+      "explicacion": "1. Regla: las cotas de longitud permiten estimar cuántas cifras tendrá el cociente sin efectuar toda la división. 2. Aplicación: basta comparar las cantidades de cifras del dividendo y del divisor. 3. Distractores exigen dividir primero, restringen al caso exacto o invierten la relación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se divide un número entero de 6 cifras entre otro número entero de 2 cifras, la menor cantidad de cifras que puede tener el cociente es",
+      "opts": [
+        "3 cifras",
+        "5 cifras",
+        "4 cifras",
+        "6 cifras",
+        "2 cifras"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: cifras del dividendo = 6, cifras del divisor = 2. 2. Regla: el mínimo de cifras es la diferencia entre las cifras del dividendo y las del divisor. 3. Operación: 6 - 2 = 4 cifras. 4. Distractores: 5 es el máximo (diferencia + 1); 3, 2 y 6 provienen de restas u omisiones erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un código de 7 cifras se divide entre un bloque de 3 cifras. La máxima cantidad de cifras que puede tener el cociente entero obtenido es",
+      "opts": [
+        "4 cifras",
+        "3 cifras",
+        "6 cifras",
+        "5 cifras",
+        "7 cifras"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: cifras del dividendo = 7, cifras del divisor = 3. 2. Regla: el máximo de cifras es la diferencia aumentada en uno. 3. Operación: (7 - 3) + 1 = 4 + 1 = 5 cifras. 4. Distractores: 4 corresponde al mínimo; 3, 6 y 7 provienen de no aplicar correctamente la diferencia más uno."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta, el cociente por defecto es 7, el residuo por defecto es 5 y el residuo por exceso es 8. Con estos datos, el valor del dividendo es",
+      "opts": [
+        "91",
+        "96",
+        "104",
+        "86",
+        "99"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por la suma de residuos hallamos el divisor: d = r + rₑ = 5 + 8 = 13. 2. Aplicamos la fórmula por defecto: D = d × q + r. 3. Sustituimos: D = 13 × 7 + 5 = 91 + 5 = 96. 4. Verificación por exceso: qₑ = 7 + 1 = 8, entonces 13 × 8 - 8 = 104 - 8 = 96."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se realiza una división inexacta positiva con divisor 16 y cociente 5. Analiza las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El menor dividendo posible es 81.",
+          "correct": true
+        },
+        {
+          "texto": "El mayor dividendo posible es 96.",
+          "correct": false
+        },
+        {
+          "texto": "El cociente por exceso siempre vale 6.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El residuo mínimo es 1, así que el menor dividendo es 16 × 5 + 1 = 81 (verdadera). 2. El residuo máximo es 16 - 1 = 15, por lo que el mayor dividendo es 16 × 5 + 15 = 95, no 96 (falsa). 3. Por propiedad, qₑ = q + 1 = 5 + 1 = 6 (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una división inexacta con divisor 12 y cociente 4, si el residuo es máximo vale ___1___ y el dividendo es ___2___.",
+      "opts": [
+        [
+          "12",
+          "60"
+        ],
+        [
+          "11",
+          "59"
+        ],
+        [
+          "11",
+          "49"
+        ],
+        [
+          "1",
+          "59"
+        ],
+        [
+          "10",
+          "58"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. El residuo máximo es d - 1 = 12 - 1 = 11. 2. Aplicamos la fórmula por defecto: D = d × q + r = 12 × 4 + 11 = 48 + 11 = 59. 3. Verificación: 0 < 11 < 12, válido."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de reparto con la expresión del dividendo D que la modela:",
+      "columnaA": [
+        "1. Divisor 9, cociente 6 y reparto sin sobrantes",
+        "2. Divisor 9, cociente 6 y sobran 4 unidades",
+        "3. Divisor 9, cociente por exceso 7 y faltan 5 unidades"
+      ],
+      "columnaB": [
+        "a) D = 9 × 6 + 4",
+        "b) D = 9 × 7 - 5",
+        "c) D = 9 × 6"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Sin sobrantes corresponde a división exacta: D = 9 × 6 (1c). 2. Sobran 4 corresponde a división por defecto: D = 9 × 6 + 4 (2a). 3. Faltan 5 con cociente por exceso 7 corresponde a exceso: D = 9 × 7 - 5 (3b). Verificación: 9 × 6 + 4 = 58 y 9 × 7 - 5 = 58."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta, el cociente por exceso es 10 y el residuo por defecto es el máximo posible. Si el divisor es 12, el dividendo es",
+      "opts": [
+        "108",
+        "120",
+        "119",
+        "109",
+        "131"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos cociente por defecto: q = qₑ - 1 = 10 - 1 = 9. 2. El residuo máximo es r = d - 1 = 12 - 1 = 11. 3. Calculamos el dividendo: D = 12 × 9 + 11 = 108 + 11 = 119. 4. Verificación por exceso: rₑ = 1, luego 12 × 10 - 1 = 119."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un florista agrupa 89 rosas en ramos iguales. Si arma ramos de 11 rosas cada uno, analiza el resultado:",
+      "proposiciones": [
+        {
+          "texto": "Por defecto obtiene 8 ramos y sobra 1 rosa.",
+          "correct": true
+        },
+        {
+          "texto": "Por exceso faltarían 10 rosas para completar 9 ramos.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de ambos residuos es 12.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Por defecto: 89 = 11 × 8 + 1, entonces q = 8 y r = 1 (verdadera). 2. Por exceso: 11 × 9 = 99, faltan 99 - 89 = 10 rosas (verdadera). 3. La suma de residuos es r + rₑ = 1 + 10 = 11 = d, no 12 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al repartir un lote entre 15 cajas el cociente es 6 y sobran 9 unidades. Si llegan 10 unidades más, el residuo acumulado es 19, se divide entre 15 y resultan cociente ___1___ y residuo ___2___.",
+      "opts": [
+        [
+          "7",
+          "3"
+        ],
+        [
+          "6",
+          "4"
+        ],
+        [
+          "8",
+          "4"
+        ],
+        [
+          "7",
+          "4"
+        ],
+        [
+          "7",
+          "19"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. El residuo acumulado es 9 + 10 = 19, que supera al divisor 15. 2. Dividimos: 19 = 15 × 1 + 4. 3. Sumamos el cociente auxiliar al inicial: 6 + 1 = 7, y el nuevo residuo es 4. 4. Verificación: dividendo final = 15 × 6 + 9 + 10 = 109 = 15 × 7 + 4."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una división inexacta tiene divisor 10, cociente 6 y residuo 7. Relaciona cada cambio con su efecto en el cociente y el residuo:",
+      "columnaA": [
+        "1. Sumar 2 unidades al dividendo",
+        "2. Sumar 5 unidades al dividendo",
+        "3. Multiplicar dividendo y divisor por 3"
+      ],
+      "columnaB": [
+        "a) Cociente 6 y residuo 21",
+        "b) Cociente 6 y residuo 9",
+        "c) Cociente 7 y residuo 2"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Sumar 2 al dividendo: r = 7 + 2 = 9 < 10, mantiene cociente 6 y residuo 9 (1b). 2. Sumar 5: 7 + 5 = 12 = 10 × 1 + 2, cociente sube a 7 y residuo 2 (2c). 3. Multiplicar dividendo y divisor por 3: cociente sigue en 6 y residuo se multiplica por 3: 7 × 3 = 21 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una cooperativa se reparten envases en cajas iguales, con cociente 12 y residuo 5. Si se duplican tanto el total de envases como la capacidad de cada caja, la suma del nuevo cociente y el nuevo residuo es",
+      "opts": [
+        "17",
+        "29",
+        "34",
+        "24",
+        "22"
+      ],
+      "correct": 4,
+      "explicacion": "1. Al multiplicar dividendo y divisor por 2, el cociente permanece en 12. 2. El residuo se duplica: 5 × 2 = 10. 3. La suma solicitada es 12 + 10 = 22. 4. Distractores: 17 no duplica el residuo; 29 duplica el cociente; 34 duplica ambos; 24 solo duplica el cociente."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se divide un número natural de 6 cifras entre otro número natural de 3 cifras:",
+      "proposiciones": [
+        {
+          "texto": "El cociente puede tener 3 cifras como mínimo.",
+          "correct": true
+        },
+        {
+          "texto": "El cociente puede tener 4 cifras como máximo.",
+          "correct": true
+        },
+        {
+          "texto": "El cociente puede tener 5 cifras.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Mínimo de cifras = 6 - 3 = 3 (verdadera). 2. Máximo de cifras = (6 - 3) + 1 = 4 (verdadera). 3. No es posible obtener 5 cifras porque supera la cota máxima de 4 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si el residuo por defecto es 4, el residuo por exceso es 9 y el cociente por exceso es 8, entonces el divisor es ___1___, el cociente por defecto es ___2___ y el dividendo es ___3___.",
+      "opts": [
+        [
+          "13",
+          "7",
+          "95"
+        ],
+        [
+          "13",
+          "9",
+          "95"
+        ],
+        [
+          "5",
+          "7",
+          "39"
+        ],
+        [
+          "13",
+          "7",
+          "104"
+        ],
+        [
+          "14",
+          "7",
+          "102"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Divisor: d = r + rₑ = 4 + 9 = 13. 2. Cociente por defecto: q = qₑ - 1 = 8 - 1 = 7. 3. Dividendo: D = 13 × 7 + 4 = 91 + 4 = 95. 4. Verificación por exceso: 13 × 8 - 9 = 104 - 9 = 95."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición o alteración sobre una división inexacta de divisor d = 14 con su conclusión correcta:",
+      "columnaA": [
+        "1. El residuo por defecto es máximo",
+        "2. El dividendo y divisor se multiplican por 2",
+        "3. Al residuo 10 se le suman 7 unidades"
+      ],
+      "columnaB": [
+        "a) Se ajusta con cociente extra 1 y residuo 3",
+        "b) El residuo por exceso vale 1",
+        "c) El nuevo divisor es 28 y el cociente no varía"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. Residuo máximo r = 13 implica rₑ = 14 - 13 = 1 (1b). 2. Multiplicar dividendo y divisor por 2 da nuevo divisor 28 y mantiene el cociente (2c). 3. Sumar 7 a 10 da 17 = 14 × 1 + 3 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta, los residuos por defecto y por exceso son 8 y 5 respectivamente. Si el cociente es 6 y se suma 10 al dividendo, el nuevo dividendo dividido entre el mismo divisor deja como suma del nuevo cociente y nuevo residuo el valor",
+      "opts": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos divisor: d = 8 + 5 = 13. 2. Sumamos 10 al dividendo, por lo que el residuo acumulado es 8 + 10 = 18. 3. Ajustamos: 18 = 13 × 1 + 5. 4. Nuevo cociente = 6 + 1 = 7 y nuevo residuo = 5. 5. Suma solicitada: 7 + 5 = 12."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Partimos de una división inexacta con divisor 11, cociente 5 y residuo 4 (D = 59):",
+      "proposiciones": [
+        {
+          "texto": "Al multiplicar D y d por 3 el cociente es 5 y el residuo es 12.",
+          "correct": true
+        },
+        {
+          "texto": "Al multiplicar D y q por 2 con el mismo d = 11 el residuo es 8.",
+          "correct": true
+        },
+        {
+          "texto": "Al sumar 7 al dividendo el cociente sigue siendo 5.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Al multiplicar D y d por 3, q se mantiene en 5 y r = 4 × 3 = 12 < 33 (verdadera). 2. Al multiplicar D y q por 2: r = 4 × 2 = 8 < 11, comprobado con 118 = 11 × 10 + 8 (verdadera). 3. Sumar 7 a 59 da 66 = 11 × 6 + 0, el cociente sube a 6 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una división inexacta, el divisor es 15, el cociente por exceso es 5 y el residuo por defecto es mínimo. Entonces el dividendo es ___1___, el residuo por exceso es ___2___ y la suma de los cuatro términos por defecto es ___3___.",
+      "opts": [
+        [
+          "61",
+          "14",
+          "80"
+        ],
+        [
+          "60",
+          "15",
+          "80"
+        ],
+        [
+          "74",
+          "1",
+          "93"
+        ],
+        [
+          "61",
+          "14",
+          "81"
+        ],
+        [
+          "61",
+          "13",
+          "81"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Cociente por defecto q = 5 - 1 = 4; residuo mínimo r = 1. 2. Dividendo: D = 15 × 4 + 1 = 61. 3. Residuo por exceso: rₑ = 15 - 1 = 14. 4. Suma de términos por defecto: D + d + q + r = 61 + 15 + 4 + 1 = 81."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada caso de división entera con la propiedad o verificación que permite validarlo:",
+      "columnaA": [
+        "1. 43 = 7 × 7 - 6",
+        "2. D = 18 × q + r con r = 17",
+        "3. D = d × 9 + 5 con d = -12"
+      ],
+      "columnaB": [
+        "a) Condición 0 ≤ r < |-12| válida",
+        "b) Modalidad por exceso con r = 1 por defecto",
+        "c) Residuo máximo posible igual a d - 1"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. 43 = 7 × 7 - 6 es división por exceso con rₑ = 6, luego r = 7 - 6 = 1 (1b). 2. Con d = 18 y r = 17, se cumple r = 18 - 1, residuo máximo (2c). 3. Con d = -12, el residuo 5 cumple 0 ≤ 5 < |-12| = 12 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división inexacta, el divisor es 8 y el residuo es máximo. Si el cociente es 6 y se multiplican dividendo y divisor por 5, la diferencia entre el nuevo dividendo y el nuevo residuo es",
+      "opts": [
+        "240",
+        "275",
+        "200",
+        "245",
+        "235"
+      ],
+      "correct": 0,
+      "explicacion": "1. Residuo máximo: r = 8 - 1 = 7. 2. Dividendo inicial: D = 8 × 6 + 7 = 55. 3. Al multiplicar D y d por 5: nuevo D = 55 × 5 = 275, nuevo r = 7 × 5 = 35, nuevo d = 40 y q = 6. 4. Diferencia: 275 - 35 = 240 (coincide con 40 × 6)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un número de 5 cifras se divide entre un número de 2 cifras en una división inexacta:",
+      "proposiciones": [
+        {
+          "texto": "El cociente puede tener entre 3 y 4 cifras.",
+          "correct": true
+        },
+        {
+          "texto": "Si el divisor es 25, el residuo máximo es 24.",
+          "correct": true
+        },
+        {
+          "texto": "Si se suman 25 al dividendo, el cociente aumenta en 2.",
+          "correct": false
+        },
+        {
+          "texto": "Si se duplican dividendo y divisor, el cociente no cambia.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Cifras mínimas = 5 - 2 = 3 y máximas = 3 + 1 = 4 (verdadera). 2. Residuo máximo = 25 - 1 = 24 (verdadera). 3. Sumar 25 al dividendo con d = 25 aumenta el cociente en 1, no en 2 (falsa). 4. Escalar D y d por 2 deja el cociente intacto (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En la división 53 = 12 × 4 + 5, al multiplicar dividendo y cociente por 3 el residuo preliminar es ___1___; al dividirlo entre 12 se añade ___2___ al cociente 12 y el residuo final es ___3___.",
+      "opts": [
+        [
+          "15",
+          "2",
+          "3"
+        ],
+        [
+          "15",
+          "1",
+          "3"
+        ],
+        [
+          "15",
+          "1",
+          "5"
+        ],
+        [
+          "12",
+          "1",
+          "3"
+        ],
+        [
+          "8",
+          "1",
+          "3"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Multiplicamos D y q por 3: nuevo D = 159 y cociente preliminar = 12. 2. El residuo preliminar es 5 × 3 = 15. 3. Como 15 ≥ 12, dividimos: 15 = 12 × 1 + 3. 4. Cociente final = 12 + 1 = 13 y residuo final = 3. Verificación: 12 × 13 + 3 = 156 + 3 = 159."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación sobre una división euclidiana inexacta de enteros positivos (D = d × q + r) con el valor o condición que la hace cierta:",
+      "columnaA": [
+        "1. Al dividir D + rₑ entre d",
+        "2. Al dividir D - r entre d",
+        "3. Al dividir 3D entre 3d"
+      ],
+      "columnaB": [
+        "a) Se obtiene cociente q y residuo 3r",
+        "b) División exacta con cociente q",
+        "c) División exacta con cociente q + 1"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como D = d × (q + 1) - rₑ, entonces D + rₑ = d × (q + 1), división exacta con cociente q + 1 (1c). 2. Como D = d × q + r, entonces D - r = d × q, división exacta con cociente q (2b). 3. Escalar D y d por 3 mantiene cociente q y triplica el residuo a 3r (3a)."
+    }
+  ]
+}

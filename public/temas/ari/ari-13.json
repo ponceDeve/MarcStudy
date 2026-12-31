@@ -1,0 +1,1029 @@
+{
+  "curso": "Aritmética",
+  "tema": "Divisores de un número",
+  "glosario": {
+    "descomposición canónica": "Producto único de potencias de primos distintos.",
+    "número primo": "Entero mayor que uno con dos divisores.",
+    "número compuesto": "Entero positivo con más de dos divisores.",
+    "divisor": "Entero que divide exactamente a otro número.",
+    "cuadrado perfecto": "Entero igual al cuadrado de otro entero.",
+    "divisor propio": "Divisor positivo menor que el propio número.",
+    "número defectuoso": "Número cuya suma de divisores propios es menor.",
+    "número abundante": "Número cuya suma de divisores propios es mayor.",
+    "número perfecto": "Número cuya suma de divisores propios es igual."
+  },
+  "theory": [
+    {
+      "titulo": "Descomposición canónica",
+      "puntos": [
+        {
+          "texto": "Todo entero mayor que uno es producto único de potencias primas.",
+          "explicacion": "Esta representación sirve como base obligatoria antes de calcular cualquier propiedad de los divisores, porque los factores primos funcionan como bloques independientes que no se pueden descomponer más. El número 1 queda fuera de esta representación por no ser primo ni compuesto."
+        },
+        {
+          "texto": "La forma canónica es $N = p_1^{\\alpha} \\times p_2^{\\beta} \\times p_3^{\\gamma}$.",
+          "explicacion": "Aquí $N$ representa el número entero positivo, mientras que $p_1$, $p_2$ y $p_3$ son factores primos distintos y $\\alpha$, $\\beta$ y $\\gamma$ son exponentes enteros positivos. Por ejemplo, para $N = 12$, primero se divide entre 2 obteniendo 6, luego entre 2 obteniendo 3 y finalmente entre 3 obteniendo 1, lo que da $12 = 2^2 \\times 3^1$."
+        },
+        {
+          "texto": "Los exponentes deben ser enteros positivos para aplicar propiedades.",
+          "explicacion": "Si un factor aparece con exponente cero, equivale a 1 y no aporta ningún divisor nuevo ni debe incluirse en la forma canónica. Garantizar exponentes enteros positivos asegura que solo se cuenten las bases primas que realmente dividen a $N$."
+        },
+        {
+          "texto": "Los divisores se forman combinando potencias de los primos de $N$.",
+          "explicacion": "Por esta razón se realiza primero la descomposición canónica: todo divisor positivo solo puede usar las mismas bases primas que contiene $N$, con exponentes que no superen a los originales. Esto conecta de forma directa el tema con los números primos y compuestos."
+        }
+      ]
+    },
+    {
+      "titulo": "Cantidad de divisores",
+      "puntos": [
+        {
+          "texto": "La cantidad de divisores positivos (CD(N)) es $(\\alpha+1)(\\beta+1)(\\gamma+1)$.",
+          "explicacion": "Se aplica únicamente cuando $N$ ya está en su descomposición canónica con bases primas distintas. Por ejemplo, para $N = 12 = 2^2 \\times 3^1$, los exponentes son 2 y 1; al sustituir se obtiene $CD(12) = (2+1)(1+1) = 3 \\times 2 = 6$ divisores positivos."
+        },
+        {
+          "texto": "Cada factor primo aparece desde exponente cero hasta su exponente máximo.",
+          "explicacion": "Al incluir el exponente cero se considera la posibilidad de no elegir ese primo en un divisor concreto. Como las elecciones entre distintos primos son independientes, el total de combinaciones resulta del producto de todas las opciones posibles por cada base."
+        },
+        {
+          "texto": "Se suma uno a cada exponente antes de multiplicar los factores.",
+          "explicacion": "Si un primo tiene exponente $\\alpha$, el conjunto de exponentes permitidos es $0, 1, 2, \\dots, \\alpha$, que contiene exactamente $\\alpha + 1$ valores distintos. Omitir ese uno dejaría fuera todos los divisores que no contienen a esa base prima."
+        },
+        {
+          "texto": "Si $N$ es cuadrado perfecto, CD(N) resulta un número impar.",
+          "explicacion": "En un cuadrado perfecto cada exponente de la descomposición canónica es par, por lo que al sumar uno cada factor de CD(N) se vuelve impar. Por ejemplo, en $N = 36 = 2^2 \\times 3^2$, se tiene $CD(36) = (2+1)(2+1) = 3 \\times 3 = 9$, que es impar."
+        },
+        {
+          "texto": "Si $N$ no es cuadrado perfecto, CD(N) es un número par.",
+          "explicacion": "Cuando al menos un exponente de la descomposición canónica es impar, al sumarle uno genera un factor par. Cualquier multiplicación que contenga al menos un factor par produce siempre un resultado par, como ocurre con $12$ que tiene $6$ divisores."
+        },
+        {
+          "texto": "Al multiplicar o dividir $N$, primero se actualiza su forma canónica.",
+          "explicacion": "Los cambios sobre $N$ alteran los exponentes de los factores primos presentes o introducen nuevas bases primas. Recalcular CD(N) con los exponentes antiguos daría un resultado falso porque la cantidad de opciones por cada primo ha variado."
+        }
+      ]
+    },
+    {
+      "titulo": "Clasificación de divisores",
+      "puntos": [
+        {
+          "texto": "El total cumple CD(N) = CDprimos + CDcompuestos + 1.",
+          "explicacion": "Esta igualdad particiona todos los divisores positivos de $N$ en tres grupos sin superposición: los divisores primos (CDprimos), los divisores compuestos (CDcompuestos) y la unidad. Conociendo el total y la cantidad de primos, se despeja fácilmente la cantidad de compuestos."
+        },
+        {
+          "texto": "El número uno no es primo ni compuesto, pero es divisor.",
+          "explicacion": "Divide de manera exacta a cualquier entero positivo, por lo que siempre forma parte de CD(N). Sin embargo, al contar solo divisores primos o solo divisores compuestos debe excluirse expresamente para no duplicar ni alterar el conteo."
+        },
+        {
+          "texto": "Los divisores primos coinciden con la cantidad de bases primas distintas.",
+          "explicacion": "En la descomposición canónica solo se cuentan las bases distintas, sin importar cuán grande sea cada exponente. En $N = 12 = 2^2 \\times 3^1$, aunque el 2 se repite dos veces, las bases primas distintas son únicamente 2 y 3, así que tiene 2 divisores primos."
+        },
+        {
+          "texto": "Los divisores simples reúnen a los divisores primos y la unidad.",
+          "explicacion": "Se denominan así porque abarcan tanto a los primos como al número 1, que tampoco es compuesto. Su cantidad se halla sumando uno a CDprimos, lo que en el caso de $N = 12$ da $2 + 1 = 3$ divisores simples."
+        },
+        {
+          "texto": "Los divisores compuestos excluyen a los primos y al número uno.",
+          "explicacion": "Se calculan restando los divisores simples al total: CDcompuestos = CD(N) - (CDprimos + 1). Para $N = 12$, con $CD(12) = 6$ y $3$ divisores simples, resultan $6 - 3 = 3$ divisores compuestos."
+        },
+        {
+          "texto": "Los divisores propios son todos los divisores menores que $N$.",
+          "explicacion": "Excluyen únicamente al mismo número $N$ del conjunto total de divisores positivos. Su cantidad se obtiene con la relación CDpropios = CD(N) - 1; así, $N = 12$ tiene $6 - 1 = 5$ divisores propios."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisores por divisibilidad",
+      "puntos": [
+        {
+          "texto": "Para hallar divisores múltiplos de $k$, primero se factoriza $k$ de $N$.",
+          "explicacion": "Luego se aplica CD al cociente entero que queda dentro del paréntesis. Funciona porque todo divisor múltiplo de $k$ lleva necesariamente al factor $k$ multiplicado por un divisor del cociente; por ejemplo, en $N = 12$ y $k = 2$, se escribe $12 = 2 \\times (2^1 \\times 3^1)$ y se obtiene $(1+1)(1+1) = 4$ divisores múltiplos de 2."
+        },
+        {
+          "texto": "Para hallar divisores pares, se extrae un factor dos de $N$.",
+          "explicacion": "Es el caso particular de buscar múltiplos de $k = 2$. Solo es posible si el factor primo 2 aparece en la descomposición canónica de $N$; de lo contrario, el número no posee divisores pares."
+        },
+        {
+          "texto": "Para hallar divisores impares, se elimina la potencia de dos.",
+          "explicacion": "Un divisor impar no puede contener al factor primo 2 bajo ningún exponente. Al suprimir la potencia de 2 y multiplicar los exponentes restantes aumentados en uno, solo se combinan los primos impares; en $N = 12 = 2^2 \\times 3^1$, solo queda $3^1$ y resultan $1+1 = 2$ divisores impares."
+        }
+      ]
+    },
+    {
+      "titulo": "Suma de divisores",
+      "puntos": [
+        {
+          "texto": "La suma de divisores positivos (SD(N)) multiplica $(p^{\\alpha+1}-1) \\div (p-1)$ por primo.",
+          "explicacion": "Se aplica únicamente sobre la descomposición canónica con bases primas distintas y exponentes positivos. Para $N = 12 = 2^2 \\times 3^1$, se sustituye: $SD(12) = \\frac{2^3-1}{2-1} \\times \\frac{3^2-1}{3-1} = \\frac{7}{1} \\times \\frac{8}{2} = 7 \\times 4 = 28$."
+        },
+        {
+          "texto": "Un número defectuoso tiene suma de divisores propios menor que $N$.",
+          "explicacion": "Para comprobarlo, se calcula la suma de todos los divisores positivos menores que $N$. Por ejemplo, $4$ tiene divisores propios $1$ y $2$, cuya suma es $1+2 = 3$, que resulta menor que $4$."
+        },
+        {
+          "texto": "Un número abundante tiene suma de divisores propios mayor que $N$.",
+          "explicacion": "Al excluir al propio número de sus divisores, los restantes ya lo superan en suma. En $12$, sus divisores propios son $1, 2, 3, 4$ y $6$; su suma da $1+2+3+4+6 = 16$, mayor que $12$."
+        },
+        {
+          "texto": "Un número perfecto tiene suma de divisores propios igual a $N$.",
+          "explicacion": "Esta condición marca el punto exacto de equilibrio entre los números defectuosos y los abundantes. Para verificarla en un entero positivo, se suman todos sus divisores estrictamente menores que él y se compara el resultado con $N$."
+        }
+      ]
+    },
+    {
+      "titulo": "Suma de inversas",
+      "puntos": [
+        {
+          "texto": "La suma de inversas de divisores (SID(N)) es $SD(N) \\div N$.",
+          "explicacion": "Primero se obtiene la suma de divisores positivos de $N$ y luego se divide entre el propio número. Para $N = 12$, como $SD(12) = 28$, se calcula $SID(12) = \\frac{28}{12} = \\frac{7}{3}$."
+        },
+        {
+          "texto": "Esta relación solo aplica a enteros positivos porque $N$ divide.",
+          "explicacion": "El denominador de la fracción es el propio número $N$, por lo que se requiere que sea positivo para que la división sea válida y coherente con los divisores positivos contados en SD(N)."
+        }
+      ]
+    },
+    {
+      "titulo": "Producto de divisores",
+      "puntos": [
+        {
+          "texto": "El producto de divisores positivos (PD(N)) es $\\sqrt{N^{CD(N)}}$.",
+          "explicacion": "Primero se calcula la cantidad total de divisores positivos de $N$ y luego se eleva $N$ a ese exponente antes de extraer la raíz cuadrada. Para $N = 12$ con $CD(12) = 6$, se tiene $PD(12) = \\sqrt{12^6} = 12^3 = 1728$."
+        },
+        {
+          "texto": "La expresión equivale también a $N^{CD(N) \\div 2}$ al simplificar la raíz.",
+          "explicacion": "Al simplificar el índice cuadrado con el exponente, se divide CD(N) entre 2. Esta forma resulta directa cuando CD(N) es par porque el exponente obtenido es un número entero exacto."
+        },
+        {
+          "texto": "La fórmula funciona porque los divisores forman parejas cuyo producto es $N$.",
+          "explicacion": "Al emparejar el primer divisor con el último, el segundo con el penúltimo y así sucesivamente, cada pareja multiplica exactamente $N$. Por ello, el producto total reúne tantas copias de $N$ como la mitad de sus divisores."
+        },
+        {
+          "texto": "Si $N$ es cuadrado perfecto, su raíz forma pareja consigo misma.",
+          "explicacion": "En ese caso existe un divisor central igual a $\\sqrt{N}$ que no se empareja con otro distinto, sino consigo mismo para dar $N$. La fórmula sigue siendo válida porque $N^{1/2} = \\sqrt{N}$ aporta exactamente ese factor central."
+        }
+      ]
+    },
+    {
+      "titulo": "Producto de dos factores",
+      "puntos": [
+        {
+          "texto": "Esta regla cuenta formas de expresar $N$ como producto de dos enteros.",
+          "explicacion": "El orden de los factores no genera una forma distinta, sino una sola pareja equivalente. Por ejemplo, expresar $12$ como $2 \\times 6$ o $6 \\times 2$ cuenta como una única forma."
+        },
+        {
+          "texto": "Si CD(N) es par, las formas posibles son $CD(N) \\div 2$.",
+          "explicacion": "Cuando el total de divisores es par, cada divisor se empareja con otro diferente para dar $N$ sin que sobre ninguno. Para $N = 12$ con $CD(12) = 6$, existen $6 \\div 2 = 3$ formas: $1 \\times 12$, $2 \\times 6$ y $3 \\times 4$."
+        },
+        {
+          "texto": "Si CD(N) es impar, las formas son $(CD(N) + 1) \\div 2$.",
+          "explicacion": "Ocurre en los cuadrados perfectos, donde todos los divisores forman parejas distintas salvo la raíz cuadrada, que se multiplica consigo misma y suma una forma adicional. Para $N = 36$ con $CD(36) = 9$, hay $(9+1) \\div 2 = 5$ formas."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al descomponer el número $180$, Ana obtiene $2^2 \\times 3^2 \\times 5$ y Luis propone $2^1 \\times 3^2 \\times 10$ asegurando que halló otra descomposición canónica válida. La afirmación de Luis es incorrecta porque",
+      "opts": [
+        "Porque $10$ no es primo.",
+        "Falta multiplicar por la unidad.",
+        "Todo entero admite dos formas.",
+        "El exponente de $3$ sobra.",
+        "Solo acepta bases impares distintas."
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: se comparan $2^2 \\times 3^2 \\times 5$ y $2^1 \\times 3^2 \\times 10$ para $180$. 2. Relación: todo entero mayor que uno es producto único de potencias de números primos. 3. Procedimiento: $10 = 2 \\times 5$ tiene más de dos divisores, por lo que no es primo. 4. Validez: al reemplazar $10$ por $2 \\times 5$ se vuelve a $2^2 \\times 3^2 \\times 5$. 5. Distractores: incluir el $1$ no es parte de la forma canónica; no hay dos formas canónicas; el exponente de $3$ es necesario porque $9$ divide a $180$; el $2$ sí es primo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En clase se muestra que $720$ tiene forma canónica $2^4 \\times 3^2 \\times 5^1$. Siguiendo esa misma estructura de potencias primas distintas, la forma canónica de $540$ es",
+      "opts": [
+        "$2^3 \\times 3^2 \\times 5^1$",
+        "$2^2 \\times 3^2 \\times 15^1$",
+        "$2^2 \\times 3^3 \\times 5^1$",
+        "$4^1 \\times 3^3 \\times 5^1$",
+        "$2^1 \\times 3^3 \\times 10^1$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $N = 540$ y la forma $N = p_1^{\\alpha} \\times p_2^{\\beta} \\times p_3^{\\gamma}$. 2. Relación: $p_1, p_2, p_3$ deben ser primos distintos con exponentes positivos. 3. Operaciones: $540 \\div 2 = 270$, $270 \\div 2 = 135$, $135 \\div 3 = 45$, $45 \\div 3 = 15$, $15 \\div 3 = 5$ y $5 \\div 5 = 1$, resultando $2^2 \\times 3^3 \\times 5^1$. 4. Validez: $4 \\times 27 \\times 5 = 540$. 5. Distractores: $2^3 \\times 3^2 \\times 5^1 = 360$ intercambia exponentes; $15$, $4$ y $10$ no son números primos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para analizar los divisores de $60$, un estudiante escribe $60 = 2^2 \\times 3^1 \\times 5^1 \\times 7^0$. Antes de aplicar propiedades de divisores, incluir ese factor $7^0$ genera el error de que",
+      "opts": [
+        "Multiplica el número por cero.",
+        "Añade a $7$ como base prima.",
+        "Reduce el exponente de $2$ a uno.",
+        "Elimina al $3$ de la descomposición.",
+        "Impide calcular con el factor $5$."
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: la expresión $2^2 \\times 3^1 \\times 5^1 \\times 7^0$. 2. Relación: los exponentes deben ser enteros positivos para aplicar propiedades. 3. Procedimiento: $7^0 = 1$ no aporta ningún divisor nuevo, pero al dejarlo escrito se podría contar al $7$ como una base prima de $60$. 4. Validez: solo $2, 3$ y $5$ dividen realmente a $60$. 5. Distractores: una potencia con exponente cero vale $1$, no $0$; tampoco altera los exponentes ni la presencia de $2, 3$ o $5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado $N = 2^3 \\times 5^2$, un estudiante propone los siguientes números como divisores de $N$:\nI. $2^2 \\times 5^1$\nII. $2^3 \\times 3^1$\nIII. $5^2$\nIV. $2^1 \\times 5^3$\nIndica cuáles son efectivamente divisores de $N$.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y IV",
+        "I y III",
+        "I, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $N = 2^3 \\times 5^2$ y cuatro candidatos. 2. Relación: los divisores se forman combinando solo las bases primas de $N$ con exponentes menores o iguales a los originales. 3. Procedimiento: I es válido ($2 \\le 3$ y $1 \\le 2$); II falla porque introduce el primo $3$; III es válido ($2^0 \\times 5^2$); IV falla porque el exponente de $5$ supera a $2$. 4. Validez: solo I y III cumplen. 5. Distractores: incluyen a II o IV ignorando las bases permitidas o el tope de exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén agrupa $180$ cajas en filas iguales sin que sobren cajas. Si $180 = 2^2 \\times 3^2 \\times 5^1$, la cantidad de formas distintas de elegir cuántas cajas van en cada fila es",
+      "opts": [
+        "9 formas",
+        "12 formas",
+        "16 formas",
+        "24 formas",
+        "18 formas"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: exponentes $\\alpha = 2$, $\\beta = 2$ y $\\gamma = 1$. 2. Relación: $CD(N) = (\\alpha+1)(\\beta+1)(\\gamma+1)$. 3. Operaciones: $CD(180) = (2+1)(2+1)(1+1) = 3 \\times 3 \\times 2 = 18$. 4. Validez: cada forma corresponde a un divisor positivo de $180$. 5. Distractores: $9$ omite sumar $1$ al exponente de $5$; $12$ omite sumar $1$ a un exponente $2$; $16$ y $24$ resultan de errores al sumar uno o multiplicar factores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $N = 3^2 \\times 7^1$, un alumno enumera las potencias de $3$ disponibles para formar divisores como $3^1$ y $3^2$, omitiendo $3^0$. La cantidad de divisores positivos que deja de contar es",
+      "opts": [
+        "1 divisor",
+        "2 divisores",
+        "3 divisores",
+        "4 divisores",
+        "5 divisores"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $N = 3^2 \\times 7^1$ sin considerar $3^0$. 2. Relación: cada factor primo aparece desde exponente cero hasta su exponente máximo. 3. Operaciones: el total correcto es $(2+1)(1+1) = 6$; omitiendo $3^0$ solo cuenta $2 \\times (1+1) = 4$; deja de contar $6 - 4 = 2$ divisores ($1$ y $7$). 4. Validez: $1$ y $7$ no contienen al factor $3$. 5. Distractores: $1$ olvida combinar $3^0$ con $7^1$; $3$ y $5$ confunden el total con los omitidos; $4$ es lo que sí contó."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante calcula $CD(45)$ con $45 = 3^2 \\times 5^1$ multiplicando directamente los exponentes: $2 \\times 1 = 2$. La acción que corrige ese procedimiento es",
+      "opts": [
+        "Sumar uno a cada exponente primero.",
+        "Sumar los exponentes antes de multiplicar.",
+        "Multiplicar las bases por sus exponentes.",
+        "Restar uno a cada exponente primero.",
+        "Sumar uno solo al mayor exponente."
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $45 = 3^2 \\times 5^1$ y el cálculo erróneo $2 \\times 1 = 2$. 2. Relación: se suma uno a cada exponente antes de multiplicar los factores. 3. Operaciones: $(2+1)(1+1) = 3 \\times 2 = 6$ divisores. 4. Validez: así se consideran los valores $0, 1, \\dots, \\alpha$ por cada base prima. 5. Distractores: sumar exponentes da $3$; multiplicar bases por exponentes no mide combinaciones; restar uno reduce opciones; sumar uno solo al mayor omite el $5^0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una evaluación se informa que $M$ es un cuadrado perfecto con descomposición canónica $M = 2^a \\times 3^b$. De las siguientes opciones, la única cantidad que puede corresponder a $CD(M)$ es",
+      "opts": [
+        "8 divisores",
+        "10 divisores",
+        "15 divisores",
+        "16 divisores",
+        "20 divisores"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $M$ es cuadrado perfecto. 2. Relación: si $M$ es cuadrado perfecto, $CD(M)$ resulta un número impar porque cada exponente es par y al sumarle $1$ genera factores impares. 3. Procedimiento: revisamos la paridad de las opciones; $8, 10, 16$ y $20$ son pares, mientras que $15$ es impar. 4. Validez: por ejemplo, $a = 2$ y $b = 4$ dan $(2+1)(4+1) = 15$. 5. Distractores: todos los demás son números pares, imposibles para un cuadrado perfecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número entero positivo $K$ cumple que $K = 2^2 \\times 3^1 \\times 5^2$. Evalúa los siguientes enunciados:\nI. $K$ no es un cuadrado perfecto.\nII. $CD(K)$ es necesariamente un número par.\nIII. Como tiene dos exponentes pares, $CD(K)$ es impar.\nIV. Al menos un exponente es impar, lo que genera un factor par en $CD(K)$.\nSon correctos:",
+      "opts": [
+        "Solo II",
+        "I y II",
+        "II y IV",
+        "I, II y IV",
+        "I, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: exponentes $2, 1$ y $2$ en $K$. 2. Relación: si $N$ no es cuadrado perfecto, al menos un exponente es impar y $CD(N)$ es par. 3. Procedimiento: I es verdadero porque el exponente de $3$ es $1$; II es verdadero pues $CD(K) = 3 \\times 2 \\times 3 = 18$; III es falso porque basta un factor par para que el producto sea par; IV es verdadero. 4. Validez: se cumplen I, II y IV. 5. Distractores: omiten enunciados verdaderos o incluyen el falso III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se parte del número $N = 2^2 \\times 3^1$ y luego se forma $M = 6N$. Al actualizar correctamente su forma canónica, la cantidad de divisores positivos de $M$ es",
+      "opts": [
+        "9 divisores",
+        "12 divisores",
+        "18 divisores",
+        "24 divisores",
+        "36 divisores"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $N = 2^2 \\times 3^1$ y $M = 6N$. 2. Relación: al multiplicar o dividir $N$, primero se actualiza su forma canónica. 3. Operaciones: $6 = 2^1 \\times 3^1$, así que $M = 2^{2+1} \\times 3^{1+1} = 2^3 \\times 3^2$; entonces $CD(M) = (3+1)(2+1) = 4 \\times 3 = 12$. 4. Validez: $M = 72$ tiene exactamente $12$ divisores positivos. 5. Distractores: $9$ solo actualiza un exponente; $18$ multiplica $CD(N)$ por $3$; $24$ multiplica $CD(N) \\times CD(6)$ y $36$ multiplica $CD(N) \\times 6$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número entero positivo $N$ posee $16$ divisores en total y exactamente $3$ divisores primos distintos. La cantidad de divisores compuestos que tiene $N$ es",
+      "opts": [
+        "11 divisores",
+        "13 divisores",
+        "14 divisores",
+        "15 divisores",
+        "12 divisores"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $CD(N) = 16$ y $CD_{primos} = 3$. 2. Relación: $CD(N) = CD_{primos} + CD_{compuestos} + 1$. 3. Operaciones: $16 = 3 + CD_{compuestos} + 1$, de donde $CD_{compuestos} = 16 - 4 = 12$. 4. Validez: los tres grupos ($3$ primos, $12$ compuestos y la unidad) suman $16$ sin superposición. 5. Distractores: $13$ olvida restar la unidad; $14$ resta solo $2$; $15$ solo excluye al $1$; $11$ resta $1$ de más."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al listar los divisores de $15$ ($1, 3, 5$ y $15$), un estudiante clasifica al $1$ como número primo para completar la cuenta. Su clasificación es incorrecta porque",
+      "opts": [
+        "El $1$ no es primo ni compuesto.",
+        "El $1$ solo divide números impares.",
+        "El $1$ pertenece a los compuestos.",
+        "El $1$ no es divisor de $15$.",
+        "El $1$ debe contarse dos veces."
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: divisores de $15$ y clasificación del número $1$. 2. Relación: el número uno no es primo ni compuesto, pero es divisor de todo entero positivo. 3. Procedimiento: $15$ tiene $2$ primos ($3$ y $5$), $1$ compuesto ($15$) y la unidad ($1$). 4. Validez: excluir el $1$ de primos y compuestos evita alterar el conteo. 5. Distractores: el $1$ divide tanto a pares como impares, no es compuesto, sí divide a $15$ y solo se cuenta una vez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el análisis del número $A = 2^5 \\times 5^3 \\times 7^1$, la cantidad de divisores primos de $A$ es",
+      "opts": [
+        "4 divisores",
+        "9 divisores",
+        "3 divisores",
+        "12 divisores",
+        "48 divisores"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: bases primas $2, 5$ y $7$ en $A = 2^5 \\times 5^3 \\times 7^1$. 2. Relación: los divisores primos coinciden con la cantidad de bases primas distintas sin importar los exponentes. 3. Procedimiento: contamos las bases $2, 5$ y $7$, obteniendo $3$. 4. Validez: solo esas tres bases son primos que dividen a $A$. 5. Distractores: $4$ suma la unidad (divisores simples); $9$ suma los exponentes; $12$ suma exponentes y bases; $48$ corresponde a $CD(A)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un concurso premia a un participante con un boleto por cada divisor simple que tenga el número $N = 3^2 \\times 5^3 \\times 11^1$. La cantidad de boletos que recibe es",
+      "opts": [
+        "3 boletos",
+        "4 boletos",
+        "6 boletos",
+        "7 boletos",
+        "24 boletos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $N = 3^2 \\times 5^3 \\times 11^1$ tiene $3$ bases primas distintas. 2. Relación: los divisores simples reúnen a los divisores primos y la unidad ($CD_{simples} = CD_{primos} + 1$). 3. Operaciones: $3 + 1 = 4$. 4. Validez: los divisores simples son $1, 3, 5$ y $11$. 5. Distractores: $3$ olvida sumar el $1$; $6$ suma exponentes; $7$ suma exponentes más uno; $24$ corresponde al total $CD(N)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $N = 2^3 \\times 3^1$, un alumno plantea los siguientes enunciados:\nI. Tiene $8$ divisores en total.\nII. Posee $3$ divisores simples ($1, 2$ y $3$).\nIII. Sus divisores compuestos son $6$ porque solo excluye a $2$ y $3$.\nIV. Tiene exactamente $5$ divisores compuestos.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I, II y IV",
+        "II y III",
+        "I, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $N = 2^3 \\times 3^1$. 2. Relación: $CD_{compuestos} = CD(N) - (CD_{primos} + 1)$. 3. Operaciones: I es verdadero pues $CD(N) = 4 \\times 2 = 8$; II es verdadero pues los simples son $1, 2$ y $3$; III es falso porque no excluye al $1$; IV es verdadero pues $8 - 3 = 5$. 4. Validez: I, II y IV son consistentes. 5. Distractores: incluyen III o dejan fuera algún enunciado verdadero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un juego se coloca una ficha en la mesa por cada divisor propio de $30 = 2^1 \\times 3^1 \\times 5^1$. La cantidad de fichas colocadas es",
+      "opts": [
+        "4 fichas",
+        "5 fichas",
+        "6 fichas",
+        "7 fichas",
+        "8 fichas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $30 = 2^1 \\times 3^1 \\times 5^1$. 2. Relación: los divisores propios son todos los divisores menores que $N$, por lo que $CD_{propios} = CD(N) - 1$. 3. Operaciones: $CD(30) = (1+1)(1+1)(1+1) = 8$; luego $8 - 1 = 7$. 4. Validez: solo se excluye al propio $30$. 5. Distractores: $8$ no resta al mismo $30$; $4$ excluye a los simples; $5$ y $6$ restan más de lo debido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa empaca $360$ lapiceros en cajas cuya cantidad de unidades es un divisor de $360$ y múltiplo de $6$. Si $360 = 2^3 \\times 3^2 \\times 5^1$, el número de tamaños posibles para la caja es",
+      "opts": [
+        "12 tamaños",
+        "8 tamaños",
+        "10 tamaños",
+        "18 tamaños",
+        "24 tamaños"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $360 = 2^3 \\times 3^2 \\times 5^1$ y $k = 6 = 2^1 \\times 3^1$. 2. Relación: para hallar divisores múltiplos de $k$, primero se factoriza $k$ de $N$ y se aplica $CD$ al cociente. 3. Operaciones: $360 = 6 \\times (2^2 \\times 3^1 \\times 5^1)$; luego $CD(2^2 \\times 3^1 \\times 5^1) = (2+1)(1+1)(1+1) = 12$. 4. Validez: cada divisor del cociente multiplicado por $6$ genera un tamaño válido. 5. Distractores: $24$ es el total de divisores de $360$; $18$ factoriza solo el $2$; $8$ y $10$ provienen de reducir mal los exponentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un profesor pide hallar cuántos divisores pares tiene $N = 2^2 \\times 3^3 \\times 5^1$. Al extraer un factor $2$ de $N$, la cantidad de divisores pares que se obtiene es",
+      "opts": [
+        "8 divisores",
+        "12 divisores",
+        "18 divisores",
+        "24 divisores",
+        "16 divisores"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $N = 2^2 \\times 3^3 \\times 5^1$. 2. Relación: para hallar divisores pares, se extrae un factor dos de $N$ y se calcula $CD$ del cociente. 3. Operaciones: $N = 2 \\times (2^1 \\times 3^3 \\times 5^1)$; entonces $(1+1)(3+1)(1+1) = 2 \\times 4 \\times 2 = 16$. 4. Validez: el total es $3 \\times 4 \\times 2 = 24$ y los impares son $8$, así que $24 - 8 = 16$. 5. Distractores: $8$ corresponde a los impares; $24$ es el total; $12$ y $18$ surgen de operar mal los exponentes restantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $M = 2^4 \\times 3^2 \\times 7^1$, se evalúa la cantidad de divisores impares:\nI. Se suprime completamente el factor $2^4$.\nII. Se conservan $3^2$ y $7^1$ para el conteo.\nIII. Se obtienen $6$ divisores impares.\nIV. Se extrae un solo $2$ y quedan $30$ divisores impares.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I, II y III",
+        "II y IV",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $M = 2^4 \\times 3^2 \\times 7^1$. 2. Relación: para hallar divisores impares, se elimina la potencia de dos. 3. Operaciones: I y II son verdaderos; al quedar $3^2 \\times 7^1$, se tiene $(2+1)(1+1) = 6$, así que III es verdadero; IV es falso porque extraer un solo $2$ halla divisores pares ($24$). 4. Validez: solo I, II y III corresponden. 5. Distractores: incluyen IV o dejan incompleto el grupo correcto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un reto matemático el puntaje es igual a la suma de todos los divisores positivos de $20 = 2^2 \\times 5^1$. El puntaje que se obtiene es",
+      "opts": [
+        "35 puntos",
+        "36 puntos",
+        "40 puntos",
+        "42 puntos",
+        "48 puntos"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $20 = 2^2 \\times 5^1$. 2. Relación: $SD(N)$ multiplica $(p^{\\alpha+1}-1) \\div (p-1)$ por cada primo. 3. Operaciones: $SD(20) = \\frac{2^3-1}{2-1} \\times \\frac{5^2-1}{5-1} = \\frac{7}{1} \\times \\frac{24}{4} = 7 \\times 6 = 42$. 4. Validez: los divisores son $1, 2, 4, 5, 10$ y $20$, cuya suma es $42$. 5. Distractores: $35$ multiplica $7 \\times 5$ omitiendo sumar $1$ al exponente de $5$; $36, 40$ y $48$ resultan de errores al restar $1$ o dividir entre $p-1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante verifica el número $10$, cuyos divisores propios son $1, 2$ y $5$, y los suma obteniendo $8$. De acuerdo con la comparación entre esa suma y $10$, se concluye que",
+      "opts": [
+        "Es abundante porque supera a $5$.",
+        "Es defectuoso porque $8$ es menor.",
+        "Es perfecto porque suma $10$.",
+        "Es defectuoso porque tiene tres.",
+        "No admite clasificación por suma."
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $N = 10$ y suma de divisores propios igual a $8$. 2. Relación: un número defectuoso tiene suma de divisores propios menor que $N$. 3. Procedimiento: se compara $8 < 10$. 4. Validez: cumple exactamente la condición de número defectuoso. 5. Distractores: no se compara con $5$, la suma no es $10$, no depende de la cantidad de divisores sino de su suma y sí es clasificable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sumar todos los divisores propios de $18$ ($1, 2, 3, 6$ y $9$), se obtiene $21$. Comparando este resultado con $18$, dicho número se clasifica como",
+      "opts": [
+        "Abundante porque la suma supera $18$.",
+        "Defectuoso porque tiene cinco propios.",
+        "Perfecto porque se acerca a $18$.",
+        "Simple porque incluye al $1$.",
+        "Primo porque la suma es impar."
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $N = 18$ y suma de divisores propios igual a $21$. 2. Relación: un número abundante tiene suma de divisores propios mayor que $N$. 3. Procedimiento: se compara $21 > 18$. 4. Validez: cumple la condición de abundancia. 5. Distractores: defectuoso exige suma menor; perfecto exige igualdad; simple o primo no se determinan por la suma de propios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúa los siguientes casos respecto a los números perfectos:\nI. El número $6$ es perfecto porque sus divisores propios $1, 2$ y $3$ suman $6$.\nII. El número $8$ es perfecto porque $1+2+4=7$ es menor que $8$.\nIII. El número $28$ es perfecto porque $1+2+4+7+14=28$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tres números con las sumas de sus divisores propios. 2. Relación: un número perfecto tiene suma de divisores propios igual a $N$. 3. Procedimiento: I es verdadero ($6 = 6$); II es falso porque $7 < 8$ define a un número defectuoso; III es verdadero ($28 = 28$). 4. Validez: solo I y III son perfectos. 5. Distractores: incluyen a II o descartan a I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $N = 20$ se sabe que $SD(20) = 42$. La suma de las inversas de todos sus divisores positivos, expresada como fracción irreducible, es",
+      "opts": [
+        "$10/21$",
+        "$11/10$",
+        "$21/10$",
+        "$21/5$",
+        "$41/20$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $N = 20$ y $SD(20) = 42$. 2. Relación: $SID(N) = SD(N) \\div N$. 3. Operaciones: $SID(20) = \\frac{42}{20} = \\frac{21}{10}$. 4. Validez: $21$ y $10$ no tienen factores primos comunes, por lo que es irreducible. 5. Distractores: $10/21$ invierte la fracción; $11/10$ usa los divisores propios ($22/20$); $21/5$ divide mal el denominador; $41/20$ resta $1$ a $SD(20)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta aplicar la relación $SID(N) = SD(N) \\div N$ al valor $N = 0$. La restricción matemática que impide aplicarla en ese caso es",
+      "opts": [
+        "Cero carece de divisores impares.",
+        "Solo aplica a números primos.",
+        "La suma debe resultar entera.",
+        "Exige que $N$ sea compuesto.",
+        "No se puede dividir entre cero."
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $SID(N) = SD(N) \\div N$ evaluada en $N = 0$. 2. Relación: esta relación solo aplica a enteros positivos porque $N$ divide. 3. Procedimiento: al colocar $N = 0$ en el denominador, la división no es válida. 4. Validez: $N$ debe ser entero positivo. 5. Distractores: no se restringe solo a primos ni a compuestos, ni exige cociente entero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $N = 6$ tiene exactamente $4$ divisores positivos ($1, 2, 3$ y $6$), al aplicar la expresión $\\sqrt{N^{CD(N)}}$, el producto de sus divisores es",
+      "opts": [
+        "12",
+        "36",
+        "18",
+        "24",
+        "72"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $N = 6$ y $CD(6) = 4$. 2. Relación: $PD(N) = \\sqrt{N^{CD(N)}}$. 3. Operaciones: $PD(6) = \\sqrt{6^4} = \\sqrt{1296} = 36$. 4. Validez: comprobación directa: $1 \\times 2 \\times 3 \\times 6 = 36$. 5. Distractores: $12$ suma $6 + 6$; $24$ multiplica $6 \\times 4$; $18$ y $72$ resultan de errores de cálculo con potencias o raíces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $N = 10$ se sabe que $CD(10) = 4$. Respecto a $PD(10)$, evalúa:\nI. Simplificar $\\sqrt{10^4}$ produce $10^{4 \\div 2} = 10^2$.\nII. El resultado es $100$.\nIII. Equivale a $10^4$ porque no se divide el exponente.\nIV. Se obtiene exponente entero porque $CD(10)$ es par.\nSon correctos:",
+      "opts": [
+        "Solo II",
+        "I y II",
+        "I, II y IV",
+        "II y III",
+        "I, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $N = 10$ y $CD(10) = 4$. 2. Relación: $\\sqrt{N^{CD(N)}} = N^{CD(N) \\div 2}$. 3. Procedimiento: I es verdadero ($4 \\div 2 = 2$); II es verdadero ($10^2 = 100$); III es falso porque olvida simplificar el índice cuadrado; IV es verdadero porque $4$ es par. 4. Validez: I, II y IV se cumplen. 5. Distractores: incluyen el falso III o dejan fuera enunciados verdaderos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante ordena los divisores de $18$ de menor a mayor: $1, 2, 3, 6, 9, 18$, y empareja extremos sucesivos. El producto de cada pareja y la cantidad de parejas formadas son",
+      "opts": [
+        "Producto $18$ con $3$ parejas.",
+        "Son $6$ parejas de producto $18$.",
+        "Producto $9$ con $3$ parejas.",
+        "Forman $3$ parejas de producto $36$.",
+        "Producto $18$ con $2$ parejas."
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: divisores $1, 2, 3, 6, 9, 18$. 2. Relación: los divisores forman parejas cuyo producto es $N$. 3. Operaciones: las parejas son $(1,18)$, $(2,9)$ y $(3,6)$; cada una da producto $18$ y en total son $3$ parejas ($6 \\div 2$). 4. Validez: así se justifica $PD(18) = 18^3$. 5. Distractores: $6$ parejas confunde cantidad de divisores con parejas; producto $9$ o $36$ son incorrectos; $2$ parejas omite una."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al emparejar los divisores de $16$ ($1, 2, 4, 8, 16$) para hallar $PD(16)$, un alumno nota que el divisor central $4$ queda sin pareja distinta. Respecto al producto total, ese divisor",
+      "opts": [
+        "Se omite del producto total.",
+        "Multiplica por dos el resultado.",
+        "Se suma al resto de divisores.",
+        "Aporta el factor central $\\sqrt{16}$.",
+        "Duplica la cantidad de parejas."
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $N = 16$ (cuadrado perfecto) y divisor central $4$. 2. Relación: si $N$ es cuadrado perfecto, su raíz forma pareja consigo misma. 3. Procedimiento: $(1,16)$ y $(2,8)$ dan $16$ cada una; el factor $4 = \\sqrt{16} = 16^{1/2}$ aporta ese factor central. 4. Validez: $16^2 \\times 4 = 16^{5/2} = 1024$. 5. Distractores: no se omite ni se suma, no multiplica por $2$ ni duplica el número de parejas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero armará un rectángulo de área $20\\text{ m}^2$ con lados enteros en metros. Sabiendo que el orden de los factores no crea una opción distinta, la cantidad total de formas posibles es",
+      "opts": [
+        "2 formas",
+        "3 formas",
+        "4 formas",
+        "5 formas",
+        "6 formas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $N = 20$ expresado como producto de dos enteros. 2. Relación: el orden de los factores no genera una forma distinta, sino una sola pareja equivalente. 3. Operaciones: las parejas son $1 \\times 20$, $2 \\times 10$ y $4 \\times 5$, total $3$ formas. 4. Validez: $20$ tiene $6$ divisores y $6 \\div 2 = 3$. 5. Distractores: $6$ cuenta pares ordenados ($a \\times b$ y $b \\times a$ como distintos); $2$ omite una pareja; $4$ y $5$ exceden el conteo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular tiene un área de $24\\text{ m}^2$ con lados enteros en metros. Sabiendo que $24 = 2^3 \\times 3^1$, el número de diseños distintos posibles es",
+      "opts": [
+        "2 diseños",
+        "3 diseños",
+        "4 diseños",
+        "6 diseños",
+        "8 diseños"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $24 = 2^3 \\times 3^1$. 2. Relación: si $CD(N)$ es par, las formas posibles son $CD(N) \\div 2$. 3. Operaciones: $CD(24) = (3+1)(1+1) = 8$ (par); entonces $8 \\div 2 = 4$ diseños ($1 \\times 24$, $2 \\times 12$, $3 \\times 8$ y $4 \\times 6$). 4. Validez: cada divisor se empareja con otro diferente. 5. Distractores: $8$ no divide entre $2$; $2, 3$ y $6$ derivan de errores al hallar $CD(24)$ o al dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se distribuyen $100$ baldosas cuadradas formando un rectángulo completo (incluido un cuadrado). Como $100 = 2^2 \\times 5^2$, la cantidad de formas distintas de disponer el rectángulo es",
+      "opts": [
+        "3 formas",
+        "4 formas",
+        "6 formas",
+        "9 formas",
+        "5 formas"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $100 = 2^2 \\times 5^2$. 2. Relación: si $CD(N)$ es impar, las formas son $(CD(N)+1) \\div 2$. 3. Operaciones: $CD(100) = (2+1)(2+1) = 9$ (impar); entonces $(9+1) \\div 2 = 5$ formas ($1 \\times 100$, $2 \\times 50$, $4 \\times 25$, $5 \\times 20$ y $10 \\times 10$). 4. Validez: la raíz $10$ suma una forma adicional al emparejarse consigo misma. 5. Distractores: $4$ trunca $9 \\div 2$; $9$ no aplica la fórmula; $3$ y $6$ resultan de conteos incorrectos."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza el número $N = 2^3 \\times 3^2 \\times 5^1$ para codificar claves. Si se calcula la diferencia entre la cantidad de divisores compuestos de $N$ y su cantidad de divisores simples, el resultado es",
+      "opts": [
+        "16",
+        "17",
+        "18",
+        "20",
+        "21"
+      ],
+      "correct": 0,
+      "explicacion": "1. Calculamos el total de divisores positivos aplicando $CD(N) = (3+1)(2+1)(1+1) = 4 \\times 3 \\times 2 = 24$, porque la descomposición ya tiene bases primas distintas y exponentes positivos.\n2. Contamos los divisores primos: las bases distintas son $2, 3$ y $5$, así que $CD_{primos} = 3$.\n3. Hallamos los divisores simples sumando la unidad: $CD_{simples} = 3 + 1 = 4$.\n4. Determinamos los divisores compuestos restando los simples del total: $CD_{compuestos} = 24 - 4 = 20$.\n5. Calculamos la diferencia pedida: $20 - 4 = 16$.\n6. Distractores: $20$ omite restar los simples; $21$ solo resta los primos; $17$ resta $3$ en lugar de $4$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se estudia el número $N = 2^2 \\times 3^2 \\times 7^2$ ($N = 1764$) para diseñar un mosaico rectangular. Evalúa la verdad o falsedad de cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "$N$ es cuadrado perfecto porque todos sus exponentes son pares.",
+          "correct": true
+        },
+        {
+          "texto": "Su cantidad de divisores positivos es $27$, un número impar.",
+          "correct": true
+        },
+        {
+          "texto": "Puede expresarse como producto de dos enteros en $13$ formas distintas.",
+          "correct": false
+        },
+        {
+          "texto": "Si se multiplica por $2$, su nuevo total de divisores se vuelve par.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En $N = 2^2 \\times 3^2 \\times 7^2$, los tres exponentes son $2$ (pares), por lo tanto $N$ es cuadrado perfecto (proposición 1 verdadera).\n2. Calculamos $CD(N) = (2+1)(2+1)(2+1) = 3 \\times 3 \\times 3 = 27$, que es impar (proposición 2 verdadera).\n3. Como $CD(N)$ es impar, las formas de expresarlo como producto de dos enteros son $(27+1) \\div 2 = 14$, no $13$ (proposición 3 falsa).\n4. Al multiplicar $N$ por $2$, primero actualizamos su forma canónica a $2^3 \\times 3^2 \\times 7^2$; el nuevo total es $(3+1)(2+1)(2+1) = 36$, que es par (proposición 4 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para $M = 2^3 \\times 3^1 \\times 5^2$, primero se halla que tiene ___1___ divisores en total; al eliminar la potencia de dos quedan ___2___ divisores impares; por diferencia, existen ___3___ divisores pares.",
+      "opts": [
+        [
+          "18",
+          "24",
+          "6"
+        ],
+        [
+          "24",
+          "6",
+          "18"
+        ],
+        [
+          "24",
+          "18",
+          "6"
+        ],
+        [
+          "6",
+          "18",
+          "24"
+        ],
+        [
+          "18",
+          "6",
+          "24"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Aplicamos $CD(M) = (3+1)(1+1)(2+1) = 4 \\times 2 \\times 3 = 24$ divisores positivos totales (blanco 1).\n2. Para los divisores impares eliminamos $2^3$, quedando $3^1 \\times 5^2$; así se obtienen $(1+1)(2+1) = 6$ divisores impares (blanco 2).\n3. Como todo divisor positivo es par o impar, los divisores pares son $24 - 6 = 18$ (blanco 3).\n4. Verificación: extrayendo un factor $2$ queda $2 \\times (2^2 \\times 3^1 \\times 5^2)$, lo que da $(2+1)(1+1)(2+1) = 18$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "A partir de la suma de divisores positivos y la exclusión del propio número, relaciona cada entero con su clasificación:",
+      "columnaA": [
+        "1. $N = 12$",
+        "2. $N = 15$",
+        "3. $N = 28$"
+      ],
+      "columnaB": [
+        "a) Número perfecto",
+        "b) Número defectuoso",
+        "c) Número abundante"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Para $12 = 2^2 \\times 3^1$: $SD(12) = \\frac{2^3-1}{1} \\times \\frac{3^2-1}{2} = 7 \\times 4 = 28$; los propios suman $28 - 12 = 16 > 12$, así que es abundante (1c).\n2. Para $15 = 3^1 \\times 5^1$: $SD(15) = \\frac{3^2-1}{2} \\times \\frac{5^2-1}{4} = 4 \\times 6 = 24$; los propios suman $24 - 15 = 9 < 15$, así que es defectuoso (2b).\n3. Para $28 = 2^2 \\times 7^1$: $SD(28) = \\frac{2^3-1}{1} \\times \\frac{7^2-1}{6} = 7 \\times 8 = 56$; los propios suman $56 - 28 = 28 = 28$, así que es perfecto (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza $N = 18 = 2^1 \\times 3^2$. Tras calcular $SD(18)$ y obtener la fracción irreducible que representa $SID(18)$, la suma del numerador y el denominador de esa fracción es",
+      "opts": [
+        "17",
+        "18",
+        "21",
+        "19",
+        "57"
+      ],
+      "correct": 3,
+      "explicacion": "1. Calculamos $SD(18)$ con la forma canónica $2^1 \\times 3^2$: $SD(18) = \\frac{2^2-1}{2-1} \\times \\frac{3^3-1}{3-1} = 3 \\times 13 = 39$.\n2. Verificamos sumando divisores: $1+2+3+6+9+18 = 39$.\n3. Aplicamos $SID(18) = SD(18) \\div 18 = \\frac{39}{18}$.\n4. Simplificamos dividiendo numerador y denominador entre $3$: $\\frac{13}{6}$, que es irreducible.\n5. Sumamos sus términos: $13 + 6 = 19$.\n6. Distractor: $57$ suma $39 + 18$ sin simplificar."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un taller hay $N = 2^2 \\times 3^1 \\times 5^1 = 60$ tornillos que se duplican a $M = 2N$ para otro pedido. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "$M$ tiene forma canónica $2^3 \\times 3^1 \\times 5^1$.",
+          "correct": true
+        },
+        {
+          "texto": "La cantidad de divisores positivos de $M$ es $16$.",
+          "correct": true
+        },
+        {
+          "texto": "Los divisores múltiplos de $5$ en $M$ son $6$.",
+          "correct": false
+        },
+        {
+          "texto": "Los divisores impares de $M$ coinciden en cantidad con los de $N$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Multiplicar $N$ por $2$ aumenta en $1$ el exponente de $2$: $M = 2^3 \\times 3^1 \\times 5^1$ (proposición 1 verdadera).\n2. Calculamos $CD(M) = (3+1)(1+1)(1+1) = 4 \\times 2 \\times 2 = 16$ (proposición 2 verdadera).\n3. Para hallar divisores múltiplos de $5$, factorizamos $5$: $M = 5 \\times (2^3 \\times 3^1)$; se obtienen $(3+1)(1+1) = 8$, no $6$ (proposición 3 falsa).\n4. Al eliminar la potencia de $2$, tanto $N$ como $M$ dejan $3^1 \\times 5^1$, con $(1+1)(1+1) = 4$ divisores impares (proposición 4 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un terreno rectangular tiene área $A = 2^2 \\times 3^2 = 36\\text{ m}^2$. Como todos sus exponentes son ___1___, $CD(36)$ resulta ___2___; por ello existen ___3___ formas distintas de elegir sus dimensiones enteras.",
+      "opts": [
+        [
+          "impares",
+          "9",
+          "5"
+        ],
+        [
+          "pares",
+          "9",
+          "4"
+        ],
+        [
+          "pares",
+          "8",
+          "4"
+        ],
+        [
+          "impares",
+          "8",
+          "5"
+        ],
+        [
+          "pares",
+          "9",
+          "5"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Los exponentes en $2^2 \\times 3^2$ son ambos $2$, es decir, pares (blanco 1), lo que indica que $36$ es cuadrado perfecto.\n2. Calculamos $CD(36) = (2+1)(2+1) = 3 \\times 3 = 9$ (blanco 2), un número impar.\n3. Como $CD(36)$ es impar, las formas de expresarlo como producto de dos enteros son $(9+1) \\div 2 = 5$ (blanco 3): $1 \\times 36$, $2 \\times 18$, $3 \\times 12$, $4 \\times 9$ y $6 \\times 6$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un distribuidor organiza $N = 2^2 \\times 3^1 = 12$ paquetes usando propiedades de divisores. Relaciona cada métrica con su valor correcto:",
+      "columnaA": [
+        "1. Divisores pares",
+        "2. Divisores propios",
+        "3. Exponente de $12$ en $PD(12)$"
+      ],
+      "columnaB": [
+        "a) $3$",
+        "b) $4$",
+        "c) $5$"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Primero $CD(12) = (2+1)(1+1) = 6$.\n2. Divisores pares: extraemos un $2$ quedando $2 \\times (2^1 \\times 3^1)$, lo que da $(1+1)(1+1) = 4$ (1b).\n3. Divisores propios: restamos el mismo $12$, es decir $6 - 1 = 5$ (2c).\n4. Producto de divisores: $PD(12) = 12^{CD(12) \\div 2} = 12^{6 \\div 2} = 12^3$, así que el exponente es $3$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador evalúa $N = 2^2 \\times 3^1 = 12$ para un mosaico:\nI. La suma de sus divisores positivos es $28$.\nII. Como sus divisores propios suman $16$, es un número abundante.\nIII. La suma de inversas $SID(12)$ equivale a $7/3$.\nIV. Posee $4$ divisores simples.\nSon correctos:",
+      "opts": [
+        "Solo II",
+        "I y III",
+        "I, II y III",
+        "II y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Calculamos $SD(12) = \\frac{2^3-1}{1} \\times \\frac{3^2-1}{2} = 7 \\times 4 = 28$ (I es verdadero).\n2. Restamos el propio número para obtener la suma de divisores propios: $28 - 12 = 16 > 12$, por lo que $12$ es abundante (II es verdadero).\n3. Calculamos $SID(12) = \\frac{SD(12)}{12} = \\frac{28}{12} = \\frac{7}{3}$ (III es verdadero).\n4. Las bases primas distintas son $2$ y $3$ ($CD_{primos} = 2$), por lo que $CD_{simples} = 2 + 1 = 3$, no $4$ (IV es falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un almacén tiene $N = 2^1 \\times 3^2 \\times 5^1 = 90$ cajas. Al contar los divisores compuestos se restan los ___1___ divisores simples de los $12$ totales, obteniendo ___2___; además, sus divisores múltiplos de $10$ son ___3___.",
+      "opts": [
+        [
+          "4",
+          "8",
+          "3"
+        ],
+        [
+          "3",
+          "8",
+          "4"
+        ],
+        [
+          "4",
+          "3",
+          "8"
+        ],
+        [
+          "3",
+          "9",
+          "4"
+        ],
+        [
+          "4",
+          "9",
+          "3"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Verificamos el total: $CD(90) = (1+1)(2+1)(1+1) = 12$.\n2. Las bases primas distintas son $2, 3$ y $5$ ($3$ primos). Sumando la unidad obtenemos $3 + 1 = 4$ divisores simples (blanco 1).\n3. Los divisores compuestos son $12 - 4 = 8$ (blanco 2).\n4. Para los múltiplos de $10 = 2 \\times 5$, factorizamos $10$: $90 = 10 \\times 3^2$, lo que arroja $2 + 1 = 3$ divisores múltiplos de $10$ (blanco 3)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para hallar $CD(K)$ con $K = 45 \\times 2^2$, un alumno factoriza $45 = 3^2 \\times 5^1$ y escribe $K = 3^2 \\times 5^1 \\times 4^1$, obteniendo $(2+1)(1+1)(1+1) = 12$. Evalúa el procedimiento:",
+      "proposiciones": [
+        {
+          "texto": "El error está en dejar $4^1$ porque $4$ no es primo.",
+          "correct": true
+        },
+        {
+          "texto": "La forma canónica correcta es $2^2 \\times 3^2 \\times 5^1$.",
+          "correct": true
+        },
+        {
+          "texto": "El total correcto de divisores positivos es $18$.",
+          "correct": true
+        },
+        {
+          "texto": "Si hubiera multiplicado $CD(45)$ por $2$, habría obtenido el resultado correcto.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La descomposición canónica exige bases primas; como $4$ es compuesto, dejar $4^1$ invalida la fórmula de $CD$ (proposición 1 verdadera).\n2. Al escribir $4 = 2^2$, la forma canónica correcta es $2^2 \\times 3^2 \\times 5^1$ (proposición 2 verdadera).\n3. Con la forma correcta: $CD(K) = (2+1)(2+1)(1+1) = 3 \\times 3 \\times 2 = 18$ (proposición 3 verdadera).\n4. Como $CD(45) = 6$, multiplicar $6 \\times 2 = 12 \\ne 18$, pues no actualiza correctamente la forma canónica (proposición 4 falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $N = 2^a \\times 3^2$ posee exactamente $12$ divisores compuestos y $2$ divisores primos, la cantidad de divisores múltiplos de $6$ que tiene $N$ es",
+      "opts": [
+        "6",
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallamos el total de divisores positivos: $CD(N) = CD_{primos} + CD_{compuestos} + 1 = 2 + 12 + 1 = 15$.\n2. Aplicamos la fórmula de cantidad de divisores: $(a+1)(2+1) = 15$, entonces $3(a+1) = 15 \\implies a+1 = 5 \\implies a = 4$.\n3. Actualizamos $N = 2^4 \\times 3^2$ y factorizamos $k = 6 = 2^1 \\times 3^1$: $N = 6 \\times (2^3 \\times 3^1)$.\n4. Calculamos $CD$ del cociente: $(3+1)(1+1) = 4 \\times 2 = 8$ divisores múltiplos de $6$.\n5. Verificación: $N = 144$ y sus divisores múltiplos de $6$ son $6, 12, 18, 24, 36, 48, 72, 144$ ($8$ valores)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un estudiante cometió distintos errores al analizar $N = 2^2 \\times 3^1 = 12$. Relaciona cada procedimiento incorrecto con su consecuencia:",
+      "columnaA": [
+        "1. Omitir sumar $1$ en $CD(12)$",
+        "2. Excluir $3^0$ al listar divisores",
+        "3. No dividir el exponente en $PD(12)$"
+      ],
+      "columnaB": [
+        "a) Obtiene $12^6$ en lugar de $12^3$",
+        "b) Obtiene $2$ en lugar de $6$ divisores",
+        "c) Deja fuera a $1, 2$ y $4$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Si no se suma $1$ a los exponentes $2$ y $1$, se multiplica $2 \\times 1 = 2$ en lugar de $3 \\times 2 = 6$ (1b).\n2. Si se excluye $3^0$, se dejan fuera todos los divisores que no contienen al factor $3$, es decir, $1, 2$ y $4$ (2c).\n3. Si no se simplifica la raíz cuadrada dividiendo $CD(12) = 6$ entre $2$, se obtiene $12^6$ en lugar de $12^3$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza $N = 2^3 \\times 5^1 = 40$. Evalúa los siguientes enunciados:\nI. $SD(40) = \\frac{2^4-1}{1} \\times \\frac{5^2-1}{4} = 90$.\nII. La suma de sus divisores propios es $50$.\nIII. Como $50 > 40$, el número $40$ es abundante.\nIV. Si hubiera usado $2^3 - 1$ en lugar de $2^4 - 1$, habría obtenido $SD(40) = 48$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y IV",
+        "I, II y III",
+        "I, II, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Aplicamos $SD(40) = \\frac{2^4-1}{2-1} \\times \\frac{5^2-1}{5-1} = 15 \\times 6 = 90$ (I es verdadero).\n2. Restamos $40$ para obtener los divisores propios: $90 - 40 = 50$ (II es verdadero).\n3. Como $50 > 40$, se clasifica como abundante (III es verdadero).\n4. Con el error $2^3 - 1 = 7$ se obtendría $7 \\times 6 = 42$, no $48$ (IV es falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dado $N = 2^2 \\times 7^2 = 196$, se tiene que $CD(196) =$ ___1___; como es cuadrado perfecto, su raíz ___2___ forma pareja consigo misma, por lo que $PD(196)$ equivale a $196$ elevado a ___3___.",
+      "opts": [
+        [
+          "8",
+          "14",
+          "4"
+        ],
+        [
+          "9",
+          "14",
+          "4"
+        ],
+        [
+          "9",
+          "4",
+          "9/2"
+        ],
+        [
+          "8",
+          "14",
+          "9/2"
+        ],
+        [
+          "9",
+          "14",
+          "9/2"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Calculamos $CD(196) = (2+1)(2+1) = 3 \\times 3 = 9$ (blanco 1).\n2. Como $196$ es cuadrado perfecto, su raíz cuadrada $\\sqrt{196} = 14$ forma pareja consigo misma (blanco 2).\n3. Simplificando $PD(196) = \\sqrt{196^9}$, obtenemos $196^{9/2}$ (blanco 3)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El número $N = 2^a \\times 3^1 \\times 5^1$ tiene exactamente $12$ divisores pares. Si se multiplica la cantidad de divisores impares de $N$ por la cantidad de divisores compuestos de $N$, se obtiene",
+      "opts": [
+        "36",
+        "44",
+        "48",
+        "52",
+        "64"
+      ],
+      "correct": 2,
+      "explicacion": "1. Para los divisores pares extraemos un factor $2$: $N = 2 \\times (2^{a-1} \\times 3^1 \\times 5^1)$.\n2. Aplicamos $CD$ al cociente: $a(1+1)(1+1) = 12 \\implies 4a = 12 \\implies a = 3$.\n3. Así $N = 2^3 \\times 3^1 \\times 5^1$ y $CD(N) = (3+1)(1+1)(1+1) = 16$.\n4. Divisores impares: quitamos $2^3$ quedando $3^1 \\times 5^1$, lo que da $(1+1)(1+1) = 4$.\n5. Divisores compuestos: $CD(N) - (CD_{primos} + 1) = 16 - (3 + 1) = 12$.\n6. Producto solicitado: $4 \\times 12 = 48$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan los números $A = 2^1 \\times 3^1 = 6$ y $B = 2^2 \\times 3^1 = 12$. Evalúa cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "$SD(6) = 12$, por lo que $6$ es un número perfecto.",
+          "correct": true
+        },
+        {
+          "texto": "$SID(6) = 2$ mientras que $SID(12) = 7/3$, que es mayor que $2$.",
+          "correct": true
+        },
+        {
+          "texto": "Como $B = 2A$, entonces $CD(B)$ es el doble de $CD(A)$.",
+          "correct": false
+        },
+        {
+          "texto": "$A$ tiene $2$ divisores compuestos y $B$ tiene $3$ divisores compuestos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Para $A = 6$: $SD(6) = \\frac{2^2-1}{1} \\times \\frac{3^2-1}{2} = 3 \\times 4 = 12$; los propios suman $12 - 6 = 6$, así que es perfecto (proposición 1 verdadera).\n2. $SID(6) = 12/6 = 2$ y $SID(12) = 28/12 = 7/3 > 2$ (proposición 2 verdadera).\n3. $CD(6) = 4$ y $CD(12) = 6$, que no es el doble de $4$ (proposición 3 falsa).\n4. Ambos tienen $2$ primos ($3$ simples): $A$ tiene $4 - 3 = 1$ compuesto (no $2$) y $B$ tiene $6 - 3 = 3$ compuestos (proposición 4 falsa)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Sabiendo que $N$ es un entero positivo mayor que $1$, relaciona cada condición sobre sus divisores con la inferencia correcta:",
+      "columnaA": [
+        "1. $CD(N)$ es impar y $N = p^2$",
+        "2. $CD(N) = 6$ con dos primos",
+        "3. $CD(N) = 2$"
+      ],
+      "columnaB": [
+        "a) Posee $3$ divisores compuestos",
+        "b) Solo tiene $1$ divisor propio",
+        "c) Admite $2$ productos de dos factores"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Si $N = p^2$ ($p$ primo), $CD(N) = 3$ (impar), por lo que admite $(3+1) \\div 2 = 2$ formas de expresarse como producto de dos enteros (1c).\n2. Si $CD(N) = 6$ con $2$ primos, entonces $CD_{compuestos} = 6 - (2 + 1) = 3$ (2a).\n3. Si $CD(N) = 2$, tiene $CD_{propios} = 2 - 1 = 1$ divisor propio (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno verifica la relación entre la clasificación de un número y $SID(N)$:\nI. En $N = 12$, $SD(12) = 28$, así que $SID(12) = 28/12 > 2$.\nII. En $N = 18$, $SD(18) = 39$, así que $SID(18) = 39/18 > 2$.\nIII. En el número perfecto $6$, la suma de divisores propios es $6$, así que $SD(6) = 12$ y $SID(6) = 2$.\nIV. En $N = 15$ (defectuoso), $SD(15) = 24$ y $SID(15) = 24/15 > 2$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y II",
+        "II y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. $SID(12) = 28/12 = 7/3 > 2$ (I es verdadero).\n2. $SID(18) = 39/18 = 13/6 > 2$ (II es verdadero).\n3. $SD(6) = 6 + 6 = 12$, entonces $SID(6) = 12/6 = 2$ (III es verdadero).\n4. $SID(15) = 24/15 = 8/5 < 2$, porque $15$ es defectuoso (IV es falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El número $N = 2^2 \\times 3^b$ ($b > 0$) tiene exactamente $6$ divisores compuestos y es cuadrado perfecto. La suma de la cantidad de formas de expresar $N$ como producto de dos enteros más el valor de $SD(N)$ es",
+      "opts": [
+        "86",
+        "94",
+        "95",
+        "96",
+        "100"
+      ],
+      "correct": 3,
+      "explicacion": "1. Como $b > 0$, las bases primas distintas son $2$ y $3$ ($CD_{primos} = 2$).\n2. Calculamos el total de divisores: $CD(N) = 2 + 6 + 1 = 9$.\n3. Hallamos $b$: $(2+1)(b+1) = 9 \\implies 3(b+1) = 9 \\implies b = 2$. Se verifica que $b = 2$ es par, por lo que $N = 2^2 \\times 3^2 = 36$ es cuadrado perfecto.\n4. Como $CD(36) = 9$ es impar, las formas de producto de dos factores son $(9+1) \\div 2 = 5$.\n5. Calculamos $SD(36) = \\frac{2^3-1}{1} \\times \\frac{3^3-1}{2} = 7 \\times 13 = 91$.\n6. Sumamos ambos valores: $5 + 91 = 96$."
+    }
+  ]
+}

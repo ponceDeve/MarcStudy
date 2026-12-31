@@ -1,0 +1,1178 @@
+{
+  "curso": "Aritmética",
+  "tema": "Sumatorias y series",
+  "glosario": {
+    "Sumatoria": "Notación compacta de una adición mediante sigma.",
+    "Índice": "Variable entera que recorre los límites indicados.",
+    "Límite inferior": "Primer valor entero que toma el índice.",
+    "Límite superior": "Último valor entero que toma el índice.",
+    "Término general": "Expresión algebraica evaluada en cada índice.",
+    "Linealidad": "Separación de una sumatoria en sumas individuales.",
+    "Serie numérica": "Adición indicada de términos de una sucesión.",
+    "Serie aritmética": "Suma de términos con diferencia constante.",
+    "Serie geométrica": "Suma de términos con razón constante.",
+    "Suma límite": "Valor finito al que converge serie infinita.",
+    "Convergencia": "Estabilización de sumas hacia un valor finito.",
+    "Divergencia": "Ausencia de límite finito en una serie.",
+    "Suma notable": "Fórmula directa para sumas clásicas desde 1.",
+    "Propiedad telescópica": "Cancelación de términos intermedios opuestos al sumar."
+  },
+  "theory": [
+    {
+      "titulo": "Notación sigma",
+      "puntos": [
+        {
+          "texto": "La «sumatoria» expresa de forma compacta una adición usando sigma.",
+          "explicacion": "Se emplea la letra griega mayúscula $\\Sigma$ para evitar escribir listas extensas con puntos suspensivos cuando se suman varios términos consecutivos."
+        },
+        {
+          "texto": "El «índice» recorre los valores enteros de la suma.",
+          "explicacion": "Actúa como un contador que cambia en uno cada paso, permitiendo evaluar una misma regla sobre posiciones sucesivas."
+        },
+        {
+          "texto": "El «límite inferior» indica el primer valor del índice.",
+          "explicacion": "Se escribe debajo de $\\Sigma$ y fija dónde arranca la adición; no siempre es igual a 1."
+        },
+        {
+          "texto": "El «límite superior» indica el último valor del índice.",
+          "explicacion": "Se coloca encima de $\\Sigma$ y determina en qué valor entero se detiene la evaluación de los sumandos."
+        },
+        {
+          "texto": "El «término general» define cada sumando según el índice.",
+          "explicacion": "Es la expresión situada a la derecha de $\\Sigma$; al reemplazar cada valor del índice se obtiene cada término real que se adiciona."
+        },
+        {
+          "texto": "Los límites son enteros y el inferior no supera al superior.",
+          "explicacion": "Si esta condición de validez se respeta, el conteo de términos queda bien definido y la suma tiene al menos un sumando."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades de la sumatoria",
+      "puntos": [
+        {
+          "texto": "El «número de términos» es límite superior menos inferior más 1.",
+          "explicacion": "Se suma 1 porque tanto el extremo inicial como el final entran en el conteo. Por ejemplo, de p = 3 a n = 7 hay 7 − 3 + 1 = 5 términos: 3, 4, 5, 6 y 7."
+        },
+        {
+          "texto": "La suma de una «constante» multiplica su valor por los términos.",
+          "explicacion": "Se aplica cuando c no depende del índice, pues se adiciona repetidas veces. Por ejemplo, $\\sum_{k=2}^{5} 4 = (5 - 2 + 1) \\times 4 = 4 \\times 4 = 16$."
+        },
+        {
+          "texto": "El «factor constante» puede salir fuera de la sumatoria.",
+          "explicacion": "Funciona por la propiedad distributiva: $\\sum (c \\times a_k) = c \\times \\sum a_k$. Por ejemplo, $\\sum_{k=1}^{3} (3k) = 3 \\times (1 + 2 + 3) = 3 \\times 6 = 18$."
+        },
+        {
+          "texto": "Por «linealidad», la sumatoria se separa en sumas parciales.",
+          "explicacion": "Permite dividir expresiones compuestas: $\\sum (a_k + b_k) = \\sum a_k + \\sum b_k$. Por ejemplo, $\\sum_{k=1}^{3} (k + 2) = (1 + 2 + 3) + (2 + 2 + 2) = 6 + 6 = 12$."
+        },
+        {
+          "texto": "Si inicia en p > 1, resta de 1 a p − 1.",
+          "explicacion": "Sirve para reutilizar fórmulas que siempre arrancan en 1. Por ejemplo, $\\sum_{k=3}^{5} k = \\sum_{k=1}^{5} k - \\sum_{k=1}^{2} k = 15 - 3 = 12$."
+        },
+        {
+          "texto": "El «cambio de índice» desplaza límites en sentido opuesto.",
+          "explicacion": "Se aplica para trasladar el límite inferior a 1 sin alterar los sumandos. Por ejemplo, en $\\sum_{k=3}^{5} k$, al definir j = k − 2 resulta $\\sum_{j=1}^{3} (j + 2) = 3 + 4 + 5 = 12$."
+        },
+        {
+          "texto": "La suma de un producto no equivale al producto de sumas.",
+          "explicacion": "La sumatoria solo es lineal frente a la adición y constantes; al distribuir un producto aparecen términos cruzados adicionales que alteran el resultado."
+        },
+        {
+          "texto": "La suma de cuadrados no equivale al cuadrado de la suma.",
+          "explicacion": "Al elevar una suma completa al cuadrado surgen dobles productos entre términos distintos, por lo que nunca puede intercambiarse el exponente con $\\Sigma$."
+        }
+      ]
+    },
+    {
+      "titulo": "Serie numérica",
+      "puntos": [
+        {
+          "texto": "Una «serie numérica» indica la adición de términos de una sucesión.",
+          "explicacion": "Mientras la sucesión solo enumera los números en orden, la serie introduce el signo de suma entre ellos para calcular su acumulado total."
+        },
+        {
+          "texto": "El resultado de la adición se llama «valor de la serie».",
+          "explicacion": "Distingue la expresión indicada, que muestra todos los sumandos, del número único obtenido tras efectuar la operación."
+        }
+      ]
+    },
+    {
+      "titulo": "Serie aritmética",
+      "puntos": [
+        {
+          "texto": "La suma básica es «$S_n = n \\times (a_1 + a_n) \\div 2$».",
+          "explicacion": "Se aplica cuando existe una diferencia constante d entre términos consecutivos. Por ejemplo, para 2 + 4 + 6 + 8 con n = 4, $a_1 = 2$ y $a_4 = 8$: $S_4 = 4 \\times (2 + 8) \\div 2 = 40 \\div 2 = 20$."
+        },
+        {
+          "texto": "Sin último término, usa «$S_n = \\frac{n}{2}[2a_1 + (n - 1)d]$».",
+          "explicacion": "Se obtiene al reemplazar el último término en la fórmula básica cuando solo se conoce d y n. Por ejemplo, con $a_1 = 3$, d = 2 y n = 4: $S_4 = \\frac{4}{2}[2(3) + (4 - 1)(2)] = 2(6 + 6) = 24$."
+        },
+        {
+          "texto": "Emparejar «extremos equidistantes» mantiene constante la suma de cada par.",
+          "explicacion": "Mientras el término izquierdo aumenta en la misma diferencia d, el derecho disminuye en d, por lo que su suma se compensa y permite multiplicar n por el promedio de los extremos."
+        }
+      ]
+    },
+    {
+      "titulo": "Serie geométrica finita",
+      "puntos": [
+        {
+          "texto": "Su suma es «$S_n = a_1 \\times \\frac{r^n - 1}{r - 1}$».",
+          "explicacion": "Se aplica cuando cada término multiplica al anterior por una razón constante r. Por ejemplo, con $a_1 = 2$, r = 3 y n = 3: $S_3 = 2 \\times \\frac{3^3 - 1}{3 - 1} = 2 \\times \\frac{26}{2} = 26$."
+        },
+        {
+          "texto": "También equivale a «$S_n = a_1 \\times \\frac{1 - r^n}{1 - r}$».",
+          "explicacion": "Esta forma resulta cómoda cuando r es menor que 1, evitando signos negativos en numerador y denominador. Por ejemplo, con $a_1 = 4$, $r = \\frac{1}{2}$ y n = 3: $S_3 = 4 \\times \\frac{1 - (1/2)^3}{1 - 1/2} = 4 \\times \\frac{7/8}{1/2} = 7$."
+        },
+        {
+          "texto": "La fórmula fraccionaria exige que la razón r sea distinta de 1.",
+          "explicacion": "Si r fuera 1, el denominador r − 1 se anularía y la división dejaría de estar definida dentro de los números reales."
+        },
+        {
+          "texto": "Si la razón r es 1, suma n veces el primer término.",
+          "explicacion": "Al multiplicar por 1 todos los términos son idénticos a $a_1$, por lo que $S_n = n \\times a_1$. Por ejemplo, con $a_1 = 5$, r = 1 y n = 4: $S_4 = 4 \\times 5 = 20$."
+        }
+      ]
+    },
+    {
+      "titulo": "Serie geométrica infinita",
+      "puntos": [
+        {
+          "texto": "Su «suma límite» es $S = \\frac{a_1}{1 - r}$.",
+          "explicacion": "Calcula el valor exacto hacia el que se estabilizan infinitos sumandos sin depender de n. Por ejemplo, con $a_1 = 4$ y $r = \\frac{1}{2}$: $S = \\frac{4}{1 - 1/2} = \\frac{4}{1/2} = 8$."
+        },
+        {
+          "texto": "Solo «converge» cuando el valor absoluto de r es menor que 1.",
+          "explicacion": "Esta condición separa una serie con total finito de otra que crece sin límite; la razón debe encontrarse estrictamente entre −1 y 1."
+        },
+        {
+          "texto": "Cuando $|r| < 1$, la potencia $r^n$ tiende a cero.",
+          "explicacion": "Al volverse cada término más pequeño, añadir más sumandos aporta cada vez menos y el factor $1 - r^n$ se reduce a 1 en la fórmula finita."
+        },
+        {
+          "texto": "Si $|r| \\ge 1$, la serie geométrica infinita «diverge».",
+          "explicacion": "En ese caso los términos no se reducen hacia cero, por lo que aplicar la suma límite produciría un resultado numérico sin validez."
+        }
+      ]
+    },
+    {
+      "titulo": "Sumas notables",
+      "puntos": [
+        {
+          "texto": "Las «sumas notables» exigen comenzar en el primer término.",
+          "explicacion": "Cada fórmula acumula desde el inicio natural de la secuencia; si la expresión arranca más adelante, debe restarse el tramo inicial faltante."
+        },
+        {
+          "texto": "La variable «n» cuenta términos, no siempre el último valor.",
+          "explicacion": "Confundir el último número con la cantidad de sumandos altera el resultado en listas de pares, impares o múltiplos; conviene hallar n primero."
+        },
+        {
+          "texto": "La suma de n naturales es «$\\frac{n(n + 1)}{2}$».",
+          "explicacion": "Adiciona 1 + 2 + … + n consecutivos desde 1. Por ejemplo, para n = 4: $\\frac{4(4 + 1)}{2} = \\frac{20}{2} = 10$, que coincide con 1 + 2 + 3 + 4."
+        },
+        {
+          "texto": "La suma de n pares es «$n(n + 1)$».",
+          "explicacion": "Adiciona 2 + 4 + … + 2n partiendo de 2. Por ejemplo, para n = 4: $4(4 + 1) = 20$, igual a 2 + 4 + 6 + 8."
+        },
+        {
+          "texto": "La suma de n impares es «$n^2$».",
+          "explicacion": "Adiciona 1 + 3 + … + (2n − 1) empezando en 1. Por ejemplo, para n = 4: $4^2 = 16$, igual a 1 + 3 + 5 + 7."
+        },
+        {
+          "texto": "La suma de n cuadrados es «$\\frac{n(n + 1)(2n + 1)}{6}$».",
+          "explicacion": "Adiciona $1^2 + 2^2 + \\dots + n^2$ desde 1. Por ejemplo, para n = 3: $\\frac{3(4)(7)}{6} = \\frac{84}{6} = 14$, igual a 1 + 4 + 9."
+        },
+        {
+          "texto": "La suma de n cubos es «$[\\frac{n(n + 1)}{2}]^2$».",
+          "explicacion": "Equivale al cuadrado de la suma de los n primeros naturales. Por ejemplo, para n = 3: $[\\frac{3(4)}{2}]^2 = 6^2 = 36$, igual a 1 + 8 + 27."
+        },
+        {
+          "texto": "La suma de productos binarios es «$\\frac{n(n + 1)(n + 2)}{3}$».",
+          "explicacion": "Adiciona 1×2 + 2×3 + … + n(n + 1). Por ejemplo, para n = 3: $\\frac{3(4)(5)}{3} = 20$, igual a 2 + 6 + 12."
+        },
+        {
+          "texto": "La suma de productos ternarios es «$\\frac{n(n + 1)(n + 2)(n + 3)}{4}$».",
+          "explicacion": "Adiciona 1×2×3 + … + n(n + 1)(n + 2). Por ejemplo, para n = 2: $\\frac{2(3)(4)(5)}{4} = 30$, igual a 6 + 24."
+        },
+        {
+          "texto": "La suma de inversas consecutivas es «$\\frac{n}{n + 1}$».",
+          "explicacion": "Adiciona $\\frac{1}{1 \\times 2} + \\dots + \\frac{1}{n(n + 1)}$. Por ejemplo, para n = 3: $\\frac{3}{3 + 1} = \\frac{3}{4}$, que equivale a $\\frac{1}{2} + \\frac{1}{6} + \\frac{1}{12} = \\frac{9}{12}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Serie telescópica",
+      "puntos": [
+        {
+          "texto": "La «propiedad telescópica» afirma que $\\sum_{k=m}^{n}(a_{k+1} - a_k) = a_{n+1} - a_m$.",
+          "explicacion": "Se aplica cuando el término general se escribe como diferencia de términos consecutivos. Por ejemplo, con $a_k = k^2$ de m = 1 a n = 3: $(2^2 - 1^2) + (3^2 - 2^2) + (4^2 - 3^2) = 4^2 - 1^2 = 15$."
+        },
+        {
+          "texto": "En orden inverso, $\\sum_{k=1}^{n}(b_k - b_{k+1}) = b_1 - b_{n+1}$.",
+          "explicacion": "Conserva solo el primer término positivo y el último negativo tras la simplificación. Por ejemplo, con $b_k = \\frac{1}{k}$ para n = 3: $(1 - \\frac{1}{2}) + (\\frac{1}{2} - \\frac{1}{3}) + (\\frac{1}{3} - \\frac{1}{4}) = 1 - \\frac{1}{4} = \\frac{3}{4}$."
+        },
+        {
+          "texto": "Funciona porque los «términos intermedios» se cancelan entre sí.",
+          "explicacion": "Al expandir la sumatoria, cada valor intermedio aparece una vez sumando y otra restando, reduciendo una suma larga a solo dos términos extremos."
+        },
+        {
+          "texto": "En fracciones, «$\\frac{1}{n(n + 1)}$» se separa en $\\frac{1}{n} - \\frac{1}{n + 1}$.",
+          "explicacion": "Esta descomposición revela la forma telescópica escondida en un denominador factorizado. Por ejemplo, para n = 2: $\\frac{1}{2 \\times 3} = \\frac{1}{6}$ y $\\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$."
+        },
+        {
+          "texto": "La versión infinita converge a «$b_1$» si $b_{n+1}$ tiende a cero.",
+          "explicacion": "Al tomar n muy grande en $b_1 - b_{n+1}$, solo sobrevive el término inicial. Por ejemplo, con $b_k = \\frac{1}{k}$, el término $\\frac{1}{n + 1}$ se acerca a cero y la serie converge a 1."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante debe expresar en forma compacta la suma de los seis primeros pagos diarios: 5 + 10 + 15 + 20 + 25 + 30. La representación correcta con sigma es",
+      "opts": [
+        "$\\sum_{k=1}^{6} 5k$",
+        "$\\sum_{k=1}^{5} 6k$",
+        "$\\sum_{k=5}^{30} k$",
+        "$\\sum_{k=0}^{6} 5k$",
+        "$\\sum_{k=1}^{6} (k + 5)$"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos son seis sumandos múltiplos de 5 desde 5 hasta 30. Con k de 1 a 6 y término general 5k se obtiene 5 + 10 + 15 + 20 + 25 + 30. Las otras opciones cambian la cantidad de términos, incluyen el 0 o generan valores distintos como 6, 7, 8, 9, 10 y 11."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al desarrollar $\\sum_{k=2}^{4} (2k + 1)$, un alumno reemplaza k por 2; 2,5; 3; 3,5 y 4. El error cometido en su procedimiento consiste en que",
+      "opts": [
+        "el índice solo toma valores enteros",
+        "debió iniciar el conteo en cero",
+        "el término general exige valores negativos",
+        "faltó incluir el número cinco",
+        "debió multiplicar los resultados obtenidos"
+      ],
+      "correct": 0,
+      "explicacion": "En la notación sigma, el índice recorre únicamente valores enteros consecutivos entre los límites inferior y superior. Los datos válidos son k = 2, 3 y 4, dando 5 + 7 + 9 = 21. Incluir decimales como 2,5 o 3,5 introduce sumandos inexistentes; iniciar en 0 o llegar a 5 altera los límites fijados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el registro de cajas apiladas dado por $\\sum_{i=3}^{7} i^2$, se desea conocer la cantidad de cajas de la primera fila evaluada. Ese primer sumando es",
+      "opts": [
+        "1",
+        "9",
+        "4",
+        "3",
+        "7"
+      ],
+      "correct": 1,
+      "explicacion": "El límite inferior es 3, por lo que el índice i empieza en 3 y se evalúa $i^2 = 3^2 = 9$. Los distractores 1 y 4 suponen iniciar en 1 o 2; 3 toma el límite sin elevarlo al cuadrado; 7 confunde el límite inferior con el superior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela el consumo eléctrico con $\\sum_{k=1}^{5} (4k - 1)$ y desea verificar el valor del último término sumado. Dicho valor corresponde a",
+      "opts": [
+        "15",
+        "20",
+        "19",
+        "16",
+        "23"
+      ],
+      "correct": 2,
+      "explicacion": "El límite superior es 5, de modo que el último sumando se obtiene al evaluar k = 5 en 4k − 1: 4(5) − 1 = 20 − 1 = 19. Los valores 15 y 23 corresponden a k = 4 y k = 6; 20 omite restar 1; 16 resulta de calcular 4(5 − 1)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan tres afirmaciones sobre $\\sum_{k=1}^{4} (3k + 2)$:\nI. El primer término evaluado es 5.\nII. El tercer término evaluado es 11.\nIII. La diferencia entre dos términos consecutivos es 2.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Al evaluar el término general 3k + 2: para k = 1 resulta 3(1) + 2 = 5 (I es correcta); para k = 3 resulta 3(3) + 2 = 11 (II es correcta). Los términos son 5, 8, 11 y 14, cuya diferencia consecutiva es 3, no 2 (III es falsa). Los distractores incluyen III o descartan I o II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De las siguientes expresiones escritas por un estudiante, identifique cuáles cumplen la condición válida para los límites de una sumatoria:\nI. $\\sum_{k=4}^{4} 2k$\nII. $\\sum_{k=5}^{2} k^2$\nIII. $\\sum_{k=1}^{3,5} k$\n¿Cuáles son válidas?",
+      "opts": [
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "Solo I"
+      ],
+      "correct": 4,
+      "explicacion": "Los límites deben ser enteros y el inferior no debe superar al superior. En I, ambos son 4 y se cumple 4 ≤ 4 (válida). En II, 5 supera a 2 (inválida). En III, 3,5 no es entero (inválida). Por ello solo I es válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una librería contabiliza ventas diarias mediante $\\sum_{k=4}^{15} a_k$. La cantidad de días considerados en ese reporte es",
+      "opts": [
+        "12",
+        "11",
+        "13",
+        "10",
+        "15"
+      ],
+      "correct": 0,
+      "explicacion": "El número de términos es límite superior menos inferior más 1: 15 − 4 + 1 = 12 días. El distractor 11 olvida sumar 1; 13 suma 2 por error; 10 resta 1 en lugar de sumarlo; 15 toma solo el límite superior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fábrica se paga un bono fijo representado por $\\sum_{k=3}^{9} 12$ soles. El monto total acumulado por ese concepto es",
+      "opts": [
+        "72 soles",
+        "84 soles",
+        "96 soles",
+        "108 soles",
+        "120 soles"
+      ],
+      "correct": 1,
+      "explicacion": "La cantidad de términos es 9 − 3 + 1 = 7. Al sumar la constante 12 siete veces se obtiene 7 × 12 = 84 soles. El valor 72 usa 9 − 3 = 6; 96 usa 8; 108 usa 9 directamente; 120 añade un día extra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que $\\sum_{k=1}^{8} x_k = 15$. Al calcular el valor de $\\sum_{k=1}^{8} (4x_k)$, se obtiene",
+      "opts": [
+        "19",
+        "30",
+        "60",
+        "120",
+        "45"
+      ],
+      "correct": 2,
+      "explicacion": "Por extracción del factor constante, $\\sum_{k=1}^{8} (4x_k) = 4 \\times \\sum_{k=1}^{8} x_k = 4 \\times 15 = 60$. El distractor 19 suma 4 + 15; 30 duplica en vez de cuadruplicar; 120 multiplica por 8 además de 4; 45 usa factor 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $\\sum_{k=1}^{6} a_k = 20$ y $\\sum_{k=1}^{6} b_k = 14$, el resultado de evaluar $\\sum_{k=1}^{6} (a_k + b_k)$ es",
+      "opts": [
+        "6",
+        "280",
+        "40",
+        "34",
+        "204"
+      ],
+      "correct": 3,
+      "explicacion": "Por linealidad, $\\sum_{k=1}^{6} (a_k + b_k) = \\sum_{k=1}^{6} a_k + \\sum_{k=1}^{6} b_k = 20 + 14 = 34$. El distractor 6 resta en lugar de sumar; 280 multiplica 20 × 14; 40 duplica solo 20; 204 resulta de multiplicar por 6 innecesariamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Conociendo que $\\sum_{k=1}^{10} t_k = 90$ y $\\sum_{k=1}^{4} t_k = 25$, el valor de $\\sum_{k=5}^{10} t_k$ es",
+      "opts": [
+        "115",
+        "75",
+        "55",
+        "70",
+        "65"
+      ],
+      "correct": 4,
+      "explicacion": "Para iniciar en p = 5 se resta el tramo de 1 a 4: $\\sum_{k=5}^{10} t_k = \\sum_{k=1}^{10} t_k - \\sum_{k=1}^{4} t_k = 90 - 25 = 65$. El distractor 115 suma en vez de restar; 55, 70 y 75 provienen de errores aritméticos al descontar el tramo inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al transformar $\\sum_{k=4}^{9} (k - 2)$ mediante el cambio j = k − 3 para iniciar en j = 1, la expresión equivalente es",
+      "opts": [
+        "$\\sum_{j=1}^{6} (j + 1)$",
+        "$\\sum_{j=1}^{6} (j - 5)$",
+        "$\\sum_{j=7}^{12} (j + 1)$",
+        "$\\sum_{j=1}^{6} (j + 2)$",
+        "$\\sum_{j=1}^{5} (j + 1)$"
+      ],
+      "correct": 0,
+      "explicacion": "Si j = k − 3, entonces k = j + 3. Los límites pasan de 4 y 9 a 1 y 6. Al sustituir en k − 2 se obtiene (j + 3) − 2 = j + 1. Verificación: para k = 4 da 2, igual que j = 1 en j + 1. Los distractores desplazan en sentido erróneo o alteran el límite superior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere dos pares de datos: $a_1 = 2, a_2 = 3$ y $b_1 = 4, b_2 = 5$. Analice las afirmaciones:\nI. $\\sum_{k=1}^{2} (a_k \\times b_k) = 23$.\nII. $(\\sum_{k=1}^{2} a_k) \\times (\\sum_{k=1}^{2} b_k) = 45$.\nIII. Ambas expresiones siempre dan igual resultado.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo II",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Calculando I: (2 × 4) + (3 × 5) = 8 + 15 = 23 (correcta). Calculando II: (2 + 3) × (4 + 5) = 5 × 9 = 45 (correcta). Como 23 ≠ 45, la suma de un producto no equivale al producto de sumas (III es falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para los valores $x_1 = 1$, $x_2 = 2$ y $x_3 = 3$, determine cuál es la diferencia entre $(\\sum_{k=1}^{3} x_k)^2$ y $\\sum_{k=1}^{3} x_k^2$.",
+      "opts": [
+        "0",
+        "14",
+        "22",
+        "36",
+        "18"
+      ],
+      "correct": 2,
+      "explicacion": "Primero se calcula $(\\sum_{k=1}^{3} x_k)^2 = (1 + 2 + 3)^2 = 6^2 = 36$. Luego $\\sum_{k=1}^{3} x_k^2 = 1^2 + 2^2 + 3^2 = 1 + 4 + 9 = 14$. La diferencia es 36 − 14 = 22. El 0 asume falsamente igualdad; 14 y 36 dan solo uno de los valores; 18 es error de cálculo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un entrenador anota las vueltas diarias de un atleta como 3; 6; 9; 12. Cuando desea expresar la adición total indicada de esos días, forma",
+      "opts": [
+        "un índice independiente de la suma",
+        "un término general sin sumandos",
+        "un límite superior del arreglo",
+        "una serie numérica de cuatro términos",
+        "una constante sin relación secuencial"
+      ],
+      "correct": 3,
+      "explicacion": "Una lista ordenada de números es una sucesión; al indicar su adición (3 + 6 + 9 + 12) se convierte en una serie numérica. Las demás opciones confunden el concepto con partes aisladas de la notación sigma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión 4 + 7 + 10 + 13 = 34, el número 34 representa específicamente",
+      "opts": [
+        "el índice de la sumatoria",
+        "el primer término inicial",
+        "el número total de términos",
+        "la diferencia entre términos vecinos",
+        "el valor de la serie"
+      ],
+      "correct": 4,
+      "explicacion": "Al efectuar la adición indicada en una serie numérica se obtiene un único resultado numérico llamado valor de la serie. En este caso 4 + 7 + 10 + 13 da 34; los distractores señalan elementos distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un auditorio tiene 10 filas de butacas: la primera cuenta con 12 asientos y la décima con 30, aumentando de forma constante. El total de butacas es",
+      "opts": [
+        "210",
+        "420",
+        "180",
+        "200",
+        "240"
+      ],
+      "correct": 0,
+      "explicacion": "Se aplica $S_n = n \\times (a_1 + a_n) \\div 2$ con n = 10, $a_1 = 12$ y $a_{10} = 30$: $S_{10} = 10 \\times (12 + 30) \\div 2 = 10 \\times 42 \\div 2 = 210$. El distractor 420 omite dividir entre 2; 180 usa 30 − 12; 200 y 240 surgen de promediar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ahorro diario inicia con 5 soles y aumenta 3 soles cada día durante 8 días. El monto total ahorrado al finalizar el octavo día es",
+      "opts": [
+        "112 soles",
+        "124 soles",
+        "136 soles",
+        "248 soles",
+        "100 soles"
+      ],
+      "correct": 1,
+      "explicacion": "Como no se conoce el último término, se usa $S_n = \\frac{n}{2}[2a_1 + (n - 1)d]$ con n = 8, $a_1 = 5$ y d = 3: $S_8 = \\frac{8}{2}[2(5) + 7(3)] = 4[10 + 21] = 4(31) = 124$ soles. El 248 omite dividir entre 2; 136 usa n en lugar de n − 1; 112 y 100 resultan de errores al operar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una serie aritmética de 6 términos cuyo primer término es 4 y el último es 24, se evalúan tres afirmaciones:\nI. El primer y último término suman 28.\nII. El segundo y penúltimo término también suman 28.\nIII. La suma total equivale a 6 × 28.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Al emparejar extremos equidistantes, la suma de cada par es constante: 4 + 24 = 28 (I correcta) y el segundo con el quinto también suman 28 (II correcta). Como se forman 3 pares de 28, el total es 3 × 28 = 84, no 6 × 28 (III falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una campaña viral comparte un aviso con 3 personas el primer día y cada día siguiente triplica la cantidad de personas nuevas respecto al día anterior. En 4 días, el total de personas alcanzadas es",
+      "opts": [
+        "81",
+        "117",
+        "240",
+        "120",
+        "123"
+      ],
+      "correct": 3,
+      "explicacion": "Con $a_1 = 3$, r = 3 y n = 4, se aplica $S_4 = 3 \\times \\frac{3^4 - 1}{3 - 1} = 3 \\times \\frac{80}{2} = 120$. El 81 es solo el cuarto término; 117 resta 3; 240 omite dividir entre r − 1 = 2; 123 suma un término extra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tanque recibe 16 litros el primer minuto y en cada minuto posterior recibe la mitad del minuto anterior. La cantidad total ingresada durante los primeros 4 minutos es",
+      "opts": [
+        "28 L",
+        "32 L",
+        "24 L",
+        "31 L",
+        "30 L"
+      ],
+      "correct": 4,
+      "explicacion": "Se usa la forma equivalente para r < 1: $S_4 = 16 \\times \\frac{1 - (1/2)^4}{1 - 1/2} = 16 \\times \\frac{15/16}{1/2} = 15 \\times 2 = 30$ L. Verificación: 16 + 8 + 4 + 2 = 30 L. El 32 es la suma infinita; 28 y 24 corresponden a 3 o 2 minutos; 31 es error de suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al intentar hallar la suma de una serie geométrica de 5 términos, un estudiante usa la fórmula $S_n = a_1 \\times \\frac{r^n - 1}{r - 1}$ con r = 1 y se detiene. El motivo matemático es que",
+      "opts": [
+        "el denominador se anula al restar 1",
+        "el numerador se vuelve negativo siempre",
+        "el primer término debe ser cero",
+        "la cantidad de términos es impar",
+        "la potencia de uno es indeterminada"
+      ],
+      "correct": 0,
+      "explicacion": "La fórmula fraccionaria exige r ≠ 1 porque al reemplazar r = 1 se obtiene r − 1 = 0 en el denominador, y la división entre cero no está definida. Las demás opciones no constituyen restricciones reales de esa fórmula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una máquina produce 7 piezas por hora con razón geométrica r = 1 entre horas consecutivas. Al cabo de 6 horas, el total producido es",
+      "opts": [
+        "13 piezas",
+        "42 piezas",
+        "49 piezas",
+        "7 piezas",
+        "35 piezas"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando r = 1 todos los términos son iguales a $a_1 = 7$. Por tanto, la suma de 6 términos es $S_6 = 6 \\times 7 = 42$ piezas. El distractor 13 suma 6 + 7; 49 usa 7 × 7; 35 usa 5 horas; 7 toma solo el primer término."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pelota cae y recorre distancias verticales sucesivas que forman 12 + 4 + $\\frac{4}{3}$ + $\\dots$ metros indefinidamente. La suma límite de esos recorridos es",
+      "opts": [
+        "16 m",
+        "36 m",
+        "18 m",
+        "24 m",
+        "15 m"
+      ],
+      "correct": 2,
+      "explicacion": "Con $a_1 = 12$ y $r = \\frac{1}{3}$, cumple $|r| < 1$. Aplicando $S = \\frac{a_1}{1 - r} = \\frac{12}{1 - 1/3} = \\frac{12}{2/3} = 18$ m. El 16 solo suma los dos primeros términos; 36 usa $r = \\frac{2}{3}$; 24 usa $r = \\frac{1}{2}$; 15 es error de cálculo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De las siguientes razones geométricas, determine cuáles garantizan que una serie geométrica infinita converja:\nI. $r = -\\frac{2}{5}$\nII. $r = 1$\nIII. $r = 0,8$\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La convergencia exige $|r| < 1$. En I, $|-2/5| = 0,4 < 1$ (converge). En II, $|1| = 1$ no es menor que 1 (diverge). En III, $|0,8| = 0,8 < 1$ (converge). Por tanto, I y III son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una serie geométrica infinita con $r = \\frac{1}{2}$, se afirma que $S_n = a_1 \\times \\frac{1 - r^n}{1 - r}$ se reduce a $\\frac{a_1}{1 - r}$ porque al crecer n indefinidamente",
+      "opts": [
+        "el denominador se acerca a cero",
+        "el primer término se duplica siempre",
+        "la razón se vuelve mayor que uno",
+        "la suma parcial resulta siempre negativa",
+        "la potencia de r tiende a cero"
+      ],
+      "correct": 4,
+      "explicacion": "Como $|r| < 1$, cada potencia sucesiva $r^n$ se hace más pequeña y tiende a cero al aumentar n. Así, $1 - r^n$ se reduce a 1 y la fórmula finita se transforma en la suma límite $\\frac{a_1}{1 - r}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la serie infinita 5 − 5 + 5 − 5 + $\\dots$ con razón r = −1, se concluye que la serie",
+      "opts": [
+        "diverge y no admite suma límite",
+        "converge exactamente al valor cinco",
+        "converge exactamente al valor cero",
+        "converge a dos coma cinco",
+        "tiene suma límite igual a menos cinco"
+      ],
+      "correct": 0,
+      "explicacion": "El valor absoluto de la razón es $|-1| = 1$. Como se cumple $|r| \\ge 1$, la serie geométrica infinita diverge y no puede aplicarse $S = \\frac{a_1}{1 - r}$. El distractor 2,5 proviene de aplicar erróneamente la fórmula de suma límite."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno quiere calcular $5^2 + 6^2 + 7^2$ aplicando directamente la fórmula $\\frac{n(n + 1)(2n + 1)}{6}$ con n = 7. El ajuste necesario para obtener el valor real es",
+      "opts": [
+        "sumar la suma de uno a cinco",
+        "restar los cuadrados de uno a cuatro",
+        "restar los cuadrados de uno a cinco",
+        "multiplicar el resultado final por cinco",
+        "usar n igual a tres únicamente"
+      ],
+      "correct": 1,
+      "explicacion": "Las sumas notables exigen iniciar en el primer término ($1^2$). Para obtener $5^2 + 6^2 + 7^2$ se calcula hasta $7^2$ (140) y se resta el tramo faltante $1^2 + 2^2 + 3^2 + 4^2$ (30), resultando 110. Restar hasta $5^2$ elimina un término incluido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita calcular 1 + 3 + 5 + $\\dots$ + 19 y se pregunta qué valor asignar a n en la fórmula de impares. Ese valor es",
+      "opts": [
+        "19",
+        "9",
+        "10",
+        "20",
+        "11"
+      ],
+      "correct": 2,
+      "explicacion": "En las sumas notables, n representa el número de términos, no necesariamente el último sumando. Como 2n − 1 = 19, resulta 2n = 20 y n = 10 términos. Usar 19 o 20 sobreestima drasticamente la suma; 9 y 11 cometen error de conteo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un juego de ahorro se deposita 1 sol el primer día, 2 el segundo, 3 el tercero y así hasta 12 días. El total reunido es",
+      "opts": [
+        "66 soles",
+        "156 soles",
+        "72 soles",
+        "78 soles",
+        "84 soles"
+      ],
+      "correct": 3,
+      "explicacion": "Se aplica la suma de n naturales: $\\frac{n(n + 1)}{2}$ con n = 12. Así, $\\frac{12 \\times 13}{2} = \\frac{156}{2} = 78$ soles. El distractor 66 usa n = 11; 156 omite dividir entre 2; 72 es 12 × 6 sin sumar 1; 84 usa 12 × 14 ÷ 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estadio dispone 2 sillas en la primera fila, 4 en la segunda, 6 en la tercera y así hasta completar 10 filas. El total de sillas colocadas es",
+      "opts": [
+        "55",
+        "100",
+        "220",
+        "90",
+        "110"
+      ],
+      "correct": 4,
+      "explicacion": "Se suman los n = 10 primeros pares: n(n + 1) = 10 × 11 = 110 sillas. El distractor 55 divide entre 2 como si fueran naturales; 100 usa la fórmula de impares $n^2$; 220 duplica; 90 calcula 9 × 10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al apilar latas por niveles formando 1 + 3 + 5 + $\\dots$ + 15, el total de latas empleadas es",
+      "opts": [
+        "64",
+        "225",
+        "49",
+        "81",
+        "36"
+      ],
+      "correct": 0,
+      "explicacion": "Primero se halla la cantidad de impares: 2n − 1 = 15, luego n = 8. Aplicando la suma de impares $n^2 = 8^2 = 64$. El distractor 225 usa erróneamente $15^2$; 49 y 81 corresponden a n = 7 y n = 9."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una maqueta piramidal de base cuadrada con 5 capas, las esferas por capa son $1^2, 2^2, 3^2, 4^2$ y $5^2$. El total de esferas utilizadas es",
+      "opts": [
+        "50",
+        "55",
+        "60",
+        "110",
+        "30"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica la suma de n cuadrados con n = 5: $\\frac{5(5 + 1)(2 \\times 5 + 1)}{6} = \\frac{5 \\times 6 \\times 11}{6} = 55$. Verificación: 1 + 4 + 9 + 16 + 25 = 55. El distractor 110 no simplifica bien; 30 corresponde a n = 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la suma de los cuatro primeros cubos naturales $1^3 + 2^3 + 3^3 + 4^3$, se obtiene",
+      "opts": [
+        "10",
+        "64",
+        "100",
+        "36",
+        "200"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $[\\frac{n(n + 1)}{2}]^2$ con n = 4: $[\\frac{4 \\times 5}{2}]^2 = 10^2 = 100$. Verificación: 1 + 8 + 27 + 64 = 100. El distractor 10 olvida elevar al cuadrado; 64 es solo $4^3$; 36 corresponde a n = 3; 200 duplica el resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una secuencia de compras equivale a 1×2 + 2×3 + 3×4 + 4×5 + 5×6 soles. El gasto total acumulado es",
+      "opts": [
+        "60 soles",
+        "210 soles",
+        "55 soles",
+        "70 soles",
+        "80 soles"
+      ],
+      "correct": 3,
+      "explicacion": "Son los primeros n = 5 productos binarios. Aplicando $\\frac{n(n + 1)(n + 2)}{3} = \\frac{5 \\times 6 \\times 7}{3} = 70$ soles. Verificación: 2 + 6 + 12 + 20 + 30 = 70. El distractor 210 omite dividir entre 3; 55 confunde con la suma de cuadrados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea calcular 1×2×3 + 2×3×4 + 3×4×5. El resultado obtenido mediante la fórmula de productos ternarios es",
+      "opts": [
+        "60",
+        "120",
+        "360",
+        "80",
+        "90"
+      ],
+      "correct": 4,
+      "explicacion": "Hay n = 3 términos. Aplicando $\\frac{n(n + 1)(n + 2)(n + 3)}{4} = \\frac{3 \\times 4 \\times 5 \\times 6}{4} = 90$. Verificación: 6 + 24 + 60 = 90. El distractor 360 omite dividir entre 4; 120 usa división entre 3; 60 es solo el último término."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El valor de la suma de inversas consecutivas $\\frac{1}{1 \\times 2} + \\frac{1}{2 \\times 3} + \\dots + \\frac{1}{9 \\times 10}$ es",
+      "opts": [
+        "$\\frac{9}{10}$",
+        "$\\frac{10}{9}$",
+        "$\\frac{9}{11}$",
+        "$\\frac{10}{11}$",
+        "$\\frac{8}{9}$"
+      ],
+      "correct": 0,
+      "explicacion": "El último denominador es 9 × 10, por lo que n = 9. Aplicando $\\frac{n}{n + 1}$ se obtiene $\\frac{9}{9 + 1} = \\frac{9}{10}$. El distractor $\\frac{10}{9}$ invierte la fracción; $\\frac{10}{11}$ usa n = 10; $\\frac{8}{9}$ usa n = 8."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con la propiedad telescópica $\\sum_{k=m}^{n} (a_{k+1} - a_k) = a_{n+1} - a_m$, al evaluar $\\sum_{k=2}^{5} ((k + 1)^2 - k^2)$ se obtiene",
+      "opts": [
+        "21",
+        "32",
+        "25",
+        "35",
+        "29"
+      ],
+      "correct": 1,
+      "explicacion": "Aquí $a_k = k^2$, m = 2 y n = 5. Aplicando $a_{n+1} - a_m = a_6 - a_2 = 6^2 - 2^2 = 36 - 4 = 32$. El distractor 21 usa $a_5 - a_2 = 25 - 4$; 35 usa $a_6 - a_1$; 25 solo evalúa el término en 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la sumatoria en orden inverso $\\sum_{k=1}^{4} (\\frac{1}{k} - \\frac{1}{k + 1})$, el resultado final es",
+      "opts": [
+        "$\\frac{5}{4}$",
+        "$\\frac{3}{4}$",
+        "$\\frac{4}{5}$",
+        "1",
+        "$\\frac{1}{5}$"
+      ],
+      "correct": 2,
+      "explicacion": "Con $b_k = \\frac{1}{k}$ y n = 4, se aplica $b_1 - b_{n+1} = b_1 - b_5 = 1 - \\frac{1}{5} = \\frac{4}{5}$. El distractor $\\frac{3}{4}$ usa $b_4$ en lugar de $b_5$; $\\frac{1}{5}$ conserva solo el término final; 1 omite restar $b_5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la expansión de $\\sum_{k=1}^{3} (a_{k+1} - a_k)$, analice las afirmaciones:\nI. El término $a_2$ aparece sumando y restando.\nII. El término $a_3$ permanece en el resultado final.\nIII. Solo sobreviven los términos extremos $a_4$ y $-a_1$.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Al expandir: $(a_2 - a_1) + (a_3 - a_2) + (a_4 - a_3)$. Se cancelan $a_2$ y $-a_2$ (I correcta), así como $a_3$ y $-a_3$ (II falsa). Solo quedan los extremos $a_4 - a_1$ (III correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para convertir la expresión $\\frac{1}{6 \\times 7}$ en una diferencia telescópica equivalente, la descomposición correcta es",
+      "opts": [
+        "$\\frac{1}{7} - \\frac{1}{6}$",
+        "$\\frac{1}{6} + \\frac{1}{7}$",
+        "$\\frac{1}{3} - \\frac{1}{4}$",
+        "$\\frac{1}{6} \\times \\frac{1}{7}$",
+        "$\\frac{1}{6} - \\frac{1}{7}$"
+      ],
+      "correct": 4,
+      "explicacion": "Según la regla $\\frac{1}{n(n + 1)} = \\frac{1}{n} - \\frac{1}{n + 1}$, para n = 6 resulta $\\frac{1}{6} - \\frac{1}{7} = \\frac{7 - 6}{42} = \\frac{1}{42}$. Invertir la resta da signo negativo; sumar da $\\frac{13}{42}$; multiplicar repite el valor sin descomponer en resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una serie telescópica infinita tiene la forma $\\sum_{k=1}^{\\infty} (b_k - b_{k+1})$ con $b_k = \\frac{3}{k}$. El valor al que converge dicha serie es",
+      "opts": [
+        "3",
+        "0",
+        "1",
+        "$\\frac{3}{2}$",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "La suma parcial es $b_1 - b_{n+1} = 3 - \\frac{3}{n + 1}$. Como $\\frac{3}{n + 1}$ tiende a cero cuando n crece indefinidamente, la serie converge a $b_1 = 3$. Los distractores 0, 1 y $\\frac{3}{2}$ evalúan incorrectamente el término inicial o el límite."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico registra piezas fabricadas desde el día 6 hasta el día 15, produciendo k piezas el día k. El total fabricado en ese periodo es",
+      "opts": [
+        "105",
+        "120",
+        "110",
+        "99",
+        "100"
+      ],
+      "correct": 0,
+      "explicacion": "1. Modelamos la suma como $\\sum_{k=6}^{15} k$ y aplicamos la propiedad de tramo inicial: $\\sum_{k=1}^{15} k - \\sum_{k=1}^{5} k$.\n2. Calculamos cada suma notable de naturales: $\\frac{15(16)}{2} = 120$ y $\\frac{5(6)}{2} = 15$.\n3. Restamos: 120 − 15 = 105 piezas. El distractor 120 omite restar el tramo de 1 a 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Analice la sumatoria $A = \\sum_{k=3}^{7} (2k + 5)$ para evaluar las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La sumatoria posee exactamente 4 términos.",
+          "correct": false
+        },
+        {
+          "texto": "La parte constante aporta 25 al resultado total.",
+          "correct": true
+        },
+        {
+          "texto": "El valor final de A es igual a 75.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Número de términos: 7 − 3 + 1 = 5 términos (la primera proposición es falsa).\n2. Por linealidad: $A = 2\\sum_{k=3}^{7} k + \\sum_{k=3}^{7} 5$.\n3. Suma de la constante: 5 × 5 = 25 (la segunda es verdadera).\n4. Suma de k: 3 + 4 + 5 + 6 + 7 = 25. Luego A = 2(25) + 25 = 75 (la tercera es verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al sumar los impares 1 + 3 + 5 + … + 21, primero hallamos n = ___1___ términos y luego aplicamos $n^2$ para obtener ___2___.",
+      "opts": [
+        [
+          "11",
+          "100"
+        ],
+        [
+          "11",
+          "121"
+        ],
+        [
+          "21",
+          "441"
+        ],
+        [
+          "10",
+          "100"
+        ],
+        [
+          "121",
+          "11"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. En una lista de impares desde 1, el último término cumple 2n − 1 = 21.\n2. Despejando: 2n = 22, por lo que n = 11 términos.\n3. Aplicando la suma notable de impares: $n^2 = 11^2 = 121$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada sumatoria con su valor numérico correspondiente usando las sumas notables:",
+      "columnaA": [
+        "1. $\\sum_{k=1}^{4} k^2$",
+        "2. $\\sum_{k=1}^{3} k^3$",
+        "3. $\\sum_{k=1}^{4} \\frac{1}{k(k+1)}$"
+      ],
+      "columnaB": [
+        "a) $\\frac{4}{5}$",
+        "b) 30",
+        "c) 36"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Cuadrados hasta 4: $\\frac{4(5)(9)}{6} = 30$ (1b).\n2. Cubos hasta 3: $[\\frac{3(4)}{2}]^2 = 6^2 = 36$ (2c).\n3. Inversas consecutivas hasta 4: $\\frac{4}{4 + 1} = \\frac{4}{5}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Compare la serie geométrica finita $S_3 = 8 + 4 + 2$ con su versión infinita $S = 8 + 4 + 2 + \\dots$:\nI. La razón geométrica en ambos casos es $\\frac{1}{2}$.\nII. La suma finita $S_3$ es igual a 14.\nIII. La diferencia entre la suma infinita y $S_3$ es 2.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I, II y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Razón: $r = 4 \\div 8 = \\frac{1}{2}$ (I correcta).\n2. Suma finita: $S_3 = 8 + 4 + 2 = 14$ (II correcta).\n3. Suma límite: como $|1/2| < 1$, $S = \\frac{8}{1 - 1/2} = 16$. La diferencia es 16 − 14 = 2 (III correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, el costo de cada lote k (desde k = 1 hasta 6) es de 3k + 4 soles. El presupuesto total requerido para los 6 lotes es",
+      "opts": [
+        "63",
+        "84",
+        "90",
+        "75",
+        "87"
+      ],
+      "correct": 4,
+      "explicacion": "1. Planteamos $\\sum_{k=1}^{6} (3k + 4)$.\n2. Por linealidad y factor constante: $3\\sum_{k=1}^{6} k + \\sum_{k=1}^{6} 4$.\n3. Aplicamos naturales y constante: $3 \\times \\frac{6(7)}{2} + 6(4) = 3(21) + 24 = 63 + 24 = 87$ soles."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un almacén apila cajas en 8 filas: la fila 1 tiene 10 cajas y cada fila siguiente suma 2 cajas más que la anterior. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La octava fila contiene exactamente 24 cajas.",
+          "correct": true
+        },
+        {
+          "texto": "La suma del primer y último término es 36.",
+          "correct": false
+        },
+        {
+          "texto": "El almacén acumula 136 cajas en total.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Serie aritmética con $a_1 = 10$, d = 2, n = 8.\n2. Último término: $10 + (8 - 1)(2) = 24$ cajas (primera verdadera).\n3. Suma de extremos: 10 + 24 = 34, no 36 (segunda falsa).\n4. Total: $S_8 = 8 \\times 34 \\div 2 = 136$ cajas (tercera verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una dosis inicial de 20 mg se reduce a la mitad cada día. Su razón r = ___1___ cumple $|r| < 1$, por lo que la serie converge a ___2___ mg.",
+      "opts": [
+        [
+          "1/2",
+          "40"
+        ],
+        [
+          "2",
+          "40"
+        ],
+        [
+          "1/2",
+          "20"
+        ],
+        [
+          "40",
+          "1/2"
+        ],
+        [
+          "1/4",
+          "40"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Reducirse a la mitad indica razón constante $r = \\frac{1}{2}$.\n2. Como $|1/2| < 1$, la serie geométrica infinita converge.\n3. Suma límite: $S = \\frac{20}{1 - 1/2} = \\frac{20}{1/2} = 40$ mg."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada suma parcial de naturales con su equivalente o resultado:",
+      "columnaA": [
+        "1. 6 + 7 + 8 + 9",
+        "2. 2 + 4 + 6 + 8 + 10",
+        "3. 3 + 5 + 7 + 9"
+      ],
+      "columnaB": [
+        "a) 24",
+        "b) 30",
+        "c) 30 (cinco pares)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. De 6 a 9: $\\frac{9(10)}{2} - \\frac{5(6)}{2} = 45 - 15 = 30$ (1b).\n2. Cinco primeros pares: $5(5 + 1) = 30$ (2c).\n3. Impares de 3 a 9: $5^2 - 1^2 = 25 - 1 = 24$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un mensajero suma fracciones de ruta dadas por $\\frac{1}{2 \\times 3} + \\frac{1}{3 \\times 4} + \\dots + \\frac{1}{5 \\times 6}$. Si el numerador de la fracción irreductible resultante se multiplica por su denominador, se obtiene",
+      "opts": [
+        "3",
+        "4",
+        "6",
+        "9",
+        "5"
+      ],
+      "correct": 0,
+      "explicacion": "1. Descomponemos telescópicamente: $(\\frac{1}{2} - \\frac{1}{3}) + (\\frac{1}{3} - \\frac{1}{4}) + (\\frac{1}{4} - \\frac{1}{5}) + (\\frac{1}{5} - \\frac{1}{6})$.\n2. Se cancelan los intermedios y queda $\\frac{1}{2} - \\frac{1}{6} = \\frac{2}{6} = \\frac{1}{3}$.\n3. Producto de numerador y denominador: 1 × 3 = 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular $2^2 + 4^2 + 6^2 + 8^2$ extrayendo primero el factor común $2^2$ y usando luego la suma de cuadrados, el resultado es",
+      "opts": [
+        "60",
+        "100",
+        "80",
+        "120",
+        "140"
+      ],
+      "correct": 3,
+      "explicacion": "1. Factorizamos $2^2$: $4 \\times (1^2 + 2^2 + 3^2 + 4^2)$.\n2. Aplicamos suma de cuadrados con n = 4: $\\frac{4(5)(9)}{6} = 30$.\n3. Multiplicamos por el factor constante 4: 4 × 30 = 120."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante intenta simplificar $M = \\sum_{k=1}^{3} k(k + 1)$ comparándola con otras expresiones. Analice:",
+      "proposiciones": [
+        {
+          "texto": "M equivale a la suma de los 3 primeros productos binarios.",
+          "correct": true
+        },
+        {
+          "texto": "M puede separarse como $\\sum_{k=1}^{3} k^2 + \\sum_{k=1}^{3} k$.",
+          "correct": true
+        },
+        {
+          "texto": "M es igual a $(\\sum_{k=1}^{3} k) \\times (\\sum_{k=1}^{3} (k + 1))$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Evaluando k = 1, 2, 3 se obtiene 1×2 + 2×3 + 3×4 = 20 (primera verdadera).\n2. Desarrollando $k(k+1) = k^2 + k$, por linealidad da 14 + 6 = 20 (segunda verdadera).\n3. El producto de sumas daría 6 × 9 = 54 ≠ 20, pues la suma de un producto no equivale al producto de sumas (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para evaluar $\\sum_{k=1}^{4} [(k+1)^2 - k^2]$, usamos la propiedad telescópica: queda $a_5 - a_1 =$ ___1___ − ___2___, dando ___3___.",
+      "opts": [
+        [
+          "16",
+          "1",
+          "15"
+        ],
+        [
+          "25",
+          "4",
+          "21"
+        ],
+        [
+          "1",
+          "25",
+          "24"
+        ],
+        [
+          "25",
+          "1",
+          "24"
+        ],
+        [
+          "25",
+          "1",
+          "26"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. En $\\sum_{k=1}^{4} [(k+1)^2 - k^2]$, identificamos $a_k = k^2$, m = 1 y n = 4.\n2. Por propiedad telescópica queda $a_5 - a_1 = 5^2 - 1^2 = 25 - 1 = 24$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre una serie o sumatoria con su consecuencia matemática:",
+      "columnaA": [
+        "1. Razón r = 1 en serie geométrica finita",
+        "2. $|r| \\ge 1$ en serie geométrica infinita",
+        "3. $b_{n+1}$ tiende a 0 en telescópica infinita"
+      ],
+      "columnaB": [
+        "a) La serie converge a $b_1$",
+        "b) La serie diverge sin suma límite",
+        "c) La suma equivale a $n \\times a_1$"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Con r = 1 la fórmula fraccionaria se indetermina y todos los términos valen $a_1$, sumando $n \\times a_1$ (1c).\n2. Con $|r| \\ge 1$ los términos no tienden a cero y la serie infinita diverge (2b).\n3. Si $b_{n+1}$ tiende a cero en $b_1 - b_{n+1}$, la serie converge a $b_1$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere n = 2 para comparar tres sumas notables:\nI. La suma de los 2 primeros cubos es 9.\nII. La suma de los 2 primeros productos binarios es 8.\nIII. La suma de los 2 primeros productos ternarios es 30.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Cubos: $[\\frac{2(3)}{2}]^2 = 3^2 = 9$ (I correcta).\n2. Binarios: $\\frac{2(3)(4)}{3} = 8$ (II correcta).\n3. Ternarios: $\\frac{2(3)(4)(5)}{4} = 30$ (III correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Determine la diferencia entre la suma de los cubos desde $3^3$ hasta $5^3$ y la suma de los naturales desde 1 hasta 10.",
+      "opts": [
+        "170",
+        "162",
+        "161",
+        "155",
+        "180"
+      ],
+      "correct": 2,
+      "explicacion": "1. Cubos de 1 a 5: $[\\frac{5(6)}{2}]^2 = 15^2 = 225$.\n2. Restamos el tramo faltante de 1 a 2: $[\\frac{2(3)}{2}]^2 = 9$. Así, $3^3 + 4^3 + 5^3 = 225 - 9 = 216$.\n3. Naturales de 1 a 10: $\\frac{10(11)}{2} = 55$.\n4. Diferencia final: 216 − 55 = 161."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Compare las series infinitas $P = \\sum_{k=1}^{\\infty} (\\frac{1}{k} - \\frac{1}{k+1})$ y $Q = 1 + \\frac{1}{2} + \\frac{1}{4} + \\dots$. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La serie P es telescópica y converge al valor 1.",
+          "correct": true
+        },
+        {
+          "texto": "La serie Q tiene razón $r = \\frac{1}{2}$ y converge a 2.",
+          "correct": true
+        },
+        {
+          "texto": "La suma combinada P + Q es mayor que 3.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En P, $b_k = \\frac{1}{k}$, $b_1 = 1$ y $b_{n+1} = \\frac{1}{n+1}$ tiende a 0, luego P = 1 (primera verdadera).\n2. En Q, $a_1 = 1$ y $r = \\frac{1}{2}$, luego $Q = \\frac{1}{1 - 1/2} = 2$ (segunda verdadera).\n3. La suma combinada es P + Q = 1 + 2 = 3, que no es mayor que 3 (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para la serie $\\sum_{k=2}^{6} (3k - 1)$, hay ___1___ términos, el primero es ___2___ y el valor total es ___3___.",
+      "opts": [
+        [
+          "5",
+          "5",
+          "50"
+        ],
+        [
+          "4",
+          "5",
+          "55"
+        ],
+        [
+          "5",
+          "17",
+          "55"
+        ],
+        [
+          "5",
+          "5",
+          "55"
+        ],
+        [
+          "6",
+          "5",
+          "60"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Número de términos: 6 − 2 + 1 = 5.\n2. Primer término (k = 2): 3(2) − 1 = 5. Último término (k = 6): 3(6) − 1 = 17.\n3. Como es aritmética: $S_5 = 5 \\times (5 + 17) \\div 2 = 5 \\times 11 = 55$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la expresión $T = \\sum_{k=3}^{6} (k - 2)^2$, analice:\nI. Con el cambio j = k − 2 equivale a $\\sum_{j=1}^{4} j^2$.\nII. Tiene exactamente 4 términos.\nIII. Su valor numérico coincide con 1 + 4 + 9 + 16 = 30.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Cambio de índice j = k − 2: los límites 3 y 6 pasan a 1 y 4, dando $\\sum_{j=1}^{4} j^2$ (I correcta).\n2. Número de términos: 4 − 1 + 1 = 4 (II correcta).\n3. Suma notable de cuadrados con n = 4: $\\frac{4(5)(9)}{6} = 30$ (III correcta)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada serie con su valor exacto tras aplicar la fórmula y condición correspondiente:",
+      "columnaA": [
+        "1. $S = 6 + 3 + \\frac{3}{2} + \\dots$",
+        "2. $S_4 = 3 + 3 + 3 + 3$ (con r = 1)",
+        "3. $S_5 = 2 + 5 + 8 + 11 + 14$"
+      ],
+      "columnaB": [
+        "a) 40",
+        "b) 12",
+        "c) 12 (cuatro términos iguales)"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Serie geométrica infinita con $a_1 = 6$, $r = \\frac{1}{2}$: $S = \\frac{6}{1 - 1/2} = 12$ (1b).\n2. Serie geométrica con r = 1 y n = 4: $4 \\times 3 = 12$ (2c).\n3. Serie aritmética con n = 5, $a_1 = 2$, $a_5 = 14$: $5 \\times (2 + 14) \\div 2 = 40$ (3a)."
+    }
+  ]
+}

@@ -1,0 +1,933 @@
+{
+  "curso": "Aritmética",
+  "tema": "Combinaciones",
+  "glosario": {
+    "Combinación sin repetición": "Agrupación sin orden y sin elementos repetidos.",
+    "Factorial": "Producto de enteros positivos desde 1 hasta n.",
+    "Combinaciones complementarias": "Pareja de combinaciones con igual valor numérico.",
+    "Conjunto potencia": "Conjunto formado por todos los subconjuntos posibles.",
+    "Cardinal": "Cantidad de elementos que contiene un conjunto.",
+    "Complemento": "Casos opuestos que excluyen la condición buscada.",
+    "Grupos disjuntos": "Conjuntos que no comparten ningún elemento común.",
+    "Combinación con repetición": "Agrupación sin orden permitiendo repetir tipos.",
+    "Variación": "Selección parcial donde el orden sí importa."
+  },
+  "theory": [
+    {
+      "titulo": "Combinación sin repetición",
+      "puntos": [
+        {
+          "texto": "La «combinación sin repetición» agrupa k elementos distintos de n.",
+          "explicacion": "Se usa cuando las posiciones elegidas cumplen la misma función y cambiar el orden produce exactamente el mismo grupo. Ningún elemento puede aparecer más de una vez en la misma selección."
+        },
+        {
+          "texto": "La fórmula básica es $C(n, k) = \\frac{n!}{k! \\times (n - k)!}$.",
+          "explicacion": "Al dividir las variaciones entre las $k!$ ordenaciones repetidas, cada grupo se cuenta una sola vez. Por ejemplo, para elegir 3 elementos de 5 distintos: $C(5, 3) = \\frac{5!}{3! \\times 2!} = \\frac{120}{6 \\times 2} = 10$ grupos posibles."
+        },
+        {
+          "texto": "La «fórmula abreviada» multiplica k factores decrecientes divididos por $k!$.",
+          "explicacion": "Evita calcular factoriales completos cuando k es pequeño frente a n, porque simplifica de antemano $(n - k)!$. Con n = 5 y k = 3 se toman 3 factores desde 5: $\\frac{5 \\times 4 \\times 3}{3 \\times 2 \\times 1} = \\frac{60}{6} = 10$."
+        },
+        {
+          "texto": "La fórmula exige valores enteros con $0 \\leq k \\leq n$.",
+          "explicacion": "Estas cotas garantizan que los factoriales del numerador y denominador correspondan a enteros no negativos. Fuera de ese intervalo no es posible formar subconjuntos de tamaño k dentro de n elementos."
+        },
+        {
+          "texto": "Si $k > n$, el resultado de la combinación es cero.",
+          "explicacion": "No existe ninguna forma de seleccionar más elementos distintos de los que realmente contiene el conjunto disponible. Por eso no se aplica la fórmula factorial en este caso."
+        }
+      ]
+    },
+    {
+      "titulo": "Casos límite",
+      "puntos": [
+        {
+          "texto": "El valor de «$C(n, 0)$» es siempre igual a 1.",
+          "explicacion": "Solo existe una manera de no elegir ningún elemento, que corresponde al grupo vacío. Al conocer este valor se evita desarrollar factoriales innecesarios."
+        },
+        {
+          "texto": "El valor de «$C(n, n)$» es siempre igual a 1.",
+          "explicacion": "Existe una única agrupación cuando se toman todos los elementos disponibles, porque el orden no genera grupos distintos. Sirve como atajo directo en expresiones extremas."
+        }
+      ]
+    },
+    {
+      "titulo": "Combinaciones complementarias",
+      "puntos": [
+        {
+          "texto": "Las «combinaciones complementarias» cumplen $C(n, k) = C(n, n - k)$.",
+          "explicacion": "Funciona porque elegir k elementos equivale exactamente a descartar los $n - k$ restantes. Se aplica cuando k es grande para reducir el cálculo: $C(10, 8) = C(10, 10 - 8) = C(10, 2) = \\frac{10 \\times 9}{2 \\times 1} = 45$."
+        }
+      ]
+    },
+    {
+      "titulo": "Igualdad combinatoria",
+      "puntos": [
+        {
+          "texto": "La «igualdad combinatoria» requiere índices inferiores iguales o complementarios.",
+          "explicacion": "Cuando dos combinaciones comparten el mismo índice superior n, solo pueden valer lo mismo si sus índices inferiores coinciden o si su suma es exactamente n. Esta condición permite hallar incógnitas en ecuaciones combinatorias sin expandir factoriales."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla de Pascal",
+      "puntos": [
+        {
+          "texto": "La «regla de Pascal» cumple $C(n, k-1) + C(n, k) = C(n+1, k)$.",
+          "explicacion": "Se aplica para unir dos términos consecutivos con el mismo índice superior en una sola combinación. Con n = 5 y k = 3: $C(5, 2) + C(5, 3) = 10 + 10 = 20$, igual a $C(6, 3) = \\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20$."
+        }
+      ]
+    },
+    {
+      "titulo": "Suma total",
+      "puntos": [
+        {
+          "texto": "La «suma total» de combinaciones de n elementos es $2^n$.",
+          "explicacion": "Cuenta todos los subconjuntos posibles desde tamaño 0 hasta tamaño n, incluyendo el grupo vacío. Con n = 3: $C(3, 0) + C(3, 1) + C(3, 2) + C(3, 3) = 1 + 3 + 3 + 1 = 8 = 2^3$."
+        },
+        {
+          "texto": "La suma total coincide con el cardinal del «conjunto potencia».",
+          "explicacion": "Cada combinación de tamaño k cuenta los subconjuntos de exactamente k elementos, así que sumarlas todas equivale a contar todos los elementos del conjunto potencia."
+        }
+      ]
+    },
+    {
+      "titulo": "Restricciones de selección",
+      "puntos": [
+        {
+          "texto": "Un «elemento obligatorio» reduce n y k en una unidad.",
+          "explicacion": "Al fijar ese elemento antes de elegir el resto, solo quedan $k - 1$ lugares por cubrir entre $n - 1$ disponibles: $C(n - 1, k - 1)$. Para elegir 3 de 6 fijando uno: $C(5, 2) = \\frac{5 \\times 4}{2 \\times 1} = 10$ selecciones."
+        },
+        {
+          "texto": "Dos elementos obligatorios reducen n y k en dos unidades.",
+          "explicacion": "La misma lógica de fijar elementos se repite para cada miembro obligatorio, dejando $C(n - 2, k - 2)$ selecciones. Para elegir 4 de 6 fijando dos: $C(4, 2) = \\frac{4 \\times 3}{2 \\times 1} = 6$."
+        },
+        {
+          "texto": "Un «elemento prohibido» se retira del conjunto inicial.",
+          "explicacion": "Al excluirlo, el tamaño del grupo k no cambia, pero se elige entre $n - 1$ elementos: $C(n - 1, k)$. Para elegir 3 de 6 excluyendo uno: $C(5, 3) = \\frac{5 \\times 4 \\times 3}{3 \\times 2 \\times 1} = 10$."
+        },
+        {
+          "texto": "La «incompatibilidad» descuenta las selecciones con ambos elementos juntos.",
+          "explicacion": "Cuando dos elementos no pueden coincidir, al total se le restan los grupos donde ambos sí aparecen: $C(n, k) - C(n - 2, k - 2)$. Para elegir 3 de 5 con dos incompatibles: $C(5, 3) - C(3, 1) = 10 - 3 = 7$."
+        },
+        {
+          "texto": "La condición «al menos uno» se calcula con el complemento.",
+          "explicacion": "Funciona porque el caso opuesto a tener al menos uno es no tener ninguno, evitando sumar varios casos. Para elegir 2 de 5 incluyendo al menos uno de 2 señalados: total $C(5, 2) = 10$ menos ninguno $C(3, 2) = 3$, dando $10 - 3 = 7$."
+        }
+      ]
+    },
+    {
+      "titulo": "Inclusión-exclusión",
+      "puntos": [
+        {
+          "texto": "La «inclusión y exclusión» cumple $|A \\cup B| = |A| + |B| - |A \\cap B|$.",
+          "explicacion": "Corrige el conteo cuando existen elementos que pertenecen a ambas condiciones y se sumaron dos veces. Si $|A| = 6$, $|B| = 5$ y $|A \\cap B| = 2$, el total distinto es $6 + 5 - 2 = 9$."
+        }
+      ]
+    },
+    {
+      "titulo": "Selección por categorías",
+      "puntos": [
+        {
+          "texto": "La «selección por categorías» multiplica las combinaciones de cada grupo.",
+          "explicacion": "Se aplica cuando se eligen cantidades simultáneas provenientes de grupos disjuntos. Si se eligen 2 elementos de un grupo de 4 y 1 de un grupo de 3: $C(4, 2) \\times C(3, 1) = 6 \\times 3 = 18$ selecciones."
+        }
+      ]
+    },
+    {
+      "titulo": "Combinación con repetición",
+      "puntos": [
+        {
+          "texto": "La «combinación con repetición» elige k elementos de n tipos.",
+          "explicacion": "El orden sigue sin importar, pero un mismo tipo puede seleccionarse varias veces porque supone disponibilidad sin límite máximo. Por eso k puede ser mayor que n."
+        },
+        {
+          "texto": "Su fórmula es $CR(n, k) = C(n + k - 1, k)$.",
+          "explicacion": "Con factoriales equivale a $\\frac{(n + k - 1)!}{k! \\times (n - 1)!}$. Para elegir 4 elementos entre 3 tipos repetibles: $CR(3, 4) = C(3 + 4 - 1, 4) = C(6, 4) = \\frac{6!}{4! \\times 2!} = \\frac{720}{24 \\times 2} = 15$."
+        },
+        {
+          "texto": "El modelo separa «k estrellas» mediante $n - 1$ barras.",
+          "explicacion": "Las estrellas representan las elecciones y las barras dividen los n tipos disponibles. Elegir dónde ubicar las k estrellas entre las $n + k - 1$ posiciones explica por qué se convierte en una combinación sin repetición."
+        },
+        {
+          "texto": "Los «límites por tipo» obligan a separar casos válidos.",
+          "explicacion": "La fórmula general solo rige cuando no hay restricciones de cantidad. Si un tipo tiene tope máximo, se deben analizar los casos permitidos o ajustar las cantidades disponibles."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de conteo",
+      "puntos": [
+        {
+          "texto": "La «combinación sin repetición» no considera orden ni repetición.",
+          "explicacion": "Se calcula con $C(n, k)$ porque cada subconjunto distinto se cuenta una sola vez. Con n = 4 y k = 2 produce $C(4, 2) = 6$ grupos."
+        },
+        {
+          "texto": "La «combinación con repetición» descarta orden pero permite repetir.",
+          "explicacion": "Se calcula con $C(n + k - 1, k)$ ampliando el conteo a selecciones con tipos repetidos. Con n = 4 y k = 2 produce $C(5, 2) = 10$ selecciones."
+        },
+        {
+          "texto": "La «variación sin repetición» considera orden y evita repetición.",
+          "explicacion": "A diferencia de la combinación, cambiar el orden genera otro resultado y usa $\\frac{n!}{(n - k)!}$. Con n = 4 y k = 2 da $\\frac{4!}{2!} = 12$ arreglos."
+        },
+        {
+          "texto": "La «variación con repetición» considera orden y permite repetir.",
+          "explicacion": "Usa la fórmula $n^k$ porque cada posición puede tomar cualquiera de los n elementos. Con n = 4 y k = 2 genera $4^2 = 16$ arreglos posibles."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una junta vecinal selecciona a 3 representantes con idénticas funciones entre 6 candidatos distintos. Respecto a esta selección, la condición que la define como combinación sin repetición es que",
+      "opts": [
+        "el orden altera el grupo formado",
+        "ningún candidato repite y el orden importa",
+        "no importa orden ni hay repetición",
+        "todos los candidatos integran el grupo",
+        "un candidato puede ocupar dos cargos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: 6 candidatos distintos y 3 puestos de igual función. 2. Relación: combinación sin repetición. 3. Análisis: si dos personas ocupan puestos iguales, intercambiarlas produce el mismo grupo, y una persona no puede repetirse. 4. Validez: cumple ambas condiciones de la combinación sin repetición. 5. Distractores: las otras opciones describen ordenaciones, repetición o selección total de elementos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller dispone de 7 herramientas distintas y debe entregar un paquete de 3 herramientas a un operario, donde no interesa el orden de entrega ni se repiten herramientas. Aplicando la fórmula factorial, la cantidad de paquetes distintos es",
+      "opts": [
+        "21",
+        "210",
+        "42",
+        "35",
+        "720"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: n = 7 y k = 3. 2. Relación: $C(n, k) = \\frac{n!}{k! \\times (n - k)!}$. 3. Operaciones: $C(7, 3) = \\frac{7!}{3! \\times 4!} = \\frac{5040}{6 \\times 24} = 35$. 4. Validez: 35 paquetes distintos. 5. Distractores: 21 surge de $7 \\times 3$; 42 de $\\frac{7!}{5!}$; 210 de olvidar dividir entre $3!$; 720 es $6!$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para formar un equipo de 3 voluntarios a partir de 8 personas, se emplea la fórmula abreviada sin desarrollar factoriales completos. La expresión que calcula correctamente el total de equipos es",
+      "opts": [
+        "$8 \\times 7 \\times 6$",
+        "$\\frac{8 \\times 7 \\times 6}{3}$",
+        "$\\frac{8 \\times 7}{2 \\times 1}$",
+        "$\\frac{8 \\times 7 \\times 6 \\times 5}{3 \\times 2 \\times 1}$",
+        "$\\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1}$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: n = 8 y k = 3. 2. Relación: fórmula abreviada con k factores decrecientes desde n divididos por $k!$. 3. Operaciones: 3 factores desde 8 entre $3!$: $\\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 56$. 4. Validez: simplifica $(8 - 3)! = 5!$. 5. Distractores: dividir entre 3 omite $2!$; usar 2 o 4 factores cambia k; omitir el denominador cuenta ordenaciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza expresiones de la forma $C(n, k)$ usando la fórmula factorial con enteros.\nI. $C(5, 0)$ cumple la condición de validez.\nII. $C(4, 4)$ queda fuera del dominio factorial.\nIII. $C(6, -1)$ no admite factoriales enteros válidos.\nIV. $C(3, 5)$ cumple $0 \\leq k \\leq n$.\nSon correctas:",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "II y IV",
+        "I, II y III",
+        "I, III y IV"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: condición $0 \\leq k \\leq n$ con enteros. 2. Relación: dominio de la fórmula factorial. 3. Operaciones: I cumple $0 \\leq 0 \\leq 5$; II es falsa porque $0 \\leq 4 \\leq 4$; III es verdadera porque $-1 < 0$; IV es falsa porque $5 > 3$. 4. Validez: solo I y III son correctas. 5. Distractores: incluyen II o IV violando las cotas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja contiene 4 plumones de distinto color y se pide formar una selección de 6 plumones distintos sin repetir ninguno. La cantidad de selecciones posibles es",
+      "opts": [
+        "1",
+        "0",
+        "4",
+        "15",
+        "24"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: n = 4 y k = 6. 2. Relación: cuando $k > n$, el resultado de la combinación es cero. 3. Operaciones: no se aplica la fórmula factorial porque $6 > 4$. 4. Validez: es imposible elegir 6 elementos distintos de solo 4. 5. Distractores: 1 confunde con caso límite; 15 intercambia n y k como $C(6, 4)$; 4 y 24 son valores arbitrarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un grupo de 5 libros distintos se desea elegir exactamente 0 libros para llevar de viaje. Considerando el caso límite correspondiente, el número de maneras de realizar esta elección es",
+      "opts": [
+        "0",
+        "5",
+        "1",
+        "10",
+        "120"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: n = 5 y k = 0. 2. Relación: caso límite $C(n, 0) = 1$. 3. Operaciones: $C(5, 0) = 1$ sin necesidad de factoriales. 4. Validez: existe una única forma, que es el grupo vacío. 5. Distractores: 0 confunde cantidad de elementos con cantidad de grupos; 5 toma n; 10 y 120 usan conteos distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un entrenador cuenta con 6 jugadores disponibles y debe convocar exactamente a los 6 para conformar una sola delegación donde no importa el orden. El total de delegaciones distintas que puede formar es",
+      "opts": [
+        "0",
+        "36",
+        "6",
+        "1",
+        "720"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: n = 6 y k = 6. 2. Relación: caso límite $C(n, n) = 1$. 3. Operaciones: $C(6, 6) = 1$. 4. Validez: al elegir todos los elementos sin importar el orden existe una única agrupación. 5. Distractores: 720 ($6!$) cuenta ordenaciones; 6 y 36 no corresponden a subconjuntos totales; 0 niega la existencia de la delegación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para seleccionar 10 muestras de un lote de 12 frascos distintos, un analista simplifica el cálculo aplicando combinaciones complementarias. La igualdad y el valor final que obtiene son",
+      "opts": [
+        "$C(12, 10) = 120$",
+        "$C(12, 2) = 132$",
+        "$C(10, 2) = 45$",
+        "$C(12, 1) = 12$",
+        "$C(12, 2) = 66$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: n = 12 y k = 10. 2. Relación: $C(n, k) = C(n, n - k)$. 3. Operaciones: $C(12, 10) = C(12, 12 - 10) = C(12, 2) = \\frac{12 \\times 11}{2 \\times 1} = 66$. 4. Validez: elegir 10 equivale a descartar 2. 5. Distractores: 132 olvida dividir entre 2; 45 cambia n a 10; 12 resta mal; 120 multiplica $12 \\times 10$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una ecuación combinatoria se cumple $C(11, x) = C(11, 2x - 1)$ con enteros válidos. La suma de todos los valores posibles de x que satisfacen la igualdad es",
+      "opts": [
+        "5",
+        "4",
+        "1",
+        "6",
+        "12"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $C(11, x) = C(11, 2x - 1)$. 2. Relación: igualdad combinatoria con igual índice superior n = 11. 3. Operaciones: caso igual, $x = 2x - 1$ da $x = 1$; caso complementario, $x + (2x - 1) = 11$ da $3x = 12$ y $x = 4$. Suma: $1 + 4 = 5$. 4. Validez: ambos satisfacen $0 \\leq k \\leq 11$. 5. Distractores: 1 o 4 omiten uno de los dos casos; 6 y 12 surgen de errores de despeje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita sumar $C(7, 2) + C(7, 3)$ sin calcular cada término por separado. Aplicando la regla de Pascal, la expresión equivalente y su resultado son",
+      "opts": [
+        "$C(8, 2) = 28$",
+        "$C(8, 3) = 56$",
+        "$C(14, 5) = 2002$",
+        "$C(7, 5) = 21$",
+        "$C(8, 4) = 70$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $C(7, 2) + C(7, 3)$. 2. Relación: regla de Pascal $C(n, k - 1) + C(n, k) = C(n + 1, k)$. 3. Operaciones: n = 7 y k = 3 producen $C(8, 3) = \\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 56$. 4. Validez: suma términos consecutivos de igual índice superior. 5. Distractores: $C(8, 2)$ usa $k - 1$; $C(8, 4)$ suma 1 a k; $C(7, 5)$ y $C(14, 5)$ suman índices incorrectamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pizzería ofrece 4 ingredientes distintos y registra todas las combinaciones posibles desde elegir 0 ingredientes hasta elegir los 4. El número total de combinaciones registradas es",
+      "opts": [
+        "8",
+        "10",
+        "16",
+        "15",
+        "24"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: n = 4 ingredientes, incluyendo el grupo vacío. 2. Relación: suma total de combinaciones es $2^n$. 3. Operaciones: $C(4,0) + C(4,1) + C(4,2) + C(4,3) + C(4,4) = 1 + 4 + 6 + 4 + 1 = 16 = 2^4$. 4. Validez: incluye desde tamaño 0 hasta 4. 5. Distractores: 15 excluye el vacío; 8 calcula $2 \\times 4$; 10 suma mal; 24 es $4!$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto A tiene 5 elementos distintos y se analiza su conjunto potencia.\nI. Su cardinal es igual a $2^5 = 32$.\nII. La suma $C(5, 0) + C(5, 1) + \\dots + C(5, 5)$ iguala al cardinal de su conjunto potencia.\nIII. Los subconjuntos no vacíos suman 31.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: n = 5 elementos. 2. Relación: la suma total de combinaciones coincide con el cardinal del conjunto potencia ($2^n$). 3. Operaciones: $2^5 = 32$; descontando el vacío $C(5, 0) = 1$ quedan $32 - 1 = 31$. 4. Validez: las tres afirmaciones se cumplen. 5. Distractores: omiten al menos una afirmación verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De 8 docentes distintos se elige una comisión de 4 integrantes con la condición de que el coordinador siempre forme parte. El número de comisiones distintas que pueden formarse es",
+      "opts": [
+        "210",
+        "56",
+        "70",
+        "84",
+        "35"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: n = 8, k = 4, 1 elemento obligatorio. 2. Relación: $C(n - 1, k - 1)$. 3. Operaciones: al fijar al coordinador quedan 3 puestos entre 7 docentes: $C(7, 3) = \\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$. 4. Validez: reduce n y k en una unidad. 5. Distractores: 70 no resta el obligatorio; 56 no ajusta k ($C(8, 3)$); 210 no divide por $3!$; 84 es $C(9, 3)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre 9 atletas se selecciona una posta de 4 corredores, pero dos atletas específicos deben estar incluidos obligatoriamente. La cantidad de selecciones posibles es",
+      "opts": [
+        "21",
+        "15",
+        "35",
+        "56",
+        "126"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: n = 9, k = 4, 2 obligatorios. 2. Relación: $C(n - 2, k - 2)$. 3. Operaciones: quedan 2 lugares entre 7 atletas: $C(7, 2) = \\frac{7 \\times 6}{2 \\times 1} = 21$. 4. Validez: ambos índices bajan en 2. 5. Distractores: 35 solo descuenta 1 en ambos ($C(7, 3)$); 56 descuenta 1 solo en n ($C(8, 3)$); 126 es $C(9, 4)$; 15 es $C(6, 2)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un restaurante dispone de 8 platos distintos y debe armar un menú de 3 platos excluyendo un plato que no está disponible. El total de menús distintos posibles es",
+      "opts": [
+        "21",
+        "35",
+        "42",
+        "56",
+        "70"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: n = 8, k = 3, 1 prohibido. 2. Relación: $C(n - 1, k)$. 3. Operaciones: se retira el prohibido y quedan 7 platos para elegir 3: $C(7, 3) = \\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$. 4. Validez: k no varía. 5. Distractores: 21 resta 1 también a k ($C(7, 2)$); 56 incluye al prohibido ($C(8, 3)$); 42 y 70 provienen de índices equivocados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De 7 personas se quiere elegir un comité de 3 integrantes, pero dos personas específicas no aceptan estar juntas en el mismo comité. La cantidad de comités válidos es",
+      "opts": [
+        "25",
+        "32",
+        "30",
+        "33",
+        "35"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: n = 7, k = 3, 2 incompatibles. 2. Relación: $C(n, k) - C(n - 2, k - 2)$. 3. Operaciones: total $C(7, 3) = 35$; grupos con ambas juntas $C(5, 1) = 5$; válidos $35 - 5 = 30$. 4. Validez: descuenta solo los casos donde coinciden las dos personas. 5. Distractores: 35 omite la restricción; 25 resta 10 ($C(5, 2)$); 32 y 33 descuentan cantidades incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De una lista de 6 proyectos, entre los cuales 2 son prioritarios, se eligen 3 proyectos con la condición de incluir al menos uno prioritario. El número de elecciones posibles es",
+      "opts": [
+        "4",
+        "12",
+        "18",
+        "16",
+        "20"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: n = 6 (2 prioritarios y 4 no prioritarios), k = 3. 2. Relación: complemento, total menos ninguno prioritario. 3. Operaciones: total $C(6, 3) = 20$; sin prioritarios $C(4, 3) = 4$; resultado $20 - 4 = 16$. 4. Validez: cubre tener 1 o 2 prioritarios. 5. Distractores: 4 cuenta solo el caso opuesto; 20 ignora la condición; 12 y 18 provienen de restas incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al contar selecciones posibles bajo dos condiciones A y B, se obtienen 12 selecciones que cumplen A, 9 que cumplen B y 4 que cumplen ambas a la vez. La cantidad total de selecciones distintas que cumplen al menos una condición es",
+      "opts": [
+        "13",
+        "108",
+        "21",
+        "25",
+        "17"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $|A| = 12$, $|B| = 9$, $|A \\cap B| = 4$. 2. Relación: $|A \\cup B| = |A| + |B| - |A \\cap B|$. 3. Operaciones: $12 + 9 - 4 = 17$. 4. Validez: resta la intersección contada dos veces. 5. Distractores: 21 omite restar la intersección; 25 la suma; 13 la resta dos veces; 108 multiplica $|A| \\times |B|$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una delegación escolar requiere 2 estudiantes de un grupo de 5 varones y 1 estudiante de un grupo de 4 mujeres. La cantidad de delegaciones distintas que pueden formarse es",
+      "opts": [
+        "40",
+        "20",
+        "36",
+        "14",
+        "80"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: grupos disjuntos de 5 y 4; se eligen 2 y 1 respectivamente. 2. Relación: selección por categorías, se multiplican las combinaciones. 3. Operaciones: $C(5, 2) \\times C(4, 1) = 10 \\times 4 = 40$. 4. Validez: las elecciones son simultáneas en grupos disjuntos. 5. Distractores: 14 suma ($10 + 4$) en vez de multiplicar; 80 duplica usando variaciones ($20 \\times 4$); 20 y 36 surgen de conteos erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una heladería con 3 sabores disponibles se eligen 5 bolas, permitiendo repetir sabores y sin importar el orden en el vaso.\nI. El problema corresponde a una combinación con repetición.\nII. El valor de k puede ser mayor que n.\nIII. Se supone disponibilidad sin límite máximo por sabor.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: n = 3 sabores, k = 5 bolas, sin orden y con repetición. 2. Relación: características de combinación con repetición. 3. Análisis: I es cierta por permitir repetir sin orden; II es cierta porque $5 > 3$; III es cierta porque el modelo no impone tope por tipo. 4. Validez: las tres son correctas. 5. Distractores: descartan alguna propiedad esencial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cliente compra 3 cuadernos eligiendo entre 4 modelos distintos con stock ilimitado, sin importar el orden de compra. La cantidad de combinaciones posibles de su pedido es",
+      "opts": [
+        "4",
+        "12",
+        "20",
+        "35",
+        "64"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: n = 4 tipos y k = 3 elecciones. 2. Relación: $CR(n, k) = C(n + k - 1, k)$. 3. Operaciones: $CR(4, 3) = C(4 + 3 - 1, 3) = C(6, 3) = \\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20$. 4. Validez: permite repetir modelos sin considerar orden. 5. Distractores: 4 usa $C(4, 3)$ sin repetición; 35 usa $C(7, 3)$ olvidando restar 1; 64 calcula $4^3$; 12 multiplica $4 \\times 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para modelar la elección de 5 golosinas entre 4 tipos repetibles mediante estrellas y barras, se ordenan k estrellas separadas por $n - 1$ barras. La cantidad de barras y el total de posiciones son",
+      "opts": [
+        "4 barras y 8 posiciones",
+        "4 barras y 9 posiciones",
+        "3 barras y 7 posiciones",
+        "3 barras y 8 posiciones",
+        "5 barras y 9 posiciones"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: n = 4 tipos y k = 5 elecciones. 2. Relación: k estrellas y $n - 1$ barras suman $n + k - 1$ posiciones. 3. Operaciones: $n - 1 = 4 - 1 = 3$ barras; total $5 + 3 = 8$ posiciones. 4. Validez: da $C(8, 5) = 56$. 5. Distractores: confunden n con $n - 1$ o intercambian k y n."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se eligen 4 frutas entre 3 tipos (A, B y C) permitiendo repetición, pero solo quedan 2 unidades del tipo A. La estrategia correcta para contar las selecciones válidas es",
+      "opts": [
+        "aplicar directamente $CR(3, 4)$ sin ajustes",
+        "multiplicar $CR(3, 4)$ por el límite",
+        "usar variación con repetición $3^4$",
+        "cambiar a combinación sin repetición",
+        "separar casos o descontar excesos de A"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: n = 3 tipos, k = 4 elecciones, tope de 2 para tipo A. 2. Relación: los límites por tipo obligan a separar casos válidos o ajustar cantidades. 3. Operaciones: total sin límite $CR(3, 4) = C(6, 4) = 15$; se descuentan los 3 casos con 3 o 4 unidades de A, dando 12. 4. Validez: la fórmula básica exige ausencia de límites. 5. Distractores: aplican fórmulas directas que ignoran el tope."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante escoge 2 temas distintos entre 5 disponibles para exponer en grupo sin asignación de turno. La cantidad de selecciones distintas que obtiene es",
+      "opts": [
+        "10",
+        "15",
+        "20",
+        "25",
+        "32"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: n = 5, k = 2, sin orden y sin repetición. 2. Relación: combinación sin repetición $C(5, 2)$. 3. Operaciones: $C(5, 2) = \\frac{5 \\times 4}{2 \\times 1} = 10$. 4. Validez: no importa el orden ni se repite. 5. Distractores: 15 usa $CR(5, 2)$; 20 usa variación sin repetición; 25 usa variación con repetición; 32 es $2^5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cliente selecciona 2 bolas de helado eligiendo entre 3 sabores distintos, pudiendo repetir el mismo sabor en un mismo vaso sin importar el orden. El total de elecciones distintas es",
+      "opts": [
+        "3",
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: n = 3, k = 2, sin orden y con repetición. 2. Relación: combinación con repetición $CR(3, 2) = C(3 + 2 - 1, 2)$. 3. Operaciones: $C(4, 2) = \\frac{4 \\times 3}{2 \\times 1} = 6$. 4. Validez: descarta orden y permite repetir. 5. Distractores: 3 omite repetición; 9 incluye orden ($3^2$); 8 y 12 no corresponden a ninguna fórmula válida del caso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un concurso con 5 participantes se asignan únicamente el primer y el segundo puesto, sin que una misma persona ocupe ambos. El número de resultados distintos es",
+      "opts": [
+        "10",
+        "15",
+        "20",
+        "25",
+        "120"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: n = 5, k = 2, con orden y sin repetición. 2. Relación: variación sin repetición $\\frac{n!}{(n - k)!}$. 3. Operaciones: $\\frac{5!}{(5 - 2)!} = \\frac{120}{6} = 20$. 4. Validez: cambiar el orden de los ganadores genera otro resultado. 5. Distractores: 10 descarta orden; 15 usa repetición sin orden; 25 permite repetir; 120 ordena a los 5 participantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los dígitos 1, 2 y 3 se forman claves de 2 posiciones donde se permite repetir dígitos y sí importa su orden.\nI. Corresponde a una variación con repetición.\nII. Se calcula mediante $3^2 = 9$.\nIII. Si no importara el orden, habría 9 claves.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: n = 3, k = 2, con orden y con repetición. 2. Relación: variación con repetición $n^k$. 3. Operaciones: $3^2 = 9$; si no importara el orden sería $CR(3, 2) = C(4, 2) = 6$, no 9. 4. Validez: solo I y II son correctas. 5. Distractores: incluyen III confundiendo combinación con repetición y variación con repetición."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba se pide calcular la suma $S = C(10, 8) + C(10, 7)$ simplificando primero cada término mediante combinaciones complementarias antes de aplicar la fórmula abreviada. El valor exacto de S es",
+      "opts": [
+        "120",
+        "165",
+        "155",
+        "175",
+        "210"
+      ],
+      "correct": 1,
+      "explicacion": "1. Aplicamos combinaciones complementarias para reducir índices grandes: $C(10, 8) = C(10, 2)$ y $C(10, 7) = C(10, 3)$. 2. Calculamos con la fórmula abreviada: $C(10, 2) = \\frac{10 \\times 9}{2 \\times 1} = 45$ y $C(10, 3) = \\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = 120$. 3. Sumamos ambos resultados: $S = 45 + 120 = 165$. 4. Verificamos que los distractores provienen de errores aritméticos o de tomar un solo término."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante evalúa distintas propiedades numéricas tomando como base un conjunto de $n = 6$ elementos distintos.",
+      "proposiciones": [
+        {
+          "texto": "Por combinaciones complementarias, $C(6, 2) = C(6, 4) = 15$.",
+          "correct": true
+        },
+        {
+          "texto": "Por la regla de Pascal, $C(6, 2) + C(6, 3) = C(7, 3) = 35$.",
+          "correct": true
+        },
+        {
+          "texto": "La suma total desde $C(6, 1)$ hasta $C(6, 6)$ es 64.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Para la primera proposición: $C(6, 2) = \\frac{6 \\times 5}{2} = 15$ y $C(6, 4) = C(6, 6 - 4) = C(6, 2) = 15$, verdadera. 2. Para la segunda: por regla de Pascal con n = 6 y k = 3, $C(6, 2) + C(6, 3) = C(7, 3) = \\frac{7 \\times 6 \\times 5}{6} = 35$, verdadera. 3. Para la tercera: $2^6 = 64$ incluye $C(6, 0) = 1$; sin el vacío la suma es $64 - 1 = 63$, falsa."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $C(8, x) = C(8, x + 2)$, por igualdad combinatoria complementaria se cumple que $x =$ ___1___ y entonces $C(8, x) + C(8, 4)$ equivale por regla de Pascal a $C(9, 4) =$ ___2___.",
+      "opts": [
+        [
+          "5",
+          "70"
+        ],
+        [
+          "4",
+          "126"
+        ],
+        [
+          "3",
+          "56"
+        ],
+        [
+          "3",
+          "126"
+        ],
+        [
+          "2",
+          "126"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Como $x \\neq x + 2$, aplicamos la condición complementaria: $x + (x + 2) = 8$, por lo que $2x = 6$ y $x = 3$. 2. Sustituimos en la suma: $C(8, 3) + C(8, 4)$. 3. Por regla de Pascal equivale a $C(9, 4) = \\frac{9 \\times 8 \\times 7 \\times 6}{4 \\times 3 \\times 2 \\times 1} = 126$. 4. El combo correcto es 3 y 126."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de conteo con su resultado numérico correcto:",
+      "columnaA": [
+        "1. Elegir 4 de 6 usando complementarias",
+        "2. Elegir 2 de 4 tipos repetibles sin orden",
+        "3. Asignar 2 cargos distintos entre 4 personas"
+      ],
+      "columnaB": [
+        "a) 12",
+        "b) 15",
+        "c) 10"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Caso 1: $C(6, 4) = C(6, 2) = \\frac{6 \\times 5}{2} = 15$ (b). 2. Caso 2: $CR(4, 2) = C(4 + 2 - 1, 2) = C(5, 2) = \\frac{5 \\times 4}{2} = 10$ (c). 3. Caso 3: variación sin repetición $\\frac{4!}{(4 - 2)!} = 4 \\times 3 = 12$ (a). Correspondencia: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $n = 5$ y $k = 2$, se comparan los cuatro tipos de conteo.\nI. La combinación sin repetición resulta 10.\nII. La combinación con repetición resulta 15.\nIII. La variación sin repetición resulta 20.\nIV. La variación con repetición resulta 25.\nSon correctas:",
+      "opts": [
+        "II, III y IV",
+        "I, II y III",
+        "I, II, III y IV",
+        "Solo I y IV",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Combinación sin repetición: $C(5, 2) = \\frac{5 \\times 4}{2} = 10$ (I correcta). 2. Combinación con repetición: $CR(5, 2) = C(6, 2) = \\frac{6 \\times 5}{2} = 15$ (II correcta). 3. Variación sin repetición: $\\frac{5!}{3!} = 20$ (III correcta). 4. Variación con repetición: $5^2 = 25$ (IV correcta). Todas son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una delegación escolar de 4 estudiantes debe incluir 2 varones elegidos de un grupo de 5 y 2 mujeres elegidas de un grupo de 4. Si el capitán de los varones debe estar incluido obligatoriamente, el número total de delegaciones distintas que se pueden formar es",
+      "opts": [
+        "12",
+        "60",
+        "18",
+        "36",
+        "24"
+      ],
+      "correct": 4,
+      "explicacion": "1. En varones fijamos al capitán obligatorio: quedan 1 lugar entre 4 varones, es decir $C(4, 1) = 4$. 2. En mujeres elegimos 2 de 4 sin restricciones: $C(4, 2) = \\frac{4 \\times 3}{2} = 6$. 3. Por selección por categorías multiplicamos ambos resultados: $4 \\times 6 = 24$. 4. El error de no fijar al capitán da $C(5, 2) \\times C(4, 2) = 60$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "De un grupo de 7 personas se desea elegir un equipo de 3 integrantes, sabiendo que Ana y Beto forman parte del grupo.",
+      "proposiciones": [
+        {
+          "texto": "Si Ana es obligatoria y Beto está prohibido, quedan 10 equipos.",
+          "correct": true
+        },
+        {
+          "texto": "Si ambos son incompatibles, el total de equipos válidos es 35.",
+          "correct": false
+        },
+        {
+          "texto": "Si ambos son obligatorios, solo quedan 5 equipos posibles.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Ana obligatoria y Beto prohibido: fijamos a Ana (k baja a 2) y retiramos a ambos de los disponibles (n baja a 5), dando $C(5, 2) = 10$ (verdadera). 2. Incompatibles: $C(7, 3) - C(5, 1) = 35 - 5 = 30$, no 35 (falsa). 3. Ambos obligatorios: $C(7 - 2, 3 - 2) = C(5, 1) = 5$ (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "De 6 frutas distintas (2 cítricas y 4 no cítricas) se eligen 3. Para incluir al menos una cítrica se calcula $C(6, 3) - C(4, 3) =$ ___1___, y si las 2 cítricas fueran obligatorias quedarían $C(4, 1) =$ ___2___ selecciones.",
+      "opts": [
+        [
+          "20",
+          "4"
+        ],
+        [
+          "16",
+          "4"
+        ],
+        [
+          "16",
+          "6"
+        ],
+        [
+          "4",
+          "16"
+        ],
+        [
+          "14",
+          "4"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Total de grupos de 3 entre 6: $C(6, 3) = \\frac{6 \\times 5 \\times 4}{6} = 20$. 2. Sin ninguna cítrica: $C(4, 3) = 4$. 3. Por complemento: $20 - 4 = 16$. 4. Con las 2 cítricas obligatorias quedan $6 - 2 = 4$ frutas para cubrir $3 - 2 = 1$ lugar: $C(4, 1) = 4$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "De 7 voluntarios se eligen 3 para una campaña. Relaciona cada restricción con la cantidad de grupos posibles:",
+      "columnaA": [
+        "1. Un voluntario específico es obligatorio",
+        "2. Un voluntario específico está prohibido",
+        "3. Dos voluntarios específicos son incompatibles"
+      ],
+      "columnaB": [
+        "a) 30",
+        "b) 20",
+        "c) 15"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 3,
+      "explicacion": "1. Obligatorio: $C(7 - 1, 3 - 1) = C(6, 2) = 15$ (c). 2. Prohibido: $C(7 - 1, 3) = C(6, 3) = 20$ (b). 3. Incompatibles: $C(7, 3) - C(5, 1) = 35 - 5 = 30$ (a). Orden correcto: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una oficina tiene 4 varones y 5 mujeres, y debe formar una comisión de 3 personas en la que participe al menos un varón. Aplicando el principio del complemento, la cantidad total de comisiones posibles es",
+      "opts": [
+        "74",
+        "70",
+        "64",
+        "80",
+        "84"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: total $n = 4 + 5 = 9$ personas, se eligen $k = 3$. 2. Total sin restricción: $C(9, 3) = \\frac{9 \\times 8 \\times 7}{3 \\times 2 \\times 1} = 84$. 3. Caso opuesto (ningún varón, solo mujeres): $C(5, 3) = \\frac{5 \\times 4}{2} = 10$. 4. Restamos: $84 - 10 = 74$ comisiones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre un análisis de combinaciones con $n = 8$, se revisan los siguientes enunciados de procedimiento:\nI. $C(8, 5)$ se simplifica correctamente como $C(8, 3) = 56$.\nII. $C(8, 3) + C(8, 4)$ equivale a $C(9, 4) = 126$.\nIII. $C(8, 0) + C(8, 8) = 2$.\nIV. $C(8, 9) = 1$ por ser caso límite.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "II y IV",
+        "I, II y III",
+        "I, III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. I es correcta porque $C(8, 5) = C(8, 8 - 5) = C(8, 3) = 56$. 2. II es correcta por regla de Pascal: $C(8, 3) + C(8, 4) = C(9, 4) = 126$. 3. III es correcta porque $C(8, 0) = 1$ y $C(8, 8) = 1$, sumando 2. 4. IV es falsa porque $k = 9 > 8 = n$, así que $C(8, 9) = 0$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se desea elegir 5 empanadas entre 3 sabores distintos, con disponibilidad suficiente de cada sabor y sin importar el orden de compra.",
+      "proposiciones": [
+        {
+          "texto": "El modelo usa 5 estrellas y 2 barras en 7 posiciones.",
+          "correct": true
+        },
+        {
+          "texto": "El total de selecciones distintas es 21.",
+          "correct": true
+        },
+        {
+          "texto": "Si un sabor tiene tope de 2 unidades, basta con aplicar $CR(3, 5)$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Con n = 3 tipos y k = 5 elecciones: $n - 1 = 2$ barras y $5 + 2 = 7$ posiciones (verdadera). 2. $CR(3, 5) = C(7, 5) = C(7, 2) = \\frac{7 \\times 6}{2} = 21$ (verdadera). 3. Con un tope máximo por tipo la fórmula básica deja de aplicar y se deben separar casos (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Con 4 sabores y 3 porciones elegidas: sin orden ni repetición hay ___1___ opciones; sin orden pero con repetición hay ___2___ opciones; y con orden y repetición hay ___3___ opciones.",
+      "opts": [
+        [
+          "12",
+          "20",
+          "81"
+        ],
+        [
+          "20",
+          "4",
+          "64"
+        ],
+        [
+          "4",
+          "24",
+          "64"
+        ],
+        [
+          "4",
+          "20",
+          "24"
+        ],
+        [
+          "4",
+          "20",
+          "64"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Sin orden ni repetición: $C(4, 3) = 4$. 2. Sin orden y con repetición: $CR(4, 3) = C(4 + 3 - 1, 3) = C(6, 3) = 20$. 3. Con orden y repetición: $4^3 = 64$. El combo correcto es 4, 20 y 64."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Dado $n = 5$ y $k = 3$, relaciona cada procedimiento de conteo con el valor obtenido:",
+      "columnaA": [
+        "1. $C(5, 3)$ sin orden ni repetición",
+        "2. $CR(5, 3)$ sin orden y con repetición",
+        "3. Variación sin repetición de 5 en 3"
+      ],
+      "columnaB": [
+        "a) 60",
+        "b) 10",
+        "c) 35"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1. $C(5, 3) = C(5, 2) = 10$ (b). 2. $CR(5, 3) = C(5 + 3 - 1, 3) = C(7, 3) = 35$ (c). 3. Variación sin repetición: $\\frac{5!}{2!} = 5 \\times 4 \\times 3 = 60$ (a). Orden: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un grupo de 6 productos distintos se eligen 3 para una vitrina. Sea A la cantidad de selecciones que incluyen el producto X y B la cantidad que incluyen el producto Y. Aplicando inclusión y exclusión, el total de selecciones que incluyen al menos uno de esos dos productos es",
+      "opts": [
+        "18",
+        "14",
+        "12",
+        "16",
+        "20"
+      ],
+      "correct": 3,
+      "explicacion": "1. Calculamos $|A|$ fijando X como obligatorio: $C(5, 2) = 10$. 2. Calculamos $|B|$ fijando Y como obligatorio: $C(5, 2) = 10$. 3. Calculamos $|A \\cap B|$ fijando ambos: $C(4, 1) = 4$. 4. Por inclusión y exclusión: $|A \\cup B| = 10 + 10 - 4 = 16$. Comprobación por complemento: $C(6, 3) - C(4, 3) = 20 - 4 = 16$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con 5 elementos distintos se forma el total de subconjuntos posibles ($2^5$), luego se restan los casos límite $C(5, 0)$ y $C(5, 5)$, y finalmente al resultado se le suma $C(5, 2)$. El valor final obtenido es",
+      "opts": [
+        "40",
+        "30",
+        "38",
+        "32",
+        "42"
+      ],
+      "correct": 0,
+      "explicacion": "1. Suma total: $2^5 = 32$. 2. Casos límite: $C(5, 0) = 1$ y $C(5, 5) = 1$. 3. Restamos ambos: $32 - 1 - 1 = 30$. 4. Calculamos $C(5, 2) = \\frac{5 \\times 4}{2} = 10$. 5. Sumamos: $30 + 10 = 40$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "De un equipo de 4 varones y 3 mujeres se desea seleccionar una comisión de 4 personas.",
+      "proposiciones": [
+        {
+          "texto": "Hay exactamente 34 comisiones con al menos una mujer.",
+          "correct": true
+        },
+        {
+          "texto": "Hay exactamente 18 comisiones con 2 varones y 2 mujeres.",
+          "correct": true
+        },
+        {
+          "texto": "Si dos integrantes son incompatibles, quedan 20 comisiones válidas.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Total: $C(7, 4) = C(7, 3) = 35$. Sin mujeres: $C(4, 4) = 1$. Al menos una mujer: $35 - 1 = 34$ (verdadera). 2. Por categorías: $C(4, 2) \\times C(3, 2) = 6 \\times 3 = 18$ (verdadera). 3. Dos incompatibles: $C(7, 4) - C(5, 2) = 35 - 10 = 25$, no 20 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En la ecuación $C(10, x) = C(10, 3x - 2)$, la solución complementaria es $x =$ ___1___, cuyo valor evaluado en $C(10, x)$ es ___2___, mientras que $CR(3, x)$ resulta ___3___.",
+      "opts": [
+        [
+          "4",
+          "120",
+          "15"
+        ],
+        [
+          "1",
+          "10",
+          "3"
+        ],
+        [
+          "3",
+          "120",
+          "10"
+        ],
+        [
+          "3",
+          "45",
+          "10"
+        ],
+        [
+          "3",
+          "120",
+          "6"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Igualdad complementaria: $x + (3x - 2) = 10$, de donde $4x = 12$ y $x = 3$. 2. Evaluamos $C(10, 3) = \\frac{10 \\times 9 \\times 8}{6} = 120$. 3. Evaluamos $CR(3, 3) = C(3 + 3 - 1, 3) = C(5, 3) = 10$. Respuesta: 3, 120 y 10."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada problema con su resultado verificado:",
+      "columnaA": [
+        "1. Elegir 3 de 6 sin restricciones",
+        "2. Elegir 3 de 6 con 1 obligatorio y 1 prohibido",
+        "3. Elegir 3 de 3 tipos repetibles con tope de 2 de uno"
+      ],
+      "columnaB": [
+        "a) 9",
+        "b) 20",
+        "c) 6"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. $C(6, 3) = \\frac{6 \\times 5 \\times 4}{6} = 20$ (b). 2. Al fijar 1 y retirar 1, quedan 2 puestos entre 4 disponibles: $C(4, 2) = 6$ (c). 3. Sin tope: $CR(3, 3) = C(5, 3) = 10$; restamos el único caso donde las 3 elecciones son del tipo limitado: $10 - 1 = 9$ (a). Orden: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante verifica cuatro relaciones combinatorias distintas para comprobar su procedimiento:\nI. $C(7, 5)$ y $C(7, 2)$ comparten el valor 21.\nII. $C(7, 2) + C(7, 3)$ equivale a $C(8, 3) = 56$.\nIII. $CR(3, 4)$ es menor que la variación sin repetición de 5 en 2.\nIV. Si $k > n$, el conteo de combinaciones sin repetición es 1.\nSon correctas:",
+      "opts": [
+        "Solo I y III",
+        "I, II y III",
+        "I y II",
+        "II, III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. I es verdadera por complementarias: $C(7, 5) = C(7, 2) = 21$. 2. II es verdadera por regla de Pascal: $C(7, 2) + C(7, 3) = C(8, 3) = 56$. 3. III es verdadera porque $CR(3, 4) = C(6, 4) = 15$, menor que $\\frac{5!}{3!} = 20$. 4. IV es falsa porque cuando $k > n$ el resultado es 0, no 1."
+    }
+  ]
+}

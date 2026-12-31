@@ -1,0 +1,947 @@
+{
+  "curso": "Aritmética",
+  "tema": "Números racionales",
+  "glosario": {
+    "Numerador": "Indica cuántas partes iguales se toman.",
+    "Denominador": "Indica en cuántas partes iguales se divide.",
+    "Fracción irreductible": "Términos primos entre sí, máximo divisor uno.",
+    "Fracción reductible": "Términos con divisores comunes distintos de uno.",
+    "Representante canónico": "Fracción irreductible positiva de una clase equivalente.",
+    "Clausura": "Operación que produce siempre otro número racional.",
+    "Densidad": "Entre dos racionales siempre existe otro racional.",
+    "Incompletitud": "El conjunto no cubre toda la recta real.",
+    "Amplificación": "Multiplicar ambos términos por igual entero válido.",
+    "Simplificación": "Dividir ambos términos por un divisor común.",
+    "Fracción propia": "Numerador menor que el denominador.",
+    "Fracción impropia": "Numerador mayor que el denominador.",
+    "Fracción aparente": "Numerador divisible exactamente entre el denominador.",
+    "Fracción decimal": "Denominador igual a una potencia de diez.",
+    "Fracción ordinaria": "Denominador distinto a una potencia de diez.",
+    "Fracciones homogéneas": "Fracciones que comparten exactamente el mismo denominador.",
+    "Fracciones heterogéneas": "Fracciones que poseen denominadores distintos entre sí.",
+    "Número mixto": "Expresión de parte entera y fracción propia."
+  },
+  "theory": [
+    {
+      "titulo": "Definición de racionales",
+      "puntos": [
+        {
+          "texto": "El número racional es el cociente a/b con b distinto de cero.",
+          "explicacion": "Tanto a como b son números enteros. La restricción de b evita la división entre cero, que no está definida. El conjunto de todos estos números se simboliza con la letra Q."
+        },
+        {
+          "texto": "Todo entero p equivale a la fracción p/1.",
+          "explicacion": "Dividir un entero entre uno conserva su valor original y mantiene todas sus propiedades de entero dentro del conjunto Q."
+        },
+        {
+          "texto": "Una fracción tiene numerador y denominador enteros positivos.",
+          "explicacion": "Es un caso particular dentro de Q porque excluye al cero y a los valores negativos. El numerador señala cuántas partes se toman y el denominador indica en cuántas partes iguales se divide el todo."
+        },
+        {
+          "texto": "El representante canónico es una fracción irreductible de denominador positivo.",
+          "explicacion": "Sirve para identificar de manera única a toda una clase de fracciones equivalentes sin depender de qué par de enteros se eligió al escribirla."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades estructurales",
+      "puntos": [
+        {
+          "texto": "La clausura garantiza resultados racionales en las cuatro operaciones básicas.",
+          "explicacion": "Al sumar, restar, multiplicar o dividir dos elementos de Q el resultado nunca sale de este conjunto. El único caso límite es la división, donde el divisor debe ser distinto de cero."
+        },
+        {
+          "texto": "La densidad permite hallar infinitos racionales entre dos dados.",
+          "explicacion": "Si se promedian los extremos se obtiene un valor intermedio que también pertenece a Q, y al repetir el proceso no se termina nunca. Los números enteros no poseen esta propiedad."
+        },
+        {
+          "texto": "El inverso aditivo de a/b es -a/b.",
+          "explicacion": "La suma de un número racional y su opuesto da cero. Por ejemplo, con $\\frac{3}{5}$ se tiene $\\frac{3}{5} + (-\\frac{3}{5}) = 0$, anulando ambos valores."
+        },
+        {
+          "texto": "El inverso multiplicativo de a/b es b/a.",
+          "explicacion": "Al multiplicar un número racional por su recíproco el resultado es uno. Por ejemplo, $\\frac{3}{5} \\times \\frac{5}{3} = \\frac{15}{15} = 1$. El cero es el único valor sin inverso multiplicativo."
+        },
+        {
+          "texto": "La incompletitud impide que Q cubra toda la recta real.",
+          "explicacion": "Existen números decimales infinitos sin periodo que no pueden escribirse como cociente a/b de dos enteros, dejando huecos que Q no llena."
+        }
+      ]
+    },
+    {
+      "titulo": "Equivalencia entre fracciones",
+      "puntos": [
+        {
+          "texto": "Las fracciones equivalentes cumplen a × d = b × c.",
+          "explicacion": "Se aplica para verificar si a/b y c/d representan la misma parte de un todo. Con $\\frac{2}{3}$ y $\\frac{4}{6}$, el producto cruzado es $2 \\times 6 = 12$ y $3 \\times 4 = 12$, confirmando equivalencia."
+        }
+      ]
+    },
+    {
+      "titulo": "Simplificación y amplificación",
+      "puntos": [
+        {
+          "texto": "La amplificación multiplica ambos términos por igual entero válido.",
+          "explicacion": "Ese entero debe ser distinto de cero para mantener la fracción definida. Funciona porque equivale a multiplicar por uno; con $\\frac{2}{5}$ y factor 3 se obtiene $\\frac{2 \\times 3}{5 \\times 3} = \\frac{6}{15}$."
+        },
+        {
+          "texto": "La simplificación divide ambos términos por un divisor común.",
+          "explicacion": "Se repite sucesivamente hasta que ya no existan divisores comunes distintos de uno. Dividir directamente entre el máximo común divisor (MCD) lleva en un solo paso a la forma irreductible; con $\\frac{12}{16}$ y MCD igual a 4 resulta $\\frac{12 \\div 4}{16 \\div 4} = \\frac{3}{4}$."
+        },
+        {
+          "texto": "La fracción reductible admite divisores comunes distintos de uno.",
+          "explicacion": "Sus términos no son primos entre sí, por lo que todavía puede simplificarse hacia otra fracción equivalente con términos más pequeños."
+        },
+        {
+          "texto": "La fracción irreductible tiene máximo común divisor igual a uno.",
+          "explicacion": "Sus términos son primos entre sí y ya no admite reducción. Se utiliza como base única al contar o comparar clases equivalentes."
+        }
+      ]
+    },
+    {
+      "titulo": "Clasificación de fracciones",
+      "puntos": [
+        {
+          "texto": "La fracción propia tiene numerador menor que el denominador.",
+          "explicacion": "Su valor es siempre menor que la unidad porque se toman menos partes que el total en que se dividió el todo."
+        },
+        {
+          "texto": "La fracción impropia tiene numerador mayor que el denominador.",
+          "explicacion": "Su valor supera la unidad porque la cantidad tomada excede al número de partes de un entero completo."
+        },
+        {
+          "texto": "La fracción aparente tiene numerador divisible entre el denominador.",
+          "explicacion": "Al efectuar la división resulta un número entero positivo exacto, por lo que solo tiene forma de fracción sin ser fraccionaria en valor."
+        },
+        {
+          "texto": "La fracción decimal tiene denominador igual a potencia de diez.",
+          "explicacion": "Representa decimales exactos comunes como décimos o centésimos porque la base diez coincide con el sistema decimal."
+        },
+        {
+          "texto": "La fracción ordinaria no tiene denominador potencia de diez.",
+          "explicacion": "También se conoce como fracción común y agrupa a todas las fracciones cuyo denominador no es de la forma $10^n$."
+        },
+        {
+          "texto": "Las fracciones homogéneas comparten exactamente el mismo denominador.",
+          "explicacion": "Permiten operar los numeradores de forma directa porque todas dividen la unidad en partes del mismo tamaño."
+        },
+        {
+          "texto": "Las fracciones heterogéneas poseen denominadores distintos entre sí.",
+          "explicacion": "Al representar partes de distinto tamaño, primero necesitan igualar sus denominadores antes de poder sumarse o restarse."
+        },
+        {
+          "texto": "El número mixto une parte entera y fracción propia.",
+          "explicacion": "Proviene únicamente de una fracción impropia al dividir numerador entre denominador. Con $\\frac{7}{3}$, el cociente es 2 y el residuo es 1, formando $2 + \\frac{1}{3}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Orden entre fracciones",
+      "puntos": [
+        {
+          "texto": "En fracciones homogéneas es mayor la de mayor numerador.",
+          "explicacion": "Funciona porque todas las fracciones comparadas están divididas en partes iguales, así que basta contar cuántas partes toma cada una."
+        }
+      ]
+    },
+    {
+      "titulo": "Suma de irreductibles",
+      "puntos": [
+        {
+          "texto": "Dos irreductibles suman un entero solo con denominadores iguales.",
+          "explicacion": "Si a/b y c/d son irreductibles y su suma es entera, entonces b = d. Sirve para hallar denominadores desconocidos; por ejemplo, $\\frac{2}{3} + \\frac{4}{3} = \\frac{6}{3} = 2$."
+        }
+      ]
+    },
+    {
+      "titulo": "Aumento constante",
+      "puntos": [
+        {
+          "texto": "Sumar k positivo a una propia aumenta su valor.",
+          "explicacion": "Si a/b < 1 y k > 0, se cumple $\\frac{a}{b} < \\frac{a+k}{b+k}$ porque agregar la misma cantidad acerca ambos términos proporcionalmente. Con $\\frac{1}{2}$ y k = 1, resulta $\\frac{2}{3}$, y $\\frac{1}{2} < \\frac{2}{3}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Operaciones básicas",
+      "puntos": [
+        {
+          "texto": "Sumar o restar heterogéneas exige mínimo común múltiplo.",
+          "explicacion": "Primero se halla el mínimo común múltiplo (MCM), luego se homogeneizan denominadores y después se operan los numeradores. Con $\\frac{1}{3} + \\frac{1}{2}$, el MCM es 6, obteniendo $\\frac{2}{6} + \\frac{3}{6} = \\frac{5}{6}$."
+        },
+        {
+          "texto": "La multiplicación opera numeradores entre sí y denominadores igual.",
+          "explicacion": "No requiere igualar denominadores previamente. Con $\\frac{2}{3} \\times \\frac{4}{5}$, se calcula $\\frac{2 \\times 4}{3 \\times 5} = \\frac{8}{15}$."
+        },
+        {
+          "texto": "La división mantiene la primera e invierte la segunda fracción.",
+          "explicacion": "Funciona porque dividir equivale a multiplicar por el inverso multiplicativo del divisor. Con $\\frac{2}{3} \\div \\frac{4}{5}$, se opera $\\frac{2}{3} \\times \\frac{5}{4} = \\frac{10}{12}$, que simplificado da $\\frac{5}{6}$."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza expresiones de la forma $\\frac{x}{y}$ donde x e y son enteros.\nI. Si x = -4 e y = 2, representa un número racional.\nII. Si x = 5 e y = 0, representa un número racional.\nIII. Si x = 0 e y = 7, representa un número racional.\nDe los enunciados anteriores, son correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: x e y enteros en a/b. Relación: b debe ser distinto de cero. Operaciones: en I, y = 2 es válido; en II, y = 0 viola la restricción; en III, x = 0 e y = 7 sí es válido porque solo el denominador se restringe. Respuesta correcta: I y III. Distractores: incluir II confunde numerador nulo con denominador nulo; elegir solo I descarta incorrectamente a cero como numerador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para operar el saldo de -6 soles junto con otras fracciones, se expresa como cociente $\\frac{p}{1}$. El valor de esta representación dentro del conjunto Q es:",
+      "opts": [
+        "Diferente porque ahora es negativo",
+        "Igual al entero -6 original",
+        "Inválido porque el denominador es uno",
+        "Menor que el entero -6 original",
+        "Mayor que el entero -6 original"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: entero p = -6 escrito como p/1. Relación: todo entero p equivale a p/1 en Q. Operaciones: -6 dividido entre 1 mantiene el valor -6 y sus propiedades de entero. Respuesta correcta: igual al entero -6 original. Distractores: decir que cambia de valor, es inválido o es menor o mayor ignora que dividir entre uno no altera el número."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller de carpintería se registran cuatro cantidades con forma de cociente entre enteros. La expresión que corresponde a una fracción es:",
+      "opts": [
+        "$\\frac{-3}{4}$",
+        "$\\frac{5}{-2}$",
+        "$\\frac{0}{5}$",
+        "$\\frac{3}{7}$",
+        "$\\frac{4}{0}$"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: cinco expresiones de la forma a/b. Relación: una fracción exige numerador y denominador enteros positivos. Operaciones: se descartan las que tienen signo negativo (-3/4 y 5/-2), cero en el numerador (0/5) y cero en el denominador (4/0). Respuesta correcta: 3/7. Distractores: los demás cumplen ser racionales (salvo 4/0) pero no fracciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una misma porción se anotó como $\\frac{10}{-15}$ en un cuaderno y $\\frac{-10}{15}$ en otro. El representante canónico que identifica de forma única a esta clase es:",
+      "opts": [
+        "$\\frac{-2}{3}$",
+        "$\\frac{2}{-3}$",
+        "$\\frac{10}{-15}$",
+        "$\\frac{-4}{6}$",
+        "$\\frac{2}{3}$"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: fracciones equivalentes 10/-15 y -10/15. Relación: el representante canónico es la fracción irreductible de denominador positivo. Operaciones: al simplificar entre 5 y dejar el signo en el numerador resulta -2/3. Respuesta correcta: -2/3. Distractores: 2/-3 tiene denominador negativo; 10/-15 y -4/6 no son irreductibles; 2/3 cambia el signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al operar dos números racionales cualesquiera p y q, se evalúan las siguientes afirmaciones sobre el resultado:\nI. La suma p + q siempre pertenece a Q.\nII. La resta p - q puede salir de Q.\nIII. La división p ÷ q siempre pertenece a Q para cualquier q.\nEs correcto afirmar:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: operaciones entre dos racionales p y q. Relación: clausura en Q vale para suma, resta, multiplicación y división con divisor distinto de cero. Operaciones: I es verdadera; II es falsa porque la resta siempre queda en Q; III es falsa porque no se excluyó q = 0. Respuesta correcta: solo I. Distractores: incluir II niega la clausura de la resta; incluir III omite la restricción del divisor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre $\\frac{1}{4}$ y $\\frac{1}{2}$ de metro de cinta se desea cortar una medida intermedia promediando ambos extremos. La cantidad de racionales distintos que pueden ubicarse entre esas dos medidas es:",
+      "opts": [
+        "Ninguno porque son muy cercanas",
+        "Exactamente un solo valor intermedio",
+        "Exactamente dos valores intermedios",
+        "Solo valores con denominador cuatro",
+        "Infinitos valores racionales intermedios"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: extremos 1/4 y 1/2 en Q. Relación: propiedad de densidad de los números racionales. Operaciones: el promedio (1/4 + 1/2) ÷ 2 = 3/8 está entre ambos, y repetir el promedio entre nuevos pares genera infinitos racionales. Respuesta correcta: infinitos valores racionales intermedios. Distractores: pensar en cero, uno o dos valores confunde a Q con el comportamiento discreto de los enteros."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un balance registra una variación de $\\frac{5}{8}$ de unidad. Para compensar exactamente esta variación hasta obtener cero, la cantidad que debe sumarse es:",
+      "opts": [
+        "$\\frac{8}{5}$",
+        "$\\frac{5}{8}$",
+        "$\\frac{-5}{8}$",
+        "$\\frac{-8}{5}$",
+        "0"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: racional a/b = 5/8. Relación: el inverso aditivo de a/b es -a/b porque su suma es cero. Operaciones: 5/8 + (-5/8) = 0. Respuesta correcta: -5/8. Distractores: 8/5 es el inverso multiplicativo; -8/5 mezcla signo e inversión; 5/8 duplica el valor; 0 deja el saldo igual."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una balanza algebraica se necesita multiplicar $\\frac{4}{9}$ por un valor para obtener la unidad. El número requerido y la única excepción de esta regla son:",
+      "opts": [
+        "$\\frac{-4}{9}$ y la unidad",
+        "$\\frac{9}{4}$ y el cero",
+        "$\\frac{9}{4}$ y el uno",
+        "$\\frac{-9}{4}$ y el cero",
+        "$\\frac{4}{9}$ y el cero"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: racional 4/9. Relación: inverso multiplicativo b/a, válido excepto para cero. Operaciones: (4/9) × (9/4) = 36/36 = 1. El cero no tiene inverso multiplicativo. Respuesta correcta: 9/4 y el cero. Distractores: -4/9 es inverso aditivo; -9/4 cambia el signo; elegir el uno como excepción es falso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ubicar puntos sobre la recta numérica real usando únicamente cocientes a/b de enteros, se verifica que quedan posiciones vacías. Esto ocurre porque en Q faltan:",
+      "opts": [
+        "Números enteros negativos muy grandes",
+        "Fracciones con denominador mayor que cien",
+        "Decimales exactos con varias cifras",
+        "Decimales infinitos sin periodo alguno",
+        "Números primos impares y pares"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: representación de Q sobre la recta real. Relación: propiedad de incompletitud de Q. Operaciones: Q contiene todos los enteros y cocientes a/b, pero no puede escribir decimales infinitos sin periodo como cociente de enteros. Respuesta correcta: decimales infinitos sin periodo alguno. Distractores: los enteros negativos, fracciones de denominador grande, decimales exactos y primos sí pertenecen a Q."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos recipientes se llenan hasta $\\frac{3}{4}$ y $\\frac{9}{k}$ de sus capacidades iguales. Para que ambas porciones representen exactamente la misma fracción del recipiente, el valor de k es:",
+      "opts": [
+        "10",
+        "11",
+        "12",
+        "15",
+        "16"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: fracciones 3/4 y 9/k. Relación: equivalencia por producto cruzado a × d = b × c. Operaciones: 3 × k = 4 × 9 = 36, entonces k = 36 ÷ 3 = 12. Respuesta correcta: 12. Distractores: 10 proviene de sumar 6 a 4 (9 - 3 = 6); 15 y 16 son errores aritméticos al multiplicar o dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para igualar una medida de $\\frac{2}{5}$ de litro con otra expresada en vigésimos, se amplifica la fracción. El nuevo numerador y el principio que conserva el valor son:",
+      "opts": [
+        "8 porque equivale a multiplicar por uno",
+        "6 porque equivale a sumar cuatro",
+        "8 porque equivale a sumar cuatro",
+        "10 porque equivale a multiplicar por cinco",
+        "5 porque equivale a invertir términos"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: 2/5 llevada a denominador 20. Relación: la amplificación multiplica ambos términos por el mismo entero distinto de cero (4/4 = 1). Operaciones: (2 × 4)/(5 × 4) = 8/20. Respuesta correcta: 8 porque equivale a multiplicar por uno. Distractores: sumar cuatro altera la razón; multiplicar por cinco da denominador 25; invertir cambia la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico desea llevar la fracción $\\frac{18}{24}$ a su forma irreductible en un solo paso. El divisor que debe aplicar a ambos términos y la fracción obtenida son:",
+      "opts": [
+        "3 y se obtiene $\\frac{6}{8}$",
+        "2 y se obtiene $\\frac{9}{12}$",
+        "12 y se obtiene $\\frac{1}{2}$",
+        "6 y se obtiene $\\frac{3}{4}$",
+        "4 y se obtiene $\\frac{4}{6}$"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: fracción 18/24. Relación: dividir ambos términos entre su máximo común divisor (MCD) lleva directamente a la forma irreductible. Operaciones: el MCD de 18 y 24 es 6; entonces (18 ÷ 6)/(24 ÷ 6) = 3/4. Respuesta correcta: 6 y se obtiene 3/4. Distractores: dividir entre 2 o 3 aún deja fracciones reductibles; 12 y 4 no dividen exactamente a ambos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un grupo de control revisa cuatro registros fraccionarios y marca aquellos que todavía admiten simplificación:\nI. $\\frac{9}{15}$\nII. $\\frac{7}{12}$\nIII. $\\frac{14}{21}$\nLos registros que son fracciones reductibles corresponden a:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: fracciones 9/15, 7/12 y 14/21. Relación: una fracción es reductible si sus términos tienen divisores comunes distintos de uno. Operaciones: 9 y 15 comparten el divisor 3; 7 y 12 solo comparten el 1; 14 y 21 comparten el divisor 7. Respuesta correcta: I y III. Distractores: incluir II confunde a 7/12 con fracción reductible; elegir solo I o III omite una reductible."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al contar cuántas fracciones distintas representan una misma porción usando solo su forma más simple, se exige que la fracción elegida sea irreductible. Esta condición se garantiza cuando:",
+      "opts": [
+        "El numerador es menor que denominador",
+        "El denominador es potencia de diez",
+        "Sus términos son primos entre sí",
+        "Ambos términos son números pares",
+        "El numerador es un número primo"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: definición de fracción irreductible. Relación: es irreductible cuando su máximo común divisor es uno. Operaciones: dos enteros con MCD igual a uno son primos entre sí. Respuesta correcta: sus términos son primos entre sí. Distractores: ser propia o decimal no impide simplificar; pares siempre comparten al 2; numerador primo puede dividir al denominador (como 5/10)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reparte una torta en 8 tajadas iguales y se consumen n tajadas, siendo n entero positivo. Para que la porción consumida sea una fracción propia, n debe cumplir:",
+      "opts": [
+        "n mayor que 8",
+        "n menor que 8",
+        "n igual a 8",
+        "n múltiplo de 8",
+        "n mayor o igual que 8"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: fracción n/8 con n entero positivo. Relación: una fracción propia tiene numerador menor que el denominador, con valor menor que uno. Operaciones: n < 8. Respuesta correcta: n menor que 8. Distractores: n > 8 forma fracción impropia; n = 8 da unidad; n múltiplo de 8 da aparente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una receta se necesitan $\\frac{m}{5}$ tazas de harina, y se sabe que esa cantidad supera exactamente a una taza completa. Según esta condición, $\\frac{m}{5}$ se clasifica como:",
+      "opts": [
+        "Propia porque tiene denominador cinco",
+        "Decimal porque cinco divide a diez",
+        "Irreductible para cualquier valor m",
+        "Aparente para cualquier valor m",
+        "Impropia porque m supera a cinco"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: m/5 mayor que 1. Relación: una fracción impropia tiene numerador mayor que el denominador y valor mayor que la unidad. Operaciones: si m/5 > 1, entonces m > 5. Respuesta correcta: impropia porque m supera a cinco. Distractores: no es propia (menor que 1); no necesariamente es decimal, irreductible ni aparente para todo m > 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al repartir exactamente en cajas cerradas, un almacén registra tres cantidades:\nI. $\\frac{12}{4}$\nII. $\\frac{15}{6}$\nIII. $\\frac{21}{7}$\nSon fracciones aparentes:",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: fracciones 12/4, 15/6 y 21/7. Relación: fracción aparente es aquella cuyo numerador es divisible exactamente entre el denominador. Operaciones: 12 ÷ 4 = 3 (entero); 15 ÷ 6 no es exacto; 21 ÷ 7 = 3 (entero). Respuesta correcta: I y III. Distractores: incluir II confunde impropia con aparente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una etiqueta muestra medidas en litros expresadas como fracciones. La única que se clasifica directamente como fracción decimal por la forma de su denominador es:",
+      "opts": [
+        "$\\frac{3}{20}$",
+        "$\\frac{7}{50}$",
+        "$\\frac{13}{100}$",
+        "$\\frac{4}{5}$",
+        "$\\frac{1}{25}$"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: cinco fracciones con distintos denominadores. Relación: fracción decimal es aquella cuyo denominador es una potencia de diez. Operaciones: 100 = 10² es potencia de diez; 20, 50, 5 y 25 no lo son. Respuesta correcta: 13/100. Distractores: las otras son equivalentes a decimales pero sus denominadores no son potencias de diez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre las siguientes fracciones medidas en un laboratorio, la única que corresponde a una fracción ordinaria es:",
+      "opts": [
+        "$\\frac{3}{10}$",
+        "$\\frac{7}{100}$",
+        "$\\frac{9}{1000}$",
+        "$\\frac{5}{12}$",
+        "$\\frac{11}{10}$"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: cinco fracciones. Relación: fracción ordinaria es aquella cuyo denominador no es una potencia de diez. Operaciones: 10, 100, 1000 y 10 son potencias de diez; 12 no lo es. Respuesta correcta: 5/12. Distractores: todas las demás son fracciones decimales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un albañil compara avances de obra expresados como $\\frac{2}{9}$, $\\frac{4}{9}$ y $\\frac{5}{9}$. Estas fracciones permiten sumar los numeradores directamente porque son:",
+      "opts": [
+        "Heterogéneas de igual numerador",
+        "Homogéneas de igual denominador",
+        "Aparentes equivalentes a enteros",
+        "Decimales de base diez",
+        "Impropias mayores que uno"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: fracciones 2/9, 4/9 y 5/9. Relación: las fracciones homogéneas comparten exactamente el mismo denominador, dividiendo la unidad en partes iguales. Operaciones: todas tienen denominador 9. Respuesta correcta: homogéneas de igual denominador. Distractores: heterogéneas tienen denominadores distintos; no son aparentes, decimales ni impropias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos depósitos contienen $\\frac{2}{3}$ y $\\frac{3}{4}$ de litro de pintura. Antes de sumar sus numeradores es indispensable igualar denominadores porque estas fracciones son:",
+      "opts": [
+        "Impropias con valor mayor que uno",
+        "Homogéneas con distinto numerador",
+        "Aparentes con cociente entero",
+        "Reductibles con factor común",
+        "Heterogéneas con denominadores distintos"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: fracciones 2/3 y 3/4. Relación: fracciones heterogéneas tienen denominadores distintos, representando partes de distinto tamaño. Operaciones: 3 y 4 son distintos, impidiendo sumar 2 y 3 directamente. Respuesta correcta: heterogéneas con denominadores distintos. Distractores: ambas son propias, irreductibles y no son homogéneas ni aparentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un recorrido mide $\\frac{11}{4}$ de kilómetro y se desea anotarlo como número mixto en un letrero. Al dividir numerador entre denominador se obtiene:",
+      "opts": [
+        "$2 + \\frac{3}{4}$",
+        "$3 + \\frac{1}{4}$",
+        "$2 + \\frac{1}{4}$",
+        "$1 + \\frac{7}{4}$",
+        "$3 + \\frac{3}{4}$"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: fracción impropia 11/4. Relación: número mixto une parte entera (cociente) y fracción propia (residuo/divisor). Operaciones: 11 ÷ 4 da cociente 2 y residuo 3, quedando 2 + 3/4. Respuesta correcta: 2 + 3/4. Distractores: 1 + 7/4 no usa fracción propia; los demás tienen cociente o residuo erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres corredores completaron $\\frac{5}{12}$, $\\frac{9}{12}$ y $\\frac{7}{12}$ de la pista. El corredor que va adelante y la razón correcta son:",
+      "opts": [
+        "Quien lleva $\\frac{5}{12}$ por menor numerador",
+        "Quien lleva $\\frac{7}{12}$ por estar al centro",
+        "Quien lleva $\\frac{9}{12}$ por mayor numerador",
+        "Todos igual porque comparten denominador doce",
+        "Quien lleva $\\frac{5}{12}$ por dividir más"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: fracciones homogéneas 5/12, 9/12 y 7/12. Relación: en fracciones homogéneas es mayor la de mayor numerador porque todas las partes tienen igual tamaño. Operaciones: 9 > 7 > 5. Respuesta correcta: quien lleva 9/12 por mayor numerador. Distractores: elegir 5/12 o 7/12 invierte u omite el orden; decir que son iguales ignora los numeradores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $\\frac{a}{6}$ y $\\frac{c}{b}$ son dos fracciones irreductibles cuya suma es un número entero positivo, entonces el valor de b es necesariamente:",
+      "opts": [
+        "3",
+        "6",
+        "12",
+        "1",
+        "2"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: a/6 y c/b irreductibles con suma entera. Relación: dos irreductibles suman un entero solo cuando sus denominadores son iguales. Operaciones: como el primer denominador es 6, necesariamente b = 6. Respuesta correcta: 6. Distractores: 1, 2, 3 y 12 son divisores o múltiplos de 6 pero no cumplen la igualdad de denominadores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A los dos términos de la fracción propia $\\frac{3}{7}$ se les suma el entero positivo k = 2. Respecto de la fracción original, la nueva fracción resulta:",
+      "opts": [
+        "Igual a la original por amplificación",
+        "Menor que la original por aumento",
+        "Igual a la unidad exacta",
+        "Mayor que la original porque aumenta",
+        "Indefinida por cambiar ambos términos"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: fracción propia 3/7 y k = 2 > 0. Relación: si a/b < 1 y k > 0, entonces a/b < (a+k)/(b+k). Operaciones: nueva fracción (3+2)/(7+2) = 5/9. Comparando productos cruzados: 3 × 9 = 27 < 7 × 5 = 35. Respuesta correcta: mayor que la original porque aumenta. Distractores: confundir suma constante con amplificación (que multiplica) o creer que disminuye."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para sumar $\\frac{1}{3}$ y $\\frac{1}{4}$ de hora en una agenda se sigue el procedimiento para heterogéneas:\nI. Se halla el mínimo común múltiplo de 3 y 4, que es 12.\nII. Se homogeneizan como $\\frac{4}{12}$ y $\\frac{3}{12}$.\nIII. Se suman numeradores y denominadores obteniendo $\\frac{7}{24}$.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: suma 1/3 + 1/4. Relación: hallar MCM, homogeneizar y operar solo numeradores. Operaciones: I es correcto (MCM = 12); II es correcto (4/12 y 3/12); III es falso porque se conserva el denominador 12, resultando 7/12 y no 7/24. Respuesta correcta: I y II. Distractores: incluir III comete el error clásico de sumar denominadores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un terreno se siembra $\\frac{2}{3}$ y, de esa parte sembrada, $\\frac{3}{5}$ corresponde a maíz. La fracción del terreno total sembrada con maíz es:",
+      "opts": [
+        "$\\frac{5}{8}$",
+        "$\\frac{6}{8}$",
+        "$\\frac{10}{9}$",
+        "$\\frac{5}{15}$",
+        "$\\frac{6}{15}$"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: 2/3 del terreno y 3/5 de esa parte. Relación: multiplicación de fracciones (numeradores entre sí y denominadores igual). Operaciones: (2/3) × (3/5) = (2 × 3)/(3 × 5) = 6/15. Respuesta correcta: 6/15. Distractores: 5/8 suma arriba y abajo; 6/8 solo suma denominadores; 10/9 divide en lugar de multiplicar; 5/15 suma numeradores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen $\\frac{2}{3}$ de litro de jugo para repartir en vasos de $\\frac{4}{5}$ de litro como unidad de medida. La operación equivalente correcta y su resultado simplificado son:",
+      "opts": [
+        "$\\frac{2}{3} \\times \\frac{4}{5} = \\frac{8}{15}$",
+        "$\\frac{3}{2} \\times \\frac{4}{5} = \\frac{6}{5}$",
+        "$\\frac{2}{3} \\times \\frac{5}{4} = \\frac{5}{6}$",
+        "$\\frac{3}{2} \\times \\frac{5}{4} = \\frac{15}{8}$",
+        "$\\frac{2}{3} \\times \\frac{5}{4} = \\frac{10}{12}$ no simplificada"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: división (2/3) ÷ (4/5). Relación: mantener la primera fracción, invertir la segunda y multiplicar. Operaciones: (2/3) × (5/4) = 10/12; simplificando entre 2 resulta 5/6. Respuesta correcta: (2/3) × (5/4) = 5/6. Distractores: no invertir da 8/15; invertir la primera da 6/5; invertir ambas da 15/8; 10/12 no está simplificada."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fracción equivalente a $\\frac{18}{24}$ tiene como suma de sus términos el valor 21. El numerador de esa fracción equivalente es:",
+      "opts": [
+        "6",
+        "9",
+        "12",
+        "15",
+        "8"
+      ],
+      "correct": 1,
+      "explicacion": "1. Simplificamos $\\frac{18}{24}$ dividiendo entre su MCD (6): resulta la irreductible $\\frac{3}{4}$.\n2. Amplificamos por un entero k: la fracción es $\\frac{3k}{4k}$.\n3. Según el dato, la suma es 3k + 4k = 7k = 21, entonces k = 3.\n4. Calculamos el numerador: 3 × 3 = 9.\n5. Verificación: la fracción $\\frac{9}{12}$ es equivalente a $\\frac{3}{4}$ y 9 + 12 = 21."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan las fracciones $\\frac{15}{5}$, $\\frac{7}{4}$ y $\\frac{3}{8}$ junto con sus transformaciones.",
+      "proposiciones": [
+        {
+          "texto": "La fracción $\\frac{15}{5}$ es aparente porque 15 es divisible entre 5.",
+          "correct": true
+        },
+        {
+          "texto": "La fracción $\\frac{7}{4}$ equivale al número mixto $1 + \\frac{1}{4}$.",
+          "correct": false
+        },
+        {
+          "texto": "La fracción $\\frac{3}{8}$ es propia y menor que la unidad.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $\\frac{15}{5} = 3$ es un entero positivo exacto, por lo tanto es aparente (V).\n2. Al dividir 7 entre 4 se obtiene cociente 1 y residuo 3, así que el número mixto es $1 + \\frac{3}{4}$, no $1 + \\frac{1}{4}$ (F).\n3. En $\\frac{3}{8}$ el numerador 3 es menor que el denominador 8, por lo tanto es propia y menor que 1 (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para sumar $\\frac{1}{3}$ y $\\frac{1}{2}$ se halla el mínimo común múltiplo ___1___, se homogeneizan como $\\frac{2}{6}$ y $\\frac{3}{6}$, y se obtiene la fracción irreductible ___2___.",
+      "opts": [
+        [
+          "6",
+          "$\\frac{5}{6}$"
+        ],
+        [
+          "5",
+          "$\\frac{5}{6}$"
+        ],
+        [
+          "6",
+          "$\\frac{2}{5}$"
+        ],
+        [
+          "12",
+          "$\\frac{5}{6}$"
+        ],
+        [
+          "6",
+          "$\\frac{6}{5}$"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El mínimo común múltiplo de los denominadores 3 y 2 es 6.\n2. Homogeneizamos: $\\frac{1}{3} = \\frac{2}{6}$ y $\\frac{1}{2} = \\frac{3}{6}$.\n3. Sumamos los numeradores conservando el denominador: $\\frac{2 + 3}{6} = \\frac{5}{6}$.\n4. Verificamos: 5 y 6 son primos entre sí, por lo que ya es irreductible."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación con la fracción $\\frac{2}{5}$ y su resultado correspondiente:",
+      "columnaA": [
+        "1. Inverso aditivo",
+        "2. Inverso multiplicativo",
+        "3. Amplificada por 3"
+      ],
+      "columnaB": [
+        "a) $\\frac{5}{2}$",
+        "b) $\\frac{6}{15}$",
+        "c) $\\frac{-2}{5}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. El inverso aditivo de $\\frac{2}{5}$ es $\\frac{-2}{5}$ porque suman 0 (1c).\n2. El inverso multiplicativo de $\\frac{2}{5}$ es $\\frac{5}{2}$ porque su producto es 1 (2a).\n3. Amplificar por 3 da $\\frac{2 \\times 3}{5 \\times 3} = \\frac{6}{15}$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dadas dos fracciones irreductibles $\\frac{a}{5}$ y $\\frac{b}{d}$ que suman 2, donde $\\frac{a}{5}$ es propia:\nI. Necesariamente d = 5.\nII. Si a = 2, entonces b = 8.\nIII. Al sumar k = 1 a ambos términos de $\\frac{a}{5}$, la nueva fracción es menor que $\\frac{a}{5}$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por la propiedad de suma de irreductibles igual a un entero, los denominadores deben ser iguales: d = 5 (I es V).\n2. Si a = 2 y d = 5, entonces $\\frac{2 + b}{5} = 2$ implica 2 + b = 10, luego b = 8 (II es V).\n3. Como $\\frac{a}{5}$ es propia y k = 1 > 0, sumar 1 aumenta su valor, no lo disminuye (III es F)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un tanque lleno, primero se extrae $\\frac{1}{3}$ del agua y luego se consume $\\frac{1}{2}$ de lo que quedaba. La fracción del tanque que permanece con agua es:",
+      "opts": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Si se extrae $\\frac{1}{3}$, queda $1 - \\frac{1}{3} = \\frac{2}{3}$ del tanque.\n2. Luego se consume $\\frac{1}{2}$ de $\\frac{2}{3}$: multiplicamos $\\frac{1}{2} \\times \\frac{2}{3} = \\frac{2}{6} = \\frac{1}{3}$.\n3. Lo que permanece es $\\frac{2}{3} - \\frac{1}{3} = \\frac{1}{3}$.\n4. Verificación: $\\frac{1}{3} + \\frac{1}{3} + \\frac{1}{3} = 1$ tanque completo."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Respecto al comportamiento del conjunto Q cuando se operan y ubican $\\frac{1}{4}$ y $\\frac{1}{2}$ en la recta numérica:",
+      "proposiciones": [
+        {
+          "texto": "El promedio $\\frac{3}{8}$ pertenece a Q y se ubica entre ambos.",
+          "correct": true
+        },
+        {
+          "texto": "Al dividir $\\frac{1}{4}$ entre 0 se obtiene otro número en Q.",
+          "correct": false
+        },
+        {
+          "texto": "Los decimales infinitos sin periodo no tienen representante a/b.",
+          "correct": true
+        },
+        {
+          "texto": "Entre $\\frac{1}{4}$ y $\\frac{1}{2}$ existen solo diez racionales.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $(1/4 + 1/2) \\div 2 = 3/8$, que es racional y está entre ambos por densidad (V).\n2. La clausura en la división exige divisor distinto de cero (F).\n3. Por incompletitud, los decimales infinitos sin periodo no admiten forma a/b (V).\n4. Por densidad, existen infinitos racionales entre ambos (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para dividir $\\frac{5}{6}$ entre $\\frac{10}{9}$ se mantiene la primera fracción, se invierte la segunda como ___1___, se multiplica y al simplificar entre su máximo común divisor se obtiene la fracción propia ___2___.",
+      "opts": [
+        [
+          "$\\frac{10}{9}$",
+          "$\\frac{3}{4}$"
+        ],
+        [
+          "$\\frac{9}{10}$",
+          "$\\frac{4}{3}$"
+        ],
+        [
+          "$\\frac{9}{10}$",
+          "$\\frac{3}{4}$"
+        ],
+        [
+          "$\\frac{9}{10}$",
+          "$\\frac{45}{60}$"
+        ],
+        [
+          "$\\frac{6}{5}$",
+          "$\\frac{3}{4}$"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Se invierte la segunda fracción $\\frac{10}{9}$ obteniendo $\\frac{9}{10}$.\n2. Se multiplica: $\\frac{5}{6} \\times \\frac{9}{10} = \\frac{45}{60}$.\n3. El MCD de 45 y 60 es 15; al dividir ambos términos entre 15 se obtiene $\\frac{3}{4}$, que es propia porque 3 < 4."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada fracción con la clasificación que la distingue exactamente:",
+      "columnaA": [
+        "1. $\\frac{14}{7}$",
+        "2. $\\frac{3}{100}$",
+        "3. $\\frac{5}{12}$"
+      ],
+      "columnaB": [
+        "a) Fracción ordinaria propia",
+        "b) Fracción aparente",
+        "c) Fracción decimal propia"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. $\\frac{14}{7} = 2$ es entero positivo exacto, por lo tanto aparente (1b).\n2. $\\frac{3}{100}$ tiene denominador potencia de diez ($10^2$) y numerador menor que denominador: decimal propia (2c).\n3. $\\frac{5}{12}$ no tiene denominador potencia de diez y 5 < 12: ordinaria propia (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un presupuesto mensual, $\\frac{2}{5}$ se destinan a alimentación y $\\frac{1}{4}$ a transporte. Si aún sobran 70 soles para otros gastos, el presupuesto total en soles es:",
+      "opts": [
+        "180",
+        "200",
+        "210",
+        "240",
+        "160"
+      ],
+      "correct": 1,
+      "explicacion": "1. Sumamos $\\frac{2}{5} + \\frac{1}{4}$ usando MCM(5, 4) = 20: $\\frac{8}{20} + \\frac{5}{20} = \\frac{13}{20}$.\n2. La fracción que sobra es $1 - \\frac{13}{20} = \\frac{7}{20}$.\n3. Como $\\frac{7}{20}$ del total equivale a 70 soles, cada $\\frac{1}{20}$ vale $70 \\div 7 = 10$ soles.\n4. El total (20 partes) es $20 \\times 10 = 200$ soles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Partiendo de la fracción propia $\\frac{3}{5}$, se aplican tres cambios distintos:\nI. Multiplicar ambos términos por 2 conserva su valor.\nII. Sumar 2 a ambos términos produce $\\frac{5}{7}$, mayor que $\\frac{3}{5}$.\nIII. Al comparar $\\frac{3}{5}$ y $\\frac{4}{5}$, ambas homogéneas, es mayor $\\frac{3}{5}$.\nDe los enunciados son verdaderos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Amplificar por 2 da $\\frac{6}{10}$, equivalente a $\\frac{3}{5}$ (I es V).\n2. Sumar k = 2 > 0 a una fracción propia aumenta su valor; verificando: $3 \\times 7 = 21 < 5 \\times 5 = 25$ (II es V).\n3. En homogéneas es mayor la de mayor numerador: $\\frac{4}{5} > \\frac{3}{5}$ (III es F)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante intenta hallar el representante canónico de $\\frac{12}{-18}$ y $\\frac{-16}{-24}$.",
+      "proposiciones": [
+        {
+          "texto": "El representante canónico de $\\frac{12}{-18}$ es $\\frac{-2}{3}$.",
+          "correct": true
+        },
+        {
+          "texto": "La fracción $\\frac{-16}{-24}$ ya es irreductible porque ambos son negativos.",
+          "correct": false
+        },
+        {
+          "texto": "Simplificar $\\frac{16}{24}$ entre su máximo común divisor 8 da $\\frac{2}{3}$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Simplificando entre 6 y dejando el denominador positivo resulta $\\frac{-2}{3}$ (V).\n2. 16 y 24 comparten divisores distintos de uno (como 2, 4 y 8), no es irreductible (F).\n3. El MCD de 16 y 24 es 8; dividiendo ambos términos entre 8 resulta $\\frac{2}{3}$ (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $\\frac{4}{3}$ y $\\frac{c}{b}$ son irreductibles y su suma es 3, entonces el denominador b vale ___1___ y el numerador c vale ___2___.",
+      "opts": [
+        [
+          "3",
+          "4"
+        ],
+        [
+          "6",
+          "5"
+        ],
+        [
+          "3",
+          "9"
+        ],
+        [
+          "1",
+          "5"
+        ],
+        [
+          "3",
+          "5"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Como ambas fracciones son irreductibles y su suma es un entero (3), sus denominadores deben ser iguales: b = 3.\n2. Planteamos $\\frac{4}{3} + \\frac{c}{3} = 3$, es decir, $\\frac{4 + c}{3} = 3$.\n3. Entonces 4 + c = 9, de donde c = 5.\n4. Verificación: $\\frac{5}{3}$ es irreductible y $\\frac{4}{3} + \\frac{5}{3} = \\frac{9}{3} = 3$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación planteada con el procedimiento correcto para resolverla:",
+      "columnaA": [
+        "1. $\\frac{2}{3} + \\frac{5}{6} - \\frac{1}{2}$",
+        "2. $\\frac{4}{9} \\times \\frac{3}{8}$",
+        "3. $\\frac{3}{4} \\div \\frac{1}{6}$"
+      ],
+      "columnaB": [
+        "a) Invertir la segunda y multiplicar obteniendo $\\frac{9}{2}$",
+        "b) Homogeneizar con mínimo común múltiplo 6 obteniendo 1",
+        "c) Multiplicar numeradores y denominadores obteniendo $\\frac{1}{6}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. MCM(3, 6, 2) = 6; homogeneizando: $\\frac{4}{6} + \\frac{5}{6} - \\frac{3}{6} = \\frac{6}{6} = 1$ (1b).\n2. Multiplicamos directo: $\\frac{4 \\times 3}{9 \\times 8} = \\frac{12}{72}$, que simplificado entre 12 da $\\frac{1}{6}$ (2c).\n3. Dividimos invirtiendo la segunda: $\\frac{3}{4} \\times \\frac{6}{1} = \\frac{18}{4} = \\frac{9}{2}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La fracción propia $\\frac{3}{4}$ se modifica sumando un mismo entero positivo k a ambos términos, y la nueva fracción resulta equivalente a $\\frac{5}{6}$. El valor de k es:",
+      "opts": [
+        "1",
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": 2,
+      "explicacion": "1. Planteamos la equivalencia: $\\frac{3 + k}{4 + k} = \\frac{5}{6}$.\n2. Aplicamos producto cruzado: $6(3 + k) = 5(4 + k)$.\n3. Operamos: $18 + 6k = 20 + 5k$, de donde $k = 2$.\n4. Verificación: $\\frac{3 + 2}{4 + 2} = \\frac{5}{6}$, y como k = 2 > 0, aumentó respecto de $\\frac{3}{4}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan dos fracciones irreductibles positivas $\\frac{a}{b}$ y $\\frac{c}{d}$ cuya suma es un número entero positivo k:\nI. Necesariamente el denominador b es igual a d.\nII. El máximo común divisor entre a y b es 1.\nIII. Ambas fracciones tienen que ser necesariamente propias.\nSon afirmaciones necesariamente correctas:",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por propiedad de suma de irreductibles igual a un entero, b = d (I es V).\n2. Por definición de fracción irreductible, sus términos tienen MCD igual a 1 (II es V).\n3. No tienen que ser propias; por ejemplo $\\frac{4}{3} + \\frac{5}{3} = 3$ usa dos fracciones impropias (III es F)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Evaluando la estructura de los números racionales frente a las operaciones básicas con enteros y fracciones:",
+      "proposiciones": [
+        {
+          "texto": "El entero -5 puede escribirse como $\\frac{-5}{1}$ conservando sus propiedades.",
+          "correct": true
+        },
+        {
+          "texto": "Al multiplicar $\\frac{3}{7}$ por su inverso multiplicativo el resultado es cero.",
+          "correct": false
+        },
+        {
+          "texto": "Cualquier cociente de dos racionales con divisor nulo pertenece a Q.",
+          "correct": false
+        },
+        {
+          "texto": "Sumar $\\frac{3}{7}$ y su inverso aditivo produce el valor cero.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Todo entero p equivale a p/1 en Q manteniendo sus propiedades (V).\n2. El producto por el inverso multiplicativo $\\frac{7}{3}$ da 1, no 0 (F).\n3. La división exige divisor distinto de cero (F).\n4. $\\frac{3}{7} + (-\\frac{3}{7}) = 0$ por definición de inverso aditivo (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al comparar $\\frac{2}{3}$ y $\\frac{5}{6}$, amplificamos $\\frac{2}{3}$ por 2 para obtener la equivalente ___1___ y, al ser homogéneas, concluimos que la mayor es ___2___.",
+      "opts": [
+        [
+          "$\\frac{4}{6}$",
+          "$\\frac{5}{6}$"
+        ],
+        [
+          "$\\frac{4}{6}$",
+          "$\\frac{2}{3}$"
+        ],
+        [
+          "$\\frac{2}{6}$",
+          "$\\frac{5}{6}$"
+        ],
+        [
+          "$\\frac{5}{6}$",
+          "$\\frac{4}{6}$"
+        ],
+        [
+          "$\\frac{3}{6}$",
+          "$\\frac{5}{6}$"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Amplificar $\\frac{2}{3}$ por 2 da $\\frac{2 \\times 2}{3 \\times 2} = \\frac{4}{6}$, manteniendo su valor.\n2. Ahora $\\frac{4}{6}$ y $\\frac{5}{6}$ son homogéneas con denominador 6.\n3. Como 5 > 4, la fracción mayor es $\\frac{5}{6}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada propiedad o regla con la condición límite que asegura su validez:",
+      "columnaA": [
+        "1. Inverso multiplicativo de a/b",
+        "2. Aumento constante $\\frac{a+k}{b+k} > \\frac{a}{b}$",
+        "3. Clausura de la división en Q"
+      ],
+      "columnaB": [
+        "a) Divisor diferente de cero",
+        "b) Fracción propia con k > 0",
+        "c) Número racional distinto de cero"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. Todo racional tiene inverso multiplicativo excepto el cero (1c).\n2. Sumar k positivo aumenta el valor cuando la fracción es propia, es decir menor que 1 (2b).\n3. El cociente en Q siempre está en Q siempre que el divisor sea distinto de cero (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bidón contiene $2 + \\frac{1}{3}$ litros de aceite y se le agrega $\\frac{1}{6}$ de litro. Si el total se reparte exactamente en botellas de $\\frac{1}{4}$ de litro, la cantidad de botellas llenadas es:",
+      "opts": [
+        "8",
+        "9",
+        "12",
+        "10",
+        "11"
+      ],
+      "correct": 3,
+      "explicacion": "1. Convertimos el número mixto a fracción impropia: $2 + \\frac{1}{3} = \\frac{7}{3}$.\n2. Sumamos $\\frac{7}{3} + \\frac{1}{6}$ con MCM(3, 6) = 6: $\\frac{14}{6} + \\frac{1}{6} = \\frac{15}{6}$.\n3. Simplificamos entre MCD(15, 6) = 3: resulta $\\frac{5}{2}$ litros.\n4. Dividimos $\\frac{5}{2} \\div \\frac{1}{4} = \\frac{5}{2} \\times \\frac{4}{1} = \\frac{20}{2} = 10$ botellas."
+    }
+  ]
+}

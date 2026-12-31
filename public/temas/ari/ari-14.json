@@ -1,0 +1,878 @@
+{
+  "curso": "Aritmética",
+  "tema": "Función de Euler",
+  "glosario": {
+    "Indicador de Euler": "Cantidad de enteros positivos primos entre sí.",
+    "Primos entre sí": "Números cuyo único divisor común es uno.",
+    "Descomposición canónica": "Producto de potencias de factores primos distintos.",
+    "Número primo": "Entero mayor que uno con dos divisores.",
+    "Fracción propia": "Fracción cuyo numerador es menor al denominador.",
+    "Fracción irreductible": "Fracción con numerador y denominador primos relativos.",
+    "Función multiplicativa": "Función que separa factores primos entre sí.",
+    "Residuo": "Valor que sobra en una división entera.",
+    "Máximo común divisor": "Mayor divisor entero compartido por dos números.",
+    "Mínimo común múltiplo": "Menor múltiplo positivo compartido por dos números."
+  },
+  "theory": [
+    {
+      "titulo": "Indicador de Euler",
+      "puntos": [
+        {
+          "texto": "El «indicador de Euler» cuenta enteros positivos primos entre sí con n.",
+          "explicacion": "Se representa con $\\phi(n)$ y considera únicamente los números enteros positivos menores o iguales que n. Su valor resulta útil cuando se necesita medir cuántos valores no comparten divisores con n sin enumerarlos uno por uno."
+        },
+        {
+          "texto": "El cálculo emplea la «descomposición canónica» de n en primos distintos.",
+          "explicacion": "Si $n = p_1^{k_1} \\times p_2^{k_2} \\times \\dots \\times p_r^{k_r}$ con primos distintos, entonces $\\phi(n) = p_1^{k_1-1}(p_1-1) \\times \\dots \\times p_r^{k_r-1}(p_r-1)$. Funciona porque elimina los múltiplos de cada factor primo distinto presente en n. Con $n = 12 = 2^2 \\times 3^1$, resulta $\\phi(12) = 2^{2-1}(2-1) \\times 3^{1-1}(3-1) = 2 \\times 1 \\times 1 \\times 2 = 4$."
+        },
+        {
+          "texto": "La «fórmula de producto» calcula $\\phi(n)$ multiplicando factores complementarios.",
+          "explicacion": "Se expresa como $\\phi(n) = n \\times (1 - \\frac{1}{p_1}) \\times \\dots \\times (1 - \\frac{1}{p_r})$, donde cada p es un primo distinto de n. Resulta equivalente a la descomposición canónica porque cada factor descuenta la fracción de múltiplos del primo correspondiente. Para $n = 12$, se obtiene $12 \\times (1 - \\frac{1}{2}) \\times (1 - \\frac{1}{3}) = 12 \\times \\frac{1}{2} \\times \\frac{2}{3} = 4$."
+        },
+        {
+          "texto": "El «caso unitario» establece que $\\phi(1) = 1$.",
+          "explicacion": "Ocurre porque el número 1 es el único entero positivo menor o igual que él mismo y es primo entre sí consigo mismo. Este valor sirve como caso base cuando se trabaja con propiedades que involucran al uno."
+        },
+        {
+          "texto": "Para todo «número primo» p se cumple que $\\phi(p) = p - 1$.",
+          "explicacion": "Un número primo no comparte factores con ninguno de los enteros positivos menores que él, por lo que todos resultan primos entre sí con p. Por ejemplo, para $p = 7$, se cumple $\\phi(7) = 7 - 1 = 6$."
+        },
+        {
+          "texto": "Para una «potencia de primo» se cumple $\\phi(p^k) = p^{k-1} \\times (p - 1)$.",
+          "explicacion": "Esta regla vale para todo exponente natural k y funciona porque el único factor primo que debe excluirse es p. Para $2^3 = 8$, el cálculo da $\\phi(2^3) = 2^{3-1} \\times (2 - 1) = 4 \\times 1 = 4$."
+        },
+        {
+          "texto": "También cuenta primos entre sí ubicados entre dos «múltiplos consecutivos».",
+          "explicacion": "La cantidad de números primos entre sí con n que aparecen entre dos múltiplos consecutivos de n es siempre igual a $\\phi(n)$. Esto sucede porque la condición de no compartir factores con n se repite de manera idéntica en cada bloque de longitud n."
+        }
+      ]
+    },
+    {
+      "titulo": "Suma de primos relativos",
+      "puntos": [
+        {
+          "texto": "La «suma total» de menores primos entre sí vale $\\frac{n \\times \\phi(n)}{2}$.",
+          "explicacion": "Se aplica cuando se desea sumar todos los enteros positivos menores que n y primos entre sí con n. Para $n = 6$, donde $\\phi(6) = 2$, la suma es $\\frac{6 \\times 2}{2} = 6$, que corresponde a $1 + 5$."
+        },
+        {
+          "texto": "Esta fórmula requiere la «condición» de que n sea mayor que 1.",
+          "explicacion": "Si n fuera 1, no existirían enteros positivos estrictamente menores que n para sumar y el valor no representaría una suma válida. La regla siempre excluye al propio n del conjunto sumado."
+        },
+        {
+          "texto": "La suma funciona porque los términos forman una «agrupación simétrica».",
+          "explicacion": "Los números menores que n y primos entre sí con él se distribuyen de forma simétrica respecto a la mitad de n. Al emparejar los extremos simétricos, la suma equivale al producto de la cantidad de términos por el promedio del conjunto."
+        }
+      ]
+    },
+    {
+      "titulo": "Fracciones propias irreductibles",
+      "puntos": [
+        {
+          "texto": "Existen $\\phi(n)$ «fracciones propias e irreductibles» con denominador n.",
+          "explicacion": "Permite contar directamente este tipo de fracciones sin escribirlas una por una a partir del denominador dado. Para un denominador $n = 6$, existen $\\phi(6) = 2$ fracciones que cumplen ambas condiciones."
+        },
+        {
+          "texto": "Esta igualdad aplica cuando el «numerador» es primo relativo con n.",
+          "explicacion": "Cada fracción propia exige un numerador entero positivo menor que n, y ser irreductible exige que no comparta factores con n. Por eso cada numerador válido coincide exactamente con un elemento contado por $\\phi(n)$."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema de Euler",
+      "puntos": [
+        {
+          "texto": "El «teorema de Euler» afirma que $a^{\\phi(n)}$ deja residuo 1 entre n.",
+          "explicacion": "Es un resultado de divisibilidad que garantiza un residuo unitario al dividir la potencia entre el módulo n. Con $a = 3$ y $n = 4$, donde $\\phi(4) = 2$, se obtiene $3^2 = 9$, cuyo residuo al dividir entre 4 es 1."
+        },
+        {
+          "texto": "El teorema se usa para reducir «exponentes grandes» en divisibilidad.",
+          "explicacion": "Permite simplificar potencias cuyo exponente sería inviable calcular directamente antes de dividir entre n. Al conocer que $a^{\\phi(n)}$ deja residuo 1, la potencia se puede acotar usando el valor de $\\phi(n)$."
+        },
+        {
+          "texto": "Su aplicación exige que a y n sean «primos entre sí».",
+          "explicacion": "Esta condición es obligatoria para que el teorema sea válido y nunca se debe omitir. Si a y n comparten algún factor primo, la potencia $a^{\\phi(n)}$ deja de cumplir la propiedad del residuo igual a 1."
+        },
+        {
+          "texto": "En el «caso primo», el exponente se reduce a $n - 1$.",
+          "explicacion": "Cuando el divisor n es un número primo, su indicador de Euler es exactamente $n - 1$. Con $a = 2$ y $n = 5$, la potencia $2^{5-1} = 2^4 = 16$ deja residuo 1 al dividirse entre 5."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades algebraicas",
+      "puntos": [
+        {
+          "texto": "La «función multiplicativa» cumple $\\phi(m \\times n) = \\phi(m) \\times \\phi(n)$.",
+          "explicacion": "Se aplica únicamente cuando m y n son primos entre sí, permitiendo separar el número en factores sin divisores comunes para simplificar el cálculo. Con $m = 2$ y $n = 3$, resulta $\\phi(2 \\times 3) = \\phi(2) \\times \\phi(3) = 1 \\times 2 = 2$."
+        },
+        {
+          "texto": "La «paridad» indica que $\\phi(n)$ siempre es par para $n \\ge 3$.",
+          "explicacion": "A partir de 3, el indicador de Euler nunca toma valores impares. Este rasgo sirve como criterio rápido de verificación al evaluar el resultado de un cálculo o una condición sobre n."
+        },
+        {
+          "texto": "Si m es par, la «duplicación» cumple $\\phi(2m) = 2 \\times \\phi(m)$.",
+          "explicacion": "Al multiplicar un número par por 2 no se agrega ningún factor primo nuevo, solo se incrementa el exponente del factor 2 ya existente. Para $m = 4$, se cumple $\\phi(8) = 2 \\times \\phi(4) = 2 \\times 2 = 4$."
+        },
+        {
+          "texto": "Si m es impar, la «duplicación» cumple $\\phi(2m) = \\phi(m)$.",
+          "explicacion": "Como 2 y m resultan primos entre sí cuando m es impar, por la propiedad multiplicativa $\\phi(2m) = \\phi(2) \\times \\phi(m) = 1 \\times \\phi(m)$. Para $m = 3$, se obtiene $\\phi(6) = \\phi(3) = 2$."
+        },
+        {
+          "texto": "Para una «potencia de entero» vale $\\phi(n^m) = n^{m-1} \\times \\phi(n)$.",
+          "explicacion": "Esta propiedad se cumple para todo exponente natural m y evita recalcular la descomposición completa cuando se conoce $\\phi(n)$. Con $n = 6$ y $m = 2$, se obtiene $\\phi(6^2) = 6^{2-1} \\times \\phi(6) = 6 \\times 2 = 12$."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación con divisores comunes",
+      "puntos": [
+        {
+          "texto": "Con el «Máximo común divisor (MCD)» d, $\\phi(m \\times n) = \\frac{\\phi(m) \\times \\phi(n) \\times d}{\\phi(d)}$.",
+          "explicacion": "Se utiliza cuando m y n sí comparten factores primos, corrigiendo la fórmula multiplicativa mediante su Máximo común divisor (MCD) representado por d. Con $m = 4$ y $n = 6$, donde $d = 2$, resulta $\\frac{2 \\times 2 \\times 2}{1} = 8$, igual a $\\phi(24)$."
+        },
+        {
+          "texto": "Con el «Mínimo común múltiplo (MCM)» se cumple $\\phi(MCM(m, n)) \\times \\phi(MCD(m, n)) = \\phi(m) \\times \\phi(n)$.",
+          "explicacion": "Esta identidad enlaza los indicadores del producto del Mínimo común múltiplo (MCM) y el Máximo común divisor (MCD) con los indicadores de los números originales. Con $m = 4$ y $n = 6$, cuyo MCM es 12 y MCD es 2, se cumple $\\phi(12) \\times \\phi(2) = 4 \\times 1 = 4 = 2 \\times 2 = \\phi(4) \\times \\phi(6)$."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico etiqueta lotes del 1 al 18 y selecciona solo aquellos cuyo código no comparte divisores mayores que 1 con 18. La cantidad de lotes elegidos es",
+      "opts": [
+        "6",
+        "5",
+        "4",
+        "8",
+        "9"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: enteros del 1 al 18 primos entre sí con 18. 2. Relación: indicador de Euler $\\phi(18)$. 3. Operación: $18 = 2^1 \\times 3^2$, luego $\\phi(18) = 2^{0}(1) \\times 3^{1}(2) = 6$. 4. Validez: los códigos son 1, 5, 7, 11, 13 y 17. 5. Distractores: 9 solo quita pares; 8 descuenta solo múltiplos de 2 y 3 sin corregir comunes; 5 omite al 1; 4 confunde con $\\phi(12)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para diseñar turnos sin coincidir con un ciclo de 72 horas, un coordinador descompone 72 en factores primos distintos y calcula su indicador de Euler. El resultado correcto es",
+      "opts": [
+        "16",
+        "18",
+        "24",
+        "32",
+        "36"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $n = 72$. 2. Relación: descomposición canónica $72 = 2^3 \\times 3^2$. 3. Operación: $\\phi(72) = 2^{3-1}(2-1) \\times 3^{2-1}(3-1) = 4 \\times 1 \\times 3 \\times 2 = 24$. 4. Validez: se excluyen múltiplos de 2 y 3. 5. Distractores: 36 divide solo entre 2; 16 resta 1 al exponente equivocado; 18 usa $\\phi(27)$; 32 aplica un factor extra de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el indicador de 30 mediante la fórmula de producto de Euler, se multiplican 30 por factores complementarios. La expresión que arroja el valor exacto es",
+      "opts": [
+        "15",
+        "12",
+        "10",
+        "6",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $30 = 2 \\times 3 \\times 5$. 2. Relación: $\\phi(30) = 30 \\times (1-\\frac{1}{2})(1-\\frac{1}{3})(1-\\frac{1}{5})$. 3. Operación: $30 \\times \\frac{1}{2} \\times \\frac{2}{3} \\times \\frac{4}{5} = 8$. 4. Validez: coincide con los 8 primos relativos menores que 30. 5. Distractores: 15 omite los factores 3 y 5; 10 omite el 5; 12 descuenta mal un factor; 6 multiplica mal los numeradores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una serie de códigos del 1 al 5, un sistema requiere el valor de $\\phi(1)$ como parámetro inicial junto con $\\phi(5)$. Al sumar ambos valores se obtiene",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: se pide $\\phi(1) + \\phi(5)$. 2. Relación: caso unitario $\\phi(1) = 1$ y primo $\\phi(5) = 4$. 3. Operación: $1 + 4 = 5$. 4. Validez: el 1 es primo entre sí consigo mismo. 5. Distractores: 4 asume $\\phi(1) = 0$; 6 usa $\\phi(5) = 5$; 7 y 8 suman valores incorrectos de los indicadores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio codifica muestras usando un número primo p como base. Si el indicador de Euler de p resulta igual a 12, el valor del primo p es",
+      "opts": [
+        "11",
+        "12",
+        "14",
+        "13",
+        "15"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: p es primo y $\\phi(p) = 12$. 2. Relación: para todo primo p se cumple $\\phi(p) = p - 1$. 3. Operación: $p - 1 = 12$, entonces $p = 13$. 4. Validez: 13 es primo y todos los menores que él son coprimos con 13. 5. Distractores: 11 resta 1 en vez de sumar; 12 iguala p a $\\phi(p)$; 14 y 15 ni siquiera son primos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un módulo de control tiene tamaño $27 = 3^3$. Para saber cuántos estados son primos entre sí con 27, un estudiante analiza los siguientes enunciados:\\nI. Se calcula como $3^2 \\times 2 = 18$.\\nII. Solo se excluyen los múltiplos de 3.\\nIII. Si el exponente baja a 2, el indicador se reduce a la tercera parte.\\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $n = 3^3$. 2. I es verdadero: $\\phi(3^3) = 3^{3-1}(3-1) = 9 \\times 2 = 18$. 3. II es verdadero: el único primo distinto en 27 es 3. 4. III es verdadero: $\\phi(3^2) = 3^1 \\times 2 = 6$, que es la tercera parte de 18. 5. Distractores: omiten al menos uno de los tres enunciados verdaderos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre los múltiplos consecutivos 40 y 60 de 20, un inspector cuenta los números que son primos entre sí con 20. La cantidad obtenida es",
+      "opts": [
+        "8",
+        "6",
+        "4",
+        "10",
+        "12"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: intervalo entre 40 y 60 (múltiplos consecutivos de 20). 2. Relación: entre dos múltiplos consecutivos de n hay exactamente $\\phi(n)$ primos entre sí con n. 3. Operación: $20 = 2^2 \\times 5$, luego $\\phi(20) = 2(1) \\times 4 = 8$. 4. Validez: se repite cada bloque de 20. 5. Distractores: 10 solo quita pares; 12 agrega valores no coprimos; 4 y 6 subestiman la cantidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una pista circular numerada del 1 al 18, se premian todos los tramos menores que 18 cuyo número es primo entre sí con 18. La suma de los números premiados es",
+      "opts": [
+        "48",
+        "60",
+        "54",
+        "72",
+        "108"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $n = 18$ y $\\phi(18) = 6$. 2. Relación: suma $= \\frac{n \\times \\phi(n)}{2}$. 3. Operación: $\\frac{18 \\times 6}{2} = 54$. 4. Validez: $1+5+7+11+13+17 = 54$. 5. Distractores: 108 olvida dividir entre 2; 72 y 60 usan un $\\phi(18)$ erróneo; 48 resta 6 por error."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la fórmula de suma de los menores que n y primos entre sí con n, analice los enunciados:\\nI. Para $n = 1$, la fórmula da un conjunto vacío de sumandos.\\nII. El propio número n siempre queda excluido de la suma.\\nIII. La regla funciona sin cambios para $n = 1$.\\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: condición de la fórmula de suma. 2. I es verdadero: no hay enteros positivos menores que 1. 3. II es verdadero: la suma incluye solo valores estrictamente menores que n. 4. III es falso: se requiere $n > 1$. 5. Distractores: eligen III como cierto o descartan I o II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la suma de los enteros positivos menores que n y primos entre sí con n es 60, y se sabe que $\\phi(n) = 8$, el promedio aritmético de esos números es",
+      "opts": [
+        "6,5",
+        "7",
+        "8",
+        "7,5",
+        "15"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: suma $= 60$, cantidad $= \\phi(n) = 8$. 2. Relación: por agrupación simétrica, la suma es cantidad por la mitad de n. 3. Operación: $\\frac{n \\times 8}{2} = 60$, entonces $n = 15$ y el promedio es $\\frac{60}{8} = 7,5$. 4. Validez: coincide con $\\frac{n}{2} = 7,5$. 5. Distractores: 15 es el valor de n; 8 confunde cantidad con promedio; 7 y 6,5 redondean mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fábrica empaca porciones representadas por fracciones propias e irreductibles cuyo denominador es 24. La cantidad total de empaques distintos posibles es",
+      "opts": [
+        "8",
+        "6",
+        "10",
+        "12",
+        "16"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: denominador $n = 24$. 2. Relación: cantidad $= \\phi(24)$. 3. Operación: $24 = 2^3 \\times 3$, luego $\\phi(24) = 2^2(1) \\times 3^0(2) = 8$. 4. Validez: los numeradores válidos son 1, 5, 7, 11, 13, 17, 19 y 23. 5. Distractores: 12 solo excluye pares; 16 confunde con $\\phi(40)$; 6 y 10 restan mal los factores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para contar fracciones propias e irreductibles de denominador 15, un alumno evalúa qué numeradores deben considerarse. La condición exacta que cumple cada numerador válido es",
+      "opts": [
+        "Menor que 15 y impar",
+        "Divisor de 15 menor que 15",
+        "Menor o igual que 15 y impar",
+        "Mayor que 1 y primo con 15",
+        "Menor que 15 y primo con 15"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: fracciones propias e irreductibles con denominador 15. 2. Relación: propia exige numerador menor que 15; irreductible exige que sea primo entre sí con 15. 3. Operación: todos esos numeradores coinciden con los contados por $\\phi(15) = 8$. 4. Validez: incluye al 1 y excluye múltiplos de 3 y 5. 5. Distractores: omiten múltiplos de 3, incluyen 15, excluyen al 1 o piden divisores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir $3^{8}$ entre 20, sabiendo que 3 y 20 son primos entre sí y que $\\phi(20) = 8$, el residuo obtenido es",
+      "opts": [
+        "0",
+        "3",
+        "1",
+        "7",
+        "9"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $a = 3$, $n = 20$, $\\phi(20) = 8$. 2. Relación: teorema de Euler, $a^{\\phi(n)}$ deja residuo 1 entre n. 3. Operación: como 3 y 20 son primos entre sí, $3^8$ deja residuo 1 al dividirse entre 20. 4. Validez: se cumplen todas las condiciones del teorema. 5. Distractores: 3 y 9 toman residuos de potencias menores; 0 y 7 confunden con división exacta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista quiere hallar el residuo de $7^{13}$ entre 15 sin calcular la potencia completa. Usando el teorema de Euler, el exponente 13 puede reemplazarse directamente por",
+      "opts": [
+        "1",
+        "5",
+        "3",
+        "7",
+        "9"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: base 7, módulo 15, exponente 13. 2. Relación: $\\phi(15) = 2 \\times 4 = 8$, así que $7^8$ deja residuo 1 entre 15. 3. Operación: $13 = 8 + 5$, por lo que $7^{13}$ deja el mismo residuo que $7^5$. 4. Validez: 7 y 15 son primos entre sí. 5. Distractores: 1 y 3 dividen entre 12 o 10; 7 y 9 restan mal el módulo del exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al teorema de Euler al dividir $a^{\\phi(n)}$ entre n, evalúe los siguientes enunciados:\\nI. Si $a = 6$ y $n = 9$, el residuo es obligatoriamente 1.\\nII. Si $a = 5$ y $n = 12$, el residuo es 1.\\nIII. Que a y n sean primos entre sí es requisito obligatorio.\\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: tres casos sobre el teorema de Euler. 2. I es falso: 6 y 9 comparten el factor 3, por lo que no aplica el teorema. 3. II es verdadero: 5 y 12 son primos entre sí. 4. III es verdadero: es condición obligatoria. 5. Distractores: aceptan el caso I o descartan el II o el III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se divide $2^{10}$ entre el número primo 7, aprovechando el caso primo del teorema de Euler, el residuo resultante es",
+      "opts": [
+        "2",
+        "1",
+        "3",
+        "4",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $a = 2$, $n = 7$ (primo), exponente 10. 2. Relación: en el caso primo, $2^{7-1} = 2^6$ deja residuo 1 entre 7. 3. Operación: $10 = 6 + 4$, entonces $2^{10}$ equivale a $2^4 = 16$, y 16 entre 7 deja residuo 2. 4. Validez: 2 y 7 son primos entre sí. 5. Distractores: 4 confunde con $2^{10 \\bmod 7}$; 1 asume residuo unitario directo; 3 y 6 fallan en la división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se sabe que $\\phi(9) = 6$ y $\\phi(10) = 4$, y ambos números no comparten factores primos, el valor de $\\phi(90)$ es",
+      "opts": [
+        "10",
+        "18",
+        "24",
+        "20",
+        "30"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: 9 y 10 son primos entre sí, $\\phi(9) = 6$ y $\\phi(10) = 4$. 2. Relación: función multiplicativa, $\\phi(9 \\times 10) = \\phi(9) \\times \\phi(10)$. 3. Operación: $6 \\times 4 = 24$. 4. Validez: coincide con $90 = 2 \\times 3^2 \\times 5$. 5. Distractores: 10 suma los valores; 18 y 20 cometen errores de producto; 30 divide mal 90."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma haber hallado un entero $n \\ge 3$ cuyo indicador de Euler es un número impar. De acuerdo con la paridad de $\\phi(n)$, se concluye que",
+      "opts": [
+        "Es válido solo si n es primo",
+        "Es imposible para todo n desde 3",
+        "Es válido si n es potencia impar",
+        "Ocurre cuando n es múltiplo de 3",
+        "Solo sucede si n supera a 10"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: supuesto $\\phi(n)$ impar para $n \\ge 3$. 2. Relación: la propiedad de paridad afirma que $\\phi(n)$ siempre es par para $n \\ge 3$. 3. Operación: no existe ningún caso que contradiga esta regla. 4. Validez: los únicos casos con $\\phi(n)$ impar son $n = 1$ y $n = 2$. 5. Distractores: inventan excepciones inexistentes para primos, potencias o múltiplos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que m es un número par y que $\\phi(m) = 12$, el valor que corresponde a $\\phi(2m)$ es",
+      "opts": [
+        "12",
+        "18",
+        "48",
+        "36",
+        "24"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: m es par y $\\phi(m) = 12$. 2. Relación: duplicación para m par, $\\phi(2m) = 2 \\times \\phi(m)$. 3. Operación: $2 \\times 12 = 24$. 4. Validez: al duplicar un par solo aumenta el exponente del factor 2. 5. Distractores: 12 aplica erróneamente la regla de impar; 18, 36 y 48 multiplican mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si m es un entero impar cuyo indicador de Euler es $\\phi(m) = 16$, el valor de $\\phi(2m)$ es",
+      "opts": [
+        "8",
+        "12",
+        "24",
+        "16",
+        "32"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: m es impar y $\\phi(m) = 16$. 2. Relación: duplicación para m impar, $\\phi(2m) = \\phi(m)$. 3. Operación: como 2 y m son primos entre sí, $\\phi(2m) = 1 \\times 16 = 16$. 4. Validez: no duplica el valor. 5. Distractores: 32 aplica la regla para par; 8 divide entre 2; 12 y 24 alteran el factor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado que $\\phi(15) = 8$, un programador debe calcular $\\phi(225)$ notando que $225 = 15^2$. Usando la regla de potencia de entero, obtiene",
+      "opts": [
+        "120",
+        "30",
+        "64",
+        "16",
+        "225"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $n = 15$, $m = 2$, $\\phi(15) = 8$. 2. Relación: $\\phi(n^m) = n^{m-1} \\times \\phi(n)$. 3. Operación: $\\phi(15^2) = 15^{2-1} \\times 8 = 15 \\times 8 = 120$. 4. Validez: $225 = 3^2 \\times 5^2$, luego $\\phi(225) = 3(2) \\times 5(4) = 120$. 5. Distractores: 64 eleva $\\phi(15)$ al cuadrado; 16 duplica; 30 multiplica por 2 en vez de 8."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen $m = 12$ y $n = 18$, cuyo Máximo común divisor (MCD) es 6. Sabiendo que $\\phi(12) = 4$, $\\phi(18) = 6$ y $\\phi(6) = 2$, el valor de $\\phi(12 \\times 18)$ es",
+      "opts": [
+        "24",
+        "36",
+        "72",
+        "48",
+        "144"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $\\phi(m) = 4$, $\\phi(n) = 6$, $d = 6$, $\\phi(d) = 2$. 2. Relación: $\\phi(m \\times n) = \\frac{\\phi(m) \\times \\phi(n) \\times d}{\\phi(d)}$. 3. Operación: $\\frac{4 \\times 6 \\times 6}{2} = \\frac{144}{2} = 72$. 4. Validez: corrige los factores comunes compartidos por 12 y 18. 5. Distractores: 24 solo multiplica $\\phi(12)\\phi(18)$; 144 olvida dividir entre $\\phi(6)$; 36 y 48 operan mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para los números 12 y 18 se cumple que su Máximo común divisor (MCD) es 6 y su Mínimo común múltiplo (MCM) es 36. Analice:\\nI. $\\phi(36) \\times \\phi(6) = 24$.\\nII. $\\phi(12) \\times \\phi(18) = 24$.\\nIII. $\\phi(36) = 12$.\\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $m = 12$, $n = 18$, MCD $= 6$, MCM $= 36$. 2. III es verdadero: $36 = 2^2 \\times 3^2$, luego $\\phi(36) = 12$. 3. I es verdadero: $\\phi(36) \\times \\phi(6) = 12 \\times 2 = 24$. 4. II es verdadero: $\\phi(12) \\times \\phi(18) = 4 \\times 6 = 24$. 5. Distractores: omiten al menos una afirmación verdadera."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico numera piezas del 1 al 24 y aparta las menores que 24 cuyos números son primos entre sí con 24. La suma de los números de las piezas apartadas es",
+      "opts": [
+        "64",
+        "72",
+        "96",
+        "120",
+        "192"
+      ],
+      "correct": 2,
+      "explicacion": "1. Descomponer 24: $24 = 2^3 \\times 3$. 2. Calcular indicador: $\\phi(24) = 2^2(1) \\times 3^0(2) = 8$. 3. Aplicar suma (como $24 > 1$): $\\frac{24 \\times 8}{2} = 96$. 4. Verificar: 192 omite dividir entre 2; 72 y 120 usan un indicador erróneo."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un taller clasifica fracciones propias e irreductibles con denominador 30 y las compara con las de denominador 15. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Con denominador 15 existen exactamente 8 fracciones propias e irreductibles.",
+          "correct": true
+        },
+        {
+          "texto": "Como 15 es impar, con denominador 30 existen 16 fracciones propias e irreductibles.",
+          "correct": false
+        },
+        {
+          "texto": "Ambas cantidades resultan iguales por la propiedad de duplicación impar.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Calcular $\\phi(15)$: $15 = 3 \\times 5$, luego $\\phi(15) = 2 \\times 4 = 8$ (primera verdadera). 2. Como 15 es impar, $\\phi(30) = \\phi(2 \\times 15) = \\phi(15) = 8$ (segunda falsa, tercera verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $m = 4$ y $n = 9$, ambos son ___1___ entre sí; como $\\phi(4) = 2$ y $\\phi(9) = 6$, resulta $\\phi(36) = $ ___2___, un número ___3___.",
+      "opts": [
+        [
+          "múltiplos",
+          "12",
+          "par"
+        ],
+        [
+          "múltiplos",
+          "8",
+          "impar"
+        ],
+        [
+          "primos",
+          "8",
+          "par"
+        ],
+        [
+          "iguales",
+          "12",
+          "impar"
+        ],
+        [
+          "primos",
+          "12",
+          "par"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. 4 y 9 no comparten factores primos, son primos entre sí. 2. Por función multiplicativa, $\\phi(36) = \\phi(4) \\times \\phi(9) = 2 \\times 6 = 12$. 3. Como $36 \\ge 3$, su indicador es par."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada número con la cantidad de fracciones propias e irreductibles que tienen ese denominador o su valor de indicador de Euler:",
+      "columnaA": [
+        "1. $n = 1$",
+        "2. $n = 13$",
+        "3. $n = 27$"
+      ],
+      "columnaB": [
+        "a) 12",
+        "b) 18",
+        "c) 1"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Para $n = 1$, caso unitario $\\phi(1) = 1$ (1c). 2. Para $n = 13$ (primo), $\\phi(13) = 13 - 1 = 12$ (2a). 3. Para $n = 27 = 3^3$, $\\phi(27) = 3^2 \\times 2 = 18$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema genera una clave igual al residuo de $2^{25}$ entre 15. Considerando que 2 y 15 son primos entre sí y descomponiendo 15 en factores primos, la clave generada es",
+      "opts": [
+        "1",
+        "2",
+        "4",
+        "8",
+        "14"
+      ],
+      "correct": 1,
+      "explicacion": "1. Como $15 = 3 \\times 5$ (PESI), $\\phi(15) = \\phi(3) \\times \\phi(5) = 2 \\times 4 = 8$. 2. Por teorema de Euler, $2^8$ deja residuo 1 entre 15. 3. $25 = 8 \\times 3 + 1$, luego $2^{25}$ deja el mismo residuo que $2^1 = 2$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una competencia se asignan dorsales del 1 al 20 y se eligen los primos entre sí con 20. Luego se repite el proceso hasta 40. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "Hay exactamente 8 dorsales elegidos menores que 20.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de los dorsales elegidos menores que 20 es 80.",
+          "correct": true
+        },
+        {
+          "texto": "Al duplicar 20 a 40, la cantidad de dorsales elegidos sigue siendo 8.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $\\phi(20) = \\phi(2^2 \\times 5) = 2 \\times 4 = 8$ (verdadera). 2. Suma $= \\frac{20 \\times 8}{2} = 80$ (verdadera). 3. Como 20 es par, $\\phi(40) = 2 \\times \\phi(20) = 16$, no 8 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para $m = 6$ y $n = 9$, su MCD es ___1___; como $\\phi(6) = 2$, $\\phi(9) = 6$ y $\\phi(3) = 2$, se obtiene $\\phi(54) = $ ___2___.",
+      "opts": [
+        [
+          "2",
+          "18"
+        ],
+        [
+          "3",
+          "12"
+        ],
+        [
+          "3",
+          "24"
+        ],
+        [
+          "6",
+          "18"
+        ],
+        [
+          "3",
+          "18"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. El Máximo común divisor (MCD) de 6 y 9 es $d = 3$. 2. Aplicando $\\phi(m \\times n) = \\frac{\\phi(m) \\times \\phi(n) \\times d}{\\phi(d)} = \\frac{2 \\times 6 \\times 3}{2} = 18$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "A partir de $\\phi(12) = 4$, relacione cada expresión derivada con el valor exacto de su indicador de Euler:",
+      "columnaA": [
+        "1. $\\phi(24)$",
+        "2. $\\phi(36)$",
+        "3. $\\phi(144)$"
+      ],
+      "columnaB": [
+        "a) 12",
+        "b) 48",
+        "c) 8"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como 12 es par, $\\phi(24) = 2 \\times 4 = 8$ (1c). 2. Por función multiplicativa, $\\phi(36) = \\phi(4) \\times \\phi(9) = 2 \\times 6 = 12$ (2a). 3. Como $144 = 12^2$, $\\phi(144) = 12^{1} \\times 4 = 48$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se suman todos los enteros positivos menores que 30 y primos entre sí con 30; luego, al resultado se le suma el residuo de $3^{14}$ entre 10. El valor total obtenido es",
+      "opts": [
+        "121",
+        "123",
+        "127",
+        "129",
+        "131"
+      ],
+      "correct": 3,
+      "explicacion": "1. $\\phi(30) = 8$, por lo que la suma es $\\frac{30 \\times 8}{2} = 120$. 2. Para $3^{14}$ entre 10: $\\phi(10) = 4$, 3 y 10 son PESI, $14 = 4 \\times 3 + 2$, así que el residuo equivale a $3^2 = 9$. 3. Total: $120 + 9 = 129$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante intenta reducir tres potencias aplicando el teorema de Euler. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Al dividir $5^{19}$ entre 12, el exponente se reduce a 3 porque $\\phi(12) = 4$.",
+          "correct": true
+        },
+        {
+          "texto": "Al dividir $4^{8}$ entre 10, se garantiza residuo 1 por ser $\\phi(10) = 4$.",
+          "correct": false
+        },
+        {
+          "texto": "Al dividir $3^{12}$ entre 13, se garantiza residuo 1 por ser 13 un número primo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. 5 y 12 son PESI, $\\phi(12)=4$, $19 = 4(4)+3$ (verdadera). 2. 4 y 10 comparten el factor 2, no aplica el teorema (falsa). 3. 3 y 13 son PESI y $\\phi(13) = 12$ (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para $m = 6$ y $n = 9$, su MCM es ___1___ y su MCD es ___2___; así $\\phi(MCM) \\times \\phi(MCD) = $ ___3___.",
+      "opts": [
+        [
+          "18",
+          "3",
+          "12"
+        ],
+        [
+          "18",
+          "6",
+          "12"
+        ],
+        [
+          "9",
+          "3",
+          "6"
+        ],
+        [
+          "18",
+          "3",
+          "6"
+        ],
+        [
+          "12",
+          "3",
+          "12"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. MCM(6, 9) = 18 y MCD(6, 9) = 3. 2. $\\phi(18) = 6$ y $\\phi(3) = 2$. 3. Producto: $6 \\times 2 = 12$, igual a $\\phi(6) \\times \\phi(9) = 2 \\times 6$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada valor de n con la suma de los enteros positivos menores que n y primos entre sí con n:",
+      "columnaA": [
+        "1. $n = 12$",
+        "2. $n = 15$",
+        "3. $n = 18$"
+      ],
+      "columnaB": [
+        "a) 54",
+        "b) 24",
+        "c) 60"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. $n = 12$: $\\phi(12)=4$, suma $= \\frac{12 \\times 4}{2} = 24$ (1b). 2. $n = 15$: $\\phi(15)=8$, suma $= \\frac{15 \\times 8}{2} = 60$ (2c). 3. $n = 18$: $\\phi(18)=6$, suma $= \\frac{18 \\times 6}{2} = 54$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La cantidad de fracciones propias e irreductibles con denominador 12 se usa para calcular $\\phi(12^2)$; luego se duplica el resultado para hallar $\\phi(2 \\times 12^2)$. El valor final obtenido es",
+      "opts": [
+        "48",
+        "72",
+        "96",
+        "120",
+        "144"
+      ],
+      "correct": 2,
+      "explicacion": "1. $\\phi(12) = 4$. 2. Por potencia de entero: $\\phi(12^2) = 12^1 \\times 4 = 48$. 3. Como $12^2 = 144$ es par, por duplicación: $\\phi(2 \\times 144) = 2 \\times 48 = 96$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan los números primos entre sí con 40 ubicados en distintos intervalos. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "Entre 40 y 80 existen exactamente 16 números primos entre sí con 40.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de los menores que 40 y primos entre sí con 40 es 320.",
+          "correct": true
+        },
+        {
+          "texto": "El indicador $\\phi(40)$ resulta impar por tener solo dos primos distintos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $40 = 2^3 \\times 5$, así que $\\phi(40) = 4 \\times 4 = 16$ (primera verdadera). 2. Suma $= \\frac{40 \\times 16}{2} = 320$ (segunda verdadera). 3. Para $n \\ge 3$, $\\phi(n)$ siempre es par (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al dividir $7^{13}$ entre 15, como $\\phi(15) = $ ___1___ y ambos son primos entre sí, $7^{13}$ deja igual residuo que $7$ elevado a ___2___.",
+      "opts": [
+        [
+          "6",
+          "1"
+        ],
+        [
+          "8",
+          "5"
+        ],
+        [
+          "8",
+          "3"
+        ],
+        [
+          "4",
+          "1"
+        ],
+        [
+          "6",
+          "5"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. $\\phi(15) = 15 \\times \\frac{2}{3} \\times \\frac{4}{5} = 8$. 2. Dividiendo el exponente 13 entre 8 queda residuo 5, así que $7^{13}$ deja igual residuo que $7^5$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Aplicando el teorema de Euler y su caso primo, relacione cada potencia con su residuo al dividirse entre el módulo indicado:",
+      "columnaA": [
+        "1. $2^{10}$ entre 7",
+        "2. $3^{14}$ entre 10",
+        "3. $5^{19}$ entre 12"
+      ],
+      "columnaB": [
+        "a) 5",
+        "b) 2",
+        "c) 9"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. $\\phi(7)=6$, $10 \\equiv 4$, $2^4=16$ deja residuo 2 (1b). 2. $\\phi(10)=4$, $14 \\equiv 2$, $3^2=9$ deja residuo 9 (2c). 3. $\\phi(12)=4$, $19 \\equiv 3$, $5^3=125$ deja residuo 5 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Conociendo que $\\phi(12) = 4$, $\\phi(18) = 6$, MCD(12, 18) = 6 y $\\phi(6) = 2$, se calcula $\\phi(12 \\times 18)$ y se le suma el número de fracciones propias irreductibles con denominador 36. El resultado es",
+      "opts": [
+        "78",
+        "80",
+        "82",
+        "84",
+        "96"
+      ],
+      "correct": 3,
+      "explicacion": "1. $\\phi(12 \\times 18) = \\frac{4 \\times 6 \\times 6}{2} = 72$. 2. Fracciones con denominador 36: $\\phi(36) = 12$. 3. Suma final: $72 + 12 = 84$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un analista estudia el número $n = 25 = 5^2$ y su doble $2n = 50$. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "Por potencia de primo, $\\phi(25)$ vale 20.",
+          "correct": true
+        },
+        {
+          "texto": "Como 25 es impar, $\\phi(50)$ también vale 20.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de primos relativos menores que 25 es mayor que la de 50.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $\\phi(5^2) = 5^1(4) = 20$ (verdadera). 2. Como 25 es impar, $\\phi(50) = \\phi(25) = 20$ (verdadera). 3. Suma(25) $= 250$ y suma(50) $= 500$, por lo que 25 no supera a 50 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Entre 20 y 40 hay ___1___ números primos entre sí con 20; por eso, $3^{21}$ deja igual residuo entre 20 que $3$ elevado a ___2___, es decir, ___3___.",
+      "opts": [
+        [
+          "8",
+          "5",
+          "3"
+        ],
+        [
+          "4",
+          "1",
+          "3"
+        ],
+        [
+          "8",
+          "1",
+          "9"
+        ],
+        [
+          "8",
+          "1",
+          "3"
+        ],
+        [
+          "10",
+          "1",
+          "3"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Entre dos múltiplos consecutivos de 20 hay $\\phi(20) = 8$. 2. Por teorema de Euler, $3^8$ deja residuo 1 entre 20; $21 = 8(2) + 1$, así que equivale a $3^1 = 3$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación sobre el indicador de Euler con el valor numérico exacto obtenido:",
+      "columnaA": [
+        "1. $\\phi(6^2)$",
+        "2. $\\phi(2 \\times 45)$",
+        "3. $\\phi(2 \\times 20)$"
+      ],
+      "columnaB": [
+        "a) 24",
+        "b) 12",
+        "c) 16"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Potencia de entero: $\\phi(6^2) = 6 \\times \\phi(6) = 6 \\times 2 = 12$ (1b). 2. Duplicación impar: 45 es impar y $\\phi(45) = 24$, así que $\\phi(90) = 24$ (2a). 3. Duplicación par: 20 es par y $\\phi(20) = 8$, así que $\\phi(40) = 2 \\times 8 = 16$ (3c)."
+    }
+  ]
+}

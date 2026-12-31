@@ -1,0 +1,1021 @@
+{
+  "curso": "Aritmética",
+  "tema": "Terciles y Cuartiles",
+  "glosario": {
+    "tercil": "Valor que divide datos ordenados en tres partes.",
+    "cuartil": "Valor que divide datos ordenados en cuatro partes.",
+    "percentil": "Medida porcentual que incluye terciles y cuartiles.",
+    "mediana": "Valor central equivalente al segundo cuartil.",
+    "interpolación": "Estimación intermedia usando la parte decimal.",
+    "amplitud": "Tamaño o recorrido numérico de un intervalo.",
+    "frecuencia acumulada": "Suma progresiva de frecuencias hasta cierta clase.",
+    "frecuencia absoluta": "Cantidad de datos contenidos en un intervalo.",
+    "rango intercuartílico": "Diferencia entre el tercer y primer cuartil.",
+    "valor atípico": "Dato extremo que no altera el rango intercuartílico."
+  },
+  "theory": [
+    {
+      "titulo": "Definiciones",
+      "puntos": [
+        {
+          "texto": "Los «terciles» dividen datos ordenados en tres partes iguales.",
+          "explicacion": "Se emplean exactamente dos valores de corte, llamados primer tercil (T1) y segundo tercil (T2), para separar el conjunto en tres segmentos con igual proporción de datos."
+        },
+        {
+          "texto": "Los «cuartiles» dividen datos ordenados en cuatro partes iguales.",
+          "explicacion": "Utilizan tres valores de corte, denominados primer cuartil (Q1), segundo cuartil (Q2) y tercer cuartil (Q3), que fragmentan el total en cuatro tramos idénticos."
+        },
+        {
+          "texto": "Estas medidas exigen ordenar los datos de menor a mayor.",
+          "explicacion": "Este requisito es obligatorio tanto para datos sueltos como para tablas agrupadas, pues la ubicación relativa carece de sentido sobre valores desordenados."
+        },
+        {
+          "texto": "Los terciles y cuartiles son casos particulares de percentiles.",
+          "explicacion": "Ambos conceptos pertenecen a la misma familia de particiones porcentuales, aunque suelen calcularse directamente mediante sus propias fórmulas de posición para simplificar el análisis."
+        }
+      ]
+    },
+    {
+      "titulo": "Equivalencias de terciles",
+      "puntos": [
+        {
+          "texto": "El «primer tercil» (T1) corresponde al tercio inferior.",
+          "explicacion": "Representa la fracción $1 \\div 3$ del conjunto ordenado, lo que equivale a un porcentaje acumulado de 33,3 % de los datos."
+        },
+        {
+          "texto": "El «segundo tercil» (T2) corresponde al tercio superior.",
+          "explicacion": "Representa la fracción $2 \\div 3$ del conjunto ordenado, acumulando exactamente el 66,6 % de los datos antes de alcanzar ese corte."
+        }
+      ]
+    },
+    {
+      "titulo": "Equivalencias de cuartiles",
+      "puntos": [
+        {
+          "texto": "El «primer cuartil» (Q1) equivale al percentil 25.",
+          "explicacion": "Corresponde a la fracción $1 \\div 4$ del conjunto ordenado, dejando acumulado el 25 % de las observaciones."
+        },
+        {
+          "texto": "El «segundo cuartil» (Q2) equivale al percentil 50.",
+          "explicacion": "Corresponde a la fracción $2 \\div 4$ de los datos, es decir, la mitad exacta, por lo que coincide con la mediana del conjunto."
+        },
+        {
+          "texto": "El «tercer cuartil» (Q3) equivale al percentil 75.",
+          "explicacion": "Corresponde a la fracción $3 \\div 4$ del total ordenado, acumulando el 75 % de los datos antes de ese punto."
+        }
+      ]
+    },
+    {
+      "titulo": "Terciles no agrupados",
+      "puntos": [
+        {
+          "texto": "La posición del tercil es $k(n + 1) \\div 3$.",
+          "explicacion": "Se aplica cuando se tiene un total de n datos ordenados y se busca el orden k, que toma el valor 1 o 2. Esta ubicación separa la muestra en tercios inferior, medio y superior."
+        },
+        {
+          "texto": "El índice «k» indica qué tercil se calcula.",
+          "explicacion": "Solo admite los valores enteros 1 para el primer tercil y 2 para el segundo tercil, porque bastan dos cortes para generar tres partes iguales."
+        }
+      ]
+    },
+    {
+      "titulo": "Cuartiles no agrupados",
+      "puntos": [
+        {
+          "texto": "La posición del cuartil es $k(n + 1) \\div 4$.",
+          "explicacion": "Esta fórmula usual funciona con n datos ordenados y un orden k igual a 1, 2 o 3, permitiendo ubicar el lugar exacto dentro de la lista creciente."
+        },
+        {
+          "texto": "Una posición entera elige directamente el dato ubicado allí.",
+          "explicacion": "Cuando el cociente no arroja decimales, el cuartil coincide de manera exacta con el valor observado en esa ubicación de la lista ordenada."
+        },
+        {
+          "texto": "Una posición decimal se calcula con $X_i + d(X_{i+1} - X_i)$.",
+          "explicacion": "Si la ubicación resulta en una parte entera i seguida de una parte decimal d, se efectúa una interpolación entre el dato $X_i$ y el dato consecutivo $X_{i+1}$ para hallar el valor intermedio."
+        },
+        {
+          "texto": "El «segundo cuartil» coincide siempre con la mediana.",
+          "explicacion": "Como divide la muestra en dos mitades iguales de 50 %, su criterio central coincide con la mediana en cualquier conjunto ordenado."
+        },
+        {
+          "texto": "Con cantidad par de datos, Q2 promedia valores centrales.",
+          "explicacion": "Al no existir un único elemento en el medio cuando n es par, se calcula el promedio de los dos términos ubicados en el centro de la serie ordenada."
+        },
+        {
+          "texto": "La regla alternativa usa la posición $k \\times n \\div 4$.",
+          "explicacion": "Esta convención distinta modifica el criterio de lectura frente a la fórmula tradicional, por lo que requiere reglas propias según el resultado sea entero o decimal."
+        },
+        {
+          "texto": "En la regla alternativa, un entero promedia dos datos.",
+          "explicacion": "Cuando el cociente $k \\times n \\div 4$ carece de decimales, el valor buscado se obtiene promediando el dato de esa posición con el dato inmediato siguiente."
+        },
+        {
+          "texto": "En la regla alternativa, un decimal redondea hacia arriba.",
+          "explicacion": "Si la operación $k \\times n \\div 4$ produce parte fraccionaria, se aproxima al entero superior y se elige directamente el elemento de esa ubicación."
+        }
+      ]
+    },
+    {
+      "titulo": "Cuartiles en intervalos",
+      "puntos": [
+        {
+          "texto": "El cuartil agrupado es $L_i + [(k \\times n \\div 4 - F_{i-1}) \\div f_i] \\times A$.",
+          "explicacion": "Se aplica en tablas con datos agrupados por intervalos de clase, distribuyendo proporcionalmente la posición faltante dentro del ancho del intervalo correspondiente."
+        },
+        {
+          "texto": "La posición $k \\times n \\div 4$ ubica el intervalo.",
+          "explicacion": "Antes de sustituir valores, se revisa la columna de frecuencias acumuladas ($F_i$) para seleccionar la primera clase que alcance o supere dicho valor."
+        },
+        {
+          "texto": "El símbolo «$L_i$» representa el límite inferior del intervalo.",
+          "explicacion": "Corresponde al extremo menor de la clase donde cae el cuartil y actúa como punto de partida al cual se le suma el incremento proporcional."
+        },
+        {
+          "texto": "El símbolo «$F_{i-1}$» indica la frecuencia acumulada anterior.",
+          "explicacion": "Registra cuántos datos se reunieron hasta el intervalo previo a la clase elegida; restarlo de la posición determina cuántos datos faltan por recorrer dentro de la clase actual."
+        },
+        {
+          "texto": "El símbolo «$f_i$» designa la frecuencia absoluta actual.",
+          "explicacion": "Señala el número de datos contenidos exclusivamente dentro del intervalo seleccionado, sirviendo como divisor para ponderar el avance dentro de esa clase."
+        },
+        {
+          "texto": "El símbolo «A» representa la amplitud del intervalo.",
+          "explicacion": "Indica el tamaño o recorrido numérico entre los extremos de la clase seleccionada, escalando el resultado a las unidades reales de los datos."
+        },
+        {
+          "texto": "La letra «n» representa el total de datos.",
+          "explicacion": "En tablas agrupadas corresponde a la suma completa de todas las frecuencias absolutas registradas en las distintas clases."
+        }
+      ]
+    },
+    {
+      "titulo": "Rango intercuartílico",
+      "puntos": [
+        {
+          "texto": "El «rango intercuartílico» se calcula como $Q_3 - Q_1$.",
+          "explicacion": "Expresa la diferencia numérica entre el tercer cuartil y el primer cuartil, resumiendo el recorrido ocupado por la parte intermedia del conjunto."
+        },
+        {
+          "texto": "Mide la dispersión del 50 % central de datos.",
+          "explicacion": "Al descartar el 25 % inferior y el 25 % superior, refleja cuán agrupados o separados se encuentran únicamente los valores centrales de la distribución ordenada."
+        },
+        {
+          "texto": "Esta medida resiste la presencia de valores atípicos.",
+          "explicacion": "Debido a que ignora el mínimo y el máximo de la serie, cualquier dato extremo no altera su resultado final."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades con constantes",
+      "puntos": [
+        {
+          "texto": "Sumar una constante «c» traslada los cuartiles en c.",
+          "explicacion": "Cuando se añade un mismo valor c a cada dato del conjunto, cada cuartil aumenta exactamente en esa cantidad porque toda la serie se desplaza."
+        },
+        {
+          "texto": "El rango intercuartílico no cambia al sumar una constante.",
+          "explicacion": "Al aumentar tanto el tercer cuartil como el primer cuartil en el mismo valor c, dicha constante se cancela por completo cuando se efectúa la resta $Q_3 - Q_1$."
+        },
+        {
+          "texto": "Multiplicar datos por «c» positivo multiplica cada cuartil.",
+          "explicacion": "Si todas las observaciones se multiplican por una constante positiva c, el orden se conserva y cada cuartil queda multiplicado por ese mismo factor."
+        },
+        {
+          "texto": "El rango intercuartílico también se multiplica por «c» positivo.",
+          "explicacion": "Al quedar ambos cuartiles multiplicados por la constante positiva c, la diferencia entre ambos conserva ese mismo factor multiplicativo."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un docente desea agrupar las notas ordenadas de sus estudiantes en tres grupos con igual cantidad de alumnos, usando cortes de posición; para lograr esta separación, la cantidad de valores de corte que debe calcular es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "1",
+        "5"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se pide dividir un conjunto ordenado en tres partes iguales.\n2. Los terciles emplean exactamente dos valores de corte (T1 y T2) para formar tres segmentos.\n3. La respuesta válida es 2.\n4. Distractores: 3 confunde el número de partes con el de cortes o con cuartiles; 4 alude a las partes de un cuartil; 1 corresponde a la mediana."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo de control mide los tiempos ordenados de atención y necesita separarlos en cuatro tramos con la misma proporción de registros; los cortes requeridos corresponden a",
+      "opts": [
+        "dos terciles distintos",
+        "tres cuartiles distintos",
+        "cuatro cuartiles distintos",
+        "un solo percentil",
+        "dos valores centrales"
+      ],
+      "correct": 1,
+      "explicacion": "1. El objetivo es dividir datos ordenados en cuatro partes iguales.\n2. Los cuartiles son tres valores de corte (Q1, Q2 y Q3) que fragmentan el total en cuatro tramos.\n3. Por ello se requieren tres cuartiles distintos.\n4. Distractores: dos terciles forman tres partes; cuatro cuartiles formarían cinco; un percentil solo forma dos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se registran las edades 24, 18, 30, 20 y 22 en ese orden de llegada. Antes de determinar cualquier cuartil o tercil, la condición obligatoria que debe cumplirse con estos registros es",
+      "opts": [
+        "promediar los extremos",
+        "eliminar datos repetidos",
+        "ordenarlos de menor a mayor",
+        "ordenarlos por llegada",
+        "sumar todos los valores"
+      ],
+      "correct": 2,
+      "explicacion": "1. Las edades están registradas por orden de llegada y no por magnitud.\n2. Tanto terciles como cuartiles exigen ordenar los datos de menor a mayor para que la ubicación relativa tenga sentido.\n3. Distractores: promediar extremos, eliminar repetidos o mantener el orden de llegada invalidan la posición real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una distribución ordenada de puntajes, un estudiante revisa las siguientes afirmaciones:\nI. Los terciles pertenecen a la familia de percentiles.\nII. Los cuartiles pertenecen a la familia de percentiles.\nIII. Solo los cuartiles requieren ordenamiento previo.\n¿Cuáles afirmaciones son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. I es verdadera porque los terciles son casos particulares de percentiles.\n2. II es verdadera porque los cuartiles también pertenecen a dicha familia.\n3. III es falsa porque tanto terciles como cuartiles exigen datos ordenados de menor a mayor.\n4. Por tanto, la opción correcta es I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa clasifica los sueldos ordenados mediante terciles y selecciona al personal cuyos ingresos son menores o iguales que el primer tercil (T1); el porcentaje acumulado aproximado de trabajadores incluidos en ese grupo es",
+      "opts": [
+        "25 %",
+        "50 %",
+        "66,6 %",
+        "33,3 %",
+        "75 %"
+      ],
+      "correct": 3,
+      "explicacion": "1. El dato relevante es el primer tercil (T1).\n2. T1 corresponde al tercio inferior, es decir, a la fracción $1 \\div 3$ del conjunto ordenado.\n3. Eso equivale a un porcentaje acumulado de 33,3 %.\n4. Distractores: 25 % y 75 % corresponden a Q1 y Q3; 50 % a Q2; 66,6 % a T2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un catálogo ordena 90 productos por precio y fija un corte en el segundo tercil (T2). Si se evalúa cuántos productos quedan con precio menor o igual a dicho corte, la cantidad aproximada es",
+      "opts": [
+        "30 productos",
+        "45 productos",
+        "60 productos",
+        "22 productos",
+        "68 productos"
+      ],
+      "correct": 2,
+      "explicacion": "1. El total de productos ordenados es 90 y el corte es T2.\n2. El segundo tercil (T2) representa la fracción $2 \\div 3$ (66,6 % acumulado).\n3. Operando: $(2 \\div 3) \\times 90 = 60$ productos.\n4. Distractores: 30 corresponde a T1; 45 a la mitad; 22 y 68 aproximan Q1 y Q3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un estudio de tallas ordenadas, se informa que el primer cuartil (Q1) coincide con 162 cm; otra forma equivalente de expresar esta medida de posición según los percentiles es",
+      "opts": [
+        "percentil 20",
+        "percentil 25",
+        "percentil 33",
+        "percentil 50",
+        "percentil 75"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se pide la equivalencia porcentual del primer cuartil (Q1).\n2. Q1 corresponde a la fracción $1 \\div 4$ de los datos ordenados, acumulando el 25 %.\n3. Por tanto equivale al percentil 25.\n4. Distractores: percentil 50 equivale a Q2; percentil 75 a Q3; 20 y 33 no corresponden a cuartiles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resumir los gastos mensuales ordenados de 80 familias, se desea conocer el valor que deja exactamente el 50 % de los registros acumulados; este punto de corte coincide con",
+      "opts": [
+        "primer cuartil Q1",
+        "primer tercil T1",
+        "segundo tercil T2",
+        "tercer cuartil Q3",
+        "segundo cuartil Q2"
+      ],
+      "correct": 4,
+      "explicacion": "1. El dato pide el corte que acumula el 50 % de las observaciones.\n2. El segundo cuartil (Q2) corresponde a la fracción $2 \\div 4$, equivalente al percentil 50 y a la mediana.\n3. Distractores: Q1 acumula 25 %, Q3 acumula 75 %, T1 acumula 33,3 % y T2 acumula 66,6 %."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al tercer cuartil (Q3) en una serie ordenada de 120 notas, se plantean las proposiciones:\nI. Equivale al percentil 75.\nII. Representa la fracción tres cuartos del total.\nIII. Acumula aproximadamente 90 notas por debajo o igual.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. I es correcta porque Q3 equivale al percentil 75.\n2. II es correcta porque Q3 corresponde a la fracción $3 \\div 4$.\n3. III es correcta porque $(3 \\div 4) \\times 120 = 90$ notas.\n4. Las tres proposiciones se cumplen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una lista ordenada de 14 tiempos de entrega, se desea ubicar la posición correspondiente al primer tercil usando la fórmula para datos no agrupados; la ubicación que resulta es",
+      "opts": [
+        "5",
+        "4",
+        "6",
+        "10",
+        "3"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se tiene n = 14 y k = 1 para el primer tercil.\n2. La fórmula de posición es $k(n + 1) \\div 3$.\n3. Sustituyendo: $1 \\times (14 + 1) \\div 3 = 15 \\div 3 = 5$.\n4. Distractores: 10 es la posición de T2; 4 proviene de dividir entre 4 aproximadamente; 6 y 3 son errores de cálculo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista desea aplicar la fórmula de posición de terciles $k(n + 1) \\div 3$ sobre una muestra ordenada; respecto a los valores enteros que puede asignar al índice k para obtener un tercil válido, se cumple que k puede ser",
+      "opts": [
+        "solo 1 o 2",
+        "solo 1, 2 o 3",
+        "cualquier entero positivo",
+        "solo 0, 1 o 2",
+        "solo 2 o 3"
+      ],
+      "correct": 0,
+      "explicacion": "1. El índice k indica qué tercil se calcula.\n2. Como los terciles dividen los datos en tres partes iguales, solo existen dos cortes: primer tercil (k = 1) y segundo tercil (k = 2).\n3. Distractores: 1, 2 o 3 corresponde a cuartiles; 0 y 3 exceden los cortes válidos de terciles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen 15 puntajes ordenados de menor a mayor en una prueba de destreza. Al aplicar la fórmula usual de posición para ubicar el tercer cuartil (Q3), la ubicación resultante es",
+      "opts": [
+        "4",
+        "8",
+        "12",
+        "11,25",
+        "10"
+      ],
+      "correct": 2,
+      "explicacion": "1. Los datos son n = 15 y k = 3.\n2. Fórmula usual: $k(n + 1) \\div 4$.\n3. Sustituyendo: $3 \\times (15 + 1) \\div 4 = 48 \\div 4 = 12$.\n4. Distractores: 4 corresponde a Q1; 8 a Q2; 11,25 usa $k \\times n \\div 4$ en lugar de $k(n + 1) \\div 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto ordenado de 7 temperaturas registradas es 12, 14, 15, 18, 20, 22 y 25 grados. Usando la fórmula usual de posición, el valor del primer cuartil (Q1) es",
+      "opts": [
+        "12 grados",
+        "15 grados",
+        "18 grados",
+        "14 grados",
+        "14,5 grados"
+      ],
+      "correct": 3,
+      "explicacion": "1. Se tiene n = 7 y k = 1.\n2. Posición: $1 \\times (7 + 1) \\div 4 = 8 \\div 4 = 2$, resultado entero.\n3. Cuando la posición es entera, se elige directamente el dato ubicado allí: el segundo término es 14 grados.\n4. Distractores: 14,5 promedia indebidamente con el tercero; 15 es el tercer dato."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los 8 datos ordenados 10, 14, 18, 22, 26, 30, 34 y 38 soles, al calcular la posición usual del primer cuartil se obtiene 2,25. Aplicando la fórmula decimal $X_i + d(X_{i+1} - X_i)$, el valor de Q1 es",
+      "opts": [
+        "14 soles",
+        "16 soles",
+        "17 soles",
+        "18 soles",
+        "15 soles"
+      ],
+      "correct": 4,
+      "explicacion": "1. La posición es 2,25, por lo que i = 2 y d = 0,25.\n2. En la lista ordenada, $X_2 = 14$ y $X_3 = 18$.\n3. Operando: $14 + 0,25 \\times (18 - 14) = 14 + 1 = 15$ soles.\n4. Distractores: 16 promedia sin ponderar d; 17 usa d = 0,75; 14 y 18 no interpolan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la serie ordenada de 9 pesos: 50, 52, 55, 58, 60, 63, 66, 70 y 72 kg, se afirma:\nI. El segundo cuartil coincide con el dato central 60 kg.\nII. La mediana es igual al segundo cuartil.\nIII. La posición usual de Q2 es 5.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Con n = 9 y k = 2, la posición es $2 \\times (9 + 1) \\div 4 = 5$, así que III es verdadera.\n2. El quinto dato ordenado es 60 kg, validando I.\n3. El segundo cuartil siempre coincide con la mediana, validando II.\n4. Por tanto, I, II y III son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se ordenan las 6 edades de un equipo: 18, 20, 22, 26, 28 y 30 años. Al determinar el segundo cuartil (Q2) considerando que el total de datos es par, el valor obtenido es",
+      "opts": [
+        "22 años",
+        "24 años",
+        "26 años",
+        "23 años",
+        "25 años"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hay n = 6 datos, una cantidad par.\n2. En cantidad par, Q2 promedia los dos valores centrales: el tercero (22) y el cuarto (26).\n3. Operando: $(22 + 26) \\div 2 = 24$ años.\n4. Distractores: 22 y 26 eligen solo uno de los centrales; 23 y 25 provienen de sumas erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se aplica la regla alternativa de posición $k \\times n \\div 4$ a una muestra ordenada de 20 datos para ubicar el tercer cuartil (Q3), el valor de dicha posición es",
+      "opts": [
+        "15,75",
+        "15",
+        "16",
+        "14",
+        "10"
+      ],
+      "correct": 1,
+      "explicacion": "1. Los datos son n = 20 y k = 3.\n2. Aplicando la regla alternativa: $k \\times n \\div 4 = 3 \\times 20 \\div 4 = 15$.\n3. Distractores: 15,75 proviene de usar $k(n + 1) \\div 4$; 10 corresponde a Q2; 16 y 14 son desplazamientos erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la serie ordenada 10, 14, 18, 22, 26, 30, 34 y 38 puntos, un evaluador usa la regla alternativa $k \\times n \\div 4$ para hallar Q1. Como obtiene posición entera 2, el valor de Q1 es",
+      "opts": [
+        "14 puntos",
+        "15 puntos",
+        "16 puntos",
+        "18 puntos",
+        "12 puntos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Con la regla alternativa, $1 \\times 8 \\div 4 = 2$, que es un entero.\n2. Cuando da entero, esta regla promedia ese dato con el siguiente: $X_2 = 14$ y $X_3 = 18$.\n3. Operando: $(14 + 18) \\div 2 = 16$ puntos.\n4. Distractores: 14 toma solo el segundo; 15 usa la fórmula usual con interpolación; 18 toma solo el tercero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los 7 datos ordenados 12, 15, 19, 21, 25, 29 y 31 minutos, se aplica la regla alternativa $k \\times n \\div 4$ para calcular Q1 y resulta 1,75. El valor correspondiente a Q1 es",
+      "opts": [
+        "15 minutos",
+        "14 minutos",
+        "12 minutos",
+        "19 minutos",
+        "14,25 minutos"
+      ],
+      "correct": 0,
+      "explicacion": "1. La posición alternativa es 1,75, que tiene parte decimal.\n2. En la regla alternativa, un decimal se redondea hacia arriba, obteniendo la posición 2.\n3. El segundo dato ordenado es 15 minutos.\n4. Distractores: 12 redondea hacia abajo; 14,25 interpola usando la otra regla; 19 elige la tercera posición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla de 40 datos agrupados tiene el primer cuartil en el intervalo con límite inferior 20, amplitud 10, frecuencia acumulada anterior 6 y frecuencia absoluta actual 8. El valor de Q1 es",
+      "opts": [
+        "25",
+        "24",
+        "26",
+        "22,5",
+        "27,5"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: n = 40, k = 1, $L_i = 20$, $F_{i-1} = 6$, $f_i = 8$, A = 10.\n2. Posición: $1 \\times 40 \\div 4 = 10$.\n3. Sustituyendo en la fórmula agrupada: $20 + [(10 - 6) \\div 8] \\times 10 = 20 + 0,5 \\times 10 = 25$.\n4. Distractores: 22,5 y 27,5 resultan de errores en la fracción; 24 y 26 alteran el incremento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de frecuencias con 40 registros y frecuencias acumuladas $F_1 = 6$, $F_2 = 14$, $F_3 = 26$ y $F_4 = 40$, el intervalo donde se ubica el segundo cuartil (Q2) es",
+      "opts": [
+        "el primero",
+        "el segundo",
+        "el cuarto",
+        "el tercero",
+        "ningún intervalo"
+      ],
+      "correct": 3,
+      "explicacion": "1. Para Q2 se calcula $k \\times n \\div 4 = 2 \\times 40 \\div 4 = 20$.\n2. Se busca la primera frecuencia acumulada $F_i$ que alcance o supere 20.\n3. Como $F_2 = 14 < 20$ y $F_3 = 26 \\geq 20$, Q2 cae en el tercer intervalo.\n4. Distractores: primero y segundo no alcanzan 20; el cuarto excede el primero que lo contiene."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la fórmula del cuartil agrupado en el intervalo de clase que va de 30 a 40 años, el valor que debe sustituirse en el símbolo $L_i$ es",
+      "opts": [
+        "40 años",
+        "35 años",
+        "10 años",
+        "30 años",
+        "70 años"
+      ],
+      "correct": 3,
+      "explicacion": "1. El intervalo donde cae el cuartil es de 30 a 40 años.\n2. El símbolo $L_i$ representa el límite inferior del intervalo seleccionado, es decir, 30 años.\n3. Distractores: 40 es el límite superior; 35 el punto medio; 10 la amplitud A."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuartil cae en el tercer intervalo de una tabla cuyas frecuencias acumuladas son $F_1 = 5$, $F_2 = 12$ y $F_3 = 25$. El valor que corresponde a $F_{i-1}$ en la fórmula es",
+      "opts": [
+        "5",
+        "12",
+        "25",
+        "13",
+        "17"
+      ],
+      "correct": 1,
+      "explicacion": "1. La clase seleccionada es la tercera (i = 3).\n2. El símbolo $F_{i-1}$ indica la frecuencia acumulada anterior, es decir, $F_2 = 12$.\n3. Distractores: 25 es la frecuencia acumulada actual ($F_i$); 13 es la frecuencia absoluta actual ($f_i$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el cálculo de un cuartil agrupado que cae en la clase 2, donde $f_1 = 7$, $f_2 = 11$ y $F_2 = 18$, el divisor $f_i$ que debe usarse en la fórmula es",
+      "opts": [
+        "7",
+        "18",
+        "11",
+        "4",
+        "25"
+      ],
+      "correct": 2,
+      "explicacion": "1. La clase seleccionada es la segunda (i = 2).\n2. El símbolo $f_i$ designa la frecuencia absoluta de la clase actual, es decir, $f_2 = 11$.\n3. Distractores: 7 es la frecuencia anterior; 18 es la frecuencia acumulada $F_2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla de precios agrupa el tercer cuartil en el intervalo de 50 a 65 soles. El factor A que multiplica a la fracción en la fórmula de cuartil agrupado vale",
+      "opts": [
+        "50 soles",
+        "65 soles",
+        "57,5 soles",
+        "15 soles",
+        "115 soles"
+      ],
+      "correct": 3,
+      "explicacion": "1. Los extremos del intervalo seleccionado son 50 y 65 soles.\n2. El símbolo A representa la amplitud del intervalo: $65 - 50 = 15$ soles.\n3. Distractores: 50 es el límite inferior; 65 el superior; 57,5 el punto medio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una distribución agrupada presenta tres clases con frecuencias absolutas 8, 12 y 16, respectivamente. El valor de n que se emplea en la posición $k \\times n \\div 4$ es",
+      "opts": [
+        "3",
+        "16",
+        "20",
+        "12",
+        "36"
+      ],
+      "correct": 4,
+      "explicacion": "1. En tablas agrupadas, n representa el total de datos.\n2. Se obtiene sumando todas las frecuencias absolutas: $8 + 12 + 16 = 36$.\n3. Distractores: 3 es la cantidad de clases; 16 es la mayor frecuencia absoluta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una evaluación ordenada de rendimientos, se determinan $Q_1 = 42$ puntos, $Q_2 = 55$ puntos y $Q_3 = 68$ puntos. El valor del rango intercuartílico es",
+      "opts": [
+        "13 puntos",
+        "26 puntos",
+        "110 puntos",
+        "55 puntos",
+        "23 puntos"
+      ],
+      "correct": 1,
+      "explicacion": "1. El rango intercuartílico se define como $Q_3 - Q_1$.\n2. Sustituyendo los datos: $68 - 42 = 26$ puntos.\n3. Distractores: 13 calcula $Q_3 - Q_2$ o $Q_2 - Q_1$; 110 suma $Q_3 + Q_1$; 55 toma $Q_2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan dos grupos de notas con igual mediana. Respecto al rango intercuartílico se afirma:\nI. Mide la dispersión del 50 % central de los datos.\nII. Descarta el 25 % inferior y el 25 % superior.\nIII. Un menor rango indica menor dispersión central.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. I es verdadera porque el rango intercuartílico evalúa el 50 % central.\n2. II es verdadera porque queda comprendido entre Q1 (25 %) y Q3 (75 %).\n3. III es verdadera porque una diferencia $Q_3 - Q_1$ menor implica datos centrales más agrupados.\n4. Las tres proposiciones son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un registro ordenado de 11 salarios donde el mayor es un dato extremadamente alto, si este valor máximo se duplica sin alterar los demás registros, el rango intercuartílico",
+      "opts": [
+        "permanece igual",
+        "aumenta a la mitad",
+        "se duplica también",
+        "se reduce a cero",
+        "no puede calcularse"
+      ],
+      "correct": 0,
+      "explicacion": "1. Solo se altera el valor máximo (un dato atípico).\n2. El rango intercuartílico depende únicamente de Q1 y Q3, ignorando mínimo y máximo.\n3. Por ello resiste valores atípicos y permanece igual.\n4. Distractores: afirmar que se duplica o cambia confunde el rango intercuartílico con medidas afectadas por extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una empresa, el tercer cuartil de los sueldos mensuales es 1800 soles. Si se decide otorgar un aumento fijo de 200 soles a cada trabajador, el nuevo valor de Q3 será",
+      "opts": [
+        "1800 soles",
+        "1600 soles",
+        "2200 soles",
+        "2000 soles",
+        "3600 soles"
+      ],
+      "correct": 3,
+      "explicacion": "1. A todos los datos se les suma una constante c = 200 soles.\n2. Sumar una constante c traslada todos los cuartiles en c.\n3. Operando: $1800 + 200 = 2000$ soles.\n4. Distractores: 1800 ignora el traslado; 1600 resta la constante; 3600 duplica indebidamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto de temperaturas tiene un rango intercuartílico de 6 grados. Si cada registro se incrementa en exactamente 5 grados, el nuevo rango intercuartílico de la muestra será",
+      "opts": [
+        "11 grados",
+        "1 grado",
+        "30 grados",
+        "6 grados",
+        "5 grados"
+      ],
+      "correct": 3,
+      "explicacion": "1. Todos los datos aumentan en una misma constante c = 5 grados.\n2. Tanto Q3 como Q1 aumentan en 5, por lo que al restar $Q_3 - Q_1$ la constante se cancela.\n3. Por tanto, el rango intercuartílico permanece en 6 grados.\n4. Distractores: 11 suma c; 1 resta c; 30 multiplica por c."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El primer cuartil de una lista de precios es 45 soles. Si cada precio se multiplica por 1,2 debido a un ajuste general, el nuevo primer cuartil será",
+      "opts": [
+        "46,2 soles",
+        "54 soles",
+        "45 soles",
+        "37,5 soles",
+        "50 soles"
+      ],
+      "correct": 1,
+      "explicacion": "1. Cada observación se multiplica por la constante positiva c = 1,2.\n2. Multiplicar datos por c positivo multiplica cada cuartil por c.\n3. Operando: $45 \\times 1,2 = 54$ soles.\n4. Distractores: 46,2 suma 1,2; 37,5 divide entre 1,2; 45 omite el ajuste."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una muestra de longitudes presenta un rango intercuartílico de 14 metros. Si todas las longitudes se duplican, el nuevo rango intercuartílico obtenido será",
+      "opts": [
+        "14 metros",
+        "16 metros",
+        "28 metros",
+        "7 metros",
+        "42 metros"
+      ],
+      "correct": 2,
+      "explicacion": "1. Duplicar equivale a multiplicar todos los datos por c = 2 (positivo).\n2. Al multiplicar datos por una constante positiva c, el rango intercuartílico también se multiplica por c.\n3. Operando: $14 \\times 2 = 28$ metros.\n4. Distractores: 14 asume invariancia (solo válida al sumar); 16 suma 2; 7 divide entre 2."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las edades ordenadas de 8 asistentes son 10, 14, 18, 22, 26, 30, 34 y 38 años. Al emplear la fórmula usual de posición para hallar el primer y tercer cuartil, el rango intercuartílico obtenido es",
+      "opts": [
+        "18",
+        "16",
+        "20",
+        "24",
+        "15"
+      ],
+      "correct": 0,
+      "explicacion": "1. Posición de Q1: $1 \\times (8 + 1) \\div 4 = 2,25$, entonces $Q_1 = 14 + 0,25 \\times (18 - 14) = 15$.\n2. Posición de Q3: $3 \\times (8 + 1) \\div 4 = 6,75$, entonces $Q_3 = 30 + 0,75 \\times (34 - 30) = 33$.\n3. Rango intercuartílico: $33 - 15 = 18$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Con la muestra desordenada 30, 10, 20, 40 y 50, se pretende evaluar los terciles, cuartiles y el efecto de sumar 5 a cada registro.",
+      "proposiciones": [
+        {
+          "texto": "Antes de ubicar Q1 o T1 es obligatorio ordenar los datos de menor a mayor.",
+          "correct": true
+        },
+        {
+          "texto": "El valor de Q2 equivale al percentil 50 y coincide con la mediana 30.",
+          "correct": true
+        },
+        {
+          "texto": "Si se suma 5 a cada dato, el rango intercuartílico también aumenta en 5.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La serie ordenada es 10, 20, 30, 40 y 50; el ordenamiento previo es obligatorio.\n2. Q2 coincide con el percentil 50 y el dato central es 30.\n3. Sumar una constante traslada Q1 y Q3 en 5, pero el rango intercuartílico permanece igual porque 5 se cancela al restar."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para 11 datos ordenados, la posición del primer tercil es ___1___ porque k vale ___2___, mientras que el segundo cuartil se ubica en la posición ___3___.",
+      "opts": [
+        [
+          "3",
+          "1",
+          "5"
+        ],
+        [
+          "4",
+          "2",
+          "6"
+        ],
+        [
+          "4",
+          "1",
+          "6"
+        ],
+        [
+          "6",
+          "1",
+          "4"
+        ],
+        [
+          "4",
+          "1",
+          "8"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Para T1 se usa k = 1 en $k(n + 1) \\div 3$: $1 \\times 12 \\div 3 = 4$.\n2. Para Q2 se usa k = 2 en $k(n + 1) \\div 4$: $2 \\times 12 \\div 4 = 6$.\n3. Los valores correctos en orden son 4, 1 y 6."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada medida de posición con el porcentaje acumulado que le corresponde en una serie ordenada.",
+      "columnaA": [
+        "1. Primer tercil (T1)",
+        "2. Segundo cuartil (Q2)",
+        "3. Tercer cuartil (Q3)"
+      ],
+      "columnaB": [
+        "a) 75 % acumulado",
+        "b) 33,3 % acumulado",
+        "c) 50 % acumulado"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. T1 equivale a $1 \\div 3$, es decir, 33,3 % acumulado (1b).\n2. Q2 equivale a la mediana o percentil 50, es decir, 50 % acumulado (2c).\n3. Q3 equivale al percentil 75, es decir, 75 % acumulado (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Los precios ordenados de 8 artículos son 12, 16, 20, 24, 28, 32, 36 y 40 soles. Tras aplicar la fórmula usual de cuartiles, cada precio sube 5 soles. La suma del nuevo tercer cuartil y el nuevo rango intercuartílico es",
+      "opts": [
+        "53",
+        "58",
+        "63",
+        "55",
+        "60"
+      ],
+      "correct": 1,
+      "explicacion": "1. Posición Q1: 2,25, entonces $Q_1 = 16 + 0,25 \\times (20 - 16) = 17$.\n2. Posición Q3: 6,75, entonces $Q_3 = 32 + 0,75 \\times (36 - 32) = 35$.\n3. Rango intercuartílico inicial: $35 - 17 = 18$.\n4. Al sumar 5 soles: nuevo $Q_3 = 35 + 5 = 40$ y el RI no cambia (18).\n5. Suma pedida: $40 + 18 = 58$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller ordena los ingresos de 6 técnicos: 1000, 1200, 1400, 1600, 1800 y 2000 soles. Se duplica cada ingreso y luego el mayor salario recibe un bono adicional. Analice:\nI. Antes del ajuste, Q2 es 1500 soles.\nII. Tras duplicar todos los ingresos, Q2 pasa a 3000 soles.\nIII. El bono adicional al mayor salario no altera el rango intercuartílico.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. I es correcta porque n = 6 es par y $Q_2 = (1400 + 1600) \\div 2 = 1500$.\n2. II es correcta porque multiplicar por c = 2 positivo duplica cada cuartil: $1500 \\times 2 = 3000$.\n3. III es correcta porque el rango intercuartílico ignora el valor máximo.\n4. Las tres son correctas."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una tabla de 40 datos donde el primer cuartil cae en el intervalo [20; 30) con frecuencia acumulada anterior 6 y actual 8, la posición es ___1___, la amplitud es ___2___ y el cuartil vale ___3___.",
+      "opts": [
+        [
+          "20",
+          "10",
+          "35"
+        ],
+        [
+          "10",
+          "20",
+          "25"
+        ],
+        [
+          "10",
+          "10",
+          "25"
+        ],
+        [
+          "10",
+          "10",
+          "24"
+        ],
+        [
+          "8",
+          "10",
+          "25"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Posición: $1 \\times 40 \\div 4 = 10$.\n2. Amplitud del intervalo [20; 30): $30 - 20 = 10$.\n3. Cuartil agrupado: $20 + [(10 - 6) \\div 8] \\times 10 = 20 + 5 = 25$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para los 7 datos ordenados 12, 15, 19, 21, 25, 29 y 31 minutos, un analista compara la fórmula usual y la regla alternativa para hallar el primer cuartil.",
+      "proposiciones": [
+        {
+          "texto": "Con la fórmula usual k(n + 1) ÷ 4, Q1 es 15 minutos.",
+          "correct": true
+        },
+        {
+          "texto": "Con la regla alternativa k × n ÷ 4, la posición resulta 1,75.",
+          "correct": true
+        },
+        {
+          "texto": "Según la regla alternativa, 1,75 se redondea hacia abajo al primer dato.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Fórmula usual: $1 \\times (7 + 1) \\div 4 = 2$, cuyo dato es 15 minutos.\n2. Regla alternativa: $1 \\times 7 \\div 4 = 1,75$.\n3. En la regla alternativa, todo decimal se redondea hacia arriba (posición 2), no hacia abajo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se agrupan 40 notas en intervalos: [10; 20) con frecuencia 6, [20; 30) con 8, [30; 40) con 12, [40; 50) con 10 y [50; 60] con 4. El rango intercuartílico de esta distribución agrupada es",
+      "opts": [
+        "19",
+        "15",
+        "20",
+        "17",
+        "24"
+      ],
+      "correct": 0,
+      "explicacion": "1. Frecuencias acumuladas: $F_1 = 6, F_2 = 14, F_3 = 26, F_4 = 36, F_5 = 40$.\n2. Q1 (pos = 10) cae en [20; 30): $20 + [(10 - 6) \\div 8] \\times 10 = 25$.\n3. Q3 (pos = 30) cae en [40; 50): $40 + [(30 - 26) \\div 10] \\times 10 = 44$.\n4. Rango intercuartílico: $44 - 25 = 19$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En el cálculo de un cuartil en intervalos, relacione cada término con el rol que cumple en la expresión.",
+      "columnaA": [
+        "1. Límite inferior Li",
+        "2. Frecuencia acumulada Fi-1",
+        "3. Constante c multiplicativa"
+      ],
+      "columnaB": [
+        "a) Escala cada cuartil si c > 0",
+        "b) Punto de partida del intervalo",
+        "c) Datos reunidos antes de la clase"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Li es el punto de partida del intervalo seleccionado (1b).\n2. Fi-1 registra los datos acumulados hasta la clase previa (2c).\n3. Una constante positiva c multiplica cada cuartil (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lista ordenada de 11 puntajes es 10, 12, 14, 16, 20, 24, 28, 30, 34, 38 y 42. Usando las fórmulas usuales de posición, el valor de T1 + T2 - Q2 es",
+      "opts": [
+        "20",
+        "26",
+        "24",
+        "18",
+        "22"
+      ],
+      "correct": 4,
+      "explicacion": "1. Posición T1: $1 \\times (11 + 1) \\div 3 = 4$, entonces $T_1 = 16$.\n2. Posición T2: $2 \\times (11 + 1) \\div 3 = 8$, entonces $T_2 = 30$.\n3. Posición Q2: $2 \\times (11 + 1) \\div 4 = 6$, entonces $Q_2 = 24$.\n4. Operando: $16 + 30 - 24 = 22$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un conjunto de costos ordenados tiene $Q_1 = 20$, $Q_3 = 50$ y se transforma primero multiplicando cada costo por 2 y luego sumando 10.",
+      "proposiciones": [
+        {
+          "texto": "El nuevo primer cuartil pasa a ser 50 soles.",
+          "correct": true
+        },
+        {
+          "texto": "El rango intercuartílico inicial es 30 y el final es 70.",
+          "correct": false
+        },
+        {
+          "texto": "Sumar 10 después de multiplicar no altera el rango intercuartílico.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Nuevo $Q_1 = 20 \\times 2 + 10 = 50$ (verdadero).\n2. Nuevo $Q_3 = 50 \\times 2 + 10 = 110$, así que el nuevo RI es $110 - 50 = 60$, no 70 (falso).\n3. La suma de la constante 10 se cancela al restar ambos cuartiles (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con la tabla de 40 datos [10; 20) con 6, [20; 30) con 8, [30; 40) con 12, [40; 50) con 10 y [50; 60] con 4, evalúe:\nI. El segundo cuartil vale 35.\nII. La posición de Q2 cae en el intervalo [30; 40).\nIII. Q3 es menor que 45.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 1,
+      "explicacion": "1. Posición Q2: $2 \\times 40 \\div 4 = 20$. Como $F_2 = 14$ y $F_3 = 26$, cae en [30; 40) (II correcta).\n2. $Q_2 = 30 + [(20 - 14) \\div 12] \\times 10 = 35$ (I correcta).\n3. $Q_3 = 40 + [(30 - 26) \\div 10] \\times 10 = 44 < 45$ (III correcta).\n4. Todas son correctas."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En la serie ordenada 10, 14, 18, 22, 26, 30, 34 y 38, la regla alternativa da posición ___1___ para Q1, por lo que promedia los datos 14 y ___2___, obteniendo ___3___.",
+      "opts": [
+        [
+          "3",
+          "18",
+          "16"
+        ],
+        [
+          "2,25",
+          "18",
+          "15"
+        ],
+        [
+          "2",
+          "14",
+          "14"
+        ],
+        [
+          "2",
+          "18",
+          "16"
+        ],
+        [
+          "2",
+          "22",
+          "18"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Regla alternativa: $1 \\times 8 \\div 4 = 2$ (entero).\n2. Cuando resulta entero se promedia ese dato ($X_2 = 14$) con el siguiente ($X_3 = 18$).\n3. Resultado: $(14 + 18) \\div 2 = 16$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un conjunto posee $Q_1 = 10$, $Q_3 = 22$ y rango intercuartílico 12. Relacione cada modificación con el resultado correcto.",
+      "columnaA": [
+        "1. Sumar 8 a cada dato",
+        "2. Multiplicar cada dato por 3",
+        "3. Duplicar solo el dato máximo"
+      ],
+      "columnaB": [
+        "a) Rango intercuartílico igual a 36",
+        "b) Rango intercuartílico sigue en 12",
+        "c) Nuevo Q1 = 18 y RI = 12"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. Sumar 8 traslada Q1 a 18 y mantiene RI en 12 (1c).\n2. Multiplicar por 3 escala el RI a $12 \\times 3 = 36$ (2a).\n3. Alterar el máximo no afecta al RI por resistir atípicos (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para los 8 datos ordenados 10, 14, 18, 22, 26, 30, 34 y 38, se calcula el rango intercuartílico con la fórmula usual y también con la regla alternativa. La diferencia entre ambos rangos intercuartílicos es",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Fórmula usual: $Q_1 = 15$ y $Q_3 = 33$, así que $RI_{usual} = 33 - 15 = 18$.\n2. Regla alternativa: pos Q1 = 2 promedia 14 y 18 dando 16; pos Q3 = 6 promedia 30 y 34 dando 32; $RI_{alt} = 32 - 16 = 16$.\n3. Diferencia: $18 - 16 = 2$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una tabla agrupada de 40 observaciones, un estudiante afirma varios pasos sobre terciles, cuartiles y rango intercuartílico.",
+      "proposiciones": [
+        {
+          "texto": "La posición para Q3 en la tabla es 30 y se busca en la columna Fi.",
+          "correct": true
+        },
+        {
+          "texto": "Para calcular un tercil en datos no agrupados puede usarse k = 3.",
+          "correct": false
+        },
+        {
+          "texto": "El rango intercuartílico resume la dispersión del 50 % central de datos.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $3 \\times 40 \\div 4 = 30$, buscado en Fi (verdadero).\n2. Los terciles solo admiten k = 1 o k = 2 (falso).\n3. RI = Q3 - Q1 mide el 50 % central (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos muestras ordenadas A y B tienen igual cantidad de datos. En A se conoce $Q_1 = 12$, $Q_3 = 28$; B se obtiene multiplicando cada dato de A por 0,5 y sumando 4. Evalúe:\nI. El RI de A es 16.\nII. El RI de B es 8.\nIII. El primer cuartil de B es 10.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. RI de A: $28 - 12 = 16$ (I correcta).\n2. Al multiplicar por 0,5 el RI se divide a la mitad (8) y sumar 4 no lo cambia (II correcta).\n3. $Q_1$ de B: $12 \\times 0,5 + 4 = 10$ (III correcta).\n4. Las tres son correctas."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si en una tabla de 40 datos $Q_1 = 25$ y $Q_3 = 44$, su rango intercuartílico es ___1___; al sumar 6 a todos los registros, $Q_3$ pasa a ___2___ y el nuevo rango intercuartílico es ___3___.",
+      "opts": [
+        [
+          "19",
+          "50",
+          "25"
+        ],
+        [
+          "19",
+          "50",
+          "19"
+        ],
+        [
+          "25",
+          "50",
+          "19"
+        ],
+        [
+          "19",
+          "44",
+          "19"
+        ],
+        [
+          "69",
+          "50",
+          "25"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. RI inicial: $44 - 25 = 19$.\n2. Sumar 6 traslada $Q_3$ a $44 + 6 = 50$.\n3. El rango intercuartílico permanece invariante en 19 porque la constante 6 se cancela al restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la tabla de 40 datos [10; 20) con 6, [20; 30) con 8, [30; 40) con 12, [40; 50) con 10 y [50; 60] con 4, cada observación se multiplica por 2 y luego se le suma 5. El valor del nuevo rango intercuartílico es",
+      "opts": [
+        "48",
+        "43",
+        "19",
+        "38",
+        "36"
+      ],
+      "correct": 3,
+      "explicacion": "1. Q1 inicial: $20 + [(10 - 6) \\div 8] \\times 10 = 25$.\n2. Q3 inicial: $40 + [(30 - 26) \\div 10] \\times 10 = 44$.\n3. RI inicial: $44 - 25 = 19$.\n4. Al multiplicar por 2, el RI se duplica a $19 \\times 2 = 38$.\n5. Sumar la constante 5 no altera el rango intercuartílico, quedando 38."
+    }
+  ]
+}

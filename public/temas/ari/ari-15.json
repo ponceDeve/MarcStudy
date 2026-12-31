@@ -1,0 +1,919 @@
+{
+  "curso": "Aritmética",
+  "tema": "MCD y algoritmo de Euclides",
+  "glosario": {
+    "Divisor común": "Entero que divide exactamente a varios números.",
+    "Valor absoluto": "Magnitud numérica sin considerar el signo.",
+    "Descomposición canónica": "Producto de factores primos con sus exponentes.",
+    "Descomposición simultánea": "Extracción conjunta de factores primos comunes.",
+    "Primos entre sí": "Números cuyo único divisor común es uno.",
+    "Propiedad asociativa": "Agrupación que no altera el resultado final.",
+    "Residuo": "Cantidad sobrante tras una división entera.",
+    "División por exceso": "División con cociente superior al exacto.",
+    "Cocientes sucesivos": "Resultados enteros obtenidos en cada división.",
+    "Rejilla": "Tabla ordenadora de cocientes y residuos sucesivos."
+  },
+  "theory": [
+    {
+      "titulo": "Definición del MCD",
+      "puntos": [
+        {
+          "texto": "El máximo común divisor (MCD) es el mayor divisor positivo común.",
+          "explicacion": "Reúne solo los divisores exactos que comparten varios enteros y selecciona el más grande, útil para hallar la mayor medida que cabe exactamente en todas las cantidades."
+        },
+        {
+          "texto": "Todo divisor común divide también al MCD de los números.",
+          "explicacion": "El MCD concentra todos los factores compartidos posibles, por lo que cualquier otro divisor común queda contenido exactamente dentro de él."
+        },
+        {
+          "texto": "El valor absoluto determina el MCD cuando hay enteros negativos.",
+          "explicacion": "Un entero negativo y su opuesto positivo comparten los mismos divisores positivos, de modo que el signo no altera el mayor divisor común."
+        },
+        {
+          "texto": "El MCD con cero equivale al otro entero no nulo.",
+          "explicacion": "Todo entero distinto de cero divide exactamente al cero, así que el mayor divisor común coincide con ese entero; este caso se excluye cuando ambos valores son cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Descomposición simultánea",
+      "puntos": [
+        {
+          "texto": "La descomposición simultánea extrae factores primos comunes de varios enteros.",
+          "explicacion": "Se aplica a dos o más números dividiendo todos al mismo tiempo por cada factor primo compartido hasta que no queden divisores comunes mayores que uno."
+        }
+      ]
+    },
+    {
+      "titulo": "Descomposición canónica",
+      "puntos": [
+        {
+          "texto": "La descomposición canónica multiplica factores primos comunes con menor exponente.",
+          "explicacion": "Conviene cuando dos o más números ya están factorizados, porque todo divisor común solo contiene potencias primas compartidas sin superar el menor exponente presente."
+        }
+      ]
+    },
+    {
+      "titulo": "Alcance del algoritmo",
+      "puntos": [
+        {
+          "texto": "El algoritmo de Euclides calcula el MCD de dos enteros.",
+          "explicacion": "Resulta conveniente cuando dos números son grandes y no están factorizados, pues reemplaza la factorización por divisiones sucesivas hasta obtener residuo cero."
+        },
+        {
+          "texto": "Para tres o más enteros se agrupa en parejas sucesivas.",
+          "explicacion": "Como el algoritmo trabaja con dos valores a la vez, se obtiene primero el MCD de una pareja y luego se repite entre ese resultado y el entero siguiente."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades operativas",
+      "puntos": [
+        {
+          "texto": "Si un entero divide a otro, su MCD es el menor.",
+          "explicacion": "Ningún divisor común puede superar al número más pequeño; por eso, cuando el menor divide exactamente al mayor, ya cumple ser el mayor divisor común."
+        },
+        {
+          "texto": "Si dos números son primos entre sí, su MCD es uno.",
+          "explicacion": "Al no compartir factores mayores que la unidad, el uno es su único divisor común positivo, como ocurre siempre entre enteros consecutivos."
+        },
+        {
+          "texto": "En tres o más coprimos no siempre hay parejas coprimas.",
+          "explicacion": "Que el conjunto completo solo comparta el uno no impide que algunas parejas tomadas por separado compartan algún factor primo común."
+        },
+        {
+          "texto": "Dividir cada número entre su MCD da cocientes coprimos.",
+          "explicacion": "Al retirar por completo el mayor factor común compartido, los cocientes obtenidos ya no pueden tener divisores comunes mayores que la unidad."
+        },
+        {
+          "texto": "Cada número equivale al MCD multiplicado por un cociente coprimo.",
+          "explicacion": "Esta escritura permite expresar sumas, diferencias o productos en función del MCD cuando los valores originales aún son desconocidos."
+        },
+        {
+          "texto": "Multiplicar o dividir los números escala igual su MCD.",
+          "explicacion": "Cumple MCD(kA, kB) = |k| × MCD(A, B) con k no nulo, porque escalar todos los enteros modifica en la misma proporción sus divisores comunes."
+        },
+        {
+          "texto": "La agrupación asociativa conserva el MCD sin importar el orden.",
+          "explicacion": "Cumple MCD(A, B, C) = MCD(MCD(A, B), C), pues el mayor divisor común del conjunto no depende de qué pareja se evalúe primero."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación con MCM",
+      "puntos": [
+        {
+          "texto": "El producto de MCD y mínimo común múltiplo (MCM) iguala |A × B|.",
+          "explicacion": "Cumple MCD(A, B) × MCM(A, B) = |A × B| solo para dos enteros no nulos; sirve para hallar un dato faltante o simplificar fracciones y no se extiende directamente a tres o más números."
+        }
+      ]
+    },
+    {
+      "titulo": "Algoritmo de Euclides",
+      "puntos": [
+        {
+          "texto": "Cada división cumple MCD(A, B) = MCD(B, r) con residuo r.",
+          "explicacion": "Funciona porque restar un múltiplo del divisor conserva todos los divisores comunes entre ambos números, permitiendo reducir el par en cada paso."
+        },
+        {
+          "texto": "El proceso inicia dividiendo el mayor entre el menor entero.",
+          "explicacion": "En esta primera división se registra el residuo obtenido, que al ser menor que el divisor asegura que los valores disminuyan progresivamente."
+        },
+        {
+          "texto": "Luego el divisor anterior pasa a ser el nuevo dividendo.",
+          "explicacion": "El residuo de la división previa asume el rol de divisor, y este reemplazo se repite de forma sucesiva hasta llegar a un residuo igual a cero."
+        },
+        {
+          "texto": "El último divisor antes del residuo cero es el MCD.",
+          "explicacion": "Cuando el residuo se anula la división es exacta, de modo que ese último divisor divide a todos los pares previos como el mayor divisor común."
+        },
+        {
+          "texto": "La división por exceso acorta el proceso en ciertos casos.",
+          "explicacion": "Al tomar el residuo por exceso como nuevo divisor siguiente, se mantiene la misma lógica de reemplazos reduciendo más rápido las divisiones."
+        }
+      ]
+    },
+    {
+      "titulo": "Reconstrucción por cocientes",
+      "puntos": [
+        {
+          "texto": "Con el MCD y cocientes sucesivos se reconstruyen los números.",
+          "explicacion": "Se aplica cuando no se dan los enteros originales, pero se conocen el MCD, los cocientes sucesivos y una relación como su suma o diferencia."
+        },
+        {
+          "texto": "La reconstrucción inicia ubicando el MCD junto al residuo cero.",
+          "explicacion": "Esa pareja final corresponde a la última división exacta de la rejilla y sirve como punto de partida para retroceder columna por columna."
+        },
+        {
+          "texto": "Luego se multiplica divisor por cociente más el residuo siguiente.",
+          "explicacion": "Cada cálculo recupera el dividendo previo en la rejilla y se repite en sentido inverso hasta obtener el par original buscado."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero debe cortar tres listones de 24 cm, 36 cm y 60 cm en trozos iguales de la mayor longitud entera posible sin que sobre madera; la longitud de cada trozo será",
+      "opts": [
+        "6 cm",
+        "12 cm",
+        "18 cm",
+        "4 cm",
+        "24 cm"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: longitudes de 24 cm, 36 cm y 60 cm. 2. Relación: la mayor medida exacta común es el MCD(24, 36, 60). 3. Operaciones: los divisores comunes positivos son 1, 2, 3, 4, 6 y 12, siendo 12 el mayor. 4. Validez: 24 ÷ 12 = 2, 36 ÷ 12 = 3 y 60 ÷ 12 = 5 sin residuo. 5. Distractores: 6 cm y 4 cm son divisores comunes menores; 18 cm no divide a 24 ni a 60; 24 cm no divide a 36 ni a 60."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos depósitos contienen 30 L y 45 L de agua, y se envasarán en recipientes iguales sin que sobre líquido. Evalúe los siguientes enunciados:\nI. Cualquier capacidad exacta común divide a 15 L.\nII. Un recipiente de 9 L permite envasar ambos sin residuo.\nIII. La capacidad de 5 L es un divisor común válido.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: volúmenes de 30 L y 45 L. 2. Relación: todo divisor común divide también al MCD(30, 45) = 15. 3. Operaciones: I es verdadero porque todo divisor común divide a 15; II es falso porque 9 no divide a 15 ni a 30; III es verdadero porque 5 divide a 15. 4. Validez: cumplen I y III. 5. Distractores: las otras combinaciones incluyen II o excluyen I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar los registros enteros −42 y 63 en una balanza de variaciones, se desea obtener el mayor divisor positivo que ambos comparten; dicho valor corresponde a",
+      "opts": [
+        "−21",
+        "7",
+        "63",
+        "14",
+        "21"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: enteros −42 y 63. 2. Relación: el MCD se determina con valores absolutos, pues un negativo y su opuesto positivo comparten los mismos divisores positivos. 3. Operaciones: MCD(−42, 63) = MCD(42, 63) = 21. 4. Validez: 21 es positivo y divide exactamente a ambos. 5. Distractores: −21 conserva el signo negativo; 7 no es el mayor; 14 no divide a 63; 63 no divide a 42."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara un contador en 0 con otro que marca −18 para determinar su MCD. Según la regla para el cero con un entero no nulo, el resultado correcto es",
+      "opts": [
+        "18",
+        "0",
+        "−18",
+        "1",
+        "No existe"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 0 y −18. 2. Relación: el MCD de cero con un entero no nulo equivale al valor absoluto de ese entero. 3. Operaciones: MCD(0, −18) = |−18| = 18. 4. Validez: 18 es el mayor entero positivo que divide a ambos. 5. Distractores: 0 solo se excluye para MCD(0, 0); −18 no es positivo; 1 no es el mayor; sí existe porque no son ambos cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén agrupa 48, 72 y 120 cajas extrayendo factores primos comunes mediante descomposición simultánea. Si ya dividió todos entre 2 y luego entre 2 nuevamente, los siguientes factores primos comunes que faltan extraer son",
+      "opts": [
+        "2 y 5",
+        "3 y 5",
+        "2 y 3",
+        "Solo 2",
+        "Solo 3"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 48, 72 y 120 tras dos divisiones entre 2. 2. Relación: en descomposición simultánea se extraen solo factores primos que dividen a todos. 3. Operaciones: quedan 12, 18 y 30; se extrae 2 y quedan 6, 9 y 15; luego se extrae 3 y quedan 2, 3 y 5, sin más factores comunes. 4. Validez: faltan 2 y 3. 5. Distractores: 5 solo divide a 30; omitir 2 o 3 deja el proceso incompleto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos lotes ya factorizados contienen $2^3 \\times 3^2 \\times 5$ y $2^2 \\times 3^4 \\times 7$ artículos. Al aplicar descomposición canónica para hallar su MCD, el resultado obtenido es",
+      "opts": [
+        "72",
+        "36",
+        "180",
+        "12",
+        "108"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: factores primos de ambos lotes. 2. Relación: se multiplican únicamente factores primos comunes con su menor exponente. 3. Operaciones: comunes son 2 (menor exponente 2) y 3 (menor exponente 2); luego $2^2 \\times 3^2 = 4 \\times 9 = 36$. 4. Validez: 5 y 7 no son comunes. 5. Distractores: 72 toma exponente 3 en 2; 180 incluye el 5; 12 reduce un exponente de 3; 108 toma exponente 3 en 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se requiere hallar el MCD de 252 y 105 sin factorizarlos previamente. Aplicando el algoritmo de Euclides por divisiones sucesivas, el número de divisiones realizadas hasta obtener residuo cero y el MCD son",
+      "opts": [
+        "2 divisiones y 42",
+        "3 divisiones y 42",
+        "3 divisiones y 21",
+        "4 divisiones y 21",
+        "2 divisiones y 21"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: enteros 252 y 105. 2. Relación: divisiones sucesivas hasta residuo cero. 3. Operaciones: 252 = 105 × 2 + 42; 105 = 42 × 2 + 21; 42 = 21 × 2 + 0. 4. Validez: son 3 divisiones y el último divisor es 21. 5. Distractores: 42 es el primer residuo; 2 o 4 divisiones cuentan mal los pasos realizados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el MCD de 84, 126 y 105 mediante el algoritmo de Euclides, se evalúan tres procedimientos:\nI. Calcular MCD(84, 126) = 42 y luego MCD(42, 105) = 21.\nII. Aplicar una sola rejilla simultánea a los tres números.\nIII. Calcular MCD(126, 105) = 21 y luego MCD(21, 84) = 21.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: tres enteros (84, 126 y 105). 2. Relación: el algoritmo de Euclides se aplica a dos enteros por vez, agrupando en parejas sucesivas. 3. Operaciones: I da MCD(84, 126) = 42 y MCD(42, 105) = 21; II es inválido porque no opera tres valores juntos; III da MCD(126, 105) = 21 y MCD(21, 84) = 21. 4. Validez: I y III son correctos. 5. Distractores: las otras opciones incluyen II o descartan una agrupación válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un rollo mide 64 m y otro mide 16 m. Si se cortan ambos en partes iguales de máxima longitud sin sobrar nada, la longitud de cada corte es",
+      "opts": [
+        "8 m",
+        "4 m",
+        "32 m",
+        "16 m",
+        "64 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: 64 m y 16 m. 2. Relación: como 16 divide exactamente a 64 (64 = 16 × 4), el MCD es el número menor. 3. Operaciones: MCD(16, 64) = 16. 4. Validez: ningún divisor común puede superar al menor. 5. Distractores: 8 m y 4 m son divisores menores; 32 m y 64 m superan a 16 m y no lo dividen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos turnos registran 14 y 15 tareas consecutivas respectivamente. Para formar grupos idénticos con ambos turnos sin que sobre ninguna tarea, el máximo número de tareas por grupo es",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 14 y 15 tareas (enteros consecutivos). 2. Relación: dos enteros consecutivos son primos entre sí, por lo que su MCD es 1. 3. Operaciones: MCD(14, 15) = 1. 4. Validez: no comparten divisores mayores que la unidad. 5. Distractores: 2 y 7 solo dividen a 14; 3 y 5 solo dividen a 15."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se consideran tres números positivos: 6, 10 y 15. Al evaluar su relación como conjunto y por parejas:\nI. El MCD(6, 10, 15) es igual a 1.\nII. Cada pareja posible de estos números es coprima.\nIII. Existen parejas cuyo MCD es mayor que 1.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: 6, 10 y 15. 2. Relación: ser coprimos en conjunto no garantiza que todas las parejas sean coprimas. 3. Operaciones: I es verdadero pues ningún primo divide a los tres; II es falso y III es verdadero pues MCD(6, 10) = 2, MCD(10, 15) = 5 y MCD(6, 15) = 3. 4. Validez: I y III son correctos. 5. Distractores: las demás incluyen II u omiten I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos lotes contienen 36 y 48 unidades. Si cada lote se divide entre el MCD de ambos, la suma de los dos cocientes primos entre sí que se obtienen es",
+      "opts": [
+        "6",
+        "7",
+        "8",
+        "12",
+        "14"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: 36 y 48 unidades. 2. Relación: al dividir cada número entre su MCD se obtienen cocientes primos entre sí. 3. Operaciones: MCD(36, 48) = 12; cocientes 36 ÷ 12 = 3 y 48 ÷ 12 = 4; suma 3 + 4 = 7. 4. Validez: 3 y 4 son coprimos. 5. Distractores: 12 es el MCD; 14 duplica la suma al dividir entre 6; 6 y 8 provienen de cocientes incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos números desconocidos tienen MCD igual a 12. Si al representarlos como producto del MCD por cocientes coprimos estos suman 7, la suma de los dos números originales es",
+      "opts": [
+        "72",
+        "96",
+        "108",
+        "60",
+        "84"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: MCD = 12 y suma de cocientes coprimos p + q = 7. 2. Relación: A = 12p y B = 12q, luego A + B = 12(p + q). 3. Operaciones: 12 × 7 = 84. 4. Validez: equivale a sumar ambos múltiplos del MCD. 5. Distractores: 72 y 96 usan sumas de cocientes erróneas (6 y 8); 60 y 108 usan 5 y 9."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El MCD de las cantidades A y B es 6. Si ambas cantidades se multiplican por −5, el valor de MCD(−5A, −5B) resulta ser",
+      "opts": [
+        "30",
+        "−30",
+        "6",
+        "11",
+        "15"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: MCD(A, B) = 6 y factor k = −5. 2. Relación: MCD(kA, kB) = |k| × MCD(A, B). 3. Operaciones: |−5| × 6 = 5 × 6 = 30. 4. Validez: el resultado siempre es positivo por el valor absoluto. 5. Distractores: −30 ignora el valor absoluto; 6 olvida escalar; 11 suma en lugar de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres grupos de objetos tienen 40, 60 y 90 unidades. Si primero se calcula MCD(40, 60) y luego su MCD con 90, al cambiar el orden y calcular MCD(40, MCD(60, 90)) se obtiene",
+      "opts": [
+        "20",
+        "30",
+        "10",
+        "5",
+        "40"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 40, 60 y 90. 2. Relación: propiedad asociativa MCD(A, B, C) = MCD(MCD(A, B), C). 3. Operaciones: MCD(60, 90) = 30 y MCD(40, 30) = 10, igual que MCD(20, 90) = 10. 4. Validez: el orden de agrupación no altera el resultado. 5. Distractores: 20 es MCD(40, 60); 30 es MCD(60, 90); 5 no es el mayor; 40 no divide a 60 ni a 90."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos enteros positivos cuyo producto es 432, se sabe que su MCD es 6. Aplicando la relación entre MCD y mínimo común múltiplo (MCM), el valor de su MCM es",
+      "opts": [
+        "36",
+        "72",
+        "54",
+        "84",
+        "108"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: producto A × B = 432 y MCD = 6. 2. Relación: MCD(A, B) × MCM(A, B) = |A × B| para dos enteros no nulos. 3. Operaciones: MCM = 432 ÷ 6 = 72. 4. Validez: 6 × 72 = 432. 5. Distractores: 36 divide entre 12; 54, 84 y 108 resultan de divisiones erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar el algoritmo de Euclides a 140 y 56, se obtiene la primera división 140 = 56 × 2 + 28. Respecto al residuo obtenido:\nI. El MCD(140, 56) es igual al MCD(56, 28).\nII. Restar un múltiplo de 56 altera el MCD.\nIII. El residuo 28 es divisible entre el MCD original.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: 140 = 56 × 2 + 28. 2. Relación: MCD(A, B) = MCD(B, r) porque restar un múltiplo conserva los divisores comunes. 3. Operaciones: I es verdadero por la propiedad fundamental; II es falso porque no lo altera; III es verdadero porque 28 = MCD(56, 28) divide a 28. 4. Validez: cumplen I y III. 5. Distractores: las otras opciones incluyen II o descartan I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante quiere hallar MCD(26, 91) con el algoritmo de Euclides. El primer cociente y primer residuo que obtiene al ordenar correctamente la división inicial son",
+      "opts": [
+        "Cociente 3 y residuo 13",
+        "Cociente 0 y residuo 26",
+        "Cociente 2 y residuo 39",
+        "Cociente 4 y residuo 13",
+        "Cociente 3 y residuo 26"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 26 y 91. 2. Relación: el proceso inicia dividiendo el mayor entre el menor entero. 3. Operaciones: 91 ÷ 26 da cociente 3 y residuo 13 (91 = 26 × 3 + 13). 4. Validez: el residuo 13 es menor que 26. 5. Distractores: cociente 0 divide al revés; cociente 2 o 4 dan residuos incorrectos; residuo 26 no es menor que el divisor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el algoritmo de Euclides para 119 y 34, la primera división arroja cociente 3 y residuo 17. La segunda división que corresponde realizar según la regla es",
+      "opts": [
+        "119 dividido entre 17",
+        "34 dividido entre 3",
+        "34 dividido entre 17",
+        "17 dividido entre 3",
+        "119 dividido entre 3"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: primera división 119 = 34 × 3 + 17. 2. Relación: luego el divisor anterior pasa a ser el nuevo dividendo y el residuo pasa a ser divisor. 3. Operaciones: segundo paso 34 ÷ 17 = 2 con residuo 0. 4. Validez: cumple el desplazamiento exacto del algoritmo. 5. Distractores: usar 119 o el cociente 3 incumple el reemplazo del divisor por el dividendo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular MCD(187, 68) por el algoritmo de Euclides se obtienen las divisiones 187 = 68 × 2 + 51, 68 = 51 × 1 + 17 y 51 = 17 × 3 + 0. El MCD es",
+      "opts": [
+        "51",
+        "17",
+        "3",
+        "68",
+        "0"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: secuencia de tres divisiones hasta residuo cero. 2. Relación: el último divisor antes del residuo cero es el MCD. 3. Operaciones: en 51 = 17 × 3 + 0, el divisor es 17. 4. Validez: 17 divide exactamente a 187 y 68. 5. Distractores: 51 es el primer residuo; 3 es el último cociente; 68 es el primer divisor; 0 es el residuo final."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir 120 entre 46 por defecto resulta residuo 28, mientras que por exceso resulta cociente 3 y residuo 18. Para acortar el algoritmo tomando la división por exceso, el siguiente par a dividir es",
+      "opts": [
+        "120 entre 18",
+        "46 entre 28",
+        "28 entre 18",
+        "46 entre 18",
+        "46 entre 3"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: 120 = 46 × 3 − 18. 2. Relación: el residuo por exceso (18) pasa a ser el nuevo divisor manteniendo el divisor anterior (46) como dividendo. 3. Operaciones: el siguiente paso es 46 ÷ 18. 4. Validez: 18 < 28, reduciendo más rápido las magnitudes. 5. Distractores: 46 entre 28 usa el defecto; 120 entre 18 mantiene el dividendo inicial; 46 entre 3 usa el cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos números positivos tienen MCD igual a 5 y cocientes sucesivos 2, 1 y 3 en el algoritmo de Euclides. Evalúe los enunciados:\nI. El número mayor resulta igual a 55.\nII. El número menor resulta igual a 20.\nIII. La diferencia entre ambos números es 30.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: MCD = 5 y cocientes 2, 1 y 3. 2. Relación: reconstrucción inversa en la rejilla. 3. Operaciones: (5, 0) → 5×3+0 = 15 → 15×1+5 = 20 → 20×2+15 = 55; par (55, 20). 4. Validez: I y II son correctos; III es falso porque 55 − 20 = 35. 5. Distractores: las demás opciones incluyen III o excluyen I o II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una rejilla del algoritmo de Euclides se conocen los cocientes sucesivos 1, 2 y 2, además del MCD igual a 4. La pareja final de números con la que se inicia la reconstrucción inversa es",
+      "opts": [
+        "4 y 0",
+        "8 y 4",
+        "4 y 2",
+        "2 y 0",
+        "28 y 20"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: MCD = 4 y cocientes 1, 2 y 2. 2. Relación: la reconstrucción inicia ubicando el MCD junto al residuo cero. 3. Operaciones: se parte del par final (4, 0) para retroceder columna por columna. 4. Validez: representa la última división exacta registrada. 5. Distractores: 8 y 4 es el paso previo tras aplicar el último cociente; 28 y 20 es el par original; 2 y 0 confunde cociente con MCD."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reconstruir un par de números con MCD igual a 6 y cocientes sucesivos 2, 3 y 2, se obtienen en sentido inverso el residuo 12 y el divisor 42. Al aplicar el primer cociente (2), el número mayor original es",
+      "opts": [
+        "84",
+        "90",
+        "96",
+        "48",
+        "102"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: divisor 42, residuo siguiente 12 y cociente 2. 2. Relación: dividendo = divisor × cociente + residuo siguiente. 3. Operaciones: 42 × 2 + 12 = 84 + 12 = 96. 4. Validez: concuerda con (6, 0), 6 × 2 + 0 = 12 y 12 × 3 + 6 = 42. 5. Distractores: 84 omite sumar el residuo; 90 suma el MCD (6) en vez de 12; 48 y 102 cometen errores aritméticos."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos enteros positivos tienen un MCD igual a 7. Si al calcular dicho MCD mediante el algoritmo de Euclides se obtienen los cocientes sucesivos 2, 1 y 2, la suma de ambos enteros es",
+      "opts": [
+        "77",
+        "63",
+        "84",
+        "70",
+        "91"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se inicia la reconstrucción inversa con el MCD y el cero: (7, 0). 2. Con el último cociente 2 se obtiene 7 × 2 + 0 = 14. 3. Con el cociente 1 se obtiene 14 × 1 + 7 = 21. 4. Con el primer cociente 2 se obtiene 21 × 2 + 14 = 56. 5. El par original es 56 y 21, cuya suma es 56 + 21 = 77."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se tienen tres enteros positivos A = 6, B = 10 y C = 15, y se evalúan sus propiedades de divisibilidad común.",
+      "proposiciones": [
+        {
+          "texto": "Como MCD(6, 10, 15) = 1, necesariamente MCD(6, 10) = 1.",
+          "correct": false
+        },
+        {
+          "texto": "El MCD(6, 10, 15) coincide con MCD(MCD(6, 10), 15).",
+          "correct": true
+        },
+        {
+          "texto": "Todo divisor común de 6 y 10 divide también a 2.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Primera proposición falsa: ser coprimos en conjunto no implica que cada pareja sea coprima, pues MCD(6, 10) = 2. 2. Segunda proposición verdadera: por propiedad asociativa, MCD(2, 15) = 1 = MCD(6, 10, 15). 3. Tercera proposición verdadera: todo divisor común de un par divide a su MCD (2)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si dos enteros positivos A y B tienen MCD = 6 y producto 432, su MCM es ___1___; al dividir cada número entre su MCD se obtienen dos cocientes ___2___ cuyo producto es ___3___.",
+      "opts": [
+        [
+          "72",
+          "iguales",
+          "12"
+        ],
+        [
+          "36",
+          "coprimos",
+          "12"
+        ],
+        [
+          "72",
+          "consecutivos",
+          "6"
+        ],
+        [
+          "72",
+          "coprimos",
+          "12"
+        ],
+        [
+          "36",
+          "coprimos",
+          "6"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. De MCD(A, B) × MCM(A, B) = |A × B|, se despeja MCM = 432 ÷ 6 = 72. 2. Al dividir A y B entre su MCD (6), se obtienen cocientes primos entre sí (coprimos). 3. Como A = 6p y B = 6q, entonces 36pq = 432, de donde pq = 432 ÷ 36 = 12."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación numérica con el método o regla más adecuado para hallar su MCD:",
+      "columnaA": [
+        "1. Dos enteros grandes sin factorizar",
+        "2. Tres enteros ya factorizados en primos",
+        "3. Dos enteros donde uno divide al otro"
+      ],
+      "columnaB": [
+        "a) Tomar directamente el menor entero",
+        "b) Algoritmo de Euclides por divisiones sucesivas",
+        "c) Factores primos comunes con menor exponente"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dos enteros grandes sin factorizar se resuelven eficientemente con el algoritmo de Euclides (1b). 2. Tres enteros factorizados usan descomposición canónica tomando factores comunes con menor exponente (2c). 3. Si uno divide exactamente al otro, el MCD es el menor (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos números positivos suman 180 y al calcular su MCD por el algoritmo de Euclides se obtuvieron los cocientes sucesivos 2, 1 y 3. La diferencia entre ambos números es",
+      "opts": [
+        "72",
+        "96",
+        "84",
+        "60",
+        "108"
+      ],
+      "correct": 2,
+      "explicacion": "1. Usando MCD = d y cocientes 2, 1 y 3, se reconstruye: (d, 0) → 3d → 4d → 11d. 2. Los números son A = 11d y B = 4d. 3. Dato: 11d + 4d = 15d = 180, por lo que d = 12. 4. La diferencia es 11d − 4d = 7d = 7 × 12 = 84."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un carpintero corta tres tablas de 240 cm, 180 cm y 120 cm en trozos iguales de mayor longitud posible, y luego duplica todas las medidas de un nuevo pedido.",
+      "proposiciones": [
+        {
+          "texto": "En el primer pedido, la mayor longitud por trozo es 60 cm.",
+          "correct": true
+        },
+        {
+          "texto": "Si se duplica cada tabla, la nueva mayor longitud también se duplica a 120 cm.",
+          "correct": true
+        },
+        {
+          "texto": "Cualquier trozo de 45 cm sirve exactamente para las tres tablas originales.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Primera verdadera: MCD(240, 180, 120) = 60 cm. 2. Segunda verdadera: por propiedad de escalado, MCD(2A, 2B, 2C) = 2 × 60 = 120 cm. 3. Tercera falsa: todo divisor común debe dividir a 60, y 45 no divide a 60."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos varillas de 119 cm y 34 cm se miden aplicando Euclides: en el primer paso se divide ___1___ entre 34 obteniendo residuo ___2___, y el MCD final resulta ___3___ cm.",
+      "opts": [
+        [
+          "34",
+          "17",
+          "34"
+        ],
+        [
+          "119",
+          "17",
+          "17"
+        ],
+        [
+          "119",
+          "34",
+          "17"
+        ],
+        [
+          "119",
+          "17",
+          "3"
+        ],
+        [
+          "34",
+          "17",
+          "17"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. El algoritmo inicia dividiendo el mayor (119) entre el menor (34). 2. Como 119 = 34 × 3 + 17, el primer residuo es 17. 3. El siguiente paso es 34 ÷ 17 = 2 con residuo 0, por lo que el último divisor (MCD) es 17 cm."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Dos depósitos tienen capacidades A y B con MCD(A, B) = d. Relaciona cada modificación realizada con su efecto sobre el MCD:",
+      "columnaA": [
+        "1. Multiplicar ambas capacidades por −3",
+        "2. Dividir ambas capacidades entre d",
+        "3. Reemplazar A por el residuo r de dividir A entre B"
+      ],
+      "columnaB": [
+        "a) El nuevo MCD se convierte en 1",
+        "b) El nuevo MCD se mantiene igual a d",
+        "c) El nuevo MCD pasa a ser 3d"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por escalado con valor absoluto, MCD(−3A, −3B) = |−3|d = 3d (1c). 2. Dividir entre el MCD produce cocientes coprimos cuyo MCD es 1 (2a). 3. Por la base del algoritmo de Euclides, MCD(A, B) = MCD(B, r) = d (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular de 84 m por 126 m se divide en parcelas cuadradas iguales del mayor lado posible sin sobrar terreno. Si se desea duplicar el lado de cada parcela manteniendo la misma forma en un terreno escalado al doble, la nueva longitud en metros del lado de cada parcela será",
+      "opts": [
+        "42",
+        "63",
+        "84",
+        "126",
+        "21"
+      ],
+      "correct": 2,
+      "explicacion": "1. El mayor lado común para el terreno original es MCD(84, 126). 2. Por Euclides: 126 = 84 × 1 + 42 y 84 = 42 × 2 + 0, luego MCD = 42 m. 3. Al escalar ambas dimensiones por k = 2, el nuevo MCD es |2| × 42 = 84 m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un taller hay dos lotes con 14 y 15 piezas respectivamente, y se estudia cómo agruparlos sin sobras.",
+      "proposiciones": [
+        {
+          "texto": "Por ser consecutivos, sus únicas agrupaciones iguales exactas son de 1 pieza.",
+          "correct": true
+        },
+        {
+          "texto": "Al multiplicar ambos lotes por 5, el nuevo MCD resulta 5.",
+          "correct": true
+        },
+        {
+          "texto": "El producto de su MCD y su MCM es 14 + 15 = 29.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Primera verdadera: dos enteros consecutivos son primos entre sí, con MCD = 1. 2. Segunda verdadera: MCD(5 × 14, 5 × 15) = 5 × 1 = 5. 3. Tercera falsa: el producto MCD × MCM iguala el producto (14 × 15 = 210), no la suma."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular MCD(252, 105) por Euclides se hace 252 = 105 × 2 + 42; luego el divisor ___1___ pasa a dividendo, se divide entre 42 dando residuo ___2___, y finalmente 42 ÷ 21 da residuo ___3___.",
+      "opts": [
+        [
+          "105",
+          "42",
+          "0"
+        ],
+        [
+          "42",
+          "21",
+          "0"
+        ],
+        [
+          "105",
+          "21",
+          "2"
+        ],
+        [
+          "252",
+          "21",
+          "0"
+        ],
+        [
+          "105",
+          "21",
+          "0"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. En el segundo paso el divisor previo (105) pasa a dividendo. 2. Al dividir 105 entre el residuo 42 se obtiene cociente 2 y residuo 21. 3. En el último paso 42 ÷ 21 es exacto con residuo 0, confirmando MCD = 21."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Al resolver ejercicios de MCD y algoritmo de Euclides se detectan estos tres procedimientos. Relaciona cada caso con su diagnóstico correcto:",
+      "columnaA": [
+        "1. Aplicar Euclides directamente a tres enteros en una rejilla",
+        "2. Tomar el último cociente antes del cero como el MCD",
+        "3. Usar MCD(A, B) × MCM(A, B) = A × B con tres enteros"
+      ],
+      "columnaB": [
+        "a) Error: solo es válida para dos enteros no nulos",
+        "b) Error: debe agruparse en parejas sucesivas",
+        "c) Error: debe tomarse el último divisor antes del cero"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. Euclides solo opera con dos números; con tres se agrupa en parejas (1b). 2. El MCD es el último divisor antes del residuo cero, no el cociente (2c). 3. La relación producto MCD × MCM = |A × B| no se extiende directamente a tres o más números (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos enteros positivos mayores que 12 tienen MCD igual a 12 y MCM igual a 144. Al expresarlos como múltiplos del MCD mediante cocientes primos entre sí mayores que 1, la suma de dichos enteros es",
+      "opts": [
+        "84",
+        "96",
+        "72",
+        "156",
+        "108"
+      ],
+      "correct": 0,
+      "explicacion": "1. Sean A = 12p y B = 12q con p y q primos entre sí. 2. Por la relación MCD × MCM = A × B: 12 × 144 = 12p × 12q, luego pq = 144 ÷ 12 = 12. 3. Como ambos enteros son mayores que 12, se requiere p > 1 y q > 1. 4. La única pareja coprima mayor que 1 con producto 12 es 3 y 4. 5. Entonces A = 36, B = 48 y A + B = 84."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En el algoritmo de Euclides para calcular MCD(120, 46), un estudiante evalúa efectuar la primera división por exceso: 120 = 46 × 3 − 18.",
+      "proposiciones": [
+        {
+          "texto": "El residuo por exceso 18 pasa a ser el nuevo divisor en la siguiente división.",
+          "correct": true
+        },
+        {
+          "texto": "El MCD obtenido con división por exceso es diferente al de división por defecto.",
+          "correct": false
+        },
+        {
+          "texto": "El divisor anterior 46 pasa a ser el dividendo del siguiente paso.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Primera verdadera: en la división por exceso el residuo obtenido (18) toma el rol de nuevo divisor. 2. Segunda falsa: el MCD es único y no cambia según se use defecto o exceso. 3. Tercera verdadera: la lógica de reemplazo mantiene al divisor previo (46) como nuevo dividendo."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al reconstruir dos números desde MCD = 6 y cocientes 2, 3 y 2, la pareja inicial de la rejilla es ___1___; el divisor intermedio anterior al primero es ___2___ y el número mayor original resulta ___3___.",
+      "opts": [
+        [
+          "(6, 0)",
+          "12",
+          "96"
+        ],
+        [
+          "(6, 0)",
+          "42",
+          "90"
+        ],
+        [
+          "(2, 0)",
+          "42",
+          "96"
+        ],
+        [
+          "(6, 0)",
+          "42",
+          "96"
+        ],
+        [
+          "(12, 0)",
+          "42",
+          "96"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Se inicia ubicando el MCD (6) junto al residuo cero: (6, 0). 2. Retrocediendo: 6 × 2 + 0 = 12; luego 12 × 3 + 6 = 42. 3. Finalmente, con el primer cociente 2: 42 × 2 + 12 = 96."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada pareja de datos iniciales con el resultado exacto obtenido al aplicar las propiedades del MCD:",
+      "columnaA": [
+        "1. MCD(0, −18) y MCD(14, 15)",
+        "2. A = 12p, B = 12q con p + q = 7",
+        "3. MCD(−5A, −5B) si MCD(A, B) = 6"
+      ],
+      "columnaB": [
+        "a) Resultado igual a 30",
+        "b) Resultados iguales a 18 y 1",
+        "c) Suma A + B igual a 84"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. MCD(0, −18) = |−18| = 18 y MCD(14, 15) = 1 por ser consecutivos (1b). 2. A + B = 12(p + q) = 12 × 7 = 84 (2c). 3. MCD(−5A, −5B) = |−5| × 6 = 30 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al hallar el MCD de dos enteros positivos mediante el algoritmo de Euclides se obtuvieron los cocientes sucesivos 1, 2, 1 y 2. Si el MCM de ambos números es 440, el menor de dichos enteros es",
+      "opts": [
+        "32",
+        "45",
+        "55",
+        "50",
+        "40"
+      ],
+      "correct": 4,
+      "explicacion": "1. Reconstruyendo con MCD = d y cocientes 1, 2, 1 y 2: (d, 0) → 2d → 3d → 8d → 11d. 2. Los números son 11d y 8d (con 11 y 8 coprimos). 3. Por MCD × MCM = A × B: d × 440 = 11d × 8d = 88d². 4. Simplificando d ≠ 0: 440 = 88d, de donde d = 5. 5. El número menor es 8d = 8 × 5 = 40."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan dos enteros negativos A = −36 y B = −48 junto con un entero C = 18 para verificar condiciones del MCD.",
+      "proposiciones": [
+        {
+          "texto": "Por usarse valores absolutos, MCD(−36, −48) = 12.",
+          "correct": true
+        },
+        {
+          "texto": "El MCD(−36, −48, 18) puede hallarse agrupando MCD(12, 18) = 6.",
+          "correct": true
+        },
+        {
+          "texto": "Al dividir −36 y −48 entre 12 se obtienen cocientes que no son coprimos.",
+          "correct": false
+        },
+        {
+          "texto": "Todo divisor común de −36, −48 y 18 divide exactamente a 6.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Verdadera: MCD(−36, −48) = MCD(36, 48) = 12. 2. Verdadera: propiedad asociativa, MCD(12, 18) = 6. 3. Falsa: −3 y −4 tienen único divisor común positivo igual a 1, son coprimos. 4. Verdadera: todo divisor común divide al MCD (6)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dados los enteros factorizados $A = 2^3 \\times 3^2 \\times 5$ y $B = 2^2 \\times 3^4 \\times 7$, su MCD es ___1___; al dividir ambos entre ese MCD, el menor cociente obtenido es ___2___ y el MCD de ambos cocientes es ___3___.",
+      "opts": [
+        [
+          "36",
+          "10",
+          "1"
+        ],
+        [
+          "72",
+          "5",
+          "1"
+        ],
+        [
+          "36",
+          "63",
+          "1"
+        ],
+        [
+          "36",
+          "10",
+          "2"
+        ],
+        [
+          "18",
+          "20",
+          "1"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por descomposición canónica se toman factores comunes con menor exponente: $2^2 \\times 3^2 = 36$. 2. Dividiendo entre 36: A ÷ 36 = 2 × 5 = 10 y B ÷ 36 = 9 × 7 = 63, siendo 10 el menor. 3. Al retirar el MCD, los cocientes resultan primos entre sí, por lo que su MCD es 1."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Verifica cada afirmación sobre límites y casos especiales del MCD relacionándola con su justificación exacta:",
+      "columnaA": [
+        "1. MCD(0, 0) queda excluido de la regla del cero",
+        "2. Tres coprimos pueden tener parejas con MCD > 1",
+        "3. El algoritmo de Euclides siempre termina en residuo cero"
+      ],
+      "columnaB": [
+        "a) El único divisor común del trío puede ser 1 sin serlo por parejas",
+        "b) Los residuos sucesivos disminuyen en cada división entera",
+        "c) La regla exige un entero no nulo porque todo entero divide al cero"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. MCD(0, A) = |A| exige A distinto de cero porque no existe un mayor divisor entero de cero (1c). 2. La coprimalidad conjunta solo garantiza ausencia de factor común a los tres simultáneamente (2a). 3. Cada residuo es menor que el divisor anterior, obligando a alcanzar cero (3b)."
+    }
+  ]
+}

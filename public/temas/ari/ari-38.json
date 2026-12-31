@@ -1,0 +1,994 @@
+{
+  "curso": "Aritmética",
+  "tema": "Permutaciones",
+  "glosario": {
+    "factorial": "Producto de enteros desde un número hasta uno.",
+    "permutación lineal": "Ordenamiento lineal de todos los elementos distintos.",
+    "permutación con repetición": "Ordenamiento total donde existen elementos idénticos entre sí.",
+    "permutación circular": "Ordenamiento alrededor de un círculo sin inicio fijo.",
+    "posición relativa": "Ubicación de cada elemento respecto a los demás.",
+    "bloque": "Agrupación de elementos considerados como una sola unidad.",
+    "restricción": "Condición que limita la ubicación de ciertos elementos.",
+    "variación": "Ordenamiento donde importa el orden sin usar todos.",
+    "combinación": "Selección de elementos donde no importa el orden."
+  },
+  "theory": [
+    {
+      "titulo": "Permutación lineal",
+      "puntos": [
+        {
+          "texto": "La «permutación lineal» ordena todos los elementos distintos en línea recta.",
+          "explicacion": "La letra P representa el conteo de permutaciones posibles sobre una fila o secuencia donde cada lugar tiene una posición fija y diferenciable. Al intercambiar dos elementos distintos entre sí, el orden cambia y se obtiene un arreglo completamente nuevo."
+        },
+        {
+          "texto": "Su fórmula básica es «P(n) = n!», donde n es el total.",
+          "explicacion": "Se emplea únicamente cuando se reordenan todos los elementos disponibles sin omitir ninguno y sin que se repitan entre sí. La expresión n! condensa el producto decreciente de opciones que quedan disponibles al llenar cada posición de la línea recta."
+        },
+        {
+          "texto": "El «factorial» n! multiplica enteros consecutivos desde n hasta 1.",
+          "explicacion": "Es la operación base que permite contar de forma abreviada el total de ordenamientos completos de n objetos distintos. Solo se aplica sobre enteros no negativos, reduciendo el factor en una unidad por cada lugar ya ocupado."
+        },
+        {
+          "texto": "Por convención se cumple que «0!» es igual a 1.",
+          "explicacion": "Esta igualdad actúa como caso límite necesario para que la fórmula siga siendo consistente cuando no hay elementos que ordenar. Representa el hecho de que existe exactamente una única manera de ordenar cero elementos."
+        },
+        {
+          "texto": "Se aplica cuando importa el orden y todos participan sin repetirse.",
+          "explicacion": "Deben cumplirse las tres condiciones simultáneamente: el cambio de posición genera un nuevo resultado, se incluyen todos los elementos del conjunto y cada elemento es diferente de los demás. Si falla la repetición o no participan todos, corresponde otro tipo de conteo."
+        },
+        {
+          "texto": "Funciona por el «principio de multiplicación» al reducir opciones por lugar.",
+          "explicacion": "Al asignar el primer elemento hay n posibilidades, para el segundo quedan n - 1 y así sucesivamente hasta llegar a una única opción final. Multiplicar todas estas cantidades independientes produce exactamente el valor de n!."
+        },
+        {
+          "texto": "Equivale a una «variación» que ordena todos los elementos disponibles.",
+          "explicacion": "Cuando en un ordenamiento se seleccionan y acomodan los n elementos de un total de n, no queda ningún elemento fuera. Por eso la permutación lineal es el caso particular completo de la variación."
+        }
+      ]
+    },
+    {
+      "titulo": "Permutación con repetición",
+      "puntos": [
+        {
+          "texto": "La «permutación con repetición» ordena elementos cuando algunos son idénticos.",
+          "explicacion": "A diferencia del caso lineal simple, aquí intercambiar dos elementos iguales produce exactamente el mismo arreglo visual y no genera un caso nuevo. Por ello el conteo total resulta menor que el factorial simple del total."
+        },
+        {
+          "texto": "Su fórmula es «P(n; n1, n2, ..., nk) = n! ÷ (n1! × n2! × ... × nk!)».",
+          "explicacion": "El numerador calcula todos los arreglos como si los elementos fueran diferentes entre sí, y el denominador ajusta el exceso producido por los grupos idénticos. Así cada arreglo distinto se contabiliza una sola vez."
+        },
+        {
+          "texto": "Los valores «n1, n2 hasta nk» cuentan repeticiones de cada elemento.",
+          "explicacion": "Cada subíndice identifica cuántas veces aparece un mismo tipo de elemento idéntico dentro del conjunto total a ordenar. Estos valores determinan exactamente qué factoriales deben colocarse en el denominador de la fórmula."
+        },
+        {
+          "texto": "La suma de todas las repeticiones siempre iguala al «total n».",
+          "explicacion": "Esta condición de validez garantiza que ningún elemento quedó fuera del conteo ni se contó por duplicado. Antes de aplicar la división, conviene confirmar que n1 + n2 + ... + nk coincide con la cantidad total n."
+        },
+        {
+          "texto": "Se aplica cuando importa el orden y todos participan con repetidos.",
+          "explicacion": "Se reconoce porque todos los objetos disponibles intervienen en cada arreglo, el intercambio entre elementos distintos sí modifica el resultado y al menos un tipo de elemento aparece más de una vez."
+        },
+        {
+          "texto": "Divide entre cada «factorial repetido» para descartar arreglos idénticos.",
+          "explicacion": "Si un elemento se repite una cierta cantidad de veces, sus propias reordenaciones internas no alteran el resultado final. Al dividir entre el factorial de esa cantidad se elimina exactamente el conteo duplicado."
+        }
+      ]
+    },
+    {
+      "titulo": "Permutación circular",
+      "puntos": [
+        {
+          "texto": "La «permutación circular» ordena elementos distintos en círculo sin inicio fijo.",
+          "explicacion": "Las siglas PC identifican este tipo de ordenamiento cerrado donde no existe ni un primer ni un último lugar absoluto. Girar todo el conjunto alrededor de la figura no crea un arreglo nuevo mientras no cambien los vecinos."
+        },
+        {
+          "texto": "Su fórmula básica es «PC(n) = (n - 1)!», siendo n el total.",
+          "explicacion": "El descuento de una unidad en el factorial refleja la ausencia de una referencia fija inicial en el contorno cerrado. Una vez fijado un punto, los demás elementos se ordenan de manera lineal respecto a esa posición."
+        },
+        {
+          "texto": "Se aplica cuando importa la «posición relativa» y participan todos.",
+          "explicacion": "El criterio decisivo es que solo interesa quién queda al lado o frente a quién, sin numerar asientos o lugares fijos. Además, deben incluirse todos los n elementos distintos disponibles."
+        },
+        {
+          "texto": "Fijar el primer elemento marca referencia y deja «n - 1» restantes.",
+          "explicacion": "Como el círculo no tiene comienzo natural, el primer elemento colocado establece el principio y el final del ordenamiento. Esto elimina rotaciones equivalentes y permite permutar linealmente únicamente los n - 1 elementos faltantes."
+        },
+        {
+          "texto": "No distingue «lugares fijos» sino posiciones relativas entre los elementos.",
+          "explicacion": "Esta diferencia la separa de la permutación lineal: en una fila cambiar todos una posición a la derecha modifica el arreglo, pero en un círculo mantiene exactamente la misma distribución relativa."
+        },
+        {
+          "texto": "En «collares o pulseras», rotaciones y reflexiones forman el mismo arreglo.",
+          "explicacion": "Al tratarse de objetos físicos que pueden voltearse sin cambiar su estructura, un ordenamiento leído en sentido horario y su reflejo antihorario representan la misma disposición. Esto distingue ese caso límite de una mesa circular fija."
+        }
+      ]
+    },
+    {
+      "titulo": "Permutaciones con restricciones",
+      "puntos": [
+        {
+          "texto": "Las «restricciones» condicionan la ubicación de ciertos elementos al ordenar.",
+          "explicacion": "En estos casos no todas las permutaciones posibles son válidas, pues existen reglas de cercanía, separación o posición obligatoria. La estrategia consiste en adaptar el conteo antes o después de permutar para respetar cada condición."
+        },
+        {
+          "texto": "Para «elementos juntos», primero se agrupan en un único bloque.",
+          "explicacion": "Tratar al subgrupo obligado como una sola unidad impide que otros elementos se intercalen entre ellos. Así el conjunto general se reduce temporalmente en tamaño para contar los ordenamientos externos válidos."
+        },
+        {
+          "texto": "Luego de permutar el conjunto, se permuta el «bloque» internamente.",
+          "explicacion": "Aunque los elementos del bloque permanecen unidos, el orden que mantienen entre ellos sí altera el arreglo final. Multiplicar las permutaciones externas por las internas del bloque garantiza no omitir ninguna disposición válida."
+        },
+        {
+          "texto": "Para «elementos no juntos», al total se restan los casos juntos.",
+          "explicacion": "El complemento resulta directo cuando se quiere evitar que ciertos elementos queden adyacentes. Del universo total de permutaciones sin condición se descuentan únicamente aquellas donde el subgrupo aparece reunido."
+        },
+        {
+          "texto": "Para «posición fija», se inmoviliza el elemento y permutan los restantes.",
+          "explicacion": "Al estar determinado el lugar exacto de uno o más elementos, estos dejan de aportar opciones al conteo. Por lo tanto, el cálculo se reduce a permutar únicamente los elementos libres en los lugares disponibles."
+        },
+        {
+          "texto": "Para «elementos intercalados», se permuta cada grupo en sus lugares alternados.",
+          "explicacion": "Esta regla aplica cuando los integrantes de dos grupos no deben repetirse de forma consecutiva en la fila. Cada grupo ocupa exclusivamente las posiciones alternas que le corresponden y se reordena dentro de ellas."
+        },
+        {
+          "texto": "En casos intercalados se multiplican las «permutaciones» de cada grupo.",
+          "explicacion": "Los ordenamientos internos de un grupo son independientes de los ordenamientos del otro grupo dentro de sus respectivos lugares. Por el principio de multiplicación, combinar ambas cantidades entrega el total de arreglos alternados."
+        }
+      ]
+    },
+    {
+      "titulo": "Diferencia con conceptos vecinos",
+      "puntos": [
+        {
+          "texto": "En la «permutación lineal» importa el orden y participan todos.",
+          "explicacion": "Su fórmula base es n!, porque se reordena el conjunto completo de n elementos distintos. A diferencia de los conceptos vecinos, no selecciona un subconjunto menor."
+        },
+        {
+          "texto": "En la «variación» importa el orden y participan solo r de n.",
+          "explicacion": "Su fórmula base es n! ÷ (n - r)!, donde r representa la cantidad menor de elementos elegidos del total n. Se parece a la permutación en que el orden importa, pero se diferencia porque no intervienen todos."
+        },
+        {
+          "texto": "En la «combinación» no importa el orden y participan r de n.",
+          "explicacion": "Su fórmula base es n! ÷ [r! × (n - r)!], donde se eligen r elementos de un total n sin considerar su ubicación. Se distingue tanto de la permutación como de la variación porque intercambiar elementos no crea un grupo nuevo."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una biblioteca se colocan 4 libros distintos uno al lado del otro en un mismo estante. Si cambiar el orden genera una disposición distinta, la situación corresponde a",
+      "opts": [
+        "una variación parcial simple",
+        "una combinación sin repetición",
+        "una permutación circular cerrada",
+        "una permutación con repetidos",
+        "una permutación lineal completa"
+      ],
+      "correct": 4,
+      "explicacion": "Los datos son 4 libros diferentes ubicados en línea recta, todos participan y el orden sí genera disposiciones nuevas. Eso corresponde a una permutación lineal completa. Los distractores confunden con agrupaciones sin orden (combinación), contorno cerrado (circular), elementos idénticos (con repetidos) o selección parcial (variación)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico ordena 5 sensores diferentes en una fila horizontal de prueba. Utilizando la fórmula P(n) = n!, la cantidad total de ordenamientos posibles que obtiene es",
+      "opts": [
+        "25",
+        "60",
+        "120",
+        "24",
+        "720"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: n = 5 sensores distintos en línea. Fórmula: P(5) = 5! = 5 × 4 × 3 × 2 × 1 = 120. La respuesta es válida porque participan los 5 elementos sin repetirse. Distractores: 25 calcula 5², 60 divide 120 ÷ 2 por error, 24 corresponde a 4! y 720 a 6!."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar el cálculo del factorial en una ficha, un estudiante evalúa expresiones enteras consecutivas.\nI. 4! es igual a 4 × 3 × 2 × 1 = 24.\nII. 5! es igual a 5 × 4! = 120.\nIII. 3! es igual a 3 + 2 + 1 = 6.\nSon correctos los enunciados",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "El factorial n! multiplica enteros consecutivos desde n hasta 1. I es correcto: 4 × 3 × 2 × 1 = 24. II es correcto: 5 × 24 = 120. III es falso porque usa suma en lugar de multiplicación; aunque coincida en 3, no define al factorial. Los demás distractores incluyen III o excluyen uno válido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la expresión P(4) ÷ 0! para verificar un conteo de 4 objetos distintos en fila, considerando la convención del factorial de cero, el resultado correcto es",
+      "opts": [
+        "0",
+        "Indefinido",
+        "4",
+        "24",
+        "1"
+      ],
+      "correct": 3,
+      "explicacion": "Se usa P(4) = 4! = 24 y la convención 0! = 1. Al dividir 24 ÷ 1 se obtiene 24. La convención mantiene consistente el conteo cuando no hay elementos por ordenar. Distractores: 0 e Indefinido asumen erróneamente 0! = 0; 4 no calcula el factorial; 1 solo toma el valor de 0!."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un docente analiza tres casos para decidir si aplica permutación lineal.\nI. Ordenar 3 cartas distintas en fila.\nII. Ordenar 3 letras donde dos son iguales.\nIII. Elegir 2 cartas distintas de 5 para alinearlas.\nCumplen todas las condiciones de permutación lineal",
+      "opts": [
+        "I y II",
+        "II y III",
+        "I y III",
+        "Solo III",
+        "Solo I"
+      ],
+      "correct": 4,
+      "explicacion": "La permutación lineal exige tres condiciones simultáneas: importa el orden, participan todos y ninguno se repite. Solo I cumple las tres. II falla porque hay elementos repetidos y III falla porque no participan todos los elementos disponibles. Los distractores aceptan casos que incumplen alguna condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una carrera final participan 4 atletas distintos que cruzan la meta en posiciones sucesivas sin empates. Aplicando el principio de multiplicación según las opciones que quedan en cada lugar, el producto que expresa el total de llegadas es",
+      "opts": [
+        "4 × 3 × 2 × 1",
+        "4 × 4 × 4 × 4",
+        "4 + 3 + 2 + 1",
+        "4 × 3 × 2",
+        "4 × 3"
+      ],
+      "correct": 0,
+      "explicacion": "Para el primer lugar hay 4 opciones, para el segundo 3, para el tercero 2 y para el cuarto 1. Por el principio de multiplicación se multiplican las opciones decrecientes: 4 × 3 × 2 × 1 = 24. Distractores: 4⁴ repite atletas, la suma aplica otro principio, y 4×3×2 o 4×3 omiten lugares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se cuenta con 6 fichas distintas para formar una fila con todas ellas. Si se interpreta este problema como una variación donde participan todos los elementos disponibles, la cantidad de ordenamientos coincide con",
+      "opts": [
+        "6!",
+        "6",
+        "5!",
+        "6! ÷ 2!",
+        "6! ÷ 3!"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando una variación ordena los n elementos de un total de n sin dejar ninguno fuera, equivale exactamente a la permutación lineal P(n) = n!. Aquí n = 6, por lo que coincide con 6! = 720. Distractores: 6 no multiplica las opciones, 5! resta uno por error y las divisiones descuentan repeticiones inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador alinea 5 banderines de igual tamaño: 3 azules idénticos y 2 blancos idénticos. Como intercambiar dos banderines del mismo color no cambia el diseño, la cantidad de arreglos frente a 5 banderines todos distintos será",
+      "opts": [
+        "exactamente igual al total",
+        "el doble del total",
+        "menor que el total",
+        "el triple del total",
+        "siempre igual a uno"
+      ],
+      "correct": 2,
+      "explicacion": "Al existir elementos idénticos, intercambiarlos produce exactamente el mismo arreglo visual y no genera un caso nuevo. Por ello el total de permutaciones con repetición siempre es menor que el factorial simple del total. Los distractores ignoran la existencia de repeticiones o multiplican en vez de reducir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con las letras de la palabra «PERU» no hay repeticiones, pero con «CASA» sí aparece dos veces la vocal A y una vez C y S. Aplicando la fórmula de permutación con repetición a las 4 letras de «CASA», la cantidad de arreglos distintos es",
+      "opts": [
+        "24",
+        "12",
+        "6",
+        "4",
+        "8"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: n = 4 letras totales con repeticiones n1 = 2 (A), n2 = 1 (C) y n3 = 1 (S). Fórmula: P(4; 2, 1, 1) = 4! ÷ (2! × 1! × 1!) = 24 ÷ 2 = 12. Distractores: 24 no divide entre 2!; 6 divide entre 4; 4 y 8 aplican operaciones incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una bandeja hay 2 monedas iguales de un tipo, 3 monedas iguales de otro tipo y 1 moneda distinta. Al plantear la fórmula P(n; n1, n2, n3) para ordenarlas en fila, los valores correctos del denominador son",
+      "opts": [
+        "2!, 2! y 1!",
+        "6!, 2! y 3!",
+        "2, 3 y 1 sin factorial",
+        "3!, 3! y 1!",
+        "2!, 3! y 1!"
+      ],
+      "correct": 4,
+      "explicacion": "Los subíndices n1, n2 y n3 indican cuántas veces se repite cada tipo de elemento idéntico: 2, 3 y 1. En el denominador van sus respectivos factoriales: 2!, 3! y 1!. Distractores: incluir 6! mezcla el total con las repeticiones, omitir factoriales invalida el ajuste y los demás cambian las frecuencias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa sus datos antes de calcular una permutación con repetición de n = 6 fichas.\nI. n1 = 3, n2 = 2 y n3 = 1 es un planteamiento válido.\nII. n1 = 2, n2 = 2 y n3 = 1 es un planteamiento válido.\nIII. La suma n1 + n2 + n3 debe ser igual a 6.\nSon correctos los enunciados",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "La condición de validez exige que la suma de las repeticiones iguale al total n. I es válido porque 3 + 2 + 1 = 6; III enuncia exactamente esa condición. II es falso porque 2 + 2 + 1 = 5 y deja una ficha fuera. Los demás distractores incluyen II o omiten I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que en un conteo de códigos de barras corresponda usar permutación con repetición, se requiere simultáneamente que",
+      "opts": [
+        "no importe el orden ni repeticiones",
+        "solo participen algunos elementos distintos",
+        "los elementos se ubiquen en círculo",
+        "se ordene todo con elementos repetidos",
+        "no exista ningún elemento repetido"
+      ],
+      "correct": 3,
+      "explicacion": "La permutación con repetición requiere tres condiciones: importa el orden, participan todos los elementos y al menos un tipo de elemento se repite. Los distractores describen una combinación (sin orden), una variación (solo algunos), una circular o una permutación lineal simple (sin repetidos)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ordenar 5 bolas en fila, de las cuales 3 son rojas idénticas y 2 son verdes idénticas, se divide 5! entre 3! × 2!. El motivo matemático de esa división es",
+      "opts": [
+        "reducir el tiempo de multiplicación",
+        "descartar los arreglos idénticos repetidos",
+        "incluir solo las bolas rojas",
+        "convertir la fila en círculo",
+        "agregar dos espacios libres adicionales"
+      ],
+      "correct": 1,
+      "explicacion": "El numerador 5! = 120 cuenta todas las bolas como si fueran distintas. Como las 3 rojas y las 2 verdes son indistinguibles entre sí, sus reordenaciones internas no crean arreglos nuevos. Dividir entre 3! × 2! = 12 elimina exactamente ese conteo duplicado y deja 10 arreglos distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Seis personas diferentes se sientan alrededor de una mesa redonda sin asientos numerados ni cabecera. Si se gira a todos un asiento en sentido horario manteniendo sus vecinos, respecto al ordenamiento circular ocurre que",
+      "opts": [
+        "se obtiene el mismo arreglo",
+        "se duplican todos los casos",
+        "se genera un nuevo arreglo",
+        "se reduce el grupo restante",
+        "se aplica permutación lineal simple"
+      ],
+      "correct": 0,
+      "explicacion": "En una permutación circular no existe inicio ni fin absolutos; girar todo el conjunto sin cambiar quién queda al lado de quién conserva exactamente el mismo arreglo. Los distractores confunden con una fila lineal donde un desplazamiento sí genera una nueva ubicación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuatro voluntarios distintos se ubican alrededor de una fogata circular para conversar. Aplicando la fórmula PC(n) = (n - 1)!, la cantidad de disposiciones circulares diferentes que se pueden formar es",
+      "opts": [
+        "24",
+        "12",
+        "6",
+        "4",
+        "16"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: n = 4 voluntarios distintos en círculo. Fórmula: PC(4) = (4 - 1)! = 3! = 3 × 2 × 1 = 6. Distractores: 24 calcula 4! como permutación lineal; 12 divide 24 ÷ 2; 4 y 16 usan operaciones ajenas al factorial circular."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se requiere ubicar elementos alrededor de una figura cerrada usando permutación circular.\nI. Interesa quién queda junto a quién.\nII. Participan todos los elementos distintos.\nIII. Se numeran los asientos como fijos.\nCumplen con este tipo de ordenamiento",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "La permutación circular se aplica cuando solo importa la posición relativa (I) y participan todos los elementos distintos (II). III es falso porque si los asientos se numeran como fijos existe referencia absoluta y el problema deja de ser circular puro. Distractores incluyen III o dejan fuera una condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al acomodar 6 objetos distintos en un aro circular sin marcas, se fija el primero en un punto cualquiera para evitar contar rotaciones iguales. La cantidad de objetos que quedan por permutar linealmente respecto a esa referencia es",
+      "opts": [
+        "6",
+        "4",
+        "3",
+        "5",
+        "2"
+      ],
+      "correct": 3,
+      "explicacion": "El primer objeto fijado establece el inicio y el final del ordenamiento circular, eliminando rotaciones equivalentes. Quedan n - 1 = 6 - 1 = 5 objetos por ordenar linealmente respecto a esa referencia. Distractores: 6 no descuenta el fijado; 4, 3 y 2 restan más elementos de los debidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en un grupo de personas todas avanzan una posición hacia la derecha, en una fila se produce un arreglo nuevo, mientras que en una mesa circular no cambia. Esta diferencia se debe a que la permutación circular",
+      "opts": [
+        "solo evalúa las posiciones relativas",
+        "elimina al último participante siempre",
+        "asigna un número a cada silla",
+        "no admite personas diferentes nunca",
+        "utiliza la fórmula de repetición"
+      ],
+      "correct": 0,
+      "explicacion": "A diferencia de la permutación lineal, la circular no distingue lugares fijos sino la posición relativa entre los elementos. Mientras los vecinos se mantengan iguales, la rotación no produce un nuevo arreglo. Los distractores describen características erróneas o ajenas a este ordenamiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un artesano ensarta cuentas distintas para fabricar una pulsera que puede girarse y voltearse sobre la mesa. Al comparar este caso con personas sentadas en una mesa circular fija, en la pulsera se cumple que",
+      "opts": [
+        "solo las rotaciones coinciden",
+        "la reflexión duplica los arreglos",
+        "siempre se calcula con n!",
+        "no importa ninguna posición relativa",
+        "rotaciones y reflexiones son iguales"
+      ],
+      "correct": 4,
+      "explicacion": "En objetos físicos que pueden voltearse, como collares o pulseras, tanto las rotaciones como las reflexiones (leer en sentido horario o antihorario) forman el mismo arreglo. Eso los distingue de una mesa circular fija donde no puede voltearse la escena. Los distractores niegan o invierten esa simetría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fila de 5 asientos se indica que dos amigos no pueden sentarse en extremos opuestos y otro debe ir al centro. Respecto al total sin condiciones, las restricciones ocasionan que el número de arreglos válidos",
+      "opts": [
+        "se mantenga exactamente igual",
+        "aumente al doble siempre",
+        "quede limitado al condicionarse ubicaciones",
+        "se calcule solo como combinación",
+        "no dependa del orden final"
+      ],
+      "correct": 2,
+      "explicacion": "Las restricciones condicionan la ubicación de ciertos elementos, por lo que no todas las permutaciones posibles resultan válidas. Es necesario adaptar el conteo antes o después de permutar para respetar cada condición. Los distractores niegan el efecto restrictivo o cambian el tipo de concepto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se ordenan en fila 5 libros distintos de modo que dos libros determinados deben ir siempre juntos. Si se aplica el primer paso del método de bloque antes de permutar internamente el par, el total de elementos a permutar externamente es",
+      "opts": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "Los 2 libros que van juntos se agrupan como un único bloque. Así quedan ese bloque más los otros 3 libros libres: 1 + 3 = 4 elementos a permutar externamente. Distractores: 5 no agrupa el par; 3 olvida contar el bloque; 2 solo cuenta el par; 6 suma erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante quiere ordenar en fila 5 personas con 2 hermanos siempre juntos. Primero agrupa a los hermanos como bloque y permuta los 4 elementos externos (4! = 24). Para obtener el total correcto de arreglos válidos debe",
+      "opts": [
+        "sumar 2! al valor 24",
+        "dividir 24 entre 2!",
+        "dejar el resultado en 24",
+        "multiplicar 24 por 2!",
+        "restar 2! al valor 24"
+      ],
+      "correct": 3,
+      "explicacion": "Aunque los hermanos están juntos, el orden interno entre ellos sí altera el arreglo final. Por eso, tras permutar el conjunto externo (4! = 24), se multiplica por las permutaciones internas del bloque (2! = 2): 24 × 2 = 48. Distractores aplican suma, división, resta u omiten el orden interno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco personas distintas se sientan en una banca de 5 asientos y 2 de ellas no desean sentarse juntas. Conociendo el total sin restricciones (5! = 120) y los casos donde sí van juntas (4! × 2! = 48), los arreglos válidos son",
+      "opts": [
+        "72",
+        "96",
+        "168",
+        "48",
+        "60"
+      ],
+      "correct": 0,
+      "explicacion": "Para elementos no juntos, al total sin condiciones se le restan los casos donde sí permanecen juntos: 120 - 48 = 72. Distractores: 96 resta solo 4! sin multiplicar por 2!; 168 suma en vez de restar; 48 da los casos prohibidos; 60 divide 120 ÷ 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Siete fotografías distintas se colocan en fila sobre una pared, con la condición de que la foto principal debe ubicarse exactamente en el centro. Al inmovilizar ese elemento en su posición fija, la cantidad de ordenamientos posibles es",
+      "opts": [
+        "7!",
+        "5!",
+        "6!",
+        "6! × 2",
+        "7! - 6!"
+      ],
+      "correct": 2,
+      "explicacion": "La foto fijada en el centro deja de aportar opciones al conteo. Solo quedan por permutar las 7 - 1 = 6 fotografías restantes en los 6 lugares libres, resultando 6! = 720. Distractores: 7! ignora la fijación; 5! descuenta dos; 6! × 2 duplica sin motivo; 7! - 6! usa complemento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para sentar en fila de 5 asientos a 3 mujeres y 2 varones de manera intercalada, las mujeres ocupan los lugares impares y los varones los pares.\nI. Las mujeres se permutan entre sí en sus 3 asientos.\nII. Los varones se permutan entre sí en sus 2 asientos.\nIII. Se realiza una única permutación de los 5 asientos.\nSon correctos los enunciados",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "En elementos intercalados, cada grupo ocupa exclusivamente las posiciones alternas que le corresponden y se permuta dentro de ellas (I y II verdaderos). III es falso porque permutar los 5 juntos permitiría personas del mismo grupo consecutivas. Distractores incluyen III o descartan uno de los grupos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fila intercalada de 3 mujeres (3! = 6 formas) y 2 varones (2! = 2 formas), como los ordenamientos de cada grupo son independientes entre sí, el total de arreglos intercalados posibles es",
+      "opts": [
+        "8",
+        "4",
+        "10",
+        "12",
+        "120"
+      ],
+      "correct": 3,
+      "explicacion": "Por el principio de multiplicación, en casos intercalados se multiplican las permutaciones obtenidas de cada grupo separado: 3! × 2! = 6 × 2 = 12. Distractores: 8 suma 6 + 2; 4 resta 6 - 2; 10 erra la operación; 120 calcula 5! sin respetar la alternancia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un coordinador debe ubicar a las 5 integrantes de una directiva en 5 cargos distintos en fila de honor. Al verificar que el orden sí importa y todas participan, la fórmula base que corresponde emplear es",
+      "opts": [
+        "5! ÷ (5 - 2)!",
+        "5! ÷ [2! × 3!]",
+        "5!",
+        "4!",
+        "5! ÷ 2!"
+      ],
+      "correct": 2,
+      "explicacion": "Como importa el orden y participan los n = 5 elementos distintos completos, corresponde una permutación lineal cuya fórmula base es n! = 5!. Distractores: las otras expresiones corresponden a variación parcial, combinación, permutación circular o con repetición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un grupo de 5 corredores distintos se premia únicamente al primer, segundo y tercer lugar. Como el orden importa pero no participan todos los corredores, la cantidad de podios diferentes que pueden resultar es",
+      "opts": [
+        "60",
+        "10",
+        "120",
+        "20",
+        "15"
+      ],
+      "correct": 0,
+      "explicacion": "Se trata de una variación porque importa el orden y solo se eligen r = 3 de n = 5. Fórmula base: n! ÷ (n - r)! = 5! ÷ 2! = 120 ÷ 2 = 60. Distractores: 10 es combinación; 120 es permutación lineal de los 5; 20 divide erróneamente; 15 es C(6, 2)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para formar un comité de 3 representantes elegidos entre 5 estudiantes distintos, donde los cargos son iguales y no importa el orden de selección, la cantidad de comités diferentes posibles es",
+      "opts": [
+        "60",
+        "120",
+        "20",
+        "15",
+        "10"
+      ],
+      "correct": 4,
+      "explicacion": "Corresponde a una combinación porque no importa el orden y se eligen r = 3 de n = 5. Fórmula base: n! ÷ [r! × (n - r)!] = 5! ÷ (3! × 2!) = 120 ÷ 12 = 10. Distractores: 60 es variación; 120 es permutación lineal; 20 es C(6, 3); 15 es C(6, 2)."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se ordenan 6 fichas distintas en una fila horizontal de modo que 2 fichas específicas no queden juntas. Después de calcular el total de permutaciones lineales y descontar los casos en que el par actúa como un solo bloque, la cantidad de arreglos válidos es",
+      "opts": [
+        "600",
+        "480",
+        "240",
+        "720",
+        "576"
+      ],
+      "correct": 1,
+      "explicacion": "1. Total sin restricciones (permutación lineal): 6! = 720.\n2. Casos donde las 2 fichas están juntas (bloque): se permutan 5 elementos externos por 2! internos = 5! × 2! = 120 × 2 = 240.\n3. Casos no juntos (complemento): 720 - 240 = 480."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante compara las permutaciones de 5 objetos distintos en línea recta frente a los arreglos de esos mismos 5 objetos alrededor de una mesa circular fija.",
+      "proposiciones": [
+        {
+          "texto": "En línea recta existen exactamente 120 ordenamientos distintos.",
+          "correct": true
+        },
+        {
+          "texto": "En la mesa circular existen exactamente 24 disposiciones diferentes.",
+          "correct": true
+        },
+        {
+          "texto": "Si se gira toda la mesa circular una posición se crea una disposición nueva.",
+          "correct": false
+        },
+        {
+          "texto": "La diferencia entre ambos totales es 96 arreglos.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Lineal: P(5) = 5! = 120 (verdadero).\n2. Circular: PC(5) = (5 - 1)! = 4! = 24 (verdadero).\n3. Girar la mesa no cambia la posición relativa entre vecinos (falso).\n4. Diferencia: 120 - 24 = 96 (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para ordenar las 5 letras de una clave con 3 iguales entre sí y 2 iguales de otro tipo, la suma de repeticiones es ___1___, el numerador es ___2___ y el total de claves distintas resulta ___3___.",
+      "opts": [
+        [
+          "6",
+          "5!",
+          "10"
+        ],
+        [
+          "5",
+          "3!",
+          "20"
+        ],
+        [
+          "5",
+          "5!",
+          "10"
+        ],
+        [
+          "5",
+          "5!",
+          "60"
+        ],
+        [
+          "3",
+          "2!",
+          "10"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Suma de repeticiones: n1 + n2 = 3 + 2 = 5.\n2. Numerador de la fórmula: n! = 5! = 120.\n3. División entre factoriales repetidos: 120 ÷ (3! × 2!) = 120 ÷ (6 × 2) = 10."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de ordenamiento de 5 personas distintas con el resultado numérico correcto según las reglas de permutación.",
+      "columnaA": [
+        "1. En fila, 2 personas siempre juntas",
+        "2. En mesa circular fija sin restricciones",
+        "3. En fila con una persona fija al inicio"
+      ],
+      "columnaB": [
+        "a) 24 arreglos",
+        "b) 48 arreglos",
+        "c) 120 arreglos"
+      ],
+      "opts": [
+        "1a - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1b - 2a - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Fila con 2 juntas: se agrupa el bloque y quedan 4 elementos externos por 2! internos = 4! × 2! = 24 × 2 = 48 (b).\n2. Mesa circular de 5: PC(5) = (5 - 1)! = 24 (a).\n3. Fila con 1 fija: se permutan los 4 restantes = 4! = 24 (a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con 5 corredores distintos se calcula primero el total de podios ordenados de 3 lugares (variación) y luego el total de grupos de 3 sin importar el orden (combinación). La diferencia entre el primer valor y el segundo es",
+      "opts": [
+        "40",
+        "110",
+        "45",
+        "60",
+        "50"
+      ],
+      "correct": 4,
+      "explicacion": "1. Variación de 5 en 3: 5! ÷ (5 - 3)! = 120 ÷ 2 = 60.\n2. Combinación de 5 en 3: 5! ÷ (3! × 2!) = 120 ÷ 12 = 10.\n3. Diferencia solicitada: 60 - 10 = 50."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una ceremonia, 6 invitados distintos se sientan alrededor de una mesa circular, pero los 2 anfitriones deben permanecer siempre juntos.",
+      "proposiciones": [
+        {
+          "texto": "Al agrupar a los anfitriones en bloque quedan 5 unidades en el círculo.",
+          "correct": true
+        },
+        {
+          "texto": "Existen 24 maneras de ordenar las unidades alrededor de la mesa.",
+          "correct": true
+        },
+        {
+          "texto": "El total final considerando el orden interno del par es 24.",
+          "correct": false
+        },
+        {
+          "texto": "Los casos donde los anfitriones no van juntos son 72.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Bloque de 2 anfitriones + 4 invitados = 5 unidades en círculo (verdadero).\n2. Ordenamiento circular de 5 unidades: PC(5) = 4! = 24 (verdadero).\n3. Falta multiplicar por 2! interno del bloque: 24 × 2 = 48 (falso).\n4. Total circular PC(6) = 5! = 120; no juntos = 120 - 48 = 72 (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un equipo ordena 6 carpetas en fila: 2 rojas idénticas, 2 verdes idénticas y 2 azules idénticas. El numerador vale ___1___, cada factorial del denominador es ___2___ y el total de órdenes distintos es ___3___.",
+      "opts": [
+        [
+          "720",
+          "2",
+          "90"
+        ],
+        [
+          "120",
+          "2",
+          "90"
+        ],
+        [
+          "720",
+          "6",
+          "90"
+        ],
+        [
+          "720",
+          "2",
+          "180"
+        ],
+        [
+          "720",
+          "4",
+          "90"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Total n = 6, numerador 6! = 720.\n2. Cada color se repite 2 veces: 2! = 2.\n3. División: 720 ÷ (2 × 2 × 2) = 720 ÷ 8 = 90."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un organizador analiza tres formas distintas de distribuir a 4 varones y 3 mujeres en una fila de 7 asientos. Relaciona cada condición con su operación correspondiente.",
+      "columnaA": [
+        "1. Ubicados de forma intercalada exacta",
+        "2. Un varón específico fijo en el extremo",
+        "3. Las 3 mujeres siempre juntas"
+      ],
+      "columnaB": [
+        "a) 5! × 3!",
+        "b) 4! × 3!",
+        "c) 6!"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. Intercalados (V-M-V-M-V-M-V): 4! para varones × 3! para mujeres = 4! × 3! (b).\n2. Uno fijo en extremo: se permutan los 6 restantes = 6! (c).\n3. Las 3 mujeres juntas: 1 bloque + 4 varones = 5 unidades externas por 3! internas = 5! × 3! (a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén alinea 6 cajas en una repisa: 3 idénticas de tipo A, 2 idénticas de tipo B y 1 de tipo C. Si la caja única de tipo C se coloca fija al inicio de la fila, la cantidad de ordenamientos distintos de las cajas restantes es",
+      "opts": [
+        "60",
+        "30",
+        "12",
+        "10",
+        "20"
+      ],
+      "correct": 3,
+      "explicacion": "1. Al fijar la caja C al inicio, solo quedan por ordenar 5 cajas: 3 de tipo A y 2 de tipo B.\n2. Verificamos suma de repeticiones: 3 + 2 = 5.\n3. Permutación con repetición: 5! ÷ (3! × 2!) = 120 ÷ (6 × 2) = 10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una galería se cuelgan 6 cuadros distintos en fila. Tres cuadros de paisaje deben ir siempre juntos entre sí. La suma de los arreglos donde esos tres cuadros sí van juntos más los arreglos donde no van todos juntos es",
+      "opts": [
+        "576",
+        "864",
+        "144",
+        "624",
+        "720"
+      ],
+      "correct": 4,
+      "explicacion": "1. Casos juntos: 1 bloque de 3 + 3 libres = 4 unidades externas por 3! internas = 4! × 3! = 24 × 6 = 144.\n2. Casos no juntos (complemento): total 6! - 144 = 720 - 144 = 576.\n3. Suma de ambos grupos complementarios: 144 + 576 = 720."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para sentar a 6 personas distintas alrededor de una mesa circular sin que 2 determinadas queden juntas, primero el total circular es ___1___, luego los casos con el par junto equivalen a ___2___ y finalmente los válidos son ___3___.",
+      "opts": [
+        [
+          "120",
+          "48",
+          "72"
+        ],
+        [
+          "720",
+          "240",
+          "480"
+        ],
+        [
+          "120",
+          "24",
+          "96"
+        ],
+        [
+          "120",
+          "48",
+          "96"
+        ],
+        [
+          "24",
+          "12",
+          "12"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Total circular: PC(6) = (6 - 1)! = 5! = 120.\n2. Par junto en bloque circular: 5 unidades en círculo por 2! interno = 4! × 2! = 24 × 2 = 48.\n3. Casos no juntos: 120 - 48 = 72."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada procedimiento de conteo sobre un conjunto de 6 elementos con el concepto o resultado que le corresponde.",
+      "columnaA": [
+        "1. 6! ÷ (2! × 2! × 2!)",
+        "2. 6! ÷ (6 - 3)!",
+        "3. 6! ÷ [3! × (6 - 3)!]"
+      ],
+      "columnaB": [
+        "a) 120 variaciones de 3 elementos",
+        "b) 90 permutaciones con tres pares iguales",
+        "c) 20 combinaciones de 3 elementos"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1. 6! ÷ (2! × 2! × 2!) = 720 ÷ 8 = 90 permutaciones con repetición (b).\n2. 6! ÷ 3! = 720 ÷ 6 = 120 variaciones donde importa el orden y r = 3 (a).\n3. 6! ÷ (3! × 3!) = 720 ÷ 36 = 20 combinaciones sin orden (c)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un analista ordena 7 letras en fila: 3 letras A idénticas, 2 letras B idénticas y 2 letras C idénticas, y evalúa variaciones de sus cálculos.",
+      "proposiciones": [
+        {
+          "texto": "La suma de repeticiones es 3 + 2 + 2 = 7, cumpliendo validez.",
+          "correct": true
+        },
+        {
+          "texto": "El total de palabras distintas obtenidas es 210.",
+          "correct": true
+        },
+        {
+          "texto": "Si se omite dividir entre 2! de las letras C, el resultado queda duplicado en 420.",
+          "correct": true
+        },
+        {
+          "texto": "Si una letra A se reemplaza por una D nueva, el total disminuye a la mitad.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. 3 + 2 + 2 = 7 iguala al total (verdadero).\n2. 7! ÷ (3! × 2! × 2!) = 5040 ÷ (6 × 2 × 2) = 5040 ÷ 24 = 210 (verdadero).\n3. Omitir dividir entre 2! = 2 deja el resultado multiplicado por 2: 420 (verdadero).\n4. Al haber menos repeticiones (ahora 2, 2, 2, 1), el divisor baja de 24 a 8, por lo que el total aumenta a 630 (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una repisa de 6 lugares se acomodan 2 libros distintos de ciencia que deben ir juntos y 2 libros distintos de arte que también deben ir juntos, además de 2 libros sueltos diferentes. Si se consideran ambos bloques y los libros sueltos, el total de ordenamientos es",
+      "opts": [
+        "48",
+        "24",
+        "120",
+        "96",
+        "144"
+      ],
+      "correct": 3,
+      "explicacion": "1. Elementos externos a permutar: bloque ciencia (1) + bloque arte (1) + 2 libros sueltos = 4 unidades.\n2. Permutaciones externas: 4! = 24.\n3. Orden interno de cada bloque: 2! × 2! = 2 × 2 = 4.\n4. Total por principio de multiplicación: 24 × 4 = 96."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para seleccionar y alinear 2 premios distintos entre 6 personas se usa ___1___ dando 30, mientras que si los premios son iguales se usa ___2___ dando ___3___.",
+      "opts": [
+        [
+          "combinación",
+          "variación",
+          "15"
+        ],
+        [
+          "variación",
+          "permutación",
+          "15"
+        ],
+        [
+          "permutación",
+          "combinación",
+          "20"
+        ],
+        [
+          "variación",
+          "combinación",
+          "30"
+        ],
+        [
+          "variación",
+          "combinación",
+          "15"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Premios distintos: importa el orden y r = 2 de 6, corresponde variación: 6! ÷ 4! = 30.\n2. Premios iguales: no importa el orden, corresponde combinación.\n3. Resultado de la combinación: 6! ÷ (2! × 4!) = 30 ÷ 2 = 15."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Analiza el efecto de cada cambio de condición sobre un conteo inicial de 6 elementos. Relaciona cada caso con su consecuencia matemática exacta.",
+      "columnaA": [
+        "1. Pasar de línea recta a mesa circular fija",
+        "2. Duplicar un elemento único por uno repetido",
+        "3. Agregar un bloque obligatorio de 2 juntos en fila"
+      ],
+      "columnaB": [
+        "a) El total pasa de 720 a 360",
+        "b) El total pasa de 720 a 120",
+        "c) El total pasa de 720 a 240"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Circular fija: PC(6) = 5! = 120 frente a 6! = 720 (b).\n2. Un par repetido: 6! ÷ 2! = 720 ÷ 2 = 360 (a).\n3. Un bloque de 2 juntos en fila: 5! × 2! = 120 × 2 = 240 (c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un código de 6 dígitos distintos se forma con las cifras del 1 al 6, con la cifra 6 fija al inicio. Al comparar esa cantidad de códigos (A) con la cantidad de formas de sentar 6 personas distintas en una mesa circular fija (B) y el número de arreglos circulares de 6 personas con 2 juntas (C), el valor de A + B - C es",
+      "opts": [
+        "240",
+        "192",
+        "144",
+        "96",
+        "120"
+      ],
+      "correct": 1,
+      "explicacion": "1. A (6 fija al inicio en fila): quedan 5 cifras libres = 5! = 120.\n2. B (mesa circular de 6): PC(6) = 5! = 120.\n3. C (mesa circular de 6 con 2 juntas): 5 unidades en círculo por 2! interno = 4! × 2! = 24 × 2 = 48.\n4. Operación final: A + B - C = 120 + 120 - 48 = 192."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan tres problemas distintos: (X) ordenar 6 personas distintas en fila sin que 2 vayan juntas; (Y) ordenar 7 personas distintas en mesa circular sin que 2 vayan juntas; (Z) ordenar 6 letras con 2 iguales, 2 iguales y 2 iguales.",
+      "proposiciones": [
+        {
+          "texto": "Los resultados de X y de Y son numéricamente iguales a 480.",
+          "correct": true
+        },
+        {
+          "texto": "En Z se cumple la condición de suma 2 + 2 + 2 = 6 y el total es 90.",
+          "correct": true
+        },
+        {
+          "texto": "El valor de X es menor que el de Z.",
+          "correct": false
+        },
+        {
+          "texto": "Para calcular Y primero se halla PC(7) = 720 y se restan los 240 casos juntos.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. X = 6! - 5! × 2! = 720 - 240 = 480. Y = PC(7) - PC(6) × 2! = 720 - 240 = 480 (verdadero).\n2. Z = 6! ÷ (2! × 2! × 2!) = 720 ÷ 8 = 90 (verdadero).\n3. X = 480 es mayor que Z = 90 (falso).\n4. Y usa exactamente PC(7) = 720 menos 5! × 2! = 240 (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al sentar 3 hombres y 3 mujeres en fila de forma intercalada: un patrón fijo produce ___1___ formas; considerando ambos inicios posibles resulta ___2___, valor que coincide con sentar a 5 personas distintas sin que ___3___ personas determinadas vayan juntas.",
+      "opts": [
+        [
+          "36",
+          "72",
+          "3"
+        ],
+        [
+          "12",
+          "24",
+          "2"
+        ],
+        [
+          "36",
+          "72",
+          "2"
+        ],
+        [
+          "72",
+          "144",
+          "2"
+        ],
+        [
+          "36",
+          "48",
+          "2"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Un patrón intercalado (H-M-H-M-H-M): 3! × 3! = 6 × 6 = 36.\n2. Ambos inicios posibles (H o M al inicio): 36 × 2 = 72.\n3. En 5 personas distintas sin que 2 vayan juntas: total 5! - (4! × 2!) = 120 - 48 = 72."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un estudiante resuelve un ejercicio de 5 elementos de tres maneras distintas y obtiene resultados diferentes. Relaciona cada error cometido con el valor numérico erróneo que produce.",
+      "columnaA": [
+        "1. Calcular permutación circular de 5 usando n! en vez de (n - 1)!",
+        "2. En 5 en fila con 2 juntas, olvidar el 2! interno del bloque",
+        "3. En 5 letras con 3 iguales y 2 iguales, olvidar dividir entre 3!"
+      ],
+      "columnaB": [
+        "a) Obtiene 24 en lugar de 48",
+        "b) Obtiene 60 en lugar de 10",
+        "c) Obtiene 120 en lugar de 24"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Usar 5! en círculo da 120 en lugar de (5 - 1)! = 24 (c).\n2. En bloque de 2 juntos, calcular solo 4! da 24 en lugar de 4! × 2! = 48 (a).\n3. En 5! ÷ (3! × 2!), omitir 3! deja 120 ÷ 2 = 60 en lugar de 10 (b)."
+    }
+  ]
+}

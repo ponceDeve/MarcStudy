@@ -1,0 +1,1049 @@
+{
+  "curso": "Aritmética",
+  "tema": "Cuantificadores",
+  "glosario": {
+    "Cuantificador": "Operador que indica cuántos elementos cumplen una propiedad.",
+    "Enunciado abierto": "Expresión con variable sin valor de verdad.",
+    "Dominio": "Conjunto universal de valores para la variable.",
+    "Predicado": "Propiedad evaluada sobre una o más variables.",
+    "Contraejemplo": "Elemento que incumple una proposición universal.",
+    "Unicidad": "Condición de existir exactamente un elemento válido."
+  },
+  "theory": [
+    {
+      "titulo": "Función proposicional",
+      "puntos": [
+        {
+          "texto": "Una función proposicional es un «enunciado abierto» con variables.",
+          "explicacion": "Al contener variables sin especificar, no puede clasificarse como verdadera ni falsa por sí sola. Funciona como un molde lógico que espera valores concretos o un cuantificador para adquirir sentido evaluable."
+        },
+        {
+          "texto": "Asignar valores convierte un enunciado abierto en proposición.",
+          "explicacion": "Cuando cada variable recibe un elemento determinado, el enunciado abierto deja de ser indeterminado y pasa a tener un único valor de verdad, ya sea verdadero o falso."
+        },
+        {
+          "texto": "Anteponer un cuantificador transforma un enunciado abierto en proposición.",
+          "explicacion": "El cuantificador indica sobre cuántos elementos del conjunto se evalúa el predicado. Así se cierra la variable sin necesidad de reemplazarla por un único valor particular."
+        },
+        {
+          "texto": "El valor de verdad depende del «dominio» fijado.",
+          "explicacion": "El dominio o conjunto universal establece qué elementos pueden sustituir a la variable. Una misma función proposicional cuantificada puede resultar verdadera en un dominio y falsa en otro."
+        }
+      ]
+    },
+    {
+      "titulo": "Cuantificador universal",
+      "puntos": [
+        {
+          "texto": "La forma básica universal es «$\\forall x \\in U : P(x)$».",
+          "explicacion": "Se lee para todo x que pertenece al conjunto universal U se cumple P(x). El símbolo $\\forall$ representa el cuantificador universal, $U$ indica el dominio y $P(x)$ es la función proposicional evaluada."
+        },
+        {
+          "texto": "La expresión «para todo» identifica al cuantificador universal.",
+          "explicacion": "Se emplea en enunciados donde una propiedad abarca a la totalidad de los elementos considerados, sin admitir excepciones dentro del dominio."
+        },
+        {
+          "texto": "Las palabras cada uno, siempre y cualquiera indican «universalidad».",
+          "explicacion": "Estas expresiones equivalen lógicamente a para todo cuando preceden a una propiedad. Permiten reconocer proposiciones universales redactadas en lenguaje cotidiano."
+        },
+        {
+          "texto": "Una proposición universal es verdadera cuando todos cumplen.",
+          "explicacion": "Para validar una afirmación universal, ningún elemento del dominio puede fallar en la propiedad indicada. Basta que exista una sola excepción para perder su valor verdadero."
+        },
+        {
+          "texto": "Un solo «contraejemplo» vuelve falsa una proposición universal.",
+          "explicacion": "Un contraejemplo es un elemento del dominio que no satisface el predicado. Su existencia demuestra de inmediato que la propiedad no se cumple para la totalidad del conjunto."
+        },
+        {
+          "texto": "El cuantificador universal se aplica en propiedades generales.",
+          "explicacion": "Sirve para expresar reglas que deben regir sin excepción sobre todos los integrantes de un conjunto de referencia dado."
+        },
+        {
+          "texto": "Con dos predicados universales el conectivo es el «condicional».",
+          "explicacion": "Cuando se afirma que todo elemento con una primera propiedad posee una segunda, el primer predicado actúa como condición suficiente del segundo mediante un condicional."
+        }
+      ]
+    },
+    {
+      "titulo": "Cuantificador existencial",
+      "puntos": [
+        {
+          "texto": "La forma básica existencial es «$\\exists x \\in U : P(x)$».",
+          "explicacion": "Se lee existe al menos un x que pertenece al conjunto universal U tal que se cumple P(x). El símbolo $\\exists$ representa el cuantificador existencial aplicado sobre el dominio $U$."
+        },
+        {
+          "texto": "Las expresiones hay y algunos indican cuantificación «existencial».",
+          "explicacion": "Estas frases, junto con al menos uno, señalan que la propiedad no se exige para la totalidad, sino únicamente para parte del conjunto."
+        },
+        {
+          "texto": "Una proposición existencial es verdadera con un elemento válido.",
+          "explicacion": "No se necesita que muchos elementos cumplan el predicado. Con encontrar un solo valor en el dominio que satisfaga la condición, la proposición ya queda verificada como verdadera."
+        },
+        {
+          "texto": "Una proposición existencial es falsa si ningún elemento cumple.",
+          "explicacion": "Para declararla falsa debe comprobarse que el conjunto de elementos que cumplen la propiedad está completamente vacío dentro del dominio establecido."
+        },
+        {
+          "texto": "El cuantificador existencial afirma presencia en un conjunto.",
+          "explicacion": "Se aplica cuando interesa garantizar que un tipo específico de elemento existe dentro del dominio, sin comprometer al resto de sus integrantes."
+        },
+        {
+          "texto": "Con dos predicados existenciales el conectivo es la «conjunción».",
+          "explicacion": "Al decir que algunos elementos cumplen dos características a la vez, ambos predicados se enlazan con una conjunción porque se atribuyen simultáneamente al mismo elemento."
+        },
+        {
+          "texto": "La expresión «ninguno» afirma que todos incumplen el predicado.",
+          "explicacion": "Decir que ningún elemento cumple la propiedad equivale a negar su existencia, lo cual obliga a que absolutamente todos los elementos del dominio la incumplan."
+        }
+      ]
+    },
+    {
+      "titulo": "Cuantificador existencial único",
+      "puntos": [
+        {
+          "texto": "La forma existencial única es «$\\exists! x \\in U : P(x)$».",
+          "explicacion": "El símbolo $\\exists!$ añade una condición de singularidad al cuantificador existencial. Indica que en el dominio no solo existe un elemento que cumple la propiedad, sino que es exactamente uno."
+        },
+        {
+          "texto": "La unicidad combina existencia y exclusividad del elemento.",
+          "explicacion": "Este cuantificador se descompone en dos exigencias simultáneas: primero debe haber al menos un elemento válido y luego ningún otro elemento distinto puede cumplir el mismo predicado."
+        },
+        {
+          "texto": "Su equivalencia es «$\\exists x (P(x) \\land \\forall y (P(y) \\text{ entonces } y = x))$».",
+          "explicacion": "Esta expresión traduce la unicidad con cuantificadores ordinarios. Asegura que existe un x que satisface $P(x)$ y que cualquier otro elemento y que también la cumpla resulta ser igual a x."
+        },
+        {
+          "texto": "Negar unicidad indica que hay ninguno o varios elementos.",
+          "explicacion": "Una afirmación de existencia única falla en dos casos posibles: cuando el conjunto carece de elementos válidos o cuando contiene dos o más elementos distintos que cumplen la propiedad."
+        }
+      ]
+    },
+    {
+      "titulo": "Negación de cuantificadores",
+      "puntos": [
+        {
+          "texto": "Negar un universal equivale a «$\\exists x \\in U : \\sim P(x)$».",
+          "explicacion": "Al negar que todos los elementos del dominio cumplen la propiedad, el cuantificador universal se transforma en existencial y la negación pasa directamente al predicado interno."
+        },
+        {
+          "texto": "Negar un existencial equivale a «$\\forall x \\in U : \\sim P(x)$».",
+          "explicacion": "Cuando se niega que al menos un elemento cumple la propiedad, el cuantificador existencial se convierte en universal y se niega el predicado para todo elemento del dominio."
+        },
+        {
+          "texto": "La negación se aplica para hallar equivalentes negativos.",
+          "explicacion": "Permite reescribir una proposición cuantificada negada de modo que el símbolo de negación deje de afectar al cuantificador y actúe directamente sobre el predicado."
+        },
+        {
+          "texto": "Negar totalidad exige contraejemplo y negar existencia exige vacío.",
+          "explicacion": "Esta razón lógica sustenta ambas reglas: una regla general cae con un solo caso en contra, mientras que una existencia solo cae si ningún elemento cumple."
+        },
+        {
+          "texto": "Negar un «condicional universal» afirma antecedente y niega consecuente.",
+          "explicacion": "Al negar una proposición universal con condicional, primero el cuantificador cambia a existencial y luego el condicional se niega conservando verdadero el antecedente mientras falla el consecuente."
+        },
+        {
+          "texto": "En conectivos internos se aplican leyes de «De Morgan».",
+          "explicacion": "Si el predicado negado contiene conjunciones o disyunciones, la negación entra aplicando estas leyes de la lógica proposicional hasta afectar solo a los predicados simples."
+        }
+      ]
+    },
+    {
+      "titulo": "Cuantificadores múltiples",
+      "puntos": [
+        {
+          "texto": "Los «cuantificadores múltiples» enlazan varias variables en una proposición.",
+          "explicacion": "Aparecen cuando un predicado depende de dos o más variables y cada una queda acotada por su propio cuantificador dentro de la misma expresión."
+        },
+        {
+          "texto": "Negar $\\forall x \\exists y : P(x,y)$ equivale a «$\\exists x \\forall y : \\sim P(x,y)$».",
+          "explicacion": "Al aplicar la negación sobre la expresión completa, cada cuantificador se sustituye por su opuesto y el predicado final queda negado."
+        },
+        {
+          "texto": "Se invierten los cuantificadores antes de negar el predicado.",
+          "explicacion": "Primero se recorre la cadena de cuantificadores de izquierda a derecha cambiando cada uno por su contrario. Después la negación recae sobre el predicado que depende de las variables."
+        },
+        {
+          "texto": "El «orden» entre cuantificadores distintos altera el significado.",
+          "explicacion": "Intercambiar un universal con un existencial cambia la dependencia entre las variables y puede modificar tanto la restricción del dominio como el valor de verdad final."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un registro de control se anota la expresión «x es mayor que 10» sin indicar qué dato ocupa el lugar de x. Al analizarla lógicamente antes de reemplazar la variable, se clasifica correctamente como",
+      "opts": [
+        "proposición verdadera en cualquier caso",
+        "proposición falsa por faltar el valor",
+        "enunciado abierto sin valor definido",
+        "cuantificador universal sobre números reales",
+        "negación de una igualdad numérica"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: la expresión contiene la variable libre x sin valor asignado. 2. Relación: una función proposicional es un enunciado abierto con variables. 3. Evaluación: al no conocerse x, no es verdadera ni falsa. 4. Validez: cumple exactamente la condición de enunciado abierto sin valor definido. 5. Distractores: calificarla de verdadera o falsa asume un valor inexistente; llamarla cuantificador o negación confunde los operadores lógicos con el predicado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico evalúa el enunciado abierto «$x + 4 = 9$» y decide reemplazar la variable x por el número 5. A partir de esta sustitución puntual, el enunciado obtenido pasa a ser",
+      "opts": [
+        "proposición verdadera y ya evaluable",
+        "enunciado abierto con doble variable",
+        "proposición falsa por no cuadrar",
+        "expresión sin valor de verdad",
+        "cuantificador existencial de tipo único"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: se sustituye x = 5 en $x + 4 = 9$. 2. Relación: asignar un valor convierte un enunciado abierto en proposición. 3. Operación: $5 + 4 = 9$, igualdad correcta. 4. Validez: se obtiene una proposición verdadera. 5. Distractores: falsa falla en la suma; seguir abierta ignora la sustitución; cuantificador único confunde un reemplazo con un operador lógico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el enunciado abierto «n es un número par» dentro de los enteros, se evalúan tres acciones:\nI. Anteponer «para todo» transforma la expresión en proposición.\nII. Anteponer «existe algún» la mantiene sin valor de verdad.\nIII. Reemplazar n por un cuantificador elimina toda variable.\n¿Cuáles de los enunciados anteriores son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: el predicado contiene una variable libre n. 2. Análisis: I es correcta porque anteponer un cuantificador universal cierra la variable y genera una proposición. II es falsa porque el existencial también produce una proposición evaluable. III es correcta en cuanto el cuantificador acota la variable eliminando su indeterminación. 3. Validez: solo I y III son correctos. 4. Distractores: incluir II niega el efecto del cuantificador existencial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una profesora plantea «para todo x del dominio, $x > 0$». Si primero toma el dominio $A = \\{1, 2, 3\\}$ y luego cambia al dominio $B = \\{-1, 0, 1\\}$, la conclusión correcta sobre su valor de verdad es que",
+      "opts": [
+        "es falsa en ambos conjuntos",
+        "pasa de verdadera a falsa",
+        "pasa de falsa a verdadera",
+        "es verdadera en ambos conjuntos",
+        "carece de valor en B"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $A = \\{1, 2, 3\\}$ y $B = \\{-1, 0, 1\\}$ con $x > 0$. 2. Relación: el valor de verdad depende del dominio fijado. 3. Evaluación: en A todos son positivos (verdadera); en B aparecen -1 y 0 que no superan 0 (falsa). 4. Validez: cambia de verdadera a falsa. 5. Distractores: mantener el mismo valor ignora el cambio de dominio; carece de valor confunde una proposición falsa con un enunciado abierto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar la calidad de un lote U de envases, se anota que todo envase x del lote cumple la prueba de sellado P(x). La representación simbólica que recoge correctamente esa condición es",
+      "opts": [
+        "$\\exists x \\in U : P(x)$",
+        "$\\forall x \\in U : \\sim P(x)$",
+        "$\\forall x \\in U : P(x)$",
+        "$\\exists! x \\in U : P(x)$",
+        "$\\sim (\\forall x \\in U : P(x))$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: la condición abarca a todo envase x del lote U cumpliendo P(x). 2. Relación: la forma básica universal es $\\forall x \\in U : P(x)$. 3. Verificación: $\\forall$ expresa para todo, $x \\in U$ fija el dominio y $P(x)$ la propiedad. 4. Distractores: $\\exists$ indica solo alguno; $\\sim P(x)$ niega el sellado; $\\exists!$ exige unicidad; negar el universal afirma que alguno falla."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reglamento interno establece: «para todo trabajador registrado en la planilla, el horario inicia a las ocho». El tipo de cuantificación empleado en dicha norma corresponde a un enunciado",
+      "opts": [
+        "existencial sobre algunos trabajadores",
+        "negativo sobre todo el personal",
+        "existencial único por trabajador",
+        "abierto sin dominio definido",
+        "universal sobre la planilla completa"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: la frase inicial es «para todo» sobre la planilla. 2. Relación: «para todo» identifica al cuantificador universal. 3. Aplicación: la regla alcanza sin excepción a cada integrante de ese dominio. 4. Distractores: existencial o único restringen la cobertura; abierto ignora que la variable está acotada; negativo contradice la afirmación positiva del horario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes frases referidas a un grupo de cajas numeradas:\nI. Cada una de las cajas supera los dos kilos.\nII. Cualquiera de las cajas soporta la humedad.\nIII. Algunas de las cajas llegaron con retraso.\n¿Cuáles de estas frases expresan cuantificación universal?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: se busca identificar universalidad en lenguaje cotidiano. 2. Relación: cada uno, siempre y cualquiera indican universalidad. 3. Análisis: I usa «cada una» (universal) y II usa «cualquiera» (universal); III usa «algunas», que corresponde a cuantificación existencial. 4. Validez: I y II. 5. Distractores: incluir III confunde existencial con universal; omitir I o II ignora sinónimos de para todo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el conjunto $D = \\{2, 4, 6, 8\\}$ se evalúa la afirmación universal «para todo x en D, x es divisible entre 2». Después de revisar el conjunto completo, se concluye que la proposición es",
+      "opts": [
+        "verdadera porque todos cumplen",
+        "falsa porque faltan impares",
+        "verdadera solo para el 2",
+        "falsa porque solo hay cuatro",
+        "indeterminada por no ser infinito"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $D = \\{2, 4, 6, 8\\}$ y propiedad ser divisible entre 2. 2. Relación: una proposición universal es verdadera cuando todos los elementos del dominio cumplen. 3. Verificación: 2, 4, 6 y 8 son pares divisibles entre 2. 4. Validez: verdadera. 5. Distractores: exigir impares o un conjunto infinito añade condiciones ajenas; evaluarla solo en el 2 aplica mal el criterio existencial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al revisar el conjunto $M = \\{3, 5, 7, 9, 11\\}$, alguien afirma que para todo x de M se cumple que x es primo. La verificación muestra que basta señalar el número 9 para concluir que la afirmación es",
+      "opts": [
+        "verdadera por ser mayoría",
+        "indeterminada por un solo fallo",
+        "falsa debido a un contraejemplo",
+        "verdadera si se excluye el 9",
+        "falsa porque ninguno es primo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $M = \\{3, 5, 7, 9, 11\\}$ y 9 no es primo. 2. Relación: un solo contraejemplo vuelve falsa una proposición universal. 3. Aplicación: aunque 3, 5, 7 y 11 sí cumplen, el elemento 9 incumple la propiedad. 4. Validez: falsa por contraejemplo. 5. Distractores: guiarse por mayoría ignora la exigencia de totalidad; decir que ninguno es primo exagera el hallazgo; cambiar el dominio altera el enunciado original."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio redacta un protocolo que debe regir sin excepción sobre todas las muestras recogidas durante la jornada. Por el tipo de alcance que necesita garantizar, corresponde formalizar dicha norma mediante un",
+      "opts": [
+        "cuantificador existencial con excepción",
+        "enunciado abierto sin dominio",
+        "predicado con variable libre",
+        "cuantificador universal sobre muestras",
+        "operador de existencia única"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: la norma rige sin excepción sobre todas las muestras. 2. Relación: el cuantificador universal se aplica al afirmar propiedades generales sobre un conjunto. 3. Aplicación: garantiza cobertura total del dominio de muestras. 4. Distractores: el existencial admite excepciones; un enunciado abierto o variable libre no emite norma evaluable; la unicidad limitaría el protocolo a una sola muestra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea formalizar la afirmación universal «todo equipo aprobado supera la prueba de voltaje», donde A(x) es ser equipo aprobado y V(x) es superar la prueba de voltaje. El conectivo principal que debe enlazar A(x) con V(x) es",
+      "opts": [
+        "la conjunción entre ambos",
+        "el condicional de A hacia V",
+        "la disyunción inclusiva entre ambos",
+        "la negación solo sobre A",
+        "el existencial delante de V"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: se enlazan dos predicados A(x) y V(x) en un enunciado universal. 2. Relación: los enunciados universales con dos predicados usan el condicional como conectivo principal. 3. Interpretación: ser aprobado es condición suficiente para superar la prueba. 4. Distractores: la conjunción corresponde a enunciados existenciales particulares; la disyunción altera el sentido lógico; negar A o añadir un existencial cambia la estructura original."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un almacén con inventario U se confirma que al menos una caja x presenta etiqueta dañada D(x). La escritura simbólica que representa exactamente esa verificación es",
+      "opts": [
+        "$\\forall x \\in U : D(x)$",
+        "$\\exists x \\in U : \\sim D(x)$",
+        "$\\exists! x \\in U : D(x)$",
+        "$\\forall x \\in U : \\sim D(x)$",
+        "$\\exists x \\in U : D(x)$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: al menos una caja x del inventario U cumple D(x). 2. Relación: la forma básica existencial es $\\exists x \\in U : P(x)$. 3. Verificación: $\\exists$ indica existencia de al menos un elemento en U que satisface D(x). 4. Distractores: $\\forall$ exige que todas estén dañadas; $\\sim D(x)$ indica cajas intactas; $\\exists!$ impone que sea exactamente una, dato no afirmado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere las expresiones referidas a un lote de cuadernos:\nI. Hay cuadernos con tapa dura.\nII. Algunos cuadernos tienen hojas rayadas.\nIII. Todos los cuadernos están foliados.\n¿Cuáles indican cuantificación existencial?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: se evalúan las frases cuantificadoras en I, II y III. 2. Relación: hay, algunos y al menos uno indican cuantificación existencial. 3. Análisis: I usa «hay» (existencial), II usa «algunos» (existencial) y III usa «todos» (universal). 4. Validez: I y II. 5. Distractores: incluir III confunde universal con existencial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el conjunto $K = \\{1, 3, 4, 5, 7\\}$ se evalúa la afirmación «existe un x en K tal que x es par». Aunque la mayoría son impares, la proposición resulta ser",
+      "opts": [
+        "falsa porque dominan los impares",
+        "indeterminada por haber solo uno",
+        "verdadera porque el 4 cumple",
+        "falsa por no ser todos pares",
+        "verdadera solo si se retira 1"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $K = \\{1, 3, 4, 5, 7\\}$ y propiedad ser par. 2. Relación: una proposición existencial es verdadera si mínimo un elemento del dominio cumple. 3. Verificación: el elemento 4 es par y pertenece a K. 4. Validez: verdadera. 5. Distractores: exigir mayoría o totalidad confunde el existencial con otros criterios; retirar el 1 es innecesario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante verifica la afirmación «existe un x en $T = \\{2, 4, 6\\}$ tal que x es impar». Al comprobar cada valor de T, se determina que la proposición es",
+      "opts": [
+        "verdadera con un contraejemplo",
+        "falsa porque ninguno es impar",
+        "verdadera porque T no es vacío",
+        "indeterminada por tener tres datos",
+        "falsa solo para el número 2"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $T = \\{2, 4, 6\\}$ y predicado ser impar. 2. Relación: una proposición existencial es falsa cuando ningún elemento del dominio cumple. 3. Verificación: ni 2, ni 4, ni 6 son impares. 4. Validez: falsa. 5. Distractores: un contraejemplo hace falsa a una universal, no verdadera a una existencial; que T no sea vacío no garantiza que sus elementos cumplan el predicado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un supervisor necesita registrar en el informe que dentro del grupo de sensores revisados apareció presencia de calibración defectuosa, sin asegurar que todo el grupo falle. El enunciado adecuado se construye usando un",
+      "opts": [
+        "cuantificador universal sobre defectos",
+        "enunciado abierto sin cuantificador",
+        "valor numérico fijo sin variable",
+        "condicional sobre todos los sensores",
+        "cuantificador existencial en el grupo"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: se desea registrar presencia sin comprometer la totalidad. 2. Relación: el cuantificador existencial se aplica al afirmar presencia dentro de un conjunto. 3. Aplicación: asegura que al menos un sensor cumple el predicado. 4. Distractores: universal o condicional comprometen a todos los sensores; un enunciado abierto no afirma ni niega nada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para simbolizar la proposición «algunos envases son reciclables y resistentes», siendo R(x) reciclable y S(x) resistentes, el conectivo principal que enlaza ambos predicados dentro del cuantificador existencial es",
+      "opts": [
+        "la conjunción entre R y S",
+        "la negación delante de S",
+        "el condicional de R hacia S",
+        "el cuantificador universal sobre R",
+        "la equivalencia entre ambos predicados"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: dos predicados R(x) y S(x) atribuidos a algunos envases. 2. Relación: los enunciados particulares con dos predicados usan la conjunción como conectivo principal. 3. Interpretación: un mismo envase cumple ambas características a la vez. 4. Distractores: el condicional se usa en universales; la negación cambia el sentido de resistentes; la equivalencia exige una relación no planteada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el registro de un taller se concluye que «ningún motor del lote presenta fugas». Si U es el lote y F(x) indica presentar fugas, la forma lógica equivalente a dicha conclusión es",
+      "opts": [
+        "$\\exists x \\in U : F(x)$",
+        "$\\forall x \\in U : F(x)$",
+        "$\\exists x \\in U : \\sim F(x)$",
+        "$\\forall x \\in U : \\sim F(x)$",
+        "$\\exists! x \\in U : F(x)$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: ningún motor del lote U cumple F(x). 2. Relación: la expresión ninguno equivale a afirmar que todos incumplen el predicado. 3. Aplicación: para todo x en U se cumple $\\sim F(x)$. 4. Distractores: $\\exists x : F(x)$ afirma lo opuesto; $\\forall x : F(x)$ dice que todos fugan; $\\exists x : \\sim F(x)$ deja abierta la posibilidad de que alguno sí fugue."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un conjunto U de claves de acceso se comprueba que exactamente una clave x desbloquea el sistema D(x). La notación simbólica que expresa esa condición exacta es",
+      "opts": [
+        "$\\exists x \\in U : D(x)$",
+        "$\\exists! x \\in U : D(x)$",
+        "$\\forall x \\in U : D(x)$",
+        "$\\sim (\\exists x \\in U : D(x))$",
+        "$\\forall x \\in U : \\sim D(x)$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: exactamente una clave x en U cumple D(x). 2. Relación: el cuantificador existencial único se simboliza con $\\exists!$. 3. Verificación: $\\exists! x \\in U : D(x)$ recoge tanto existencia como singularidad. 4. Distractores: $\\exists$ admite varias claves válidas; $\\forall$ exige que todas abran el sistema; las negaciones indican que ninguna clave sirve."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el conjunto $S = \\{0, 1, 2, 3\\}$ se afirma $\\exists! x \\in S : x^2 = 4$. Respecto al cumplimiento de las condiciones que exige este cuantificador, analice:\nI. Cumple existencia porque el 2 pertenece a S y verifica la ecuación.\nII. Cumple exclusividad porque ningún otro elemento de S eleva su cuadrado a 4.\nIII. Falla unicidad porque existe más de una solución en S.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "Solo II",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $S = \\{0, 1, 2, 3\\}$ y $x^2 = 4$. 2. Relación: la unicidad combina existencia y exclusividad. 3. Evaluación: $0^2=0$, $1^2=1$, $2^2=4$, $3^2=9$; solo 2 cumple (I y II son verdaderas, III es falsa porque -2 no está en S). 4. Validez: I y II. 5. Distractores: aceptar III ignora que el dominio S no contiene números negativos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reescribir la condición $\\exists! x \\in U : P(x)$ usando únicamente cuantificadores ordinarios, la parte «$\\forall y (P(y) \\text{ entonces } y = x)$» tiene la función específica de garantizar que",
+      "opts": [
+        "ningún elemento cumpla P(x)",
+        "el dominio sea un conjunto vacío",
+        "todos los elementos sean diferentes",
+        "no exista otro elemento distinto válido",
+        "cualquier elemento cumpla siempre P(y)"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: fórmula equivalente $\\exists x (P(x) \\land \\forall y (P(y) \\text{ entonces } y = x))$. 2. Relación: el primer bloque garantiza existencia y el segundo garantiza unicidad. 3. Interpretación: si otro elemento y también cumple P, necesariamente coincide con x. 4. Distractores: que ninguno cumpla o sea vacío niega el primer bloque; que todos cumplan P excede la condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un grupo de postulantes se niega la afirmación «existe un único postulante con puntaje perfecto». De acuerdo con la negación de la unicidad, la situación real que necesariamente ocurre es que",
+      "opts": [
+        "exactamente un postulante obtuvo perfección",
+        "todos los postulantes obtuvieron perfección",
+        "solo el último postulante la obtuvo",
+        "ningún postulante o varios la obtuvieron",
+        "al menos un postulante no la obtuvo"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: se niega un cuantificador existencial único. 2. Relación: negar unicidad indica que no existe uno único, sino ninguno o varios. 3. Verificación: falla cuando hay 0 elementos o cuando hay 2 o más elementos válidos. 4. Distractores: afirmar exactamente uno contradice la negación; decir que todos o solo el último impone casos no forzosos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se niega la afirmación «para todo archivo x del servidor U, x está respaldado R(x)». La forma simbólica que expresa correctamente esa negación sin dejar el operador fuera es",
+      "opts": [
+        "$\\forall x \\in U : \\sim R(x)$",
+        "$\\exists x \\in U : R(x)$",
+        "$\\exists x \\in U : \\sim R(x)$",
+        "$\\forall x \\in U : R(x)$",
+        "$\\exists! x \\in U : \\sim R(x)$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: se niega $\\forall x \\in U : R(x)$. 2. Relación: negar un universal equivale a $\\exists x \\in U : \\sim R(x)$. 3. Aplicación: basta que exista al menos un archivo sin respaldo. 4. Distractores: $\\forall x : \\sim R(x)$ exige que ninguno esté respaldado; $\\exists x : R(x)$ no niega la propiedad; $\\exists!$ añade una unicidad innecesaria."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un informe desmiente la afirmación «existe algún producto x en la lista U que está vencido V(x)». La expresión simbólica equivalente a lo que afirma el informe es",
+      "opts": [
+        "$\\forall x \\in U : \\sim V(x)$",
+        "$\\exists x \\in U : \\sim V(x)$",
+        "$\\forall x \\in U : V(x)$",
+        "$\\exists x \\in U : V(x)$",
+        "$\\exists! x \\in U : \\sim V(x)$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: se niega $\\exists x \\in U : V(x)$. 2. Relación: negar un existencial equivale a $\\forall x \\in U : \\sim V(x)$. 3. Aplicación: ningún producto está vencido, así que todos cumplen no estar vencidos. 4. Distractores: $\\exists x : \\sim V(x)$ solo garantiza uno vigente; $\\forall x : V(x)$ afirma lo contrario; $\\exists!$ limita a uno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita reescribir la expresión $\\sim(\\forall x \\in U : Q(x))$ de modo que el símbolo de negación deje de afectar al cuantificador. El propósito directo de aplicar las leyes de negación de cuantificadores es",
+      "opts": [
+        "eliminar el dominio U del enunciado",
+        "duplicar la cantidad de variables libres",
+        "convertir el predicado en número real",
+        "cambiar el enunciado en pregunta abierta",
+        "hallar su equivalente negativo sin paréntesis"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: negación externa afectando a un cuantificador universal. 2. Relación: las reglas de negación se aplican para obtener el equivalente negativo trasladando la negación al predicado. 3. Aplicación: se transforma en $\\exists x \\in U : \\sim Q(x)$. 4. Distractores: el dominio U se conserva siempre; el enunciado sigue siendo proposición lógica sin variables libres."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre un dominio U se evalúan las razones lógicas de la negación de cuantificadores:\nI. Negar que todos cumplen exige hallar al menos un contraejemplo.\nII. Negar que existe alguno exige que el conjunto válido esté vacío.\nIII. Negar que existe alguno basta con hallar un solo caso falso.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: fundamentos lógicos de negar totalidad y existencia. 2. Análisis: I es correcta porque una regla general cae con un contraejemplo; II es correcta porque una existencia solo cae si ningún elemento cumple (vacío); III es falsa porque un caso falso no impide que otro elemento sí cumpla. 3. Validez: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al negar la proposición «para todo x en U, si x es divisible entre 4 entonces x es par», la expresión que refleja fielmente el cambio de cuantificador y del condicional interno es",
+      "opts": [
+        "existe x divisible entre 4 e impar",
+        "para todo x, es divisible y par",
+        "para todo x, no es divisible ni par",
+        "existe x no divisible y también par",
+        "existe x no divisible ni impar"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: condicional universal con antecedente «divisible entre 4» y consecuente «par». 2. Relación: negar un condicional universal cambia a existencial, afirma el antecedente y niega el consecuente. 3. Resultado: existe x divisible entre 4 y no par (impar). 4. Distractores: conservar «para todo» falla al no invertir el cuantificador; negar el antecedente invierte mal la regla del condicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea negar la proposición «existe un entero x tal que $x > 2$ y $x < 5$». Tras convertir el cuantificador existencial en universal y aplicar la ley de De Morgan a la conjunción interna, el predicado resultante queda como",
+      "opts": [
+        "x no es mayor que 2 y no menor que 5",
+        "x es mayor que 2 o menor que 5",
+        "x no es mayor que 2 o no menor que 5",
+        "x es mayor que 2 y no menor que 5",
+        "x no es mayor que 2 ni igual a 5"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: negación de $\\exists x : (x > 2 \\land x < 5)$. 2. Relación: se invierte el cuantificador a universal y se aplica De Morgan sobre la conjunción interna. 3. Operación: la negación de una conjunción pasa a ser una disyunción de los predicados negados. 4. Validez: no es mayor que 2 o no es menor que 5. 5. Distractores: mantener conjunción («y») o dejar predicados sin negar incumple De Morgan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de operaciones se evalúa la expresión «para todo entero x, existe un entero y tal que $x + y = 0$». Esta estructura corresponde a una proposición con cuantificadores múltiples porque",
+      "opts": [
+        "repite la misma variable dos veces seguidas",
+        "enlaza dos variables distintas acotadas en conjunto",
+        "carece de dominio sobre sus variables numéricas",
+        "mantiene libre a la segunda variable y",
+        "solo admite un único valor para x"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: intervienen dos variables, x e y, cada una con su cuantificador. 2. Relación: los cuantificadores múltiples combinan dos o más cuantificadores sobre distintas variables en una proposición. 3. Validez: ambas variables quedan acotadas. 4. Distractores: no se repite una variable ni queda libre y; tampoco carece de dominio ni restringe x a un valor único."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para refutar la proposición «para todo entero x, existe un entero y tal que $x + y = 0$», la expresión simbólica equivalente a su negación es",
+      "opts": [
+        "$\\forall x \\exists y : x + y \\neq 0$",
+        "$\\exists x \\exists y : x + y \\neq 0$",
+        "$\\forall x \\forall y : x + y \\neq 0$",
+        "$\\exists x \\forall y : x + y \\neq 0$",
+        "$\\exists x \\forall y : x + y = 0$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: forma $\\forall x \\exists y : P(x,y)$ con $P(x,y): x+y=0$. 2. Relación: negar $\\forall x \\exists y : P(x,y)$ equivale a $\\exists x \\forall y : \\sim P(x,y)$. 3. Resultado: $\\exists x \\forall y : x + y \\neq 0$. 4. Distractores: no cambiar ambos cuantificadores deja la negación incompleta; conservar la igualdad omite negar el predicado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno niega la cadena $\\exists x \\forall y \\exists z : P(x,y,z)$ siguiendo el orden correcto de izquierda a derecha:\nI. Invierte los tres cuantificadores a $\\forall x \\exists y \\forall z$.\nII. Niega al final el predicado obteniendo $\\sim P(x,y,z)$.\nIII. Intercambia las variables x y z antes de negar.\n¿Cuáles pasos son correctos?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: cadena con tres cuantificadores distintos sobre x, y, z. 2. Relación: primero se invierte cada cuantificador en orden y luego se niega el predicado final. 3. Análisis: I y II aplican exactamente la regla; III es incorrecto porque intercambiar variables altera el significado. 4. Validez: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre los números enteros se comparan dos proposiciones: A dice «para todo x existe y tal que $x + y = 0$» y B dice «existe y tal que para todo x se cumple $x + y = 0$». Al evaluar ambas se concluye que",
+      "opts": [
+        "ambas son verdaderas por conmutatividad",
+        "ambas son falsas en los enteros",
+        "solo A es verdadera y B es falsa",
+        "solo B es verdadera y A es falsa",
+        "tienen siempre el mismo valor lógico"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: A ($\\forall x \\exists y : x+y=0$) y B ($\\exists y \\forall x : x+y=0$) en enteros. 2. Relación: el orden entre cuantificadores distintos altera significado y valor de verdad. 3. Evaluación: A es verdadera (para cada x basta elegir $y = -x$); B es falsa porque ningún y único anula a todos los enteros x a la vez. 4. Validez: solo A es verdadera."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el conjunto $D = \\{1, 2, 3, 4, 5, 6\\}$ se propone la afirmación universal «para todo x en D, x es menor que 4». ¿Cuántos elementos de D actúan como contraejemplos que hacen falsa esta proposición universal?",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 2,
+      "explicacion": "1. Identificamos el dominio $D = \\{1, 2, 3, 4, 5, 6\\}$ y el predicado $x < 4$. 2. Evaluamos cada elemento: 1, 2 y 3 cumplen; 4, 5 y 6 no cumplen porque 4 no es menor que 4. 3. Como un contraejemplo es todo elemento del dominio que incumple el predicado universal, contamos 4, 5 y 6. 4. En total hay 3 contraejemplos."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se trabaja con el enunciado abierto $P(x): 2x + 1 = 9$ y los dominios $A = \\{2, 3, 4\\}$ y $B = \\{1, 3, 5\\}$. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Sin fijar valor ni cuantificador, P(x) ya es proposición verdadera.",
+          "correct": false
+        },
+        {
+          "texto": "En el dominio A, la afirmación $\\exists x \\in A : P(x)$ es verdadera.",
+          "correct": true
+        },
+        {
+          "texto": "En el dominio B, la afirmación $\\exists x \\in B : P(x)$ es falsa.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. P(x) contiene la variable libre x, por lo que sin valor ni cuantificador es un enunciado abierto sin valor de verdad (primera falsa). 2. Evaluando $2x+1=9$: solo $x=4$ cumple. Como 4 pertenece a A, existe un elemento válido en A (segunda verdadera). 3. Como 4 no pertenece a B, ningún elemento de B cumple y el existencial en B es falso (tercera verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para negar la proposición universal «todos los archivos del lote están revisados», se reemplaza el cuantificador por ___1___ y se afirma que al menos un archivo ___2___ revisado, lo cual equivale a encontrar un ___3___ dentro del dominio.",
+      "opts": [
+        [
+          "existe",
+          "no está",
+          "contraejemplo"
+        ],
+        [
+          "para todo",
+          "está",
+          "dominio"
+        ],
+        [
+          "ninguno",
+          "no está",
+          "predicado"
+        ],
+        [
+          "existe",
+          "está",
+          "contraejemplo"
+        ],
+        [
+          "para todo",
+          "no está",
+          "vacío"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. La negación de un cuantificador universal cambia a cuantificador existencial («existe»). 2. A la vez se niega el predicado interno («no está»). 3. Dicho elemento que incumple la afirmación universal recibe el nombre de contraejemplo dentro del dominio."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada afirmación en lenguaje cotidiano sobre un conjunto U con su representación lógica equivalente:",
+      "columnaA": [
+        "1. Ningún equipo de U aprobó la prueba A(x).",
+        "2. No todos los equipos de U aprobaron la prueba A(x).",
+        "3. Al menos un equipo de U aprobó la prueba A(x)."
+      ],
+      "columnaB": [
+        "a) $\\exists x \\in U : A(x)$",
+        "b) $\\forall x \\in U : \\sim A(x)$",
+        "c) $\\exists x \\in U : \\sim A(x)$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. «Ningún equipo aprobó» afirma que todos incumplen A(x): $\\forall x \\in U : \\sim A(x)$ (1b). 2. «No todos aprobaron» es la negación del universal: $\\exists x \\in U : \\sim A(x)$ (2c). 3. «Al menos uno aprobó» es la afirmación existencial directa: $\\exists x \\in U : A(x)$ (3a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el conjunto $S = \\{-2, -1, 0, 1, 2\\}$ se evalúa la proposición $p: \\exists! x \\in S : x^2 = 4$. Analice las siguientes afirmaciones:\nI. La proposición p cumple existencia en S.\nII. La proposición p es verdadera porque $x = 2$ cumple.\nIII. La negación de p es verdadera porque hay dos valores válidos.\n¿Cuáles de las afirmaciones anteriores son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Evaluamos $x^2 = 4$ en S: tanto $x = -2$ como $x = 2$ pertenecen a S y cumplen la ecuación. 2. I es correcta porque sí existen valores válidos. 3. II es falsa porque la unicidad exige exactamente uno, y aquí hay dos. 4. III es correcta porque negar unicidad abarca el caso en que existen varios elementos válidos. Correctas: I y III."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un control de calidad revisa los productos $P = \\{1, 2, 3, 4\\}$ sabiendo que los pares pasaron empaque y los impares no. Se evalúa la regla universal «para todo x en P, si x es par entonces pasó empaque».",
+      "proposiciones": [
+        {
+          "texto": "El conectivo principal entre los dos predicados es la conjunción.",
+          "correct": false
+        },
+        {
+          "texto": "Para negar la regla se busca un producto par que no pasó empaque.",
+          "correct": true
+        },
+        {
+          "texto": "Con los datos dados, la regla universal es verdadera en P.",
+          "correct": true
+        },
+        {
+          "texto": "El producto 3 es un contraejemplo que vuelve falsa la regla.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Un enunciado universal con dos predicados se enlaza con condicional, no conjunción (primera falsa). 2. Negar un condicional universal afirma el antecedente (par) y niega el consecuente (no pasó empaque) (segunda verdadera). 3. Todos los pares (2 y 4) pasaron empaque, luego la regla se cumple (tercera verdadera). 4. El producto 3 es impar y no incumple el condicional (cuarta falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para negar «existe un número x tal que x es par y mayor que 10», primero se cambia el cuantificador a ___1___ y luego, aplicando la ley de ___2___, la conjunción interna se transforma en una ___3___.",
+      "opts": [
+        [
+          "existe",
+          "De Morgan",
+          "conjunción"
+        ],
+        [
+          "para todo",
+          "De Morgan",
+          "conjunción"
+        ],
+        [
+          "para todo",
+          "unicidad",
+          "disyunción"
+        ],
+        [
+          "para todo",
+          "De Morgan",
+          "disyunción"
+        ],
+        [
+          "existe",
+          "unicidad",
+          "disyunción"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. La negación de un cuantificador existencial cambia a universal («para todo»). 2. Al ingresar la negación a una conjunción interna se aplica la ley de De Morgan. 3. Esta ley convierte la conjunción («y») en disyunción («o»)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una auditoría revisa un lote U con predicados A(x) (aprobado) y B(x) (sellado). Relacione cada negación con su forma equivalente:",
+      "columnaA": [
+        "1. Negar que todo A(x) está sellado B(x).",
+        "2. Negar que algún A(x) está sellado B(x).",
+        "3. Negar que existe un único aprobado A(x)."
+      ],
+      "columnaB": [
+        "a) No hay ninguno o hay varios que cumplen A(x).",
+        "b) $\\forall x \\in U : \\sim (A(x) \\land B(x))$.",
+        "c) $\\exists x \\in U : (A(x) \\land \\sim B(x))$."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Negar un condicional universal $\\forall x (A(x) \\text{ entonces } B(x))$ afirma antecedente y niega consecuente: $\\exists x (A(x) \\land \\sim B(x))$ (1c). 2. Negar un existencial con conjunción $\\exists x (A(x) \\land B(x))$ pasa a universal negado: $\\forall x \\sim(A(x) \\land B(x))$ (2b). 3. Negar unicidad equivale a ninguno o varios (3a). Resultado: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se consideran los conjuntos $X = \\{1, 2, 3\\}$ e $Y = \\{2, 4\\}$. En la proposición múltiple «para todo x en X, existe y en Y tal que $x + y = 5$», ¿cuántos valores de x en X SÍ encuentran al menos un y en Y que cumpla la igualdad?",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Evaluamos $x + y = 5$ para cada x en X buscando algún y en $Y = \\{2, 4\\}$. 2. Si $x = 1$, necesitamos $y = 4$, que sí está en Y (cumple). 3. Si $x = 2$, necesitamos $y = 3$, que no está en Y (no cumple). 4. Si $x = 3$, necesitamos $y = 2$, que sí está en Y (cumple). 5. En total, 2 valores de x cumplen."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una competencia con participantes $C = \\{1, 2, 3, 4, 5\\}$, solo los participantes 2 y 5 obtuvieron el puntaje mínimo requerido M(x). Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La afirmación $\\exists x \\in C : M(x)$ es verdadera.",
+          "correct": true
+        },
+        {
+          "texto": "La afirmación $\\exists! x \\in C : M(x)$ es verdadera.",
+          "correct": false
+        },
+        {
+          "texto": "La negación de $\\forall x \\in C : M(x)$ es verdadera.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al existir 2 y 5 cumpliendo M(x), el existencial ordinario es verdadero (primera verdadera). 2. Como hay dos elementos y no uno solo, el existencial único es falso (segunda falsa). 3. Como 1, 3 y 4 no cumplen M(x), existen contraejemplos y la negación del universal es verdadera (tercera verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para negar la cadena $\\forall x \\exists y : P(x,y)$, primero se invierten los cuantificadores en orden obteniendo ___1___ y ___2___, y finalmente se aplica la negación sobre ___3___.",
+      "opts": [
+        [
+          "$\\forall x$",
+          "$\\exists y$",
+          "$P(x,y)$"
+        ],
+        [
+          "$\\exists x$",
+          "$\\forall y$",
+          "$P(x,y)$"
+        ],
+        [
+          "$\\exists x$",
+          "$\\exists y$",
+          "$\\sim P(x,y)$"
+        ],
+        [
+          "$\\forall x$",
+          "$\\forall y$",
+          "$\\sim P(x,y)$"
+        ],
+        [
+          "$\\exists x$",
+          "$\\forall y$",
+          "$\\sim P(x,y)$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. En una cadena múltiple se invierte cada cuantificador de izquierda a derecha: $\\forall x$ pasa a $\\exists x$ y $\\exists y$ pasa a $\\forall y$. 2. Después se niega el predicado $P(x,y)$ para obtener $\\sim P(x,y)$. Aquí el texto ya dice «se aplica la negación sobre», así que corresponde $P(x,y)$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada proposición con cuantificadores múltiples con su negación lógica correcta:",
+      "columnaA": [
+        "1. $\\forall x \\forall y : P(x,y)$",
+        "2. $\\exists x \\forall y : P(x,y)$",
+        "3. $\\forall x \\exists y : P(x,y)$"
+      ],
+      "columnaB": [
+        "a) $\\exists x \\forall y : \\sim P(x,y)$",
+        "b) $\\exists x \\exists y : \\sim P(x,y)$",
+        "c) $\\forall x \\exists y : \\sim P(x,y)$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Negar $\\forall x \\forall y$ invierte ambos a $\\exists x \\exists y$ y niega P (1b). 2. Negar $\\exists x \\forall y$ invierte a $\\forall x \\exists y$ y niega P (2c). 3. Negar $\\forall x \\exists y$ invierte a $\\exists x \\forall y$ y niega P (3a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la proposición «para todo x en U, si x cumple A(x) y B(x) entonces cumple C(x)», analice los siguientes pasos al negarla:\nI. El cuantificador universal cambia a existencial.\nII. Se conserva verdadero el antecedente «A(x) y B(x)».\nIII. El consecuente se convierte en «no cumple C(x)».\nIV. La conjunción interna del antecedente cambia a disyunción.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II, III y IV",
+        "Solo III y IV",
+        "I, II y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. Al negar un condicional universal se cambia a existencial (I correcto). 2. El antecedente se mantiene afirmado sin negarse, por lo que no se aplica De Morgan sobre él (II correcto, IV falso). 3. El consecuente sí se niega (III correcto). Correctos: I, II y III."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En el dominio $U = \\{1, 2, 3\\}$ se analizan $p: \\forall x \\exists y : x + y = 4$ y $q: \\exists y \\forall x : x + y = 4$. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La proposición p es verdadera en U.",
+          "correct": true
+        },
+        {
+          "texto": "La proposición q es verdadera en U.",
+          "correct": false
+        },
+        {
+          "texto": "Intercambiar el orden entre cuantificadores distintos conservó su valor.",
+          "correct": false
+        },
+        {
+          "texto": "La negación de q es verdadera en U.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En p: para $x=1$ sirve $y=3$; para $x=2$ sirve $y=2$; para $x=3$ sirve $y=1$, luego p es verdadera. 2. En q: ningún único y logra que $1+y=2+y=3+y=4$, luego q es falsa. 3. Sus valores difieren (tercera falsa). 4. Al ser q falsa, su negación es verdadera (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La equivalencia de $\\exists! x (P(x))$ con cuantificadores ordinarios es $\\exists x (P(x) \\land \\forall y (P(y) \\text{ entonces } y = x))$, donde la primera parte asegura ___1___, la segunda parte asegura ___2___ y negar toda la expresión significa que hay ___3___ elementos válidos.",
+      "opts": [
+        [
+          "exclusividad",
+          "existencia",
+          "ninguno o varios"
+        ],
+        [
+          "existencia",
+          "exclusividad",
+          "solo uno"
+        ],
+        [
+          "existencia",
+          "vacío",
+          "ninguno o varios"
+        ],
+        [
+          "vacío",
+          "exclusividad",
+          "solo uno"
+        ],
+        [
+          "existencia",
+          "exclusividad",
+          "ninguno o varios"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. $\\exists x P(x)$ garantiza existencia. 2. $\\forall y (P(y) \\text{ entonces } y = x)$ garantiza exclusividad (unicidad). 3. Negar unicidad equivale a que no exista uno único, es decir, ninguno o varios elementos válidos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En el conjunto $E = \\{2, 4, 6\\}$ se define $P(x): x > 1$, $Q(x): x = 4$ y $R(x): x > 6$. Relacione cada proposición con su diagnóstico:",
+      "columnaA": [
+        "1. $\\forall x \\in E : P(x)$",
+        "2. $\\exists! x \\in E : Q(x)$",
+        "3. $\\exists x \\in E : R(x)$"
+      ],
+      "columnaB": [
+        "a) Falsa porque el conjunto de elementos válidos es vacío.",
+        "b) Verdadera porque existe 4 y ningún otro cumple.",
+        "c) Verdadera porque todos los elementos superan a 1."
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Todos en $\\{2, 4, 6\\}$ son mayores que 1 (1c). 2. Solo el 4 cumple $x=4$, cumpliendo existencia y unicidad (2b). 3. Ninguno es mayor que 6, luego el existencial es falso por conjunto vacío (3a). Resultado: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados $A = \\{1, 2, 3, 4\\}$ y $B = \\{2, 3\\}$, se evalúa la proposición «existe x en A tal que para todo y en B se cumple $x \\ge y$». ¿Cuántos elementos x de A hacen verdadera dicha condición interior $\\forall y \\in B : x \\ge y$?",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Para que $\\forall y \\in \\{2, 3\\} : x \\ge y$ sea verdadera, x debe ser mayor o igual que 2 y que 3 a la vez (o sea $x \\ge 3$). 2. Revisamos A: 1 falla, 2 falla contra 3, 3 cumple contra 2 y 3, y 4 cumple contra 2 y 3. 3. Solo hay 2 valores de x (3 y 4) que cumplen."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sea la proposición $s: \\exists x \\in U : (P(x) \\lor Q(x))$. Un estudiante afirma que $\\sim s$ equivale a afirmar que ningún elemento cumple P ni Q. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La negación $\\sim s$ cambia el cuantificador a universal.",
+          "correct": true
+        },
+        {
+          "texto": "Por De Morgan, la disyunción interna pasa a conjunción.",
+          "correct": true
+        },
+        {
+          "texto": "La negación completa es $\\forall x \\in U : (\\sim P(x) \\land \\sim Q(x))$.",
+          "correct": true
+        },
+        {
+          "texto": "Basta que un elemento no cumpla P para que $\\sim s$ sea verdadera.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Negar el existencial da universal (primera verdadera). 2. Por De Morgan, $\\sim(P \\lor Q)$ equivale a $\\sim P \\land \\sim Q$ (segunda y tercera verdaderas). 3. Para que $\\sim s$ sea verdadera deben fallar tanto P como Q en todos los elementos de U, no solo un caso aislado (cuarta falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para demostrar que la regla «todo x de U que cumple A(x) también cumple B(x)» es falsa, se niega usando un cuantificador ___1___ y se exhibe un ___2___ que sí cumple A(x) pero ___3___ cumple B(x).",
+      "opts": [
+        [
+          "universal",
+          "dominio",
+          "sí"
+        ],
+        [
+          "existencial",
+          "contraejemplo",
+          "sí"
+        ],
+        [
+          "universal",
+          "contraejemplo",
+          "no"
+        ],
+        [
+          "existencial",
+          "contraejemplo",
+          "no"
+        ],
+        [
+          "existencial",
+          "vacío",
+          "no"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. La negación de un condicional universal cambia a existencial. 2. El elemento que refuta una proposición universal se llama contraejemplo. 3. Dicho elemento debe afirmar el antecedente A(x) y negar el consecuente B(x) («no» cumple)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En el dominio $U = \\{1, 2, 3\\}$ se sabe que $\\forall x \\in U : P(x)$ es falsa y $\\exists x \\in U : P(x)$ es verdadera. Relacione cada afirmación derivada con su conclusión obligatoria:",
+      "columnaA": [
+        "1. La afirmación $\\exists x \\in U : \\sim P(x)$.",
+        "2. La afirmación $\\forall x \\in U : \\sim P(x)$.",
+        "3. La afirmación $\\exists! x \\in U : P(x)$."
+      ],
+      "columnaB": [
+        "a) Indeterminada porque podría haber 1 o 2 válidos.",
+        "b) Verdadera por ser negación del universal falso.",
+        "c) Falsa por ser negación del existencial verdadero."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Si $\\forall x P(x)$ es falsa, su negación $\\exists x \\sim P(x)$ es necesariamente verdadera (1b). 2. Si $\\exists x P(x)$ es verdadera, su negación $\\forall x \\sim P(x)$ es necesariamente falsa (2c). 3. Con 3 elementos y entre 1 y 2 válidos, la unicidad podría cumplirse (1 válido) o fallar (2 válidos), quedando indeterminada (3a). Resultado: 1b - 2c - 3a."
+    }
+  ]
+}

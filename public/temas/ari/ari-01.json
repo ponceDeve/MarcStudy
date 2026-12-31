@@ -1,0 +1,1418 @@
+{
+  "curso": "Aritmética",
+  "tema": "Lógica proposicional, Tablas de verdad y Tautologías y contradicciones",
+  "glosario": {
+    "proposición lógica": "Oración declarativa que resulta verdadera o falsa.",
+    "valor de verdad": "Cualidad de ser verdadero o falso.",
+    "enunciado abierto": "Expresión sin valor verdadero ni falso.",
+    "conectivo lógico": "Operador que enlaza proposiciones para formar compuestas.",
+    "antecedente": "Primera proposición de una expresión condicional.",
+    "consecuente": "Segunda proposición de una expresión condicional.",
+    "tabla de verdad": "Arreglo con todas las combinaciones de valores.",
+    "tautología": "Esquema cuya columna final tiene solo verdaderos.",
+    "contradicción": "Esquema cuya columna final tiene solo falsos.",
+    "contingencia": "Esquema que mezcla valores verdaderos y falsos.",
+    "equivalencia lógica": "Coincidencia exacta entre tablas de dos esquemas.",
+    "implicación lógica": "Condicional cuya tabla resulta siempre verdadera.",
+    "contrapositiva": "Condicional que invierte y niega sus términos.",
+    "ley lógica": "Equivalencia usada para simplificar fórmulas sin tablas.",
+    "elemento neutro": "Constante que conserva el valor de la proposición.",
+    "elemento absorbente": "Constante que fija el resultado del esquema."
+  },
+  "theory": [
+    {
+      "titulo": "Proposiciones lógicas",
+      "puntos": [
+        {
+          "texto": "La «proposición lógica» es una oración declarativa verdadera o falsa.",
+          "explicacion": "Esta condición permite analizar el enunciado de forma objetiva dentro de la lógica. Al exigir que sea declarativa, quedan fuera expresiones que no afirman ni niegan un hecho verificable."
+        },
+        {
+          "texto": "Toda proposición admite solo «dos valores de verdad».",
+          "explicacion": "Los únicos estados posibles son verdadero o falso, sin una tercera opción intermedia. Esta propiedad sostiene el cálculo de todas las operaciones compuestas y de las tablas de verdad."
+        },
+        {
+          "texto": "La «proposición simple» no se descompone en partes lógicas.",
+          "explicacion": "También se conoce como proposición atómica porque constituye la unidad mínima de análisis. Sirve como base para construir expresiones más complejas mediante conectivos."
+        },
+        {
+          "texto": "La «proposición compuesta» une proposiciones mediante conectivos.",
+          "explicacion": "También recibe el nombre de proposición molecular por combinar varias unidades simples. Su valor de verdad final depende tanto de sus partes como del operador que las enlaza."
+        },
+        {
+          "texto": "El «enunciado abierto» carece de valor verdadero o falso.",
+          "explicacion": "No se considera proposición porque contiene variables cuyo contenido aún no está precisado. Mientras no se fijen esas variables, resulta imposible decidir si afirma algo verdadero o falso."
+        },
+        {
+          "texto": "Las «órdenes y frases incompletas» no son proposiciones lógicas.",
+          "explicacion": "Se distinguen porque no formulan una afirmación declarativa completa sobre la realidad. Por ese motivo, se descartan antes de aplicar cualquier conectivo o tabla de verdad."
+        },
+        {
+          "texto": "Los enunciados abiertos se vuelven proposiciones al «precisar variables».",
+          "explicacion": "Al asignar o delimitar el alcance de cada variable desaparece la indeterminación del enunciado. Este paso conecta con el tema de cuantificadores, que se estudia aparte."
+        }
+      ]
+    },
+    {
+      "titulo": "Conectivos lógicos",
+      "puntos": [
+        {
+          "texto": "Los «conectivos lógicos» enlazan proposiciones simples para formar compuestas.",
+          "explicacion": "Se aplican para simbolizar enunciados y evaluar su verdad sin ambigüedad. Cada conectivo impone una regla exacta que fija cuándo el resultado es verdadero o falso."
+        },
+        {
+          "texto": "La «negación» invierte el valor de verdad de p.",
+          "explicacion": "Se escribe ¬p o ~p y se lee no p o es falso que p. Opera sobre una sola proposición y convierte un valor verdadero en falso y viceversa."
+        },
+        {
+          "texto": "La «conjunción» es verdadera solo si ambas son verdaderas.",
+          "explicacion": "Se representa como p ∧ q y se lee p y q. Basta que una de las dos proposiciones sea falsa para que toda la conjunción pierda su validez."
+        },
+        {
+          "texto": "Los sinónimos «sin embargo» y «además» equivalen a conjunción.",
+          "explicacion": "En el lenguaje natural expresan coexistencia o contraste entre dos hechos que se afirman a la vez. Al formalizarlos se sustituyen por el operador ∧."
+        },
+        {
+          "texto": "La «disyunción inclusiva» es falsa solo si ambas son falsas.",
+          "explicacion": "Se simboliza como p ∨ q y se lee p o q, o bien p y/o q. Admite que se cumpla una sola proposición o que se cumplan las dos simultáneamente."
+        },
+        {
+          "texto": "La «disyunción exclusiva» exige valores de verdad distintos.",
+          "explicacion": "Se escribe p △ q o p ⊻ q y se lee o p o q, pero no ambos. Si ambas proposiciones coinciden en ser verdaderas o falsas, el resultado es falso."
+        },
+        {
+          "texto": "La disyunción exclusiva equivale a la «diferencia simétrica».",
+          "explicacion": "Esta relación conecta la lógica proposicional con los conjuntos, donde se toman elementos que pertenecen a uno solo. Por eso excluye el caso en que ambas condiciones ocurren a la vez."
+        },
+        {
+          "texto": "El «condicional» falla solo con antecedente verdadero y consecuente falso.",
+          "explicacion": "Se simboliza como p → q y se lee si p entonces q o p implica q. En las demás combinaciones de valores, la expresión condicional resulta verdadera."
+        },
+        {
+          "texto": "Los términos «porque» y «dado que» invierten el condicional.",
+          "explicacion": "Junto con puesto que, colocan el antecedente después del conector en la oración. Si no se reordenan antes de simbolizar, el sentido lógico de p → q queda invertido."
+        },
+        {
+          "texto": "El «bicondicional» es verdadero solo cuando ambas coinciden.",
+          "explicacion": "Se escribe p ↔ q y se lee p si y solo si q. Exige igualdad total de valor de verdad: ambas verdaderas o ambas falsas."
+        }
+      ]
+    },
+    {
+      "titulo": "Tablas de verdad",
+      "puntos": [
+        {
+          "texto": "La «tabla de verdad» reúne todas las combinaciones posibles.",
+          "explicacion": "Se aplica para determinar el comportamiento completo de una fórmula lógica. Cada fila evalúa el esquema bajo una asignación distinta de valores verdaderos y falsos."
+        },
+        {
+          "texto": "Una tabla posee «2ⁿ filas» según n variables distintas.",
+          "explicacion": "Como cada variable admite dos estados posibles, las combinaciones crecen como potencias de dos. Contar solo variables distintas evita duplicar filas innecesariamente al construir la tabla."
+        },
+        {
+          "texto": "Cada fila asigna un «valor único» a cada variable.",
+          "explicacion": "Durante la evaluación de una misma fila, la variable conserva su valor verdadero o falso. Esto asegura coherencia al operar las negaciones y los conectivos del esquema."
+        },
+        {
+          "texto": "Un condicional «falso» permite deducir sus variables.",
+          "explicacion": "Resulta útil porque existe una sola combinación que produce falsedad en p → q. Al conocer ese resultado, queda obligado que el antecedente sea verdadero y el consecuente falso."
+        }
+      ]
+    },
+    {
+      "titulo": "Clasificación de esquemas",
+      "puntos": [
+        {
+          "texto": "La «clasificación» depende de la columna final resultante.",
+          "explicacion": "Se observa el resultado del operador principal en todas las filas de la tabla. Ese patrón permite validar argumentos o comprobar equivalencias lógicas entre fórmulas."
+        },
+        {
+          "texto": "Una «fila distinta» descarta tautología o contradicción.",
+          "explicacion": "Ambas categorías exigen uniformidad absoluta en toda la columna final. Basta hallar un único valor diferente para que el esquema pase a clasificarse como contingencia."
+        }
+      ]
+    },
+    {
+      "titulo": "Tautología",
+      "puntos": [
+        {
+          "texto": "La «tautología» muestra solo valores verdaderos en su columna.",
+          "explicacion": "Su validez depende exclusivamente de la estructura lógica y no del valor particular de cada variable. Funciona como base de las inferencias válidas."
+        },
+        {
+          "texto": "Negar una tautología produce siempre una «contradicción».",
+          "explicacion": "Al invertir cada uno de los valores verdaderos de la columna final, todas las filas pasan a ser falsas. Por ello ambos tipos se comportan como opuestos exactos."
+        },
+        {
+          "texto": "El «tercio excluido» y la «no contradicción» son tautologías.",
+          "explicacion": "Estas dos leyes clásicas se cumplen siempre por su propia forma lógica. Ninguna asignación de valores verdaderos o falsos puede volverlas falsas."
+        }
+      ]
+    },
+    {
+      "titulo": "Contradicción",
+      "puntos": [
+        {
+          "texto": "La «contradicción» muestra solo valores falsos en su columna.",
+          "explicacion": "Resulta imposible que se cumpla bajo cualquier combinación de sus variables simples. Cumple el papel de base en los razonamientos por reducción al absurdo."
+        },
+        {
+          "texto": "Negar una contradicción produce siempre una «tautología».",
+          "explicacion": "La negación transforma cada fila falsa en verdadera sin dejar excepciones. Así, el esquema negado se cumple independientemente de sus componentes."
+        },
+        {
+          "texto": "Afirmar «p y ¬p» a la vez produce contradicción.",
+          "explicacion": "Una proposición y su negación nunca pueden ser verdaderas al mismo tiempo. En una conjunción, esa oposición garantiza un resultado falso en todas las filas."
+        }
+      ]
+    },
+    {
+      "titulo": "Contingencia",
+      "puntos": [
+        {
+          "texto": "La «contingencia» mezcla valores verdaderos y falsos.",
+          "explicacion": "Su resultado final sí cambia según los valores asignados a las proposiciones simples. Por esa dependencia sirve para expresar hechos variables."
+        },
+        {
+          "texto": "Negar una contingencia mantiene otra «contingencia».",
+          "explicacion": "La negación invierte los valores de cada fila, pero conserva la mezcla de verdaderos y falsos. Ninguna fila desaparece ni se vuelve uniforme tras negar."
+        }
+      ]
+    },
+    {
+      "titulo": "Equivalencia lógica",
+      "puntos": [
+        {
+          "texto": "Dos proposiciones son «equivalentes» si sus tablas coinciden.",
+          "explicacion": "La coincidencia debe darse fila por fila en toda la columna final. Se simboliza con ≡ y permite reemplazar una fórmula por otra sin alterar su significado lógico."
+        },
+        {
+          "texto": "La equivalencia corresponde a un «bicondicional tautológico».",
+          "explicacion": "Cuando dos esquemas tienen igual valor en cada fila, el bicondicional entre ellos arroja solo verdaderos. Esto vincula la equivalencia directamente con el concepto de tautología."
+        },
+        {
+          "texto": "Una sola «fila diferente» descarta la equivalencia lógica.",
+          "explicacion": "Si existe al menos una combinación donde las fórmulas difieren, ya no representan la misma tabla. Ese caso único impide sustituir una expresión por la otra."
+        }
+      ]
+    },
+    {
+      "titulo": "Implicación lógica",
+      "puntos": [
+        {
+          "texto": "Una proposición «implica» a otra con condicional tautológico.",
+          "explicacion": "Exige que la relación condicional entre ambas resulte verdadera en todas las combinaciones posibles. Esto garantiza que el antecedente verdadero nunca acompañe a un consecuente falso."
+        },
+        {
+          "texto": "El condicional «p → q» no equivale a q → p.",
+          "explicacion": "El operador condicional no es conmutativo porque el orden fija cuál término es antecedente y cuál consecuente. Intercambiarlos cambia la fila en que la expresión se vuelve falsa."
+        },
+        {
+          "texto": "La «contrapositiva ¬q → ¬p» equivale al condicional original.",
+          "explicacion": "Al negar e invertir ambos términos se conserva exactamente la misma tabla de verdad. Permite reformular un condicional sin alterar en qué fila resulta falso."
+        }
+      ]
+    },
+    {
+      "titulo": "Leyes lógicas",
+      "puntos": [
+        {
+          "texto": "Las «leyes lógicas» simplifican proposiciones sin construir tablas.",
+          "explicacion": "Son equivalencias ya verificadas que se aplican para reducir fórmulas extensas en expresiones cortas. Resultan útiles cuando la cantidad de variables haría muy larga una tabla."
+        },
+        {
+          "texto": "La «doble negación» equivale a ¬(¬p) ≡ p.",
+          "explicacion": "Negar dos veces devuelve el valor de verdad inicial de la proposición. Al aplicarla se cancelan los signos de negación consecutivos."
+        },
+        {
+          "texto": "La «idempotencia» elimina variables repetidas en conjunción o disyunción.",
+          "explicacion": "Se expresa como p ∧ p ≡ p y p ∨ p ≡ p porque repetir la misma proposición no añade información. Permite depurar términos duplicados bajo un mismo operador."
+        },
+        {
+          "texto": "La «conmutatividad» intercambia el orden en operadores simétricos.",
+          "explicacion": "Se aplica en conjunción, disyunción y bicondicional porque sus tablas no dependen del orden de los términos. No aplica al condicional simple."
+        },
+        {
+          "texto": "La «asociatividad» reagrupa proposiciones con el mismo operador.",
+          "explicacion": "Permite mover paréntesis libremente cuando todas las operaciones repetidas son iguales. Facilita juntar variables semejantes para aplicar simplificaciones posteriores."
+        },
+        {
+          "texto": "La «distributividad» combina operadores distintos mediante expansión.",
+          "explicacion": "También funciona en sentido inverso como factorización lógica cuando un término y su operador se repiten. Sirve para reorganizar expresiones que mezclan conjunción y disyunción."
+        },
+        {
+          "texto": "De Morgan cumple «¬(p ∧ q) ≡ ¬p ∨ ¬q».",
+          "explicacion": "Al distribuir la negación sobre una conjunción, se niegan ambas proposiciones y el operador cambia a disyunción. Evita dejar paréntesis negados al simplificar."
+        },
+        {
+          "texto": "De Morgan cumple «¬(p ∨ q) ≡ ¬p ∧ ¬q».",
+          "explicacion": "Cuando se niega una disyunción, cada componente pasa a negarse y el operador se transforma en conjunción. Completa el par de reglas para quitar negaciones externas."
+        },
+        {
+          "texto": "La ley del condicional cumple «p → q ≡ ¬p ∨ q».",
+          "explicacion": "Sustituye el condicional por una disyunción negando solo el antecedente. Es el paso clave para poder aplicar leyes de absorción, conmutatividad o De Morgan."
+        },
+        {
+          "texto": "Negar un condicional equivale a «p ∧ ¬q».",
+          "explicacion": "La fórmula ¬(p → q) ≡ p ∧ ¬q refleja directamente la única fila donde el condicional es falso. Conviene aplicarla en lugar de dejar una negación delante del condicional."
+        },
+        {
+          "texto": "El bicondicional equivale a «(p → q) ∧ (q → p)».",
+          "explicacion": "Descompone la doble implicación en la conjunción de sus dos sentidos opuestos. Permite simplificar un bicondicional empleando las leyes conocidas del condicional."
+        },
+        {
+          "texto": "Negar un bicondicional equivale a «p △ q».",
+          "explicacion": "La relación ¬(p ↔ q) ≡ p △ q funciona porque el bicondicional es verdadero en coincidencias y la disyunción exclusiva en diferencias. Son tablas exactamente opuestas."
+        },
+        {
+          "texto": "La «absorción» cumple p ∧ (p ∨ q) ≡ p.",
+          "explicacion": "También se cumple p ∨ (p ∧ q) ≡ p cuando la misma variable aparece dentro y fuera de paréntesis con operadores opuestos. Reduce toda la expresión a la variable repetida."
+        },
+        {
+          "texto": "La absorción con negación reduce a «p ∧ q».",
+          "explicacion": "Se aplica en la forma p ∧ (¬p ∨ q) ≡ p ∧ q y en su dual p ∨ (¬p ∧ q) ≡ p ∨ q. Elimina la variable negada interior que se opone a la exterior."
+        },
+        {
+          "texto": "Las leyes de «identidad» operan con constantes neutras.",
+          "explicacion": "Los neutros cumplen p ∧ V ≡ p, p ∨ F ≡ p y p △ F ≡ p. Se aplican al cierre de una simplificación porque dejan intacta la proposición."
+        },
+        {
+          "texto": "Las constantes «absorbentes» fijan el resultado lógico.",
+          "explicacion": "Cumplen p ∨ V ≡ V y p ∧ F ≡ F sin importar el valor de la variable p. Permiten colapsar de inmediato expresiones largas que alcanzan una constante dominante."
+        },
+        {
+          "texto": "Las leyes de «complemento» operan una variable y su negación.",
+          "explicacion": "Establecen que p ∨ ¬p ≡ V y p ∧ ¬p ≡ F para cualquier proposición simple o compuesta. Permiten reemplazar pares opuestos por una constante verdadera o falsa."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante lee en su cuaderno el enunciado «El número 12 es divisible entre 3». Para decidir si corresponde a una proposición lógica antes de evaluarla, la condición determinante que debe verificar es",
+      "opts": [
+        "que contenga al menos dos conectivos",
+        "que sea una orden clara y breve",
+        "que sea declarativa verdadera o falsa",
+        "que incluya una variable sin precisar",
+        "que sea una frase incompleta verificable"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: se pide identificar una proposición lógica. 2. Relación: una proposición lógica es una oración declarativa verdadera o falsa. 3. Aplicación: «El número 12 es divisible entre 3» afirma un hecho verificable. 4. Validez: cumple el criterio declarativo y admite valor verdadero. 5. Distractores: exigir dos conectivos confunde con proposición compuesta; orden y frase incompleta no son proposiciones; variable sin precisar corresponde a enunciado abierto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a una afirmación declarativa sobre un hecho real, se evalúan las siguientes afirmaciones:\nI. Puede ser verdadera y falsa a la vez.\nII. Admite solo dos valores de verdad posibles.\nIII. No existe una tercera opción intermedia.\nIndica cuáles son correctas.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I, II y III",
+        "Solo III",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: afirmaciones sobre el valor de verdad. 2. Relación: toda proposición admite solo dos valores de verdad, verdadero o falso. 3. Análisis: I es falsa porque no admite ambos valores simultáneos; II es correcta; III es correcta porque no existe tercera opción. 4. Validez: cumplen II y III. 5. Distractores: quienes eligen opciones con I aceptan ambigüedad; Solo III omite la dualidad explícita de II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una guía de ejercicios aparecen cuatro expresiones: «Hoy es lunes», «Hoy es lunes y hace frío», «Si llueve entonces llevo paraguas» y «No estudio hoy». La expresión que representa una proposición simple o atómica es",
+      "opts": [
+        "Hoy es lunes",
+        "Hoy es lunes y hace frío",
+        "Si llueve entonces llevo paraguas",
+        "No estudio hoy",
+        "Ninguna de las expresiones dadas"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: cuatro enunciados del cuaderno. 2. Relación: una proposición simple no se descompone en partes lógicas ni lleva conectivos. 3. Análisis: «Hoy es lunes» es una unidad mínima; las otras usan y, si...entonces y no. 4. Validez: solo la primera es atómica. 5. Distractores: elegir las demás confunde proposiciones compuestas con simples; ninguna desconoce que sí existe una atómica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico anota dos hechos independientes: p representa «el sensor está activo» y q representa «la alarma suena». Si redacta «el sensor está activo y además la alarma suena», el enunciado resultante se clasifica como",
+      "opts": [
+        "enunciado abierto sin valor fijo",
+        "proposición simple o atómica",
+        "frase incompleta no declarativa",
+        "proposición compuesta o molecular",
+        "orden expresada con conectivo lógico"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: dos proposiciones simples p y q unidas mediante un nexo. 2. Relación: una proposición compuesta o molecular une proposiciones mediante conectivos. 3. Aplicación: al enlazar ambas con conjunción se forma una unidad compuesta. 4. Validez: su verdad depende de p, q y el conectivo. 5. Distractores: llamarla simple ignora el conectivo; enunciado abierto, frase incompleta y orden no admiten conectivos sobre hechos declarativos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un registro de laboratorio se lee la frase «x + 5 es mayor que 10». Al intentar asignarle un valor verdadero o falso sin conocer x, se concluye que se trata de",
+      "opts": [
+        "una proposición simple verdadera",
+        "un enunciado abierto indeterminado",
+        "una proposición compuesta falsa",
+        "una orden dirigida al operador",
+        "una afirmación con doble negación"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: expresión con la variable x sin precisar. 2. Relación: el enunciado abierto carece de valor verdadero o falso porque contiene variables sin fijar. 3. Análisis: sin conocer x no puede decidirse si x + 5 supera a 10. 4. Validez: corresponde a enunciado abierto. 5. Distractores: asignarle verdad o falsedad omite la indeterminación de x; orden y doble negación no describen esta estructura."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cartel en una oficina muestra los siguientes textos:\nI. Cierra la puerta al salir.\nII. El triángulo azul de madera.\nIII. La puerta está cerrada.\nDe los textos anteriores, los que no constituyen proposiciones lógicas son",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "Solo II",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: tres textos del cartel. 2. Relación: las órdenes y frases incompletas no son proposiciones lógicas porque no formulan una afirmación declarativa completa. 3. Análisis: I es una orden; II es una frase incompleta; III sí afirma un hecho declarativo. 4. Validez: no son proposiciones I y II. 5. Distractores: incluir III confunde una oración declarativa con una no proposición; Solo I o Solo II omiten uno de los casos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene el enunciado abierto «x es un número par». Para transformarlo en una proposición lógica evaluable como verdadera o falsa sin modificar el predicado, la acción necesaria es",
+      "opts": [
+        "precisar el valor o alcance de x",
+        "transformar la frase en una orden",
+        "quitar el verbo de la oración",
+        "agregar un segundo signo de interrogación",
+        "dejar la variable sin ningún dato"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: enunciado abierto dependiente de x. 2. Relación: los enunciados abiertos se vuelven proposiciones al precisar variables. 3. Aplicación: al asignar un valor o delimitar x desaparece la indeterminación y ya puede evaluarse como verdadero o falso. 4. Validez: precisar x es el procedimiento correcto. 5. Distractores: convertir en orden, quitar verbo o agregar interrogación alejan la expresión de ser declarativa; dejarla igual mantiene la indeterminación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno dispone de dos proposiciones simples p y q sobre el clima. Al requerir formar una sola proposición cuyo valor de verdad dependa de ambas sin ambigüedad, el recurso que debe emplear es",
+      "opts": [
+        "omitir el verbo de p",
+        "unirlas con un conectivo lógico",
+        "convertirlas en órdenes separadas",
+        "escribir una frase incompleta nueva",
+        "eliminar una de las proposiciones"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: dos proposiciones simples p y q. 2. Relación: los conectivos lógicos enlazan proposiciones simples para formar compuestas. 3. Aplicación: usar un conectivo establece una regla exacta que fija cuándo el resultado es verdadero o falso. 4. Validez: es la única vía para simbolizarlas juntas sin ambigüedad. 5. Distractores: omitir verbo, volver órdenes o frases incompletas destruye su carácter proposicional; eliminar una pierde información."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se sabe que la proposición p «El archivo está abierto» resulta falsa en una verificación del sistema, el valor de verdad que corresponde a la expresión ¬p es",
+      "opts": [
+        "falso en todo caso posible",
+        "indeterminado por falta de q",
+        "falso y verdadero a la vez",
+        "verdadero porque invierte a p",
+        "sin valor por ser negativa"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: p es falsa y se evalúa ¬p. 2. Relación: la negación invierte el valor de verdad de p. 3. Operación: al negar un valor falso se obtiene verdadero. 4. Validez: ¬p opera sobre una sola proposición sin necesitar otra variable. 5. Distractores: mantener falso omite la inversión; indeterminado confunde negación con operador binario; falso y verdadero a la vez contradice la dualidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que una alarma de doble llave se active, se exige que la llave A gire (p) y que la llave B gire (q), modelado por p ∧ q. La alarma se activará únicamente cuando",
+      "opts": [
+        "ambas proposiciones p y q sean verdaderas",
+        "solo p sea verdadera y q falsa",
+        "solo q sea verdadera y p falsa",
+        "ambas proposiciones p y q sean falsas",
+        "p y q tengan distinto valor"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: modelo conjuntivo p ∧ q. 2. Relación: la conjunción es verdadera solo si ambas proposiciones son verdaderas. 3. Análisis: si cualquiera de las llaves no gira, falla la condición conjunta. 4. Validez: solo el caso ambas verdaderas activa la alarma. 5. Distractores: los casos con una sola verdadera corresponden a disyunción; ambas falsas jamás activan; distinto valor corresponde a disyunción exclusiva."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un informe se lee: «El equipo entregó el reporte; sin embargo, faltó una firma». Si p es «el equipo entregó el reporte» y q es «faltó una firma», la formalización correcta es",
+      "opts": [
+        "p ∨ q",
+        "p → q",
+        "p ↔ q",
+        "p △ q",
+        "p ∧ q"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: oración con el término sin embargo. 2. Relación: los sinónimos sin embargo y además equivalen a conjunción. 3. Aplicación: se afirma que ocurren ambos hechos a la vez, por lo que se sustituye por ∧. 4. Validez: la fórmula es p ∧ q. 5. Distractores: ∨ expresa disyunción inclusiva; → condicional; ↔ bicondicional; △ disyunción exclusiva, ninguno refleja coexistencia adversativa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bono se otorga si el trabajador cumple la meta (p) o bien asiste puntual (q), pudiendo cumplir ambas. Este criterio se representa con p ∨ q y no se otorga únicamente cuando",
+      "opts": [
+        "p es verdadera y q es verdadera",
+        "p es verdadera y q es falsa",
+        "p y q resultan ambas falsas",
+        "p es falsa y q es verdadera",
+        "p y q tienen valores distintos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: disyunción inclusiva p ∨ q. 2. Relación: la disyunción inclusiva es falsa solo si ambas proposiciones son falsas. 3. Análisis: basta cumplir una sola condición o ambas para obtener el bono. 4. Validez: se niega el bono solo cuando p es falsa y q es falsa. 5. Distractores: ambas verdaderas sí falla en la exclusiva pero no en la inclusiva; una verdadera mantiene verdadero el resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante solo puede elegir turno mañana (p) o turno tarde (q), pero no ambos a la vez. Si se formaliza como p △ q, las siguientes asignaciones se evalúan:\nI. p verdadera y q falsa.\nII. p verdadera y q verdadera.\nIII. p falsa y q falsa.\nIV. p falsa y q verdadera.\nLas que hacen verdadera la expresión son",
+      "opts": [
+        "I y II",
+        "II y III",
+        "I, II y IV",
+        "III y IV",
+        "I y IV"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: disyunción exclusiva p △ q con cuatro combinaciones. 2. Relación: la disyunción exclusiva es verdadera solo cuando las proposiciones tienen valores distintos. 3. Análisis: I (V, F) es verdadera; II (V, V) es falsa; III (F, F) es falsa; IV (F, V) es verdadera. 4. Validez: cumplen I y IV. 5. Distractores: incluir II confunde con disyunción inclusiva; incluir III confunde con bicondicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se compara la disyunción exclusiva p △ q con las operaciones entre conjuntos, la operación conjuntista que comparte la misma regla de exigir pertenencia a uno solo y no a ambos es",
+      "opts": [
+        "la intersección de conjuntos",
+        "la unión total con repetición",
+        "el complemento de un conjunto",
+        "la inclusión entre conjuntos",
+        "la diferencia simétrica de conjuntos"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: correspondencia entre p △ q y conjuntos. 2. Relación: la disyunción exclusiva equivale a la diferencia simétrica entre conjuntos. 3. Análisis: en ambas se excluye el caso simultáneo donde se cumplen las dos condiciones a la vez. 4. Validez: la diferencia simétrica refleja exactamente ese comportamiento. 5. Distractores: la intersección exige ambos; la unión incluye ambos (disyunción inclusiva); complemento e inclusión no reflejan exclusividad mutua."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico promete: «Si hay energía eléctrica (p), entonces el motor enciende (q)». La única situación en que la promesa condicional p → q queda incumplida es cuando",
+      "opts": [
+        "no hay energía y no enciende",
+        "hay energía y el motor enciende",
+        "no hay energía y sí enciende",
+        "hay energía y no enciende",
+        "ambos hechos ocurren a la vez"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: promesa modelada por p → q. 2. Relación: el condicional falla solo con antecedente verdadero y consecuente falso. 3. Aplicación: se incumple únicamente si hay energía (p verdadero) y el motor no enciende (q falso). 4. Validez: en los demás casos la promesa no se contradice. 5. Distractores: las otras opciones mantienen verdadera la implicación porque o bien no había energía o bien el motor sí encendió."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reporte indica: «El suelo está húmedo (q) dado que llovió en la madrugada (p)». Al traducir correctamente la oración al esquema condicional, la simbolización que respeta el orden lógico es",
+      "opts": [
+        "p → q",
+        "q → p",
+        "p ∧ ¬q",
+        "¬p → q",
+        "q △ p"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: conector dado que entre q y p. 2. Relación: los términos porque, puesto que y dado que invierten el condicional, colocando el antecedente después del conector. 3. Aplicación: «llovió en la madrugada» (p) es el antecedente y «el suelo está húmedo» (q) el consecuente, resultando p → q. 4. Validez: respeta causa y efecto. 5. Distractores: q → p copia el orden literal sin invertir; los demás cambian el conectivo condicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una cerradura digital valida p ↔ q, donde p es «la clave coincide» y q es «el indicador está verde». La cerradura muestra un resultado verdadero exclusivamente cuando",
+      "opts": [
+        "solo una proposición es verdadera",
+        "p es verdadera y q falsa",
+        "ambas tienen igual valor lógico",
+        "p es falsa y q verdadera",
+        "el indicador siempre permanece apagado"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: relación bicondicional p ↔ q. 2. Relación: el bicondicional es verdadero solo cuando ambas proposiciones coinciden en su valor de verdad. 3. Análisis: se cumple tanto si ambas son verdaderas como si ambas son falsas. 4. Validez: igualdad total de valores produce verdadero. 5. Distractores: una sola verdadera o valores opuestos vuelven falso al bicondicional y corresponden a disyunción exclusiva."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista construye una tabla de verdad para un esquema lógico con el fin de revisar si falla en algún escenario posible. El propósito principal de elaborar dicha tabla es",
+      "opts": [
+        "evaluar solo cuando todo es verdadero",
+        "mostrar todas las combinaciones posibles",
+        "sustituir las variables por números",
+        "eliminar los conectivos de la fórmula",
+        "escribir una sola fila de prueba"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: uso de la tabla de verdad. 2. Relación: la tabla reúne todas las combinaciones posibles de valores de verdad de las variables. 3. Aplicación: revisar todas las filas permite conocer el comportamiento completo de la fórmula sin omitir casos. 4. Validez: garantiza evaluación exhaustiva. 5. Distractores: evaluar solo verdaderos o una fila deja casos sin probar; no sustituye por números ni elimina conectivos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un esquema lógico está formado por las variables proposicionales p, q y r repetidas varias veces en la expresión. La cantidad total de filas que debe tener su tabla de verdad es",
+      "opts": [
+        "3 filas",
+        "6 filas",
+        "9 filas",
+        "8 filas",
+        "16 filas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: tres variables distintas (n = 3). 2. Relación: el total de filas es 2ⁿ según n variables distintas. 3. Operación: 2³ = 2 × 2 × 2 = 8 filas. 4. Validez: las repeticiones de p, q o r no aumentan el número de combinaciones. 5. Distractores: 3 confunde con n; 6 multiplica 3 × 2; 9 calcula 3²; 16 corresponde a n = 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Mientras completa la segunda fila de una tabla de verdad donde p fue fijada como verdadera, un alumno asigna falso a la segunda aparición de p en esa misma fila. Su error consiste en ignorar que",
+      "opts": [
+        "cada fila asigna un valor único",
+        "p debe ser siempre verdadera",
+        "las tablas no usan negaciones",
+        "q cambia el valor de p",
+        "cada columna tiene distinto orden"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: contradicción al evaluar p en una misma fila. 2. Relación: cada fila asigna un valor único verdadero o falso a cada variable. 3. Análisis: si p vale verdadero en esa fila, conserva ese valor en todas sus apariciones dentro de la fila. 4. Validez: mantiene coherencia operativa. 5. Distractores: p sí puede ser falsa en otras filas; las tablas sí admiten negaciones; q no altera a p."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que la expresión (p ∧ q) → r resulta falsa en una prueba del sistema. A partir únicamente de ese dato, el valor que obligatoriamente toman p, q y r en ese orden es",
+      "opts": [
+        "falso, falso, verdadero",
+        "verdadero, falso, falso",
+        "verdadero, verdadero, falso",
+        "falso, verdadero, falso",
+        "verdadero, verdadero, verdadero"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: (p ∧ q) → r es falsa. 2. Relación: un condicional falso obliga a que su antecedente sea verdadero y su consecuente falso. 3. Operaciones: p ∧ q = V exige p = V y q = V; además r = F. 4. Validez: la única terna válida es verdadero, verdadero, falso. 5. Distractores: cualquier opción con r = V hace verdadero al condicional; con algún F en p o q falla la conjunción verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al terminar una tabla de verdad con varias columnas intermedias, un estudiante debe decidir si el esquema es tautología, contradicción o contingencia. La columna que determina esa clasificación es",
+      "opts": [
+        "la primera columna de la variable p",
+        "la columna que contiene solo negaciones",
+        "cualquier columna elegida al azar",
+        "la suma de todas las columnas",
+        "la columna final del operador principal"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: tabla de verdad completada con columnas intermedias y principal. 2. Relación: la clasificación de esquemas depende de la columna final resultante del operador principal. 3. Análisis: las columnas previas solo preparan el cálculo; el veredicto sale del resultado global. 4. Validez: solo esa columna refleja la fórmula completa. 5. Distractores: tomar la variable p, negaciones o una columna al azar evalúa solo una parte del esquema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un esquema con tres variables genera 8 filas: 7 de ellas resultan verdaderas en la columna final y únicamente la fila 6 resulta falsa. Por esa única fila distinta, el esquema se clasifica como",
+      "opts": [
+        "tautología con excepción menor",
+        "contradicción parcial del sistema",
+        "esquema sin valor lógico",
+        "contingencia por no ser uniforme",
+        "implicación siempre falsa"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: 7 filas verdaderas y 1 fila falsa. 2. Relación: basta una sola fila distinta para descartar tautología o contradicción. 3. Análisis: al mezclar valores verdaderos y falsos deja de ser uniforme y pasa a ser contingencia. 4. Validez: no existen tautologías con excepciones. 5. Distractores: las demás opciones inventan categorías inexistentes o ignoran la fila falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al construir la tabla de verdad de una fórmula empleada en un argumento lógico, todas las filas de su columna final arrojan verdadero. De este resultado se deduce que la fórmula es",
+      "opts": [
+        "una contradicción absoluta",
+        "una tautología válida",
+        "una contingencia variable",
+        "un enunciado abierto",
+        "una disyunción falsa"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: columna final formada únicamente por valores verdaderos. 2. Relación: la tautología muestra solo valores verdaderos en su columna y sirve de base para inferencias válidas. 3. Análisis: su verdad no depende de las asignaciones particulares sino de su estructura lógica. 4. Validez: corresponde exactamente a tautología. 5. Distractores: contradicción exige solo falsos; contingencia mezcla valores; enunciado abierto carece de tabla."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si A representa una tautología comprobada mediante tabla de verdad y luego se coloca el operador de negación delante para obtener ¬A, el resultado en la columna final de ¬A será",
+      "opts": [
+        "solo valores verdaderos",
+        "mezcla de verdaderos y falsos",
+        "una fila falsa solamente",
+        "valores indeterminados sin regla",
+        "una contradicción siempre falsa"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: A es tautología y se analiza ¬A. 2. Relación: negar una tautología produce siempre una contradicción. 3. Aplicación: al invertir cada fila verdadera de A, todas pasan a ser falsas sin excepción. 4. Validez: ¬A tiene columna final solo falsa. 5. Distractores: mantener verdaderos ignora la negación; mezclar valores supone contingencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los siguientes esquemas:\nI. p ∨ ¬p (tercio excluido).\nII. ¬(p ∧ ¬p) (no contradicción).\nIII. p ∧ ¬p.\nDe los anteriores, los que corresponden a tautologías son",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: tres esquemas clásicos. 2. Relación: el tercio excluido y la no contradicción son tautologías, mientras que afirmar p y ¬p produce contradicción. 3. Análisis: I y II dan solo verdaderos; III da solo falsos. 4. Validez: cumplen I y II. 5. Distractores: cualquier opción que incluya III confunde contradicción con tautología."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba por reducción al absurdo se obtiene un esquema cuya columna final presenta valores falsos en todas las combinaciones posibles. Ese esquema se clasifica como",
+      "opts": [
+        "una contingencia sin patrón",
+        "una tautología inversa",
+        "una contradicción lógica",
+        "una proposición simple",
+        "un conectivo bicondicional"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: columna final formada solo por valores falsos. 2. Relación: la contradicción muestra solo valores falsos en su columna y es base de reducción al absurdo. 3. Análisis: ninguna asignación de sus variables logra volverla verdadera. 4. Validez: se clasifica como contradicción. 5. Distractores: tautología requiere solo verdaderos; contingencia mezcla valores; las otras opciones no son clasificaciones de columna final."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si B es una contradicción verificada en todas las filas de su tabla, al evaluar el esquema ¬B se obtiene necesariamente",
+      "opts": [
+        "otra contradicción idéntica",
+        "una contingencia con un falso",
+        "una proposición sin valor",
+        "una tautología siempre verdadera",
+        "un enunciado abierto nuevo"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: B es contradicción y se niega para obtener ¬B. 2. Relación: negar una contradicción produce siempre una tautología. 3. Operación: cada fila falsa de B se invierte a verdadera en ¬B. 4. Validez: toda la columna final resulta verdadera. 5. Distractores: mantener contradicción olvida invertir; contingencia supone que no todas las filas eran falsas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un testigo afirma simultáneamente que la luz estuvo encendida (p) y que la luz no estuvo encendida (¬p), formando p ∧ ¬p. Independientemente del valor de p, esta afirmación es siempre",
+      "opts": [
+        "una contradicción falsa",
+        "una tautología verdadera",
+        "una contingencia posible",
+        "verdadera cuando p es falsa",
+        "verdadera cuando p es verdadera"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: esquema p ∧ ¬p. 2. Relación: afirmar simultáneamente p y ¬p produce contradicción. 3. Análisis: si p = V entonces ¬p = F y la conjunción da F; si p = F entonces ¬p = V y la conjunción también da F. 4. Validez: es siempre falsa. 5. Distractores: ninguna asignación produce verdadero, por lo que tautología y contingencia son erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un esquema con dos variables produce en su columna final los valores verdadero, falso, falso y verdadero. Por presentar ambos estados en la tabla, dicho esquema es",
+      "opts": [
+        "una tautología incompleta",
+        "una contradicción alternada",
+        "un enunciado abierto",
+        "una proposición simple",
+        "una contingencia lógica"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: columna final con valores V, F, F, V. 2. Relación: la contingencia mezcla valores verdaderos y falsos y expresa hechos variables. 3. Análisis: su resultado cambia según los valores asignados a las variables simples. 4. Validez: cumple exactamente la definición de contingencia. 5. Distractores: tautología y contradicción exigen uniformidad absoluta; enunciado abierto y proposición simple no describen esa columna."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si C es una contingencia cuya columna final posee dos verdaderos y dos falsos, al evaluar su negación ¬C la clasificación del nuevo esquema será",
+      "opts": [
+        "una tautología completa",
+        "una contingencia nueva",
+        "una contradicción total",
+        "un esquema sin tabla",
+        "una equivalencia de C"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: C tiene dos verdaderos y dos falsos; se evalúa ¬C. 2. Relación: negar una contingencia mantiene otra contingencia. 3. Operación: los dos verdaderos pasan a falsos y los dos falsos a verdaderos, conservando la mezcla. 4. Validez: sigue sin ser uniforme. 5. Distractores: tautología o contradicción requieren que desaparezca uno de los dos valores; no equivale a C porque invierte cada fila."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno compara las tablas de verdad de dos fórmulas A y B y comprueba que arrojan los mismos valores en el mismo orden en cada una de las 4 filas. Por ello se concluye que",
+      "opts": [
+        "A y B son contradicciones",
+        "A y B no se relacionan",
+        "A y B son equivalentes",
+        "A niega siempre a B",
+        "B es una contingencia falsa"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: coincidencia exacta fila por fila entre A y B. 2. Relación: dos proposiciones son lógicamente equivalentes (≡) si sus tablas coinciden exactamente. 3. Aplicación: al ser idénticas, una puede sustituir a la otra sin alterar su significado lógico. 4. Validez: se escribe A ≡ B. 5. Distractores: negarse implicaría valores opuestos; sin relación desconoce la coincidencia total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si dos esquemas M y N son lógicamente equivalentes usando un solo conectivo principal en una tabla, la condición que debe cumplirse es que",
+      "opts": [
+        "el bicondicional M ↔ N sea tautológico",
+        "la conjunción M ∧ N sea contingente",
+        "el bicondicional M ↔ N sea contradicción",
+        "la disyunción M ∨ N sea falsa",
+        "el condicional M → N sea falso"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: comprobación de equivalencia entre M y N. 2. Relación: la equivalencia corresponde a un bicondicional tautológico. 3. Análisis: M ↔ N solo da verdadero en todas las filas cuando M y N coinciden en cada combinación. 4. Validez: garantiza coincidencia total. 5. Distractores: un bicondicional contradictorio indicaría valores siempre opuestos; conjunción contingente o disyunción falsa no prueban identidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar las fórmulas P y Q en una tabla de 8 filas, coinciden en 7 filas pero en la quinta fila P resulta verdadera y Q falsa. Respecto a la equivalencia entre P y Q se concluye que",
+      "opts": [
+        "equivalen en casi toda tabla",
+        "son equivalentes si omitimos esa fila",
+        "una niega a la otra siempre",
+        "no son lógicamente equivalentes",
+        "forman un bicondicional tautológico"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: 7 coincidencias y 1 fila distinta. 2. Relación: una sola fila diferente descarta la equivalencia lógica. 3. Análisis: la fila cinco vuelve falso al bicondicional P ↔ Q, impidiendo que sea tautológico. 4. Validez: no son equivalentes. 5. Distractores: no existe equivalencia parcial ni se puede omitir una fila de la tabla."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se afirma que una proposición P implica lógicamente a Q. En términos de tablas de verdad, la condición exacta que respalda esta afirmación es que",
+      "opts": [
+        "P ∧ Q arroje solo valores verdaderos",
+        "P → Q sea una tautología",
+        "P → Q tenga una fila falsa",
+        "P ↔ Q sea siempre falso",
+        "P y Q sean contradicciones"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: implicación lógica de P hacia Q. 2. Relación: una proposición implica lógicamente a otra cuando su condicional P → Q es tautológico. 3. Análisis: garantiza que el antecedente verdadero nunca acompañe a un consecuente falso. 4. Validez: se cumple en todas las filas. 5. Distractores: una fila falsa rompe la implicación; bicondicional falso indica oposición total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con respecto a las expresiones condicionales p → q y q → p, se evalúan los siguientes enunciados:\nI. Ambas tienen siempre la misma tabla de verdad.\nII. El orden fija cuál es antecedente y consecuente.\nIII. Cuando p es verdadera y q falsa difieren.\nIndica cuáles son correctos.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "Solo III",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: comparación entre p → q y q → p. 2. Relación: el condicional no es conmutativo y p → q no equivale a q → p. 3. Análisis: I es falsa; II es correcta; III es correcta porque con p = V y q = F, p → q da F mientras q → p da V. 4. Validez: son correctas II y III. 5. Distractores: elegir I asume conmutatividad falsa para el condicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita reformular la regla «Si el gas se calienta (p), entonces aumenta su presión (q)» manteniendo exactamente la misma tabla de verdad. La expresión equivalente correcta es",
+      "opts": [
+        "q → p",
+        "¬p → ¬q",
+        "¬q → ¬p",
+        "p ∧ ¬q",
+        "q ∧ ¬p"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: condicional original p → q. 2. Relación: la contrapositiva ¬q → ¬p equivale exactamente al condicional original. 3. Aplicación: negar e invertir ambos términos conserva la única fila falsa (p = V, q = F). 4. Validez: coincide en toda la tabla. 5. Distractores: q → p y ¬p → ¬q invierten o niegan sin hacer ambas cosas; p ∧ ¬q niega el condicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se debe reducir una proposición compuesta con cinco variables distintas donde construir la tabla demandaría 32 filas. La herramienta del tema que permite simplificarla directamente sin armar la tabla es",
+      "opts": [
+        "el uso de leyes lógicas",
+        "el conteo de frases incompletas",
+        "la eliminación de conectivos al azar",
+        "el cambio a enunciados abiertos",
+        "la prueba de una sola fila"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: fórmula extensa de 5 variables (2⁵ = 32 filas). 2. Relación: las leyes lógicas son equivalencias que simplifican proposiciones sin construir tablas. 3. Aplicación: transforman y reducen la expresión en pasos equivalentes mucho más cortos. 4. Validez: preserva el valor lógico total. 5. Distractores: probar una fila no demuestra equivalencia; eliminar conectivos al azar altera la fórmula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una expresión simplificada aparece el término ¬(¬p) unido a otros operadores. Al aplicar la ley de doble negación, dicha parte se sustituye directamente por",
+      "opts": [
+        "¬p",
+        "F",
+        "V",
+        "p",
+        "p ∧ ¬p"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: término ¬(¬p). 2. Relación: la doble negación equivale a ¬(¬p) ≡ p. 3. Análisis: negar dos veces devuelve el valor inicial de la proposición y cancela ambos signos. 4. Validez: equivale a p. 5. Distractores: ¬p deja una negación sin cancelar; V y F fijan constantes indebidas; p ∧ ¬p es contradicción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras operar una fórmula se obtiene (p ∧ p) ∨ (q ∨ q). Al aplicar la ley de idempotencia a cada paréntesis para eliminar repeticiones, la expresión reducida es",
+      "opts": [
+        "p ∧ q",
+        "p ∨ q",
+        "¬p ∨ q",
+        "p △ q",
+        "V ∨ F"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: expresión (p ∧ p) ∨ (q ∨ q). 2. Relación: la idempotencia establece p ∧ p ≡ p y p ∨ p ≡ p. 3. Operación: p ∧ p se reduce a p y q ∨ q se reduce a q, quedando p ∨ q. 4. Validez: mantiene el operador central ∨. 5. Distractores: p ∧ q cambia el operador central; ¬p introduce una negación inexistente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para reorganizar términos antes de simplificar, se analizan los siguientes cambios de orden:\nI. p ∧ q ≡ q ∧ p.\nII. p ∨ q ≡ q ∨ p.\nIII. p ↔ q ≡ q ↔ p.\nIV. p → q ≡ q → p.\nLas igualdades respaldadas por la conmutatividad son",
+      "opts": [
+        "I y II",
+        "II y IV",
+        "I, II y III",
+        "I, III y IV",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: cuatro intercambios de orden. 2. Relación: la conmutatividad intercambia el orden solo en operadores simétricos: conjunción, disyunción y bicondicional. 3. Análisis: I, II y III son válidas; IV es falsa porque el condicional no es conmutativo. 4. Validez: cumplen I, II y III. 5. Distractores: incluir IV extiende falsamente la conmutatividad al condicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión (p ∧ q) ∧ r se desea agrupar q con r para operar primero esa pareja. La propiedad que autoriza cambiar los paréntesis a p ∧ (q ∧ r) es la",
+      "opts": [
+        "ley de absorción",
+        "ley de idempotencia",
+        "ley del condicional",
+        "ley de doble negación",
+        "ley de asociatividad"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: cambio de paréntesis entre operadores idénticos ∧. 2. Relación: la asociatividad reagrupa proposiciones unidas por el mismo operador. 3. Aplicación: permite mover paréntesis sin alterar el resultado lógico final. 4. Validez: se conserva exactamente la misma tabla. 5. Distractores: absorción e idempotencia eliminan variables; condicional cambia operador; doble negación cancela signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante tiene la fórmula (p ∧ q) ∨ (p ∧ r) y nota que el término p y el operador ∧ se repiten en ambos paréntesis. Al aplicar la distributividad en sentido inverso se obtiene",
+      "opts": [
+        "p ∧ (q ∨ r)",
+        "p ∨ (q ∧ r)",
+        "(p ∨ q) ∧ r",
+        "p ∧ (q ∧ r)",
+        "q ∨ (p ∧ r)"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: (p ∧ q) ∨ (p ∧ r). 2. Relación: la distributividad combina operadores distintos y también opera como factorización lógica. 3. Operación: se extrae el factor común p ∧ y dentro quedan unidos q y r mediante ∨, resultando p ∧ (q ∨ r). 4. Validez: al expandir vuelve a la forma inicial. 5. Distractores: p ∨ (q ∧ r) invierte ambos operadores; p ∧ (q ∧ r) pierde la disyunción central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para eliminar el paréntesis negado en la expresión ¬(p ∧ q) durante una simplificación algebraica, la equivalencia correcta según la ley de De Morgan es",
+      "opts": [
+        "¬p ∧ ¬q",
+        "p ∨ ¬q",
+        "¬p ∧ q",
+        "¬p ∨ ¬q",
+        "p ∧ ¬q"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: negación externa sobre una conjunción ¬(p ∧ q). 2. Relación: la ley de De Morgan niega cada término y cambia ∧ por ∨. 3. Resultado: ¬p ∨ ¬q. 4. Validez: coincide con la tabla de la negación de la conjunción. 5. Distractores: ¬p ∧ ¬q olvida cambiar el operador; las demás no niegan ambos términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al negar la afirmación disyuntiva ¬(p ∨ q) para transformarla en una expresión sin paréntesis negados, el resultado correcto por ley de De Morgan es",
+      "opts": [
+        "¬p ∨ ¬q",
+        "¬p ∧ ¬q",
+        "p ∧ ¬q",
+        "¬p → q",
+        "p ∨ ¬q"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: negación externa sobre una disyunción ¬(p ∨ q). 2. Relación: De Morgan distribuye la negación a ambos términos y transforma ∨ en ∧. 3. Resultado: ¬p ∧ ¬q. 4. Validez: solo resulta verdadera cuando tanto p como q son falsas. 5. Distractores: ¬p ∨ ¬q no cambia el operador; las demás niegan solo una variable o cambian a condicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una simplificación se requiere reemplazar el condicional p → q por una expresión que use únicamente negación y disyunción para luego aplicar absorción. La equivalencia correcta es",
+      "opts": [
+        "p ∨ ¬q",
+        "¬p ∧ q",
+        "¬p ∨ q",
+        "p ∧ ¬q",
+        "¬p ∨ ¬q"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: condicional p → q. 2. Relación: la ley del condicional cumple p → q ≡ ¬p ∨ q. 3. Aplicación: se niega solo el antecedente y se cambia el operador a disyunción inclusiva. 4. Validez: falla únicamente cuando p = V y q = F, igual que p → q. 5. Distractores: p ∨ ¬q niega el consecuente; p ∧ ¬q es la negación del condicional; ¬p ∧ q usa conjunción errónea."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita negar la promesa «Si apruebo el curso (p), entonces viajo en verano (q)», simbolizada como ¬(p → q). La forma simplificada equivalente es",
+      "opts": [
+        "p ∧ ¬q",
+        "¬p ∧ q",
+        "¬p ∨ q",
+        "p ∨ ¬q",
+        "¬p → ¬q"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: negación del condicional ¬(p → q). 2. Relación: negar un condicional equivale a p ∧ ¬q. 3. Comprobación: refleja exactamente la única fila donde p → q es falso (antecedente verdadero y consecuente falso). 4. Validez: también se obtiene aplicando De Morgan a ¬(¬p ∨ q). 5. Distractores: ¬p ∧ q niega el término equivocado; ¬p ∨ q es el condicional sin negar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se desea descomponer un bicondicional p ↔ q utilizando exclusivamente condicionales unidos por conjunción, la equivalencia correcta que permite continuar la simplificación es",
+      "opts": [
+        "(p → q) ∨ (q → p)",
+        "(p ∧ q) → (p ∨ q)",
+        "(p → ¬q) ∧ (¬q → p)",
+        "(p → q) ∧ (q → p)",
+        "(¬p → q) ∧ (p → ¬q)"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: bicondicional p ↔ q. 2. Relación: el bicondicional equivale a (p → q) ∧ (q → p). 3. Análisis: exige que se cumplan simultáneamente la implicación en un sentido y en el sentido opuesto. 4. Validez: solo da verdadero si p y q coinciden. 5. Distractores: usar ∨ entre ambos condicionales produce una tautología en lugar de bicondicional; las otras niegan términos indebidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de un esquema aparece ¬(p ↔ q). Al sustituirlo por un único conectivo binario equivalente que refleje cuándo p y q difieren, se obtiene",
+      "opts": [
+        "p ∧ q",
+        "p △ q",
+        "p ∨ q",
+        "p → q",
+        "¬p ∧ ¬q"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: negación del bicondicional ¬(p ↔ q). 2. Relación: negar un bicondicional equivale a la disyunción exclusiva p △ q. 3. Análisis: p ↔ q es verdadero en coincidencias y p △ q es verdadero en diferencias, siendo tablas exactamente opuestas. 4. Validez: ¬(p ↔ q) ≡ p △ q. 5. Distractores: p ∧ q, p ∨ q y p → q no presentan exactamente dos verdaderos en valores opuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fórmula ya reorganizada queda reducida a p ∧ (p ∨ q). Al aplicar directamente la ley de absorción básica sobre esta expresión, el resultado equivalente es",
+      "opts": [
+        "q",
+        "p ∧ q",
+        "p",
+        "p ∨ q",
+        "V"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: expresión p ∧ (p ∨ q). 2. Relación: la ley de absorción cumple p ∧ (p ∨ q) ≡ p. 3. Análisis: la misma variable aparece dentro y fuera de paréntesis con operadores opuestos (∧ y ∨), reduciéndose a la variable repetida. 4. Validez: si p = V el resultado es V; si p = F el resultado es F. 5. Distractores: q elimina la variable dominante; p ∧ q corresponde al caso con negación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un ejercicio de simplificación se llega al esquema p ∧ (¬p ∨ q). Al aplicar la ley de absorción con negación, la expresión queda reducida a",
+      "opts": [
+        "p ∧ q",
+        "p ∨ q",
+        "¬p ∧ q",
+        "p",
+        "¬p"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: forma p ∧ (¬p ∨ q). 2. Relación: la absorción con negación establece p ∧ (¬p ∨ q) ≡ p ∧ q. 3. Análisis: se elimina la variable interior ¬p que se opone a la exterior p, conservando el operador exterior ∧ junto con q. 4. Validez: si p = F todo da F; si p = V depende solo de q. 5. Distractores: p ∨ q cambia el operador exterior; ¬p ∧ q invierte el signo de p."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al cierre de una simplificación lógica se obtienen los tres términos:\nI. p ∧ V.\nII. p ∨ F.\nIII. p △ F.\nPor leyes de identidad con constantes neutras, los términos que devuelven exactamente p son",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I, II y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: tres operaciones con constantes neutras. 2. Relación: las leyes de identidad cumplen p ∧ V ≡ p, p ∨ F ≡ p y p △ F ≡ p. 3. Análisis: en los tres casos la constante deja intacto el valor lógico de p. 4. Validez: todos equivalen a p. 5. Distractores: omitir cualquiera desconoce uno de los neutros establecidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fórmula compleja aparecen dos bloques: A = (p ∨ V) y B = (q ∧ F). Al reducir ambos bloques aplicando las constantes absorbentes, el par de resultados (A, B) es",
+      "opts": [
+        "(p, q)",
+        "(V, F)",
+        "(F, V)",
+        "(V, V)",
+        "(F, F)"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: A = p ∨ V y B = q ∧ F. 2. Relación: las constantes absorbentes cumplen p ∨ V ≡ V y p ∧ F ≡ F. 3. Operación: sin importar p ni q, A colapsa a V y B colapsa a F. 4. Validez: (A, B) = (V, F). 5. Distractores: (p, q) confunde absorbentes con neutros; (F, V) invierte ambas constantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una simplificación se obtienen simultáneamente p ∨ ¬p y p ∧ ¬p. Al sustituir cada una mediante las leyes de complemento, se obtienen en ese orden",
+      "opts": [
+        "F y V",
+        "p y ¬p",
+        "V y F",
+        "V y V",
+        "F y F"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: par de expresiones p ∨ ¬p y p ∧ ¬p. 2. Relación: las leyes de complemento establecen p ∨ ¬p ≡ V y p ∧ ¬p ≡ F. 3. Análisis: la disyunción de una variable con su negación siempre es verdadera y su conjunción siempre falsa. 4. Validez: en orden resultan V y F. 5. Distractores: F y V invierte el orden; p y ¬p no aplica la ley."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una hoja de cálculo se registran las siguientes expresiones:\nI. ¡Cierra la ventana ahora!\nII. x + 3 es mayor que 7.\nIII. 10 es par y 5 es primo.\nIV. Si llueve entonces se moja el patio.\nEl número de expresiones que constituyen proposiciones lógicas compuestas es",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Analizamos cada expresión según la definición de proposición lógica y proposición compuesta. 2. I es una orden, por lo que no es proposición lógica. 3. II es un enunciado abierto porque la variable x no está precisada, así que carece de valor de verdad. 4. III une dos proposiciones simples mediante conjunción (y), siendo compuesta. 5. IV une dos proposiciones simples mediante condicional (si...entonces), siendo compuesta. 6. Total de proposiciones lógicas compuestas: 2."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico evalúa la expresión (p ∧ ¬q) → r sabiendo que dicha fórmula es falsa en una prueba del sistema.",
+      "proposiciones": [
+        {
+          "texto": "La proposición p toma necesariamente valor verdadero.",
+          "correct": true
+        },
+        {
+          "texto": "La proposición q toma necesariamente valor verdadero.",
+          "correct": false
+        },
+        {
+          "texto": "La proposición r toma necesariamente valor falso.",
+          "correct": true
+        },
+        {
+          "texto": "La conjunción p ∧ ¬q resulta falsa en esa prueba.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como el condicional (p ∧ ¬q) → r es falso, su antecedente p ∧ ¬q debe ser verdadero y su consecuente r debe ser falso. 2. Al ser verdadera la conjunción p ∧ ¬q, ambos términos son verdaderos: p = V y ¬q = V. 3. De ¬q = V se obtiene por negación que q = F. 4. Verificación de proposiciones: p = V (verdadera), q = V (falsa, pues q = F), r = F (verdadera), conjunción falsa (falsa, pues es verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La fórmula p ↔ q es verdadera solo cuando ambas variables tienen ___1___ valor de verdad; al negarla se obtiene ___2___, que es verdadera cuando difieren.",
+      "opts": [
+        [
+          "igual",
+          "p △ q"
+        ],
+        [
+          "distinto",
+          "p ∧ q"
+        ],
+        [
+          "igual",
+          "p ∧ q"
+        ],
+        [
+          "distinto",
+          "p ∨ q"
+        ],
+        [
+          "igual",
+          "p ∨ q"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El bicondicional p ↔ q es verdadero únicamente cuando ambas proposiciones coinciden en su valor de verdad (igual valor). 2. Por ley de negación del bicondicional, ¬(p ↔ q) equivale a la disyunción exclusiva p △ q. 3. Esta última es verdadera precisamente cuando p y q tienen valores de verdad distintos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada esquema lógico con su clasificación correspondiente según su columna final:",
+      "columnaA": [
+        "1. p ∨ ¬p",
+        "2. p ∧ ¬p",
+        "3. ¬(p → q)"
+      ],
+      "columnaB": [
+        "a) Contradicción",
+        "b) Contingencia",
+        "c) Tautología"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. p ∨ ¬p es la ley del tercio excluido (complemento), que siempre resulta V: corresponde a tautología (1c). 2. p ∧ ¬p afirma y niega lo mismo simultáneamente, resultando siempre F: corresponde a contradicción (2a). 3. ¬(p → q) equivale a p ∧ ¬q, que es V solo cuando p = V y q = F, y F en los otros tres casos: corresponde a contingencia (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la tabla de verdad de la proposición compuesta (p ∧ q) ∨ (¬p ∧ ¬q), el número total de filas donde el resultado final es verdadero equivale a",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hay 2 variables distintas (p y q), por lo que la tabla tiene 2² = 4 filas. 2. Evaluamos (p ∧ q) ∨ (¬p ∧ ¬q) en las cuatro filas: (V, V) da V ∨ F = V; (V, F) da F ∨ F = F; (F, V) da F ∨ F = F; (F, F) da F ∨ V = V. 3. Contamos las filas verdaderas: 2 filas. Además, se reconoce que equivale al bicondicional p ↔ q."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un sistema de seguridad solo activa la sirena cuando se cumple la expresión «El sistema falla (q) dado que se cortó la energía (p)», y además se sabe que el registro indicó que la sirena no se activó.",
+      "proposiciones": [
+        {
+          "texto": "La formalización del condicional inicial es p → q.",
+          "correct": true
+        },
+        {
+          "texto": "Negar esa implicación equivale a afirmar p ∧ ¬q.",
+          "correct": true
+        },
+        {
+          "texto": "Si se cortó la energía y el sistema falló, la implicación se niega.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. El conector dado que invierte el condicional, colocando p como antecedente y q como consecuente: p → q. 2. Por ley de negación del condicional, ¬(p → q) ≡ p ∧ ¬q. 3. Cuando p = V y q = V, el condicional p → q es verdadero, por lo que no se niega sino que se cumple."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al simplificar ¬(p ∨ q) mediante De Morgan se obtiene ___1___; si luego se une en conjunción con V (constante neutra), el resultado final sigue siendo ___2___.",
+      "opts": [
+        [
+          "¬p ∨ ¬q",
+          "¬p ∨ ¬q"
+        ],
+        [
+          "¬p ∧ ¬q",
+          "V"
+        ],
+        [
+          "p ∧ q",
+          "¬p ∧ ¬q"
+        ],
+        [
+          "¬p ∧ ¬q",
+          "¬p ∧ ¬q"
+        ],
+        [
+          "¬p ∨ ¬q",
+          "F"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Aplicamos De Morgan a ¬(p ∨ q): se niegan ambas variables y se cambia ∨ por ∧, obteniendo ¬p ∧ ¬q. 2. Por ley de identidad con elemento neutro V, toda proposición A cumple A ∧ V ≡ A. 3. Por lo tanto, (¬p ∧ ¬q) ∧ V equivale exactamente a ¬p ∧ ¬q."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En una auditoría lógica se simplifican tres condiciones. Relaciona cada condición original con su forma equivalente:",
+      "columnaA": [
+        "1. ¬(¬p) → q",
+        "2. p ∧ (p ∨ q)",
+        "3. ¬(p → q)"
+      ],
+      "columnaB": [
+        "a) p ∧ ¬q",
+        "b) ¬p ∨ q",
+        "c) p"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. En ¬(¬p) → q aplicamos doble negación (p → q) y luego ley del condicional (¬p ∨ q): corresponde a 1b. 2. En p ∧ (p ∨ q) aplicamos absorción básica y obtenemos p: corresponde a 2c. 3. En ¬(p → q) aplicamos negación del condicional y obtenemos p ∧ ¬q: corresponde a 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito de control evalúa la fórmula ¬(p ∨ q) ∨ (p ∨ q) sobre tres variables distintas p, q y r. La cantidad total de filas falsas que aparecen en la tabla completa de 8 filas para esta fórmula es",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "correct": 0,
+      "explicacion": "1. Identificamos que la fórmula tiene la forma ¬A ∨ A, donde A = p ∨ q. 2. Por ley de complemento (tercio excluido), ¬A ∨ A ≡ V en todas las filas. 3. Como la tabla tiene 2³ = 8 filas y todas resultan verdaderas, se trata de una tautología. 4. Por lo tanto, el número de filas falsas es 0."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una estudiante compara las proposiciones A: «Si estudio (p), apruebo (q)» y B: «Si no apruebo (¬q), entonces no estudio (¬p)».",
+      "proposiciones": [
+        {
+          "texto": "La proposición B es la contrapositiva de A.",
+          "correct": true
+        },
+        {
+          "texto": "El bicondicional A ↔ B forma una tautología.",
+          "correct": true
+        },
+        {
+          "texto": "Intercambiar a q → p también equivale a A.",
+          "correct": false
+        },
+        {
+          "texto": "Si p es verdadera y q es falsa, A es falsa y B verdadera.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. A es p → q y B es ¬q → ¬p, por lo que B es la contrapositiva de A. 2. Como la contrapositiva equivale al condicional original, sus tablas coinciden y A ↔ B es una tautología. 3. El condicional no es conmutativo, por lo que q → p no equivale a A. 4. Con p = V y q = F, ¬q = V y ¬p = F, así que tanto A como B resultan falsas."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para simplificar ¬(p → q) ∨ (p ∧ q), primero convertimos el primer bloque en ___1___; luego factorizamos por distributividad para obtener p ∧ (¬q ∨ q) y por complemento cerramos en ___2___.",
+      "opts": [
+        [
+          "p ∧ ¬q",
+          "p"
+        ],
+        [
+          "¬p ∨ q",
+          "V"
+        ],
+        [
+          "p ∧ ¬q",
+          "F"
+        ],
+        [
+          "p ∨ ¬q",
+          "p"
+        ],
+        [
+          "p ∧ ¬q",
+          "q"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Aplicamos negación del condicional: ¬(p → q) ≡ p ∧ ¬q. 2. La expresión pasa a ser (p ∧ ¬q) ∨ (p ∧ q). 3. Factorizando p ∧ por distributividad obtenemos p ∧ (¬q ∨ q). 4. Por ley de complemento, ¬q ∨ q ≡ V. 5. Por identidad neutra, p ∧ V ≡ p."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada paso de simplificación de una fórmula con la ley lógica aplicada en ese paso:",
+      "columnaA": [
+        "1. De p → (p ∧ q) a ¬p ∨ (p ∧ q)",
+        "2. De ¬p ∨ (p ∧ q) a ¬p ∨ q",
+        "3. De (¬p ∨ q) ∧ F a F"
+      ],
+      "columnaB": [
+        "a) Constante absorbente",
+        "b) Ley del condicional",
+        "c) Absorción con negación"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Reemplazar p → A por ¬p ∨ A aplica la ley del condicional (1b). 2. Reducir ¬p ∨ (p ∧ q) a ¬p ∨ q elimina p interior por absorción con negación (2c). 3. Colapsar una conjunción con F directamente a F aplica la ley de constante absorbente (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los siguientes enunciados sobre la simplificación de [(p ∧ (p ∨ q)) → q]:\nI. Por absorción, p ∧ (p ∨ q) equivale a p.\nII. Tras aplicar la ley del condicional queda ¬p ∨ q.\nIII. En una tabla de verdad, tiene 3 filas verdaderas.\nIV. Es equivalente a la contradicción p ∧ ¬p.\nLa cantidad de enunciados correctos es",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 3,
+      "explicacion": "1. Analizamos I: por absorción básica, p ∧ (p ∨ q) ≡ p (correcto). 2. Analizamos II: la expresión se reduce a p → q, que por ley del condicional equivale a ¬p ∨ q (correcto). 3. Analizamos III: p → q tiene 4 filas (V, F, V, V), es decir, 3 filas verdaderas (correcto). 4. Analizamos IV: es una contingencia, no una contradicción (falso). 5. Total de enunciados correctos: 3."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante intenta simplificar la fórmula ¬(p ∧ ¬q) ∧ (p ∧ ¬q) aplicando leyes proposicionales antes de construir una tabla.",
+      "proposiciones": [
+        {
+          "texto": "Por De Morgan, ¬(p ∧ ¬q) se transforma en ¬p ∨ q.",
+          "correct": true
+        },
+        {
+          "texto": "La expresión completa tiene forma de contradicción ¬A ∧ A.",
+          "correct": true
+        },
+        {
+          "texto": "Al negarla por completo se obtendría una contingencia.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Aplicando De Morgan y doble negación a ¬(p ∧ ¬q) resulta ¬p ∨ ¬(¬q) ≡ ¬p ∨ q. 2. Sea A = p ∧ ¬q; entonces la fórmula completa es ¬A ∧ A, que por ley de complemento siempre da F (contradicción). 3. Negar una contradicción produce siempre una tautología, no una contingencia."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dada la fórmula [(p → q) ∧ (q → p)] ∧ ¬(p ↔ q), el primer corchete equivale a ___1___ y al unirlo en conjunción con su negación se obtiene ___2___ por ley de complemento.",
+      "opts": [
+        [
+          "p ↔ q",
+          "F"
+        ],
+        [
+          "p △ q",
+          "V"
+        ],
+        [
+          "p ↔ q",
+          "V"
+        ],
+        [
+          "p → q",
+          "F"
+        ],
+        [
+          "p ∧ q",
+          "F"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por ley del bicondicional, (p → q) ∧ (q → p) ≡ p ↔ q. 2. La expresión completa queda como (p ↔ q) ∧ ¬(p ↔ q). 3. Por ley de complemento, la conjunción de cualquier proposición con su negación equivale a F (contradicción)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación sobre tablas e inferencias con la conclusión lógica que permite verificar:",
+      "columnaA": [
+        "1. Un esquema de 3 variables tiene 7 filas V y 1 fila F",
+        "2. El esquema (p → q) ↔ (¬p ∨ q)",
+        "3. Dos esquemas coinciden en 3 filas y difieren en la cuarta"
+      ],
+      "columnaB": [
+        "a) No son lógicamente equivalentes",
+        "b) Es una contingencia",
+        "c) Forma un bicondicional tautológico"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Una sola fila distinta (1 F entre 7 V) descarta tautología y contradicción, dejando una contingencia (1b). 2. Como p → q ≡ ¬p ∨ q, sus tablas coinciden exactamente y su bicondicional es tautológico (2c). 3. Una sola fila diferente basta para descartar equivalencia lógica (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con p, q y r variables distintas se evalúan:\nI. La tabla de p ∧ (q ∨ r) tiene 8 filas.\nII. Si p → (q ∨ r) es falsa, entonces p = V, q = F y r = F.\nIII. ¬(p ∧ q) ≡ ¬p ∨ ¬q se cumple en las 8 filas.\nIV. p ↔ q tiene exactamente 2 filas verdaderas en una tabla de 2 variables.\nLa cantidad de afirmaciones correctas es",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "1. I: con 3 variables distintas hay 2³ = 8 filas (correcta). 2. II: condicional falso obliga antecedente p = V y consecuente q ∨ r = F, lo que exige q = F y r = F (correcta). 3. III: es la ley de De Morgan, válida en todas las filas (correcta). 4. IV: en 4 filas, p ↔ q es V solo en (V, V) y (F, F), es decir, 2 filas (correcta). 5. Total correctas: 4."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante verifica la equivalencia entre A = ¬[(p ∨ q) → r] y B = (p ∨ q) ∧ ¬r en una tabla de tres variables distintas.",
+      "proposiciones": [
+        {
+          "texto": "La tabla completa requiere exactamente 8 filas.",
+          "correct": true
+        },
+        {
+          "texto": "En la fila donde p = F, q = F y r = F, el esquema A es verdadero.",
+          "correct": false
+        },
+        {
+          "texto": "A y B son lógicamente equivalentes por negación del condicional.",
+          "correct": true
+        },
+        {
+          "texto": "La fórmula ¬(A ↔ B) resulta una tautología.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Con 3 variables (p, q, r), 2³ = 8 filas (verdadera). 2. Si p = F, q = F y r = F, entonces p ∨ q = F; así B = F ∧ V = F y A también es F (falsa). 3. Por negación del condicional, ¬(X → r) ≡ X ∧ ¬r, luego A ≡ B (verdadera). 4. Como A ≡ B, A ↔ B es tautología y su negación ¬(A ↔ B) es contradicción (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si la fórmula (p ∧ q) → (r ∨ s) es falsa, obligatoriamente p y q son ___1___, mientras que r y s son ___2___ porque una disyunción solo es falsa en ese caso.",
+      "opts": [
+        [
+          "falsas",
+          "verdaderas"
+        ],
+        [
+          "verdaderas",
+          "verdaderas"
+        ],
+        [
+          "verdaderas",
+          "falsas"
+        ],
+        [
+          "falsas",
+          "falsas"
+        ],
+        [
+          "distintas",
+          "iguales"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Un condicional falso exige antecedente verdadero y consecuente falso. 2. El antecedente p ∧ q es verdadero únicamente cuando tanto p como q son verdaderas. 3. El consecuente r ∨ s es falso únicamente cuando tanto r como s son falsas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba se evalúa el esquema E = [(p ∧ (¬p ∨ q)) ∧ ¬q] ∨ (p ∧ r), que involucra tres variables distintas. Considerando todas las combinaciones de su tabla de 8 filas, la cantidad de filas donde el resultado final de E es verdadero es",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Simplificamos el primer corchete por absorción con negación: p ∧ (¬p ∨ q) ≡ p ∧ q. 2. Luego operamos (p ∧ q) ∧ ¬q; por asociatividad y complemento, q ∧ ¬q ≡ F, y por constante absorbente p ∧ F ≡ F. 3. Por identidad neutra, F ∨ (p ∧ r) ≡ p ∧ r. 4. En una tabla de 3 variables (8 filas), p ∧ r es verdadero cuando p = V y r = V, sin importar q (2 valores: V y F). 5. Total de filas verdaderas: 2."
+    }
+  ]
+}

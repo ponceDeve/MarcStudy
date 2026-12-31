@@ -1,0 +1,1018 @@
+{
+  "curso": "Aritmética",
+  "tema": "Producto cartesiano",
+  "glosario": {
+    "par ordenado": "Colección de dos elementos en orden fijo.",
+    "producto cartesiano": "Conjunto de todos los pares ordenados posibles.",
+    "cardinalidad": "Cantidad de elementos de un conjunto finito.",
+    "conjunto de partida": "Primer conjunto del producto cartesiano.",
+    "conjunto de llegada": "Segundo conjunto del producto cartesiano.",
+    "cuadrado cartesiano": "Producto de un conjunto consigo mismo.",
+    "n-tupla": "Secuencia ordenada de n elementos.",
+    "relación binaria": "Subconjunto de un producto cartesiano.",
+    "isotonía": "Propiedad que conserva la inclusión al operar.",
+    "intervalo real": "Subconjunto continuo de números reales."
+  },
+  "theory": [
+    {
+      "titulo": "Par ordenado",
+      "puntos": [
+        {
+          "texto": "Un par ordenado (a, b) reúne dos elementos en orden fijo.",
+          "explicacion": "Se aplica cuando cambiar el orden entre dos elementos altera el resultado. El primer valor ocupa la posición horizontal y el segundo la vertical, por eso ambos lugares no son intercambiables."
+        },
+        {
+          "texto": "La primera componente a ocupa la posición horizontal.",
+          "explicacion": "En una representación en el plano, este primer elemento se ubica sobre el eje horizontal para fijar el punto junto con la segunda componente."
+        },
+        {
+          "texto": "La segunda componente b ocupa la posición vertical.",
+          "explicacion": "Esta componente complementa a la primera sobre el eje vertical, de modo que ambas juntas determinan de forma única un par."
+        },
+        {
+          "texto": "El par ordenado no es conmutativo en general.",
+          "explicacion": "Al intercambiar sus posiciones se obtiene (b, a), que representa un par distinto de (a, b) porque cada lugar cumple una función diferente."
+        },
+        {
+          "texto": "Los pares (a, b) y (b, a) coinciden cuando a = b.",
+          "explicacion": "Este es el único caso de excepción a la no conmutatividad: si ambas componentes tienen el mismo valor, invertirlas produce exactamente el mismo par."
+        }
+      ]
+    },
+    {
+      "titulo": "Igualdad de pares",
+      "puntos": [
+        {
+          "texto": "Dos pares (a, b) y (c, d) son iguales si a = c y b = d.",
+          "explicacion": "Permite hallar incógnitas igualando cada componente según su posición: primera con primera y segunda con segunda. Por ejemplo, si (x + 1, 5) = (4, y), entonces x + 1 = 4 da x = 3, y directamente y = 5."
+        }
+      ]
+    },
+    {
+      "titulo": "Producto cartesiano",
+      "puntos": [
+        {
+          "texto": "El producto cartesiano A × B agrupa todos los pares posibles.",
+          "explicacion": "Su regla es A × B = {(a, b) con a ∈ A y b ∈ B}. Funciona porque combina cada elemento del primer conjunto con cada elemento del segundo sin omitir parejas. Por ejemplo, si A = {1, 2} y B = {3, 4}, se obtienen {(1, 3), (1, 4), (2, 3), (2, 4)}."
+        },
+        {
+          "texto": "El conjunto A es el conjunto de partida.",
+          "explicacion": "De este primer conjunto provienen todas las primeras componentes de los pares ordenados que integran A × B."
+        },
+        {
+          "texto": "El conjunto B es el conjunto de llegada.",
+          "explicacion": "De este segundo conjunto provienen todas las segundas componentes que se emparejan con cada elemento del conjunto de partida."
+        },
+        {
+          "texto": "El producto con el conjunto vacío resulta vacío.",
+          "explicacion": "La igualdad A × ∅ = ∅ × A = ∅ se cumple porque si alguno de los factores carece de elementos no es posible formar ningún par ordenado."
+        },
+        {
+          "texto": "El cuadrado cartesiano A² combina un conjunto consigo mismo.",
+          "explicacion": "Se define como A² = A × A y sirve para ubicar puntos enteros o reales en el plano al tomar tanto la primera como la segunda componente del mismo conjunto."
+        },
+        {
+          "texto": "El producto de n conjuntos forma n-tuplas ordenadas.",
+          "explicacion": "La expresión A₁ × ... × Aₙ generaliza el par ordenado a secuencias de n elementos en orden fijo, donde cada posición pertenece a su respectivo conjunto factor."
+        },
+        {
+          "texto": "Una relación binaria es un subconjunto de un producto cartesiano.",
+          "explicacion": "Al seleccionar solo algunos pares ordenados de A × B bajo una condición, se obtiene una relación binaria entre ambos conjuntos."
+        }
+      ]
+    },
+    {
+      "titulo": "Cardinalidad",
+      "puntos": [
+        {
+          "texto": "La cardinalidad finita cumple n(A × B) = n(A) × n(B).",
+          "explicacion": "Funciona porque cada elemento de A se empareja con todos los elementos de B. Por ejemplo, si A tiene 2 elementos y B tiene 3 elementos, entonces n(A × B) = 2 × 3 = 6 pares ordenados."
+        },
+        {
+          "texto": "En varios conjuntos finitos se multiplican todos sus cardinales.",
+          "explicacion": "Esta extensión aplica el mismo principio de conteo sucesivo a cada factor involucrado. Por ejemplo, si tres conjuntos tienen 2, 3 y 4 elementos, el producto tiene 2 × 3 × 4 = 24 n-tuplas."
+        },
+        {
+          "texto": "Si un factor es infinito y ninguno vacío, resulta infinito.",
+          "explicacion": "Basta un solo conjunto infinito acompañado de factores no vacíos para generar infinitos pares ordenados posibles."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades algebraicas",
+      "puntos": [
+        {
+          "texto": "El producto cartesiano no es conmutativo en general.",
+          "explicacion": "Normalmente A × B difiere de B × A porque al intercambiar los conjuntos de partida y llegada se invierte el orden de las componentes en cada par."
+        },
+        {
+          "texto": "A × B iguala a B × A en dos casos límite.",
+          "explicacion": "La igualdad ocurre únicamente cuando ambos conjuntos son idénticos (A = B) o cuando al menos uno de ellos es el conjunto vacío, pues entonces ambos productos son vacíos."
+        },
+        {
+          "texto": "El producto cartesiano no es asociativo en general.",
+          "explicacion": "La agrupación (A × B) × C difiere de A × (B × C) porque el orden de anidamiento de los pares no coincide; solo coinciden como excepción cuando algún factor es vacío."
+        },
+        {
+          "texto": "Es distributivo respecto a la unión por la derecha.",
+          "explicacion": "La propiedad (A ∪ B) × C = (A × C) ∪ (B × C) permite separar una unión antes de formar pares. Por ejemplo, con A = {1}, B = {2} y C = {3}, ambos lados resultan {(1, 3), (2, 3)}."
+        },
+        {
+          "texto": "Es distributivo respecto a la intersección por la derecha.",
+          "explicacion": "La identidad (A ∩ B) × C = (A × C) ∩ (B × C) conserva solo las primeras componentes comunes antes de emparejar. Con A = {1, 2}, B = {2, 3} y C = {4}, ambos lados dan {(2, 4)}."
+        },
+        {
+          "texto": "Distribuye sobre dos intersecciones simultáneas.",
+          "explicacion": "La propiedad (A ∩ B) × (C ∩ D) = (A × C) ∩ (B × D) permite hallar los pares comunes directamente intersectando las primeras y segundas componentes por separado."
+        },
+        {
+          "texto": "Es distributivo respecto a la diferencia por ambos lados.",
+          "explicacion": "Cumple A × (B − C) = (A × B) − (A × C) y también (A − B) × C = (A × C) − (B × C). Con A = {1}, B = {2, 3} y C = {3}, ambos lados de la primera forma dan {(1, 2)}."
+        },
+        {
+          "texto": "Es distributivo respecto a la diferencia simétrica por ambos lados.",
+          "explicacion": "Cumple A × (B △ C) = (A × B) △ (A × C) y también (A △ B) × C = (A × C) △ (B × C). Con A = {1}, B = {2, 3} y C = {3, 4}, ambos lados de la primera forma dan {(1, 2), (1, 4)}."
+        }
+      ]
+    },
+    {
+      "titulo": "Inclusión",
+      "puntos": [
+        {
+          "texto": "La isotonía conserva la inclusión al multiplicar conjuntos.",
+          "explicacion": "Si A ⊆ C y B ⊆ D, entonces A × B ⊆ C × D. Funciona porque todo par formado con elementos de A y B queda obligatoriamente formado también con elementos de C y D."
+        },
+        {
+          "texto": "El recíproco exige que A y B no sean vacíos.",
+          "explicacion": "La implicación de A × B ⊆ C × D hacia A ⊆ C y B ⊆ D falla si alguno es vacío, porque entonces A × B es vacío y siempre está incluido sin importar los elementos de C o D."
+        }
+      ]
+    },
+    {
+      "titulo": "Representaciones gráficas",
+      "puntos": [
+        {
+          "texto": "La forma enumerativa lista todos los pares entre llaves.",
+          "explicacion": "Muestra explícitamente cada pareja ordenada del producto cartesiano, por lo que resulta adecuada únicamente para conjuntos finitos y pequeños."
+        },
+        {
+          "texto": "El diagrama sagital traza flechas de partida hacia llegada.",
+          "explicacion": "Permite visualizar directamente las conexiones ordenadas que salen de cada elemento del primer conjunto hacia los del segundo."
+        },
+        {
+          "texto": "La tabla de doble entrada cruza filas y columnas.",
+          "explicacion": "Cada cruce entre una fila y una columna corresponde a un par ordenado, lo que facilita verificar que no falte ninguna combinación."
+        },
+        {
+          "texto": "El plano cartesiano ubica puntos con dos ejes.",
+          "explicacion": "El eje horizontal corresponde al primer conjunto y el vertical al segundo, resultando útil para conjuntos numéricos e intervalos reales."
+        },
+        {
+          "texto": "Dos intervalos reales forman una superficie rectangular limitada.",
+          "explicacion": "Al graficar en el plano cartesiano el producto de dos intervalos reales, los pares no quedan como puntos aislados sino que cubren una región rectangular completa."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico registra primero el código de piso y luego el número de aula usando un par ordenado. Si dos registros contienen los mismos valores 3 y 5 pero en distinto orden, entonces se concluye que",
+      "opts": [
+        "indican ubicaciones diferentes del edificio",
+        "corresponden siempre al mismo salón",
+        "permiten intercambiar sus valores libremente",
+        "forman un solo registro sin orden",
+        "anulan el segundo valor registrado"
+      ],
+      "correct": 0,
+      "explicacion": "Datos relevantes: los valores 3 y 5 aparecen en distinto orden, dando (3, 5) y (5, 3). Se aplica la definición de par ordenado, donde dos elementos se reúnen en un orden fijo. Al cambiar el orden cambia el significado del registro, por lo que indican ubicaciones diferentes. La segunda opción ignora que el orden es fijo; la tercera supone conmutatividad; la cuarta elimina la estructura de par; la quinta descarta arbitrariamente una componente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ubicar en un plano el punto asociado al par ordenado (6, 2), el valor 6 determina su desplazamiento respecto al origen sobre",
+      "opts": [
+        "la línea diagonal del plano",
+        "el eje de posición horizontal",
+        "el eje de posición vertical",
+        "ambos ejes al mismo tiempo",
+        "el borde externo del cuadrante"
+      ],
+      "correct": 1,
+      "explicacion": "Dato relevante: el par ordenado es (6, 2), cuya primera componente es 6. Por definición, la primera componente ocupa la posición horizontal en el plano. Por ello, 6 corresponde al eje horizontal. Elegir el eje vertical confunde primera y segunda componente; elegir la diagonal, ambos ejes o el borde atribuye a la primera componente una ubicación que no corresponde."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el registro gráfico del par ordenado (4, 9), el dato 9 señala la ubicación del punto a lo largo de",
+      "opts": [
+        "el eje horizontal únicamente",
+        "la primera componente fija",
+        "el eje vertical del plano",
+        "un eje sin orientación definida",
+        "el punto central del plano"
+      ],
+      "correct": 2,
+      "explicacion": "Dato relevante: en (4, 9) el valor 9 ocupa el segundo lugar. La segunda componente ocupa la posición vertical del plano y complementa a la primera para fijar el punto. Por eso corresponde al eje vertical. Elegir el eje horizontal o la primera componente invierte los lugares; hablar de eje sin orientación o punto central desconoce la función de la segunda componente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a los pares ordenados (2, 7) y (7, 2), analice los siguientes enunciados:\nI. Ambos pares representan exactamente el mismo orden.\nII. Al invertir sus componentes se obtiene otro par.\nIII. La posición de cada número altera su significado.\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Se evalúa la no conmutatividad del par ordenado. En general, (a, b) difiere de (b, a) cuando a y b son distintos. I es falso porque 2 y 7 están en orden inverso. II es correcto porque intercambiar 2 y 7 produce (7, 2), un par distinto. III es correcto porque cada posición cumple una función diferente. Por ello solo II y III son correctos. Las demás opciones incluyen el enunciado falso I o excluyen uno verdadero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema exige que al invertir el par ordenado (m, 8) se obtenga exactamente el mismo par sin alterar su posición. Para cumplir esta condición, el valor de m debe ser",
+      "opts": [
+        "4",
+        "0",
+        "16",
+        "−8",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "Dato relevante: (m, 8) debe coincidir con (8, m). La única excepción a la no conmutatividad del par ordenado ocurre cuando ambas componentes son iguales, es decir, a = b. Por lo tanto, m = 8. El valor 4 resulta de dividir 8 entre 2; 0 ignora la igualdad requerida; 16 resulta de duplicar 8; −8 cambia el signo incorrectamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si los pares ordenados (x + 3, 10) y (9, 2y) son iguales, entonces el valor de x + y que satisface ambas componentes es",
+      "opts": [
+        "11",
+        "12",
+        "14",
+        "17",
+        "9"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: (x + 3, 10) = (9, 2y). Por igualdad de pares ordenados, primera componente iguala a primera y segunda a segunda: x + 3 = 9 da x = 6; 2y = 10 da y = 5. Sumando ambos resultados: x + y = 6 + 5 = 11. El distractor 12 sale de x = 6 e y = 6; 14 de sumar x = 9 e y = 5; 17 de x = 12 e y = 5 (sumar 3 en lugar de restar); 9 de un despeje erróneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los conjuntos A = {1, 3} y B = {2, 4}, se desea listar el producto cartesiano A × B. Entre las siguientes colecciones, la que reúne todos los pares ordenados posibles es",
+      "opts": [
+        "{(1, 2), (3, 4)}",
+        "{(1, 2), (1, 4), (3, 2), (3, 4)}",
+        "{(2, 1), (4, 1), (2, 3), (4, 3)}",
+        "{(1, 1), (1, 3), (3, 1), (3, 3)}",
+        "{(1, 2), (1, 3), (2, 4), (3, 4)}"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: A = {1, 3}, B = {2, 4}. Por definición, A × B = {(a, b) con a ∈ A y b ∈ B}. Se combina 1 con 2 y 4, y luego 3 con 2 y 4, obteniendo {(1, 2), (1, 4), (3, 2), (3, 4)}. La primera opción omite parejas cruzadas; la tercera forma B × A; la cuarta forma A²; la quinta incluye pares con componentes en el conjunto equivocado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la formación del producto cartesiano P × Q, se verifica que el par (5, 8) pertenece a dicho producto. Con seguridad puede afirmarse que 5 pertenece al",
+      "opts": [
+        "conjunto de llegada Q",
+        "producto cartesiano Q × P",
+        "conjunto de partida P",
+        "complemento del conjunto P",
+        "conjunto vacío sin elementos"
+      ],
+      "correct": 2,
+      "explicacion": "Dato: (5, 8) ∈ P × Q. En el producto cartesiano, el primer conjunto P es el conjunto de partida y aporta todas las primeras componentes. Por tanto, 5 ∈ P. Elegir Q confunde partida con llegada; elegir Q × P confunde elemento con par ordenado; elegir complemento o vacío contradice que 5 origina un par existente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el producto cartesiano M × N = {(a, 2), (a, 7), (b, 2), (b, 7)}, el conjunto de llegada N está formado por",
+      "opts": [
+        "{a, b}",
+        "{a, 2}",
+        "{b, 7}",
+        "{2, 7}",
+        "{a, b, 2, 7}"
+      ],
+      "correct": 3,
+      "explicacion": "Dato: M × N contiene pares cuyas segundas componentes son 2 y 7. Por definición, el segundo conjunto N es el conjunto de llegada y reúne todas las segundas componentes. Por ello N = {2, 7}. La opción {a, b} corresponde al conjunto de partida M; {a, 2} y {b, 7} mezclan partida y llegada; {a, b, 2, 7} une ambos conjuntos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si A = {1, 2, 3} y B = ∅, evalúe los siguientes enunciados:\nI. El producto A × B carece de pares ordenados.\nII. El producto B × A tiene tres pares ordenados.\nIII. Se cumple A × B = B × A = ∅.\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: A no es vacío y B = ∅. Por la propiedad del producto con vacío, A × ∅ = ∅ × A = ∅, porque sin elementos en un factor no se pueden formar pares. I es verdadero. II es falso porque B × A también es vacío, no tiene tres pares. III es verdadero. Por tanto, I y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para ubicar pares con ambas componentes extraídas de A = {0, 1}, se forma el cuadrado cartesiano A². Los pares que componen A² son",
+      "opts": [
+        "{(0, 0), (0, 1), (1, 0), (1, 1)}",
+        "{(0, 1), (1, 0)}",
+        "{(0, 0), (1, 1)}",
+        "{(0, 0), (0, 1), (1, 1)}",
+        "{0, 1, 2}"
+      ],
+      "correct": 0,
+      "explicacion": "Dato: A = {0, 1}. El cuadrado cartesiano A² = A × A combina el conjunto consigo mismo. Emparejando cada elemento con 0 y 1 se obtienen (0, 0), (0, 1), (1, 0) y (1, 1). Las demás colecciones omiten pares con componentes iguales, omiten pares cruzados, omiten un par cruzado o listan números sueltos en lugar de pares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el producto cartesiano de tres conjuntos A₁ × A₂ × A₃ con elementos distintos en cada factor, cada elemento resultante tiene la forma de",
+      "opts": [
+        "un par ordenado simple",
+        "una 3-tupla ordenada",
+        "una suma de tres elementos",
+        "un conjunto sin orden fijo",
+        "un subconjunto de dos factores"
+      ],
+      "correct": 1,
+      "explicacion": "Dato: intervienen tres conjuntos en orden fijo. El producto de n conjuntos A₁ × ... × Aₙ forma n-tuplas ordenadas, donde cada posición pertenece a su respectivo factor. Para n = 3 se obtienen 3-tuplas ordenadas. Elegir par ordenado omite un factor; elegir suma o conjunto sin orden desconoce la estructura ordenada; elegir subconjunto de dos factores ignora el tercer conjunto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los conjuntos A = {1, 2} y B = {3, 4}, se eligen los pares de A × B cuya segunda componente es mayor que la primera por dos unidades. La colección obtenida constituye",
+      "opts": [
+        "el cuadrado cartesiano de A",
+        "un conjunto de llegada independiente",
+        "una relación binaria entre A y B",
+        "el producto completo B × A",
+        "un conjunto de n-tuplas ordenadas"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: de A × B = {(1, 3), (1, 4), (2, 3), (2, 4)} se seleccionan los pares (1, 3) y (2, 4). Al seleccionar solo algunos pares ordenados de A × B bajo una condición se obtiene una relación binaria entre ambos conjuntos. No es A², no es solo el conjunto de llegada, no es B × A ni forma tuplas de más de dos elementos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto A tiene 4 elementos y un conjunto B tiene 5 elementos. Analice los enunciados sobre n(A × B):\nI. Cada elemento de A se empareja con 5 elementos de B.\nII. El cardinal n(A × B) es igual a 9.\nIII. Se cumple n(A × B) = 20.\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: n(A) = 4 y n(B) = 5. La cardinalidad finita cumple n(A × B) = n(A) × n(B) = 4 × 5 = 20 porque cada elemento de A se empareja con los 5 de B. I es verdadero. II es falso porque suma 4 + 5 = 9 en vez de multiplicar. III es verdadero. Así, solo I y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se forman secuencias ordenadas eligiendo un elemento de A (2 elementos), luego uno de B (3 elementos) y finalmente uno de C (4 elementos). El total de secuencias obtenidas es",
+      "opts": [
+        "9",
+        "14",
+        "18",
+        "20",
+        "24"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: n(A) = 2, n(B) = 3, n(C) = 4. Para varios conjuntos finitos se multiplican todos sus cardinales: 2 × 3 × 4 = 24 secuencias ordenadas. El distractor 9 suma 2 + 3 + 4; 14 calcula 2 × 3 + 2 × 4; 18 calcula 2 × 3 × 3; 20 calcula 2 × 2 + 4 × 4 o confunde un factor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el conjunto A contiene un solo elemento y el conjunto B contiene infinitos elementos, entonces el producto cartesiano A × B resulta",
+      "opts": [
+        "un conjunto infinito de pares",
+        "un conjunto finito de un par",
+        "el conjunto vacío sin pares",
+        "un conjunto de cardinal igual a uno",
+        "indefinido por falta de elementos"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: A no es vacío (tiene 1 elemento) y B es infinito. Según la regla para casos infinitos, basta un factor infinito acompañado de factores no vacíos para que el producto resultante sea infinito. Pensar que resulta finito o de cardinal uno ignora que ese único elemento de A se empareja con los infinitos de B; pensar que es vacío exige que algún factor sea vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados A = {1} y B = {2}, al comparar los conjuntos A × B y B × A se verifica que",
+      "opts": [
+        "son iguales porque tienen igual cardinal",
+        "son distintos porque el orden cambia",
+        "contienen exactamente el mismo par",
+        "el primero incluye siempre al segundo",
+        "ambos resultan ser conjuntos vacíos"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: A × B = {(1, 2)} y B × A = {(2, 1)}. El producto cartesiano no es conmutativo en general: aunque ambos tienen cardinal 1, intercambiar partida y llegada invierte las componentes del par. La primera opción confunde igualdad de cardinales con igualdad de conjuntos; las demás suponen falsamente igualdad, inclusión o vaciedad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre las condiciones para que A × B = B × A, evalúe los siguientes enunciados:\nI. Se cumple cuando A y B son conjuntos idénticos.\nII. Se cumple si al menos uno de ellos es vacío.\nIII. Se cumple siempre que n(A) = n(B).\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "La igualdad A × B = B × A ocurre únicamente en dos casos límite: cuando A = B o cuando alguno es el conjunto vacío (ambos productos resultan vacíos). I y II son verdaderos. III es falso porque tener el mismo número de elementos no garantiza que sean los mismos elementos. Por ello, I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean A = {1}, B = {2} y C = {3}. Al comparar (A × B) × C con A × (B × C), se afirma correctamente que",
+      "opts": [
+        "son iguales por la propiedad asociativa",
+        "ambos producen la misma tupla simple",
+        "el primero siempre carece de elementos",
+        "difieren por el anidamiento de pares",
+        "solo coinciden cuando los tres son unitarios"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: tres conjuntos no vacíos. El producto cartesiano no es asociativo en general: (A × B) × C agrupa ((1, 2), 3) y A × (B × C) agrupa (1, (2, 3)). El orden de anidamiento no coincide, por eso difieren. Solo coincidirían si algún factor fuese el conjunto vacío, no por ser unitarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si A = {1}, B = {2} y C = {3}, el conjunto equivalente a la expresión (A ∪ B) × C aplicando distributividad respecto a la unión es",
+      "opts": [
+        "{(1, 2), (1, 3)}",
+        "{(3, 1), (3, 2)}",
+        "{(1, 3)} ∩ {(2, 3)}",
+        "{(1, 2)} ∪ {(2, 3)}",
+        "{(1, 3), (2, 3)}"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: A = {1}, B = {2}, C = {3}. Por distributividad respecto a la unión por la derecha, (A ∪ B) × C = (A × C) ∪ (B × C). Calculando: A × C = {(1, 3)} y B × C = {(2, 3)}, cuya unión es {(1, 3), (2, 3)}. La primera y cuarta mezclan A con B; la segunda calcula C × (A ∪ B); la tercera usa intersección y da vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean A = {1, 2}, B = {2, 3} y C = {4}. Aplicando la propiedad distributiva de la intersección, el resultado de (A × C) ∩ (B × C) es",
+      "opts": [
+        "{(2, 4)}",
+        "{(4, 2)}",
+        "{(1, 4), (3, 4)}",
+        "{(1, 4), (2, 4), (3, 4)}",
+        "∅"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: A = {1, 2}, B = {2, 3}, C = {4}. Por distributividad respecto a la intersección por la derecha, (A × C) ∩ (B × C) = (A ∩ B) × C. Como A ∩ B = {2}, resulta {2} × {4} = {(2, 4)}. El par (4, 2) invierte el orden; {(1, 4), (3, 4)} toma los no comunes; {(1, 4), (2, 4), (3, 4)} aplica unión; vacío ignora el elemento común 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados A = {1, 2}, B = {2, 3}, C = {4, 5} y D = {5, 6}, al calcular (A × C) ∩ (B × D) mediante la propiedad de dos intersecciones simultáneas se obtiene",
+      "opts": [
+        "{(1, 4)}",
+        "{(2, 5)}",
+        "{(5, 2)}",
+        "{(2, 4), (2, 5)}",
+        "{(1, 5), (2, 6)}"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: A ∩ B = {2} y C ∩ D = {5}. Por la propiedad (A ∩ B) × (C ∩ D) = (A × C) ∩ (B × D), solo se multiplican los elementos comunes de cada par de conjuntos: {2} × {5} = {(2, 5)}. {(1, 4)} toma los primeros elementos no comunes; {(5, 2)} invierte el orden; {(2, 4), (2, 5)} no intersecta C con D; {(1, 5), (2, 6)} omite la intersección."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con A = {1}, B = {2, 3} y C = {3}, evalúe los siguientes enunciados sobre diferencia y producto cartesiano:\nI. A × (B − C) equivale a (A × B) − (A × C).\nII. El resultado de A × (B − C) es {(1, 2)}.\nIII. (A × B) − (A × C) contiene al par (1, 3).\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: B − C = {2}. Por distributividad respecto a la diferencia, A × (B − C) = (A × B) − (A × C). I es verdadero. Calculando: {1} × {2} = {(1, 2)}, luego II es verdadero. III es falso porque (1, 3) está en A × C y se elimina al restar. Por tanto, solo I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean A = {1}, B = {2, 3} y C = {3, 4}. Aplicando la propiedad distributiva respecto a la diferencia simétrica, el conjunto (A × B) △ (A × C) es",
+      "opts": [
+        "{(1, 3)}",
+        "{(2, 1), (4, 1)}",
+        "{(1, 2), (1, 3), (1, 4)}",
+        "{(1, 2), (1, 4)}",
+        "{(1, 2), (1, 3)}"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: A = {1}, B = {2, 3}, C = {3, 4}. Por distributividad, (A × B) △ (A × C) = A × (B △ C). La diferencia simétrica B △ C reúne los elementos exclusivos de B o C: {2, 4}. Multiplicando: {1} × {2, 4} = {(1, 2), (1, 4)}. {(1, 3)} es la intersección; {(2, 1), (4, 1)} invierte el orden; {(1, 2), (1, 3), (1, 4)} es la unión; {(1, 2), (1, 3)} es A × B."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se sabe que A ⊆ C y B ⊆ D, donde A = {1}, C = {1, 2}, B = {3} y D = {3, 4}, entonces por isotonía se cumple que",
+      "opts": [
+        "C × D está incluido en A × B",
+        "A × B contiene pares ajenos a C × D",
+        "A × B y C × D son siempre disjuntos",
+        "A × B iguala exactamente a C × D",
+        "A × B está incluido en C × D"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: A ⊆ C y B ⊆ D. Por isotonía, la inclusión se conserva al multiplicar conjuntos: A × B ⊆ C × D. Aquí A × B = {(1, 3)}, que efectivamente pertenece a C × D = {(1, 3), (1, 4), (2, 3), (2, 4)}. Las demás opciones invierten la inclusión, niegan la pertenencia, afirman disjunción o igualdad falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la implicación desde A × B ⊆ C × D hacia A ⊆ C y B ⊆ D, analice:\nI. Se cumple cuando A y B no son vacíos.\nII. Falla si A = ∅ aunque B no sea subconjunto de D.\nIII. Se cumple sin importar si A o B son vacíos.\nCuáles enunciados son correctos.",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "La condición clave del recíproco exige que ni A ni B sean vacíos. I es verdadero. II es verdadero porque si A = ∅, entonces A × B = ∅ está incluido en cualquier C × D aunque B no sea subconjunto de D. III es falso porque ignora la excepción del conjunto vacío. Por ello I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para mostrar de manera explícita cada par ordenado de dos conjuntos finitos de dos elementos cada uno, la representación más adecuada que lista los pares entre llaves es",
+      "opts": [
+        "la tabla de doble entrada",
+        "la forma enumerativa",
+        "el diagrama sagital",
+        "el plano cartesiano",
+        "la superficie rectangular limitada"
+      ],
+      "correct": 1,
+      "explicacion": "Dato: se busca listar explícitamente los cuatro pares ordenados entre llaves. La forma enumerativa cumple esa función y es adecuada para conjuntos finitos y pequeños. Las demás representaciones organizan mediante filas y columnas, flechas, ejes o regiones continuas, no como lista entre llaves."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una representación gráfica se dibujan dos óvalos y se trazan flechas desde cada elemento del primer conjunto hacia los elementos del segundo. Esta representación corresponde al",
+      "opts": [
+        "plano cartesiano",
+        "cuadro de doble entrada",
+        "diagrama sagital",
+        "listado enumerativo",
+        "producto de intervalos reales"
+      ],
+      "correct": 2,
+      "explicacion": "Dato: se trazan flechas desde partida hacia llegada. El diagrama sagital utiliza flechas para visualizar directamente las conexiones ordenadas entre los elementos del primer y segundo conjunto. Las demás opciones no emplean flechas entre conjuntos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante acomoda los elementos de A en filas y los de B en columnas, colocando cada par ordenado en el cruce correspondiente. Esta estrategia emplea",
+      "opts": [
+        "el diagrama sagital",
+        "la forma enumerativa",
+        "el plano de ejes perpendiculares",
+        "la tabla de doble entrada",
+        "la relación de isotonía"
+      ],
+      "correct": 3,
+      "explicacion": "Dato: cruce de filas y columnas para registrar cada par. La tabla de doble entrada cumple exactamente esta estructura y facilita verificar que no falte ninguna combinación ordenada. Las demás representaciones no organizan la información mediante filas y columnas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el plano cartesiano para graficar A × B, evalúe los siguientes enunciados:\nI. El eje horizontal corresponde al conjunto A.\nII. El eje vertical corresponde al conjunto B.\nIII. Cada punto ubicado representa un par ordenado.\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "En el plano cartesiano se emplean dos ejes: el horizontal para el primer conjunto (A) y el vertical para el segundo (B), donde cada punto corresponde a un par ordenado (a, b). Por lo tanto, I, II y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al representar en el plano cartesiano el producto cartesiano de dos intervalos reales acotados, la gráfica resultante adopta la forma de",
+      "opts": [
+        "una superficie rectangular limitada",
+        "un solo par de puntos aislados",
+        "una única flecha horizontal",
+        "una lista finita entre llaves",
+        "el origen vacío del plano"
+      ],
+      "correct": 0,
+      "explicacion": "Dato: producto cartesiano de dos intervalos reales. Al graficarlo en el plano cartesiano, los pares no quedan como puntos aislados sino que cubren de manera continua una región o superficie rectangular limitada. Las demás opciones ignoran el carácter continuo de los intervalos reales."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si los pares ordenados (2x − 1, 7) y (9, y + 3) son iguales, además un conjunto A tiene x elementos y un conjunto B tiene y elementos, entonces el número de pares ordenados en A × B es",
+      "opts": [
+        "12",
+        "16",
+        "20",
+        "24",
+        "25"
+      ],
+      "correct": 2,
+      "explicacion": "1. Se aplica igualdad de pares ordenados: 2x − 1 = 9 da 2x = 10 y x = 5.\n2. Para la segunda componente: y + 3 = 7 da y = 4.\n3. Se aplica cardinalidad del producto cartesiano: n(A × B) = n(A) × n(B) = 5 × 4 = 20.\n4. Verificación: al sustituir en los pares, (2(5) − 1, 7) = (9, 7) y (9, 4 + 3) = (9, 7). Por tanto, la respuesta es 20."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un analista define A = {1, 2}, B = {2, 3} y C = ∅ para estudiar sus productos cartesianos. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El cardinal del producto A × B es 4.",
+          "correct": true
+        },
+        {
+          "texto": "Los productos A × B y B × A son iguales porque ambos tienen 4 elementos.",
+          "correct": false
+        },
+        {
+          "texto": "El producto (A × B) × C resulta ser el conjunto vacío.",
+          "correct": true
+        },
+        {
+          "texto": "La inclusión A × C ⊆ B × C no se cumple porque A ≠ B.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. n(A × B) = n(A) × n(B) = 2 × 2 = 4, por lo que la primera proposición es verdadera.\n2. A × B ≠ B × A porque (1, 2) está en A × B pero no en B × A; tener igual cardinal no basta para ser iguales (falsa).\n3. Como C = ∅, todo producto cartesiano con factor vacío es vacío (verdadera).\n4. Tanto A × C como B × C son ∅, y ∅ ⊆ ∅ siempre se cumple (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dados los conjuntos A = {1, 2} y B = {3, 4, 5}, la cardinalidad de A × B es ___1___ porque se multiplican ___2___ y 3. Si además se agrega un conjunto vacío C = ∅, entonces n(A × C) pasa a ser ___3___.",
+      "opts": [
+        [
+          "6",
+          "3",
+          "2"
+        ],
+        [
+          "6",
+          "2",
+          "0"
+        ],
+        [
+          "5",
+          "2",
+          "0"
+        ],
+        [
+          "6",
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "3",
+          "0"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. n(A) = 2 y n(B) = 3, por lo que n(A × B) = 2 × 3 = 6.\n2. El primer factor que se multiplica es n(A) = 2.\n3. Como C es el conjunto vacío, A × C = ∅ y su cardinalidad es 0."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación con conjuntos (A = {1, 2}, B = {2, 3}, C = {4}) con el cardinal o conjunto resultante correspondiente:",
+      "columnaA": [
+        "1. (A ∩ B) × C",
+        "2. (A − B) × C",
+        "3. A × ∅"
+      ],
+      "columnaB": [
+        "a) ∅",
+        "b) {(2, 4)}",
+        "c) {(1, 4)}"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por distributividad, (A ∩ B) × C = {2} × {4} = {(2, 4)}, que corresponde a b).\n2. Por distributividad, (A − B) × C = {1} × {4} = {(1, 4)}, que corresponde a c).\n3. Todo producto con el conjunto vacío resulta vacío, por lo que A × ∅ = ∅, que corresponde a a). La combinación correcta es 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de doble entrada se representa (A ∪ B) × C. Si A = {1, 2}, B = {2, 3, 4} y C = {5, 6}, la cantidad de casillas con pares ordenados que tiene la tabla es",
+      "opts": [
+        "6",
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se halla la unión A ∪ B = {1, 2, 3, 4}, que tiene 4 elementos.\n2. Por distributividad y cardinalidad: n((A ∪ B) × C) = n(A ∪ B) × n(C).\n3. Sustituyendo: 4 × 2 = 8 pares ordenados.\n4. En la tabla de doble entrada, cada cruce representa un par ordenado, por lo que hay 8 casillas."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una tienda combina camisas del conjunto A = {roja, azul, blanca} con pantalones del conjunto B = {negro, gris} formando pares (camisa, pantalón). Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Si se elige primero pantalón y luego camisa se obtiene el mismo producto cartesiano A × B.",
+          "correct": false
+        },
+        {
+          "texto": "El total de combinaciones posibles es 6, obtenido de n(A) × n(B).",
+          "correct": true
+        },
+        {
+          "texto": "En un diagrama sagital salen 2 flechas desde cada camisa hacia los pantalones.",
+          "correct": true
+        },
+        {
+          "texto": "La selección {(roja, negro), (azul, gris)} forma una relación binaria de A × B.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al invertir el orden se obtiene B × A, distinto de A × B porque el producto cartesiano no es conmutativo (falsa).\n2. n(A) = 3 y n(B) = 2, luego n(A × B) = 3 × 2 = 6 (verdadera).\n3. Como B tiene 2 elementos, de cada elemento de partida salen 2 flechas (verdadera).\n4. Todo subconjunto de A × B es una relación binaria (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para que el par (a − 2, 5) coincida con (5, b) y además sea igual al invertirse, debe cumplirse que a = ___1___ y b = ___2___. Si luego se forma el cuadrado cartesiano de {a, b}, su cardinalidad es ___3___.",
+      "opts": [
+        [
+          "7",
+          "5",
+          "4"
+        ],
+        [
+          "3",
+          "5",
+          "1"
+        ],
+        [
+          "5",
+          "5",
+          "4"
+        ],
+        [
+          "7",
+          "5",
+          "1"
+        ],
+        [
+          "7",
+          "7",
+          "1"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por igualdad de pares ordenados: a − 2 = 5 da a = 7, y b = 5.\n2. Al invertir (5, b) se obtiene (b, 5); para que coincidan debe cumplirse b = 5.\n3. El conjunto {a, b} = {7, 5} tiene 2 elementos, por lo que su cuadrado cartesiano tiene cardinalidad 2 × 2 = 4."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un diseñador organiza combinaciones de menús usando productos cartesianos. Relacione cada situación con la representación más adecuada:",
+      "columnaA": [
+        "1. Mostrar todas las combinaciones de 2 entradas y 2 fondos en filas y columnas",
+        "2. Ubicar los valores continuos de dos intervalos reales de tiempo y temperatura",
+        "3. Trazar conexiones dirigidas desde el conjunto de partida hacia el de llegada"
+      ],
+      "columnaB": [
+        "a) Plano cartesiano con superficie rectangular",
+        "b) Diagrama sagital con flechas",
+        "c) Tabla de doble entrada"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. Cruzar filas y columnas corresponde a la tabla de doble entrada (c).\n2. Dos intervalos reales en el plano forman una superficie rectangular limitada (a).\n3. Las conexiones con flechas de partida hacia llegada corresponden al diagrama sagital (b). Respuesta: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un centro de estudios tiene el conjunto A = {1, 2, 3} de talleres, B = {2, 3, 4} de horarios y C = {m, n} de turnos. Evalúe los enunciados:\nI. El conjunto (A ∩ B) × C contiene 4 pares ordenados.\nII. El conjunto (A − B) × C contiene 2 pares ordenados.\nIII. El producto (A × C) ∪ (B × C) contiene 8 pares ordenados.\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. A ∩ B = {2, 3} (2 elementos) y n(C) = 2, entonces n((A ∩ B) × C) = 2 × 2 = 4 (I es verdadero).\n2. A − B = {1} (1 elemento) y n(C) = 2, entonces n((A − B) × C) = 1 × 2 = 2 (II es verdadero).\n3. Por distributividad, (A × C) ∪ (B × C) = (A ∪ B) × C. Como A ∪ B = {1, 2, 3, 4} (4 elementos), n = 4 × 2 = 8 (III es verdadero).\nPor tanto, I, II y III son correctos."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una base de datos, los códigos de acceso se forman como pares (usuario, clave) del producto U × K, con U = {Ana, Luis} y K = {10, 20, 30}. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Existen 6 códigos posibles en total.",
+          "correct": true
+        },
+        {
+          "texto": "Si se añade una clave más a K, el total de códigos aumenta en 2.",
+          "correct": true
+        },
+        {
+          "texto": "Intercambiar el orden de U y K produce el mismo conjunto de códigos.",
+          "correct": false
+        },
+        {
+          "texto": "El subconjunto de códigos donde la clave es 20 es una relación binaria.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. n(U × K) = 2 × 3 = 6 códigos (verdadera).\n2. Al pasar K de 3 a 4 elementos, el nuevo total es 2 × 4 = 8, que aumenta en 2 (verdadera).\n3. K × U invierte las componentes (clave, usuario), por lo que no es igual a U × K (falsa).\n4. Todo subconjunto de U × K constituye una relación binaria (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si A = {1, 2}, B = {2, 3} y C = {3, 4}, la diferencia simétrica B △ C es ___1___. Por distributividad, el producto A × (B △ C) equivale a ___2___ y tiene exactamente ___3___ pares ordenados.",
+      "opts": [
+        [
+          "{2, 4}",
+          "(A × B) △ (A × C)",
+          "4"
+        ],
+        [
+          "{3}",
+          "(A × B) ∩ (A × C)",
+          "2"
+        ],
+        [
+          "{2, 4}",
+          "(A × B) ∪ (A × C)",
+          "4"
+        ],
+        [
+          "{2, 3, 4}",
+          "(A × B) △ (A × C)",
+          "6"
+        ],
+        [
+          "{2, 4}",
+          "(A × B) △ (A × C)",
+          "2"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. B △ C reúne los elementos exclusivos de B o C: {2, 4}.\n2. La distributividad respecto a la diferencia simétrica indica A × (B △ C) = (A × B) △ (A × C).\n3. Por cardinalidad: n(A) × n(B △ C) = 2 × 2 = 4 pares ordenados."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Analice las siguientes propiedades algebraicas y de inclusión para conjuntos no vacíos A, B, C y D, y relacione cada expresión con su conclusión válida:",
+      "columnaA": [
+        "1. A × B = B × A",
+        "2. A × B ⊆ C × D",
+        "3. (A ∩ B) × (C ∩ D)"
+      ],
+      "columnaB": [
+        "a) Implica A ⊆ C y B ⊆ D",
+        "b) Equivale a (A × C) ∩ (B × D)",
+        "c) Exige que A = B"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Como A y B son no vacíos, la única forma de que A × B = B × A es que A = B (c).\n2. Como A y B son no vacíos, se cumple el recíproco de la isotonía: A ⊆ C y B ⊆ D (a).\n3. Por distributividad sobre dos intersecciones simultáneas, equivale a (A × C) ∩ (B × D) (b). Respuesta: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se cumple que A = {1, 2, 3, 4}, B = {3, 4, 5}, C = {2, 5} y D = {5, 6}. Aplicando distributividad de dos intersecciones simultáneas y luego cardinalidad del producto con E = {a, b, c}, el número de elementos de [(A × C) ∩ (B × D)] × E es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "9"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por distributividad sobre dos intersecciones simultáneas: (A × C) ∩ (B × D) = (A ∩ B) × (C ∩ D).\n2. Calculando las intersecciones: A ∩ B = {3, 4} (2 elementos) y C ∩ D = {5} (1 elemento).\n3. Su producto tiene 2 × 1 = 2 pares: {(3, 5), (4, 5)}.\n4. Al multiplicar este conjunto de 2 elementos por E (3 elementos), se obtienen 2 × 3 = 6 elementos (pares anidados)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante afirma haber verificado las siguientes relaciones con A = {1}, B = {2}, C = {1, 2} y D = ∅. Evalúe sus afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "Por isotonía, A × B está incluido en C × C.",
+          "correct": true
+        },
+        {
+          "texto": "La inclusión D × B ⊆ A × A permite deducir que B ⊆ A.",
+          "correct": false
+        },
+        {
+          "texto": "Se cumple (A × B) × D = A × (B × D).",
+          "correct": true
+        },
+        {
+          "texto": "El cuadrado cartesiano C² tiene 4 pares ordenados.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como A ⊆ C y B ⊆ C, por isotonía A × B ⊆ C × C (verdadera).\n2. D es vacío, así que D × B = ∅ siempre está incluido en A × A aunque B = {2} no esté en A = {1} (falsa).\n3. La asociatividad solo se cumple como excepción cuando algún factor es vacío; aquí D = ∅ (verdadera).\n4. n(C²) = n(C) × n(C) = 2 × 2 = 4 (verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean A = {x, y}, B = {y, z} y C = {1, 2}. Un alumno calcula (A − B) × C y (B − A) × C. Evalúe los enunciados:\nI. Ambos productos tienen 2 pares ordenados cada uno.\nII. La unión [(A − B) × C] ∪ [(B − A) × C] coincide con (A △ B) × C.\nIII. La intersección de ambos productos contiene al par (y, 1).\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. A − B = {x} y B − A = {z}, cada uno con 1 elemento. Multiplicados por C (2 elementos) dan 1 × 2 = 2 pares cada uno (I es verdadero).\n2. Por distributividad de la unión, [(A − B) × C] ∪ [(B − A) × C] = [(A − B) ∪ (B − A)] × C = (A △ B) × C (II es verdadero).\n3. Ninguno de los dos productos contiene a y en la primera componente, pues y pertenece a ambos A y B (III es falso).\nPor tanto, I y II son correctos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Considere conjuntos A, B, C no vacíos y una condición especial. Relacione cada inferencia con el principio que la justifica o invalida:",
+      "columnaA": [
+        "1. Si A × B ⊆ C × C, se deduce A ⊆ C y B ⊆ C",
+        "2. Si (A × B) × C = A × (B × C), alguno es vacío",
+        "3. Si n(A) = 1 y B es infinito, A × B es infinito"
+      ],
+      "columnaB": [
+        "a) Excepción de no asociatividad",
+        "b) Regla del producto infinito",
+        "c) Recíproco de la isotonía con factores no vacíos"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. El recíproco de la isotonía exige que A y B sean no vacíos para concluir inclusión en cada factor (c).\n2. El producto cartesiano no es asociativo salvo cuando algún factor es el conjunto vacío (a).\n3. Basta un factor infinito acompañado de factores no vacíos para que el producto sea infinito (b). Respuesta: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba se igualan los pares (a + b, 12) y (7, a × b), donde a y b son enteros positivos con a > b. Si A = {1, ..., a}, B = {1, ..., b} y C = {0, 1}, entonces el cardinal de (A − B) × C es",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por igualdad de pares ordenados: a + b = 7 y a × b = 12.\n2. Los enteros positivos con a > b que cumplen ambas condiciones son a = 4 y b = 3 (4 + 3 = 7 y 4 × 3 = 12).\n3. Luego A = {1, 2, 3, 4} y B = {1, 2, 3}, de modo que A − B = {4} tiene 1 elemento.\n4. Como C = {0, 1} tiene 2 elementos, por cardinalidad n((A − B) × C) = 1 × 2 = 2."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si A × B = B × A y se sabe que A tiene 3 elementos, entonces B debe ser ___1___ o bien el conjunto ___2___. Si además se descarta que B sea vacío, el cardinal del producto A × B es ___3___.",
+      "opts": [
+        [
+          "distinto de A",
+          "vacío",
+          "9"
+        ],
+        [
+          "igual a A",
+          "infinito",
+          "6"
+        ],
+        [
+          "igual a A",
+          "vacío",
+          "6"
+        ],
+        [
+          "igual a A",
+          "unitario",
+          "9"
+        ],
+        [
+          "igual a A",
+          "vacío",
+          "9"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. A × B = B × A solo ocurre si A = B o si alguno es vacío.\n2. Como A tiene 3 elementos (no es vacío), el segundo caso límite es que B sea vacío.\n3. Descartado que B sea vacío, necesariamente B = A con 3 elementos, por lo que n(A × B) = 3 × 3 = 9."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con A = {1, 2, 3}, B = {3, 4, 5}, C = {2, 3, 4} y D = {x, y}, evalúe los siguientes enunciados:\nI. (A ∩ B) × D tiene 2 pares ordenados.\nII. [(A ∪ C) − B] × D tiene 6 pares ordenados.\nIII. A × D y B × D tienen exactamente 2 pares en común.\nIV. El cuadrado cartesiano C² tiene 9 pares ordenados.\nCuáles enunciados son correctos.",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "I, II y IV",
+        "I, III y IV",
+        "II, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. A ∩ B = {3} (1 elemento) y n(D) = 2, entonces n((A ∩ B) × D) = 1 × 2 = 2 (I es verdadero).\n2. A ∪ C = {1, 2, 3, 4}, luego (A ∪ C) − B = {1, 2} (2 elementos) y 2 × 2 = 4 pares, no 6 (II es falso).\n3. Por distributividad, (A × D) ∩ (B × D) = (A ∩ B) × D = {(3, x), (3, y)}, exactamente 2 pares (III es verdadero).\n4. n(C²) = n(C) × n(C) = 3 × 3 = 9 pares ordenados (IV es verdadero).\nPor tanto, I, III y IV son correctos."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan dos conjuntos finitos A y B junto con su representación en el plano cartesiano y su relación con un tercer conjunto C = {1, 2}. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Si se reemplazan A y B por intervalos reales, la gráfica pasa de puntos aislados a una región rectangular.",
+          "correct": true
+        },
+        {
+          "texto": "Si (A × B) × C tiene 12 elementos y n(A) = 2, entonces n(B) debe ser 4.",
+          "correct": false
+        },
+        {
+          "texto": "Si A ⊆ C y B ⊆ C, entonces todo punto de A × B pertenece al cuadrado cartesiano C².",
+          "correct": true
+        },
+        {
+          "texto": "Si n(A) = n(B) = 0, entonces A × B = B × A y su cardinal es 0.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Dos intervalos reales en el plano cartesiano forman una superficie rectangular limitada (verdadera).\n2. n((A × B) × C) = n(A) × n(B) × n(C) = 2 × n(B) × 2 = 4 × n(B) = 12, luego n(B) = 3, no 4 (falsa).\n3. Por isotonía, A ⊆ C y B ⊆ C implican A × B ⊆ C × C = C² (verdadera).\n4. Si ambos son vacíos, ambos productos resultan vacíos, coinciden y tienen cardinal 0 (verdadera)."
+    }
+  ]
+}

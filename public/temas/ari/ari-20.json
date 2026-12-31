@@ -1,0 +1,1025 @@
+{
+  "curso": "Aritmética",
+  "tema": "Representación de un número decimal en otra base",
+  "glosario": {
+    "número aval": "Número escrito en un sistema de base diferente.",
+    "base": "Entero positivo mayor que uno que agrupa unidades.",
+    "cifra": "Dígito no negativo menor que la base utilizada.",
+    "divisiones sucesivas": "División repetida de cocientes entre la nueva base.",
+    "multiplicaciones sucesivas": "Multiplicación repetida de partes fraccionarias por la base.",
+    "descomposición polinómica": "Suma de cifras multiplicadas por potencias de base.",
+    "fracción generatriz": "Fracción exacta que origina un número decimal dado.",
+    "fracción irreductible": "Fracción simplificada sin factores comunes entre sus términos.",
+    "aval exacto": "Aval con cantidad finita de cifras fraccionarias.",
+    "aval periódico puro": "Aval con periodo repetido desde la coma.",
+    "aval periódico mixto": "Aval con cifras fijas antes del periodo repetido.",
+    "ceros internos": "Ceros ubicados entre cifras que conservan posiciones vacías."
+  },
+  "theory": [
+    {
+      "titulo": "Número aval",
+      "puntos": [
+        {
+          "texto": "Todo número escrito en otra base se llama «número aval».",
+          "explicacion": "Esta denominación distingue a las representaciones posicionales fuera del sistema decimal, donde las cifras siguen reglas equivalentes de posición y valor."
+        },
+        {
+          "texto": "La «base n» es un entero positivo mayor que uno.",
+          "explicacion": "Se exige este valor mínimo porque una base igual a uno o menor no permite formar agrupaciones posicionales válidas para representar cantidades."
+        },
+        {
+          "texto": "Toda «cifra» es no negativa y menor que la base.",
+          "explicacion": "Esta condición asegura que cada posición conserve un único símbolo válido antes de formar una unidad del orden inmediato superior."
+        },
+        {
+          "texto": "Las bases mayores que diez usan letras desde la A.",
+          "explicacion": "Las letras sustituyen a los valores numéricos desde diez en adelante para mantener una sola cifra en cada posición del numeral."
+        },
+        {
+          "texto": "El «cambio de base» conserva siempre la misma cantidad.",
+          "explicacion": "Aunque cambien los símbolos visibles y la longitud del numeral, la cantidad representada permanece intacta porque solo varía la forma de agruparla."
+        }
+      ]
+    },
+    {
+      "titulo": "Conversión parte entera",
+      "puntos": [
+        {
+          "texto": "La parte entera se convierte mediante «divisiones sucesivas» entre n.",
+          "explicacion": "Al cambiar de base un número con coma, este método transforma únicamente la porción izquierda antes de tratar la parte fraccionaria."
+        },
+        {
+          "texto": "Las divisiones sucesivas se aplican solo a la parte entera.",
+          "explicacion": "Se separan ambas partes porque los enteros y las fracciones representan potencias con signos opuestos y requieren operaciones inversas."
+        },
+        {
+          "texto": "Cada residuo revela una potencia creciente de la base n.",
+          "explicacion": "Cada división agrupa unidades en paquetes de tamaño n, de modo que lo sobrante queda fijado como cifra de esa posición."
+        },
+        {
+          "texto": "El proceso termina cuando el cociente es menor que n.",
+          "explicacion": "Un cociente menor que la base ya no puede formar otro grupo completo, por lo que se convierte en la cifra de mayor orden."
+        },
+        {
+          "texto": "El numeral se lee desde el último cociente en reversa.",
+          "explicacion": "El primer residuo pertenece a las unidades y los siguientes corresponden a potencias mayores, por eso deben ordenarse hacia atrás."
+        }
+      ]
+    },
+    {
+      "titulo": "Conversión parte fraccionaria",
+      "puntos": [
+        {
+          "texto": "La parte fraccionaria se convierte mediante «multiplicaciones sucesivas» por n.",
+          "explicacion": "Este método permite hallar una por una las cifras situadas después de la coma en la nueva base de destino."
+        },
+        {
+          "texto": "Las multiplicaciones sucesivas se aplican tras separar la parte entera.",
+          "explicacion": "Trabajar solo con la porción menor que la unidad evita mezclar las cifras enteras con las que irán después de la coma."
+        },
+        {
+          "texto": "Cada parte entera extraída corresponde a una potencia negativa de n.",
+          "explicacion": "Multiplicar por n desplaza una posición hacia la izquierda la cifra que ocupaba la siguiente potencia negativa dentro del número."
+        },
+        {
+          "texto": "En cada repetición se multiplica solo la nueva parte fraccionaria.",
+          "explicacion": "La parte entera ya se extrajo como cifra definitiva del resultado, por lo que conservarla alteraría los productos siguientes."
+        },
+        {
+          "texto": "Las partes enteras obtenidas se escriben de izquierda a derecha.",
+          "explicacion": "La primera multiplicación entrega la cifra más cercana a la coma y las posteriores avanzan hacia potencias negativas cada vez menores."
+        },
+        {
+          "texto": "El proceso termina cuando la fracción es cero o se repite.",
+          "explicacion": "Llegar a cero indica que la representación es exacta, mientras que repetir una parte fraccionaria ya obtenida revela un ciclo periódico."
+        }
+      ]
+    },
+    {
+      "titulo": "Conversión a base diez",
+      "puntos": [
+        {
+          "texto": "De base n a diez se aplica la «descomposición polinómica».",
+          "explicacion": "Este procedimiento traduce cualquier número aval al sistema decimal sumando el valor real que aporta cada cifra según su lugar."
+        },
+        {
+          "texto": "Cada cifra multiplica una potencia entera de su base n.",
+          "explicacion": "El valor total resulta de combinar la forma de cada cifra con el peso posicional que le asigna la potencia correspondiente."
+        },
+        {
+          "texto": "La primera cifra entera multiplica n⁰, que siempre vale uno.",
+          "explicacion": "Esta posición representa las unidades simples en cualquier sistema de numeración y sirve como punto de referencia para los demás exponentes."
+        },
+        {
+          "texto": "Hacia la izquierda los exponentes crecen: n¹, n², n³.",
+          "explicacion": "Cada paso a la izquierda agrupa n unidades del orden anterior, lo que incrementa en uno el exponente de la base."
+        },
+        {
+          "texto": "Tras la coma los exponentes son negativos: n⁻¹, n⁻², n⁻³.",
+          "explicacion": "Cada paso a la derecha divide la unidad entre potencias crecientes de n, reflejando fracciones cada vez más pequeñas."
+        }
+      ]
+    },
+    {
+      "titulo": "Conversión con fracción generatriz",
+      "puntos": [
+        {
+          "texto": "Un decimal periódico primero se pasa a su «fracción generatriz».",
+          "explicacion": "Se usa este paso previo porque no es posible multiplicar directamente una cantidad infinita de cifras periódicas sin perder exactitud."
+        },
+        {
+          "texto": "También se usa la fracción generatriz entre bases distintas de diez.",
+          "explicacion": "Pasar por la fracción sirve como puente exacto cuando ni la base inicial ni la base de destino son el sistema decimal."
+        },
+        {
+          "texto": "La fracción generatriz conserva el valor exacto sin truncarlo.",
+          "explicacion": "Evitar el redondeo impide que se acumulen diferencias en las cifras obtenidas al transformar el número a la otra base."
+        },
+        {
+          "texto": "Luego esa fracción se expresa en la nueva base destino.",
+          "explicacion": "Una vez obtenida la fracción exacta, el problema se reduce a representar su cociente dentro del sistema de numeración buscado."
+        }
+      ]
+    },
+    {
+      "titulo": "Clasificación del aval",
+      "puntos": [
+        {
+          "texto": "Antes de clasificar, la fracción debe simplificarse hasta ser «irreductible».",
+          "explicacion": "Si quedan factores comunes entre numerador y denominador, podrían aparecer divisores aparentes que engañen sobre el tipo real de aval."
+        },
+        {
+          "texto": "El denominador del «aval exacto» solo tiene divisores primos de n.",
+          "explicacion": "Solo cuando los factores primos del denominador ya pertenecen a la base es posible obtener una cantidad finita de cifras tras la coma."
+        },
+        {
+          "texto": "El denominador del «aval periódico puro» es primo entre sí con n.",
+          "explicacion": "Al no compartir ningún factor primo con la base, la repetición periódica comienza inmediatamente después de la coma sin anteperiodo."
+        },
+        {
+          "texto": "El «aval periódico mixto» combina divisores primos de n y otros.",
+          "explicacion": "Los factores primos comunes con n generan cifras fijas iniciales, mientras que los demás provocan un periodo que se repite después."
+        }
+      ]
+    },
+    {
+      "titulo": "Casos límite",
+      "puntos": [
+        {
+          "texto": "Un decimal exacto puede volverse periódico en otra base.",
+          "explicacion": "Ser exacto depende de los factores primos de la base elegida, por lo que una misma fracción cambia de comportamiento al variar n."
+        },
+        {
+          "texto": "Los «ceros internos» guardan posiciones vacías y nunca se omiten.",
+          "explicacion": "Eliminar un cero intermedio desplaza el lugar de las demás cifras y altera las potencias de la base que multiplican."
+        },
+        {
+          "texto": "La primera cifra entera no es cero cuando tiene varias.",
+          "explicacion": "En un numeral de varias cifras enteras, un cero inicial no aporta valor y modifica la cantidad real de posiciones contadas."
+        },
+        {
+          "texto": "Los enteros y las fracciones usan procesos inversos al convertir.",
+          "explicacion": "Mientras la parte entera requiere divisiones sucesivas leídas en reversa, la fraccionaria requiere multiplicaciones sucesivas leídas de izquierda a derecha."
+        },
+        {
+          "texto": "En base diez, un periodo de solo nueve suma uno.",
+          "explicacion": "Un decimal periódico puro formado únicamente por la cifra máxima equivale exactamente al entero inmediato siguiente."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico registra una medición como 12,3 en base 5 para diferenciarla del sistema decimal usual; considerando esta representación, el nombre correcto que recibe este número es",
+      "opts": [
+        "número aval escrito en base cinco",
+        "fracción impropia en sistema binario",
+        "número entero mayor que diez",
+        "cociente periódico de base diez",
+        "numeral romano con coma decimal"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: 12,3 está escrito en base 5 (diferente de diez). 2. Relación: todo número expresado en otra base recibe el nombre de «número aval». 3. Operación: no se requiere cálculo, solo identificar la denominación del numeral. 4. Validez: al tener base 5, es un número aval. 5. Distractores: confunden la representación con fracciones, enteros, cocientes en base diez o numerales romanos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta construir sistemas posicionales con las bases indicadas en los siguientes enunciados:\nI. Base 1\nII. Base 2\nIII. Base 0\nIV. Base 6\nSeñala cuáles corresponden a bases válidas según la teoría.",
+      "opts": [
+        "Solo II",
+        "I y II",
+        "II y IV",
+        "III y IV",
+        "I, II y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: bases propuestas 1, 2, 0 y 6. 2. Condición: la base n debe ser un entero positivo mayor que uno. 3. Verificación: 1 y 0 no cumplen (no son mayores que uno); 2 y 6 sí cumplen. 4. Validez: solo II y IV son bases válidas. 5. Distractores: incluyen erróneamente la base 1 o el 0, o descartan una base válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para registrar una lectura en base 4, un operario anota un numeral cuya parte fraccionaria es 0,2a en base 4; considerando las restricciones de escritura, el mayor valor entero que puede tomar la cifra a es",
+      "opts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: la base es n = 4. 2. Condición: toda cifra debe ser no negativa y menor que la base (0 ≤ a < 4). 3. Cálculo: el mayor entero menor que 4 es 3. 4. Validez: con a = 3 se cumple 3 < 4. 5. Distractores: 4 iguala la base (inválido); 0, 1 y 2 son válidos pero no son el mayor valor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al expresar el valor entero 27 en base 16 se obtiene un cociente 1 y un residuo 11; según la convención para bases mayores que diez, el símbolo que ocupa el lugar de las unidades es",
+      "opts": [
+        "la letra A",
+        "la letra B",
+        "la letra C",
+        "el número 11",
+        "la letra D"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: base 16 (mayor que diez) y residuo 11. 2. Regla: las bases mayores que diez usan letras desde la A para representar 10 en adelante (A = 10, B = 11, C = 12, D = 13). 3. Resultado: 11 corresponde a B. 4. Validez: se mantiene una sola cifra por posición. 5. Distractores: A es 10, C es 12, D es 13 y escribir 11 junta dos dígitos en una posición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una balanza digital muestra 13 unidades en base 10 y su pantalla auxiliar muestra 1101 en base 2 para el mismo objeto; a partir de esto, se concluye que al cambiar de base",
+      "opts": [
+        "aumenta siempre la masa registrada",
+        "disminuye el valor por tener ceros",
+        "cambian tanto cantidad como las cifras",
+        "desaparece la parte de las unidades",
+        "se conserva exactamente la misma cantidad"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: 13 en base 10 y 1101 en base 2 representan el mismo objeto. 2. Propiedad: el cambio de base conserva siempre la misma cantidad; solo varía la forma de agruparla. 3. Verificación: la apariencia del numeral cambia de dos cifras a cuatro, pero no su valor. 4. Validez: coincide con la conservación de cantidad. 5. Distractores: suponen erróneamente que el tamaño o los ceros alteran el valor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para mostrar el valor entero de 19,25 soles en un tablero que opera en base 5, el procedimiento que permite transformar únicamente la parte entera 19 hacia esa nueva base es",
+      "opts": [
+        "dividir 19 sucesivamente entre cinco",
+        "multiplicar 19 sucesivamente por cinco",
+        "sumar las cifras de 19 al cuadrado",
+        "dividir 0,25 sucesivamente entre cinco",
+        "restar cinco hasta llegar a cero"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: parte entera igual a 19 y base destino 5. 2. Regla: la parte entera se convierte mediante divisiones sucesivas entre n. 3. Operación: 19 entre 5 da cociente 3 y residuo 4, resultando 34 en base 5. 4. Validez: solo las divisiones sucesivas transforman la parte entera. 5. Distractores: multiplicar por 5 se usa en la parte fraccionaria; restar o sumar potencias no sigue la regla."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno desea convertir 13,5 de base 10 a base 2 y evalúa dividir también el 0,5 entre 2 en el mismo proceso; la decisión correcta frente a ese planteamiento es",
+      "opts": [
+        "dividir todo el número sin separarlo",
+        "dividir primero 0,5 y luego el 13",
+        "omitir la parte entera del resultado",
+        "multiplicar 13 por dos desde inicio",
+        "separar 13 y dividir solo el entero"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: número 13,5 con parte entera 13 y fraccionaria 0,5. 2. Condición: las divisiones sucesivas se aplican únicamente a la parte entera. 3. Justificación: enteros y fracciones corresponden a potencias de signos opuestos. 4. Validez: se separa 13 para dividirlo sucesivamente entre 2. 5. Distractores: mezclan ambas partes o intercambian el método de cada una."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir 19 sucesivamente entre 5 se obtiene primero residuo 4 y cociente 3; dentro de la representación en base 5, el residuo 4 revela directamente",
+      "opts": [
+        "valor de la parte fraccionaria",
+        "cociente final del sistema decimal",
+        "cantidad sobrante de las unidades",
+        "exponente negativo de la base",
+        "cifra mayor del orden superior"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: 19 = 3 × 5 + 4. 2. Relación: cada residuo revela una potencia creciente de la base n; el primer residuo corresponde a las unidades (5⁰). 3. Verificación: 4 son las unidades que no completan un grupo de 5. 4. Validez: es la cifra de unidades en base 5. 5. Distractores: confunden el residuo con parte fraccionaria, cociente final o exponente negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante la conversión del entero 25 a base 4, un estudiante divide 25 entre 4 (cociente 6, residuo 1) y luego 6 entre 4 (cociente 1, residuo 2); el proceso se detiene allí porque",
+      "opts": [
+        "el residuo final resulta menor que cuatro",
+        "el cociente obtenido resulta menor que cuatro",
+        "la suma de residuos iguala a cuatro",
+        "se completaron exactamente dos divisiones seguidas",
+        "el dividendo inicial ya era impar"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: base 4, último cociente 1 y residuo 2. 2. Condición: las divisiones sucesivas terminan cuando el cociente es menor que la base n. 3. Verificación: 1 < 4, por lo que ya no puede agruparse en paquetes de 4. 4. Validez: la detención depende del cociente, no del residuo. 5. Distractores: fijan la parada en el residuo, el número de pasos o la paridad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al convertir 19 a base 5 se obtuvo primer residuo 4 y último cociente 3; para escribir correctamente el numeral en base 5 se debe leer",
+      "opts": [
+        "primer residuo y luego cociente",
+        "los residuos sumados antes del cociente",
+        "solo el cociente sin usar residuos",
+        "último cociente y luego residuos",
+        "el doble del cociente tras residuo"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: último cociente 3, residuo 4, base 5. 2. Regla: se lee desde el último cociente hacia atrás tomando los residuos en reversa. 3. Resultado: 34 en base 5 (3 × 5 + 4 = 19). 4. Validez: el último cociente ocupa la potencia mayor. 5. Distractores: leer al revés daría 43 en base 5 (23), que no equivale a 19."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio quiere expresar la fracción decimal 0,25 en el sistema binario (base 2) para enviarla a un circuito; el método adecuado para obtener las cifras tras la coma es",
+      "opts": [
+        "divisiones sucesivas de 0,25 entre dos",
+        "restas repetidas de dos hasta cero",
+        "descomposición de 25 en base dos",
+        "multiplicaciones sucesivas de dos por diez",
+        "multiplicaciones sucesivas de 0,25 por dos"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: parte fraccionaria 0,25 y base destino n = 2. 2. Regla: la parte fraccionaria se convierte mediante multiplicaciones sucesivas por la base n. 3. Operación: 0,25 × 2 = 0,5 (0) y 0,5 × 2 = 1,0 (1), dando 0,01 en base 2. 4. Validez: solo multiplicar por 2 extrae cifras fraccionarias binarias. 5. Distractores: usan divisiones o bases equivocadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para convertir 5,75 a base 2, antes de iniciar las multiplicaciones sucesivas por 2 conviene trabajar únicamente con",
+      "opts": [
+        "parte fraccionaria igual a 0,75",
+        "todo el número 5,75 completo",
+        "parte entera igual a 5",
+        "producto de 5 por 0,75",
+        "diferencia entre 5 y 0,75"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: número 5,75 = 5 + 0,75. 2. Condición: las multiplicaciones sucesivas se aplican tras separar la parte entera. 3. Justificación: trabajar solo con 0,75 evita mezclar cifras enteras con las que van después de la coma. 4. Validez: corresponde a la porción menor que la unidad. 5. Distractores: multiplicar 5,75 completo o solo 5 distorsiona las cifras fraccionarias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al multiplicar 0,375 por 2 dos veces se obtiene primero 0,750 (parte entera 0) y luego 1,500 (parte entera 1); esa segunda parte entera 1 corresponde en base 2 a",
+      "opts": [
+        "posición de potencia positiva dos",
+        "posición de potencia negativa 2⁻²",
+        "primera cifra de parte entera",
+        "residuo de dividir entre dos",
+        "posición de las unidades simples"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: segunda multiplicación por 2 entrega parte entera 1. 2. Relación: cada parte entera extraída corresponde a una potencia negativa sucesiva de n (2⁻¹ en el primer paso, 2⁻² en el segundo). 3. Verificación: 1 × 2⁻² = 0,25 dentro de 0,375 = 0,25 + 0,125. 4. Validez: ocupa el segundo lugar tras la coma. 5. Distractores: asignan potencias positivas o lugares de la parte entera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al convertir 0,75 a base 2, en el primer paso se calcula 0,75 × 2 = 1,50 y se separa el 1; para continuar correctamente el segundo paso se debe multiplicar por 2 el valor",
+      "opts": [
+        "1,50 completo sin quitar el entero",
+        "1,00 tomado como nuevo entero",
+        "0,75 repetido sin ningún cambio",
+        "0,50 que queda tras la coma",
+        "2,50 sumando una unidad adicional"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: primer producto 1,50 = 1 + 0,50. 2. Condición: en cada repetición se multiplica solo la nueva parte fraccionaria. 3. Operación: 0,50 × 2 = 1,00, dando la segunda cifra 1 y terminando. 4. Validez: conservar el 1 alteraría el producto siguiente. 5. Distractores: multiplicar 1,50 daría 3,00 (cifra 3, inválida en base 2)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al convertir 0,25 a base 2 se obtuvieron en orden las partes enteras 0 y luego 1; para formar el resultado binario correcto, esas cifras se escriben como",
+      "opts": [
+        "0,10 leídas en orden inverso",
+        "10,0 porque son cifras enteras",
+        "0,01 de izquierda a derecha",
+        "0,11 por repetir el último valor",
+        "0,00 porque se descarta el uno"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: primera parte entera 0, segunda parte entera 1. 2. Regla: las partes enteras obtenidas se escriben de izquierda a derecha tras la coma. 3. Verificación: 0 × 2⁻¹ + 1 × 2⁻² = 0,25. 4. Validez: 0,01 en base 2 equivale exactamente a 0,25. 5. Distractores: 0,10 invierte el orden y equivale a 0,5; los demás alteran posición o cifras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al convertir una fracción decimal a base 3 mediante multiplicaciones sucesivas, analiza cuándo se detiene el procedimiento:\nI. Cuando la nueva parte fraccionaria resulta cero.\nII. Cuando aparece una parte fraccionaria ya obtenida antes.\nIII. Cuando el producto alcanza exactamente una cifra entera.\nSon correctos los enunciados",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Condición teórica: el proceso termina cuando la fracción es cero (aval exacto) o se repite (aval periódico). 2. Evaluación: I es verdadero; II es verdadero; III es falso porque obtener una parte entera no finaliza si la fracción restante no es cero ni se repite. 3. Validez: I y II son correctos. 4. Distractores: III es un error común al confundir un paso intermedio con el cierre."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un software recibe el dato 23,1 en base 4 y necesita conocer su equivalente exacto en base 10 para sumarlo a otras cuentas; el procedimiento correcto para lograrlo es",
+      "opts": [
+        "divisiones sucesivas de 23 entre cuatro",
+        "descomposición polinómica con potencias de cuatro",
+        "multiplicaciones sucesivas de 23 por diez",
+        "sustituir cada cifra por la letra A",
+        "leer las cifras de derecha a izquierda"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: número aval 23,1 en base 4. 2. Regla: de base n a base 10 se aplica la descomposición polinómica según la posición de cada cifra. 3. Operación: 2 × 4¹ + 3 × 4⁰ + 1 × 4⁻¹ = 8 + 3 + 0,25 = 11,25. 4. Validez: devuelve el valor decimal exacto. 5. Distractores: divisiones sucesivas van de base 10 a otra base, no al revés."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la expresión 12,3 en base 5 para llevarla a base 10, cada cifra del numeral se combina con su posición mediante",
+      "opts": [
+        "multiplicar por una potencia de cinco",
+        "sumar la cifra con cinco",
+        "la división entre la cifra anterior",
+        "dividir la cifra entre diez",
+        "restar la base en cada lugar"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: cifras 1, 2 y 3 en base 5. 2. Regla: cada cifra multiplica una potencia entera de su base n (en este caso 5¹, 5⁰ y 5⁻¹). 3. Verificación: 1 × 5 + 2 × 1 + 3 × 0,2 = 7,6. 4. Validez: respeta el principio posicional. 5. Distractores: sumar la base o dividir entre 10 no reproduce el valor real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al descomponer polinómicamente 23,1 en base 4 para convertirlo a base 10, el aporte posicional de la cifra 3 que se encuentra justo antes de la coma es",
+      "opts": [
+        "3 multiplicado por cuatro",
+        "3 multiplicado por cero",
+        "3 dividido entre cuatro",
+        "3 multiplicado por uno",
+        "3 multiplicado por dieciséis"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: la cifra 3 es la primera cifra entera en base 4. 2. Regla: la primera cifra entera multiplica n⁰, que siempre vale uno. 3. Operación: 3 × 4⁰ = 3 × 1 = 3. 4. Validez: representa tres unidades simples. 5. Distractores: 3 × 4 corresponde a 4¹; 3 × 0 anula las unidades; 3 ÷ 4 corresponde a 4⁻¹."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el numeral 101,11 en base 2, al avanzar hacia la izquierda desde la coma, los exponentes de la base 2 que acompañan a cada cifra entera son, en orden",
+      "opts": [
+        "dos, uno y cero",
+        "uno, dos y tres",
+        "cero, uno y dos",
+        "cero, menos uno y menos dos",
+        "uno, uno y dos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: tres cifras enteras en base 2 (1, 0 y 1). 2. Regla: la primera cifra entera usa n⁰ y hacia la izquierda los exponentes crecen: n¹, n², n³. 3. Orden desde la coma: 2⁰, 2¹ y 2². 4. Validez: respeta el crecimiento hacia la izquierda. 5. Distractores: dos, uno y cero invierte el sentido pedido; uno, dos y tres omite 2⁰."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se expresa 20,12 en base 3 mediante descomposición polinómica, el valor decimal que aporta la cifra 2 ubicada en el segundo lugar después de la coma es",
+      "opts": [
+        "2 × 3⁻¹ igual a dos tercios",
+        "2 × 3⁻² igual a dos novenos",
+        "2 × 3⁰ igual a dos unidades",
+        "2 × 3⁻³ igual a dos veintisieteavos",
+        "2 × 3² igual a dieciocho unidades"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: cifra 2 en el segundo lugar tras la coma en base 3. 2. Regla: tras la coma los exponentes son negativos: n⁻¹, n⁻², n⁻³. 3. Operación: 2 × 3⁻² = 2/9. 4. Validez: corresponde al segundo lugar decimal. 5. Distractores: 3⁻¹ es el primer lugar; 3⁻³ el tercero; 3⁰ y 3² pertenecen a la parte entera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante quiere expresar un decimal periódico puro de base 10 en base 4; para evitar aproximaciones incorrectas, el primer paso que debe realizar es",
+      "opts": [
+        "truncar el periodo a dos cifras",
+        "multiplicar el periodo por cuatro",
+        "dividir la parte entera entre diez",
+        "redondear hacia el entero más cercano",
+        "obtener primero su fracción generatriz"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: el número inicial es un decimal periódico. 2. Regla: primero se pasa el decimal periódico a su fracción generatriz. 3. Justificación: no es posible multiplicar directamente infinitas cifras periódicas sin perder exactitud. 4. Validez: permite trabajar con un valor exacto. 5. Distractores: truncar o redondear altera el número original."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide convertir un número aval exacto desde base 4 directamente hacia base 8 usando un puente exacto; respecto al uso de la fracción generatriz, evalúa:\nI. Permite pasar de base 4 a base 8 sin pasar por decimales redondeados.\nII. Sirve cuando ni la base inicial ni la de destino son diez.\nIII. Solo funciona si el número es entero.\nSon correctos los enunciados",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: conversión entre bases 4 y 8 (ambas distintas de diez). 2. Teoría: la fracción generatriz sirve como puente exacto entre bases distintas de diez. 3. Verificación: I y II son verdaderos; III es falso porque se aplica precisamente a números avales con parte fraccionaria. 4. Validez: I y II son correctos. 5. Distractores: incluyen III erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un operario trunca 0,333... a 0,33 antes de convertirlo a base 3 y obtiene un resultado inexacto; si en cambio usa la fracción generatriz, la ventaja directa es que",
+      "opts": [
+        "conserva el valor exacto sin truncarlo",
+        "elimina la necesidad de usar base tres",
+        "convierte todo periodo en un entero",
+        "reduce siempre la cantidad de cifras",
+        "evita simplificar cualquier tipo de fracción"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: 0,333... truncado a 0,33 frente a su fracción generatriz. 2. Propiedad: la fracción generatriz conserva el valor exacto sin truncarlo ni redondearlo. 3. Consecuencia: impide que se acumulen errores al pasar a otra base. 4. Validez: mantiene la igualdad exacta. 5. Distractores: atribuyen efectos falsos como volver enteros los periodos o eliminar la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras transformar un decimal periódico a su fracción generatriz exacta, el paso siguiente para completar su representación en una nueva base destino n consiste en",
+      "opts": [
+        "sumar numerador y denominador en diez",
+        "regresar al decimal periódico redondeado",
+        "descartar el denominador por ser mayor",
+        "expresar esa fracción en la base n",
+        "multiplicar solo el numerador por diez"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: se dispone ya de la fracción generatriz exacta. 2. Regla: luego esa fracción se expresa en la nueva base destino. 3. Procedimiento: el cociente exacto de la fracción se representa en el sistema de base n. 4. Validez: completa el puente entre ambas representaciones. 5. Distractores: regresan al redondeo o alteran arbitrariamente la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza la fracción 6/12 para saber qué tipo de aval genera en base 3 y observa el factor primo 3 en el denominador 12; antes de clasificarla debe",
+      "opts": [
+        "multiplicar numerador y denominador por tres",
+        "sumar ambos términos en base tres",
+        "simplificarla hasta que resulte irreductible",
+        "convertir el numerador en número primo",
+        "ignorar los factores primos del denominador"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato: la fracción 6/12 no es irreductible porque comparte el factor 6. 2. Condición: antes de clasificar, toda fracción debe simplificarse hasta ser irreductible. 3. Verificación: al simplificar resulta 1/2, cuyo denominador ya no contiene el factor 3. 4. Validez: evita divisores aparentes engañosos. 5. Distractores: omitir la simplificación lleva a una clasificación errónea."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considera las siguientes fracciones irreductibles analizadas para representarse en base 6:\nI. 1/2\nII. 1/9\nIII. 1/5\nSegún la regla de divisores primos, generan un aval exacto en base 6",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: base 6 = 2 × 3 (sus divisores primos son 2 y 3). 2. Condición: un aval exacto exige que el denominador irreductible solo tenga divisores primos de n. 3. Evaluación: en 1/2 el denominador tiene solo factor 2 (exacto); en 1/9 tiene solo factor 3 (exacto); en 1/5 tiene factor 5, ajeno a 6 (no exacto). 4. Validez: I y II generan aval exacto. 5. Distractores: incluyen 1/5 o descartan uno de los exactos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fracción irreductible tiene denominador 7 y se desea escribir en base 4; considerando la relación entre 7 y los divisores primos de 4, el aval que origina es",
+      "opts": [
+        "un aval exacto de dos cifras",
+        "un aval periódico mixto",
+        "un número entero sin coma",
+        "un aval periódico puro",
+        "una fracción sin representación aval"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: fracción irreductible con denominador 7 y base n = 4 (único factor primo: 2). 2. Regla: si el denominador es primo entre sí con n, genera un aval periódico puro. 3. Verificación: 7 y 4 no comparten ningún divisor primo. 4. Validez: la repetición inicia inmediatamente tras la coma. 5. Distractores: exacto y mixto requieren que el denominador contenga al menos el factor 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se expresa una fracción irreductible cuyo denominador es 10 en base 4; debido a que 10 = 2 × 5 y la base 4 tiene solo al divisor primo 2, el aval resultante es",
+      "opts": [
+        "un aval periódico mixto",
+        "un aval exacto en base cuatro",
+        "un aval periódico puro",
+        "un entero mayor que cuatro",
+        "un decimal exacto de dos cifras"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: denominador 10 = 2 × 5, base n = 4 (factor primo 2). 2. Regla: si el denominador combina divisores primos de n y otros distintos, genera un aval periódico mixto. 3. Verificación: 2 pertenece a la base y 5 no pertenece. 4. Validez: 2 produce cifras fijas iniciales y 5 produce un periodo posterior. 5. Distractores: omiten la presencia simultánea de ambos tipos de factor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El número decimal exacto 0,2 en base 10 se transforma a base 2; sobre el tipo de representación que adopta en la nueva base se cumple que",
+      "opts": [
+        "permanece exacto en toda base",
+        "puede volverse periódico en otra base",
+        "se vuelve siempre número entero",
+        "pierde la coma al cambiar base",
+        "mantiene una cifra tras la coma"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: 0,2 = 1/5 (exacto en base 10 porque 5 divide a 10). 2. Regla: un decimal exacto puede volverse periódico en otra base porque la exactitud depende de los factores primos de la base elegida. 3. Verificación: en base 2, el denominador 5 es primo entre sí con 2 y produce periodo infinito. 4. Validez: confirma que cambia al variar n. 5. Distractores: suponen erróneamente que la exactitud no depende de la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al convertir 0,25 a base 2 se obtiene 0,01; si un alumno elimina el cero interno y escribe 0,1 por considerarlo innecesario, lo que ocurre con el número es que",
+      "opts": [
+        "conserva el mismo valor de 0,25",
+        "duplica exactamente la base del sistema",
+        "se convierte en un aval periódico mixto",
+        "cambia de posición y altera su valor",
+        "mantiene intacta la potencia de dos"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: 0,01 en base 2 (0 × 2⁻¹ + 1 × 2⁻² = 0,25) frente a 0,1 en base 2 (1 × 2⁻¹ = 0,5). 2. Regla: los ceros internos guardan posiciones vacías y nunca se omiten. 3. Consecuencia: quitar ese cero desplaza el 1 y altera la potencia de la base que multiplica. 4. Validez: altera el valor del número. 5. Distractores: confunden ceros internos con ceros innecesarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúa los siguientes numerales enteros de varias cifras en base 5 respecto a su primera cifra:\nI. 034\nII. 304\nIII. 420\nCumplen la restricción de la primera cifra entera",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: numerales 034, 304 y 420 en base 5. 2. Regla: la primera cifra entera no puede ser cero cuando el numeral tiene varias cifras. 3. Verificación: 034 incumple por empezar en cero; 304 y 420 cumplen porque inician en 3 y 4 respectivamente. 4. Validez: II y III son correctos. 5. Distractores: aceptan 034 o confunden los ceros internos y finales con un cero inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al transformar un número mixto con parte entera y parte fraccionaria de base 10 a base 4, la diferencia operativa correcta entre ambas partes es que",
+      "opts": [
+        "ambas usan divisiones leídas al revés",
+        "ambas multiplican de izquierda a derecha",
+        "entera multiplica y fracción divide",
+        "basta convertir sin separarlas",
+        "usan procesos inversos con lecturas opuestas"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: conversión de parte entera y parte fraccionaria hacia base 4. 2. Regla: los enteros y las fracciones usan procesos inversos al convertir. 3. Detalle: la entera emplea divisiones sucesivas leídas en reversa; la fraccionaria emplea multiplicaciones sucesivas leídas de izquierda a derecha. 4. Validez: describe exactamente la oposición operativa. 5. Distractores: igualan o invierten los procedimientos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una calculadora arroja el número decimal periódico puro 4,999... en base 10 como resultado de una medición; de acuerdo con el caso límite de la cifra máxima, ese valor equivale exactamente a",
+      "opts": [
+        "entero inmediato siguiente igual a 5",
+        "entero inmediato anterior igual a 4",
+        "decimal exacto igual a 4,9",
+        "aval periódico mixto de base 9",
+        "suma de cifras igual a trece"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: 4,999... en base 10 (periodo formado únicamente por la cifra máxima 9). 2. Regla: en base diez, un periodo de solo nueve suma uno a la parte entera. 3. Operación: 4 + 1 = 5. 4. Validez: equivale exactamente al entero inmediato siguiente. 5. Distractores: truncan a 4 o a 4,9, ignorando la equivalencia exacta."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pieza mide 23,1 unidades expresadas en base 4. Al convertir tanto su parte entera como su parte fraccionaria a base 10 mediante descomposición polinómica, la medida decimal exacta es",
+      "opts": [
+        "11,5",
+        "10,25",
+        "11,25",
+        "9,25",
+        "14,25"
+      ],
+      "correct": 2,
+      "explicacion": "1. Separamos la parte entera (23 en base 4) y la parte fraccionaria (0,1 en base 4). 2. Aplicamos potencias positivas y cero a la parte entera: 2 × 4¹ + 3 × 4⁰ = 8 + 3 = 11. 3. Aplicamos potencia negativa a la parte fraccionaria: 1 × 4⁻¹ = 1/4 = 0,25. 4. Sumamos ambas partes: 11 + 0,25 = 11,25. 5. Los distractores provienen de omitir la potencia 4⁰, confundir 4⁻¹ con 0,5 o intercambiar base y cifra."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico compara las escrituras 3A en base 12 y 42 en base 5 antes de realizar un cambio de base.",
+      "proposiciones": [
+        {
+          "texto": "En base 12, la letra A representa exactamente la cantidad 10.",
+          "correct": true
+        },
+        {
+          "texto": "La escritura 3A en base 12 incumple la condición de cifra menor que la base.",
+          "correct": false
+        },
+        {
+          "texto": "Al cambiar cualquiera de los dos números a base 10, su cantidad total cambia.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Evaluamos la primera proposición: en bases mayores que diez, las letras empiezan en A = 10, por lo que es verdadera. 2. Evaluamos la segunda: 3 < 12 y A (10) < 12, así que sí cumple la condición de cifra; la proposición es falsa. 3. Evaluamos la tercera: el cambio de base conserva siempre la misma cantidad, así que es falsa."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para expresar 11,25 en base 2, primero la parte entera 11 se divide sucesivamente entre 2 y se lee ___1___, obteniendo 1011; luego 0,25 se multiplica sucesivamente por 2 y se lee ___2___, obteniendo 01.",
+      "opts": [
+        [
+          "de izquierda a derecha",
+          "en reversa"
+        ],
+        [
+          "en reversa",
+          "en reversa"
+        ],
+        [
+          "de izquierda a derecha",
+          "de izquierda a derecha"
+        ],
+        [
+          "desde el cero",
+          "en reversa"
+        ],
+        [
+          "en reversa",
+          "de izquierda a derecha"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. La parte entera 11 usa divisiones sucesivas entre 2: 11 ÷ 2 = 5 (r = 1), 5 ÷ 2 = 2 (r = 1), 2 ÷ 2 = 1 (r = 0). Se lee desde el último cociente en reversa: 1011. 2. La parte fraccionaria 0,25 usa multiplicaciones sucesivas por 2: 0,25 × 2 = 0,5 (entero 0) y 0,5 × 2 = 1,0 (entero 1). Se lee de izquierda a derecha: 01. 3. El resultado completo es 1011,01 en base 2."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada fracción irreductible expresada en base 6 (con divisores primos 2 y 3) con el tipo de aval que origina.",
+      "columnaA": [
+        "1. 1/4 en base 6",
+        "2. 1/5 en base 6",
+        "3. 1/10 en base 6"
+      ],
+      "columnaB": [
+        "a) Aval periódico puro",
+        "b) Aval periódico mixto",
+        "c) Aval exacto"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. Descomponemos la base: 6 = 2 × 3. 2. En 1/4, el denominador es 4 = 2²; solo tiene divisor primo de 6, así que genera un aval exacto (1c). 3. En 1/5, el denominador 5 es primo entre sí con 6, así que genera un aval periódico puro (2a). 4. En 1/10, el denominador 10 = 2 × 5 combina un divisor primo de 6 y otro ajeno, generando un aval periódico mixto (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante convierte 12,3 en base 5 a base 10 usando descomposición polinómica y además convierte 0,2 en base 4 a base 10. La suma exacta de ambos resultados en base 10 es",
+      "opts": [
+        "7,6",
+        "8,6",
+        "7,8",
+        "8,1",
+        "9,1"
+      ],
+      "correct": 3,
+      "explicacion": "1. Convertimos 12,3 en base 5: 1 × 5¹ + 2 × 5⁰ + 3 × 5⁻¹ = 5 + 2 + 0,6 = 7,6. 2. Convertimos 0,2 en base 4: 2 × 4⁻¹ = 2/4 = 0,5. 3. Sumamos ambos valores en base 10: 7,6 + 0,5 = 8,1. 4. Los distractores omiten el segundo término o confunden la potencia negativa 5⁻¹ o 4⁻¹."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un taller, una varilla mide 101,11 en base 2 (expresada en metros) y se compara con un registro de 5,75 metros en base 10.",
+      "proposiciones": [
+        {
+          "texto": "La parte entera 101 en base 2 equivale exactamente a 5 metros.",
+          "correct": true
+        },
+        {
+          "texto": "La parte fraccionaria 0,11 en base 2 equivale exactamente a 0,50 metros.",
+          "correct": false
+        },
+        {
+          "texto": "Ambas mediciones representan exactamente la misma longitud real.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Parte entera: 1 × 2² + 0 × 2¹ + 1 × 2⁰ = 4 + 0 + 1 = 5 (verdadera). 2. Parte fraccionaria: 1 × 2⁻¹ + 1 × 2⁻² = 0,5 + 0,25 = 0,75, no 0,50 (falsa). 3. Total: 5 + 0,75 = 5,75 metros, por lo que ambas mediciones representan la misma longitud real (verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja contiene 5,75 litros de pintura. Al expresar este volumen en base 2 (donde 5 = 101 y 0,75 = 0,11), el valor numérico obtenido al sumar la cantidad de cifras enteras con el valor decimal de la cifra más cercana a la coma es",
+      "opts": [
+        "3,5",
+        "3,25",
+        "4,5",
+        "2,5",
+        "3,75"
+      ],
+      "correct": 0,
+      "explicacion": "1. Convertimos la parte entera 5 a base 2 mediante divisiones sucesivas: 5 ÷ 2 = 2 (r = 1), 2 ÷ 2 = 1 (r = 0), dando 101 (tiene 3 cifras enteras). 2. Convertimos 0,75 a base 2 mediante multiplicaciones sucesivas: 0,75 × 2 = 1,5 (cifra 1) y 0,5 × 2 = 1,0 (cifra 1), dando 0,11. 3. La cifra más cercana a la coma es 1 en posición 2⁻¹, cuyo valor decimal es 0,5. 4. Sumamos: 3 + 0,5 = 3,5."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para pasar 0,75 de base 10 a base 8 sin errores, se escribe como la fracción irreductible ___1___; como el denominador solo tiene factor primo 2 (divisor de 8), genera un aval ___2___ igual a 0,6.",
+      "opts": [
+        [
+          "3/4",
+          "periódico puro"
+        ],
+        [
+          "75/100",
+          "exacto"
+        ],
+        [
+          "3/4",
+          "exacto"
+        ],
+        [
+          "3/4",
+          "periódico mixto"
+        ],
+        [
+          "1/4",
+          "exacto"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Escribimos 0,75 como fracción: 75/100. 2. Simplificamos hasta hacerla irreductible dividiendo entre 25: resulta 3/4. 3. Como la base 8 = 2³ solo tiene el divisor primo 2, y el denominador 4 = 2² solo contiene ese primo, el aval es exacto. 4. Multiplicamos 0,75 × 8 = 6,0, resultando 0,6 en base 8."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada error cometido al convertir o escribir un número aval con su consecuencia matemática directa.",
+      "columnaA": [
+        "1. Omitir el cero interno en 0,01 de base 2",
+        "2. Leer los residuos de divisiones en orden directo",
+        "3. Truncar un decimal periódico antes de cambiar de base"
+      ],
+      "columnaB": [
+        "a) Invierte los pesos de la parte entera",
+        "b) Acumula error y pierde el valor exacto",
+        "c) Desplaza la cifra y altera su potencia negativa"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Omitir un cero interno desplaza las cifras y altera las potencias negativas de la base (1c). 2. Leer los residuos sin invertirlos intercambia las unidades con las potencias mayores (2a). 3. Truncar un decimal periódico en vez de usar su fracción generatriz pierde el valor exacto y acumula error (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un marcador muestra el número 1B en base 16 para contar unidades de un inventario. Al convertirlo a base 10 y sumarle la parte fraccionaria de 0,1 en base 4, el total obtenido es",
+      "opts": [
+        "27,5",
+        "27,25",
+        "26,25",
+        "28,25",
+        "27,75"
+      ],
+      "correct": 1,
+      "explicacion": "1. En base 16, la letra B equivale a 11 (A = 10, B = 11). 2. Convertimos 1B en base 16 a base 10: 1 × 16¹ + 11 × 16⁰ = 16 + 11 = 27. 3. Convertimos 0,1 en base 4 a base 10: 1 × 4⁻¹ = 0,25. 4. Sumamos ambos valores: 27 + 0,25 = 27,25."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al transformar 0,625 de base 10 a base 4 usando multiplicaciones sucesivas (0,625 × 4 = 2,5 y luego 0,5 × 4 = 2,0), un alumno analiza el procedimiento.",
+      "proposiciones": [
+        {
+          "texto": "En el segundo paso se multiplica solo 0,5 y no 2,5.",
+          "correct": true
+        },
+        {
+          "texto": "El resultado en base 4 se escribe como 0,22.",
+          "correct": true
+        },
+        {
+          "texto": "Si se expresa 0,625 como la fracción 5/8, su denominador es primo entre sí con 4.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Primera proposición: tras extraer el entero 2, solo se vuelve a multiplicar la nueva parte fraccionaria 0,5 (verdadera). 2. Segunda: se leen las partes enteras de izquierda a derecha, obteniendo 0,22 en base 4 (verdadera). 3. Tercera: 8 = 2³ y 4 = 2² comparten el factor primo 2, por lo que no son primos entre sí y el aval es exacto (falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de cálculo, un valor da 4,999... en base 10. Después de aplicar la equivalencia del periodo de solo nueve, se le resta la parte fraccionaria de 0,11 en base 2. El resultado decimal final es",
+      "opts": [
+        "3,25",
+        "4,75",
+        "4,5",
+        "4,25",
+        "3,75"
+      ],
+      "correct": 3,
+      "explicacion": "1. En base 10, un periodo formado solo por nueve suma uno a la parte entera: 4,999... = 5. 2. Convertimos 0,11 en base 2 a base 10: 1 × 2⁻¹ + 1 × 2⁻² = 0,5 + 0,25 = 0,75. 3. Restamos: 5 − 0,75 = 4,25. 4. Los distractores provienen de truncar 4,999... a 4 o confundir 0,11 en base 2 con 0,5 o 0,25."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al convertir 0,2 en base 4 hacia base 8, primero por descomposición polinómica vale ___1___ en fracción irreductible; luego, como el denominador solo divide a la potencia de 2 de la base 8, da un aval ___2___ igual a 0,4.",
+      "opts": [
+        [
+          "1/2",
+          "exacto"
+        ],
+        [
+          "1/2",
+          "periódico puro"
+        ],
+        [
+          "2/4",
+          "exacto"
+        ],
+        [
+          "1/4",
+          "exacto"
+        ],
+        [
+          "1/2",
+          "periódico mixto"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Convertimos 0,2 en base 4 usando potencia negativa: 2 × 4⁻¹ = 2/4. 2. Simplificamos hasta fracción irreductible: 1/2. 3. Como la base 8 = 2³ solo tiene factor primo 2, y el denominador es 2, genera un aval exacto. 4. Multiplicamos 1/2 × 8 = 4, dando 0,4 en base 8."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada fracción irreductible convertida desde base 10 a la base indicada con su comportamiento tras la coma.",
+      "columnaA": [
+        "1. 1/5 (exacto en base 10) llevado a base 2",
+        "2. 1/4 (exacto en base 10) llevado a base 8",
+        "3. 1/6 (periódico mixto en base 10) llevado a base 4"
+      ],
+      "columnaB": [
+        "a) Aval exacto porque 2 es el único factor primo",
+        "b) Aval periódico mixto por combinar factores 2 y 3",
+        "c) Aval periódico puro por ser primo entre sí con 2"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. Para 1/5 en base 2: 5 es primo entre sí con 2, así que genera aval periódico puro (1c). 2. Para 1/4 en base 8: 4 = 2² y 8 = 2³ comparten el único factor primo 2, así que es exacto (2a). 3. Para 1/6 en base 4: 6 = 2 × 3 combina un factor de 4 (2) y otro diferente (3), generando aval periódico mixto (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al convertir 20,12 en base 3 a base 10, se debe obtener la parte entera y la fracción exacta. Si luego se multiplica la parte entera decimal por la cifra que multiplica 3⁻¹, el resultado obtenido es",
+      "opts": [
+        "12",
+        "18",
+        "2",
+        "9",
+        "6"
+      ],
+      "correct": 4,
+      "explicacion": "1. Parte entera de 20,12 en base 3: 2 × 3¹ + 0 × 3⁰ = 6 + 0 = 6. 2. Identificamos la cifra que multiplica 3⁻¹: es la primera cifra tras la coma, igual a 1. 3. Multiplicamos ambos valores: 6 × 1 = 6. 4. Los distractores usan la segunda cifra tras la coma (2) o confunden la potencia de 2."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se dispone de la fracción irreductible 1/12 y se evalúa su representación simultánea en base 2, en base 6 y en base 5.",
+      "proposiciones": [
+        {
+          "texto": "En base 2 genera un aval periódico mixto porque 12 = 2² × 3.",
+          "correct": true
+        },
+        {
+          "texto": "En base 6 genera un aval exacto porque sus factores primos son 2 y 3.",
+          "correct": true
+        },
+        {
+          "texto": "En base 5 genera un aval exacto porque 5 es menor que 12.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Base 2: el denominador 12 = 2² × 3 combina el factor primo de la base (2) y otro distinto (3), así que es periódico mixto (verdadera). 2. Base 6: 6 = 2 × 3; todos los factores primos de 12 (2 y 3) pertenecen a la base, así que es exacto (verdadera). 3. Base 5: 5 no comparte factores con 12 (son primos entre sí), así que es periódico puro, no exacto (falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número escrito en base 4 es 12,1 y otro escrito en base 5 es 11,2. Después de convertir ambos a base 10 mediante descomposición polinómica, la diferencia positiva entre ambos valores es",
+      "opts": [
+        "0,25",
+        "0,15",
+        "0,35",
+        "0,05",
+        "0,65"
+      ],
+      "correct": 1,
+      "explicacion": "1. Convertimos 12,1 en base 4: 1 × 4¹ + 2 × 4⁰ + 1 × 4⁻¹ = 4 + 2 + 0,25 = 6,25. 2. Convertimos 11,2 en base 5: 1 × 5¹ + 1 × 5⁰ + 2 × 5⁻¹ = 5 + 1 + 0,4 = 6,4. 3. Hallamos la diferencia positiva: 6,4 − 6,25 = 0,15. 4. Los distractores provienen de confundir 4⁻¹ con 0,5, omitir la potencia cero o restar mal las décimas."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si el numeral 23 en base n equivale a 13 en base 10, al plantear la descomposición polinómica 2n + 3 = 13 se halla n = ___1___; este resultado es válido porque las cifras 2 y 3 son ___2___ que n.",
+      "opts": [
+        [
+          "5",
+          "mayores"
+        ],
+        [
+          "8",
+          "menores"
+        ],
+        [
+          "4",
+          "menores"
+        ],
+        [
+          "5",
+          "menores"
+        ],
+        [
+          "5",
+          "iguales"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Planteamos la descomposición polinómica: 2 × n¹ + 3 × n⁰ = 13, es decir 2n + 3 = 13. 2. Resolvemos: 2n = 10, entonces n = 5. 3. Verificamos la condición de validez: n = 5 es entero mayor que 1 y las cifras 2 y 3 son menores que 5."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación numérica con la regla o condición que permite resolverla correctamente sin cometer errores.",
+      "columnaA": [
+        "1. Convertir 6/12 antes de clasificar su aval en base 3",
+        "2. Convertir 0,333... de base 10 a base 5",
+        "3. Verificar si 032 es un entero válido de tres cifras"
+      ],
+      "columnaB": [
+        "a) Rechazarlo porque la primera cifra entera no es cero",
+        "b) Simplificar hasta fracción irreductible antes de mirar factores",
+        "c) Usar su fracción generatriz para conservar el valor exacto"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. Antes de clasificar un aval, la fracción debe simplificarse hasta ser irreductible (1b). 2. Un decimal periódico primero se convierte a su fracción generatriz para no truncarlo (2c). 3. Cuando un entero tiene varias cifras, la primera no puede ser cero (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una etiqueta indica el número 101,001 en base 2. Al pasarlo a base 10, se obtiene una parte entera y una parte decimal exacta. La suma del doble de la parte entera con el óctuple de la parte decimal es",
+      "opts": [
+        "10",
+        "12",
+        "9",
+        "13",
+        "11"
+      ],
+      "correct": 4,
+      "explicacion": "1. Convertimos la parte entera 101 en base 2: 1 × 2² + 0 × 2¹ + 1 × 2⁰ = 4 + 0 + 1 = 5. 2. Convertimos la parte fraccionaria 0,001 en base 2: 1 × 2⁻³ = 1/8 = 0,125 (los ceros internos guardan las posiciones 2⁻¹ y 2⁻²). 3. Calculamos la expresión pedida: 2(5) + 8(0,125) = 10 + 1 = 11. 4. Los distractores provienen de omitir los ceros internos o confundir 2⁻³ con 1/4."
+    }
+  ]
+}
