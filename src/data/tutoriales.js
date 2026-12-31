@@ -282,14 +282,14 @@ export const TUTORIALES = {
       {
         pose: "senala",
         audio: "ingles-03",
-        destino: ".level-cell:not(.level-cell--empty):not(.level-cell--bloqueado) .level-btn",
+        destino: ".mapa__base:not(.is-bloqueado)",
         texto: "Toca un nivel disponible para entrar a sus sesiones.",
       },
       {
         // Solo existe si hay niveles bloqueados; si no, se salta solo.
         pose: "senala",
         audio: "ingles-04",
-        destino: ".level-cell--bloqueado .level-btn",
+        destino: ".mapa__base.is-bloqueado",
         texto: "El candado indica un nivel bloqueado. Completa el anterior para abrirlo.",
       },
       {
@@ -754,32 +754,26 @@ export const TUTORIALES = {
       {
         audio: "mapa-temas-03",
         pose: "senala",
-        destino: ".levels-nav",
-        texto: "Las flechas y los números cambian de página para ver los demás temas.",
+        destino: ".etapas__btn",
+        texto: "Las flechas cambian de etapa para ver los demás temas.",
       },
       {
         audio: "mapa-temas-04",
         pose: "senala",
-        destino: ".level-cell:not(.level-cell--empty):not(.level-cell--bloqueado) .level-btn",
+        destino: ".mapa__base:not(.is-bloqueado)",
         texto: "Toca un tema una vez para seleccionarlo. Si lo tocas otra vez, se abre.",
       },
       {
         audio: "mapa-temas-05",
         pose: "senala",
-        destino: ".level-cell__estrellas",
+        destino: ".mapa__nivel .mapa__estrellas",
         texto: "Las estrellas muestran tu avance en cada tema.",
-      },
-      {
-        audio: "mapa-temas-07",
-        pose: "senala",
-        destino: ".levels-modal__volver",
-        texto: "El tacho limpia la búsqueda y el tema elegido, y vuelve al mapa completo.",
       },
       {
         audio: "mapa-temas-08",
         pose: "senala",
         destino: ".levels-modal__cerrar",
-        texto: "Cerrar cierra el mapa sin abrir ningún tema.",
+        texto: "Esta flecha te regresa sin abrir ningún tema.",
       },
       {
         audio: "mapa-temas-09",
@@ -804,7 +798,7 @@ export const TUTORIALES = {
       {
         audio: "mapa-temas-tema-02",
         pose: "senala",
-        destino: ".level-cell__nombre",
+        destino: ".mapa__nombre",
         texto: "El nombre del tema aparece en una burbuja sobre el tema marcado.",
       },
       {
@@ -828,7 +822,7 @@ export const TUTORIALES = {
       {
         audio: "mapa-temas-tema-06",
         pose: "senala",
-        destino: ".level-btn.is-armado",
+        destino: ".mapa__base.is-elegido",
         texto: "El tema seleccionado queda marcado. Si lo tocas otra vez, se abre.",
       },
       {

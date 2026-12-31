@@ -3,14 +3,11 @@ import { puntajeDeTexto } from "../../lib/buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import TheorySearchBar, { ResaltarCoincidencia } from "./TheorySearchBar";
 import { CampoBusqueda, OpcionLista } from "../../components/Buscador";
+import MapaNiveles, { useAngosto } from "./MapaNiveles";
 import TutorialModal from "../../components/TutorialModal";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
 
-const NIVELES_POR_PAGINA = 18;
-const COLUMNAS = 3;
-
-const MEDICION_INICIAL = { ancho: 0, boton: 34, gap: 14, separacion: 6 };
 
 const PUNTAJE_FUERTE = 400;
 
@@ -25,112 +22,6 @@ function filtrarTemas(items, query) {
     .filter((r) => !hayFuerte || r.score >= PUNTAJE_FUERTE)
     .sort((a, b) => b.score - a.score)
     .map((r) => r.it);
-}
-
-/*
-  Mide el contenedor real de la paginación (.levels-nav__pages) y los
-  tamaños reales de sus elementos renderizados. Usa offsetWidth en lugar de
-  getBoundingClientRect para no verse afectado por transformaciones (:active).
-  Si todavía no hay botones en el DOM, usa los valores definidos en el SCSS.
-*/
-function medirPaginacion(el) {
-  const movil = window.matchMedia("(max-width: 639px)").matches;
-  const boton = el.querySelector(".levels-nav__btn");
-  const gap = el.querySelector(".levels-nav__gap");
-
-  return {
-    ancho: el.clientWidth,
-    boton: boton?.offsetWidth || (movil ? 32 : 34),
-    gap: gap?.offsetWidth || (movil ? 12 : 14),
-    separacion: parseFloat(getComputedStyle(el).columnGap) || 0,
-  };
-}
-
-function mismaMedicion(a, b) {
-  return (
-    a.ancho === b.ancho &&
-    a.boton === b.boton &&
-    a.gap === b.gap &&
-    a.separacion === b.separacion
-  );
-}
-
-/* Ventana de `tamano` páginas centrada en `actual`, sin salirse de los límites. */
-function ventanaCentrada(total, actual, tamano) {
-  const inicio = Math.min(
-    Math.max(actual - Math.floor((tamano - 1) / 2), 0),
-    total - tamano
-  );
-
-  return [inicio, inicio + tamano - 1];
-}
-
-/*
-  Construye la lista de elementos: primera página, última página, la ventana
-  visible y los huecos. Si el hueco solo oculta una página, se muestra esa
-  página en lugar de los puntos suspensivos, porque ocupa el mismo lugar.
-*/
-function construirPaginas(total, desde, hasta) {
-  const ultima = total - 1;
-  const items = [];
-
-  if (desde > 0) items.push(0);
-  if (desde > 1) items.push(desde === 2 ? 1 : "gap-ini");
-
-  for (let i = desde; i <= hasta; i++) {
-    items.push(i);
-  }
-
-  if (hasta < ultima - 1) {
-    items.push(hasta === ultima - 2 ? ultima - 1 : "gap-fin");
-  }
-
-  if (hasta < ultima) items.push(ultima);
-
-  return items;
-}
-
-/* Ancho real que ocupan los elementos, con sus separaciones. */
-function anchoDeItems(items, medidas) {
-  let numeros = 0;
-  let huecos = 0;
-
-  items.forEach((it) => {
-    if (typeof it === "string") huecos++;
-    else numeros++;
-  });
-
-  return (
-    numeros * medidas.boton +
-    huecos * medidas.gap +
-    (items.length - 1) * medidas.separacion
-  );
-}
-
-/*
-  Devuelve la mayor distribución que cabe en `anchoDisponible`, siempre con
-  la página actual visible. Prueba ventanas de mayor a menor tamaño.
-*/
-function armarPaginacion(total, actual, anchoDisponible, medidas) {
-  const minimoItem = Math.min(medidas.boton, medidas.gap);
-  const maximo = Math.min(
-    total,
-    Math.floor(
-      (anchoDisponible + medidas.separacion) /
-        (minimoItem + medidas.separacion)
-    )
-  );
-
-  for (let tamano = Math.max(1, maximo); tamano >= 1; tamano--) {
-    const [desde, hasta] = ventanaCentrada(total, actual, tamano);
-    const items = construirPaginas(total, desde, hasta);
-
-    if (anchoDeItems(items, medidas) <= anchoDisponible) {
-      return items;
-    }
-  }
-
-  return construirPaginas(total, actual, actual);
 }
 
 /*
@@ -171,6 +62,19 @@ export default function TopicsModal({
   onSelectContenido,
 }) {
   const [ayudaAbierta, setAyudaAbierta] = useState(false);
+  // Niveles por etapa: en el celular caben menos
+  const porEtapa = useAngosto() ? 8 : 12;
+
+  useEffect(() => {
+    if (!open) return;
+    try {
+      if (localStorage.getItem("tutorialMapaVisto")) return;
+      localStorage.setItem("tutorialMapaVisto", "1");
+    } catch {
+      return;
+    }
+    setAyudaAbierta(true);
+  }, [open]);
   const [activeIndex, setActiveIndex] = useState(null);
   const [busqueda, setBusqueda] = useState("");
   const [textoInput, setTextoInput] = useState("");
@@ -180,7 +84,6 @@ export default function TopicsModal({
   const [pagina, setPagina] = useState(0);
   const [direccion, setDireccion] = useState(null);
   const [estrellasPorTema, setEstrellasPorTema] = useState({});
-  const [medicion, setMedicion] = useState(MEDICION_INICIAL);
   const [modoTeoria, setModoTeoria] = useState(false);
   const [mostrarNombreTema, setMostrarNombreTema] = useState(false);
   const [aviso, setAviso] = useState(null);
@@ -192,10 +95,7 @@ export default function TopicsModal({
   const avisoActivo = aviso !== null;
   const barraTemaRef = useRef(null);
   const modalRef = useRef(null);
-  const navPagesRef = useRef(null);
-  const puntoInicioToque = useRef(null);
 
-  const UMBRAL_ARRASTRE = 10;
   const itemActivo = activeIndex !== null ? listaTemas[activeIndex] : null;
   // El curso de Inglés siempre usa el tutorial de inglés en su mapa.
   const esCursoIngles =
@@ -338,9 +238,9 @@ export default function TopicsModal({
 
     const idx = listaTemas.findIndex((t) => t.tema === temaActual);
 
-    setPagina(idx >= 0 ? Math.floor(idx / NIVELES_POR_PAGINA) : 0);
+    setPagina(idx >= 0 ? Math.floor(idx / porEtapa) : 0);
     setDireccion(null);
-  }, [open, listaTemas, temaActual]);
+  }, [open, listaTemas, temaActual, porEtapa]);
 
   function calcularAviso(elemento, index) {
     const r = elemento?.getBoundingClientRect();
@@ -377,23 +277,6 @@ export default function TopicsModal({
     setModoTeoria(true);
     setMostrarNombreTema(true);
     setActiveIndex(index);
-  }
-
-  function manejarToqueInicial(item, e) {
-    puntoInicioToque.current = {
-      x: e.clientX,
-      y: e.clientY,
-    };
-  }
-
-  function fueArrastre(e) {
-    const inicio = puntoInicioToque.current;
-    if (!inicio) return false;
-
-    const dx = e.clientX - inicio.x;
-    const dy = e.clientY - inicio.y;
-
-    return Math.sqrt(dx * dx + dy * dy) > UMBRAL_ARRASTRE;
   }
 
   function volverAlMapa() {
@@ -471,27 +354,15 @@ export default function TopicsModal({
 
   const totalPaginas = Math.max(
     1,
-    Math.ceil(temasFiltrados.length / NIVELES_POR_PAGINA)
+    Math.ceil(temasFiltrados.length / porEtapa)
   );
 
   const paginaActual = Math.min(pagina, totalPaginas - 1);
 
   const temasPagina = temasFiltrados.slice(
-    paginaActual * NIVELES_POR_PAGINA,
-    paginaActual * NIVELES_POR_PAGINA + NIVELES_POR_PAGINA
+    paginaActual * porEtapa,
+    paginaActual * porEtapa + porEtapa
   );
-
-  const filasPorPagina = Math.ceil(temasPagina.length / COLUMNAS);
-  const filasVisibles = [];
-
-  for (let r = 0; r < filasPorPagina; r++) {
-    filasVisibles.push({
-      filaIndex: r,
-      fila: temasPagina.slice(r * COLUMNAS, r * COLUMNAS + COLUMNAS),
-    });
-  }
-
-  filasVisibles.reverse();
 
   function irAPagina(nueva) {
     if (nueva === paginaActual || nueva < 0 || nueva >= totalPaginas) {
@@ -502,53 +373,6 @@ export default function TopicsModal({
     setPagina(nueva);
   }
 
-  const hayNavegacion = totalPaginas > 1;
-  const puedeIrPaginaAnterior = paginaActual > 0;
-  const puedeIrPaginaSiguiente = paginaActual < totalPaginas - 1;
-
-  /*
-    Mide .levels-nav__pages (el espacio central entre flechas). Su ancho no
-    depende del número de botones, porque es flex:1 con min-width:0, así que
-    no hay bucle de renderizado. Se vuelve a medir al cambiar su tamaño.
-  */
-  useLayoutEffect(() => {
-    const el = navPagesRef.current;
-    if (!el || !hayNavegacion) return undefined;
-
-    const medir = () => {
-      if (!el.isConnected) return;
-
-      const siguiente = medirPaginacion(el);
-      if (siguiente.ancho === 0) return;
-
-      setMedicion((prev) =>
-        mismaMedicion(prev, siguiente) ? prev : siguiente
-      );
-    };
-
-    medir();
-
-    if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", medir);
-
-      return () => {
-        window.removeEventListener("resize", medir);
-      };
-    }
-
-    const observador = new ResizeObserver(medir);
-    observador.observe(el);
-
-    return () => observador.disconnect();
-  }, [hayNavegacion, open]);
-
-  const elementosPaginacion = armarPaginacion(
-    totalPaginas,
-    paginaActual,
-    medicion.ancho,
-    medicion
-  );
-
   useEffect(() => {
     if (!open) return undefined;
 
@@ -556,17 +380,21 @@ export default function TopicsModal({
       const el = modalRef.current;
 
       if (el) {
-        el.scrollTop = el.scrollHeight;
+        el.scrollTop = 0;
       }
     });
 
     return () => cancelAnimationFrame(id);
   }, [open, paginaActual]);
 
+  // El mapa se dibuja recién al abrirlo, para no frenar la recarga
+  const [mapaVisto, setMapaVisto] = useState(open);
+  if (open && !mapaVisto) setMapaVisto(true);
+
   return (
     <div
       ref={modalRef}
-      className={`levels-modal ${open ? "" : "is-closed"}`}
+      className={`levels-modal levels-modal--mapa ${open ? "" : "is-closed"}`}
       onClick={() => setActiveIndex(null)}
       aria-hidden={!open}
     >
@@ -683,183 +511,25 @@ export default function TopicsModal({
           </div>
         </div>
 
-        <div
-          key={paginaActual}
-          className={`levels-map ${
-            direccion ? `levels-map--anim-${direccion}` : ""
-          }`}
-          style={{ "--cols": COLUMNAS }}
-        >
-          {filasVisibles.map(({ fila, filaIndex }) => (
-            <div
-              key={filaIndex}
-              className={`levels-map__row ${
-                filaIndex % 2 === 1 ? "levels-map__row--reverse" : ""
-              }`}
-            >
-              {Array.from({ length: COLUMNAS }).map((_, posicion) => {
-                const celda = fila[posicion];
-
-                if (!celda) {
-                  return (
-                    <div
-                      key={`vacio-${filaIndex}-${posicion}`}
-                      className="level-cell level-cell--empty"
-                      aria-hidden="true"
-                    >
-                      <div className="level-btn">
-                        <span className="level-btn__numero">0</span>
-                      </div>
-                    </div>
-                  );
-                }
-
-                const { item, index } = celda;
-                const esTemaActual = item.tema === temaActual;
-                const esArmado = activeIndex === index;
-                const conectaFila = posicion < fila.length - 1;
-
-                const hayFilaSiguiente =
-                  temasPagina.length > (filaIndex + 1) * COLUMNAS;
-
-                const conectaArriba =
-                  posicion === COLUMNAS - 1 && hayFilaSiguiente;
-
-                const estrellasTema = estrellasDe(item);
-                const bloqueado = estaBloqueado(index);
-
-                return (
-                  <div
-                    key={index}
-                    className={`level-cell ${
-                      conectaFila ? "level-cell--h" : ""
-                    } ${conectaArriba ? "level-cell--v" : ""} ${
-                      bloqueado ? "level-cell--bloqueado" : ""
-                    } ${esArmado ? "level-cell--armado" : ""}`}
-                  >
-                    {(APP_PAGO && tieneLicencia()) && estrellasTema > 0 && (
-                      <div
-                        className="level-cell__estrellas"
-                        aria-hidden="true"
-                      >
-                        {[1, 2, 3].map((n) => (
-                          <span
-                            key={n}
-                            className={
-                              n <= estrellasTema ? "is-activa" : "is-vacia"
-                            }
-                          >
-                            ★
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    {esArmado && (
-                      <span className="level-cell__nombre">{item.tema}</span>
-                    )}
-
-                    <button
-                      type="button"
-                      className={`level-btn ${
-                        esTemaActual ? "is-current" : ""
-                      } ${esArmado ? "is-armado" : ""} ${
-                        bloqueado ? "is-bloqueado" : ""
-                      }`}
-                      aria-disabled={bloqueado || undefined}
-                      aria-label={
-                        bloqueado
-                          ? `Nivel ${index + 1}, bloqueado`
-                          : undefined
-                      }
-                      onPointerDown={(e) => manejarToqueInicial(item, e)}
-                      onClick={(e) => {
-                        e.stopPropagation();
-
-                        if (fueArrastre(e)) {
-                          puntoInicioToque.current = null;
-                          return;
-                        }
-
-                        puntoInicioToque.current = null;
-                        manejarClickTema(item, index, e.currentTarget);
-                      }}
-                    >
-                      <span className="level-btn__numero">{index + 1}</span>
-
-                      {bloqueado && (
-                        <i
-                          className="fa-solid fa-lock level-btn__candado"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-
-        {totalPaginas > 1 && (
-          <div className="levels-nav">
-            <button
-              type="button"
-              className="levels-nav__arrow"
-              onClick={() => irAPagina(paginaActual - 1)}
-              disabled={!puedeIrPaginaAnterior}
-              aria-label="Ir a los niveles anteriores"
-              title={
-                puedeIrPaginaAnterior
-                  ? "Niveles anteriores"
-                  : "Ya estás en la primera página"
-              }
-            >
-              <i className="fa-solid fa-arrow-down" aria-hidden="true" />
-            </button>
-
-            <div className="levels-nav__pages" ref={navPagesRef}>
-              {elementosPaginacion.map((n, i) =>
-                typeof n === "string" ? (
-                  <span
-                    key={`${n}-${i}`}
-                    className="levels-nav__gap"
-                    aria-hidden="true"
-                  >
-                    …
-                  </span>
-                ) : (
-                  <button
-                    key={n}
-                    type="button"
-                    className={`levels-nav__btn ${
-                      n === paginaActual ? "is-activa" : ""
-                    }`}
-                    aria-label={`Página ${n + 1}`}
-                    aria-current={n === paginaActual ? "page" : undefined}
-                    onClick={() => irAPagina(n)}
-                  >
-                    {n + 1}
-                  </button>
-                )
-              )}
-            </div>
-
-            <button
-              type="button"
-              className="levels-nav__arrow"
-              onClick={() => irAPagina(paginaActual + 1)}
-              disabled={!puedeIrPaginaSiguiente}
-              aria-label="Ir a los niveles siguientes"
-              title={
-                puedeIrPaginaSiguiente
-                  ? "Niveles siguientes"
-                  : "Ya estás en la última página"
-              }
-            >
-              <i className="fa-solid fa-arrow-up" aria-hidden="true" />
-            </button>
-          </div>
+        {mapaVisto && (
+          <MapaNiveles
+            key={paginaActual}
+            className={direccion ? `levels-map--anim-${direccion}` : ""}
+            niveles={temasPagina.map(({ item, index }) => ({
+              item,
+              index,
+              actual: item.tema === temaActual,
+              bloqueado: estaBloqueado(index),
+              estrellas: estrellasDe(item),
+            }))}
+            seleccionado={activeIndex}
+            etapa={paginaActual}
+            totalEtapas={totalPaginas}
+            onEtapa={irAPagina}
+            mostrarEstrellas={APP_PAGO && tieneLicencia()}
+            onNivel={(n, el) => manejarClickTema(n.item, n.index, el)}
+            onCerrar={() => setActiveIndex(null)}
+          />
         )}
 
         {listaTemas.length === 0 && (
@@ -887,15 +557,6 @@ export default function TopicsModal({
         )}
 
         <div className="levels-modal__acciones">
-          <button
-            type="button"
-            className="levels-modal__ayuda"
-            onClick={() => setAyudaAbierta(true)}
-            aria-label="Ayuda del mapa de temas"
-            title="Ayuda"
-          >
-            <i className="fa-solid fa-circle-question" />
-          </button>
           <button
             type="button"
             className={`levels-modal__volver ${
@@ -946,8 +607,10 @@ export default function TopicsModal({
             type="button"
             className="levels-modal__cerrar"
             onClick={onClose}
+            aria-label="Volver"
+            title="Volver"
           >
-            Cerrar
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7" /></svg>
           </button>
         </div>
       </div>

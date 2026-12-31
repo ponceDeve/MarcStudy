@@ -1,0 +1,105 @@
+/* Mapa de niveles: isla flotante (MapaNiveles.jsx + IslaMapa.jsx) */
+.mapa { display: flex; align-items: center; justify-content: center; }
+.mapa__mundo { position: relative; width: min(100% - 190px, (100dvh - 130px) * var(--rel)); min-width: min(100% - 8px, 340px); }
+.bosque { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.isla { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.etapas__btn {
+  position: absolute; z-index: 7; top: calc(50% - 24px); width: 36px; height: 48px;
+  display: grid; place-items: center; padding: 0; border: 1px solid var(--border-strong); border-radius: 12px;
+  background: var(--surface); color: var(--ink); cursor: pointer; opacity: 0.85;
+  &:hover { opacity: 1; }
+  &:active { transform: scale(0.97); }
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  &--antes { left: 18px; svg { transform: rotate(180deg); } }
+  &--despues { right: 18px; }
+}
+.etapas__btn svg, .levels-modal__cerrar svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.mapa__nivel { position: absolute; width: 0; height: 0; }
+
+.mapa__base {
+  --cara: var(--primary);
+  --g: 12px;
+  position: absolute; left: -36px; top: -34px; width: 72px; height: 56px; border-radius: 50%;
+  border: 4px solid #efe6ca; color: #fff; cursor: pointer; font: 800 1.4rem var(--font);
+  background: radial-gradient(circle at 32% 25%, color-mix(in srgb, var(--cara) 55%, white), var(--cara) 60%);
+  box-shadow: 0 var(--g) 0 color-mix(in srgb, var(--cara) 55%, black), 0 calc(var(--g) + 5px) 0 #8d8470,
+    10px 26px 14px rgba(20, 45, 20, 0.45);
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s, box-shadow 0.08s;
+  &:hover { --g: 9px; transform: translateY(3px); }
+  &:active { --g: 4px; transform: translateY(8px); }
+  &:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  &.is-completado { --cara: #357a4b; }
+  &.is-actual { --cara: #2f8571; }
+  &.is-bloqueado { --cara: #7d877f; }
+  &.is-elegido { border-color: var(--accent); }
+}
+
+.mapa__estrellas {
+  position: absolute; top: 46px; left: 0; transform: translateX(-50%); white-space: nowrap;
+  background: var(--surface); border-radius: 99px; padding: 0 8px; color: #7c877f;
+  .is-activa { color: var(--accent); }
+}
+
+/* El búho se posa en una piedra, al lado exterior de la plataforma */
+.mapa__buho {
+  position: absolute; bottom: -30px; right: 40px; width: 52px; pointer-events: none;
+  svg { position: relative; z-index: 1; width: 100%; height: auto; }
+  &::after {
+    content: ""; position: absolute; bottom: -9px; left: 0; width: 100%; height: 18px; border-radius: 50%;
+    background: linear-gradient(#c3ccc3 40%, #69736f); box-shadow: 6px 6px 6px rgba(20, 45, 20, 0.4);
+  }
+  &.is-derecha { right: auto; left: 40px; }
+}
+
+.mapa__nombre {
+  position: absolute; bottom: 40px; left: 0; transform: translateX(-50%); z-index: 6;
+  width: max-content; max-width: min(200px, 44vw); padding: 5px 11px; pointer-events: none;
+  background: var(--ink); color: var(--surface); border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+}
+
+/* Pantalla del selector: el bosque llena todo y los controles van en las esquinas */
+.levels-modal.levels-modal--mapa {
+  padding: 0; overflow: hidden;
+  background: radial-gradient(circle at 15% 0%, #dcea98, transparent 55%), linear-gradient(160deg, #a6cb6c, #5d9246);
+
+  .levels-modal__inner { position: relative; max-width: none; height: 100%; min-height: 480px; padding: 0; }
+  .mapa { position: absolute; inset: 0; }
+  .levels-modal__acciones { display: contents; }
+
+  .levels-modal__cerrar, .levels-modal__volver {
+    position: absolute; z-index: 8; width: 40px; min-width: 0; height: 40px; min-height: 0; margin: 0; padding: 0;
+    display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 12px;
+    background: var(--surface); color: var(--ink); opacity: 0.85;
+    &:hover { opacity: 1; }
+  }
+  .levels-modal__basura { width: 20px; height: 22px;
+  }
+  .levels-modal__cerrar { top: 14px; left: 14px; }
+  .levels-modal__volver { bottom: 18px; right: 14px; }
+  .levels-modal__volver--deshabilitado { visibility: hidden; }
+
+  .levels-modal__search-row {
+    position: absolute; z-index: 9; top: auto; bottom: 14px; left: 50%; transform: translateX(-50%);
+    width: min(420px, 100% - 150px); margin: 0; padding: 0; background: none;
+    &::before, &::after { display: none; }
+  }
+  .levels-modal__search { margin: 0; }
+  /* El buscador está abajo: sus listas se abren hacia arriba */
+  .buscador-panel, .theory-search__dropdown { top: auto; bottom: calc(100% + 8px); }
+  .levels-modal__empty { position: absolute; top: 45%; width: 100%; }
+
+  @media (max-width: 699px) {
+    .mapa__mundo { width: min(100% - 8px, (100dvh - 230px) * var(--rel)); }
+    .bosque__borde { display: none; }
+    .etapas__btn { left: calc(50% - 24px); right: auto; width: 48px; height: 36px; }
+    .etapas__btn--despues { top: 14px; svg { transform: rotate(-90deg); } }
+    .etapas__btn--antes { top: auto; bottom: 84px; svg { transform: rotate(90deg); } }
+    .levels-modal__search-row { width: calc(100% - 20px); }
+    .levels-modal__volver { right: 10px; bottom: 84px; }
+  }
+}

@@ -219,7 +219,7 @@ export default function TopBar({
       if (overflows) {
         wrapper.style.setProperty(
           "--scroll-dist",
-          `${-(textWidth + 40)}px`
+          `${-textWidth}px`
         );
       } else {
         wrapper.style.removeProperty("--scroll-dist");
