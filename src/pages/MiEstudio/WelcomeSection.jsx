@@ -1,4 +1,5 @@
 import { useMemo, useState, useRef, useEffect, useLayoutEffect } from "react";
+import { createPortal } from "react-dom";
 import manifest from "../../data/manifest.json";
 import AvisoDescarga from "../../components/AvisoDescarga";
 
@@ -9,7 +10,7 @@ const CATEGORIAS = [
     titulo: "Letras",
     iconoIzquierdo: "bi-book",
     iconoDerecho: "bi-feather",
-    cursos: ["RMV", "LEN", "LIT", "HIS", "HPE", "FIL", "ING"]
+    cursos: ["RMV", "LEN", "LIT", "HIS", "HPE", "FIL"]
   },
   {
     id: "ciencias",
@@ -60,6 +61,16 @@ export default function WelcomeSection({
   temasCompletadosLista = []
 }) {
   const [indice, setIndice] = useState(0);
+  const [verVideo, setVerVideo] = useState(false);
+
+  useEffect(() => {
+    if (!verVideo) return undefined;
+    function alTecla(e) {
+      if (e.key === "Escape") setVerVideo(false);
+    }
+    document.addEventListener("keydown", alTecla);
+    return () => document.removeEventListener("keydown", alTecla);
+  }, [verVideo]);
 
   const trackRef = useRef(null);
   const viewportRef = useRef(null);
@@ -468,6 +479,7 @@ export default function WelcomeSection({
                 Qué encontrarás en MarcStudy
               </h2>
 
+              <div className="welcome-section__logros-fila">
               <div className="welcome-section__logros">
                 <i
                   className="bi bi-trophy-fill welcome-section__logros-icon"
@@ -483,6 +495,14 @@ export default function WelcomeSection({
                     temas completados
                   </span>
                 </div>
+                <button
+                  type="button"
+                  className="welcome-section__empezar welcome-section__ver-video"
+                  onClick={() => setVerVideo(true)}
+                >
+                  Ver tutorial
+                </button>
+              </div>
               </div>
 
               <p className="welcome-section__lead">
@@ -494,6 +514,24 @@ export default function WelcomeSection({
             </div>
           </div>
         </div>
+
+        {verVideo &&
+          createPortal(
+            <div
+              className="welcome-section__video-overlay"
+              onClick={() => setVerVideo(false)}
+            >
+              <iframe
+                className="welcome-section__video-frame"
+                onClick={(e) => e.stopPropagation()}
+                src="https://www.youtube.com/embed/j2kQT64WGbc?autoplay=1"
+                title="Tour rápido de MarcStudy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>,
+            document.body
+          )}
 
         {/* CAJA INDEPENDIENTE: CARRUSEL DE CURSOS */}
         <div

@@ -53,6 +53,46 @@ import {
 } from "../../lib/estrellasJuego";
 import SeleccionAreaModal from "../Examen/SeleccionAreaModal";
 import "katex/dist/katex.min.css";
+
+// Desplaza la página hasta un elemento con arranque y frenado graduales.
+// El "smooth" del navegador no permite elegir la duración.
+function desplazarSuave(elemento, duracion = 1400) {
+  if (!elemento) return;
+
+  const margen = parseFloat(getComputedStyle(elemento).scrollMarginTop) || 0;
+  const inicio = window.scrollY;
+  const maximo = document.documentElement.scrollHeight - window.innerHeight;
+  const destino = Math.min(
+    Math.max(inicio + elemento.getBoundingClientRect().top - margen, 0),
+    maximo
+  );
+
+  // "instant" evita que el scroll-behavior: smooth del html frene cada paso
+  const ir = (top) => window.scrollTo({ top, behavior: "instant" });
+
+  const eventos = ["wheel", "touchstart", "mousedown", "keydown"];
+  let cuadro;
+  let comienzo;
+
+  // Si el usuario interviene, se suelta el control
+  const cancelar = () => {
+    cancelAnimationFrame(cuadro);
+    eventos.forEach((e) => window.removeEventListener(e, cancelar));
+  };
+
+  const paso = (ahora) => {
+    comienzo ??= ahora;
+    const t = Math.min((ahora - comienzo) / duracion, 1);
+    const suave = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+    ir(inicio + (destino - inicio) * suave);
+    if (t < 1) cuadro = requestAnimationFrame(paso);
+    else cancelar();
+  };
+
+  eventos.forEach((e) => window.addEventListener(e, cancelar, { passive: true }));
+  cuadro = requestAnimationFrame(paso);
+}
+
 const claveEnlace = (archivo) =>
   archivo.replace(/^temas\//i, "").replace(/\.json$/i, "");
 
@@ -3211,9 +3251,7 @@ ${bloques.join("\n\n\n")}`;
                     type="button"
                     className="escena__boton"
                     onClick={() =>
-                      document
-                        .getElementById("inicio-estudio")
-                        ?.scrollIntoView({ behavior: "smooth" })
+                      desplazarSuave(document.getElementById("inicio-estudio"))
                     }
                   >
                     Empezar a estudiar
@@ -3254,6 +3292,7 @@ ${bloques.join("\n\n\n")}`;
                     fill="#143d52"
                     d="M0 390 200 350 420 395 660 372 900 400 1200 355V420H0Z"
                   />
+                  <path className="escena__suelo" d="M0 384C200 356 380 408 600 386S1000 358 1200 386V420H0Z" />
                 </svg>
               </section>
 

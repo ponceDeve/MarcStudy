@@ -4183,3 +4183,73 @@ span.teoria-busqueda-resaltado {
 body.is-header-oculto .teoria-chat {
   top: 0;
 }
+
+/* Tarjetas de recomendados: nombre del curso arriba con fondo y los temas
+   repartiéndose en partes iguales el alto y todo el ancho. */
+.mi-estudio__recomendados .mi-estudio__recomendados-curso {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+
+  .mi-estudio__recomendados-curso-nombre {
+    margin: 0;
+    padding: 12px;
+    text-align: center;
+    background: color-mix(in srgb, var(--success), transparent 82%);
+  }
+
+  .mi-estudio__recomendados-temas {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      flex: 1 1 0;
+      display: flex;
+      min-height: 64px;
+    }
+
+    li + li {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  .mi-estudio__recomendados-tema-btn,
+  .mi-estudio__recomendados-tema-vacio {
+    position: relative;
+    flex: 1;
+    justify-content: center;
+    padding: 10px 32px;
+    border: 0;
+    border-radius: 0;
+    text-align: center;
+  }
+
+  .mi-estudio__recomendados-tema-vacio {
+    flex-direction: column;
+  }
+
+  .mi-estudio__recomendados-tema-btn {
+    &::after {
+      position: absolute;
+      right: 14px;
+      margin: 0;
+    }
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: none;
+      transform: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -3px;
+    }
+  }
+}

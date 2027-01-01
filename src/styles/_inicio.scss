@@ -1,0 +1,129 @@
+// Refinado visual de la portada. Todo queda limitado a .is-home.
+body:has(.mi-estudio__wrap.is-home) {
+  --bg: var(--home-soft);
+  --surface: var(--home-white);
+  --surface-alt: var(--home-soft);
+  --surface-hover: var(--home-footer);
+  --border: var(--home-line);
+}
+
+.mi-estudio__wrap.is-home {
+  // Tarjetas sobre el borde del hero
+  .inicio-estudio {
+    position: relative;
+    z-index: 2;
+    margin-top: -56px;
+    padding: 0 16px var(--section-space);
+    background: transparent;
+    box-shadow: none;
+    clip-path: none;
+  }
+  .inicio-panel { width: min(100%, var(--container-max)); gap: var(--card-gap); }
+  .inicio-card {
+    padding: var(--card-pad-lg);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--home-title) 12%, transparent);
+  }
+
+  .mi-estudio__recomendados {
+    --franja: var(--home-white);
+    padding-block: var(--section-space);
+    > div { width: min(100% - 32px, var(--container-max)); max-width: none; margin-inline: auto; }
+  }
+  .mi-estudio__recomendados-grid { gap: var(--card-gap); }
+  .mi-estudio__recomendados-curso { padding: 0; }
+  .mi-estudio__recomendados-title,
+  .welcome-section__category-title {
+    margin-bottom: var(--heading-gap);
+    color: var(--home-title);
+    &::after { background: var(--home-title); }
+  }
+
+  // Duelo y aviso: tarjeta redondeada sobre una banda de sección.
+  // ::before pinta la banda de borde a borde y ::after la tarjeta.
+  .mi-estudio__unirse,
+  .aviso-descarga {
+    position: relative;
+    isolation: isolate;
+    width: min(100% - 32px, var(--container-max));
+    max-width: var(--container-max);
+    margin: var(--section-space) auto;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    clip-path: none;
+    &::before, &::after { content: ""; position: absolute; }
+    &::before {
+      z-index: -2;
+      inset-block: calc(-1 * var(--section-space));
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+    }
+    &::after { z-index: -1; inset: 0; border-radius: 20px; }
+  }
+  .mi-estudio__unirse {
+    padding: 56px 48px;
+    &::before { background: var(--home-white); }
+    &::after { background: linear-gradient(135deg, var(--home-title) 0%, var(--home-banner) 100%); }
+  }
+  .aviso-descarga {
+    padding: var(--card-pad-lg);
+    &::before { background: var(--home-soft); }
+    &::after { background: var(--home-white); border: 1px solid var(--home-line); }
+  }
+
+  .welcome-section__intro {
+    --franja: var(--home-white);
+    padding-block: 0 var(--section-space);
+  }
+  .mi-estudio__intro-container {
+    max-width: 720px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    text-align: center;
+    .welcome-section__logros { justify-content: center; }
+    .welcome-section__lead { margin-inline: auto; }
+  }
+  .welcome-section__carousel {
+    --franja: var(--home-soft);
+    max-width: var(--container-max);
+    padding-block: var(--section-space) 0;
+    background: linear-gradient(180deg, var(--home-white) 0, var(--home-soft) 96px);
+    box-shadow: none;
+    clip-path: none;
+  }
+  .welcome-section__carousel-row { gap: var(--card-gap); }
+  .welcome-section__curso { padding: var(--card-pad); }
+}
+
+// Letras tiene 7 cursos: 4 + 3 en escritorio
+@media (min-width: 992px) {
+  .mi-estudio__wrap.is-home .welcome-section__carousel-row:has(> :nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+// En 2 columnas, la última tarjeta impar ocupa toda la fila
+@media (min-width: 640px) and (max-width: 991px) {
+  .mi-estudio__wrap.is-home .welcome-section__carousel-row > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+// Pie de página, sin la franja vacía
+body:has(.mi-estudio__wrap.is-home) .app-footer {
+  margin-top: 0;
+  background: var(--home-footer);
+  border-top: 1px solid var(--home-line);
+  &::before { content: none; }
+}
+
+.escena__suelo { fill: var(--home-soft); }
+
+@media (max-width: 680px) {
+  .mi-estudio__wrap.is-home {
+    .inicio-estudio { margin-top: -24px; }
+    .inicio-card, .aviso-descarga { padding: 24px; }
+    .mi-estudio__unirse { padding: 32px 24px; }
+    .escena__paisaje { bottom: -1px; }
+  }
+}

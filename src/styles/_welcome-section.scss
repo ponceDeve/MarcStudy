@@ -734,3 +734,44 @@
   cursor: not-allowed;
   pointer-events: none;
 }
+
+/* ============================================================
+   VIDEO DEL TOUR (botón en la fila de logros)
+   ============================================================ */
+.welcome-section__logros-fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 auto 16px;
+}
+
+/* La regla de transparencia de la portada pone fondo transparente a los hijos
+   de la caja de introducción; este selector más específico lo anula. */
+.mi-estudio__wrap.is-home .welcome-section__intro .welcome-section__ver-video {
+  background: var(--primary);
+  color: var(--ink-on-primary);
+}
+
+.mi-estudio__wrap.is-home .welcome-section__intro .welcome-section__ver-video:hover {
+  background: var(--primary-dark);
+}
+
+.welcome-section__video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-section__video-frame {
+  display: block;
+  width: min(90vw, 640px);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}

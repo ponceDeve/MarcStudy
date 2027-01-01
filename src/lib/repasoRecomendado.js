@@ -1,5 +1,12 @@
 import temarioSesiones from "../data/coursesSemanas.json";
+import manifest from "../data/manifest.json";
 import { leerLog, leerHistorialRotacion } from "./repasoStorage";
+import { cargarProgreso, seccionesHechas } from "./inglesProgreso";
+
+// Inglés no está en coursesSemanas.json: sus temas salen del manifest.
+const INGLES = "Inglés";
+const TEMAS_INGLES =
+  manifest.cursos.find((c) => c.nombre === INGLES)?.temas || [];
 export const GRUPOS_ROTACION = [
   ["Habilidad Verbal", "Educación Cívica", "Economía"],
   ["Lenguaje", "Geografía", "Álgebra"],
@@ -15,6 +22,13 @@ function numeroDeSemana(semanaKey) {
   return parseInt(semanaKey.replace("semana_", ""), 10);
 }
 function listaTemasDelCurso(curso) {
+  if (curso === INGLES) {
+    return TEMAS_INGLES.map((t) => ({
+      tema: t.tema,
+      nivelId: t.nivelId,
+      nivelSecciones: t.nivelSecciones
+    }));
+  }
   const semanas = temarioSesiones[curso] || {};
   return Object.keys(semanas)
     .sort((a, b) => numeroDeSemana(a) - numeroDeSemana(b))
@@ -234,7 +248,8 @@ export const CATEGORIAS_ROTACION = {
     "Literatura",
     "Historia Universal",
     "Historia del Perú",
-    "Filosofía"
+    "Filosofía",
+    "Inglés"
   ],
   ciencias: [
     "Biología",
@@ -256,7 +271,33 @@ export const CATEGORIAS_ROTACION = {
 // Temas que se recomiendan por curso en cada plan.
 export const TEMAS_POR_CURSO_PLAN = 3;
 const CLAVE_PLAN_RECOMENDADO = "mi_estudio_plan_recomendado";
-function temaYaVisto(log, curso, { tema, semana }) {
+// Cursos que pueden entrar en el plan de 3.
+function cursosDelTemario() {
+  return TEMAS_INGLES.length
+    ? [...Object.keys(temarioSesiones), INGLES]
+    : Object.keys(temarioSesiones);
+}
+// Un tema de inglés está visto si se completó o se dominó todo su nivel.
+function temaInglesVisto(log, { tema, nivelId, nivelSecciones }) {
+  if (log.some((e) => e.subject === INGLES && e.tema === tema)) return true;
+  let completados = [];
+  try {
+    completados = JSON.parse(
+      localStorage.getItem("temasCompletados") || "[]"
+    );
+  } catch {
+    completados = [];
+  }
+  return (
+    completados.includes(`${INGLES}_${tema}`) ||
+    (nivelSecciones > 0 &&
+      seccionesHechas(cargarProgreso(), nivelId) >= nivelSecciones)
+  );
+}
+function temaYaVisto(log, curso, { tema, semana, nivelId, nivelSecciones }) {
+  if (curso === INGLES) {
+    return temaInglesVisto(log, { tema, nivelId, nivelSecciones });
+  }
   return log.some(
     (entrada) =>
       entrada.subject === curso &&
@@ -271,7 +312,7 @@ function leerPlanGuardado() {
     if (!plan || !Array.isArray(plan.items)) return null;
     const valido = plan.items.every(
       (item) =>
-        temarioSesiones[item.curso] && Array.isArray(item.temas)
+        cursosDelTemario().includes(item.curso) && Array.isArray(item.temas)
     );
     return valido ? plan : null;
   } catch (e) {
@@ -290,7 +331,7 @@ function guardarPlan(plan) {
   }
 }
 function generarPlanBalanceado(log, cursosPlanAnterior) {
-  const cursos = Object.keys(temarioSesiones);
+  const cursos = cursosDelTemario();
   const pendientes = {};
   cursos.forEach((curso) => {
     pendientes[curso] = listaTemasDelCurso(curso).filter(
@@ -409,7 +450,7 @@ export function obtenerNombresTemasRecomendadosHoy() {
 // Cursos que todavía tienen temas por ver.
 export function cursosDisponibles() {
   const log = [...leerLog(), ...leerHistorialRotacion()];
-  return Object.keys(temarioSesiones).filter((curso) =>
+  return cursosDelTemario().filter((curso) =>
     listaTemasDelCurso(curso).some((t) => !temaYaVisto(log, curso, t))
   );
 }

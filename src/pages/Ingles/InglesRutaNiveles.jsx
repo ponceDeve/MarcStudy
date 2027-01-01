@@ -1,10 +1,14 @@
-import React from "react";
-import { ETIQUETA, calcularEstado } from "../../lib/inglesEstadoNivel";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { calcularEstado } from "../../lib/inglesEstadoNivel";
+import MapaNiveles, { useAngosto } from "../MiEstudio/MapaNiveles";
 
-// Mismo mapa que el de Mi Estudio (camino en zigzag de 3 columnas, botones
-// numerados y candado en los niveles bloqueados), pero sin estrellas.
-// Reutiliza las clases level-* de _levels.scss para que ambos se vean igual.
-const COLUMNAS = 3;
+// Usa la misma pantalla que los mapas de temas (fondo verde a pantalla completa,
+// flecha para salir y el mapa con árboles), sin copiar su código.
+// Los niveles de inglés siempre están abiertos, así que no hay candados.
+// MapaNiveles solo tiene posiciones para 12 niveles en pantalla ancha y 8 en
+// pantalla angosta, así que los niveles se muestran por páginas con las flechas
+// que ya trae el mapa.
 
 /**
  * Props:
@@ -12,72 +16,61 @@ const COLUMNAS = 3;
  *  - alSeleccionar:  (nivel, estado) => void          (opcional)
  */
 export default function RutaNiveles({ niveles = [], alSeleccionar }) {
-  const filas = [];
-  for (let i = 0; i < niveles.length; i += COLUMNAS) {
-    filas.push(niveles.slice(i, i + COLUMNAS));
-  }
+  const navigate = useNavigate();
+  const angosto = useAngosto();
+  const porPagina = angosto ? 8 : 12;
+  const totalEtapas = Math.max(1, Math.ceil(niveles.length / porPagina));
+
+  const [etapa, setEtapa] = useState(0);
+  const [indiceSeleccionado, setIndiceSeleccionado] = useState(null);
+
+  const etapaActual = Math.min(etapa, totalEtapas - 1);
+  const inicio = etapaActual * porPagina;
+  const pagina = niveles.slice(inicio, inicio + porPagina).map((nivel, k) => {
+    const indice = inicio + k; // índice global, para numerar y calcular el estado
+    const estado = calcularEstado(niveles, indice);
+    return {
+      item: { ...nivel, tema: nivel.nombre },
+      index: indice,
+      actual: false,
+      bloqueado: false,
+      // MapaNiveles pinta "completado" cuando hay estrellas; aquí solo marcamos
+      // los niveles terminados (sin mostrar las estrellas).
+      estrellas: estado === "completado" ? 3 : 0,
+    };
+  });
 
   return (
-    <div className="levels-map" style={{ "--cols": COLUMNAS }}>
-      {filas.map((fila, filaIndex) => (
-        <div
-          key={filaIndex}
-          className={`levels-map__row ${
-            filaIndex % 2 === 1 ? "levels-map__row--reverse" : ""
-          }`}
+    <div className="levels-modal levels-modal--mapa">
+      <div className="levels-modal__inner">
+        <button
+          type="button"
+          className="levels-modal__cerrar"
+          aria-label="Volver"
+          title="Volver"
+          onClick={() => navigate("/")}
         >
-          {Array.from({ length: COLUMNAS }).map((_, posicion) => {
-            const nivel = fila[posicion];
-
-            if (!nivel) {
-              return (
-                <div
-                  key={`vacio-${filaIndex}-${posicion}`}
-                  className="level-cell level-cell--empty"
-                  aria-hidden="true"
-                >
-                  <div className="level-btn">
-                    <span className="level-btn__numero">0</span>
-                  </div>
-                </div>
-              );
-            }
-
-            const indice = filaIndex * COLUMNAS + posicion;
-            const estado = calcularEstado(niveles, indice);
-            const bloqueado = estado === "bloqueado";
-            const conectaFila = posicion < fila.length - 1;
-            const hayFilaSiguiente = niveles.length > (filaIndex + 1) * COLUMNAS;
-            const conectaArriba = posicion === COLUMNAS - 1 && hayFilaSiguiente;
-
-            return (
-              <div
-                key={nivel.id}
-                className={`level-cell ${conectaFila ? "level-cell--h" : ""} ${
-                  conectaArriba ? "level-cell--v" : ""
-                } ${bloqueado ? "level-cell--bloqueado" : ""}`}
-              >
-                <button
-                  type="button"
-                  className={`level-btn ${bloqueado ? "is-bloqueado" : ""}`}
-                  aria-disabled={bloqueado || undefined}
-                  aria-label={`Nivel ${nivel.id}, ${nivel.nombre}, ${ETIQUETA[estado]}`}
-                  title={nivel.nombre}
-                  onClick={() => alSeleccionar?.(nivel, estado)}
-                >
-                  <span className="level-btn__numero">{nivel.id}</span>
-                  {bloqueado && (
-                    <i
-                      className="fa-solid fa-lock level-btn__candado"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      ))}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <MapaNiveles
+          niveles={pagina}
+          seleccionado={indiceSeleccionado}
+          etapa={etapaActual}
+          totalEtapas={totalEtapas}
+          onEtapa={(nueva) => {
+            setEtapa(nueva);
+            setIndiceSeleccionado(null);
+          }}
+          mostrarEstrellas={false}
+          onNivel={(n) => {
+            setIndiceSeleccionado(n.index);
+            alSeleccionar?.(n.item, calcularEstado(niveles, n.index));
+          }}
+          onCerrar={() => setIndiceSeleccionado(null)}
+        />
+      </div>
     </div>
   );
 }

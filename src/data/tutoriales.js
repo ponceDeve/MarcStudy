@@ -1162,3 +1162,8 @@ const TUTORIAL_POR_ETAPA = {
 export function tutorialDeEtapa(stage) {
   return TUTORIAL_POR_ETAPA[stage] || null;
 }
+
+export const VIDEO_TUTORIAL = {
+  titulo: "Tour rápido de MarcStudy",
+  youtubeId: "j2kQT64WGbc",
+};
