@@ -172,15 +172,26 @@ export default function IslaMapa({ w, h, camino, losas, deco }) {
     pluma: Pluma, nido: Nido, libroAbierto: LibroAbierto, libro: Libro, pergamino: Pergamino,
     lapiz: Lapiz, birrete: Birrete, cartel: Cartel, estrellas: Estrellas, seta: Seta };
 
-  return (
-    <svg className="isla" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+  const capa = (nombre, contenido) => (
+    <svg className={`isla isla--${nombre}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      {contenido}
+    </svg>
+  );
+
+  // El orden importa: los tres bloques consumen el mismo generador `rnd`
+  const suelo = (
+    <>
       <defs>
         <radialGradient id="loma"><stop offset="0" stopColor="#e4eea0" stopOpacity=".75" /><stop offset="1" stopColor="#e4eea0" stopOpacity="0" /></radialGradient>
       </defs>
       {Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx={rnd() * w} cy={rnd() * h} rx={60 + rnd() * 90} ry={25 + rnd() * 35} fill="url(#loma)" />)}
       {Array.from({ length: 35 }, (_, i) => <Mata key={i} x={rnd() * w} y={rnd() * h} flor={i % 11 === 0} />)}
+    </>
+  );
 
-      {/* Sendero hundido con losas irregulares */}
+  // Sendero hundido con losas irregulares
+  const sendero = (
+    <>
       <g fill="none" strokeLinecap="round">
         <path d={camino} stroke="#38602a" strokeWidth="52" opacity=".55" transform="translate(-2 -3)" />
         <path d={camino} stroke="#a98253" strokeWidth="46" />
@@ -199,36 +210,47 @@ export default function IslaMapa({ w, h, camino, losas, deco }) {
           </g>
         );
       })}
+    </>
+  );
 
-      {[...deco].sort((a, b) => a[2] - b[2]).map(([tipo, x, y, s = 1], i) => {
-        const Pieza = piezas[tipo];
-        return <Pieza key={i} x={x * w} y={y * h} s={s} n={i + 1} />;
-      })}
-    </svg>
+  const adornos = [...deco].sort((a, b) => a[2] - b[2]).map(([tipo, x, y, s = 1], i) => {
+    const Pieza = piezas[tipo];
+    return <Pieza key={i} x={x * w} y={y * h} s={s} n={i + 1} />;
+  });
+
+  return (
+    <>
+      {capa("suelo", suelo)}
+      {capa("sendero", sendero)}
+      {capa("adornos", adornos)}
+    </>
   );
 }
 
-/* Bosque de los bordes: ocupa la pantalla sin estirar los niveles */
+/* Bosque de los bordes: solo en la mitad de arriba, lejos del buscador */
 const BORDE = [
-  [3, 23], [9, 27], [2, 40], [7, 69], [3, 87], [12, 92], [23, 96],
-  [77, 97], [89, 92], [97, 84], [92, 70], [98, 36], [91, 24], [96, 22],
+  [3, 23], [9, 27], [2, 40], [98, 36], [91, 24], [96, 22],
 ];
 
 export function Bosque() {
   const rnd = azar(23);
   return (
-    <svg className="bosque" aria-hidden="true">
-      {Array.from({ length: 30 }, (_, i) => (
-        <svg key={`m${i}`} x={`${rnd() * 100}%`} y={`${rnd() * 100}%`} overflow="visible"><Mata x={0} y={0} flor={i % 9 === 0} /></svg>
-      ))}
-      {[...BORDE].sort((a, b) => a[1] - b[1]).map(([x, y], i) => {
-        const Pieza = i % 4 === 3 ? Arbusto : Arbol;
-        return (
-          <svg key={i} x={`${x}%`} y={`${y}%`} overflow="visible" className={x > 15 && x < 85 ? "bosque__lejos" : "bosque__borde"}>
-            <Pieza x={0} y={0} s={0.8 + rnd() * 0.45} n={i + 2} />
-          </svg>
-        );
-      })}
-    </svg>
+    <>
+      <svg className="bosque bosque--suelo" aria-hidden="true">
+        {Array.from({ length: 30 }, (_, i) => (
+          <svg key={`m${i}`} x={`${rnd() * 100}%`} y={`${rnd() * 100}%`} overflow="visible"><Mata x={0} y={0} flor={i % 9 === 0} /></svg>
+        ))}
+      </svg>
+      <svg className="bosque bosque--adornos" aria-hidden="true">
+        {[...BORDE].sort((a, b) => a[1] - b[1]).map(([x, y], i) => {
+          const Pieza = i % 4 === 3 ? Arbusto : Arbol;
+          return (
+            <svg key={i} x={`${x}%`} y={`${y}%`} overflow="visible" className="bosque__borde">
+              <Pieza x={0} y={0} s={0.8 + rnd() * 0.45} n={i + 2} />
+            </svg>
+          );
+        })}
+      </svg>
+    </>
   );
 }

@@ -1,105 +1,497 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:list";
+
 /* Mapa de niveles: isla flotante (MapaNiveles.jsx + IslaMapa.jsx) */
-.mapa { display: flex; align-items: center; justify-content: center; }
-.mapa__mundo { position: relative; width: min(100% - 190px, (100dvh - 130px) * var(--rel)); min-width: min(100% - 8px, 340px); }
-.bosque { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
-.isla { display: block; width: 100%; height: 100%; overflow: visible; }
 
-.etapas__btn {
-  position: absolute; z-index: 7; top: calc(50% - 24px); width: 36px; height: 48px;
-  display: grid; place-items: center; padding: 0; border: 1px solid var(--border-strong); border-radius: 12px;
-  background: var(--surface); color: var(--ink); cursor: pointer; opacity: 0.85;
-  &:hover { opacity: 1; }
-  &:active { transform: scale(0.97); }
-  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-  &--antes { left: 18px; svg { transform: rotate(180deg); } }
-  &--despues { right: 18px; }
-}
-.etapas__btn svg, .levels-modal__cerrar svg {
-  width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+// Deben coincidir con w, h y puntos de MapaNiveles.jsx (x, y en %)
+$posiciones: (
+  "ancho": (w: 720, h: 960, puntos: (
+    (20, 87), (50, 85), (80, 86), (80, 65), (50, 63), (20, 64),
+    (20, 42), (50, 40), (80, 41), (80, 20), (50, 18), (20, 19),
+  )),
+  "alto": (w: 440, h: 1160, puntos: (
+    (27, 90), (72, 90), (72, 75), (27, 75), (27, 60), (72, 60),
+    (72, 45), (27, 45), (27, 30), (72, 30), (72, 16), (27, 16),
+  )),
+);
+
+.mapa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.mapa__nivel { position: absolute; width: 0; height: 0; }
+/* Escena completa: se desplaza entera. isolation encierra las capas 1 a 4 */
+.map-world {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+/* Columna del camino: placa, mapa, placa. Sin z-index propio */
+.mapa__ruta {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: min(100% - 190px, 720px);
+  min-width: min(100% - 8px, 340px);
+  margin-top: 24px;
+}
+
+.mapa__mundo {
+  position: relative;
+  width: 100%;
+}
+
+// Los márgenes en % se miden sobre el ancho: así la placa queda en el flujo
+// y a 18px de la plataforma en cualquier tamaño de pantalla
+@each $nombre, $diseno in $posiciones {
+  $w: map.get($diseno, w);
+  $h: map.get($diseno, h);
+  $puntos: map.get($diseno, puntos);
+  $primero: list.nth($puntos, 1);
+
+  .mapa__ruta--#{$nombre} {
+    .mapa__mundo {
+      aspect-ratio: #{$w} / #{$h};
+    }
+
+    // Letrero de arriba: sobre el último nivel que tenga el bloque
+    // (12, u 8 en Inglés). 34px de media plataforma + 18px
+    @each $punto in $puntos {
+      $i: list.index($puntos, $punto);
+
+      .mapa__placa--nivel-#{$i} {
+        margin: 0 0 calc(#{math.percentage(math.div(-$h * list.nth($punto, 2), $w * 100))} + 52px)
+          calc(#{math.percentage(list.nth($punto, 1) * 0.01)} - 48px);
+      }
+    }
+
+    // Letrero de abajo: bajo el nivel 1. 39px de plataforma y volumen + 18px
+    .mapa__placa--abajo {
+      margin: calc(#{math.percentage(math.div(-$h * (100 - list.nth($primero, 2)), $w * 100))} + 57px) 0 0
+        calc(#{math.percentage(list.nth($primero, 1) * 0.01)} - 48px);
+    }
+
+    // Sin letrero abajo (primer bloque) se recorta el césped vacío bajo el nivel 1
+    &.mapa__ruta--inicio .mapa__mundo {
+      margin-bottom: calc(#{math.percentage(math.div(-$h * (100 - list.nth($primero, 2)), $w * 100))} + 39px);
+    }
+
+    // Deja sitio a las estrellas del nivel 1
+    .mapa__placa--baja {
+      margin-top: calc(#{math.percentage(math.div(-$h * (100 - list.nth($primero, 2)), $w * 100))} + 78px);
+    }
+
+    @each $punto in $puntos {
+      $i: list.index($puntos, $punto);
+
+      .mapa__nivel--#{$i} {
+        left: math.percentage(list.nth($punto, 1) * 0.01);
+        top: math.percentage(list.nth($punto, 2) * 0.01);
+      }
+    }
+  }
+}
+
+.bosque {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.isla {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Capas: 1 césped, 2 camino, 3 decoración, 4 niveles y carteles */
+.bosque--suelo,
+.isla--suelo {
+  z-index: 1;
+}
+
+.isla--sendero {
+  z-index: 2;
+}
+
+.bosque--adornos,
+.isla--adornos {
+  z-index: 3;
+}
+
+.levels-modal__cerrar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapa__nivel {
+  position: absolute;
+  z-index: 4;
+  width: 0;
+  height: 0;
+
+  // El nombre del tema queda sobre los niveles vecinos
+  &--elegido {
+    z-index: 5;
+  }
+}
 
 .mapa__base {
   --cara: var(--primary);
   --g: 12px;
-  position: absolute; left: -36px; top: -34px; width: 72px; height: 56px; border-radius: 50%;
-  border: 4px solid #efe6ca; color: #fff; cursor: pointer; font: 800 1.4rem var(--font);
+  position: absolute;
+  left: -36px;
+  top: -34px;
+  width: 72px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid #efe6ca;
+  color: #fff;
+  cursor: pointer;
+  font: 800 1.4rem var(--font);
   background: radial-gradient(circle at 32% 25%, color-mix(in srgb, var(--cara) 55%, white), var(--cara) 60%);
   box-shadow: 0 var(--g) 0 color-mix(in srgb, var(--cara) 55%, black), 0 calc(var(--g) + 5px) 0 #8d8470,
     10px 26px 14px rgba(20, 45, 20, 0.45);
   text-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
   transition: transform 0.08s, box-shadow 0.08s;
-  &:hover { --g: 9px; transform: translateY(3px); }
-  &:active { --g: 4px; transform: translateY(8px); }
-  &:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-  &.is-completado { --cara: #357a4b; }
-  &.is-actual { --cara: #2f8571; }
-  &.is-bloqueado { --cara: #7d877f; }
-  &.is-elegido { border-color: var(--accent); }
+
+  &:hover {
+    --g: 9px;
+    transform: translateY(3px);
+  }
+
+  &:active {
+    --g: 4px;
+    transform: translateY(8px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  &.is-completado {
+    --cara: #357a4b;
+  }
+
+  &.is-actual {
+    --cara: #2f8571;
+  }
+
+  &.is-bloqueado {
+    --cara: #7d877f;
+  }
+
+  &.is-elegido {
+    border-color: var(--accent);
+  }
+}
+
+/* Letreros de bloque: tabla sobre dos postes, con la flecha tallada */
+.mapa__placa {
+  z-index: 4;
+  align-self: flex-start;
+  flex: 0 0 auto;
+  width: 96px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.08s;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  &-sombra {
+    fill: rgba(23, 58, 32, 0.3);
+  }
+
+  &-poste {
+    fill: #8a5a36;
+    stroke: #4a2f1c;
+    stroke-width: 2;
+  }
+
+  &-canto {
+    fill: #6b4429;
+    stroke: #4a2f1c;
+    stroke-width: 3;
+  }
+
+  &-tabla {
+    fill: #c9a46e;
+    stroke: #6b4429;
+    stroke-width: 3;
+  }
+
+  &-veta {
+    fill: none;
+    stroke: #a98253;
+    stroke-width: 2;
+  }
+
+  &-flecha {
+    fill: #6b4429;
+    stroke: #4a2f1c;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 2px 0 #e6d7b3);
+  }
+
+  &-pasto {
+    fill: #4f8a43;
+  }
+
+  &-piedra {
+    fill: #a9b3ac;
+    stroke: #69736f;
+    stroke-width: 1.5;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
 }
 
 .mapa__estrellas {
-  position: absolute; top: 46px; left: 0; transform: translateX(-50%); white-space: nowrap;
-  background: var(--surface); border-radius: 99px; padding: 0 8px; color: #7c877f;
-  .is-activa { color: var(--accent); }
+  position: absolute;
+  top: 46px;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 0 8px;
+  color: #7c877f;
+
+  .is-activa {
+    color: var(--accent);
+  }
 }
 
 /* El búho se posa en una piedra, al lado exterior de la plataforma */
 .mapa__buho {
-  position: absolute; bottom: -30px; right: 40px; width: 52px; pointer-events: none;
-  svg { position: relative; z-index: 1; width: 100%; height: auto; }
-  &::after {
-    content: ""; position: absolute; bottom: -9px; left: 0; width: 100%; height: 18px; border-radius: 50%;
-    background: linear-gradient(#c3ccc3 40%, #69736f); box-shadow: 6px 6px 6px rgba(20, 45, 20, 0.4);
+  position: absolute;
+  bottom: -30px;
+  right: 40px;
+  width: 52px;
+  pointer-events: none;
+
+  svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
   }
-  &.is-derecha { right: auto; left: 40px; }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(#c3ccc3 40%, #69736f);
+    box-shadow: 6px 6px 6px rgba(20, 45, 20, 0.4);
+  }
+
+  &.is-derecha {
+    right: auto;
+    left: 40px;
+  }
 }
 
 .mapa__nombre {
-  position: absolute; bottom: 40px; left: 0; transform: translateX(-50%); z-index: 6;
-  width: max-content; max-width: min(200px, 44vw); padding: 5px 11px; pointer-events: none;
-  background: var(--ink); color: var(--surface); border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: max-content;
+  max-width: min(200px, 44vw);
+  padding: 5px 11px;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 /* Pantalla del selector: el bosque llena todo y los controles van en las esquinas */
 .levels-modal.levels-modal--mapa {
-  padding: 0; overflow: hidden;
-  background: radial-gradient(circle at 15% 0%, #dcea98, transparent 55%), linear-gradient(160deg, #a6cb6c, #5d9246);
+  padding: 0;
+  overflow: hidden;
+  --mapa-base: #5d9246;
+  background: radial-gradient(circle at 15% 0%, #dcea98, transparent 55%), linear-gradient(160deg, #a6cb6c, var(--mapa-base));
 
-  .levels-modal__inner { position: relative; max-width: none; height: 100%; min-height: 480px; padding: 0; }
-  .mapa { position: absolute; inset: 0; }
-  .levels-modal__acciones { display: contents; }
-
-  .levels-modal__cerrar, .levels-modal__volver {
-    position: absolute; z-index: 8; width: 40px; min-width: 0; height: 40px; min-height: 0; margin: 0; padding: 0;
-    display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 12px;
-    background: var(--surface); color: var(--ink); opacity: 0.85;
-    &:hover { opacity: 1; }
+  .levels-modal__inner {
+    position: relative;
+    max-width: none;
+    height: 100%;
+    min-height: 480px;
+    padding: 0;
   }
-  .levels-modal__basura { width: 20px; height: 22px;
-  }
-  .levels-modal__cerrar { top: 14px; left: 14px; }
-  .levels-modal__volver { bottom: 18px; right: 14px; }
-  .levels-modal__volver--deshabilitado { visibility: hidden; }
 
+  .mapa {
+    position: absolute;
+    inset: 0;
+  }
+
+  .levels-modal__acciones {
+    display: contents;
+  }
+
+  .levels-modal__cerrar,
+  .levels-modal__volver {
+    position: absolute;
+    z-index: 8;
+    width: 40px;
+    min-width: 0;
+    height: 40px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    opacity: 0.85;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .levels-modal__basura {
+    width: 20px;
+    height: 22px;
+  }
+
+  .levels-modal__cerrar {
+    top: 14px;
+    left: 14px;
+  }
+
+  .levels-modal__volver {
+    z-index: 21;
+    bottom: 18px;
+    right: 14px;
+  }
+
+  .levels-modal__volver--deshabilitado {
+    visibility: hidden;
+  }
+
+  /* Dock inferior: solo un desvanecido; los toques pasan salvo en el campo */
   .levels-modal__search-row {
-    position: absolute; z-index: 9; top: auto; bottom: 14px; left: 50%; transform: translateX(-50%);
-    width: min(420px, 100% - 150px); margin: 0; padding: 0; background: none;
-    &::before, &::after { display: none; }
-  }
-  .levels-modal__search { margin: 0; }
-  /* El buscador está abajo: sus listas se abren hacia arriba */
-  .buscador-panel, .theory-search__dropdown { top: auto; bottom: calc(100% + 8px); }
-  .levels-modal__empty { position: absolute; top: 45%; width: 100%; }
+    position: absolute;
+    z-index: 20;
+    inset: auto 0 0;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 36px 75px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--mapa-base) 80%);
+    pointer-events: none;
 
-  @media (max-width: 699px) {
-    .mapa__mundo { width: min(100% - 8px, (100dvh - 230px) * var(--rel)); }
-    .bosque__borde { display: none; }
-    .etapas__btn { left: calc(50% - 24px); right: auto; width: 48px; height: 36px; }
-    .etapas__btn--despues { top: 14px; svg { transform: rotate(-90deg); } }
-    .etapas__btn--antes { top: auto; bottom: 84px; svg { transform: rotate(90deg); } }
-    .levels-modal__search-row { width: calc(100% - 20px); }
-    .levels-modal__volver { right: 10px; bottom: 84px; }
+    &::before,
+    &::after {
+      display: none;
+    }
   }
+
+  .levels-modal__search {
+    flex: 0 1 420px;
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  /* El buscador está abajo: sus listas se abren hacia arriba */
+  .buscador-panel,
+  .theory-search__dropdown {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+
+  .levels-modal__empty {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+
+    // El mapa vertical es más alto que la pantalla: se desplaza en vertical.
+    .mapa__ruta {
+      width: min(100% - 8px, 440px);
+    }
+
+    // En móvil la decoración lateral la pone la propia isla
+    .bosque--adornos {
+      display: none;
+    }
+
+    .levels-modal__search-row {
+      padding: 36px 10px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .levels-modal__volver {
+      right: 10px;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* MARCO DEL MAPA: toda la escena se desplaza; el buscador no */
+.map-stage {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.map-scroll {
+  height: 100%;
+  overflow: hidden auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 64px;
+  padding-bottom: calc(132px + env(safe-area-inset-bottom));
 }

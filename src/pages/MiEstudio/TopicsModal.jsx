@@ -3,7 +3,7 @@ import { puntajeDeTexto } from "../../lib/buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import TheorySearchBar, { ResaltarCoincidencia } from "./TheorySearchBar";
 import { CampoBusqueda, OpcionLista } from "../../components/Buscador";
-import MapaNiveles, { useAngosto } from "./MapaNiveles";
+import MapaNiveles from "./MapaNiveles";
 import TutorialModal from "../../components/TutorialModal";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
@@ -62,8 +62,8 @@ export default function TopicsModal({
   onSelectContenido,
 }) {
   const [ayudaAbierta, setAyudaAbierta] = useState(false);
-  // Niveles por etapa: en el celular caben menos
-  const porEtapa = useAngosto() ? 8 : 12;
+  // 12 niveles por etapa en todas las pantallas (el móvil se desplaza)
+  const porEtapa = 12;
 
   useEffect(() => {
     if (!open) return;

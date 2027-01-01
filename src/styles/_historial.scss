@@ -1,98 +1,417 @@
-.historial {
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  padding: calc(var(--header-h) + 36px) var(--space-3) var(--space-5);
-  color: var(--ink);
+// Historial de simulacros (BEM). Fondos y textos vienen de los tokens del
+// proyecto para que sigan el tema claro u oscuro. El verde salvia solo marca
+// acentos: botones, chevron y la barra de progreso.
+$sage: #7ea987;
+$sage-hover: color-mix(in srgb, #{$sage} 85%, #000);
+$sage-suave: color-mix(in srgb, #{$sage} 18%, transparent);
+$sage-tinte: color-mix(in srgb, #{$sage} 10%, transparent);
+$sage-texto: #1b2a1e;                          // texto sobre el verde claro (5.5:1)
+$sage-oscuro: #3f6248;                         // verde profundo para tema oscuro
+$sage-oscuro-hover: color-mix(in srgb, #{$sage-oscuro} 85%, #000);
 
-  &__fecha,
-  &__resumen {
+.historial {
+  box-sizing: border-box;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 24px) var(--space-3) var(--space-5);
+  color: var(--ink);
+  text-align: left;
+
+  @media (min-width: 768px) {
+    padding-inline: var(--space-5);
+  }
+
+  // --- Cabecera -----------------------------------------------------------
+  &__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  &__titulo-grupo {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__titulo {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    color: var(--ink);
+  }
+
+  &__contador {
+    margin: 2px 0 0;
+    font-size: var(--fs-sm);
     color: var(--ink-soft);
   }
 
-  /* Mismo estilo que el estado vacío de Repaso */
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-md);
+    background: $sage;
+    color: $sage-texto;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    text-decoration: none;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: $sage-hover;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $sage;
+      outline-offset: 3px;
+    }
+
+    // Tema oscuro (index.html pone data-theme="dark"): fondo profundo y texto blanco.
+    :root[data-theme="dark"] & {
+      background: $sage-oscuro;
+      color: #ffffff;
+
+      &:hover {
+        background: $sage-oscuro-hover;
+      }
+    }
+  }
+
+  // --- Estado vacío (0 simulacros) ---------------------------------------
   &__vacio {
-    padding: 56px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-3);
     text-align: center;
     background: var(--surface-alt);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
   }
 
-  &__vacio-emoji {
-    margin-bottom: 12px;
-    font-size: 44px;
-    opacity: 0.9;
+  &__vacio-icono {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: $sage-suave;
+    color: var(--ink);
+    font-size: var(--fs-lg);
   }
 
   &__vacio-titulo {
     margin: 0;
-    font-size: var(--fs-body);
+    font-size: var(--fs-md);
     font-weight: var(--fw-bold);
-    color: var(--ink);
   }
 
   &__vacio-sub {
-    margin: 4px 0 0;
+    max-width: 36ch;
+    margin: 0;
     font-size: var(--fs-sm);
     color: var(--ink-soft);
   }
 
-  &__lista,
-  &__cursos {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  // --- Placeholder de evolución (1 simulacro) ----------------------------
+  &__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+    background: var(--surface-alt);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    text-align: center;
   }
 
+  &__grafico {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 1.5;
+    opacity: 0.35;
+
+    polyline {
+      stroke: $sage;
+      stroke-dasharray: 5 5;
+      stroke-width: 2;
+      opacity: 1;
+    }
+  }
+
+  &__placeholder-texto {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-soft);
+  }
+
+  // --- Gráfico de evolución (2 o más) -----------------------------------
+  &__evolucion {
+    margin-bottom: var(--space-4);
+  }
+
+  // --- Lista de tarjetas -------------------------------------------------
   &__lista {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   &__item {
+    padding: var(--space-3);
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    padding: var(--space-3);
   }
 
-  &__cabecera,
-  &__cursos li {
+  &__item-top {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     gap: var(--space-3);
   }
 
-  &__cabecera p {
-    margin: 0;
+  &__meta {
+    min-width: 0;
+
+    p {
+      margin: 0;
+    }
   }
 
   &__area {
+    font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
   }
 
   &__fecha {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-xs);
+    color: var(--ink-soft);
+  }
+
+  &__puntaje-grupo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
   }
 
   &__puntaje {
-    font-size: var(--fs-xl);
+    font-size: clamp(1.5rem, 4vw, 2rem);
     font-weight: var(--fw-extrabold);
-    color: var(--brand);
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  &__badge {
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--surface-soft);
+    color: var(--ink-soft);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+  }
+
+  // Barra apilada: cada tramo ocupa su proporción (--valor).
+  &__barra {
+    display: flex;
+    height: 8px;
+    margin: var(--space-3) 0 var(--space-2);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    background: var(--surface-soft);
+  }
+
+  &__tramo {
+    flex: var(--valor) 1 0;
+    min-width: 0;
+
+    &--ok {
+      background: var(--success);
+    }
+
+    &--mal {
+      background: var(--danger);
+    }
+
+    &--blanco {
+      background: var(--border-strong);
+    }
+  }
+
+  &__leyenda {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+
+    &-ok {
+      color: var(--success);
+      font-weight: var(--fw-semibold);
+    }
+
+    &-mal {
+      color: var(--danger);
+      font-weight: var(--fw-semibold);
+    }
+  }
+
+  // --- Desglose por curso ------------------------------------------------
+  &__detalle {
+    margin-top: var(--space-2);
   }
 
   &__resumen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    margin: 0 calc(-1 * var(--space-2));
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--surface-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $sage;
+      outline-offset: 2px;
+    }
+  }
+
+  &__chevron {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+
+  &__detalle[open] &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
     margin: var(--space-2) 0;
   }
 
-  summary {
+  &__filtro {
+    min-height: 36px;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
     cursor: pointer;
-    color: var(--primary);
+
+    &:hover {
+      background: var(--surface-hover);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: $sage;
+      background: $sage-suave;
+      color: var(--ink);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $sage;
+      outline-offset: 2px;
+    }
   }
 
-  &__cursos li {
-    padding: var(--space-1) 0;
+  &__filtro-vacio {
+    margin: var(--space-2) 0 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-soft);
+  }
+
+  // Cursos en el orden del temario; dos columnas en escritorio.
+  &__cursos {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__curso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-1);
     border-bottom: 1px solid var(--border);
+    font-size: var(--fs-sm);
+
+    &--activo {
+      background: $sage-tinte;
+    }
+  }
+
+  &__curso-nombre {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  // Ancho fijo para "0/10", "0/4" y "0/7": las columnas no se desplazan.
+  &__curso-ratio {
+    flex: 0 0 auto;
+    min-width: 7ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+  }
+}
+
+// Móvil: la cabecera se apila y el botón ocupa todo el ancho.
+@media (max-width: 520px) {
+  .historial {
+    &__cabecera {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__cta {
+      width: 100%;
+    }
   }
 }
