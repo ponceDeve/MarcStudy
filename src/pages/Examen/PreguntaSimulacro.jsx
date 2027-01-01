@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import LatexText from "../../components/LatexText";
+import ImagenPregunta from "../../components/ImagenPregunta";
 import {
   claveCombinacion,
   combinacionCorrectaVF,
@@ -49,7 +50,7 @@ function partirEnEspacios(textoConEspacios) {
 // ============================================================================
 // COMPONENTE PRINCIPAL
 // ============================================================================
-export default function PreguntaSimulacro({
+function PreguntaSimulacroBase({
   pregunta,
   respuesta,
   onCambiar,
@@ -541,6 +542,15 @@ export default function PreguntaSimulacro({
           );
         })}
       </div>
+    </>
+  );
+}
+
+export default function PreguntaSimulacro(props) {
+  return (
+    <>
+      <ImagenPregunta src={props.pregunta.imagen} />
+      <PreguntaSimulacroBase {...props} />
     </>
   );
 }

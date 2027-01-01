@@ -113,6 +113,7 @@ export function prepararPregunta(
     tipo: preguntaOriginal.tipo,
     q: preguntaOriginal.q || "",
     explicacion: preguntaOriginal.explicacion || "",
+    imagen: preguntaOriginal.imagen || null,
   };
   // ==========================================================
   // TEXTO RV

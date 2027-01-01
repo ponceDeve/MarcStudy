@@ -592,12 +592,9 @@ export default function ExamenPage() {
         ) : null}
         {imagen ? (
           <img
-            src={`${import.meta.env.BASE_URL}${String(
-              imagen
-            ).replace(
-              /^\/+/,
-              ""
-            )}`}
+            src={/^(https?:)?\/\/|^data:/i.test(imagen)
+              ? imagen
+              : `${import.meta.env.BASE_URL}${String(imagen).replace(/^\/+/, "")}`}
             alt={
               textoRV.titulo ||
               "Texto de Razonamiento Verbal"

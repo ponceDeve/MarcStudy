@@ -29,6 +29,7 @@ import {
   useState
 } from "react";
 import LatexText from "../../components/LatexText";
+import ImagenPregunta from "../../components/ImagenPregunta";
 import RevisionPregunta from "./RevisionPregunta";
 import {
   claveCombinacion,
@@ -164,7 +165,7 @@ function SelectorCurso({ grupos, tituloSeleccionado, onSeleccionar }) {
 /* ============================================================
    RENDER DE UNA PREGUNTA
    ============================================================ */
-function PreguntaExamenTema({
+function PreguntaExamenTemaBase({
   pregunta,
   respuesta,
   onCambiar,
@@ -1411,3 +1412,12 @@ const TemaExamenView = forwardRef(
   }
 );
 export default TemaExamenView;
+
+function PreguntaExamenTema(props) {
+  return (
+    <>
+      <ImagenPregunta src={props.pregunta.imagen} />
+      <PreguntaExamenTemaBase {...props} />
+    </>
+  );
+}

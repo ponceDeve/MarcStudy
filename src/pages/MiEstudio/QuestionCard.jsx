@@ -14,6 +14,7 @@ import {
   generarAlternativasVF,
 } from "../../lib/verdaderoFalso";
 import LatexText from "../../components/LatexText";
+import ImagenPregunta from "../../components/ImagenPregunta";
 import { useAvisoBloqueo } from "../../hooks/useAvisoBloqueo";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
@@ -1229,6 +1230,7 @@ export default function QuestionCard({
     >
       <div className="arcade-grid" />
       <div className="question-card__inner">
+        <ImagenPregunta src={pregunta.imagen} />
         <Contenido
           key={JSON.stringify(
             pregunta

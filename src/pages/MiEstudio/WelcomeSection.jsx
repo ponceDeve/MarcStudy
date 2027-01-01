@@ -372,8 +372,12 @@ export default function WelcomeSection({
     return (
       <article
         key={curso.codigo}
-        className="welcome-section__curso"
+        className={`welcome-section__curso${total === 0 ? " welcome-section__curso--pronto" : ""}`}
       >
+        {total === 0 && (
+          <span className="welcome-section__pronto">Pronto</span>
+        )}
+
         <div className="welcome-section__curso-top">
           <div className="welcome-section__curso-info">
             <span className="welcome-section__curso-nombre">
@@ -461,7 +465,10 @@ export default function WelcomeSection({
         </h3>
 
         <div className="welcome-section__carousel-row">
-          {cursosCategoria.map((curso) => renderCurso(curso))}
+          {/* Primero los cursos con temas; los pendientes van al final */}
+          {[...cursosCategoria]
+            .sort((x, y) => (x.temas.length === 0) - (y.temas.length === 0))
+            .map((curso) => renderCurso(curso))}
         </div>
       </section>
     );

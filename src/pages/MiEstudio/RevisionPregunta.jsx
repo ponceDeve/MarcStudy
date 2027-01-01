@@ -5,6 +5,7 @@
    Solo presenta: el estado y los puntos llegan ya calculados.
    ============================================================ */
 import LatexText from "../../components/LatexText";
+import ImagenPregunta from "../../components/ImagenPregunta";
 
 const LETRAS = ["A", "B", "C", "D", "E"];
 const letraDe = (i) => LETRAS[i] || String.fromCharCode(65 + i);
@@ -247,6 +248,7 @@ export default function RevisionPregunta({
       {abierta && (
         <div id={idPanel}>
           <div className="revision__cuerpo">
+            <ImagenPregunta src={pregunta.imagen} />
             <Enunciado pregunta={pregunta} />
             <Cuerpo pregunta={pregunta} respuesta={respuesta} />
             {notaDistinta && (
