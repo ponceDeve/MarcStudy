@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { calcularEstado } from "../../lib/inglesEstadoNivel";
-import MapaNiveles, { useAngosto } from "../MiEstudio/MapaNiveles";
+import MapaNiveles, { repartirEnBloques, useAngosto } from "../MiEstudio/MapaNiveles";
 
 // Usa la misma pantalla que los mapas de temas (fondo verde a pantalla completa,
 // flecha para salir y el mapa con árboles), sin copiar su código.
@@ -19,14 +19,15 @@ export default function RutaNiveles({ niveles = [], alSeleccionar }) {
   const navigate = useNavigate();
   const angosto = useAngosto();
   const porPagina = angosto ? 8 : 12;
-  const totalEtapas = Math.max(1, Math.ceil(niveles.length / porPagina));
+  const bloques = repartirEnBloques(niveles.length, porPagina);
+  const totalEtapas = bloques.length;
 
   const [etapa, setEtapa] = useState(0);
   const [indiceSeleccionado, setIndiceSeleccionado] = useState(null);
 
   const etapaActual = Math.min(etapa, totalEtapas - 1);
-  const inicio = etapaActual * porPagina;
-  const pagina = niveles.slice(inicio, inicio + porPagina).map((nivel, k) => {
+  const { inicio, fin } = bloques[etapaActual];
+  const pagina = niveles.slice(inicio, fin).map((nivel, k) => {
     const indice = inicio + k; // índice global, para numerar y calcular el estado
     const estado = calcularEstado(niveles, indice);
     return {

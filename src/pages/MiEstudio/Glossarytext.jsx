@@ -28,7 +28,7 @@ const ABRIR_POR_HOVER = false;
 // Un clic extra sobre la palabra ya abierta la cierra (desactivado).
 const CLIC_REPETIDO_CIERRA = false;
 function preguntarAChatGPT(palabra, significado) {
-  const base = `Explícame qué significa «${palabra}» de forma clara y breve, con un ejemplo corto. Estoy preparando el examen de admisión a la universidad. Que no me quede con dudas, pero sin rodeos.`;
+  const base = `Explícame qué significa «${palabra}» de forma clara y breve, con un ejemplo corto. Estoy preparando el examen de admisión. Que no me quede con dudas, pero sin rodeos.`;
   const contexto = significado
     ? ` En mi glosario aparece así: ${significado}`
     : "";

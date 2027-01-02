@@ -1,0 +1,955 @@
+{
+  "curso": "Trigonometría",
+  "tema": "Longitud de arco",
+  "glosario": {
+    "arco": "Porción curva de una circunferencia entre dos puntos.",
+    "cuerda": "Segmento recto que une dos puntos de circunferencia.",
+    "radián": "Razón entre longitud del arco y el radio.",
+    "ángulo central": "Ángulo cuyo vértice coincide con el centro.",
+    "sector circular": "Región limitada por dos radios y su arco.",
+    "perímetro": "Longitud total del contorno de una figura.",
+    "concéntricos": "Círculos o sectores que comparten el mismo centro.",
+    "polígono convexo": "Polígono cuyos ángulos interiores no superan media vuelta.",
+    "faja": "Banda que enlaza bordes de dos discos giratorios.",
+    "eje común": "Barra fija compartida por dos discos giratorios."
+  },
+  "theory": [
+    {
+      "titulo": "Fórmula fundamental",
+      "puntos": [
+        {
+          "texto": "La «longitud de arco» se calcula con $L = \\theta \\times r$.",
+          "explicacion": "Aquí L es la longitud de arco, r es el radio y $\\theta$ es el ángulo central en radianes. Por ejemplo, si r = 6 cm y $\\theta = \\frac{\\pi}{3}$ rad, se sustituye $L = \\frac{\\pi}{3} \\times 6 = 2\\pi$ cm, que es la medida de la curva."
+        },
+        {
+          "texto": "La fórmula exige el ángulo central expresado en «radianes».",
+          "explicacion": "El radián vincula directamente la medida angular con el radio, por lo que no requiere factores de conversión adicionales dentro de la multiplicación. Si el ángulo viene en grados, primero se convierte a radianes antes de aplicar $L = \\theta \\times r$."
+        },
+        {
+          "texto": "El arco y el radio comparten la misma «unidad lineal».",
+          "explicacion": "Como el ángulo en radianes actúa como razón sin unidad, la longitud resultante adopta exactamente la unidad del radio. Por ejemplo, si el radio está en metros, el arco queda en metros; mezclar centímetros con metros produciría un valor incorrecto."
+        },
+        {
+          "texto": "El ángulo en radianes equivale a la razón «$L \\div r$».",
+          "explicacion": "Esta definición explica por qué funciona $L = \\theta \\times r$: al despejar la longitud de arco de $\\theta = \\frac{L}{r}$, se obtiene el producto del ángulo por el radio."
+        },
+        {
+          "texto": "El ángulo central cumple la condición «$0 < \\theta \\le 2\\pi$».",
+          "explicacion": "El arco no puede ser nulo ni superar una vuelta completa en un sector simple. Este límite restringe la medida del ángulo central entre cero exclusivo y una vuelta completa inclusiva."
+        },
+        {
+          "texto": "Una vuelta completa genera la circunferencia: «$L = 2\\pi r$».",
+          "explicacion": "Es el caso límite cuando $\\theta = 2\\pi$ radianes en la fórmula fundamental. Con r = 5 m, se sustituye $L = 2\\pi \\times 5 = 10\\pi$ m, que corresponde al contorno total del círculo."
+        },
+        {
+          "texto": "El arco mayor de ángulo menor $\\alpha$ mide «$r(2\\pi - \\alpha)$».",
+          "explicacion": "Se aplica cuando el sector pedido abarca más de media vuelta y solo se conoce el ángulo menor $\\alpha$ en radianes. Si r = 4 cm y $\\alpha = \\frac{\\pi}{2}$ rad, primero se resta $2\\pi - \\frac{\\pi}{2} = \\frac{3\\pi}{2}$ y luego se multiplica $4 \\times \\frac{3\\pi}{2} = 6\\pi$ cm."
+        },
+        {
+          "texto": "El «arco» es curvo y la cuerda es un segmento recto.",
+          "explicacion": "Ambos unen los mismos dos puntos de la circunferencia, pero el arco sigue la trayectoria circular mientras la cuerda cruza en línea recta por el interior. La fórmula de longitud de arco mide únicamente la porción curva."
+        },
+        {
+          "texto": "En grados sexagesimales el arco equivale a «$(\\theta \\div 360^{\\circ}) \\times 2\\pi r$».",
+          "explicacion": "La fracción $\\frac{\\theta}{360^{\\circ}}$ indica qué parte de la vuelta completa ocupa el arco. Con $\\theta = 60^{\\circ}$ y r = 6 cm, primero se divide $\\frac{60}{360} = \\frac{1}{6}$, luego se multiplica por $2\\pi \\times 6 = 12\\pi$ y resulta $2\\pi$ cm."
+        }
+      ]
+    },
+    {
+      "titulo": "Perímetro del sector circular",
+      "puntos": [
+        {
+          "texto": "El «perímetro» de un sector circular es $P = 2r + L$.",
+          "explicacion": "Aquí P es el perímetro, r es el radio y L es la longitud del arco. Con r = 5 cm y L = 4 cm, se calcula $2 \\times 5 = 10$ y se suma $10 + 4 = 14$ cm, que mide todo el borde exterior."
+        },
+        {
+          "texto": "El perímetro cierra la figura con dos radios y «arco».",
+          "explicacion": "A diferencia del cálculo que pide solo el arco curvo, el contorno completo incluye ambos lados rectos que salen del centro. Por eso se aplica la suma $2r + L$ tanto en sectores menores como en sectores mayores."
+        }
+      ]
+    },
+    {
+      "titulo": "Sectores circulares concéntricos",
+      "puntos": [
+        {
+          "texto": "Los arcos concéntricos cumplen la proporción «$L_1 \\div r_1 = L_2 \\div r_2$».",
+          "explicacion": "Se aplica cuando dos sectores comparten el mismo centro y el mismo ángulo central $\\theta$. Con $L_1 = 10$ cm, $r_1 = 5$ cm y $r_2 = 10$ cm, se iguala $\\frac{10}{5} = \\frac{L_2}{10}$, dando $2 = \\frac{L_2}{10}$ y $L_2 = 20$ cm."
+        },
+        {
+          "texto": "La razón arco entre radio permanece «constante» en igual ángulo.",
+          "explicacion": "Como ambos arcos subtienden el mismo ángulo central en radianes, el cociente entre cada arco y su respectivo radio siempre devuelve ese mismo valor angular."
+        },
+        {
+          "texto": "Con separación radial h, el ángulo es «$(L_2 - L_1) \\div h$».",
+          "explicacion": "Aquí $L_2$ es el arco mayor, $L_1$ es el arco menor y h es la distancia radial entre ellos. Si $L_2 = 10$ m, $L_1 = 4$ m y h = 3 m, se resta $10 - 4 = 6$ y se divide $6 \\div 3 = 2$ radianes."
+        },
+        {
+          "texto": "El arco intermedio x cumple «$(aL_2 + bL_1) \\div (a + b)$».",
+          "explicacion": "Se aplica cuando un arco intermedio x divide el tramo radial en a (junto al arco menor $L_1$) y b (junto al arco mayor $L_2$). Si $L_1 = 4$, $L_2 = 10$, a = 2 y b = 4, se opera $(2 \\times 10 + 4 \\times 4) \\div (2 + 4) = (20 + 16) \\div 6 = 36 \\div 6 = 6$."
+        },
+        {
+          "texto": "Duplicar el radio con igual ángulo «duplica» la longitud.",
+          "explicacion": "La longitud de arco es directamente proporcional al radio cuando $\\theta$ no cambia. Con $\\theta = 2$ rad y r = 3 cm, el arco mide $2 \\times 3 = 6$ cm; si r sube a 6 cm, el arco pasa a $2 \\times 6 = 12$ cm."
+        }
+      ]
+    },
+    {
+      "titulo": "Número de vueltas",
+      "puntos": [
+        {
+          "texto": "Una rueda sin resbalar da «$n = L_c \\div (2\\pi r)$» vueltas.",
+          "explicacion": "Aquí n es el número de vueltas, $L_c$ es la distancia recorrida por el centro y r es el radio de la rueda. Si $L_c = 24\\pi$ cm y r = 2 cm, se calcula $2\\pi \\times 2 = 4\\pi$ y se divide $\\frac{24\\pi}{4\\pi} = 6$ vueltas."
+        },
+        {
+          "texto": "Cada vuelta completa avanza una longitud igual a «$2\\pi r$».",
+          "explicacion": "Este mecanismo explica la fórmula de vueltas: al rodar sin resbalar, el borde completo de la rueda se desplaza sobre la pista una distancia exacta igual a su circunferencia."
+        },
+        {
+          "texto": "El ángulo total barrido cumple «$\\theta_B = 2\\pi n$» en radianes.",
+          "explicacion": "Aquí $\\theta_B$ representa el ángulo total girado por la rueda al completar n vueltas. Si una rueda da n = 3 vueltas, se sustituye $\\theta_B = 2\\pi \\times 3 = 6\\pi$ radianes girados."
+        },
+        {
+          "texto": "En superficie plana el centro recorre la pista: «$L_c = L$».",
+          "explicacion": "Cuando la rueda avanza sobre un tramo recto de longitud L, la trayectoria de su centro es paralela e igual en longitud a la superficie recorrida."
+        },
+        {
+          "texto": "En pista circular externa el centro recorre «$\\theta \\times (R + r)$».",
+          "explicacion": "Al rodar por fuera de una curva de radio R y ángulo $\\theta$ en radianes, el centro se aleja a distancia R + r. Si $\\theta = \\frac{\\pi}{2}$ rad, R = 8 cm y r = 2 cm, se suma $8 + 2 = 10$ y se multiplica $\\frac{\\pi}{2} \\times 10 = 5\\pi$ cm."
+        },
+        {
+          "texto": "En pista circular interna el centro recorre «$\\theta \\times (R - r)$».",
+          "explicacion": "Al rodar por dentro de una curva de radio R y ángulo $\\theta$ en radianes, el centro se acerca al origen y gira con radio R - r. Si $\\theta = \\frac{\\pi}{2}$ rad, R = 8 cm y r = 2 cm, se resta $8 - 2 = 6$ y se multiplica $\\frac{\\pi}{2} \\times 6 = 3\\pi$ cm."
+        },
+        {
+          "texto": "En pista curva el ángulo $\\theta$ se expresa en «radianes».",
+          "explicacion": "Tanto en recorridos externos como internos se aplica la fórmula fundamental al movimiento del centro, por lo que $\\theta$ debe estar obligatoriamente en radianes antes de multiplicar."
+        },
+        {
+          "texto": "Al rodear un polígono convexo da «$(2p \\div 2\\pi r) + 1$» vueltas.",
+          "explicacion": "Aquí 2p es el perímetro total del polígono cerrado y r es el radio de la rueda; se suma 1 por los giros en las esquinas. Si $2p = 12\\pi$ cm y r = 1 cm, primero se divide $\\frac{12\\pi}{2\\pi} = 6$ y luego se suma $6 + 1 = 7$ vueltas."
+        }
+      ]
+    },
+    {
+      "titulo": "Discos en contacto",
+      "puntos": [
+        {
+          "texto": "Discos en contacto cumplen la igualdad «$L_1 = L_2$».",
+          "explicacion": "Esta misma relación rige cuando dos discos se unen con faja o cadena sin resbalar. Sus bordes avanzan la misma longitud de arco durante el mismo tiempo."
+        },
+        {
+          "texto": "En radianes dos discos en contacto cumplen «$\\theta_1 r_1 = \\theta_2 r_2$».",
+          "explicacion": "Aquí $\\theta_1$ y $\\theta_2$ son los ángulos girados en radianes, y $r_1$ y $r_2$ los radios respectivos. Si $\\theta_1 = 4$ rad, $r_1 = 3$ cm y $r_2 = 6$ cm, se iguala $4 \\times 3 = \\theta_2 \\times 6$, quedando $12 = 6\\theta_2$ y $\\theta_2 = 2$ rad."
+        },
+        {
+          "texto": "Con vueltas dos discos en contacto cumplen «$n_1 r_1 = n_2 r_2$».",
+          "explicacion": "Se deduce al sustituir $\\theta = 2\\pi n$ en ambos lados y cancelar $2\\pi$, vinculando vueltas $n_1$ y $n_2$ con sus radios. Si $n_1 = 2$, $r_1 = 6$ cm y $r_2 = 4$ cm, se iguala $2 \\times 6 = n_2 \\times 4$, dando $12 = 4n_2$ y $n_2 = 3$ vueltas."
+        }
+      ]
+    },
+    {
+      "titulo": "Discos concéntricos",
+      "puntos": [
+        {
+          "texto": "Discos con eje común giran igual ángulo: «$\\theta_1 = \\theta_2$».",
+          "explicacion": "Al estar fijos al mismo eje rígido, ambos discos barren exactamente el mismo ángulo de manera simultánea, aunque tengan radios distintos."
+        },
+        {
+          "texto": "Discos concéntricos realizan igual número de vueltas: «$n_1 = n_2$».",
+          "explicacion": "Como el ángulo girado es idéntico para ambos discos, al dividir $\\theta_1 = \\theta_2$ entre $2\\pi$ se obtiene exactamente la misma cantidad de vueltas en los dos."
+        },
+        {
+          "texto": "Sus arcos mantienen la proporción «$L_1 \\div r_1 = L_2 \\div r_2$».",
+          "explicacion": "Al compartir ángulo central en radianes, el disco de mayor radio recorre un arco más largo. Si $L_1 = 8$ cm, $r_1 = 2$ cm y $r_2 = 3$ cm, se plantea $\\frac{8}{2} = \\frac{L_2}{3}$, dando $4 = \\frac{L_2}{3}$ y $L_2 = 12$ cm."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo de 12 cm de longitud describe un arco al girar un ángulo central de $\\frac{\\pi}{4}$ radianes. Según la relación entre el arco, el ángulo central y el radio, la longitud de la trayectoria curva recorrida por el extremo es",
+      "opts": [
+        "$3\\pi$ cm",
+        "$4\\pi$ cm",
+        "$6\\pi$ cm",
+        "$9\\pi$ cm",
+        "$12\\pi$ cm"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos son el radio $r = 12$ cm y el ángulo central $\\theta = \\frac{\\pi}{4}$ rad. Se aplica $L = \\theta \\times r$, sustituyendo $L = \\frac{\\pi}{4} \\times 12 = 3\\pi$ cm. Esta respuesta es válida porque el ángulo está en radianes y coincide la unidad lineal. El distractor $4\\pi$ cm sale de dividir entre 3; $6\\pi$ cm usa $\\frac{\\pi}{2}$; $9\\pi$ cm usa $\\frac{3\\pi}{4}$ y $12\\pi$ cm omite la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico intenta hallar el arco de un sector con radio 5 cm y ángulo central de $36^{\\circ}$ multiplicando directamente $5 \\times 36 = 180$ cm. Para corregir ese procedimiento usando $L = \\theta \\times r$, primero corresponde",
+      "opts": [
+        "dividir el radio entre cinco",
+        "duplicar la medida del ángulo",
+        "convertir los grados a radianes",
+        "restar el ángulo de 180°",
+        "elevar el radio al cuadrado"
+      ],
+      "correct": 2,
+      "explicacion": "Los datos son $r = 5$ cm y el ángulo $36^{\\circ}$. La relación $L = \\theta \\times r$ exige que $\\theta$ esté expresado en radianes. Por eso, primero debe convertirse $36^{\\circ}$ a radianes antes de multiplicar por 5. Las demás opciones alteran el radio o el ángulo sin cambiar la unidad angular, manteniendo inválido el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una maqueta circular de radio 20 cm, un estudiante desea hallar la longitud de arco en metros para un ángulo central de $0,5$ radianes. La conversión correcta antes de operar con $L = \\theta \\times r$ produce un arco de",
+      "opts": [
+        "0,01 m",
+        "1 m",
+        "10 m",
+        "0,2 m",
+        "0,1 m"
+      ],
+      "correct": 4,
+      "explicacion": "Los datos son $r = 20$ cm y $\\theta = 0,5$ rad. Como el arco y el radio comparten la misma unidad lineal, se convierte primero $20$ cm a $0,2$ m. Luego se multiplica $L = 0,5 \\times 0,2 = 0,1$ m. El distractor $10$ m resulta de no convertir los centímetros; $0,01$ m divide de más entre 10; $1$ m mueve mal la coma y $0,2$ m olvida multiplicar por $0,5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un jardinero delimita un borde curvo de $15$ m de longitud ubicado a $6$ m de distancia del centro de una fuente. Al evaluar la medida del ángulo central correspondiente en radianes, el valor que obtiene es",
+      "opts": [
+        "0,4 rad",
+        "2,5 rad",
+        "2,0 rad",
+        "3,0 rad",
+        "9,0 rad"
+      ],
+      "correct": 1,
+      "explicacion": "Los datos son el arco $L = 15$ m y el radio $r = 6$ m. Como el ángulo en radianes equivale a la razón $L \\div r$, se opera $\\theta = \\frac{15}{6} = 2,5$ rad. El valor es válido porque está expresado en radianes y ambas longitudes están en metros. El distractor $0,4$ rad invierte la división ($6 \\div 15$); $9,0$ rad resta en lugar de dividir; $2,0$ y $3,0$ rad redondean incorrectamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para diseñar un sector circular simple a partir de una pieza de cartón, un diseñador evalúa posibles medidas de su ángulo central $\\theta$:\nI. $\\theta = 0$ rad\nII. $\\theta = \\frac{3\\pi}{2}$ rad\nIII. $\\theta = 2\\pi$ rad\nIV. $\\theta = \\frac{5\\pi}{2}$ rad\nLas medidas que cumplen la condición de existencia de un sector simple son",
+      "opts": [
+        "Solo II",
+        "I y II",
+        "I, II y III",
+        "II y III",
+        "II, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "La condición de un sector circular simple es $0 < \\theta \\le 2\\pi$. I es falsa porque $\\theta = 0$ no forma arco; II es verdadera porque $\\frac{3\\pi}{2}$ está dentro del intervalo; III es verdadera porque $2\\pi$ es el extremo superior inclusivo (circunferencia completa); IV es falsa porque $\\frac{5\\pi}{2}$ supera una vuelta. Solo II y III cumplen la condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pista de pruebas tiene forma circular y su centro dista $18$ m de cualquier punto del carril. Si un ciclista completa exactamente una vuelta sin desviarse, la longitud total que recorre es",
+      "opts": [
+        "$9\\pi$ m",
+        "$18\\pi$ m",
+        "$36\\pi$ m",
+        "$24\\pi$ m",
+        "$72\\pi$ m"
+      ],
+      "correct": 2,
+      "explicacion": "El dato relevante es el radio $r = 18$ m. Una vuelta completa corresponde a $\\theta = 2\\pi$, por lo que se aplica $L = 2\\pi r = 2\\pi \\times 18 = 36\\pi$ m. El distractor $18\\pi$ m olvida multiplicar por 2; $9\\pi$ m divide entre 2; $72\\pi$ m multiplica por 4 y $24\\pi$ m confunde el factor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una bandeja circular de $9$ cm de radio se realiza un corte que retira un ángulo menor de $\\frac{\\pi}{3}$ radianes. La longitud del arco mayor que permanece en el borde de la bandeja es",
+      "opts": [
+        "$15\\pi$ cm",
+        "$3\\pi$ cm",
+        "$12\\pi$ cm",
+        "$18\\pi$ cm",
+        "$21\\pi$ cm"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos son $r = 9$ cm y el ángulo menor $\\alpha = \\frac{\\pi}{3}$ rad. Para el arco mayor se aplica $L = r(2\\pi - \\alpha)$. Primero se resta $2\\pi - \\frac{\\pi}{3} = \\frac{5\\pi}{3}$ rad; luego se multiplica $9 \\times \\frac{5\\pi}{3} = 15\\pi$ cm. El distractor $3\\pi$ cm corresponde al arco menor retirado; $18\\pi$ cm es la circunferencia completa; $12\\pi$ y $21\\pi$ cm provienen de restas erróneas de la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos marcas A y B sobre el borde de una mesa circular de radio $10$ cm se unen con una cinta tensa en línea recta y otra cinta pegada al borde. Al comparar ambas medidas con $L = \\theta \\times r$, se concluye que",
+      "opts": [
+        "la cuerda se calcula con la fórmula",
+        "ambas cintas miden siempre lo mismo",
+        "la recta supera siempre al arco curvo",
+        "ninguna usa puntos de la circunferencia",
+        "el arco sigue la curva del borde"
+      ],
+      "correct": 4,
+      "explicacion": "Entre dos puntos de una circunferencia existen el arco (porción curva del contorno) y la cuerda (segmento recto interior). La fórmula de longitud de arco mide únicamente la trayectoria curva pegada al borde. Las demás opciones confunden el segmento recto con la curva o afirman igualdades incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El brazo de un aspersor mide $15$ m y cubre una región angular de $72^{\\circ}$ al girar. Aplicando la expresión directa para grados sexagesimales, la longitud del arco que traza el extremo del aspersor es",
+      "opts": [
+        "$3\\pi$ m",
+        "$5\\pi$ m",
+        "$9\\pi$ m",
+        "$6\\pi$ m",
+        "$12\\pi$ m"
+      ],
+      "correct": 3,
+      "explicacion": "Los datos son $r = 15$ m y $\\theta = 72^{\\circ}$. Se aplica $L = \\frac{\\theta}{360^{\\circ}} \\times 2\\pi r$. Primero se simplifica $\\frac{72}{360} = \\frac{1}{5}$. Luego se calcula $2\\pi \\times 15 = 30\\pi$ y se multiplica $\\frac{1}{5} \\times 30\\pi = 6\\pi$ m. El distractor $3\\pi$ m olvida multiplicar por 2; $5\\pi$ m divide entre 6; $9\\pi$ y $12\\pi$ m usan fracciones equivocadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno tiene forma de sector circular cuyo radio mide $14$ m y su arco exterior mide $11$ m. Si se desea cercar todo su contorno con una sola vuelta de alambre, la longitud necesaria es",
+      "opts": [
+        "25 m",
+        "39 m",
+        "28 m",
+        "36 m",
+        "50 m"
+      ],
+      "correct": 1,
+      "explicacion": "Los datos son $r = 14$ m y $L = 11$ m. El perímetro de un sector circular se obtiene con $P = 2r + L$. Primero se multiplica $2 \\times 14 = 28$ m por los dos radios; luego se suma $28 + 11 = 39$ m. El distractor $25$ m suma solo un radio; $28$ m omite el arco; $36$ m duplica el arco y $50$ m duplica toda la suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para elaborar una rebanada metálica con forma de sector circular de radio $r$ y arco $L$, se analizan las siguientes afirmaciones sobre su borde:\nI. El contorno completo incluye ambos lados rectos.\nII. En un sector mayor deja de sumarse un radio.\nIII. La longitud del arco representa solo una parte del contorno.\nLas afirmaciones correctas son",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "El sector circular se cierra siempre con dos radios y su arco. Por eso I es verdadera y III también es verdadera, ya que el arco no abarca los radios. II es falsa porque en un sector mayor se conserva la suma de los dos radios y el arco."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos sectores circulares concéntricos comparten un ángulo central. El arco menor mide $8$ cm con radio $4$ cm, mientras que el sector mayor tiene un radio de $10$ cm. La longitud del arco mayor es",
+      "opts": [
+        "14 cm",
+        "16 cm",
+        "20 cm",
+        "18 cm",
+        "24 cm"
+      ],
+      "correct": 2,
+      "explicacion": "Los datos son $L_1 = 8$ cm, $r_1 = 4$ cm y $r_2 = 10$ cm. Por compartir ángulo central, se cumple $\\frac{L_1}{r_1} = \\frac{L_2}{r_2}$. Al sustituir, $\\frac{8}{4} = \\frac{L_2}{10}$, lo que da $2 = \\frac{L_2}{10}$ y $L_2 = 20$ cm. El distractor $14$ cm suma la diferencia de radios ($8 + 6$); $16$ cm duplica $8$; $24$ cm usa factor 3 y $18$ cm opera mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres corredores avanzan sobre carriles concéntricos distintos recorriendo un mismo sector angular del estadio. Si cada uno calcula el cociente entre su distancia curva recorrida y el radio de su carril, se obtiene que",
+      "opts": [
+        "los tres cocientes son siempre iguales",
+        "el carril exterior da mayor cociente",
+        "el carril interior da mayor cociente",
+        "cada cociente crece con el radio",
+        "el cociente depende del perímetro total"
+      ],
+      "correct": 0,
+      "explicacion": "Como los tres carriles comparten el mismo ángulo central $\\theta$, la razón longitud de arco entre radio permanece constante e igual a $\\theta$ en radianes. Por ello, los tres cocientes coinciden exactamente sin importar el tamaño de cada radio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre dos bordes curvos concéntricos separados por una distancia radial de $4$ m, el arco exterior mide $18$ m y el arco interior mide $10$ m. La medida del ángulo central en radianes es",
+      "opts": [
+        "1,5 rad",
+        "2,5 rad",
+        "3,0 rad",
+        "2,0 rad",
+        "7,0 rad"
+      ],
+      "correct": 3,
+      "explicacion": "Los datos son $L_2 = 18$ m, $L_1 = 10$ m y la separación $h = 4$ m. Se aplica $\\theta = \\frac{L_2 - L_1}{h}$. Primero se resta $18 - 10 = 8$ m; luego se divide $8 \\div 4 = 2$ rad. El distractor $7,0$ rad suma los arcos en vez de restarlos ($28 \\div 4$); $2,5$ rad usa solo $L_1$; $1,5$ y $3,0$ rad cometen errores de división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En dos sectores concéntricos, el arco menor mide $6$ cm y el mayor mide $18$ cm. Un arco intermedio x divide la separación radial en un tramo de $2$ cm junto al arco menor y otro de $4$ cm junto al mayor. La longitud de x es",
+      "opts": [
+        "8 cm",
+        "10 cm",
+        "12 cm",
+        "14 cm",
+        "15 cm"
+      ],
+      "correct": 1,
+      "explicacion": "Los datos son $L_1 = 6$, $L_2 = 18$, $a = 2$ (colindante con $L_1$) y $b = 4$ (colindante con $L_2$). Se aplica $x = \\frac{aL_2 + bL_1}{a + b}$. Al sustituir, $\\frac{2(18) + 4(6)}{2 + 4} = \\frac{36 + 24}{6} = \\frac{60}{6} = 10$ cm. El distractor $14$ cm invierte los pesos asignando $4$ a $L_2$ y $2$ a $L_1$; $12$ cm toma el promedio simple; $8$ y $15$ cm surgen de errores de suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sector circular tiene radio $r$ y ángulo central fijo $\\theta$. Si se modifica únicamente el radio sin alterar el ángulo, evalúe las siguientes proposiciones:\nI. Al duplicar el radio, la longitud de arco se duplica.\nII. Si el radio aumenta tres veces, el arco aumenta nueve veces.\nIII. Al mantener ambos iguales, el arco no varía.\nLas proposiciones verdaderas son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "En $L = \\theta \\times r$, con $\\theta$ fijo, el arco varía proporcionalmente al radio. Por ello I es verdadera (factor 2) y III es verdadera. II es falsa porque triplicar el radio triplica la longitud de arco, no la multiplica por nueve."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El centro de una rueda de $3$ cm de radio se desplaza $30\\pi$ cm rodando sin resbalar. El número completo de vueltas que realiza dicha rueda durante el trayecto es",
+      "opts": [
+        "5 vueltas",
+        "3 vueltas",
+        "6 vueltas",
+        "10 vueltas",
+        "15 vueltas"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos son $L_c = 30\\pi$ cm y $r = 3$ cm. Se aplica $n = \\frac{L_c}{2\\pi r}$. Primero se calcula $2\\pi \\times 3 = 6\\pi$ cm; luego se divide $\\frac{30\\pi}{6\\pi} = 5$ vueltas. El distractor $10$ vueltas olvida el factor 2 del denominador; $3$ vueltas divide mal; $6$ y $15$ vueltas confunden radio o diámetro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un rodillo cilíndrico de pintura tiene un radio de $4$ cm y deja una marca continua sobre una pared sin resbalar. Si el rodillo da exactamente una vuelta completa, la longitud pintada es",
+      "opts": [
+        "$4\\pi$ cm",
+        "$6\\pi$ cm",
+        "$8\\pi$ cm",
+        "$12\\pi$ cm",
+        "$16\\pi$ cm"
+      ],
+      "correct": 2,
+      "explicacion": "El dato es $r = 4$ cm. Cada vuelta completa sin resbalar avanza una longitud igual a la circunferencia $2\\pi r$. Al sustituir se obtiene $2\\pi \\times 4 = 8\\pi$ cm. El distractor $4\\pi$ cm omite multiplicar por 2; $16\\pi$ cm eleva el radio al cuadrado; $6\\pi$ y $12\\pi$ cm usan múltiplos incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rueda realiza $4,5$ vueltas completas mientras se traslada por una rampa. El ángulo total barrido por un punto de su borde, expresado en radianes, es igual a",
+      "opts": [
+        "$4,5\\pi$ rad",
+        "$9\\pi$ rad",
+        "$6\\pi$ rad",
+        "$8\\pi$ rad",
+        "$18\\pi$ rad"
+      ],
+      "correct": 1,
+      "explicacion": "El dato es $n = 4,5$ vueltas. El ángulo total barrido en radianes se obtiene con $\\theta_B = 2\\pi n$. Al sustituir se multiplica $2\\pi \\times 4,5 = 9\\pi$ rad. El distractor $4,5\\pi$ rad olvida multiplicar por 2; $8\\pi$ rad trunca la parte decimal; $18\\pi$ rad multiplica por 4 y $6\\pi$ rad calcula mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carrete de radio $5$ cm rueda en línea recta sobre una mesa horizontal desde un extremo hasta otro separados por $40$ cm. Para calcular las vueltas del carrete, la distancia $L_c$ que debe usarse es",
+      "opts": [
+        "30 cm",
+        "35 cm",
+        "45 cm",
+        "40 cm",
+        "50 cm"
+      ],
+      "correct": 3,
+      "explicacion": "En una superficie plana, la trayectoria del centro coincide exactamente con la longitud de la pista ($L_c = L$). Como la distancia recta mide $40$ cm, debe utilizarse $L_c = 40$ cm. Los distractores $35$ y $45$ cm restan o suman un radio innecesariamente; $30$ y $50$ cm restan o suman el diámetro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una moneda de radio $1$ cm rueda por el exterior de un disco fijo de radio $7$ cm, barriendo un ángulo central de $\\frac{\\pi}{2}$ radianes sobre el disco. La distancia recorrida por el centro de la moneda es",
+      "opts": [
+        "$4\\pi$ cm",
+        "$3\\pi$ cm",
+        "$3,5\\pi$ cm",
+        "$4,5\\pi$ cm",
+        "$8\\pi$ cm"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos son $R = 7$ cm, $r = 1$ cm y $\\theta = \\frac{\\pi}{2}$ rad. En pista circular externa se aplica $L_c = \\theta(R + r)$. Primero se suma $7 + 1 = 8$ cm; luego se multiplica $\\frac{\\pi}{2} \\times 8 = 4\\pi$ cm. El distractor $3\\pi$ cm resta los radios (caso interno); $3,5\\pi$ cm ignora el radio de la moneda; $8\\pi$ cm omite dividir entre 2 y $4,5\\pi$ cm suma dos veces el radio menor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rueda de radio $2$ cm gira por el interior de un aro fijo de radio $10$ cm, describiendo un ángulo central de $\\frac{\\pi}{4}$ radianes respecto al centro del aro. La distancia que avanza el centro de la rueda es",
+      "opts": [
+        "$2,5\\pi$ cm",
+        "$3\\pi$ cm",
+        "$4\\pi$ cm",
+        "$8\\pi$ cm",
+        "$2\\pi$ cm"
+      ],
+      "correct": 4,
+      "explicacion": "Los datos son $R = 10$ cm, $r = 2$ cm y $\\theta = \\frac{\\pi}{4}$ rad. En pista circular interna se aplica $L_c = \\theta(R - r)$. Primero se resta $10 - 2 = 8$ cm; luego se multiplica $\\frac{\\pi}{4} \\times 8 = 2\\pi$ cm. El distractor $3\\pi$ cm suma los radios ($10 + 2$); $2,5\\pi$ cm omite restar $r$; $8\\pi$ cm no aplica $\\theta$ y $4\\pi$ cm usa $\\frac{\\pi}{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar el movimiento de una rueda sobre una pista curva de radio $R$ y ángulo $\\theta = 60^{\\circ}$, se proponen los siguientes pasos:\nI. Usar $\\theta = 60$ directamente en $\\theta(R + r)$.\nII. Convertir primero $60^{\\circ}$ a $\\frac{\\pi}{3}$ radianes.\nIII. Emplear el mismo criterio de radianes si la pista es interna.\nLos enunciados correctos son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "En pista curva el ángulo $\\theta$ debe expresarse siempre en radianes antes de aplicar $L_c = \\theta(R + r)$ o $L_c = \\theta(R - r)$. Por eso II y III son verdaderos, mientras I es falso al multiplicar directamente por grados sexagesimales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rueda de radio $2$ cm da una vuelta completa bordeando exteriormente un polígono convexo cerrado cuyo perímetro mide $16\\pi$ cm. El número total de vueltas que realiza la rueda es",
+      "opts": [
+        "3 vueltas",
+        "4 vueltas",
+        "6 vueltas",
+        "5 vueltas",
+        "9 vueltas"
+      ],
+      "correct": 3,
+      "explicacion": "Los datos son el perímetro $2p = 16\\pi$ cm y $r = 2$ cm. Al rodear un polígono convexo se aplica $n = \\frac{2p}{2\\pi r} + 1$. Primero se calcula $2\\pi \\times 2 = 4\\pi$ cm; luego se divide $\\frac{16\\pi}{4\\pi} = 4$ y se suma $4 + 1 = 5$ vueltas. El distractor $4$ vueltas olvida sumar 1 por las esquinas; $9$ vueltas omite el factor 2 en $2\\pi r$; $3$ y $6$ vueltas surgen de errores de división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos poleas de distinto tamaño están enlazadas mediante una faja tensa que no resbala. Mientras la polea menor avanza una longitud de arco de $12\\pi$ cm en su borde, la longitud recorrida en el borde de la polea mayor es",
+      "opts": [
+        "$6\\pi$ cm",
+        "$12\\pi$ cm",
+        "$10\\pi$ cm",
+        "$18\\pi$ cm",
+        "$24\\pi$ cm"
+      ],
+      "correct": 1,
+      "explicacion": "Al estar unidas por una faja sin resbalar, ambos discos cumplen $L_1 = L_2$. Como el borde de la polea menor recorre $12\\pi$ cm, el borde de la polea mayor recorre exactamente $12\\pi$ cm en el mismo tiempo. Los demás valores suponen erróneamente que el arco varía con el radio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos engranajes circulares en contacto tienen radios de $6$ cm y $4$ cm. Si el engranaje mayor gira un ángulo de $\\frac{\\pi}{3}$ radianes, el ángulo que gira el engranaje menor en radianes es",
+      "opts": [
+        "$\\frac{\\pi}{6}$ rad",
+        "$\\frac{2\\pi}{9}$ rad",
+        "$\\frac{\\pi}{2}$ rad",
+        "$\\frac{\\pi}{3}$ rad",
+        "$\\frac{2\\pi}{3}$ rad"
+      ],
+      "correct": 2,
+      "explicacion": "Los datos son $r_1 = 6$ cm, $\\theta_1 = \\frac{\\pi}{3}$ rad y $r_2 = 4$ cm. En discos en contacto se cumple $\\theta_1 r_1 = \\theta_2 r_2$. Al sustituir, $\\frac{\\pi}{3} \\times 6 = \\theta_2 \\times 4$, que da $2\\pi = 4\\theta_2$ y $\\theta_2 = \\frac{\\pi}{2}$ rad. El distractor $\\frac{2\\pi}{9}$ rad invierte los radios; $\\frac{\\pi}{3}$ rad iguala ángulos; $\\frac{\\pi}{6}$ y $\\frac{2\\pi}{3}$ rad despejan incorrectamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema con faja conecta un disco A de radio $3$ cm con un disco B de radio $9$ cm. Si A da $6$ vueltas, analice los enunciados:\nI. El disco B realiza $2$ vueltas.\nII. Ambos discos dan exactamente $6$ vueltas.\nIII. Al multiplicar vueltas por radio se obtiene $18$ en ambos.\nLos enunciados verdaderos son",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "En discos con faja se cumple $n_1 r_1 = n_2 r_2$. Para A se obtiene $6 \\times 3 = 18$; para B, $n_2 \\times 9 = 18$, de donde $n_2 = 2$ vueltas. Por lo tanto, I y III son verdaderos, mientras II es falso porque ese comportamiento corresponde a discos con eje común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos discos de radios $5$ cm y $12$ cm están soldados a un mismo eje rígido. Si el disco pequeño gira un ángulo de $\\frac{2\\pi}{5}$ radianes, el ángulo girado por el disco grande es",
+      "opts": [
+        "$\\frac{2\\pi}{5}$ rad",
+        "$\\frac{\\pi}{6}$ rad",
+        "$\\frac{3\\pi}{5}$ rad",
+        "$\\frac{24\\pi}{25}$ rad",
+        "$2\\pi$ rad"
+      ],
+      "correct": 0,
+      "explicacion": "Los discos unidos por un eje común son concéntricos y cumplen $\\theta_1 = \\theta_2$. Al estar fijos entre sí, barren exactamente el mismo ángulo sin importar sus radios, por lo que el disco grande también gira $\\frac{2\\pi}{5}$ rad. El distractor $\\frac{\\pi}{6}$ rad y $\\frac{24\\pi}{25}$ rad aplican por error la fórmula de discos en contacto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rueda menor de radio $2$ cm y otra mayor de radio $6$ cm comparten un eje común. Si la rueda mayor realiza $15$ vueltas en cierto intervalo, el número de vueltas de la rueda menor es",
+      "opts": [
+        "5 vueltas",
+        "10 vueltas",
+        "30 vueltas",
+        "15 vueltas",
+        "45 vueltas"
+      ],
+      "correct": 3,
+      "explicacion": "Al compartir eje común, ambos discos cumplen $n_1 = n_2$. Por ello, mientras la rueda mayor da $15$ vueltas, la rueda menor también realiza exactamente $15$ vueltas. Los distractores $5$ y $45$ vueltas aplican indebidamente la relación $n_1 r_1 = n_2 r_2$ de discos en contacto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un mecanismo de eje común, el disco interior tiene radio $3$ cm y recorre un arco de $12$ cm. Si el disco exterior tiene radio $7$ cm, la longitud de arco que recorre un punto de su borde es",
+      "opts": [
+        "16 cm",
+        "28 cm",
+        "21 cm",
+        "24 cm",
+        "36 cm"
+      ],
+      "correct": 1,
+      "explicacion": "Los datos son $r_1 = 3$ cm, $L_1 = 12$ cm y $r_2 = 7$ cm. Al ser concéntricos cumplen $\\frac{L_1}{r_1} = \\frac{L_2}{r_2}$. Sustituyendo, $\\frac{12}{3} = \\frac{L_2}{7}$, que da $4 = \\frac{L_2}{7}$ y $L_2 = 28$ cm. El distractor $16$ cm suma la diferencia de radios ($12 + 4$); $21$ cm usa factor 3; $24$ cm duplica $12$ y $36$ cm multiplica $12 \\times 3$."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sector circular tiene radio $6$ cm y un ángulo central de $2$ radianes. Si se calcula primero su longitud de arco y luego su perímetro total, el valor numérico del perímetro en centímetros es",
+      "opts": [
+        "12",
+        "24",
+        "18",
+        "20",
+        "30"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se halla el arco usando $L = \\theta \\times r = 2 \\times 6 = 12$ cm.\n2. Se calcula el perímetro con $P = 2r + L = 2(6) + 12 = 12 + 12 = 24$ cm.\n3. Verificación: el sector contiene dos radios de $6$ cm y un arco de $12$ cm, sumando $24$ cm."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos sectores concéntricos comparten un ángulo central de $\\frac{\\pi}{3}$ radianes. El radio menor es $3$ cm y el radio mayor es $6$ cm. Evalúe cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "El arco menor mide $\\pi$ cm.",
+          "correct": true
+        },
+        {
+          "texto": "El arco mayor mide $3\\pi$ cm.",
+          "correct": false
+        },
+        {
+          "texto": "La razón arco entre radio es igual en ambos sectores.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Arco menor: $L_1 = \\frac{\\pi}{3} \\times 3 = \\pi$ cm (verdadero).\n2. Arco mayor: al duplicar el radio se duplica el arco, $L_2 = \\frac{\\pi}{3} \\times 6 = 2\\pi$ cm, no $3\\pi$ cm (falso).\n3. Ambos comparten ángulo central $\\theta = \\frac{\\pi}{3}$, por lo que $L_1 \\div r_1 = L_2 \\div r_2$ (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una rueda de radio $2$ cm avanza en superficie plana $L = 16\\pi$ cm. Como la trayectoria del centro cumple ___1___, el número de vueltas es ___2___ y su ángulo total barrido es ___3___ rad.",
+      "opts": [
+        [
+          "$L_c = L$",
+          "8",
+          "$4\\pi$"
+        ],
+        [
+          "$L_c = 2L$",
+          "4",
+          "$8\\pi$"
+        ],
+        [
+          "$L_c = L$",
+          "4",
+          "$4\\pi$"
+        ],
+        [
+          "$L_c = L$",
+          "4",
+          "$8\\pi$"
+        ],
+        [
+          "$L_c = 2L$",
+          "8",
+          "$16\\pi$"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. En superficie plana se cumple $L_c = L = 16\\pi$ cm.\n2. Número de vueltas: $n = \\frac{16\\pi}{2\\pi \\times 2} = \\frac{16\\pi}{4\\pi} = 4$ vueltas.\n3. Ángulo total barrido: $\\theta_B = 2\\pi n = 2\\pi \\times 4 = 8\\pi$ rad."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada acoplamiento entre dos discos de radios $r_1$ y $r_2$ con la igualdad que le corresponde:",
+      "columnaA": [
+        "1. Unidos por faja sin resbalar",
+        "2. Soldados a un eje común",
+        "3. En contacto por el borde"
+      ],
+      "columnaB": [
+        "a) $n_1 = n_2$ y $\\theta_1 = \\theta_2$",
+        "b) $L_1 = L_2$ y $n_1 r_1 = n_2 r_2$",
+        "c) $\\theta_1 r_1 = \\theta_2 r_2$"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Unidos por faja cumplen igualdad de arcos $L_1 = L_2$ y $n_1 r_1 = n_2 r_2$ (1b).\n2. Soldados a un eje común son concéntricos, giran igual ángulo y dan las mismas vueltas (2a).\n3. En contacto cumplen $\\theta_1 r_1 = \\theta_2 r_2$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una circunferencia de radio $6$ cm se retira un sector menor de $60^{\\circ}$. Si se calcula la longitud del arco mayor restante en forma $k\\pi$ cm, el valor numérico de $k$ es",
+      "opts": [
+        "2",
+        "6",
+        "8",
+        "12",
+        "10"
+      ],
+      "correct": 4,
+      "explicacion": "1. Se convierte el ángulo menor: $60^{\\circ} = \\frac{\\pi}{3}$ rad.\n2. Se calcula el ángulo del arco mayor: $2\\pi - \\frac{\\pi}{3} = \\frac{5\\pi}{3}$ rad.\n3. Se obtiene el arco mayor: $L = 6 \\times \\frac{5\\pi}{3} = 10\\pi$ cm, por lo que $k = 10$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una señal de parque tiene forma de sector circular con radio $10$ m y ángulo central de $90^{\\circ}$. Si se usa $\\pi = 3,14$ para estimar el perímetro total que debe pintarse, el valor en metros es",
+      "opts": [
+        "15,7",
+        "25,7",
+        "35,7",
+        "31,4",
+        "41,4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Se convierte $90^{\\circ}$ a radianes: $\\theta = \\frac{\\pi}{2}$ rad.\n2. Se calcula el arco: $L = \\frac{\\pi}{2} \\times 10 = 5\\pi = 5 \\times 3,14 = 15,7$ m.\n3. Se halla el perímetro: $P = 2r + L = 2(10) + 15,7 = 35,7$ m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una rueda de radio $1$ cm rodea exteriormente una mesa circular de radio $5$ cm barriendo un ángulo de $\\pi$ radianes respecto al centro de la mesa. Analice las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El centro de la rueda recorre $6\\pi$ cm.",
+          "correct": true
+        },
+        {
+          "texto": "La rueda realiza exactamente $3$ vueltas.",
+          "correct": true
+        },
+        {
+          "texto": "El ángulo total barrido por la rueda es $3\\pi$ rad.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Pista externa: $L_c = \\theta(R + r) = \\pi(5 + 1) = 6\\pi$ cm (verdadero).\n2. Vueltas: $n = \\frac{6\\pi}{2\\pi(1)} = 3$ vueltas (verdadero).\n3. Ángulo total barrido: $\\theta_B = 2\\pi n = 2\\pi(3) = 6\\pi$ rad, no $3\\pi$ rad (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Entre dos vallas curvas de longitudes $4$ m y $12$ m separadas radialmente $4$ m, el ángulo central es ___1___ rad. Si una valla intermedia divide la separación en $1$ m junto al arco menor y $3$ m junto al mayor, su longitud es ___2___ m.",
+      "opts": [
+        [
+          "4",
+          "6"
+        ],
+        [
+          "2",
+          "6"
+        ],
+        [
+          "2",
+          "10"
+        ],
+        [
+          "4",
+          "10"
+        ],
+        [
+          "2",
+          "8"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Ángulo central: $\\theta = \\frac{L_2 - L_1}{h} = \\frac{12 - 4}{4} = \\frac{8}{4} = 2$ rad.\n2. Arco intermedio: con $a = 1$ (junto a $L_1 = 4$) y $b = 3$ (junto a $L_2 = 12$), $x = \\frac{1(12) + 3(4)}{1 + 3} = \\frac{12 + 12}{4} = 6$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un rodillo de radio $1$ cm rodea por fuera un jardín triangular cerrado cuyo perímetro mide $10\\pi$ cm. Si se multiplica el número de vueltas obtenidas por $2$ para hallar el coeficiente de $\\pi$ en el ángulo barrido, dicho número es",
+      "opts": [
+        "5",
+        "6",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct": 4,
+      "explicacion": "1. En un polígono convexo cerrado: $n = \\frac{2p}{2\\pi r} + 1 = \\frac{10\\pi}{2\\pi(1)} + 1 = 5 + 1 = 6$ vueltas.\n2. Ángulo barrido: $\\theta_B = 2\\pi n = 2\\pi(6) = 12\\pi$ rad.\n3. El coeficiente de $\\pi$ solicitado es $12$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una rueda de radio $r = 2$ cm se desplaza por distintas pistas. Relacione cada recorrido con la distancia $L_c$ de su centro:",
+      "columnaA": [
+        "1. Pista plana de $10\\pi$ cm",
+        "2. Exterior a disco $R = 8$ cm, $\\theta = \\pi$",
+        "3. Interior a aro $R = 8$ cm, $\\theta = \\pi$"
+      ],
+      "columnaB": [
+        "a) $6\\pi$ cm",
+        "b) $10\\pi$ cm (externo)",
+        "c) $10\\pi$ cm (plano)"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. En pista plana $L_c = L = 10\\pi$ cm (1c).\n2. En pista externa $L_c = \\pi(8 + 2) = 10\\pi$ cm (2b).\n3. En pista interna $L_c = \\pi(8 - 2) = 6\\pi$ cm (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un disco A ($r_A = 4$ cm) se une por faja a un disco B ($r_B = 2$ cm), y B comparte eje común con un disco C ($r_C = 5$ cm). Si A da $3$ vueltas, el número de vueltas que realiza C es",
+      "opts": [
+        "1,5",
+        "3",
+        "7,5",
+        "6",
+        "15"
+      ],
+      "correct": 3,
+      "explicacion": "1. Entre A y B (unidos por faja): $n_A r_A = n_B r_B$, por tanto $3(4) = n_B(2)$, dando $n_B = 6$ vueltas.\n2. Entre B y C (eje común): $n_C = n_B = 6$ vueltas.\n3. Verificación: el radio de C no modifica la cantidad de vueltas respecto a B porque comparten eje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos sectores concéntricos comparten un ángulo central de $60^{\\circ}$. El sector interior tiene radio $6$ cm y el exterior tiene separación radial $h = 3$ cm respecto al interior. Analice:\nI. El ángulo central en radianes es $\\frac{\\pi}{3}$.\nII. El arco interior mide $2\\pi$ cm.\nIII. El arco exterior mide $3\\pi$ cm.\nIV. La diferencia de arcos equivale a $2\\pi$ cm.\nSon correctas",
+      "opts": [
+        "Solo II",
+        "I y II",
+        "I, II y III",
+        "II y III",
+        "I, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. I verdadera: $60^{\\circ} = \\frac{\\pi}{3}$ rad.\n2. II verdadera: $L_1 = \\frac{\\pi}{3} \\times 6 = 2\\pi$ cm.\n3. III verdadera: radio exterior $6 + 3 = 9$ cm, luego $L_2 = \\frac{\\pi}{3} \\times 9 = 3\\pi$ cm.\n4. IV falsa: $L_2 - L_1 = 3\\pi - 2\\pi = \\pi$ cm, no $2\\pi$ cm."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una rueda ($r = 1$ cm) recorre un ángulo $\\theta = 2\\pi$ rad primero por fuera y luego por dentro de un aro de radio $R = 5$ cm. En el exterior da ___1___ vueltas, en el interior da ___2___ vueltas y la diferencia de recorridos de su centro es ___3___$\\pi$ cm.",
+      "opts": [
+        [
+          "4",
+          "6",
+          "4"
+        ],
+        [
+          "6",
+          "4",
+          "2"
+        ],
+        [
+          "5",
+          "4",
+          "2"
+        ],
+        [
+          "6",
+          "5",
+          "4"
+        ],
+        [
+          "6",
+          "4",
+          "4"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Exterior: $L_{c1} = 2\\pi(5 + 1) = 12\\pi$ cm, luego $n_1 = \\frac{12\\pi}{2\\pi(1)} = 6$ vueltas.\n2. Interior: $L_{c2} = 2\\pi(5 - 1) = 8\\pi$ cm, luego $n_2 = \\frac{8\\pi}{2\\pi(1)} = 4$ vueltas.\n3. Diferencia: $12\\pi - 8\\pi = 4\\pi$ cm."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "De un disco circular de radio $10$ cm se corta un sector menor de ángulo $\\alpha = \\frac{\\pi}{5}$ rad. Para la pieza restante (sector mayor), evalúe:",
+      "proposiciones": [
+        {
+          "texto": "El ángulo del sector mayor mide $\\frac{9\\pi}{5}$ rad.",
+          "correct": true
+        },
+        {
+          "texto": "El arco mayor mide $18\\pi$ cm.",
+          "correct": true
+        },
+        {
+          "texto": "El perímetro de la pieza restante es $10 + 18\\pi$ cm.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Ángulo mayor: $2\\pi - \\frac{\\pi}{5} = \\frac{9\\pi}{5}$ rad (verdadero).\n2. Arco mayor: $L = 10 \\times \\frac{9\\pi}{5} = 18\\pi$ cm (verdadero).\n3. Perímetro: incluye dos radios ($2 \\times 10 = 20$), luego $P = 20 + 18\\pi$ cm, no $10 + 18\\pi$ cm (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un disco A ($r_A = 6$ cm) está en contacto con B ($r_B = 2$ cm), y B comparte eje común con C ($r_C = 4$ cm). Si A gira $\\frac{\\pi}{3}$ rad, el arco recorrido por un punto del borde de C, expresado como $m\\pi$ cm, tiene $m$ igual a",
+      "opts": [
+        "1",
+        "4",
+        "2",
+        "3",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Contacto A-B: $\\theta_A r_A = \\theta_B r_B$, entonces $\\frac{\\pi}{3}(6) = \\theta_B(2)$, dando $\\theta_B = \\pi$ rad.\n2. Eje común B-C: $\\theta_C = \\theta_B = \\pi$ rad.\n3. Arco de C: $L_C = \\theta_C r_C = \\pi(4) = 4\\pi$ cm, por lo que $m = 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rueda de radio $r$ recorre el mismo ángulo $\\theta$ (radianes) sobre una pista circular externa y otra interna, ambas de radio $R$ ($R > r$). Evalúe:\nI. El recorrido del centro es mayor en la pista externa.\nII. El número de vueltas es mayor en la pista interna.\nIII. La suma de ambos recorridos del centro es $2\\theta R$.\nSon verdaderas",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. I verdadera: $\\theta(R + r) > \\theta(R - r)$ porque $r > 0$.\n2. II falsa: al recorrer menos distancia en la interna, da menos vueltas.\n3. III verdadera: $\\theta(R + r) + \\theta(R - r) = 2\\theta R$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada error cometido al resolver problemas de longitud de arco con la corrección correcta:",
+      "columnaA": [
+        "1. Calcular $n = \\frac{2p}{2\\pi r}$ al rodear un cuadrado",
+        "2. Usar $L = 60 \\times r$ para $\\theta = 60^{\\circ}$",
+        "3. Igualar $n_1 = n_2$ en discos con faja"
+      ],
+      "columnaB": [
+        "a) Convertir $60^{\\circ}$ a radianes antes",
+        "b) Aplicar $n_1 r_1 = n_2 r_2$",
+        "c) Sumar 1 vuelta por las esquinas"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Al rodear un polígono convexo cerrado se suma 1 vuelta por las esquinas (1c).\n2. La fórmula fundamental exige radianes, no grados (2a).\n3. Los discos unidos por faja cumplen $n_1 r_1 = n_2 r_2$, no igualdad de vueltas (3b)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se construyen dos arcos concéntricos de $4$ m y $10$ m separados radialmente por $h = 3$ m. El radio del arco menor es $r_1 = 2$ m. Verifique cada afirmación:",
+      "proposiciones": [
+        {
+          "texto": "El ángulo central cumple la condición $0 < \\theta \\le 2\\pi$.",
+          "correct": true
+        },
+        {
+          "texto": "El radio del sector mayor mide $5$ m.",
+          "correct": true
+        },
+        {
+          "texto": "El perímetro del sector mayor mide $15$ m.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Ángulo central: $\\theta = \\frac{10 - 4}{3} = 2$ rad, y $0 < 2 \\le 2\\pi \\approx 6,28$ (verdadero).\n2. Radio mayor: $r_2 = r_1 + h = 2 + 3 = 5$ m (verdadero).\n3. Perímetro del sector mayor: $P = 2r_2 + L_2 = 2(5) + 10 = 20$ m, no $15$ m (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos poleas en contacto tienen radios $r_1 = 3$ cm y $r_2 = 6$ cm. Si la menor da $4$ vueltas, su ángulo barrido es ___1___ rad, la mayor da ___2___ vueltas y el arco recorrido por ambas es ___3___ cm.",
+      "opts": [
+        [
+          "$4\\pi$",
+          "2",
+          "$12\\pi$"
+        ],
+        [
+          "$8\\pi$",
+          "8",
+          "$24\\pi$"
+        ],
+        [
+          "$8\\pi$",
+          "2",
+          "$24\\pi$"
+        ],
+        [
+          "$8\\pi$",
+          "2",
+          "$12\\pi$"
+        ],
+        [
+          "$4\\pi$",
+          "8",
+          "$48\\pi$"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Ángulo barrido de la menor: $\\theta_1 = 2\\pi n_1 = 2\\pi(4) = 8\\pi$ rad.\n2. Vueltas de la mayor: $n_1 r_1 = n_2 r_2$ implica $4(3) = n_2(6)$, dando $n_2 = 2$ vueltas.\n3. Arco recorrido: $L_1 = \\theta_1 r_1 = 8\\pi(3) = 24\\pi$ cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rueda de radio $5$ cm rodea un polígono convexo de perímetro $40\\pi$ cm y luego recorre la misma distancia en línea recta. Analice:\nI. En el polígono da $5$ vueltas completas.\nII. En la línea recta da $4$ vueltas completas.\nIII. El ángulo barrido en el polígono supera al de la recta en $2\\pi$ rad.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. En línea recta: $n = \\frac{40\\pi}{2\\pi(5)} = \\frac{40\\pi}{10\\pi} = 4$ vueltas (II verdadera).\n2. En polígono convexo: $n = 4 + 1 = 5$ vueltas (I verdadera).\n3. Diferencia de ángulos barridos: $2\\pi(5) - 2\\pi(4) = 10\\pi - 8\\pi = 2\\pi$ rad (III verdadera)."
+    }
+  ]
+}

@@ -80,6 +80,19 @@ function sendero(p) {
   return [d, losas];
 }
 
+// Reparte parejo: 52 niveles dan 11, 11, 10, 10, 10 (nunca sobra uno solo)
+export function repartirEnBloques(total, max) {
+  const cantidad = Math.max(1, Math.ceil(total / max));
+  const base = Math.floor(total / cantidad);
+  const extra = total % cantidad;
+  let inicio = 0;
+  return Array.from({ length: cantidad }, (_, i) => {
+    const bloque = { inicio, fin: inicio + base + (i < extra ? 1 : 0) };
+    inicio = bloque.fin;
+    return bloque;
+  });
+}
+
 export function useAngosto() {
   const consulta = "(max-width: 768px)";
   const [angosto, setAngosto] = useState(() => window.matchMedia(consulta).matches);
@@ -169,7 +182,7 @@ export default function MapaNiveles({
         <div className="map-scroll" ref={scrollRef}>
           <div className={`map-world ${className}`}>
             <Bosque />
-            <div className={`mapa__ruta mapa__ruta--${angosto ? "alto" : "ancho"} ${hayAntes ? "" : "mapa__ruta--inicio"}`}>
+            <div className={`mapa__ruta mapa__ruta--${angosto ? "alto" : "ancho"} ${hayAntes ? "" : "mapa__ruta--inicio"} ${hayDespues ? "" : `mapa__ruta--fin-${niveles.length}`}`}>
             {hayDespues &&
               placa(etapa + 1, `arriba mapa__placa--nivel-${niveles.length}`, "Siguiente bloque",
                 "M48 11L68 29H57V48H39V29H28Z")}

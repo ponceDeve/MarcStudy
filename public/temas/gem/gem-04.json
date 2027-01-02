@@ -1,0 +1,1082 @@
+{
+  "curso": "Geometría",
+  "tema": "Congruencia de triángulos",
+  "glosario": {
+    "congruencia": "Relación entre figuras con igual forma y tamaño.",
+    "elementos homólogos": "Lados y ángulos correspondientes entre dos triángulos congruentes.",
+    "traslación": "Movimiento geométrico que desplaza una figura sin girarla.",
+    "rotación": "Movimiento geométrico que gira una figura sobre un punto.",
+    "reflexión": "Movimiento geométrico que produce una imagen especular.",
+    "criterio": "Conjunto mínimo de datos que garantiza congruencia.",
+    "ángulo comprendido": "Ángulo formado directamente por dos lados dados.",
+    "cateto": "Cada uno de los lados del ángulo recto.",
+    "hipotenusa": "Lado opuesto al ángulo recto en un triángulo.",
+    "semejanza": "Relación de igual forma pero distinto tamaño posible.",
+    "bisectriz": "Rayo que divide un ángulo en dos iguales.",
+    "mediatriz": "Recta perpendicular a un segmento en su punto medio.",
+    "equidistar": "Estar a la misma distancia de dos referencias.",
+    "base media": "Segmento que une puntos medios de dos lados.",
+    "mediana": "Segmento desde un vértice hasta el punto medio opuesto."
+  },
+  "theory": [
+    {
+      "titulo": "Definición y correspondencia",
+      "puntos": [
+        {
+          "texto": "Dos «triángulos congruentes» tienen igual forma, tamaño y elementos homólogos.",
+          "explicacion": "Esta igualdad geométrica completa implica que sus tres lados y sus tres ángulos coinciden respectivamente. Al compararlos, los elementos homólogos ocupan la misma posición relativa dentro de cada figura.",
+          "imagen": "",
+          "imagen_idea": "Figura geométrica de dos triángulos congruentes rotulados como △ABC y △DEF, con marcas idénticas en sus lados correspondientes y arcos iguales en sus ángulos homólogos."
+        },
+        {
+          "texto": "La congruencia se cumple mediante «traslaciones», «rotaciones» o «reflexiones».",
+          "explicacion": "Estos movimientos rígidos cambian la posición o la orientación de la figura en el plano sin alterar sus medidas. No se permiten cambios de escala porque estos modificarían el tamaño original."
+        },
+        {
+          "texto": "La notación △ABC ≅ △DEF fija el orden exacto de correspondencia.",
+          "explicacion": "Al escribir los vértices en ese orden, se establece que A corresponde a D, B corresponde a E y C corresponde a F. Si se altera el orden de las letras, cambia la correspondencia entre lados y ángulos.",
+          "imagen": "",
+          "imagen_idea": "Diagrama de dos triángulos congruentes △ABC y △DEF dispuestos en distinta orientación, destacando los pares de vértices A con D, B con E y C con F."
+        },
+        {
+          "texto": "En triángulos congruentes, a lados iguales se oponen ángulos iguales.",
+          "explicacion": "Esta propiedad funciona también en sentido inverso, por lo que a ángulos iguales se oponen lados iguales. Permite deducir medidas desconocidas una vez que se ha confirmado la congruencia entre ambas figuras."
+        },
+        {
+          "texto": "Para probar congruencia, al menos un dato debe ser un lado.",
+          "explicacion": "Sin la longitud de al menos un lado, no es posible fijar el tamaño real de la figura. Por ello, conocer únicamente medidas angulares nunca basta para asegurar congruencia."
+        }
+      ]
+    },
+    {
+      "titulo": "Criterios de congruencia",
+      "puntos": [
+        {
+          "texto": "Tres pares de elementos correspondientes iguales bastan para asegurar congruencia.",
+          "explicacion": "Estos criterios funcionan porque tres datos bien elegidos determinan un único triángulo posible al superponer una figura sobre otra. Así se evita tener que verificar las seis igualdades de lados y ángulos por separado."
+        },
+        {
+          "texto": "El criterio «Lado-Ángulo-Lado (LAL)» usa dos lados y el ángulo entre ellos.",
+          "explicacion": "La condición distintiva es que el ángulo igual debe estar comprendido exactamente entre los dos lados considerados. Si el ángulo estuviera en otra posición, no se cumpliría este criterio.",
+          "imagen": "",
+          "imagen_idea": "Figura de dos triángulos congruentes mostrando dos lados marcados como iguales y el arco del ángulo comprendido entre ambos lados en cada triángulo."
+        },
+        {
+          "texto": "El criterio «Ángulo-Lado-Ángulo (ALA)» usa dos ángulos y el lado común.",
+          "explicacion": "El lado igual debe ser el segmento que conecta directamente a ambos ángulos dados. Se aplica cuando en ambas figuras se conocen dos ángulos adyacentes a un mismo lado de igual longitud.",
+          "imagen": "",
+          "imagen_idea": "Figura de dos triángulos congruentes destacando dos ángulos iguales y el lado comprendido entre ambos con marcas de igualdad."
+        },
+        {
+          "texto": "El criterio «Lado-Lado-Lado (LLL)» exige los tres lados correspondientes iguales.",
+          "explicacion": "Tres longitudes dadas fijan de manera rígida tanto la forma como el tamaño del triángulo. Se aplica cuando el problema proporciona únicamente las medidas de los tres lados de cada figura.",
+          "imagen": "",
+          "imagen_idea": "Figura de dos triángulos congruentes con marcas simples, dobles y triples en sus tres pares de lados correspondientes."
+        },
+        {
+          "texto": "El criterio «Lado-Lado-Ángulo (LLA)» exige el ángulo opuesto al lado mayor.",
+          "explicacion": "Este caso distintivo requiere identificar primero cuál de los dos lados conocidos tiene mayor longitud. Solo garantiza congruencia cuando el ángulo igual se opone a ese lado mayor.",
+          "imagen": "",
+          "imagen_idea": "Figura de dos triángulos congruentes destacando dos lados desiguales y el ángulo igual ubicado frente al lado de mayor longitud."
+        },
+        {
+          "texto": "En «Lado-Ángulo-Ángulo (LAA)» el lado se opone a un ángulo igual.",
+          "explicacion": "Equivale directamente al criterio ALA porque conocer dos ángulos iguales en cada triángulo determina automáticamente la medida del tercer ángulo. Así el lado dado queda comprendido entre dos ángulos conocidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Triángulos rectángulos congruentes",
+      "puntos": [
+        {
+          "texto": "En triángulos rectángulos bastan dos pares adicionales de elementos iguales.",
+          "explicacion": "Esta simplificación ocurre porque los ángulos rectos ya coinciden entre sí en ambas figuras. Por lo tanto, el ángulo recto aporta automáticamente uno de los tres datos exigidos."
+        },
+        {
+          "texto": "Dos catetos correspondientes iguales garantizan congruencia mediante el criterio LAL.",
+          "explicacion": "El ángulo recto queda comprendido entre ambos catetos en todo triángulo rectángulo. Por esta razón, basta comprobar la igualdad de las longitudes de sus dos catetos.",
+          "imagen": "",
+          "imagen_idea": "Figura de dos triángulos rectángulos con el símbolo de 90° y marcas idénticas en ambos pares de catetos."
+        },
+        {
+          "texto": "Un cateto y un ángulo agudo igual cumplen ALA o LAA.",
+          "explicacion": "Si el ángulo agudo es adyacente al cateto conocido, se aplica ALA; si es opuesto, se aplica LAA. En ambos casos, junto con el ángulo recto se fijan dos ángulos y un lado."
+        },
+        {
+          "texto": "La hipotenusa y un ángulo agudo igual cumplen el criterio LAA.",
+          "explicacion": "En este caso el lado igual es la hipotenusa y los dos ángulos conocidos son el ángulo recto y el agudo. Se aplica cuando se dispone de la diagonal mayor y una inclinación aguda igual.",
+          "imagen": "",
+          "imagen_idea": "Figura de dos triángulos rectángulos marcando la igualdad de sus hipotenusas, el ángulo recto y un ángulo agudo correspondiente."
+        },
+        {
+          "texto": "La hipotenusa y un cateto igual cumplen el criterio LLA.",
+          "explicacion": "Funciona como caso válido de LLA porque el ángulo de 90° siempre se opone a la hipotenusa, que es el lado mayor del triángulo rectángulo. No existe ambigüedad en la construcción de la figura.",
+          "imagen": "",
+          "imagen_idea": "Figura de dos triángulos rectángulos con el ángulo recto marcado, la hipotenusa señalada como lado mayor y un cateto correspondiente igual."
+        }
+      ]
+    },
+    {
+      "titulo": "Criterios inválidos",
+      "puntos": [
+        {
+          "texto": "Tres ángulos iguales en «Ángulo-Ángulo-Ángulo (AAA)» solo garantizan semejanza.",
+          "explicacion": "Conocer únicamente los tres ángulos fija la forma de la figura, pero no su tamaño. Dos triángulos con iguales ángulos pueden ser uno más grande que el otro."
+        },
+        {
+          "texto": "Dos lados y el ángulo opuesto al menor no aseguran congruencia.",
+          "explicacion": "Esta configuración resulta ambigua porque con esos mismos datos pueden construirse dos triángulos distintos. El caso límite se resuelve únicamente si el ángulo se opone al lado mayor."
+        },
+        {
+          "texto": "Tener igual área no asegura que dos triángulos sean congruentes.",
+          "explicacion": "El área depende del producto entre base y altura, por lo que combinaciones distintas de medidas pueden arrojar el mismo valor numérico. Dos triángulos equivalentes pueden tener lados completamente diferentes."
+        },
+        {
+          "texto": "Dos pares de elementos iguales son insuficientes para fijar un triángulo.",
+          "explicacion": "Con menos de tres datos adecuados quedan grados de libertad en la figura que permiten cambiar el lado o ángulo restante. Siempre se requieren tres elementos correctamente relacionados."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema de la bisectriz",
+      "puntos": [
+        {
+          "texto": "Todo punto de la «bisectriz» de un ángulo equidista de sus lados.",
+          "explicacion": "Esto significa que las distancias perpendiculares trazadas desde dicho punto hacia cada uno de los dos lados del ángulo tienen exactamente la misma longitud.",
+          "imagen": "",
+          "imagen_idea": "Diagrama de un ángulo dividido por su bisectriz con un punto sobre ella y dos segmentos perpendiculares iguales hacia cada lado del ángulo."
+        },
+        {
+          "texto": "Se aplica al trazar perpendiculares desde un punto de la bisectriz.",
+          "explicacion": "Al bajar las perpendiculares a ambos lados del ángulo, se forman dos triángulos rectángulos que comparten la bisectriz como hipotenusa y poseen un ángulo agudo igual. Por LAA resultan congruentes y sus catetos opuestos coinciden."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema de la mediatriz",
+      "puntos": [
+        {
+          "texto": "Todo punto de la «mediatriz» equidista de los extremos del segmento.",
+          "explicacion": "Cualquier punto ubicado sobre esta recta perpendicular en el punto medio se encuentra exactamente a la misma distancia de ambos extremos del segmento original.",
+          "imagen": "",
+          "imagen_idea": "Diagrama de un segmento con su mediatriz perpendicular en el punto medio, un punto sobre la recta y dos segmentos iguales unidos a los extremos."
+        },
+        {
+          "texto": "Su demostración surge de dos triángulos rectángulos congruentes.",
+          "explicacion": "Al unir un punto de la mediatriz con los extremos del segmento se obtienen dos triángulos rectángulos que comparten el cateto sobre la recta y tienen bases iguales por el punto medio. Por LAL sus hipotenusas resultan iguales."
+        },
+        {
+          "texto": "En un triángulo isósceles la altura es mediana y bisectriz.",
+          "explicacion": "Esta propiedad se cumple únicamente cuando la altura se traza hacia la base desigual del triángulo isósceles. Ocurre porque la altura coincide con la mediatriz de dicha base."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema de la base media",
+      "puntos": [
+        {
+          "texto": "La «base media» mide la mitad del tercer lado del triángulo.",
+          "explicacion": "Este segmento se forma al unir directamente los puntos medios de dos lados cualesquiera del triángulo. Si el tercer lado mide c, la longitud de la base media es c ÷ 2.",
+          "imagen": "",
+          "imagen_idea": "Figura de un triángulo mostrando los puntos medios de dos lados unidos por un segmento paralelo al tercer lado, rotulado con la mitad de su longitud."
+        },
+        {
+          "texto": "La base media es paralela al tercer lado del triángulo.",
+          "explicacion": "Junto con la relación de longitud, el paralelismo permite trasladar ángulos correspondientes entre la base media y el lado opuesto. Se cumple en cualquier tipo de triángulo sin importar sus ángulos."
+        },
+        {
+          "texto": "Una paralela desde un punto medio corta el otro punto medio.",
+          "explicacion": "Esta es la aplicación inversa del teorema y se usa cuando en un triángulo aparece un solo punto medio acompañado de una recta paralela a otro lado. Garantiza que el segmento obtenido también es base media."
+        }
+      ]
+    },
+    {
+      "titulo": "Mediana relativa a hipotenusa",
+      "puntos": [
+        {
+          "texto": "La «mediana relativa a la hipotenusa» mide la mitad de ella.",
+          "explicacion": "Si la hipotenusa tiene longitud c, entonces la mediana trazada desde el vértice del ángulo recto mide m = c ÷ 2. Se aplica exclusivamente en triángulos rectángulos.",
+          "imagen": "",
+          "imagen_idea": "Figura de un triángulo rectángulo con ángulo recto marcado, hipotenusa rotulada como c y mediana m = c ÷ 2 trazada hacia el punto medio."
+        },
+        {
+          "texto": "Esta mediana divide al triángulo en dos triángulos isósceles.",
+          "explicacion": "Como la mediana mide igual que cada mitad en que divide a la hipotenusa, los dos triángulos internos resultantes tienen dos lados de igual longitud cada uno. Esto permite igualar ángulos en la base de ambos triángulos."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador recorta dos placas triangulares △ABC y △PQR que resultan congruentes. Si los lados miden AB = 9 cm, BC = 12 cm y AC = 15 cm, y se sabe que AB corresponde a PQ y BC corresponde a QR, entonces la longitud del lado PR es",
+      "opts": [
+        "9 cm",
+        "12 cm",
+        "18 cm",
+        "15 cm",
+        "21 cm"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: △ABC ≅ △PQR, con AB = 9 cm, BC = 12 cm y AC = 15 cm, donde AB corresponde a PQ y BC corresponde a QR. 2. Relación: en triángulos congruentes los lados homólogos tienen igual longitud, por lo que AC corresponde a PR. 3. Operación: PR = AC = 15 cm. 4. Validez: ocupa la misma posición relativa que AC. 5. Distractores: 9 cm y 12 cm confunden con AB o BC; 18 cm y 21 cm suman longitudes sin correspondencia.",
+      "imagen": "",
+      "imagen_idea": "Figura de dos triángulos congruentes △ABC y △PQR sin mostrar la medida del lado PR, con lados AB, BC y AC rotulados como 9 cm, 12 cm y 15 cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una pantalla digital se coloca un triángulo metálico △MNT y se desea obtener otro congruente a él sin alterar sus medidas. Analiza las siguientes transformaciones:\\nI. Desplazarlo 6 cm hacia la derecha sin girarlo.\\nII. Girarlo 90° alrededor del vértice M.\\nIII. Ampliar cada uno de sus lados al doble.\\n¿Cuáles garantizan un triángulo congruente al original?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: se evalúan traslación (I), rotación (II) y cambio de escala (III). 2. Relación: la congruencia se conserva únicamente mediante traslaciones, rotaciones o reflexiones. 3. Análisis: I es traslación válida y II es rotación válida; III cambia el tamaño y rompe la congruencia. 4. Validez: solo I y II mantienen forma y tamaño. 5. Distractores: Solo I o Solo II omiten un movimiento rígido válido; las opciones con III aceptan un cambio de escala."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se cumple que △XYZ ≅ △KLM, con los ángulos del primer triángulo iguales a m∠X = 40°, m∠Y = 65° y m∠Z = 75°, entonces la medida exacta del ángulo ∠L es",
+      "opts": [
+        "65°",
+        "40°",
+        "75°",
+        "105°",
+        "115°"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: △XYZ ≅ △KLM, con m∠X = 40°, m∠Y = 65° y m∠Z = 75°. 2. Relación: el orden de los vértices fija X con K, Y con L y Z con M. 3. Operación: m∠L = m∠Y = 65°. 4. Validez: L ocupa el segundo lugar, igual que Y. 5. Distractores: 40° y 75° corresponden a otros vértices (K y M); 105° y 115° restan mal desde 180°."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En dos piezas triangulares congruentes △ABC y △DEF, al lado AB = 14 cm se opone el ángulo ∠C = 52° y al lado BC = 18 cm se opone el ángulo ∠A = 68°. Si en △DEF se cumple que DE = 14 cm y EF = 18 cm, entonces la medida del ángulo opuesto a DE es",
+      "opts": [
+        "60°",
+        "68°",
+        "112°",
+        "52°",
+        "128°"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: AB = DE = 14 cm, BC = EF = 18 cm, m∠C = 52° opuesto a AB. 2. Relación: en triángulos congruentes, a lados iguales se oponen ángulos iguales. 3. Operación: como DE = AB = 14 cm, el ángulo opuesto a DE debe medir igual que el opuesto a AB, es decir 52°. 4. Validez: ambos se oponen al par de lados de 14 cm. 5. Distractores: 68° corresponde al lado de 18 cm; 60° es el tercer ángulo; 112° y 128° son suplementos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero compara dos soportes triangulares para verificar si son congruentes. De los siguientes grupos de datos medidos, aquel que nunca permite demostrar congruencia por carecer del elemento indispensable para fijar el tamaño es",
+      "opts": [
+        "Tres lados correspondientes iguales",
+        "Dos lados y ángulo comprendido",
+        "Dos ángulos y lado común",
+        "Dos ángulos y lado opuesto",
+        "Solo tres ángulos correspondientes iguales"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: se comparan combinaciones de lados y ángulos. 2. Relación: para probar congruencia al menos uno de los tres datos debe ser un lado. 3. Análisis: tres ángulos solo fijan la forma y no el tamaño. 4. Validez: la alternativa sin lados no garantiza congruencia. 5. Distractores: las otras cuatro opciones incluyen al menos un lado en una posición válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar que dos carteles triangulares son idénticos sin medir los seis elementos de cada uno, se elige un conjunto mínimo de pares correspondientes iguales. La cantidad mínima exacta de pares adecuados para garantizar congruencia mediante un criterio es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: se busca la cantidad mínima de pares correspondientes iguales. 2. Relación: tres pares de elementos correspondientes bien elegidos bastan para determinar un único triángulo. 3. Operación: mínimo necesario = 3 pares. 4. Validez: evita medir las seis igualdades por separado. 5. Distractores: 2 es insuficiente; 4, 5 y 6 piden más datos de los mínimos necesarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En dos marcos triangulares △ABC y △DEF se miden AB = DE = 8 m, AC = DF = 11 m y el ángulo entre esos lados cumple m∠A = m∠D = 46°. Si el lado BC mide 9 m, la longitud de EF y el criterio que lo garantiza son",
+      "opts": [
+        "9 m por criterio ALA",
+        "9 m por criterio LLL",
+        "9 m por criterio LAL",
+        "8 m por criterio LAL",
+        "11 m por criterio ALA"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: AB = DE = 8 m, AC = DF = 11 m, m∠A = m∠D = 46° comprendido entre ambos lados. 2. Relación: el criterio Lado-Ángulo-Lado (LAL) asegura △ABC ≅ △DEF. 3. Operación: por correspondencia EF = BC = 9 m. 4. Validez: el ángulo está exactamente entre los dos lados dados. 5. Distractores: ALA y LLL no corresponden a los datos; 8 m y 11 m confunden el lado homólogo.",
+      "imagen": "",
+      "imagen_idea": "Figura de dos triángulos △ABC y △DEF con lados de 8 m y 11 m rotulados y el ángulo comprendido de 46° marcado en A y D."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un puente se comparan dos triángulos △PQR y △STU donde m∠P = m∠S = 50°, m∠Q = m∠T = 70° y el segmento común entre ambos ángulos mide PQ = ST = 10 m. Si el lado QR mide 12 m, se deduce que STU es congruente a PQR por",
+      "opts": [
+        "LAL y mide 12 m",
+        "LLL y mide 10 m",
+        "ALA y mide 12 m",
+        "LLA y mide 12 m",
+        "LAL y mide 10 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: dos pares de ángulos iguales (50° y 70°) y el lado comprendido entre ambos PQ = ST = 10 m. 2. Relación: corresponde al criterio Ángulo-Lado-Ángulo (ALA). 3. Operación: al ser congruentes, el lado TU homólogo a QR mide 12 m. 4. Validez: el lado conecta directamente los ángulos dados. 5. Distractores: LAL, LLL y LLA citan criterios incorrectos; 10 m corresponde al lado PQ."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos estructuras triangulares rígidas tienen lados que miden 7 m, 9 m y 12 m en la primera, y 7 m, 9 m y 12 m en la segunda. Si en la primera el ángulo opuesto al lado de 12 m mide 95°, entonces en la segunda estructura",
+      "opts": [
+        "mide 85° por criterio LLL",
+        "mide 95° por criterio LAL",
+        "mide 47,5° por criterio LLL",
+        "mide 95° por criterio LLL",
+        "no puede saberse sin ángulos"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: los tres pares de lados miden 7 m, 9 m y 12 m en ambas figuras. 2. Relación: el criterio Lado-Lado-Lado (LLL) garantiza congruencia rígida. 3. Operación: el ángulo opuesto al lado de 12 m también mide 95°. 4. Validez: lados iguales se oponen a ángulos iguales. 5. Distractores: 85° toma el suplemento; 47,5° divide entre dos; LAL no aplica; afirmar que falta dato ignora LLL."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan dos triángulos △ABC y △DEF con lados AB = DE = 6 cm y BC = EF = 10 cm. Para aplicar válidamente el criterio Lado-Lado-Ángulo (LLA) y asegurar congruencia, el ángulo que debe ser igual en ambos triángulos es",
+      "opts": [
+        "∠C y ∠F por lado menor",
+        "∠B y ∠E como ángulo opuesto",
+        "∠A y ∠D por lado mayor",
+        "∠C y ∠D sin correspondencia",
+        "cualquier par de ángulos agudos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: lados de 6 cm y 10 cm, siendo 10 cm el lado mayor (BC y EF). 2. Relación: LLA exige igualdad en el ángulo opuesto al lado mayor. 3. Operación: frente a BC está ∠A y frente a EF está ∠D. 4. Validez: solo ∠A y ∠D garantizan unicidad bajo LLA. 5. Distractores: ∠C y ∠F se oponen al lado menor (6 cm); ∠B y ∠E corresponden a LAL; las otras no respetan la condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En dos triángulos △ABC y △DEF se conocen m∠A = m∠D = 35°, m∠B = m∠E = 80° y el lado BC = EF = 15 cm (opuesto al ángulo de 35°). Evalúa las proposiciones:\\nI. El tercer ángulo mide 65° en ambos triángulos.\\nII. Se cumple congruencia por criterio LAA.\\nIII. Esta situación equivale al criterio ALA.\\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: ángulos de 35° y 80°, y lado opuesto a 35° igual a 15 cm. 2. Análisis I: 180° - (35° + 80°) = 65° en ambos. 3. Análisis II: dos ángulos y el lado opuesto a uno cumplen LAA. 4. Análisis III: al conocer el tercer ángulo (65°), el lado de 15 cm queda comprendido entre 80° y 65°, equivaliendo a ALA. 5. Distractores: las otras opciones omiten al menos una afirmación verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara dos escuadras en forma de triángulo rectángulo. Debido a que ambas ya tienen un ángulo recto de 90°, la cantidad mínima de pares adicionales de elementos correspondientes iguales que debe medir para asegurar su congruencia es",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: ambas figuras son triángulos rectángulos (ya comparten 90°). 2. Relación: el ángulo recto aporta uno de los tres datos exigidos por los criterios de congruencia. 3. Operación: 3 - 1 = 2 pares adicionales necesarios. 4. Validez: con dos pares adicionales se completan tres elementos. 5. Distractores: 1 es insuficiente; 3 olvida descontar el ángulo recto ya conocido; 4 y 5 sobran."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos rampas con perfil de triángulo rectángulo tienen sus dos catetos iguales a 5 m y 12 m en ambas construcciones. La afirmación correcta respecto al criterio que asegura su congruencia es",
+      "opts": [
+        "Son congruentes por criterio ALA",
+        "Son congruentes por criterio LLA",
+        "Falta conocer sus dos ángulos agudos",
+        "Son congruentes por criterio LAL",
+        "Solo son semejantes por sus catetos"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dos triángulos rectángulos con catetos iguales (5 m y 12 m). 2. Relación: el ángulo de 90° siempre está comprendido entre los dos catetos. 3. Conclusión: se cumple exactamente Lado-Ángulo-Lado (LAL). 4. Validez: fija hipotenusa y ángulos agudos. 5. Distractores: ALA y LLA no corresponden al ángulo entre catetos; no faltan datos ni son solo semejantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen dos triángulos rectángulos donde el cateto de 9 cm tiene como ángulo agudo opuesto un ángulo de 37° en ambos. Según la posición del ángulo dado, el criterio de congruencia que se verifica directamente es",
+      "opts": [
+        "LAL",
+        "ALA",
+        "LLL",
+        "LAA",
+        "AAA"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: ángulo recto (90°), cateto de 9 cm y ángulo agudo opuesto de 37°. 2. Relación: en triángulos rectángulos, un cateto y su ángulo agudo opuesto cumplen LAA (si fuera adyacente cumpliría ALA). 3. Conclusión: corresponde a LAA. 4. Validez: dos ángulos y lado opuesto a uno. 5. Distractores: ALA aplica cuando el ángulo agudo es adyacente; LAL, LLL y AAA no coinciden con los datos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos paneles solares en forma de triángulo rectángulo tienen hipotenusas de 20 m cada una y un ángulo agudo correspondiente de 28°. Si en el primero el cateto opuesto a 28° mide 9,4 m, entonces el criterio aplicado y el cateto homólogo en el segundo son",
+      "opts": [
+        "LAA y mide 9,4 m",
+        "LAL y mide 9,4 m",
+        "LLA y mide 20 m",
+        "ALA y mide 10,6 m",
+        "LLL y mide 9,4 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: hipotenusas de 20 m, ángulo recto (90°) y ángulo agudo de 28° en ambos. 2. Relación: la hipotenusa y un ángulo agudo cumplen el criterio LAA. 3. Operación: por correspondencia, el cateto opuesto a 28° mide también 9,4 m. 4. Validez: el ángulo recto se opone a la hipotenusa. 5. Distractores: LAL, LLA, ALA y LLL citan criterios inadecuados; 20 m y 10,6 m son longitudes distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En dos triángulos rectángulos sus hipotenusas miden 17 cm y uno de sus catetos mide 8 cm en ambos. La razón por la cual este caso sí garantiza congruencia bajo el criterio LLA es que",
+      "opts": [
+        "todos los catetos miden lo mismo",
+        "la hipotenusa es el lado menor",
+        "el ángulo recto opone a hipotenusa",
+        "ambos triángulos son siempre isósceles",
+        "dos lados fijan cualquier ángulo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: hipotenusas iguales (17 cm), catetos iguales (8 cm) y ángulos rectos (90°). 2. Relación: LLA es válido cuando el ángulo igual se opone al lado mayor. 3. Conclusión: como 90° siempre se opone a la hipotenusa (lado mayor), no existe ambigüedad. 4. Validez: asegura congruencia. 5. Distractores: los catetos no son iguales entre sí; la hipotenusa es el lado mayor; no siempre son isósceles; dos lados solos no bastan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos señales triangulares tienen exactamente los mismos tres ángulos internos: 40°, 60° y 80°. Sin embargo, un lado de la primera señal mide 30 cm y su homólogo en la segunda mide 60 cm. De esta situación se concluye correctamente que",
+      "opts": [
+        "son congruentes por criterio AAA",
+        "tienen áreas exactamente iguales",
+        "no guardan ninguna relación geométrica",
+        "falta verificar el ángulo recto",
+        "son semejantes pero no congruentes"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: mismos ángulos (40°, 60° y 80°) y lados homólogos diferentes (30 cm y 60 cm). 2. Relación: el criterio AAA solo fija la forma, es decir, garantiza semejanza pero no congruencia. 3. Conclusión: son semejantes mas no congruentes. 4. Validez: los tamaños difieren al doble. 5. Distractores: AAA no es criterio de congruencia; las áreas no son iguales; sí hay relación de semejanza."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta probar que △ABC ≅ △DEF usando AB = DE = 10 cm, BC = EF = 7 cm y el ángulo opuesto al lado de 7 cm igual a 35° en ambos. Esta conclusión no es válida porque",
+      "opts": [
+        "faltan los tres ángulos rectos",
+        "el ángulo opone al lado menor",
+        "ambos lados suman menos de 20",
+        "el ángulo de 35° es obtuso",
+        "no existe el criterio LLA"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: lados de 10 cm y 7 cm; el ángulo de 35° se opone al lado menor (7 cm). 2. Relación: dos lados y el ángulo opuesto al menor resultan ambiguos porque pueden formar dos triángulos distintos. 3. Conclusión: no asegura congruencia. 4. Validez: solo sería válido si se opusiera al lado mayor (10 cm). 5. Distractores: no requiere ángulo recto; 35° es agudo; sí existe LLA cuando se opone al lado mayor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se construyen dos terrenos triangulares: uno de base 8 m y altura 6 m, y otro de base 12 m y altura 4 m. Evalúa las afirmaciones:\\nI. Ambos terrenos tienen un área de 24 m².\\nII. Por tener igual área, necesariamente son congruentes.\\nIII. Distintas bases y alturas producen la misma área.\\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: terreno 1 (b = 8, h = 6) y terreno 2 (b = 12, h = 4). 2. Operación: área 1 = (8 × 6) ÷ 2 = 24 m²; área 2 = (12 × 4) ÷ 2 = 24 m². 3. Análisis: I y III son verdaderas; II es falsa porque igual área no garantiza congruencia. 4. Validez: sus lados pueden diferir totalmente. 5. Distractores: cualquier opción con II acepta erróneamente igualdad de áreas como criterio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De dos triángulos △MNP y △RST únicamente se conoce que MN = RS = 11 cm y NP = ST = 14 cm, sin ningún dato sobre el tercer lado ni sobre sus ángulos. Al respecto, se afirma correctamente que",
+      "opts": [
+        "son congruentes por criterio LAL",
+        "son insuficientes para fijar congruencia",
+        "tienen igual área necesariamente",
+        "sus terceros lados miden 25 cm",
+        "cumplen automáticamente el criterio LLL"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: solo dos pares de lados iguales (11 cm y 14 cm). 2. Relación: dos pares de elementos iguales son insuficientes para fijar un triángulo. 3. Conclusión: quedan grados de libertad que permiten cambiar el ángulo comprendido y el tercer lado. 4. Validez: se requieren tres elementos adecuados. 5. Distractores: faltan datos para LAL y LLL; el área varía según el ángulo; el tercer lado no suma 25 cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un poste P está ubicado exactamente sobre la bisectriz de un ángulo formado por dos avenidas rectas. Si la distancia perpendicular desde P hacia la primera avenida mide 18 m, la distancia perpendicular desde P hacia la segunda avenida es",
+      "opts": [
+        "18 m",
+        "9 m",
+        "12 m",
+        "24 m",
+        "36 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: punto P en la bisectriz de un ángulo, distancia perpendicular a un lado igual a 18 m. 2. Relación: por el teorema de la bisectriz, todo punto de la bisectriz equidista de los lados del ángulo. 3. Operación: segunda distancia = primera distancia = 18 m. 4. Validez: las distancias perpendiculares son iguales. 5. Distractores: 9 m divide por 2; 36 m multiplica por 2; 12 m y 24 m son variaciones sin sustento.",
+      "imagen": "",
+      "imagen_idea": "Diagrama de un ángulo con su bisectriz, un punto P sobre ella y dos segmentos perpendiculares hacia los lados del ángulo, rotulando solo uno como 18 m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde un punto Q sobre la bisectriz de un ángulo se trazan perpendiculares a ambos lados del ángulo, obteniéndose dos triángulos rectángulos. La congruencia entre ambos triángulos que explica el teorema de la bisectriz se demuestra directamente mediante el criterio",
+      "opts": [
+        "LLL",
+        "AAA",
+        "LAL",
+        "LLA",
+        "LAA"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: dos triángulos rectángulos que comparten la bisectriz como hipotenusa y poseen un ángulo agudo igual. 2. Relación: hipotenusa común y ángulo agudo igual corresponden al criterio LAA. 3. Conclusión: por LAA los catetos opuestos (distancias perpendiculares) resultan iguales. 4. Validez: aplica exactamente a la bisectriz. 5. Distractores: AAA no prueba congruencia; no se conocen los tres lados (LLL) ni ambos catetos (LAL) previamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una antena se construye en un punto P situado sobre la mediatriz de un segmento AB que une dos ciudades. Si la distancia de la antena a la ciudad A es de 26 km, entonces la distancia de la antena a la ciudad B es",
+      "opts": [
+        "26 km",
+        "13 km",
+        "20 km",
+        "39 km",
+        "52 km"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: punto P sobre la mediatriz de AB y distancia PA = 26 km. 2. Relación: por el teorema de la mediatriz, todo punto de la mediatriz equidista de los extremos del segmento. 3. Operación: PB = PA = 26 km. 4. Validez: propiedad directa del lugar geométrico. 5. Distractores: 13 km divide por 2; 52 km multiplica por 2; 20 km y 39 km son valores erróneos.",
+      "imagen": "",
+      "imagen_idea": "Diagrama de un segmento AB con su mediatriz perpendicular en el punto medio, un punto P sobre la recta y el segmento PA rotulado como 26 km."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al unir un punto de la mediatriz de un segmento con los dos extremos del segmento, se obtienen dos triángulos rectángulos que comparten un cateto sobre la recta y tienen bases iguales. El criterio que demuestra su congruencia es",
+      "opts": [
+        "LLL",
+        "ALA",
+        "AAA",
+        "LAL",
+        "LAA"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dos triángulos rectángulos con cateto común sobre la mediatriz, bases iguales por el punto medio y ángulo de 90° entre ambos catetos. 2. Relación: dos catetos iguales y el ángulo recto comprendido cumplen LAL. 3. Conclusión: sus hipotenusas (distancias a los extremos) resultan iguales. 4. Validez: origen geométrico del teorema. 5. Distractores: AAA no aplica; no se conocen aún las hipotenusas (LLL) ni ángulos agudos (ALA, LAA)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un parque con forma de triángulo isósceles de base desigual AC = 24 m, se traza la altura BH hacia esa base. Evalúa las afirmaciones:\\nI. El segmento BH divide a la base AC en dos partes de 12 m.\\nII. El segmento BH actúa también como bisectriz del ángulo ∠B.\\nIII. La altura BH coincide con la mediatriz de la base AC.\\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: triángulo isósceles con base desigual AC = 24 m y altura BH. 2. Análisis I: al ser mediana, AH = HC = 24 ÷ 2 = 12 m. 3. Análisis II: en la base desigual la altura también es bisectriz. 4. Análisis III: por ser perpendicular en el punto medio, coincide con la mediatriz de AC. 5. Distractores: las demás opciones omiten alguna propiedad válida de la altura relativa a la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un triángulo △ABC se ubican los puntos medios M de AB y N de BC. Si el tercer lado AC mide 34 cm, entonces la longitud exacta de la base media MN es",
+      "opts": [
+        "12 cm",
+        "17 cm",
+        "24 cm",
+        "34 cm",
+        "68 cm"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: M y N son puntos medios de AB y BC; AC = 34 cm. 2. Relación: la base media mide la mitad del tercer lado (c ÷ 2). 3. Operación: MN = 34 ÷ 2 = 17 cm. 4. Validez: se cumple en todo triángulo. 5. Distractores: 34 cm copia el lado; 68 cm duplica en lugar de dividir; 12 cm y 24 cm surgen de errores aritméticos.",
+      "imagen": "",
+      "imagen_idea": "Figura de un triángulo △ABC con los puntos medios M en AB y N en BC unidos por el segmento MN, y el lado AC rotulado como 34 cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un triángulo △ABC se traza la base media MN (con M en AB y N en BC). Si el ángulo ∠BMN mide 58°, la propiedad de paralelismo de la base media permite concluir que el ángulo ∠BAC mide",
+      "opts": [
+        "29°",
+        "58°",
+        "32°",
+        "116°",
+        "122°"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: MN es base media respecto a AC y m∠BMN = 58°. 2. Relación: la base media es paralela al tercer lado, permitiendo trasladar ángulos correspondientes. 3. Operación: m∠BAC = m∠BMN = 58°. 4. Validez: se cumple en todo triángulo. 5. Distractores: 29° divide por 2; 116° duplica; 32° y 122° son complemento y suplemento respectivamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un triángulo △ABC, desde el punto medio M del lado AB se traza una recta paralela al lado AC que corta al lado BC en el punto N. Si el lado BC mide 28 cm, entonces el segmento NC mide",
+      "opts": [
+        "14 cm",
+        "7 cm",
+        "21 cm",
+        "28 cm",
+        "56 cm"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: M es punto medio de AB, MN es paralela a AC y BC = 28 cm. 2. Relación: por la aplicación inversa del teorema de la base media, una paralela desde un punto medio corta al otro lado en su punto medio. 3. Operación: N es punto medio de BC, entonces NC = 28 ÷ 2 = 14 cm. 4. Validez: garantiza que MN es base media. 5. Distractores: 7 cm divide por 4; 21 cm toma 3/4; 28 cm y 56 cm no dividen entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un terreno con forma de triángulo rectángulo △ABC, recto en B, la hipotenusa AC mide 30 m. Si se tiende una cuerda desde el vértice B hasta el punto medio M de la hipotenusa, la longitud de esa cuerda BM es",
+      "opts": [
+        "15 m",
+        "10 m",
+        "20 m",
+        "30 m",
+        "60 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: triángulo rectángulo en B, hipotenusa c = 30 m y mediana BM. 2. Relación: la mediana relativa a la hipotenusa mide m = c ÷ 2. 3. Operación: BM = 30 ÷ 2 = 15 m. 4. Validez: exclusivo de triángulos rectángulos. 5. Distractores: 10 m y 20 m no dividen entre 2; 30 m copia la hipotenusa; 60 m la duplica.",
+      "imagen": "",
+      "imagen_idea": "Figura de un triángulo rectángulo △ABC recto en B, hipotenusa AC rotulada como 30 m y mediana BM trazada al punto medio M."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un triángulo rectángulo △ABC, recto en B, se traza la mediana BM hacia la hipotenusa AC. Si el ángulo ∠A mide 36°, entonces la medida del ángulo ∠ABM en el triángulo interno ABM es",
+      "opts": [
+        "18°",
+        "54°",
+        "72°",
+        "108°",
+        "36°"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: triángulo rectángulo en B, mediana BM y m∠A = 36°. 2. Relación: la mediana BM mide igual que AM y MC, dividiendo al triángulo en dos triángulos isósceles. 3. Operación: en el triángulo isósceles ABM, como AM = BM, los ángulos en la base AB son iguales: m∠ABM = m∠A = 36°. 4. Validez: se deduce directamente de la igualdad AM = BM. 5. Distractores: 18° divide por 2; 54° es el ángulo ∠C; 72° duplica; 108° es el ángulo ∠AMB."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un triángulo △ABC se traza la base media MN (con M en AB y N en BC) tal que MN = 13 cm. Si luego se traza un triángulo congruente △PQR donde PQ = AB y PR = AC, entonces la longitud en centímetros del lado PR es",
+      "opts": [
+        "13",
+        "20",
+        "26",
+        "32",
+        "39"
+      ],
+      "correct": 2,
+      "explicacion": "1. Se aplica el teorema de la base media en △ABC: como MN = AC ÷ 2 y MN = 13 cm, entonces AC = 2 × 13 = 26 cm. 2. Por congruencia entre △ABC y △PQR, los lados homólogos son iguales: PR = AC = 26 cm. 3. Verificación: 26 ÷ 2 = 13 cm. Los distractores 13 y 39 confunden dividir o multiplicar por 3."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un triángulo isósceles △ABC de base desigual AC = 16 m, se traza la altura BH. Analiza las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El segmento BH coincide con la mediatriz del lado AC.",
+          "correct": true
+        },
+        {
+          "texto": "Los triángulos rectángulos AHB y CHB son congruentes por ALA.",
+          "correct": false
+        },
+        {
+          "texto": "La longitud de los segmentos AH y HC es 8 m cada uno.",
+          "correct": true
+        },
+        {
+          "texto": "El punto B equidista de los extremos A y C.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En un triángulo isósceles, la altura hacia la base desigual es mediana, bisectriz y mediatriz (proposición 1 verdadera). 2. Por ser mediatriz, AH = HC = 16 ÷ 2 = 8 m (proposición 3 verdadera) y B equidista de A y C (proposición 4 verdadera). 3. La congruencia de los triángulos rectángulos AHB y CHB se demuestra por LAL (cateto común BH, ángulo recto y AH = HC) o LLA (hipotenusa y cateto), no directamente por los datos base de ALA (proposición 2 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si dos triángulos rectángulos tienen hipotenusas iguales y un cateto igual, son congruentes por ___1___ porque el ángulo recto se opone al ___2___. Si además se traza la mediana relativa a la hipotenusa de 24 cm, dicha mediana mide ___3___.",
+      "opts": [
+        [
+          "LLA",
+          "lado mayor",
+          "12 cm"
+        ],
+        [
+          "LAL",
+          "lado mayor",
+          "12 cm"
+        ],
+        [
+          "LLA",
+          "lado menor",
+          "12 cm"
+        ],
+        [
+          "ALA",
+          "lado mayor",
+          "24 cm"
+        ],
+        [
+          "LLA",
+          "lado mayor",
+          "48 cm"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Hipotenusa y cateto en triángulos rectángulos cumplen LLA porque 90° siempre se opone a la hipotenusa, que es el lado mayor. 2. Por el teorema de la mediana relativa a la hipotenusa, m = 24 ÷ 2 = 12 cm. 3. Las demás opciones alteran el criterio, confunden el lado mayor o no dividen correctamente entre 2."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación geométrica con la conclusión válida que se deduce de ella:",
+      "columnaA": [
+        "1. Punto P sobre la bisectriz a 9 cm de un lado",
+        "2. Punto Q sobre la mediatriz a 9 cm de un extremo",
+        "3. Base media de un triángulo cuyo tercer lado mide 18 cm"
+      ],
+      "columnaB": [
+        "a) Segmento paralelo al lado opuesto de longitud 9 cm",
+        "b) Triángulos rectángulos congruentes por LAA con distancia 9 cm",
+        "c) Triángulos rectángulos congruentes por LAL con distancia 9 cm"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. El teorema de la bisectriz (1) se demuestra por LAA y asegura distancia 9 cm al otro lado (b). 2. El teorema de la mediatriz (2) se demuestra por LAL y asegura distancia 9 cm al otro extremo (c). 3. La base media (3) es paralela al tercer lado y mide 18 ÷ 2 = 9 cm (a). Por lo tanto, la relación correcta es 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un triángulo rectángulo △ABC, recto en B, la mediana BM relativa a la hipotenusa AC mide 11 cm. Si en △ABC se unen los puntos medios de AB y BC para formar una base media paralela a AC, la longitud en centímetros de esa base media es",
+      "opts": [
+        "5,5",
+        "11",
+        "16,5",
+        "22",
+        "44"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por el teorema de la mediana relativa a la hipotenusa: BM = AC ÷ 2. Como BM = 11 cm, entonces AC = 2 × 11 = 22 cm. 2. Por el teorema de la base media paralela a AC: base media = AC ÷ 2 = 22 ÷ 2 = 11 cm. 3. Verificación: ambas equivalen a la mitad de la misma hipotenusa AC."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un arquitecto diseña dos estructuras triangulares con un ángulo de 60°, otro de 70° y el lado entre ellos igual a 10 m en ambas. En la primera estructura, los otros dos lados miden 11 m y 12 m. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "Las dos estructuras son congruentes por el criterio ALA.",
+          "correct": true
+        },
+        {
+          "texto": "El tercer ángulo de ambas estructuras mide exactamente 50°.",
+          "correct": true
+        },
+        {
+          "texto": "Conocer solo 50°, 60° y 70° habría bastado para probar congruencia.",
+          "correct": false
+        },
+        {
+          "texto": "Al reflejar la segunda estructura sigue siendo congruente a la primera.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Dos ángulos (60° y 70°) y el lado común (10 m) cumplen ALA (proposición 1 verdadera). 2. El tercer ángulo mide 180° - (60° + 70°) = 50° (proposición 2 verdadera). 3. Tres ángulos solos corresponden a AAA, que solo garantiza semejanza (proposición 3 falsa). 4. La reflexión es un movimiento rígido que conserva congruencia (proposición 4 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En △ABC, desde el punto medio M de AB se traza una paralela a AC que corta a BC en N. Por el teorema inverso de la base media, N es el ___1___ de BC. Si MN = 7 m, entonces AC mide ___2___ y si AC es hipotenusa de un triángulo rectángulo, su mediana mide ___3___.",
+      "opts": [
+        [
+          "extremo",
+          "14 m",
+          "7 m"
+        ],
+        [
+          "punto medio",
+          "14 m",
+          "14 m"
+        ],
+        [
+          "punto medio",
+          "7 m",
+          "14 m"
+        ],
+        [
+          "punto medio",
+          "14 m",
+          "7 m"
+        ],
+        [
+          "punto medio",
+          "21 m",
+          "7 m"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Una paralela trazada desde un punto medio corta al otro lado en su punto medio. 2. Como MN es base media y mide 7 m, AC = 2 × 7 = 14 m. 3. Si AC = 14 m es la hipotenusa de un triángulo rectángulo, la mediana relativa mide 14 ÷ 2 = 7 m."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada caso de comparación de dos triángulos con la conclusión correcta:",
+      "columnaA": [
+        "1. Tres ángulos iguales de 40°, 60° y 80°",
+        "2. Área igual a 20 m² en ambos triángulos",
+        "3. Lados de 6 m y 9 m con ángulo opuesto al de 6 m"
+      ],
+      "columnaB": [
+        "a) Caso ambiguo que puede dar dos triángulos distintos",
+        "b) Solo garantiza semejanza y no fija el tamaño",
+        "c) Distintas bases y alturas producen igual valor"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. AAA (1) solo garantiza semejanza, no congruencia (b). 2. Igual área (2) no asegura congruencia porque distintas bases y alturas dan el mismo producto (c). 3. Dos lados y el ángulo opuesto al menor (3) es un caso ambiguo (a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una plaza triangular △ABC, el punto P está sobre la bisectriz del ángulo ∠A y equidista de AB y AC. Si la distancia perpendicular a AB es x + 4 y la distancia perpendicular a AC es 2x - 5 (en metros), entonces la suma en metros de ambas distancias perpendiculares es",
+      "opts": [
+        "9",
+        "13",
+        "18",
+        "26",
+        "30"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por el teorema de la bisectriz, ambas distancias son iguales: x + 4 = 2x - 5. 2. Despejando: x = 9. 3. Cada distancia mide 9 + 4 = 13 m (y 2 × 9 - 5 = 13 m). 4. Suma de ambas distancias: 13 + 13 = 26 m.",
+      "imagen": "",
+      "imagen_idea": "Diagrama de un ángulo ∠A con su bisectriz, un punto P sobre ella y dos distancias perpendiculares a AB y AC rotuladas como x + 4 y 2x - 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un terreno rectangular es dividido por una de sus diagonales en dos triángulos rectángulos △ABC y △CDA, ambos rectos en B y D. Si sus catetos correspondientes son iguales, evalúa:",
+      "proposiciones": [
+        {
+          "texto": "Ambos triángulos son congruentes por criterio LAL usando los catetos.",
+          "correct": true
+        },
+        {
+          "texto": "También resultan congruentes por LLA usando la diagonal común y un cateto.",
+          "correct": true
+        },
+        {
+          "texto": "La mediana relativa a la hipotenusa de cada triángulo mide igual que la diagonal.",
+          "correct": false
+        },
+        {
+          "texto": "Al trazar esa mediana se forman dos triángulos isósceles en cada mitad.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Dos catetos y el ángulo recto entre ellos cumplen LAL (proposición 1 verdadera). 2. La diagonal común (hipotenusa) y un cateto cumplen LLA pues 90° opone a la hipotenusa (proposición 2 verdadera). 3. La mediana mide la mitad de la diagonal, no igual a ella (proposición 3 falsa). 4. La mediana divide cada triángulo rectángulo en dos triángulos isósceles (proposición 4 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al trazar la mediana BM en el triángulo rectángulo △ABC (recto en B), se cumple AM = MC = ___1___. Por ello, el triángulo △ABM es ___2___. Si además m∠A = 42°, entonces m∠ABM mide ___3___.",
+      "opts": [
+        [
+          "BM",
+          "isósceles",
+          "48°"
+        ],
+        [
+          "AC",
+          "isósceles",
+          "42°"
+        ],
+        [
+          "BM",
+          "isósceles",
+          "42°"
+        ],
+        [
+          "BM",
+          "rectángulo",
+          "42°"
+        ],
+        [
+          "AC",
+          "isósceles",
+          "48°"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Por el teorema de la mediana relativa a la hipotenusa, BM = AC ÷ 2 = AM = MC. 2. Al tener AM = BM, el triángulo △ABM es isósceles. 3. En un triángulo isósceles los ángulos en la base AB son iguales, por lo que m∠ABM = m∠A = 42°."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición inicial de dos triángulos rectángulos con el criterio de congruencia que se aplica directamente:",
+      "columnaA": [
+        "1. Catetos iguales a 8 m y 15 m en ambos",
+        "2. Hipotenusa de 17 m y cateto de 8 m en ambos",
+        "3. Hipotenusa de 17 m y ángulo agudo de 28° en ambos"
+      ],
+      "columnaB": [
+        "a) Criterio LLA porque 90° opone a la hipotenusa",
+        "b) Criterio LAA usando ángulo recto y ángulo agudo",
+        "c) Criterio LAL porque 90° está entre los catetos"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dos catetos con el ángulo de 90° comprendido cumplen LAL (1c). 2. Hipotenusa y cateto cumplen LLA porque el ángulo recto se opone al lado mayor (2a). 3. Hipotenusa y ángulo agudo junto al ángulo recto cumplen LAA (3b). Resultado: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En △ABC, M es punto medio de AB y N es punto medio de BC. El perímetro del triángulo pequeño △MBN es 19 cm. Si se traza un triángulo △DEF congruente a △ABC, entonces el perímetro en centímetros de △DEF es",
+      "opts": [
+        "19",
+        "28,5",
+        "38",
+        "47,5",
+        "57"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como M y N son puntos medios, BM = AB ÷ 2, BN = BC ÷ 2 y por base media MN = AC ÷ 2. 2. Por lo tanto, el perímetro de △MBN es la mitad del perímetro de △ABC: P(△ABC) = 2 × 19 = 38 cm. 3. Como △DEF ≅ △ABC, sus lados homólogos son iguales y su perímetro también mide 38 cm."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un topógrafo verifica la congruencia entre dos lotes triangulares △ABC y △DEF sabiendo que AB = DE = 12 m, BC = EF = 16 m y m∠B = m∠E = 75°. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Los lotes son congruentes por el criterio LAL.",
+          "correct": true
+        },
+        {
+          "texto": "Si se traslada el lote △ABC sin girarlo, conserva congruencia.",
+          "correct": true
+        },
+        {
+          "texto": "Si se conoce m∠A = 55°, necesariamente m∠F = 55°.",
+          "correct": false
+        },
+        {
+          "texto": "Al cambiar la escala de △DEF a la mitad, sigue siendo congruente.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Dos lados iguales y el ángulo comprendido (B y E) aseguran congruencia por LAL (proposición 1 verdadera). 2. La traslación es un movimiento rígido válido (proposición 2 verdadera). 3. Por orden de vértices, A corresponde a D, no a F; entonces m∠D = 55° (proposición 3 falsa). 4. Un cambio de escala altera el tamaño y destruye la congruencia (proposición 4 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un punto P en la mediatriz de AB forma dos triángulos rectángulos congruentes por ___1___. Si el segmento AB mide 18 cm y PA = 15 cm, entonces PB mide ___2___ y cada mitad del segmento AB mide ___3___.",
+      "opts": [
+        [
+          "LAL",
+          "15 cm",
+          "9 cm"
+        ],
+        [
+          "LAA",
+          "15 cm",
+          "9 cm"
+        ],
+        [
+          "LAL",
+          "9 cm",
+          "15 cm"
+        ],
+        [
+          "LAL",
+          "15 cm",
+          "18 cm"
+        ],
+        [
+          "ALA",
+          "15 cm",
+          "9 cm"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. La mediatriz forma dos triángulos rectángulos con cateto común, bases iguales y ángulo recto comprendido, cumpliendo LAL. 2. Por equidistancia, PB = PA = 15 cm. 3. Como la mediatriz pasa por el punto medio de AB, cada mitad mide 18 ÷ 2 = 9 cm."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación sobre un triángulo △ABC con la propiedad geométrica que la justifica:",
+      "columnaA": [
+        "1. Un ángulo ∠A se mantiene igual pero se duplican los lados",
+        "2. En △ABC recto en B, m∠C = 32° y BM es mediana a AC",
+        "3. Dos triángulos tienen dos lados y ángulo opuesto al menor iguales"
+      ],
+      "columnaB": [
+        "a) Configura un caso ambiguo sin congruencia asegurada",
+        "b) Genera dos triángulos isósceles dando m∠MBC = 32°",
+        "c) Cambia la escala y destruye la congruencia"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Duplicar los lados cambia la escala y rompe la congruencia (1c). 2. La mediana BM = MC forma el triángulo isósceles BMC, donde m∠MBC = m∠C = 32° (2b). 3. Dos lados y el ángulo opuesto al menor producen ambigüedad (3a). Resultado: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un triángulo △ABC se traza la base media MN (con M en AB y N en BC) y la mediatriz de AC, que pasa por el punto P de AC. Si MN = 15 m, entonces la distancia en metros desde el extremo A hasta el punto medio P de la base AC es",
+      "opts": [
+        "7,5",
+        "15",
+        "22,5",
+        "30",
+        "45"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por el teorema de la base media: AC = 2 × MN = 2 × 15 = 30 m. 2. La mediatriz de AC pasa por su punto medio P, por lo que AP = PC = AC ÷ 2. 3. Operación: AP = 30 ÷ 2 = 15 m. 4. Verificación: AP tiene la misma longitud que la base media MN."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan dos triángulos △ABC y △PQR con AB = PQ = 10 cm, BC = QR = 14 cm y AC = PR = 18 cm. Además, M y N son puntos medios de AB y BC en △ABC. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "△ABC y △PQR son congruentes por el criterio LLL.",
+          "correct": true
+        },
+        {
+          "texto": "La base media MN de △ABC mide exactamente 9 cm.",
+          "correct": true
+        },
+        {
+          "texto": "El ángulo ∠B es igual al ángulo ∠R por correspondencia.",
+          "correct": false
+        },
+        {
+          "texto": "La base media MN es paralela al lado AC.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Los tres lados correspondientes iguales cumplen LLL (proposición 1 verdadera). 2. Por base media, MN = AC ÷ 2 = 18 ÷ 2 = 9 cm (proposición 2 verdadera). 3. En △ABC ≅ △PQR, B corresponde a Q y no a R, por lo que m∠B = m∠Q (proposición 3 falsa). 4. Toda base media es paralela al tercer lado (proposición 4 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos triángulos con ángulos iguales cumplen ___1___ pero solo tienen asegurada su ___2___. Si se agrega que un lado correspondiente mide 12 m en ambos, se verifica congruencia mediante ___3___.",
+      "opts": [
+        [
+          "LAL",
+          "semejanza",
+          "ALA"
+        ],
+        [
+          "AAA",
+          "congruencia",
+          "ALA"
+        ],
+        [
+          "AAA",
+          "semejanza",
+          "LAL"
+        ],
+        [
+          "AAA",
+          "semejanza",
+          "LLL"
+        ],
+        [
+          "AAA",
+          "semejanza",
+          "ALA"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Tres ángulos iguales corresponden a AAA. 2. AAA garantiza únicamente semejanza y no congruencia. 3. Al conocer un lado igual junto a los ángulos conocidos, se obtienen dos ángulos y el lado común, cumpliendo ALA."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada problema planteado con la propiedad o secuencia exacta que permite resolverlo:",
+      "columnaA": [
+        "1. Calcular distancia perpendicular desde un punto de bisectriz",
+        "2. Determinar si una paralela desde un punto medio corta al centro",
+        "3. Hallar un ángulo en la base de un triángulo rectángulo con mediana"
+      ],
+      "columnaB": [
+        "a) Aplicación inversa del teorema de la base media",
+        "b) Teorema de la mediana formando dos triángulos isósceles",
+        "c) Teorema de la bisectriz con triángulos congruentes por LAA"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. Distancias desde un punto de la bisectriz se resuelven con el teorema de la bisectriz (1c). 2. Saber si una paralela desde un punto medio corta al otro punto medio corresponde a la aplicación inversa de la base media (2a). 3. Los ángulos con la mediana relativa a la hipotenusa salen de los dos triángulos isósceles formados (3b). Resultado: 1c - 2a - 3b."
+    }
+  ]
+}

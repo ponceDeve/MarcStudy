@@ -1,0 +1,827 @@
+{
+  "curso": "Trigonometría",
+  "tema": "Área de una región triangular",
+  "glosario": {
+    "semiperímetro": "Mitad de la suma de los tres lados.",
+    "circunradio": "Radio de la circunferencia circunscrita al triángulo.",
+    "inradio": "Radio de la circunferencia inscrita en el triángulo.",
+    "exradio": "Radio de la circunferencia exinscrita a un lado.",
+    "cateto": "Lado que forma el ángulo recto.",
+    "altura": "Segmento perpendicular trazado desde un vértice opuesto."
+  },
+  "theory": [
+    {
+      "titulo": "Fórmula trigonométrica",
+      "puntos": [
+        {
+          "texto": "El «área» es $S = \\frac{b \\times c}{2} \\times \\text{sen}(A)$.",
+          "explicacion": "Aquí $S$ es el área, $b$ y $c$ son dos lados conocidos, $A$ es el ángulo comprendido entre ellos y $\\text{sen}(A)$ es el seno de ese ángulo. Funciona porque la altura equivale al lado multiplicado por el seno. Por ejemplo, si $b = 4$, $c = 6$ y $A = 30°$ con $\\text{sen}(30°) = \\frac{1}{2}$, resulta $S = \\frac{4 \\times 6}{2} \\times \\frac{1}{2} = 12 \\times \\frac{1}{2} = 6$."
+        },
+        {
+          "texto": "Usa dos lados y el ángulo «comprendido» entre ellos.",
+          "explicacion": "Se aplica cuando no se conoce la altura, pero sí se dispone de las longitudes de dos lados consecutivos y la medida del ángulo que forman en su vértice común."
+        },
+        {
+          "texto": "Sirve para cualquier par de lados y su ángulo.",
+          "explicacion": "En un mismo triángulo se puede elegir cualquiera de las tres parejas de lados junto con su ángulo intermedio, y el semiproducto por el seno siempre entrega el mismo valor de área."
+        }
+      ]
+    },
+    {
+      "titulo": "Fórmula básica",
+      "puntos": [
+        {
+          "texto": "El «área» es $S = \\frac{b \\times h}{2}$.",
+          "explicacion": "Aquí $S$ es el área, $b$ es la longitud de la base y $h$ es su altura relativa. Por ejemplo, si $b = 8$ y $h = 5$, se obtiene $S = \\frac{8 \\times 5}{2} = \\frac{40}{2} = 20$."
+        },
+        {
+          "texto": "Aplica si «base» y «altura» forman ángulo recto.",
+          "explicacion": "La perpendicularidad es indispensable para que $h$ represente la distancia real entre el vértice opuesto y la recta que contiene a la base $b$, lo que permite cubrir la región en cualquier tipo de triángulo."
+        },
+        {
+          "texto": "Un «triángulo rectángulo» usa el semiproducto de sus catetos.",
+          "explicacion": "Como los dos catetos ya son perpendiculares entre sí, uno actúa directamente como base y el otro como altura, evitando trazar líneas auxiliares."
+        },
+        {
+          "texto": "La fórmula básica origina la «fórmula trigonométrica».",
+          "explicacion": "Cuando no se tiene la altura $h$ de forma directa, se reemplaza por el producto de un lado y el seno del ángulo comprendido, convirtiendo la expresión básica en la trigonométrica."
+        }
+      ]
+    },
+    {
+      "titulo": "Triángulo equilátero",
+      "puntos": [
+        {
+          "texto": "Con el lado el «área» es $S = \\frac{l^2 \\times \\sqrt{3}}{4}$.",
+          "explicacion": "Aquí $l$ es la longitud de cualquiera de los tres lados iguales. Por ejemplo, si $l = 4$, resulta $S = \\frac{4^2 \\times \\sqrt{3}}{4} = \\frac{16\\sqrt{3}}{4} = 4\\sqrt{3}$."
+        },
+        {
+          "texto": "Se deduce usando la fórmula trigonométrica con «60°».",
+          "explicacion": "Como los tres lados miden $l$ y cada ángulo interior mide $60°$, al sustituir en el semiproducto de dos lados por el seno del ángulo comprendido se obtiene la expresión directa en función del lado."
+        },
+        {
+          "texto": "Con la altura el «área» es $S = \\frac{h^2 \\times \\sqrt{3}}{3}$.",
+          "explicacion": "Aquí $h$ es la altura del triángulo equilátero, útil cuando ese es el único dato disponible. Por ejemplo, si $h = 3$, resulta $S = \\frac{3^2 \\times \\sqrt{3}}{3} = \\frac{9\\sqrt{3}}{3} = 3\\sqrt{3}$."
+        },
+        {
+          "texto": "Basta conocer un solo «elemento» lineal del triángulo.",
+          "explicacion": "Al ser sus tres lados y tres ángulos iguales, un único dato como el lado $l$ o la altura $h$ fija de manera única el tamaño de toda la región."
+        }
+      ]
+    },
+    {
+      "titulo": "Fórmula de Herón",
+      "puntos": [
+        {
+          "texto": "El «área» es $S = \\sqrt{p(p-a)(p-b)(p-c)}$.",
+          "explicacion": "Aquí $a$, $b$ y $c$ son los tres lados y $p$ es el semiperímetro; se aplica cuando se conocen los tres lados sin altura ni ángulos. Por ejemplo, con $a = 3$, $b = 4$ y $c = 5$, se tiene $p = 6$ y $S = \\sqrt{6(6-3)(6-4)(6-5)} = \\sqrt{6 \\times 3 \\times 2 \\times 1} = \\sqrt{36} = 6$."
+        },
+        {
+          "texto": "El «semiperímetro» se define como $p = \\frac{a+b+c}{2}$.",
+          "explicacion": "Es la mitad de la suma de los tres lados del triángulo y sirve como valor base para calcular cada diferencia dentro de la raíz cuadrada."
+        }
+      ]
+    },
+    {
+      "titulo": "En función del circunradio",
+      "puntos": [
+        {
+          "texto": "Con los lados el «área» es $S = \\frac{a \\times b \\times c}{4R}$.",
+          "explicacion": "Aquí $a$, $b$ y $c$ son los tres lados y $R$ es el circunradio de la circunferencia circunscrita. Por ejemplo, con $a = 3$, $b = 4$, $c = 5$ y $R = 2.5$, resulta $S = \\frac{3 \\times 4 \\times 5}{4 \\times 2.5} = \\frac{60}{10} = 6$."
+        },
+        {
+          "texto": "Con ángulos es $S = 2R^2\\text{sen}(A)\\text{sen}(B)\\text{sen}(C)$.",
+          "explicacion": "Aquí $R$ es el circunradio y $A$, $B$ y $C$ son los tres ángulos interiores; esta relación se vincula de pasada con la ley de senos. Por ejemplo, con $R = 1$, $A = 90°$, $B = 45°$ y $C = 45°$, resulta $S = 2(1^2)(1)\\left(\\frac{\\sqrt{2}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right) = 2 \\times \\frac{2}{4} = 1$."
+        }
+      ]
+    },
+    {
+      "titulo": "En función del inradio",
+      "puntos": [
+        {
+          "texto": "El «área» es $S = p \\times r$.",
+          "explicacion": "Aquí $p$ es el semiperímetro y $r$ es el inradio de la circunferencia inscrita. Por ejemplo, si $a = 3$, $b = 4$, $c = 5$ (entonces $p = 6$) y $r = 1$, resulta $S = 6 \\times 1 = 6$."
+        },
+        {
+          "texto": "Resulta de sumar tres «triángulos» internos con altura $r$.",
+          "explicacion": "Al unir el centro de la circunferencia inscrita con los tres vértices se obtienen tres regiones cuyas bases son los lados y cuyas alturas coinciden con el inradio $r$."
+        }
+      ]
+    },
+    {
+      "titulo": "En función de los exradios",
+      "puntos": [
+        {
+          "texto": "Con un «exradio» el área es $S = r_a(p-a)$.",
+          "explicacion": "Aquí $r_a$ es el exradio relativo al lado $a$ y $p$ es el semiperímetro. Por ejemplo, con $a = 3$, $b = 4$, $c = 5$ ($p = 6$) y $r_a = 2$, resulta $S = 2(6 - 3) = 2 \\times 3 = 6$."
+        },
+        {
+          "texto": "Con todos los radios es $S = \\sqrt{r_a r_b r_c r}$.",
+          "explicacion": "Aquí $r_a$, $r_b$ y $r_c$ son los tres exradios y $r$ es el inradio. Por ejemplo, con $r_a = 2$, $r_b = 3$, $r_c = 6$ y $r = 1$, resulta $S = \\sqrt{2 \\times 3 \\times 6 \\times 1} = \\sqrt{36} = 6$."
+        },
+        {
+          "texto": "La relación entre radios es $\\frac{1}{r} = \\frac{1}{r_a} + \\frac{1}{r_b} + \\frac{1}{r_c}$.",
+          "explicacion": "Permite calcular el inradio $r$ o alguno de los tres exradios cuando se conocen los demás. Por ejemplo, si $r_a = 2$, $r_b = 3$ y $r_c = 6$, entonces $\\frac{1}{r} = \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = \\frac{3 + 2 + 1}{6} = \\frac{6}{6} = 1$, por lo que $r = 1$."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+    "tipo": "opcion_multiple",
+    "q": "Una parcela triangular tiene dos lados consecutivos de 10 m y 8 m que forman un ángulo de $30°$. Considerando que $\\text{sen}(30°) = \\frac{1}{2}$, el área de la parcela es",
+    "opts": [
+      "20 m²",
+      "10 m²",
+      "40 m²",
+      "80 m²",
+      "16 m²"
+    ],
+    "correct": 0,
+    "explicacion": "Los datos relevantes son los lados $b = 10$ m, $c = 8$ m y el ángulo comprendido $A = 30°$. Se aplica $S = \\frac{b \\times c}{2} \\times \\text{sen}(A) = \\frac{10 \\times 8}{2} \\times \\frac{1}{2} = 40 \\times \\frac{1}{2} = 20$ m². El distractor 40 olvida multiplicar por $\\text{sen}(30°)$; 80 omite dividir entre 2 y el seno; 10 divide dos veces entre 2; 16 confunde el ángulo con un factor erróneo."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "De un triángulo $ABC$ se conocen los lados $AB = 6$ m, $BC = 8$ m y el ángulo $A = 40°$. Para hallar su área directamente con la fórmula trigonométrica, es indispensable conocer",
+    "opts": [
+      "la suma de ambos ángulos",
+      "la medida del ángulo C",
+      "la longitud de la altura",
+      "la medida del ángulo B",
+      "el valor del semiperímetro"
+    ],
+    "correct": 3,
+    "explicacion": "La fórmula trigonométrica exige dos lados y el ángulo comprendido entre ellos. Como los lados dados son $AB$ y $BC$, su vértice común es $B$, por lo que el ángulo comprendido es $B$. El ángulo $C$ es opuesto a $AB$; la altura corresponde a la fórmula básica; el semiperímetro no interviene aquí; la suma de ángulos no entrega el seno requerido."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "En un triángulo $ABC$ se cumplen $a = 10$ m, $b = 12$ m, $c = 9$ m y $\\text{sen}(C) = \\frac{1}{3}$. Evalúe los enunciados:\nI. Se puede usar $a$, $b$ y $\\text{sen}(C)$.\nII. Se puede usar $a$, $c$ y $\\text{sen}(C)$.\nIII. El área obtenida resulta $20$ m².\n¿Cuáles son correctos?",
+    "opts": [
+      "Solo I",
+      "I y III",
+      "Solo II",
+      "II y III",
+      "I, II y III"
+    ],
+    "correct": 1,
+    "explicacion": "I es correcto porque el ángulo $C$ está comprendido entre los lados $a$ y $b$. II es falso porque $C$ es opuesto al lado $c$, no está comprendido entre $a$ y $c$. III es correcto pues $S = \\frac{10 \\times 12}{2} \\times \\frac{1}{3} = 60 \\times \\frac{1}{3} = 20$ m²."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un letrero triangular tiene una base de 14 cm y una altura relativa a dicha base de 6 cm. El área del letrero es",
+    "opts": [
+      "20 cm²",
+      "21 cm²",
+      "48 cm²",
+      "84 cm²",
+      "42 cm²"
+    ],
+    "correct": 4,
+    "explicacion": "Los datos son base $b = 14$ cm y altura $h = 6$ cm. Con la fórmula básica $S = \\frac{b \\times h}{2} = \\frac{14 \\times 6}{2} = \\frac{84}{2} = 42$ cm². El distractor 84 omite dividir entre 2; 20 suma base y altura; 21 divide entre 4; 48 proviene de multiplicar erróneamente."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un terreno triangular tiene un lado horizontal de 12 m, un lado inclinado de 10 m y una altura perpendicular al lado horizontal de 8 m. El área correcta del terreno es",
+    "opts": [
+      "40 m²",
+      "60 m²",
+      "48 m²",
+      "96 m²",
+      "120 m²"
+    ],
+    "correct": 2,
+    "explicacion": "La fórmula básica exige que base y altura formen ángulo recto. La altura perpendicular al lado de 12 m mide 8 m, así que $S = \\frac{12 \\times 8}{2} = 48$ m². El distractor 60 usa el lado inclinado de 10 m como altura; 40 toma 10 y 8; 96 y 120 omiten dividir entre 2."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Una escuadra con forma de triángulo rectángulo tiene catetos de 9 cm y 12 cm, e hipotenusa de 15 cm. El área de la escuadra es",
+    "opts": [
+      "54 cm²",
+      "90 cm²",
+      "108 cm²",
+      "67.5 cm²",
+      "36 cm²"
+    ],
+    "correct": 0,
+    "explicacion": "En un triángulo rectángulo el área equivale al semiproducto de sus catetos, pues ya forman ángulo recto. Entonces $S = \\frac{9 \\times 12}{2} = \\frac{108}{2} = 54$ cm². El distractor 67.5 usa un cateto con la hipotenusa; 90 usa 12 y 15; 108 omite dividir entre 2; 36 confunde el valor."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Al partir de $S = \\frac{b \\times h}{2}$ en un triángulo con lados $b$, $c$ y ángulo comprendido $A$, la transformación que origina la fórmula trigonométrica consiste en reemplazar",
+    "opts": [
+      "la base por el ángulo A",
+      "la base por la mitad de c",
+      "el área por el doble de c",
+      "la altura por b veces sen(A)",
+      "la altura por c veces sen(A)"
+    ],
+    "correct": 4,
+    "explicacion": "La fórmula trigonométrica surge de la básica cuando la altura $h$ relativa a la base $b$ se expresa como $h = c \\times \\text{sen}(A)$. Al sustituirla se obtiene $S = \\frac{b \\times c}{2} \\times \\text{sen}(A)$. Reemplazar la altura por $b \\times \\text{sen}(A)$ usa el lado incorrecto; las demás opciones no conservan la igualdad geométrica."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Una placa metálica tiene forma de triángulo equilátero cuyo lado mide 6 cm. El área de la placa es",
+    "opts": [
+      "$6\\sqrt{3}$ cm²",
+      "$9\\sqrt{3}$ cm²",
+      "$12\\sqrt{3}$ cm²",
+      "$18\\sqrt{3}$ cm²",
+      "$36\\sqrt{3}$ cm²"
+    ],
+    "correct": 1,
+    "explicacion": "Con el lado $l = 6$ cm se usa $S = \\frac{l^2 \\times \\sqrt{3}}{4} = \\frac{6^2 \\times \\sqrt{3}}{4} = \\frac{36\\sqrt{3}}{4} = 9\\sqrt{3}$ cm². El distractor $6\\sqrt{3}$ no eleva el lado al cuadrado; $12\\sqrt{3}$ divide entre 3 en vez de 4; $18\\sqrt{3}$ divide entre 2; $36\\sqrt{3}$ omite dividir entre 4."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Para un triángulo equilátero de lado 8 m, analice:\nI. Cada ángulo interior mide $60°$.\nII. Con la fórmula trigonométrica se calcula $\\frac{8 \\times 8}{2} \\times \\text{sen}(60°)$.\nIII. Usando $\\text{sen}(60°) = \\frac{\\sqrt{3}}{2}$, su área es $32\\sqrt{3}$ m².\n¿Cuáles son correctos?",
+    "opts": [
+      "Solo I",
+      "I y III",
+      "II y III",
+      "I y II",
+      "I, II y III"
+    ],
+    "correct": 3,
+    "explicacion": "I es correcto porque en un equilátero los tres ángulos miden $60°$. II es correcto al sustituir dos lados de 8 m y el ángulo comprendido $60°$ en la fórmula trigonométrica. III es falso porque $\\frac{64}{2} \\times \\frac{\\sqrt{3}}{2} = 16\\sqrt{3}$ m², no $32\\sqrt{3}$ m² (ese error omite dividir entre 2 del seno)."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un banderín con forma de triángulo equilátero tiene una altura de 6 cm. El área del banderín es",
+    "opts": [
+      "$6\\sqrt{3}$ cm²",
+      "$9\\sqrt{3}$ cm²",
+      "$12\\sqrt{3}$ cm²",
+      "$18\\sqrt{3}$ cm²",
+      "$36\\sqrt{3}$ cm²"
+    ],
+    "correct": 2,
+    "explicacion": "Cuando el dato es la altura $h = 6$ cm se aplica $S = \\frac{h^2 \\times \\sqrt{3}}{3} = \\frac{36\\sqrt{3}}{3} = 12\\sqrt{3}$ cm². El distractor $9\\sqrt{3}$ usa la fórmula del lado dividiendo entre 4; $6\\sqrt{3}$ no eleva $h$ al cuadrado; $18\\sqrt{3}$ divide entre 2; $36\\sqrt{3}$ omite dividir entre 3."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un diseñador debe calcular el área de un triángulo equilátero y solo recibe la medida de su altura. Respecto a la información recibida, es correcto afirmar que",
+    "opts": [
+      "falta conocer el ángulo interior",
+      "exige conocer la circunferencia inscrita",
+      "falta conocer el valor del lado",
+      "requiere también el semiperímetro",
+      "es suficiente para hallar el área"
+    ],
+    "correct": 4,
+    "explicacion": "En un triángulo equilátero basta conocer un solo elemento lineal (el lado o la altura) para determinar toda la región mediante su fórmula directa. No faltan datos ni se necesita el ángulo, el lado, el semiperímetro ni la circunferencia inscrita."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Una lámina triangular tiene lados de 5 cm, 5 cm y 6 cm. Aplicando la fórmula de Herón, el área de la lámina es",
+    "opts": [
+      "12 cm²",
+      "10 cm²",
+      "16 cm²",
+      "24 cm²",
+      "144 cm²"
+    ],
+    "correct": 0,
+    "explicacion": "Primero se halla el semiperímetro $p = \\frac{5+5+6}{2} = 8$ cm. Luego $S = \\sqrt{8(8-5)(8-5)(8-6)} = \\sqrt{8 \\times 3 \\times 3 \\times 2} = \\sqrt{144} = 12$ cm². El distractor 144 olvida extraer la raíz cuadrada; 24 duplica el resultado; 10 y 16 provienen de errores en las restas o en $p$."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Los lados de una señal triangular miden 13 m, 14 m y 15 m. El valor del semiperímetro necesario para aplicar la fórmula de Herón es",
+    "opts": [
+      "14 m",
+      "18 m",
+      "21 m",
+      "28 m",
+      "42 m"
+    ],
+    "correct": 2,
+    "explicacion": "El semiperímetro se define como $p = \\frac{a+b+c}{2}$. Sustituyendo: $p = \\frac{13 + 14 + 15}{2} = \\frac{42}{2} = 21$ m. El distractor 42 corresponde al perímetro completo; 14 es el promedio de los tres lados; 18 y 28 resultan de sumas o divisiones erróneas."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un triángulo cuyos lados miden 6 m, 8 m y 10 m está inscrito en una circunferencia de circunradio 5 m. El área del triángulo es",
+    "opts": [
+      "12 m²",
+      "48 m²",
+      "36 m²",
+      "24 m²",
+      "96 m²"
+    ],
+    "correct": 3,
+    "explicacion": "Se aplica $S = \\frac{a \\times b \\times c}{4R} = \\frac{6 \\times 8 \\times 10}{4 \\times 5} = \\frac{480}{20} = 24$ m². El distractor 48 divide entre $2R$ en lugar de $4R$; 96 omite el 4 del denominador; 12 y 36 provienen de operar incorrectamente el producto o el denominador."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un triángulo inscrito en una circunferencia de circunradio 2 m tiene ángulos interiores $90°$, $30°$ y $60°$. Con $\\text{sen}(90°)=1$, $\\text{sen}(30°)=\\frac{1}{2}$ y $\\text{sen}(60°)=\\frac{\\sqrt{3}}{2}$, su área es",
+    "opts": [
+      "$\\sqrt{3}$ m²",
+      "$2\\sqrt{3}$ m²",
+      "$4\\sqrt{3}$ m²",
+      "$3\\sqrt{3}$ m²",
+      "$8\\sqrt{3}$ m²"
+    ],
+    "correct": 1,
+    "explicacion": "Con la fórmula en función de los ángulos y el circunradio $S = 2R^2\\text{sen}(A)\\text{sen}(B)\\text{sen}(C) = 2(2^2)(1)\\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{3}}{2}\\right) = 8 \\times \\frac{\\sqrt{3}}{4} = 2\\sqrt{3}$ m². El distractor $\\sqrt{3}$ omite el factor 2; $4\\sqrt{3}$ omite un divisor 2; $3\\sqrt{3}$ y $8\\sqrt{3}$ elevan o multiplican mal $R$."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un triángulo de lados 5 cm, 12 cm y 13 cm tiene un inradio de 2 cm. El área de dicha región triangular es",
+    "opts": [
+      "15 cm²",
+      "24 cm²",
+      "45 cm²",
+      "60 cm²",
+      "30 cm²"
+    ],
+    "correct": 4,
+    "explicacion": "Primero se calcula el semiperímetro $p = \\frac{5+12+13}{2} = 15$ cm. Luego se aplica $S = p \\times r = 15 \\times 2 = 30$ cm². El distractor 60 multiplica el perímetro completo por $r$; 15 omite multiplicar por $r$; 24 y 45 resultan de valores equivocados de $p$ o $r$."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Para justificar $S = p \\times r$, se une el centro de la circunferencia inscrita con los tres vértices del triángulo. Respecto a las tres regiones formadas, analice:\nI. Sus bases son los tres lados del triángulo.\nII. Cada una tiene altura igual al inradio $r$.\nIII. La suma de sus áreas da el área total.\n¿Cuáles son correctos?",
+    "opts": [
+      "I, II y III",
+      "I y II",
+      "II y III",
+      "I y III",
+      "Solo I"
+    ],
+    "correct": 0,
+    "explicacion": "Todas son correctas: al unir el incentro con los vértices se generan tres triángulos internos cuyas bases son $a$, $b$ y $c$, cuyas alturas miden $r$ y cuya suma reconstruye el área total $S = \\frac{ar}{2} + \\frac{br}{2} + \\frac{cr}{2} = p \\times r$."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "En un triángulo de lados 5 m, 12 m y 13 m, el exradio relativo al lado de 5 m mide 3 m. El área del triángulo es",
+    "opts": [
+      "15 m²",
+      "24 m²",
+      "30 m²",
+      "45 m²",
+      "60 m²"
+    ],
+    "correct": 2,
+    "explicacion": "El semiperímetro es $p = \\frac{5+12+13}{2} = 15$ m. Con el exradio relativo al lado $a = 5$ m se aplica $S = r_a(p - a) = 3(15 - 5) = 3 \\times 10 = 30$ m². El distractor 45 usa $r_a \\times p$; 15 usa $r_a \\times a$; 60 duplica el resultado; 24 usa una resta incorrecta."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un triángulo posee exradios de 2 cm, 3 cm y 6 cm, junto con un inradio de 1 cm. El área de este triángulo es",
+    "opts": [
+      "12 cm²",
+      "6 cm²",
+      "18 cm²",
+      "36 cm²",
+      "11 cm²"
+    ],
+    "correct": 1,
+    "explicacion": "Se usa la fórmula con todos los radios: $S = \\sqrt{r_a r_b r_c r} = \\sqrt{2 \\times 3 \\times 6 \\times 1} = \\sqrt{36} = 6$ cm². El distractor 36 olvida extraer la raíz cuadrada; 11 suma los tres exradios; 12 duplica el resultado; 18 divide 36 entre 2."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Si los tres exradios de un triángulo miden 4 m, 6 m y 12 m, el valor de su inradio $r$ es",
+    "opts": [
+      "1 m",
+      "4 m",
+      "3 m",
+      "2 m",
+      "6 m"
+    ],
+    "correct": 3,
+    "explicacion": "Aplicando $\\frac{1}{r} = \\frac{1}{r_a} + \\frac{1}{r_b} + \\frac{1}{r_c}$ se obtiene $\\frac{1}{r} = \\frac{1}{4} + \\frac{1}{6} + \\frac{1}{12} = \\frac{3 + 2 + 1}{12} = \\frac{6}{12} = \\frac{1}{2}$, de modo que $r = 2$ m. El distractor 1 confunde el denominador; 3 y 4 surgen de promediar mal; 6 ignora la suma de fracciones."
+  }
+],
+"ejercicios": [
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un terreno triangular tiene lados de 6 m, 8 m y 10 m. Tras hallar su semiperímetro y su área, el valor de su inradio en metros es",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": 1,
+    "explicacion": "1. Calculamos el semiperímetro: $p = \\frac{6+8+10}{2} = 12$ m.\n2. Por Herón: $S = \\sqrt{12(12-6)(12-8)(12-10)} = \\sqrt{12 \\times 6 \\times 4 \\times 2} = \\sqrt{576} = 24$ m².\n3. Con la fórmula del inradio $S = p \\times r$, despejamos $r = \\frac{24}{12} = 2$ m."
+  },
+  {
+    "tipo": "verdadero_falso",
+    "q": "Una señal vial tiene forma de triángulo equilátero de 4 m de lado. Evaluando sus medidas mediante las fórmulas de área, inradio y circunradio:",
+    "proposiciones": [
+      {
+        "texto": "Su área es $4\\sqrt{3}$ m².",
+        "correct": true
+      },
+      {
+        "texto": "Su semiperímetro es 12 m.",
+        "correct": false
+      },
+      {
+        "texto": "Su inradio mide $\\frac{2\\sqrt{3}}{3}$ m.",
+        "correct": true
+      },
+      {
+        "texto": "Su circunradio mide $\\frac{2\\sqrt{3}}{3}$ m.",
+        "correct": false
+      }
+    ],
+    "explicacion": "1. Por la fórmula del triángulo equilátero: $S = \\frac{4^2\\sqrt{3}}{4} = 4\\sqrt{3}$ m² (verdadero).\n2. El semiperímetro es $p = \\frac{4+4+4}{2} = 6$ m, no 12 m (falso).\n3. De $S = p \\times r$, se obtiene $r = \\frac{4\\sqrt{3}}{6} = \\frac{2\\sqrt{3}}{3}$ m (verdadero).\n4. De $S = \\frac{abc}{4R}$, resulta $R = \\frac{64}{16\\sqrt{3}} = \\frac{4\\sqrt{3}}{3}$ m, el doble del inradio (falso)."
+  },
+  {
+    "tipo": "completar",
+    "q": "",
+    "textoConEspacios": "Un triángulo rectángulo tiene catetos de 5 m y 12 m, e hipotenusa de 13 m. Su área es ___1___ m², su semiperímetro es ___2___ m, su inradio es ___3___ m y su circunradio es ___4___ m.",
+    "opts": [
+      [
+        "30",
+        "15",
+        "2",
+        "13"
+      ],
+      [
+        "60",
+        "15",
+        "4",
+        "6.5"
+      ],
+      [
+        "30",
+        "30",
+        "1",
+        "13"
+      ],
+      [
+        "30",
+        "15",
+        "2",
+        "6.5"
+      ],
+      [
+        "15",
+        "30",
+        "2",
+        "6.5"
+      ]
+    ],
+    "correct": 3,
+    "explicacion": "1. En un triángulo rectángulo, $S = \\frac{5 \\times 12}{2} = 30$ m².\n2. El semiperímetro es $p = \\frac{5+12+13}{2} = 15$ m.\n3. Con $S = p \\times r$, resulta $r = \\frac{30}{15} = 2$ m.\n4. Con $S = \\frac{abc}{4R}$, despejamos $R = \\frac{5 \\times 12 \\times 13}{4 \\times 30} = \\frac{780}{120} = 6.5$ m."
+  },
+  {
+    "tipo": "relacionar",
+    "q": "Relacione cada conjunto de datos disponibles de un triángulo con la expresión de área que corresponde aplicar directamente:",
+    "columnaA": [
+      "1. Lados 6, 8 y 10 sin altura ni ángulo",
+      "2. Dos lados de 10 y 8 con ángulo de 30°",
+      "3. Semiperímetro 15 e inradio 2"
+    ],
+    "columnaB": [
+      "a) $S = p \\times r$",
+      "b) $S = \\sqrt{p(p-a)(p-b)(p-c)}$",
+      "c) $S = \\frac{b \\times c}{2} \\times \\text{sen}(A)$"
+    ],
+    "opts": [
+      "1b - 2c - 3a",
+      "1a - 2b - 3c",
+      "1c - 2a - 3b",
+      "1b - 2a - 3c",
+      "1a - 2c - 3b"
+    ],
+    "correct": 0,
+    "explicacion": "1. Si solo se conocen los tres lados se aplica la fórmula de Herón (1b).\n2. Si se conocen dos lados y el ángulo comprendido se aplica la fórmula trigonométrica (2c).\n3. Si se conocen el semiperímetro y el inradio se aplica $S = p \\times r$ (3a)."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Una pieza triangular rectángulo posee catetos de 6 cm y 8 cm, con hipotenusa de 10 cm. Luego de calcular su inradio $r$ y su circunradio $R$, el valor de $r + R$ en centímetros es",
+    "opts": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correct": 2,
+    "explicacion": "1. El área es $S = \\frac{6 \\times 8}{2} = 24$ cm² y el semiperímetro es $p = \\frac{6+8+10}{2} = 12$ cm.\n2. El inradio es $r = \\frac{S}{p} = \\frac{24}{12} = 2$ cm.\n3. El circunradio es $R = \\frac{6 \\times 8 \\times 10}{4 \\times 24} = \\frac{480}{96} = 5$ cm.\n4. La suma es $r + R = 2 + 5 = 7$ cm."
+  },
+  {
+    "tipo": "verdadero_falso",
+    "q": "Un jardín triangular tiene lados de 13 m, 14 m y 15 m. Usando las fórmulas de semiperímetro, Herón, inradio y exradio:",
+    "proposiciones": [
+      {
+        "texto": "El semiperímetro mide 21 m.",
+        "correct": true
+      },
+      {
+        "texto": "El área del jardín es 84 m².",
+        "correct": true
+      },
+      {
+        "texto": "El inradio mide 4 m.",
+        "correct": true
+      },
+      {
+        "texto": "El exradio relativo al lado de 13 m mide 12 m.",
+        "correct": false
+      }
+    ],
+    "explicacion": "1. $p = \\frac{13+14+15}{2} = 21$ m (verdadero).\n2. Por Herón: $S = \\sqrt{21(8)(7)(6)} = \\sqrt{7056} = 84$ m² (verdadero).\n3. Inradio: $r = \\frac{84}{21} = 4$ m (verdadero).\n4. Exradio relativo a 13 m: $r_a = \\frac{84}{21-13} = \\frac{84}{8} = 10.5$ m, no 12 m (falso)."
+  },
+  {
+    "tipo": "completar",
+    "q": "",
+    "textoConEspacios": "Una carpa triangular tiene lados de 10 m, 10 m y 12 m. Su semiperímetro es ___1___ m, su área por Herón es ___2___ m², la altura relativa al lado de 12 m mide ___3___ m y su inradio es ___4___ m.",
+    "opts": [
+      [
+        "16",
+        "24",
+        "4",
+        "1.5"
+      ],
+      [
+        "32",
+        "48",
+        "8",
+        "1.5"
+      ],
+      [
+        "16",
+        "96",
+        "16",
+        "6"
+      ],
+      [
+        "16",
+        "48",
+        "4",
+        "3"
+      ],
+      [
+        "16",
+        "48",
+        "8",
+        "3"
+      ]
+    ],
+    "correct": 4,
+    "explicacion": "1. Semiperímetro: $p = \\frac{10+10+12}{2} = 16$ m.\n2. Herón: $S = \\sqrt{16(6)(6)(4)} = \\sqrt{2304} = 48$ m².\n3. Fórmula básica sobre la base 12 m: $48 = \\frac{12 \\times h}{2}$, luego $h = 8$ m.\n4. Inradio: $r = \\frac{48}{16} = 3$ m."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un triángulo posee exradios $r_a = 2$ m, $r_b = 3$ m y $r_c = 6$ m. Analice los enunciados:\nI. El inradio mide 1 m.\nII. El área del triángulo es 6 m².\nIII. Si el lado $a$ mide 3 m, el semiperímetro es 6 m.\n¿Cuáles son correctos?",
+    "opts": [
+      "I, II y III",
+      "I y II",
+      "II y III",
+      "I y III",
+      "Solo I"
+    ],
+    "correct": 0,
+    "explicacion": "1. De $\\frac{1}{r} = \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = \\frac{3+2+1}{6} = 1$, se obtiene $r = 1$ m (I correcto).\n2. Con todos los radios: $S = \\sqrt{2 \\times 3 \\times 6 \\times 1} = \\sqrt{36} = 6$ m² (II correcto).\n3. De $S = r_a(p - a)$, tenemos $6 = 2(p - 3)$, luego $p - 3 = 3$ y $p = 6$ m (III correcto)."
+  },
+  {
+    "tipo": "relacionar",
+    "q": "Relacione cada situación geométrica con la condición que justifica su fórmula:",
+    "columnaA": [
+      "1. Un triángulo equilátero dado su lado",
+      "2. Área obtenida sumando tres subtriángulos de altura r",
+      "3. Dos lados consecutivos con altura no dada"
+    ],
+    "columnaB": [
+      "a) Usa el inradio y el semiperímetro",
+      "b) Aplica la fórmula trigonométrica con 60°",
+      "c) Reemplaza la altura por el lado y el seno"
+    ],
+    "opts": [
+      "1a - 2b - 3c",
+      "1b - 2c - 3a",
+      "1c - 2a - 3b",
+      "1b - 2a - 3c",
+      "1a - 2c - 3b"
+    ],
+    "correct": 3,
+    "explicacion": "1. La fórmula del equilátero por el lado proviene de aplicar la trigonométrica con $60°$ (1b).\n2. La fórmula $S = p \\times r$ resulta de sumar tres triángulos internos de altura $r$ (2a).\n3. La fórmula trigonométrica reemplaza la altura por un lado multiplicado por el seno del ángulo comprendido (3c)."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Un terreno rectangular se divide por su diagonal en dos triángulos rectángulos de catetos 9 m y 12 m, e hipotenusa 15 m. Hallando el inradio $r$ y el exradio $r_a$ relativo al lado de 9 m, el valor de $r + r_a$ en metros es",
+    "opts": [
+      "6",
+      "9",
+      "8",
+      "7",
+      "12"
+    ],
+    "correct": 1,
+    "explicacion": "1. Área: $S = \\frac{9 \\times 12}{2} = 54$ m².\n2. Semiperímetro: $p = \\frac{9+12+15}{2} = 18$ m.\n3. Inradio: $r = \\frac{54}{18} = 3$ m.\n4. Exradio relativo a $a = 9$ m: $r_a = \\frac{54}{18-9} = \\frac{54}{9} = 6$ m.\n5. Suma: $r + r_a = 3 + 6 = 9$ m."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Una lámina triangular tiene lados $a = 13$ cm, $b = 14$ cm y $c = 15$ cm. Calculando su área por Herón, su inradio $r$, y los exradios $r_b$ y $r_c$, el valor de $r + r_b + r_c$ en centímetros es",
+    "opts": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34"
+    ],
+    "correct": 2,
+    "explicacion": "1. Semiperímetro: $p = \\frac{13+14+15}{2} = 21$ cm.\n2. Área por Herón: $S = \\sqrt{21(8)(7)(6)} = 84$ cm².\n3. Inradio: $r = \\frac{84}{21} = 4$ cm.\n4. Exradios: $r_b = \\frac{84}{21-14} = 12$ cm y $r_c = \\frac{84}{21-15} = 14$ cm.\n5. Suma: $r + r_b + r_c = 4 + 12 + 14 = 30$ cm."
+  },
+  {
+    "tipo": "verdadero_falso",
+    "q": "Se comparan tres regiones triangulares: T1 tiene lados de 10 m y 12 m con ángulo comprendido de $30°$; T2 es un triángulo rectángulo de catetos 6 m y 10 m; T3 tiene semiperímetro 10 m e inradio 3 m. Analice:",
+    "proposiciones": [
+      {
+        "texto": "El área de T1 es 30 m².",
+        "correct": true
+      },
+      {
+        "texto": "El área de T2 es 60 m².",
+        "correct": false
+      },
+      {
+        "texto": "El área de T3 es 30 m².",
+        "correct": true
+      },
+      {
+        "texto": "Las tres regiones tienen la misma área.",
+        "correct": true
+      }
+    ],
+    "explicacion": "1. En T1: $S_1 = \\frac{10 \\times 12}{2} \\times \\text{sen}(30°) = 60 \\times \\frac{1}{2} = 30$ m² (verdadero).\n2. En T2: $S_2 = \\frac{6 \\times 10}{2} = 30$ m², no 60 m² (falso).\n3. En T3: $S_3 = p \\times r = 10 \\times 3 = 30$ m² (verdadero).\n4. Como las tres miden 30 m², son equivalentes (verdadero)."
+  },
+  {
+    "tipo": "completar",
+    "q": "",
+    "textoConEspacios": "Un triángulo tiene exradios $r_a = 4$ m, $r_b = 6$ m y $r_c = 12$ m. Usando la suma de inversas, $\\frac{1}{r}$ resulta ___1___, por lo que su inradio $r$ mide ___2___ m, su área es ___3___ m² y su semiperímetro es ___4___ m.",
+    "opts": [
+      [
+        "1/2",
+        "2",
+        "24",
+        "6"
+      ],
+      [
+        "1/4",
+        "4",
+        "48",
+        "12"
+      ],
+      [
+        "1/2",
+        "2",
+        "12",
+        "6"
+      ],
+      [
+        "2",
+        "1/2",
+        "24",
+        "48"
+      ],
+      [
+        "1/2",
+        "2",
+        "24",
+        "12"
+      ]
+    ],
+    "correct": 4,
+    "explicacion": "1. $\\frac{1}{r} = \\frac{1}{4} + \\frac{1}{6} + \\frac{1}{12} = \\frac{3+2+1}{12} = \\frac{6}{12} = \\frac{1}{2}$.\n2. Invirtiendo, el inradio es $r = 2$ m.\n3. Área: $S = \\sqrt{4 \\times 6 \\times 12 \\times 2} = \\sqrt{576} = 24$ m².\n4. Semiperímetro: de $S = p \\times r$, obtenemos $p = \\frac{24}{2} = 12$ m."
+  },
+  {
+    "tipo": "relacionar",
+    "q": "Relacione cada error cometido al calcular un área con la corrección adecuada:",
+    "columnaA": [
+      "1. Multiplicar el perímetro completo por el inradio",
+      "2. Usar un lado inclinado como altura en la fórmula básica",
+      "3. Usar la fórmula $S = \\frac{abc}{2R}$ para el circunradio"
+    ],
+    "columnaB": [
+      "a) Tomar el segmento perpendicular a la base",
+      "b) Dividir el producto de los tres lados entre $4R$",
+      "c) Usar el semiperímetro $p$ en lugar del perímetro"
+    ],
+    "opts": [
+      "1c - 2a - 3b",
+      "1b - 2a - 3c",
+      "1a - 2b - 3c",
+      "1c - 2b - 3a",
+      "1a - 2c - 3b"
+    ],
+    "correct": 0,
+    "explicacion": "1. La fórmula del inradio es $S = p \\times r$, usando el semiperímetro (1c).\n2. La fórmula básica exige perpendicularidad entre base y altura (2a).\n3. La fórmula del circunradio lleva $4R$ en el denominador (3b)."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "En un triángulo de lados 6 m, 8 m y 10 m, con área 24 m² y semiperímetro 12 m, analice:\nI. Sus tres exradios miden 4 m, 6 m y 12 m.\nII. Su inradio mide 2 m.\nIII. La suma de las inversas de sus exradios es $\\frac{1}{2}$.\n¿Cuáles son correctos?",
+    "opts": [
+      "Solo I",
+      "I, II y III",
+      "II y III",
+      "I y III",
+      "I y II"
+    ],
+    "correct": 1,
+    "explicacion": "1. Exradios: $r_a = \\frac{24}{12-6}=4$, $r_b = \\frac{24}{12-8}=6$, $r_c = \\frac{24}{12-10}=12$ (I correcto).\n2. Inradio: $r = \\frac{24}{12} = 2$ m (II correcto).\n3. Inversas: $\\frac{1}{4}+\\frac{1}{6}+\\frac{1}{12} = \\frac{6}{12} = \\frac{1}{2} = \\frac{1}{r}$ (III correcto)."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Una parcela triangular tiene lados de 9 m, 10 m y 17 m. Después de calcular el área por Herón, la altura $h$ relativa al lado de 9 m y el inradio $r$, el valor de $h + r$ en metros es",
+    "opts": [
+      "8",
+      "9",
+      "12",
+      "10",
+      "14"
+    ],
+    "correct": 3,
+    "explicacion": "1. Semiperímetro: $p = \\frac{9+10+17}{2} = 18$ m.\n2. Área por Herón: $S = \\sqrt{18(9)(8)(1)} = \\sqrt{1296} = 36$ m².\n3. Altura sobre 9 m: $36 = \\frac{9 \\times h}{2}$, entonces $h = 8$ m.\n4. Inradio: $r = \\frac{36}{18} = 2$ m.\n5. Suma: $h + r = 8 + 2 = 10$ m."
+  },
+  {
+    "tipo": "verdadero_falso",
+    "q": "Un triángulo inscrito en una circunferencia de circunradio $R = 10$ m tiene ángulos interiores de $90°$, $30°$ y $60°$. Con $\\text{sen}(90°)=1$, $\\text{sen}(30°)=\\frac{1}{2}$ y $\\text{sen}(60°)=\\frac{\\sqrt{3}}{2}$, evalúe:",
+    "proposiciones": [
+      {
+        "texto": "Su área es $50\\sqrt{3}$ m².",
+        "correct": true
+      },
+      {
+        "texto": "Al aplicar $2R^2\\text{sen}(A)\\text{sen}(B)\\text{sen}(C)$ se obtiene $200 \\times \\frac{\\sqrt{3}}{4}$.",
+        "correct": true
+      },
+      {
+        "texto": "Si se duplica el circunradio manteniendo los ángulos, el área se duplica.",
+        "correct": false
+      },
+      {
+        "texto": "Esta fórmula requiere conocer los tres lados.",
+        "correct": false
+      }
+    ],
+    "explicacion": "1. $S = 2(10^2)(1)\\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{3}}{2}\\right) = 200 \\times \\frac{\\sqrt{3}}{4} = 50\\sqrt{3}$ m² (ambas verdaderas).\n2. Como $R$ está al cuadrado, al duplicar $R$ el área se cuadruplica, no se duplica (falso).\n3. Solo requiere el circunradio y los tres ángulos, no los lados (falso)."
+  },
+  {
+    "tipo": "completar",
+    "q": "",
+    "textoConEspacios": "En un triángulo de lados 3 m, 4 m y 5 m, el área es ___1___ m², el circunradio es ___2___ m, el inradio es ___3___ m y el exradio relativo al lado de 5 m mide ___4___ m.",
+    "opts": [
+      [
+        "6",
+        "1",
+        "2.5",
+        "3"
+      ],
+      [
+        "12",
+        "2.5",
+        "2",
+        "6"
+      ],
+      [
+        "6",
+        "5",
+        "1",
+        "3"
+      ],
+      [
+        "6",
+        "2.5",
+        "2",
+        "12"
+      ],
+      [
+        "6",
+        "2.5",
+        "1",
+        "6"
+      ]
+    ],
+    "correct": 4,
+    "explicacion": "1. Es triángulo rectángulo: $S = \\frac{3 \\times 4}{2} = 6$ m².\n2. Circunradio: $R = \\frac{3 \\times 4 \\times 5}{4 \\times 6} = \\frac{60}{24} = 2.5$ m.\n3. Semiperímetro $p = 6$ m, luego inradio $r = \\frac{6}{6} = 1$ m.\n4. Exradio relativo a 5 m: $r_c = \\frac{6}{6-5} = 6$ m."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "Respecto a la validez y relación entre distintas fórmulas de área, evalúe:\nI. Un equilátero de lado 6 m tiene área $9\\sqrt{3}$ m².\nII. Un triángulo de lados 5 m, 5 m y 8 m tiene semiperímetro 9 m y área 12 m².\nIII. En todo triángulo se cumple $4RS = a \\times b \\times c$.\n¿Cuáles son correctos?",
+    "opts": [
+      "Solo I",
+      "I y II",
+      "I, II y III",
+      "I y III",
+      "II y III"
+    ],
+    "correct": 2,
+    "explicacion": "1. Equilátero de lado 6: $S = \\frac{36\\sqrt{3}}{4} = 9\\sqrt{3}$ m² (I correcto).\n2. Herón para 5, 5, 8: $p = 9$, $S = \\sqrt{9(4)(4)(1)} = \\sqrt{144} = 12$ m² (II correcto).\n3. De $S = \\frac{abc}{4R}$, al despejar se obtiene $4RS = abc$ (III correcto)."
+  },
+  {
+    "tipo": "opcion_multiple",
+    "q": "En una parcela triangular de lados $a = 13$ m, $b = 14$ m y $c = 15$ m, después de hallar su área por Herón, su inradio $r$ y los exradios $r_b$ y $r_c$, el valor de $r_b + r_c - r$ en metros es",
+    "opts": [
+      "22",
+      "20",
+      "18",
+      "24",
+      "26"
+    ],
+    "correct": 0,
+    "explicacion": "1. Semiperímetro: $p = \\frac{13+14+15}{2} = 21$ m.\n2. Área por Herón: $S = \\sqrt{21(8)(7)(6)} = 84$ m².\n3. Inradio: $r = \\frac{84}{21} = 4$ m.\n4. Exradios: $r_b = \\frac{84}{21-14} = 12$ m y $r_c = \\frac{84}{21-15} = 14$ m.\n5. Operación final: $12 + 14 - 4 = 22$ m."
+  }
+]
+}

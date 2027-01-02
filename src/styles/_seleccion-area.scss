@@ -1,0 +1,302 @@
+// ============================================================
+// MODAL DE SELECCIÓN DE ÁREA (SIMULACRO)
+// ============================================================
+@use "./tokens" as *;
+
+.modal-box:has(.seleccion-area) {
+  display: flex;
+  flex-direction: column;
+  max-width: 54rem;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font);
+  text-align: left;
+  box-shadow: var(--shadow-lg);
+}
+
+.seleccion-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--ink);
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__cuerpo {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__panel {
+    padding: var(--space-4) var(--space-3);
+    background: var(--primary);
+    color: var(--ink-on-primary);
+  }
+
+  &__nombre {
+    min-height: 2.6em;
+    margin: 0 0 var(--space-3);
+    padding-right: var(--space-6);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-extrabold);
+    line-height: 1.3;
+  }
+
+  &__areas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-2);
+
+    button {
+      min-height: 42px;
+      border: 1px solid color-mix(in srgb, var(--ink-on-primary) 40%, transparent);
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--ink-on-primary);
+      font-weight: var(--fw-bold);
+
+      &[aria-pressed="true"] {
+        background: var(--ink-on-primary);
+        color: var(--primary);
+      }
+    }
+  }
+
+  &__total {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
+
+    strong {
+      font-size: var(--fs-hero);
+      font-weight: var(--fw-extrabold);
+    }
+  }
+
+  &__barra {
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--ink-on-primary) 25%, transparent);
+
+    span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+    }
+  }
+
+  &__faltan {
+    margin: var(--space-2) 0 0;
+    color: var(--warning-bg);
+    font-weight: var(--fw-bold);
+  }
+
+  &__extra {
+    margin-top: var(--space-3);
+
+    h3 {
+      margin: 0;
+      font-size: var(--fs-md);
+      font-weight: var(--fw-extrabold);
+    }
+
+    p {
+      margin: var(--space-1) 0 var(--space-2);
+      font-size: var(--fs-sm);
+    }
+  }
+
+  // La lista desplegada se desliza sola para no salirse del modal.
+  &__extra .buscador-panel {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  &__elegidos {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      border-bottom: 1px solid color-mix(in srgb, var(--ink-on-primary) 20%, transparent);
+    }
+
+    span {
+      flex: 1;
+      min-width: 0;
+    }
+
+    button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--ink-on-primary);
+    }
+  }
+
+  &__cursos {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: var(--space-4) var(--space-3);
+
+    h3 {
+      margin: 0 0 var(--space-3);
+      font-size: var(--fs-lg);
+      font-weight: var(--fw-extrabold);
+    }
+
+    p {
+      color: var(--ink-faint);
+      font-size: var(--fs-sm);
+    }
+  }
+
+  &__tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: var(--fs-sm);
+      line-height: 1.25;
+
+      span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      strong {
+        font-weight: var(--fw-extrabold);
+      }
+
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border-top: 1px solid var(--border);
+
+    > span {
+      width: 100%;
+      color: var(--ink-faint);
+      font-size: var(--fs-xs);
+    }
+  }
+
+  &__cancelar,
+  &__ir {
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: var(--fw-bold);
+  }
+
+  &__cancelar {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  &__ir {
+    flex: 1;
+    background: var(--primary);
+    color: var(--ink-on-primary);
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ------------------------------------------------------------
+// Computadora: dos paneles
+// ------------------------------------------------------------
+@include respond(md) {
+  .seleccion-area {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: min(44rem, calc(100vh - (var(--space-5) * 2)));
+
+    &__cuerpo {
+      display: contents;
+    }
+
+    &__panel {
+      grid-area: 1 / 1 / 3 / 2;
+      overflow-y: auto;
+    }
+
+    &__cursos {
+      grid-area: 1 / 2;
+      overflow-y: auto;
+      padding: var(--space-4) var(--space-4) var(--space-3);
+
+      h3 {
+        padding-right: var(--space-6);
+      }
+    }
+
+    // Escritorio: 3 columnas y 6 filas que reparten todo el alto disponible.
+    &__tarjetas {
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, 1fr);
+
+      li {
+        padding: var(--space-2) var(--space-3);
+      }
+    }
+
+    &__actions {
+      grid-area: 2 / 2;
+      padding: var(--space-3) var(--space-4);
+      border-top: none;
+
+      > span {
+        width: auto;
+        margin-right: auto;
+      }
+    }
+
+    &__ir {
+      flex: 0 0 auto;
+    }
+  }
+}

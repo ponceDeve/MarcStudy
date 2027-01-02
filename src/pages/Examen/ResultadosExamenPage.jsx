@@ -3,7 +3,7 @@ import SelectorBusqueda from "../../components/SelectorBusqueda";
 import { useRef, useState } from "react";
 import RevisionPregunta from "../MiEstudio/RevisionPregunta";
 const MENSAJES_POR_CURSO = {
-  RVE: [
+  RMV: [
     ["Causa, ni el menú del chifa entiendes. Bica fija.", "Lees y parece que estuvieras descifrando un huaco.", "Ese nivel de lectura no te salva ni en el sustitutorio.", "Hasta el Turnitin tiene más comprensión que tú."],
     ["Mucho parafraseo bamba, cero análisis, qué palta.", "Tu comprensión está más perdida que cachimbo en su primer día.", "El autor se retuerce en su tumba con tu resumen.", "Lees y respondes por puro champazo, mano."],
     ["Pasaste raspando, con la justa y encomendándote a Sarita Colonia.", "Entendiste la mitad, la otra te metiste un floro mareador.", "Avanzas, pero pareces combi en hora punta: a puros frenazos.", "Casi casi, pero todavía te falta calle y horas de biblioteca."],
@@ -78,7 +78,7 @@ const MENSAJES_POR_CURSO = {
     ["Confundes a Grau con San Martín. Qué falta de respeto a la patria.", "Tus resúmenes de la guerra del Pacífico son puro chisme de barrio.", "No sabes ni en qué año fue la independencia, palta monumental.", "Te hablan de la República Aristocrática y piensas en discotecas."],
     ["Sabes alguito, pero ordenas las épocas peor que rompecabezas de 1000 piezas.", "Te acuerdas de los héroes, pero te olvidas de por qué pelearon.", "Sobrevives al curso de historia, pero con puro planchazo antes del examen.", "Pasas piola, pero tu conocimiento es bien superficial, mano."],
     ["Ya conectas las eras, tu línea de tiempo tiene lógica.", "Hablas de la Guerra con Chile con base y sin resentimiento, bien ahí.", "Ya no patinas con los presidentes del siglo XX, trome.", "Te manejas bien en historia, no caes en el floro barato."],
-    ["Narras el pasado como si fueras la reencarnación de Jorge Basadre.", "Tus ensayos históricos tienen nivel de tesis de San Marcos.", "Conoces la historia del Perú tan a fondo que hasta duele.", "Eres un orgullo nacional, la historia te aplaude de pie."]
+    ["Narras el pasado como si fueras la reencarnación de Jorge Basadre.", "Tus ensayos históricos tienen nivel de tesis doctoral.", "Conoces la historia del Perú tan a fondo que hasta duele.", "Eres un orgullo nacional, la historia te aplaude de pie."]
   ],
   HIS: [
     ["Crees que los romanos pelearon en la Segunda Guerra Mundial. Triste.", "La historia universal te queda más grande que terno prestado.", "No sabes ni dónde queda Mesopotamia, y eso que está en el mapa.", "Si viajas en el tiempo, te extinguen por sano."],

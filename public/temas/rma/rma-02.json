@@ -1,0 +1,872 @@
+{
+  "curso": "Habilidad Lógico Matemático",
+  "tema": "Trazos de figuras I y II",
+  "glosario": {
+    "Grafo": "Diagrama de vértices unidos mediante aristas o líneas.",
+    "Vértice": "Punto donde se unen varias líneas o curvas.",
+    "Arista": "Línea recta o curva que une dos vértices.",
+    "Vértice par": "Punto donde concurre una cantidad par de líneas.",
+    "Vértice impar": "Punto donde concurre una cantidad impar de líneas.",
+    "Recorrido euleriano": "Trazo continuo que cubre cada arista una vez.",
+    "Ciclo euleriano": "Recorrido euleriano que inicia y termina igual.",
+    "Grafo conexo": "Diagrama donde todas las aristas forman una unidad.",
+    "Camino simple": "Trazo continuo que recorre aristas sin repetirlas."
+  },
+  "theory": [
+    {
+      "titulo": "Conceptos previos",
+      "puntos": [
+        {
+          "texto": "Un «grafo» es un diagrama de vértices unidos por aristas.",
+          "explicacion": "Esta representación permite analizar figuras geométricas, puentes o estructuras de alambre como puntos conectados por líneas rectas o curvas. Solo importa cómo se conectan los puntos entre sí.",
+          "imagen": "https://res.cloudinary.com/nwdhujio/image/upload/v1798867135/Genera_un_diagrama_matemtico_minimalista_de_teora_de_grafosE.jpg",
+          "imagen_idea": "Diagrama simple de un grafo conexo con 4 puntos rotulados como vértices y 5 líneas rectas o curvas que los unen rotuladas como aristas."
+        },
+        {
+          "texto": "Un «vértice par» recibe una cantidad par de líneas.",
+          "explicacion": "Al contar cuántas rectas o curvas llegan al punto se obtiene un número divisible entre dos. Este tipo de punto permite entrar por una línea y salir por otra distinta durante el trazo continuo.",
+          "imagen": "https://res.cloudinary.com/nwdhujio/image/upload/v1798868781/OIG3.zRMCD.jpg",
+          "imagen_idea": "Diagrama acercado de un solo punto central rotulado como vértice par al que llegan exactamente 4 líneas desde distintas direcciones."
+        },
+        {
+          "texto": "Un «vértice impar» recibe una cantidad impar de líneas.",
+          "explicacion": "Al contar las rectas o curvas que convergen en el punto se obtiene un número no divisible entre dos. En un trazo continuo sin repeticiones, una de sus líneas queda sin pareja de entrada o salida.",
+          "imagen": "https://res.cloudinary.com/nwdhujio/image/upload/v1798870044/OIG1.jpg",
+          "imagen_idea": "Diagrama acercado de un solo punto central rotulado como vértice impar al que llegan exactamente 3 líneas desde distintas direcciones."
+        },
+        {
+          "texto": "El «total de vértices impares» siempre es un número par.",
+          "explicacion": "Cada arista conecta dos extremos y aporta una unidad de conteo a cada uno, de modo que los puntos impares solo pueden existir en parejas. Si al contarlos obtienes un número impar, faltó revisar algún cruce o borde."
+        },
+        {
+          "texto": "Un «recorrido euleriano» cubre toda arista sin repetir trazos.",
+          "explicacion": "Exige dibujar la figura completa de un solo trazo continuo, sin levantar el lápiz y pasando exactamente una vez por cada línea. Se aplica a grafos conexos antes de decidir si hace falta repetir tramos."
+        }
+      ]
+    },
+    {
+      "titulo": "Postulados de Euler",
+      "puntos": [
+        {
+          "texto": "Los «postulados de Euler» evalúan si una figura se traza continua.",
+          "explicacion": "Se aplican a un grafo conexo contando únicamente la cantidad de vértices impares. Así se determina de antemano si existe un recorrido euleriano sin necesidad de probar trazos a mano."
+        },
+        {
+          "texto": "Sin vértices impares se forma un «ciclo euleriano».",
+          "explicacion": "Cuando todos los vértices son pares, el trazo puede iniciar en cualquier punto y debe terminar en ese mismo punto. Funciona porque cada vez que se llega a un vértice queda una línea libre para salir.",
+          "imagen": "https://res.cloudinary.com/nwdhujio/image/upload/v1798870199/OIG3.jpg",
+          "imagen_idea": "Figura cerrada de un cuadrado con dos arcos externos cuyos 4 vértices llevan la etiqueta par, mostrando con una marca que el inicio y el fin coinciden en el mismo punto."
+        },
+        {
+          "texto": "Con dos vértices impares existe un «camino no cerrado».",
+          "explicacion": "El recorrido es posible sin repetir líneas, pero debe iniciar obligatoriamente en uno de los vértices impares y terminar en el otro. El primer punto aporta la salida inicial y el segundo absorbe la llegada final.",
+          "imagen": "https://res.cloudinary.com/nwdhujio/image/upload/v1798870248/OIG2.p4Y2vDMOd.jpg",
+          "imagen_idea": "Figura de un triángulo unido a un segmento o sobre abierto con 2 vértices rotulados como impar y los demás como par, indicando inicio en un impar y fin en el otro impar."
+        },
+        {
+          "texto": "Con más de dos impares no hay «recorrido euleriano».",
+          "explicacion": "Un trazo continuo solo tiene un punto de inicio y uno de fin que puedan quedar impares. Cuando sobran vértices impares, la figura todavía puede dibujarse, pero resulta obligatorio repetir algunas aristas.",
+          "imagen": "https://res.cloudinary.com/nwdhujio/image/upload/v1798870298/OIG4.jpg",
+          "imagen_idea": "Diagrama de un cuadrado con sus dos diagonales que forman un vértice central par y 4 esquinas rotuladas como impar, señalando que tiene más de dos vértices impares."
+        },
+        {
+          "texto": "Todo «vértice par» permite entrar y salir por caminos distintos.",
+          "explicacion": "Las líneas que convergen en él se agrupan exactamente en pares de llegada y salida. Por esta razón los vértices pares nunca bloquean un recorrido continuo ni obligan a empezar o terminar en ellos."
+        },
+        {
+          "texto": "Los «vértices impares» sobran al cerrar rutas y exigen repetir trazos.",
+          "explicacion": "Si no se usan como inicio o fin del recorrido, queda una línea sin pareja al pasar por ellos. Repetir una arista unida a un vértice impar añade una línea extra a su conteo y lo vuelve par."
+        },
+        {
+          "texto": "Con 2k vértices impares se forman k «caminos simples».",
+          "explicacion": "Cuando una figura conexa tiene 2k vértices impares, sus aristas se descomponen exactamente en k caminos distintos sin repetir líneas. Por ejemplo, si la figura tiene 6 vértices impares, se iguala 2k = 6, se divide k = 6 ÷ 2 y se obtienen k = 3 caminos simples."
+        }
+      ]
+    },
+    {
+      "titulo": "Recorrido mínimo libre",
+      "puntos": [
+        {
+          "texto": "El recorrido libre elige cualquier «inicio y fin».",
+          "explicacion": "Aplica cuando no se exige comenzar ni terminar en vértices específicos de la figura. Esto permite dejar dos vértices impares sin modificar para usarlos como extremos y repetir la menor cantidad posible de líneas."
+        },
+        {
+          "texto": "La «longitud mínima» suma longitud total más mínima repetida.",
+          "explicacion": "Primero se obtiene la suma de todas las líneas de la figura y luego se añade la menor suma posible de los tramos que se vuelven a recorrer. Se aplica en figuras con más de dos vértices impares."
+        },
+        {
+          "texto": "Las «líneas repetidas» mínimas son (I - 2) ÷ 2.",
+          "explicacion": "Aquí I representa la cantidad total de vértices impares de la figura. Se aplica cuando hay más de dos impares y no hay extremos fijos. Por ejemplo, si I = 6, se calcula (6 - 2) ÷ 2 = 4 ÷ 2 = 2 líneas repetidas."
+        },
+        {
+          "texto": "Repetir entre impares «vuelve pares» y deja dos libres.",
+          "explicacion": "Cada trazo repetido que une dos vértices impares suma uno al conteo de ambos extremos y los transforma en pares. Al dejar exactamente dos impares sin unir, la figura cumple la condición para recorrerse de un solo trazo."
+        },
+        {
+          "texto": "Cada «trazo repetido» une dos vértices impares.",
+          "explicacion": "Repetir una línea entre dos vértices pares solo los mantiene pares y no reduce el problema. En cambio, repetir el tramo más corto entre dos vértices impares elimina a ambos de la lista de puntos impares.",
+          "imagen": "https://res.cloudinary.com/nwdhujio/image/upload/v1798870379/OIG1.d9b5g9K6xT.C.jpg",
+          "imagen_idea": "Figura en cuadrícula con vértices marcados como impar donde un segmento corto que une dos impares aparece resaltado con doble línea indicando trazo repetido."
+        },
+        {
+          "texto": "Las «líneas repetidas» no deben compartir un vértice común.",
+          "explicacion": "No son consecutivas porque dos líneas repetidas que parten del mismo punto le sumarían dos unidades a su conteo. Si ese vértice era impar, volvería a quedar impar y se desperdiciaría el trazo repetido."
+        },
+        {
+          "texto": "La longitud total usa de pasada «perímetros de figuras».",
+          "explicacion": "Para calcular el recorrido total del trazo se suman las medidas de todos los segmentos y curvas presentes en el diseño, apoyándose en las nociones de perímetros sin desarrollar fórmulas geométricas aparte."
+        }
+      ]
+    },
+    {
+      "titulo": "Recorrido con extremos fijos",
+      "puntos": [
+        {
+          "texto": "Este caso exige empezar y terminar en «vértices específicos».",
+          "explicacion": "A diferencia del recorrido libre, el enunciado fija los puntos exactos donde inicia y concluye el trazo. Las líneas que se repitan deben ajustar la paridad de los vértices para cumplir esa condición de llegada y partida."
+        },
+        {
+          "texto": "Para «empezar y terminar igual» todo vértice queda par.",
+          "explicacion": "Si el punto inicial y el final coinciden, se necesita formar un ciclo euleriano completo. Por eso no puede quedar ningún vértice impar en la figura después de elegir los tramos repetidos.",
+          "imagen": "",
+          "imagen_idea": "Figura simple con 2 vértices rotulados como impar unidos por una línea repetida marcada con doble trazo, convirtiendo ambos vértices a la etiqueta par para iniciar y terminar en el mismo punto."
+        },
+        {
+          "texto": "Los tramos repetidos optimizan «máximos y mínimos».",
+          "explicacion": "Cuando hay varias maneras de emparejar los vértices impares para cumplir con los extremos fijos, se elige la combinación de aristas repetidas cuya suma de longitudes sea la menor posible."
+        },
+        {
+          "texto": "Modelar puentes o alambres se vincula con «rutas y trayectorias».",
+          "explicacion": "Las estructuras de alambre, caminos o puentes se convierten en grafos de vértices y aristas para estudiar cómo recorrerlos completamente. Ese planteamiento se relaciona de pasada con el estudio de rutas y trayectorias."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para analizar el recorrido por cuatro puentes que conectan tres islas pequeñas, un estudiante reemplaza cada isla por un punto y cada puente por una línea que une dichos puntos. Considerando esta representación, el modelo construido corresponde a",
+      "opts": [
+        "grafo con tres vértices, cuatro aristas",
+        "grafo con cuatro vértices, tres aristas",
+        "siete vértices sin aristas conectadas",
+        "tres líneas en cuatro vértices",
+        "islas representadas como aristas"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 3 islas y 4 puentes que las conectan. 2. Relación: un grafo representa lugares como vértices y conexiones como aristas. 3. Operación: se asignan 3 vértices (islas) y 4 aristas (puentes). 4. Validez: cada puente une dos puntos dentro del mismo diagrama. 5. Distractores: invertir islas con puentes confunde vértices y aristas; sumar 3+4 mezcla conceptos distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el plano de una reja metálica, al nudo central M llegan exactamente dos barras horizontales, dos verticales y dos diagonales, sin ninguna otra varilla adicional. Al clasificar el punto M según las líneas que convergen en él, se determina que",
+      "opts": [
+        "es un vértice impar de grado cinco",
+        "no forma un vértice por cruzar diagonales",
+        "es un vértice par de seis líneas",
+        "solo cuenta las barras horizontales y verticales",
+        "requiere una línea más para ser par"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 2 horizontales, 2 verticales y 2 diagonales convergen en M. 2. Relación: un vértice par recibe una cantidad par de líneas. 3. Operación: 2 + 2 + 2 = 6 líneas, y 6 es divisible entre 2. 4. Validez: M es vértice par porque concurren 6 líneas. 5. Distractores: omitir una línea da 5 (impar); ignorar diagonales o decir que falta una línea contradice el conteo total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una figura de alambre está formada por un triángulo equilátero y una mediana trazada desde el vértice superior P hasta el punto medio Q del lado opuesto. Respecto al tipo de vértice que representan P y Q, es correcto afirmar que",
+      "opts": [
+        "P es par y Q es impar",
+        "ambos puntos P y Q son pares",
+        "ningún punto de la base es impar",
+        "P es impar y Q es par",
+        "ambos puntos P y Q impares"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: el triángulo aporta 2 líneas en cada esquina y la mediana añade 1 línea en P y 1 en Q. 2. Relación: un vértice impar recibe una cantidad impar de líneas. 3. Operación: en P convergen 2 + 1 = 3 líneas; en Q convergen 2 lados de la base + 1 mediana = 3 líneas. 4. Validez: 3 es impar, por lo que tanto P como Q son impares. 5. Distractores: contar mal la base en Q o ignorar la mediana en P lleva a clasificarlos como pares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al revisar los vértices de cuatro estructuras cerradas distintas, un estudiante registra cuántos vértices impares encontró en cada una:\nI. Estructura 1: exactamente 3 vértices impares.\nII. Estructura 2: exactamente 4 vértices impares.\nIII. Estructura 3: exactamente 0 vértices impares.\nIV. Estructura 4: exactamente 5 vértices impares.\n¿Cuáles registros son matemáticamente posibles en una figura?",
+      "opts": [
+        "Solo II",
+        "II y III",
+        "I y IV",
+        "I, II y III",
+        "II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: registros de 3, 4, 0 y 5 vértices impares. 2. Relación: el total de vértices impares en toda figura siempre es un número par. 3. Evaluación: 4 y 0 son pares (posibles); 3 y 5 son impares (imposibles porque cada arista suma dos extremos). 4. Validez: solo II y III son correctos. 5. Distractores: incluir I o IV implica no detectar un error de conteo de cruces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dibujante quiere reproducir una estrella sin levantar el lápiz del papel y sin pasar dos veces por la misma línea. Si logra terminar el dibujo cumpliendo ambas condiciones sobre todas las líneas de la figura, lo que realizó fue",
+      "opts": [
+        "un trazo libre con líneas repetidas",
+        "un grafo con vértices todos impares",
+        "un recorrido de solo las esquinas externas",
+        "un recorrido euleriano sobre la figura",
+        "una separación en varios trazos sueltos"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dibujo continuo, sin levantar el lápiz y sin repetir líneas. 2. Relación: un recorrido euleriano cubre toda arista exactamente una vez en un solo trazo. 3. Verificación: cumple ambas restricciones al recorrer todas las aristas. 4. Validez: corresponde exactamente a un recorrido euleriano. 5. Distractores: repetir líneas o usar trazos sueltos viola la definición; recorrer solo el borde deja aristas sin cubrir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Antes de intentar dibujar a mano un emblema compuesto por varios arcos unidos en 6 puntos, se recomienda contar primero la paridad de cada punto. Esta estrategia permite decidir si el emblema se traza de un solo golpe sin repetir líneas porque",
+      "opts": [
+        "mide la longitud exacta de cada arco",
+        "evita contar los vértices con curvas",
+        "determina la trazabilidad mediante postulados de Euler",
+        "garantiza que todos los lados sean iguales",
+        "sustituye la conexión entre las líneas"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: emblema conexo de arcos con 6 vértices. 2. Relación: los postulados de Euler evalúan si un grafo conexo admite un trazo continuo según el número de vértices impares. 3. Aplicación: basta contar vértices impares sin probar rutas al azar. 4. Validez: permite decidir de antemano si es trazable de un solo golpe. 5. Distractores: la longitud, igualdad de lados o forma curva no deciden la trazabilidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una figura formada por un cuadrado y un rombo cuyos vértices tocan los puntos medios de los cuatro lados del cuadrado, se verifica que en las cuatro esquinas convergen 2 líneas y en los cuatro puntos medios convergen 4 líneas. Si se inicia un trazo continuo en una esquina sin repetir líneas, dicho trazo",
+      "opts": [
+        "ciclo euleriano cerrando donde inició",
+        "termina obligatoriamente en la esquina opuesta",
+        "no puede completarse sin repetir una línea",
+        "debe iniciar en un punto medio par",
+        "termina en el primer punto medio tocado"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 4 esquinas con 2 líneas y 4 puntos medios con 4 líneas. 2. Relación: todos los vértices son pares, por lo que no hay impares. 3. Aplicación: sin vértices impares se forma un ciclo euleriano. 4. Validez: inicia en cualquier vértice y termina exactamente en ese mismo punto. 5. Distractores: terminar en otro punto ocurre cuando hay 2 impares; aquí ningún vértice es impar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseño consta de un rectángulo ABCD con una sola diagonal trazada de A hasta C. Un lápiz recorre todas las líneas sin repetir ninguna y sin levantarse del papel. Si el trazo comienza en el vértice C, necesariamente debe terminar en",
+      "opts": [
+        "cualquier esquina elegida",
+        "el vértice B",
+        "el vértice C",
+        "el vértice D",
+        "el vértice A"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: en B y D convergen 2 líneas (pares); en A y C convergen 3 líneas (impares). 2. Relación: con exactamente dos vértices impares existe un camino euleriano no cerrado. 3. Aplicación: debe iniciar en un impar (C) y terminar en el otro impar (A). 4. Validez: el punto final obligatorio es A. 5. Distractores: terminar en C requiere cero impares; B y D son vértices pares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una figura está compuesta por un cuadrado ABCD y sus dos diagonales AC y BD, que se cruzan en el centro O. Respecto al trazado continuo de esta figura, analice:\nI. El vértice central O recibe 4 líneas y es par.\nII. Las cuatro esquinas A, B, C y D son impares.\nIII. Admite un recorrido euleriano sin repetir trazos.\nIV. Para dibujarla continua es necesario repetir aristas.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "II, III y IV",
+        "I, II y IV",
+        "I, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: O recibe 4 medias diagonales (par); A, B, C y D reciben 2 lados más 1 diagonal = 3 líneas (impares). 2. Evaluación: I es verdadero, II es verdadero. 3. Relación: tiene 4 vértices impares (más de dos), por lo que no admite recorrido euleriano (III falso) y obliga a repetir líneas (IV verdadero). 4. Validez: I, II y IV son correctos. 5. Distractores: incluir III confunde 4 impares con el caso trazable de 2 impares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un recorrido continuo sin repetir aristas por el interior de una red de calles, se llega por primera vez a una plaza donde concurren 6 avenidas. Según la paridad de ese vértice, lo que ocurrirá en esa plaza al avanzar en el trazo es que",
+      "opts": [
+        "el recorrido terminará obligatoriamente en esa plaza",
+        "siempre queda avenida libre para salir",
+        "se repetirá una avenida de forma obligatoria",
+        "quedarán tres salidas sin usar para siempre",
+        "la plaza se volverá un vértice impar"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: plaza con 6 avenidas (vértice par). 2. Relación: todo vértice par permite entrar y salir por caminos distintos. 3. Análisis: las 6 avenidas se emparejan en 3 entradas y 3 salidas; al entrar por una, siempre queda su pareja disponible para salir. 4. Validez: no detiene ni obliga a terminar el recorrido allí. 5. Distractores: obligar a terminar corresponde a un vértice impar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una malla de alambre presenta 4 vértices con 3 líneas convergentes cada uno y el resto de puntos son pares. Si se quiere recorrer todas las aristas de forma continua, la razón por la que habrá que repetir al menos un tramo es que",
+      "opts": [
+        "los vértices pares bloquean el avance continuo",
+        "impide iniciar en puntos impares",
+        "solo dos impares son extremos posibles",
+        "el grafo tiene muy pocas aristas totales",
+        "exige repetir siempre dos tramos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 4 vértices impares (de grado 3) y los demás pares. 2. Relación: un recorrido continuo solo admite como extremos a dos vértices impares; los demás sobran al cerrar rutas y obligan a repetir trazos. 3. Aplicación: quedan 2 impares sobrantes que requieren convertirse en pares repitiendo un tramo. 4. Validez: solo dos impares actúan como inicio y fin. 5. Distractores: los pares no bloquean y sí se puede iniciar en un punto impar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un artesano debe formar una estructura de alambre conexa que tiene exactamente 8 vértices impares y varios vértices pares, sin pasar dos veces por el mismo alambre. Si levanta el alicate solo lo indispensable para iniciar cada nuevo trazo continuo, el mínimo número de caminos simples necesarios es",
+      "opts": [
+        "4 caminos simples",
+        "3 caminos simples",
+        "2 caminos simples",
+        "6 caminos simples",
+        "8 caminos simples"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 8 vértices impares en un grafo conexo. 2. Relación: con 2k vértices impares se forman exactamente k caminos simples sobre las aristas. 3. Operación: 2k = 8, por lo que k = 8 ÷ 2 = 4. 4. Validez: se necesitan 4 caminos simples distintos sin repetir alambre. 5. Distractores: 3 resulta de restar 2 antes de dividir (6 ÷ 2 = 3, fórmula de líneas repetidas); 8 duplica el conteo sin emparejar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una hormiga debe caminar por toda una estructura de alambre buscando la menor longitud posible, pero el problema no indica en qué vértice debe comenzar ni en cuál terminar. Analice:\nI. El inicio y fin pueden elegirse libremente.\nII. Conviene dejar dos vértices impares sin modificar.\nIII. Se debe repetir un tramo por cada impar.\n¿Cuáles enunciados son correctos cuando hay 4 o más vértices impares?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: recorrido mínimo sin extremos fijos y con 4 o más impares. 2. Relación: al elegir libremente inicio y fin se dejan dos impares como extremos para repetir menos líneas. 3. Evaluación: I y II son verdaderos; III es falso porque cada línea repetida une dos impares y no se repite una por cada uno. 4. Validez: I y II son correctos. 5. Distractores: aceptar III ignora que los trazos repetidos se emparejan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La longitud total de todas las barras de una reja es 54 cm. Si la reja posee más de dos vértices impares y la menor suma de los tramos que se deben repetir para recorrerla de un solo trazo es 12 cm, la longitud del recorrido mínimo es",
+      "opts": [
+        "42 cm",
+        "66 cm",
+        "60 cm",
+        "54 cm",
+        "78 cm"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: longitud total = 54 cm; mínima longitud repetida = 12 cm. 2. Relación: longitud mínima = longitud total + mínima longitud repetida. 3. Operación: 54 + 12 = 66 cm. 4. Validez: el recorrido mínimo incluye todas las barras más los tramos repetidos. 5. Distractores: 42 cm resta en lugar de sumar; 54 cm omite la repetición; 78 cm duplica la longitud repetida (54 + 24)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una figura conexa formada por alambres presenta exactamente 8 vértices impares y los demás son pares. Si se desea recorrer toda la figura de un solo trazo continuo eligiendo libremente el inicio y el fin, la cantidad mínima de líneas que deben repetirse es",
+      "opts": [
+        "2 líneas repetidas",
+        "5 líneas repetidas",
+        "4 líneas repetidas",
+        "3 líneas repetidas",
+        "6 líneas repetidas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: I = 8 vértices impares, sin puntos fijos. 2. Relación: líneas repetidas mínimas = (I - 2) ÷ 2. 3. Operación: (8 - 2) ÷ 2 = 6 ÷ 2 = 3. 4. Validez: 3 líneas repetidas emparejan 6 vértices impares y dejan 2 libres como inicio y fin. 5. Distractores: 4 surge de hacer I ÷ 2 (para ciclo cerrado); 6 olvida dividir entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una figura con exactamente 6 vértices impares, se repite una línea que une directamente a dos de esos vértices impares. Tras efectuar únicamente esa repetición, la nueva cantidad de vértices impares que quedan en la figura es",
+      "opts": [
+        "4 vértices impares",
+        "5 vértices impares",
+        "3 vértices impares",
+        "2 vértices impares",
+        "0 vértices impares"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 6 vértices impares inicialmente; se repite 1 línea entre 2 impares. 2. Relación: repetir entre dos impares vuelve pares a ambos extremos. 3. Operación: 6 - 2 = 4 vértices impares restantes. 4. Validez: todavía faltaría una repetición más para dejar solo 2 libres. 5. Distractores: 5 resta solo un extremo; 2 confunde una sola repetición con el mínimo total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para reducir los 4 vértices impares de una figura a solo 2 y hacer un recorrido mínimo libre, un estudiante debe elegir qué tramo adicional volver a pasar. La condición correcta para seleccionar ese trazo repetido es que una",
+      "opts": [
+        "dos vértices pares cualesquiera cercanos",
+        "un vértice par con un vértice impar",
+        "dos impares con tramo menor",
+        "el segmento más largo disponible",
+        "un vértice impar consigo mismo solamente"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 4 vértices impares que deben reducirse a 2. 2. Relación: cada trazo repetido debe unir un vértice impar con otro vértice impar. 3. Análisis: unir dos impares transforma a ambos en pares y reduce el total en 2. 4. Validez: además se escoge el tramo más corto para minimizar el recorrido. 5. Distractores: unir dos pares no cambia nada; unir par con impar traslada el problema sin reducir impares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una figura tiene 6 vértices impares y se requieren 2 líneas repetidas para un recorrido libre. Sobre la ubicación de esas 2 líneas repetidas, analice:\nI. Pueden partir ambas desde un mismo vértice impar.\nII. No deben compartir un vértice común.\nIII. Deben emparejar 4 vértices impares distintos.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: 6 impares y 2 líneas repetidas. 2. Relación: las líneas repetidas no deben ser consecutivas ni compartir vértice común. 3. Análisis: si dos líneas parten del mismo vértice impar, suman 2 a su grado y vuelve a quedar impar (I falso); por eso no comparten vértice (II verdadero) y deben emparejar 4 impares distintos (III verdadero). 4. Validez: II y III son correctos. 5. Distractores: incluir I anula el efecto de una repetición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rejilla decorativa combina dos cuadrados iguales de 5 cm de lado dispuestos lado a lado, formando un rectángulo con una división central. Antes de calcular cualquier tramo repetido, la longitud total de todas las líneas de la rejilla se halla apoyándose en",
+      "opts": [
+        "la suma de solo el contorno exterior",
+        "la longitud total de bordes y divisiones",
+        "multiplicar el ancho por alto",
+        "el conteo exclusivo de sus vértices pares",
+        "distancia entre esquinas opuestas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: dos cuadrados de 5 cm unidos con división central. 2. Relación: la longitud total se apoya en perímetros de figuras, sumando todos los bordes y líneas internas. 3. Operación: 6 lados externos de 5 cm + 1 división interna de 5 cm = 35 cm. 4. Validez: todas las aristas deben recorrerse, no solo el borde exterior. 5. Distractores: usar solo el contorno olvida la división; ancho por alto halla área, no longitud."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una hormiga ubicada en el vértice P de una estructura debe caminar por todas sus barras y finalizar obligatoriamente en el vértice Q. A diferencia del recorrido libre, en este problema las líneas repetidas deben escogerse de modo que",
+      "opts": [
+        "ignorar posición de P y Q",
+        "ningún vértice de la figura sea par",
+        "recorrer doble todas las barras",
+        "cumplan la condición en P, Q",
+        "queden cuatro impares libres"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: vértice inicial fijo P y vértice final fijo Q. 2. Relación: cuando se exigen extremos específicos, las repeticiones ajustan la paridad de los vértices para cumplir dicha partida y llegada. 3. Análisis: no basta dejar dos impares cualesquiera; deben corresponder a la condición pedida. 4. Validez: el trazado depende de P y Q. 5. Distractores: ignorar P y Q convierte el problema en recorrido libre."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un mensajero parte de la esquina A de un circuito de calles con 2 esquinas impares y debe recorrer todas las calles regresando obligatoriamente a la misma esquina A. Respecto a este caso, analice:\nI. Es necesario que todo vértice quede par.\nII. Se permite dejar dos vértices impares libres.\nIII. Se requiere repetir al menos un tramo.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "I y II",
+        "Solo I",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: inicio y fin coinciden en A, con 2 vértices impares. 2. Relación: para empezar y terminar igual todos los vértices deben quedar pares. 3. Evaluación: I es verdadero y II es falso; como existen 2 impares, se necesita repetir al menos un tramo para volverlos pares (III verdadero). 4. Validez: I y III son correctos. 5. Distractores: II corresponde al caso donde inicio y fin son distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al repetir tramos para volver pares a 4 vértices impares, un estudiante obtiene dos emparejamientos válidos: el primero suma 7 cm de tramos repetidos y el segundo suma 5 cm. Según el criterio de optimización del tema, debe seleccionarse",
+      "opts": [
+        "el emparejamiento cuya suma es 7 cm",
+        "el promedio entre ambos valores: 6 cm",
+        "el emparejamiento cuya suma es 5 cm",
+        "la suma combinada de ambos: 12 cm",
+        "cualquiera porque ambos son válidos siempre"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: dos emparejamientos válidos que suman 7 cm y 5 cm. 2. Relación: los tramos repetidos optimizan máximos y mínimos buscando siempre la menor suma posible. 3. Comparación: 5 cm es menor que 7 cm. 4. Validez: se elige 5 cm para lograr el recorrido mínimo. 5. Distractores: 7 cm maximiza en lugar de minimizar; promediar o sumar no representa un emparejamiento real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una situación cotidiana de puentes que unen islas y caminos que enlazan zonas de un parque, el primer paso lógico para estudiar si se pueden recorrer todos sin repetir ninguno consiste en",
+      "opts": [
+        "medir altura de cada puente",
+        "modelar vértices y aristas del grafo",
+        "calcular el área total de cada isla",
+        "ordenar nombres de cada camino",
+        "ignorar cruces entre caminos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: puentes, islas y caminos reales. 2. Relación: modelar puentes o alambres se vincula con rutas y trayectorias al traducirlos a vértices y aristas. 3. Aplicación: una vez obtenido el grafo se puede analizar la paridad de cada punto. 4. Validez: permite aplicar los criterios de trazos continuos. 5. Distractores: alturas, áreas o nombres no influyen en la conectividad del recorrido."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una estructura de alambre está formada por un cuadrado de 4 cm de lado con una sola diagonal de 6 cm trazada entre dos esquinas opuestas. Si se desea recorrer toda la estructura de un solo trazo empezando en una esquina y terminando obligatoriamente en esa misma esquina, ¿cuál es la longitud mínima en centímetros?",
+      "opts": [
+        "22",
+        "26",
+        "28",
+        "30",
+        "34"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: 4 lados de 4 cm y 1 diagonal de 6 cm. 2. Longitud total: 4 × 4 + 6 = 16 + 6 = 22 cm. 3. Paridad: dos esquinas sin diagonal tienen grado 2 (pares) y los dos extremos de la diagonal tienen grado 3 (impares). 4. Condición de extremo igual: para empezar y terminar en el mismo vértice todos deben quedar pares, así que hay que repetir el tramo más corto entre ambos impares (la diagonal mide 6 cm, mientras ir por dos lados suma 4 + 4 = 8 cm). 5. Longitud mínima: 22 + 6 = 28 cm."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una figura está formada por dos triángulos unidos por un solo vértice en común, formando una corbata o reloj de arena. Con base en los conceptos previos y los postulados de Euler, evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El vértice central común recibe 4 líneas y es un vértice par.",
+          "correct": true
+        },
+        {
+          "texto": "Las otras 4 esquinas son vértices impares de grado 3.",
+          "correct": false
+        },
+        {
+          "texto": "La figura admite un ciclo euleriano iniciando y terminando en el centro.",
+          "correct": true
+        },
+        {
+          "texto": "Para recorrerla continua se necesita repetir al menos una arista.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En el vértice central convergen 2 lados de cada triángulo: 2 + 2 = 4 (par). Verdadero. 2. Cada una de las 4 esquinas externas solo recibe 2 lados (par), no 3. Falso. 3. Como todos los vértices son pares, forma un ciclo euleriano y puede iniciar y terminar en el centro. Verdadero. 4. No hace falta repetir ninguna arista porque no hay impares. Falso."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una estructura de alambre tiene exactamente 10 vértices impares. Si se recorre de un solo trazo con inicio y fin libres, se repiten como mínimo ___1___ líneas. En cambio, si no se permite repetir ninguna línea y se levanta la mano lo menos posible, se necesitan ___2___ caminos simples. En el primer caso quedan ___3___ vértices impares sin emparejar.",
+      "opts": [
+        [
+          "4",
+          "5",
+          "2"
+        ],
+        [
+          "5",
+          "4",
+          "2"
+        ],
+        [
+          "4",
+          "5",
+          "0"
+        ],
+        [
+          "4",
+          "6",
+          "2"
+        ],
+        [
+          "3",
+          "5",
+          "2"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Líneas repetidas en recorrido libre: (I - 2) ÷ 2 = (10 - 2) ÷ 2 = 8 ÷ 2 = 4. 2. Caminos simples sin repetir: 2k = 10, luego k = 10 ÷ 2 = 5. 3. Al repetir 4 líneas entre pares de impares se eliminan 8 impares y quedan 10 - 8 = 2 vértices impares libres como extremos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada configuración de vértices impares en un grafo conexo con la consecuencia que produce al trazarla completamente:",
+      "columnaA": [
+        "1. Cero vértices impares",
+        "2. Exactamente dos vértices impares",
+        "3. Seis vértices impares (recorrido libre)"
+      ],
+      "columnaB": [
+        "a) Repetir al menos 2 líneas entre impares",
+        "b) Ciclo euleriano cerrando donde inició",
+        "c) Camino no cerrado de un impar al otro"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Con 0 impares todos son pares y existe un ciclo euleriano (1b). 2. Con 2 impares existe un camino no cerrado que inicia en un impar y termina en el otro (2c). 3. Con 6 impares se requieren (6 - 2) ÷ 2 = 2 líneas repetidas en recorrido libre (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un rectángulo de 6 cm de largo por 4 cm de ancho tiene trazado un segmento vertical que une los puntos medios de sus dos lados mayores (midiendo 4 cm). Si una hormiga recorre toda la figura sin repetir líneas cuando es posible, o con el menor recorrido empezando y terminando en el mismo vértice, el valor numérico en centímetros de dicho recorrido es",
+      "opts": [
+        "24",
+        "28",
+        "26",
+        "30",
+        "32"
+      ],
+      "correct": 1,
+      "explicacion": "1. Longitud total: perímetro del rectángulo (6 + 4 + 6 + 4 = 20 cm) + segmento central (4 cm) = 24 cm. 2. Paridad: las 4 esquinas son pares (grado 2); los 2 puntos medios donde llega el segmento son impares (grado 3). 3. Como debe empezar y terminar en el mismo vértice, ambos impares deben volverse pares repitiendo el tramo más corto entre ellos: 4 cm (menor que ir por el borde que mide 3 + 4 + 3 = 10 cm). 4. Recorrido mínimo: 24 + 4 = 28 cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un parque tiene tres caminos de 10 m y un cuarto de 12 m formando un cuadrilátero, más dos senderos interiores de 8 m que unen un mismo punto medio con dos vértices opuestos. Considerando un grafo conexo con más de 2 vértices impares:\nI. Si se exige empezar y terminar en el mismo punto, no puede quedar ningún impar.\nII. Cada línea repetida reduce el número de vértices impares en 2.\nIII. El total de vértices impares en cualquier parque siempre será par.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. I es verdadero porque para formar un ciclo cerrado (inicio y fin iguales) todo vértice debe quedar par. 2. II es verdadero porque repetir una línea entre dos impares vuelve pares a ambos. 3. III es verdadero porque cada arista suma dos extremos y los impares siempre van en parejas."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una maqueta escolar de alambre se forman dos cuadrados congruentes de 3 cm de lado pegados por un lado común (una ventana de dos paños), sin diagonales. Con respecto a su recorrido por parte de una hormiga:",
+      "proposiciones": [
+        {
+          "texto": "La longitud total del alambre de la maqueta es 21 cm.",
+          "correct": true
+        },
+        {
+          "texto": "La maqueta tiene 4 vértices impares en total.",
+          "correct": false
+        },
+        {
+          "texto": "Con inicio y fin libres se recorre en 21 cm sin repetir.",
+          "correct": true
+        },
+        {
+          "texto": "Para iniciar y terminar en el mismo punto el mínimo es 24 cm.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Longitud total: 6 lados externos + 1 lado común = 7 × 3 = 21 cm. Verdadero. 2. Las 4 esquinas externas tienen grado 2 (pares) y los 2 extremos del lado común tienen grado 3 (impares): son 2 impares, no 4. Falso. 3. Con 2 impares y extremos libres hay camino euleriano de 21 cm. Verdadero. 4. Para volver al inicio se repite el lado común (3 cm): 21 + 3 = 24 cm. Verdadero."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una red de 3 cuadrados iguales de 2 m de lado puestos en fila (con 2 divisiones internas) tiene ___1___ metros de longitud total de líneas. Al contar las uniones, hay exactamente ___2___ vértices impares. Por lo tanto, para recorrerla con inicio y fin libres se repite como mínimo ___3___ tramo de 2 m.",
+      "opts": [
+        [
+          "20",
+          "2",
+          "0"
+        ],
+        [
+          "18",
+          "4",
+          "1"
+        ],
+        [
+          "20",
+          "4",
+          "1"
+        ],
+        [
+          "22",
+          "4",
+          "2"
+        ],
+        [
+          "20",
+          "6",
+          "2"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Contorno exterior: 3 arriba + 3 abajo + 1 izquierda + 1 derecha = 8 tramos de 2 m; más 2 divisiones internas = 10 tramos de 2 m = 20 m. 2. En cada una de las 2 divisiones internas, sus 2 extremos reciben 3 líneas (impares): total 2 × 2 = 4 vértices impares. 3. Con I = 4, líneas repetidas = (4 - 2) ÷ 2 = 1 tramo de 2 m."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un técnico debe inspeccionar tuberías de una planta que tienen forma de grafos conexos. Relacione el problema observado con la decisión correcta de recorrido:",
+      "columnaA": [
+        "1. Solo 2 cruces impares; inicio libre",
+        "2. 4 cruces impares; inicio y fin libres",
+        "3. 2 cruces impares; volver al inicio"
+      ],
+      "columnaB": [
+        "a) Repetir 1 tramo más corto entre impares",
+        "b) Iniciar en un impar y terminar en el otro",
+        "c) Repetir 1 tramo dejando 2 impares libres"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Con 2 impares e inicio libre no se repite nada: se parte en un impar y se termina en el otro (1b). 2. Con 4 impares e inicio libre se repite (4-2)÷2 = 1 tramo y quedan 2 impares libres (2c). 3. Con 2 impares y regreso al inicio se repite 1 tramo entre ambos para dejarlos pares (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un marco metálico rectangular de 10 cm de largo por 6 cm de ancho está dividido en 2 partes iguales por una barra horizontal de 10 cm y en 2 partes iguales por una barra vertical de 6 cm que se cruzan en el centro. ¿Cuál es la menor longitud en centímetros que debe recorrer un robot para pasar por toda la estructura si elige libremente inicio y fin?",
+      "opts": [
+        "48",
+        "52",
+        "62",
+        "58",
+        "54"
+      ],
+      "correct": 4,
+      "explicacion": "1. Longitud total: perímetro (2 × 10 + 2 × 6 = 32 cm) + barra horizontal (10 cm) + barra vertical (6 cm) = 48 cm. 2. Paridad: 4 esquinas pares (grado 2), centro par (grado 4) y los 4 puntos medios de los bordes impares (grado 3). 3. Con I = 4 y extremos libres se repite (4 - 2) ÷ 2 = 1 tramo entre dos impares. 4. El tramo más corto entre dos impares es la barra vertical de 6 cm (menor que los 8 cm de ir por una esquina o por el centro, y menor que los 10 cm de la barra horizontal). 5. Longitud mínima: 48 + 6 = 54 cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la figura del marco anterior (4 vértices impares en los puntos medios de un rectángulo de 10 cm por 6 cm con barras centrales de 10 cm y 6 cm), analice los procedimientos propuestos para lograr el recorrido mínimo libre:\nI. Es obligatorio repetir la barra horizontal de 10 cm.\nII. Repetir la barra vertical de 6 cm convierte 2 impares en pares.\nIII. Quedan 2 impares libres para servir de inicio y fin.\nIV. Si el centro fuera impar, habría un número impar de vértices impares.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I y II",
+        "II, III y IV",
+        "I, II y III",
+        "I, III y IV",
+        "I, II y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. I es falso porque 6 cm es menor que 10 cm. 2. II es verdadero porque la barra vertical une 2 impares y al repetirla ambos pasan a ser pares. 3. III es verdadero porque 4 - 2 = 2 impares libres. 4. IV es verdadero porque con 4 impares en los bordes, sumar otro en el centro daría 5 (imposible)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza un grafo conexo con 6 vértices impares y afirma haber encontrado un recorrido libre repitiendo dos aristas que salen desde el mismo vértice impar A hacia dos vértices impares B y C. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "El número mínimo de líneas repetidas para 6 impares libres es 2.",
+          "correct": true
+        },
+        {
+          "texto": "Tras repetir AB y AC, el vértice A se convierte en par.",
+          "correct": false
+        },
+        {
+          "texto": "Tras repetir AB y AC, quedan exactamente 4 vértices impares.",
+          "correct": true
+        },
+        {
+          "texto": "Para funcionar, las 2 líneas repetidas no deben compartir vértice común.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. (6 - 2) ÷ 2 = 2 líneas repetidas. Verdadero. 2. En A se añaden 2 líneas (grado impar + 2 = impar), por lo que sigue impar. Falso. 3. Solo B y C se vuelven pares; A y los otros 3 siguen impares: 6 - 2 = 4. Verdadero. 4. Las repeticiones deben ser no consecutivas para eliminar 4 impares distintos. Verdadero."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al dibujar un rectángulo de 8 cm por 4 cm con una división central de 4 cm (2 impares) y una segunda figura con 6 impares, si en la primera se exige regresar al inicio se repite un tramo de ___1___ cm. En la segunda figura, para obtener un ciclo cerrado sin impares se deben emparejar los 6 impares en ___2___ repeticiones sin ___3___ común.",
+      "opts": [
+        [
+          "4",
+          "3",
+          "inicio"
+        ],
+        [
+          "4",
+          "2",
+          "vértice"
+        ],
+        [
+          "8",
+          "3",
+          "arista"
+        ],
+        [
+          "4",
+          "3",
+          "vértice"
+        ],
+        [
+          "2",
+          "3",
+          "vértice"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. El tramo más corto entre los 2 impares del rectángulo es la división central de 4 cm. 2. Para convertir 6 impares en pares y cerrar el ciclo se necesitan 6 ÷ 2 = 3 líneas repetidas. 3. Esas líneas no deben compartir vértice común."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada error típico de procedimiento con la consecuencia exacta que produce al calcular un recorrido mínimo:",
+      "columnaA": [
+        "1. Repetir una arista entre dos vértices pares",
+        "2. Usar (I - 2) ÷ 2 cuando inicio y fin coinciden",
+        "3. Sumar solo el contorno y olvidar barras internas"
+      ],
+      "columnaB": [
+        "a) Subestima la longitud total del grafo",
+        "b) Deja dos vértices impares sin emparejar",
+        "c) Aumenta la longitud sin reducir impares"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Unir dos pares los mantiene pares y solo suma longitud inútil (1c). 2. (I - 2) ÷ 2 deja 2 impares libres, lo cual impide volver al mismo vértice (2b). 3. Omitir barras internas calcula mal el perímetro total (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una reja formada por 3 cuadrados iguales de 4 cm de lado dispuestos en fila horizontal (con 2 barras verticales internas) debe recorrerse completamente iniciando y terminando en el mismo punto. Considerando la longitud total y los emparejamientos mínimos entre sus 4 vértices impares, la menor longitud en centímetros que debe recorrer un lápiz es",
+      "opts": [
+        "40",
+        "44",
+        "48",
+        "52",
+        "56"
+      ],
+      "correct": 2,
+      "explicacion": "1. Longitud total: 3 arriba + 3 abajo + 4 verticales = 10 tramos de 4 cm = 40 cm. 2. Paridad: 4 esquinas externas pares (grado 2); los 2 extremos de cada una de las 2 divisiones internas son impares (grado 3). Total: 4 vértices impares. 3. Para empezar y terminar en el mismo vértice los 4 impares deben quedar pares mediante 2 trazos repetidos sin vértice común. 4. Emparejamiento mínimo: repetir las 2 barras verticales internas (4 + 4 = 8 cm), menor que emparejar horizontalmente (4 + 4 = 8 cm también, misma suma). 5. Longitud mínima: 40 + 8 = 48 cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la reja de 3 cuadrados de 4 cm en fila (40 cm totales y 4 vértices impares), compare el recorrido mínimo libre con el recorrido mínimo que regresa al mismo punto:\nI. El recorrido libre mide exactamente 44 cm.\nII. El recorrido con inicio y fin iguales mide 48 cm.\nIII. La diferencia entre ambos recorridos equivale a un tramo de 4 cm.\nIV. Si se permite levantar la mano sin repetir, bastan 2 caminos simples.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I y II",
+        "Solo II y IV",
+        "I, II y III",
+        "II, III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 4,
+      "explicacion": "1. Libre: (4 - 2) ÷ 2 = 1 tramo de 4 cm repetido; 40 + 4 = 44 cm (I verdadero). 2. Mismo inicio y fin: 2 tramos de 4 cm repetidos; 40 + 8 = 48 cm (II verdadero). 3. Diferencia: 48 - 44 = 4 cm (III verdadero). 4. Caminos simples con 2k = 4: k = 2 (IV verdadero)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un circuito urbano de puentes se modela como un grafo conexo de longitud total 120 m y 8 vértices impares. Un ingeniero propone repetir 3 tramos de 5 m cada uno (sin vértice común) para un recorrido libre. Verifique sus conclusiones:",
+      "proposiciones": [
+        {
+          "texto": "Los 3 tramos repetidos corresponden al mínimo posible para 8 impares libres.",
+          "correct": true
+        },
+        {
+          "texto": "La longitud total del recorrido libre sería 135 m.",
+          "correct": true
+        },
+        {
+          "texto": "Ese mismo plan permite iniciar y terminar en el mismo puente.",
+          "correct": false
+        },
+        {
+          "texto": "Para iniciar y terminar igual se necesita repetir un cuarto tramo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. (8 - 2) ÷ 2 = 3 tramos repetidos. Verdadero. 2. 120 + 3 × 5 = 120 + 15 = 135 m. Verdadero. 3. Con 3 repeticiones quedan 8 - 6 = 2 impares libres, así que no es ciclo cerrado. Falso. 4. Falta emparejar esos últimos 2 impares con una cuarta repetición. Verdadero."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una estructura con longitud total de 30 cm tiene 6 vértices impares y los tramos más cortos entre impares distintos miden 3 cm, 4 cm y 5 cm sin compartir vértices. El recorrido mínimo libre mide ___1___ cm, mientras que el recorrido mínimo regresando al inicio mide ___2___ cm. Si no se repite ningún tramo, la estructura se divide en ___3___ caminos simples.",
+      "opts": [
+        [
+          "37",
+          "42",
+          "2"
+        ],
+        [
+          "37",
+          "42",
+          "3"
+        ],
+        [
+          "38",
+          "42",
+          "3"
+        ],
+        [
+          "37",
+          "39",
+          "3"
+        ],
+        [
+          "35",
+          "42",
+          "4"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Recorrido libre: requiere (6 - 2) ÷ 2 = 2 repeticiones mínimas (3 + 4 = 7 cm), luego 30 + 7 = 37 cm. 2. Mismo inicio y fin: requiere los 3 tramos (3 + 4 + 5 = 12 cm), luego 30 + 12 = 42 cm. 3. Caminos simples con 2k = 6: k = 3."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una figura conexa tiene 4 vértices impares y todos los segmentos miden 5 cm (sin vértices comunes en el emparejamiento). Relacione cada condición del recorrido con la longitud extra que se añade por repetición:",
+      "columnaA": [
+        "1. Recorrido libre (extremos a elección)",
+        "2. Volver al mismo vértice de partida",
+        "3. Sin repetir ningún tramo (caminos simples)"
+      ],
+      "columnaB": [
+        "a) 0 cm extra y 2 caminos simples",
+        "b) 5 cm extra (1 repetición)",
+        "c) 10 cm extra (2 repeticiones)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Libre: (4 - 2) ÷ 2 = 1 repetición de 5 cm = 5 cm extra (1b). 2. Mismo vértice: 2 repeticiones de 5 cm = 10 cm extra (2c). 3. Sin repetir: 0 cm extra y 2k = 4 implica k = 2 caminos simples (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un marco en forma de cuadrado de 6 cm de lado posee dos segmentos de 6 cm que unen los puntos medios de sus lados opuestos, formando una cruz interior que divide el marco en 4 cuadrados de 3 cm. Si se desea recorrer toda la figura empezando y terminando en el mismo punto con la menor longitud posible, ¿cuántos centímetros recorrerá en total?",
+      "opts": [
+        "36",
+        "42",
+        "48",
+        "45",
+        "54"
+      ],
+      "correct": 2,
+      "explicacion": "1. Longitud total: perímetro del cuadrado (4 × 6 = 24 cm) + dos segmentos interiores (6 + 6 = 12 cm) = 36 cm. 2. Paridad: 4 esquinas pares (grado 2), centro par (grado 4) y los 4 puntos medios de los bordes impares (grado 3). Total: 4 vértices impares. 3. Para empezar y terminar igual todos deben quedar pares: se requieren 2 tramos repetidos sin vértice común. 4. Emparejamiento mínimo: cada par de impares adyacentes a través del borde pasa por una esquina (3 + 3 = 6 cm), y el par opuesto también suma 6 cm (o repitiendo los dos segmentos interiores: 6 + 6 = 12 cm). Mínima suma repetida: 12 cm. 5. Recorrido mínimo: 36 + 12 = 48 cm."
+    }
+  ]
+}

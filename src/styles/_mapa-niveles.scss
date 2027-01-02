@@ -83,6 +83,17 @@ $posiciones: (
       margin-bottom: calc(#{math.percentage(math.div(-$h * (100 - list.nth($primero, 2)), $w * 100))} + 39px);
     }
 
+    // Último bloque: se recorta el césped vacío sobre su último nivel y
+    // quedan 130 unidades para el búho y el nombre del tema
+    @each $punto in $puntos {
+      $i: list.index($puntos, $punto);
+      $sobra: $h * list.nth($punto, 2) * 0.01 - 130;
+
+      &.mapa__ruta--fin-#{$i} .mapa__mundo {
+        margin-top: math.percentage(math.div(-$sobra, $w));
+      }
+    }
+
     // Deja sitio a las estrellas del nivel 1
     .mapa__placa--baja {
       margin-top: calc(#{math.percentage(math.div(-$h * (100 - list.nth($primero, 2)), $w * 100))} + 78px);

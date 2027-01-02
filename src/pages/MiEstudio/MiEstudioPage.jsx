@@ -16,6 +16,7 @@ import {
 import TemaExamenView from "./TemaExamenView";
 import ExplanationPanel from "./ExplanationPanel";
 import GlossaryText from "./Glossarytext";
+import ImagenPregunta from "../../components/ImagenPregunta";
 import { construirPromptExamen } from "../../lib/promptsRepaso";
 import TopBar from "./TopBar";
 import WelcomeSection from "./WelcomeSection";
@@ -3364,12 +3365,12 @@ ${bloques.join("\n\n\n")}`;
                     false
                   )
                 }
-                onConfirmar={(area) => {
+                onConfirmar={(area, relleno) => {
                   setSimulacroModalOpen(
                     false
                   );
                   navigate(
-                    `/examen?area=${area}`
+                    `/examen?area=${area}${relleno ? `&relleno=${relleno}` : ""}`
                   );
                 }}
               />
@@ -3779,26 +3780,7 @@ ${bloques.join("\n\n\n")}`;
                                   </div>
                                   {punto.imagen && (
                                     <div className="teoria-punto__imagen-wrap">
-                                      <img
-                                        src={
-                                          /^(https?:)?\/\//i.test(
-                                            punto.imagen
-                                          )
-                                            ? punto.imagen
-                                            : `${import.meta.env.BASE_URL}${String(
-                                              punto.imagen
-                                            ).replace(
-                                              /^\/+/,
-                                              ""
-                                            )}`
-                                        }
-                                        alt={
-                                          punto.texto ||
-                                          "Imagen de la teoría"
-                                        }
-                                        className="teoria-punto__imagen"
-                                        loading="lazy"
-                                      />
+                                        <ImagenPregunta src={punto.imagen} />
                                     </div>
                                   )}
                                   {punto.explicacion && (
@@ -3946,6 +3928,9 @@ ${bloques.join("\n\n\n")}`;
                           )
                         }
                       />
+                      <p className="mi-estudio__aviso-fin">
+                        MarcStudy es un apoyo para tu estudio. Contrasta la información con tus docentes, libros y otras fuentes.
+                      </p>
                     </div>
                   </div>
                 )}

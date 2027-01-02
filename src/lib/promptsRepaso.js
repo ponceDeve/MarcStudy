@@ -247,7 +247,7 @@ No respondas de memoria. Usa búsqueda web.
 1. Busca primero la estructura general del tema (sus ${up}).
 2. Para CADA ${u}, busca su regla o forma básica.
 3. Para CADA ${u}, busca ${c.rasgo}, pero solo los que de verdad distinguen un ${u} de otro.
-4. Busca preguntas de exámenes de admisión anteriores de la UNMSM sobre el tema (si no hay, de otras universidades peruanas). Fíjate qué reglas usan realmente: si preguntan solo la forma básica, no agregues condiciones que nadie pregunta.
+4. Busca preguntas de exámenes de admisión anteriores sobre el tema. Fíjate qué reglas usan realmente: si preguntan solo la forma básica, no agregues condiciones que nadie pregunta.
 5. Busca con qué otras ideas del temario se relaciona este tema de forma natural, solo para mencionarlas de pasada si ayudan a entenderlo.
 Contrasta cada dato importante en al menos dos fuentes. Si no puedes confirmarlo, no lo escribas.`;
   }
@@ -257,7 +257,7 @@ No respondas de memoria. Usa búsqueda web.
 1. Busca primero la estructura general del tema (sus ${up}: causas, etapas, consecuencias).
 2. Para CADA ${u}, busca su dato básico: qué ocurrió, cuándo y dónde.
 3. Para CADA ${u}, busca personajes con nombre completo, causas y consecuencias, pero solo los datos que de verdad distinguen ese hecho de otros.
-4. Busca preguntas de exámenes de admisión anteriores de la UNMSM sobre el tema (si no hay, de otras universidades peruanas). Fíjate qué fechas o nombres preguntan realmente: si preguntan solo el hecho básico, no agregues detalles que nadie pregunta.
+4. Busca preguntas de exámenes de admisión anteriores sobre el tema. Fíjate qué fechas o nombres preguntan realmente: si preguntan solo el hecho básico, no agregues detalles que nadie pregunta.
 5. Busca con qué otros hechos o procesos del temario se relaciona este tema de forma natural, solo para mencionarlos de pasada si ayudan a entenderlo.
 Contrasta cada fecha, nombre o cifra en al menos dos fuentes. Si los historiadores discrepan o no puedes confirmar el dato, indícalo como aproximado o no lo escribas.`;
   }
@@ -267,7 +267,7 @@ No respondas de memoria. Usa búsqueda web.
 2. Para CADA ${u}, busca su definición básica y sus tipos o clasificaciones completas.
 3. Para CADA tipo que encuentres, busca ${c.rasgo}, pero solo los que de verdad distinguen un tipo de otro.
 4. Busca los casos, agentes, enfermedades, fenómenos o ejemplos concretos y aplicados de este tema con los que un examen suele evaluarlo. No te quedes solo en el esquema de clasificación abstracto: un tema con aplicaciones reales conocidas (una enfermedad representativa, un mecanismo con nombre propio, una vía o proceso concreto) debe cubrir esas aplicaciones, no solo la teoría general.
-5. Busca preguntas de exámenes de admisión anteriores de la UNMSM sobre el tema (si no hay, de otras universidades peruanas). Fíjate qué preguntan realmente: si preguntan solo la definición básica, no agregues atributos que nadie pregunta; si preguntan sobre un caso o agente concreto del paso 4, ese caso debe quedar cubierto en el apunte.
+5. Busca preguntas de exámenes de admisión anteriores sobre el tema. Fíjate qué preguntan realmente: si preguntan solo la definición básica, no agregues atributos que nadie pregunta; si preguntan sobre un caso o agente concreto del paso 4, ese caso debe quedar cubierto en el apunte.
 6. Busca con qué otros conceptos del temario se relaciona este tema de forma natural, solo para mencionarlos de pasada si ayudan a entenderlo.
 Contrasta cada dato importante en al menos dos fuentes. Si no puedes confirmarlo, no lo escribas.`;
 }
@@ -375,7 +375,7 @@ export function construirPromptRepaso({
   const avisoJson = paraJson
     ? `\nEste es el PASO 1 de 3: solo escribe los apuntes. En el siguiente mensaje te pediré convertirlos a JSON; no lo hagas todavía.\n${CICLO_SIGUIENTE}`
     : "";
-  return `Actúa como profesor de ${curso} preuniversitario e investigador. Prepara apuntes para copiar a mi cuaderno sobre el tema marcado en el temario de abajo, para el examen de admisión de la UNMSM (Área C).
+  return `Actúa como profesor de ${curso} preuniversitario e investigador. Prepara apuntes para copiar a mi cuaderno sobre el tema marcado en el temario de abajo, para el examen de admisión (Área C).
 No te doy apuntes: investiga tú solo. No muestres el proceso de investigación ni fuentes: nada de links, citas, notas ni marcadores como [1] o [cite]. No menciones la universidad, academias, profesores ni el examen dentro de los apuntes.${avisoJson}
 TEMARIO DE ${curso.toUpperCase()} (referencia, no lo desarrolles completo — ${total} temas)
 ${lista}

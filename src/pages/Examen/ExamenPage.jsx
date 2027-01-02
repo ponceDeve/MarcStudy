@@ -217,7 +217,10 @@ export default function ExamenPage() {
         return;
       }
       const nuevasPreguntas =
-        await armarSimulacro(area);
+        await armarSimulacro(
+          area,
+          new URLSearchParams(window.location.search).get("relleno")
+        );
       if (cancelado) return;
       const fin =
         Date.now() +

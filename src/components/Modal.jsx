@@ -6,6 +6,7 @@ export default function Modal({
   children,
   wide = false,
   plain = false,
+  sinCerrar = false,
 }) {
   useEffect(() => {
     if (open) {
@@ -35,14 +36,16 @@ export default function Modal({
           plain ? "modal-box--plain" : ""
         }`}
       >
-        <button
-          type="button"
-          className="modal-close"
-          onClick={onClose}
-          aria-label="Cerrar"
-        >
-          <i className="bi bi-x"></i>
-        </button>
+        {!sinCerrar && (
+          <button
+            type="button"
+            className="modal-close"
+            onClick={onClose}
+            aria-label="Cerrar"
+          >
+            <i className="bi bi-x"></i>
+          </button>
+        )}
         {children}
       </div>
     </div>,

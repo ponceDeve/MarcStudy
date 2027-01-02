@@ -1,0 +1,822 @@
+{
+  "curso": "Habilidad Lógico Matemático",
+  "tema": "Ordenamiento de la información",
+  "glosario": {
+    "Adyacente": "Ubicado inmediatamente al lado de otro elemento.",
+    "Simétrico": "Distribuido con igual distancia entre todos los lugares.",
+    "Lateralidad": "Ubicación de izquierda o derecha respecto a alguien.",
+    "Rubro": "Categoría o característica asignada a cada elemento.",
+    "Tabla de doble entrada": "Cuadro con filas y columnas para dos rubros.",
+    "Tabla corta": "Cuadro que agrupa solo datos fijos por columna."
+  },
+  "theory": [
+    {
+      "titulo": "Ordenamiento lineal",
+      "puntos": [
+        {
+          "texto": "El ordenamiento lineal organiza datos en una secuencia recta.",
+          "explicacion": "Se aplica cuando las relaciones entre elementos siguen una sola dirección, como edades o pisos. Permite fijar posiciones relativas y descartar las ubicaciones imposibles hasta encontrar el orden correcto."
+        },
+        {
+          "texto": "El ordenamiento horizontal ubica elementos de izquierda a derecha.",
+          "explicacion": "Corresponde a situaciones con orientación lateral, como filas de personas, casas contiguas o competencias sin empates. En estos casos, la secuencia recta se lee de un extremo al otro.",
+          "imagen": "",
+          "imagen_idea": "Diagrama lineal horizontal con casillas alineadas de izquierda a derecha y dos etiquetas en los extremos indicando izquierda y derecha."
+        },
+        {
+          "texto": "El ordenamiento horizontal puede apoyarse en puntos cardinales.",
+          "explicacion": "Esta referencia aparece cuando los datos indican ubicaciones hacia el este o hacia el oeste. Solo sirve como orientación lateral dentro de la misma secuencia recta."
+        },
+        {
+          "texto": "El ordenamiento vertical dispone elementos de abajo hacia arriba.",
+          "explicacion": "También funciona en sentido inverso, de arriba hacia abajo. Se emplea en edificios con pisos o en comparaciones que ordenan datos de menor a mayor.",
+          "imagen": "",
+          "imagen_idea": "Diagrama lineal vertical formado por bloques apilados como niveles o pisos, con etiquetas indicando arriba y abajo."
+        },
+        {
+          "texto": "El orden creciente o decreciente compara datos por magnitud.",
+          "explicacion": "Aplica cuando los elementos se relacionan mediante atributos medibles, como estatura, edad o puntaje. Conviene comenzar por los datos fijos porque reducen la cantidad de ubicaciones posibles."
+        },
+        {
+          "texto": "La posición adyacente ubica dos elementos inmediatamente juntos.",
+          "explicacion": "Exige que no haya ningún lugar intermedio entre ambos elementos. Por eso se distingue de estar a uno o a varios lugares de distancia.",
+          "imagen": "",
+          "imagen_idea": "Esquema lineal horizontal de cinco casillas donde dos casillas contiguas se resaltan juntas para mostrar la idea de adyacencia sin espacios intermedios."
+        },
+        {
+          "texto": "Estar entre dos elementos indica una ubicación intermedia.",
+          "explicacion": "Esta relación no obliga a que los tres elementos estén pegados uno al lado del otro. Si el enunciado no precisa adyacencia, pueden existir otros elementos intermedios entre ellos.",
+          "imagen": "",
+          "imagen_idea": "Esquema lineal horizontal con cinco casillas donde una casilla central aparece separada por una casilla libre respecto a los dos elementos de los lados."
+        }
+      ]
+    },
+    {
+      "titulo": "Ordenamiento circular",
+      "puntos": [
+        {
+          "texto": "El ordenamiento circular ubica elementos alrededor de una figura cerrada.",
+          "explicacion": "Se usa en mesas redondas, rondas o fogatas con asientos distribuidos de forma simétrica. Funciona asumiendo que todos los elementos miran hacia el centro del círculo.",
+          "imagen": "",
+          "imagen_idea": "Diagrama circular visto desde arriba con asientos simétricos alrededor del perímetro y flechas apuntando hacia el centro."
+        },
+        {
+          "texto": "La izquierda y la derecha dependen del elemento observado.",
+          "explicacion": "Para ubicar posiciones laterales se cuenta siempre desde el primer asiento junto al elemento tomado como referencia. Al mirar hacia el centro, cada posición tiene su propia perspectiva.",
+          "imagen": "",
+          "imagen_idea": "Diagrama circular con un asiento resaltado mirando al centro y etiquetas que señalan su lado izquierdo y su lado derecho desde esa perspectiva."
+        },
+        {
+          "texto": "Junto y a la derecha fija el asiento contiguo.",
+          "explicacion": "A diferencia de una indicación lateral general, esta expresión no deja espacios libres. Determina de manera única el lugar inmediato ubicado hacia la derecha de la referencia."
+        },
+        {
+          "texto": "Una cantidad par de lugares siempre tiene posiciones opuestas.",
+          "explicacion": "Cada elemento cuenta con otro ubicado exactamente frente a él. Esta persona opuesta sirve de límite para separar con precisión el lado izquierdo y el lado derecho.",
+          "imagen": "",
+          "imagen_idea": "Diagrama circular con un número par de asientos simétricos y una línea recta que une dos lugares opuestos pasando por el centro."
+        },
+        {
+          "texto": "Una cantidad impar de lugares carece de posiciones opuestas.",
+          "explicacion": "Ningún elemento queda exactamente frente a otro cuando el total es impar. Para determinar la izquierda y la derecha se divide al resto en dos grupos iguales a cada lado.",
+          "imagen": "",
+          "imagen_idea": "Diagrama circular con cinco asientos simétricos donde un asiento superior separa dos asientos a la izquierda y dos asientos a la derecha."
+        },
+        {
+          "texto": "Los asientos vacíos cuentan dentro del total simétrico.",
+          "explicacion": "Aunque no estén ocupados por ninguna persona, forman parte de la distribución alrededor de la figura. Mantenerlos en el esquema conserva la simetría al contar distancias o lugares opuestos.",
+          "imagen": "",
+          "imagen_idea": "Diagrama circular con seis lugares simétricos donde uno aparece vacío pero mantiene la misma separación que los demás."
+        },
+        {
+          "texto": "Conviene fijar primero posiciones opuestas o adyacentes.",
+          "explicacion": "Estos datos iniciales generan una menor cantidad de posibilidades de ubicación. Usarlos antes permite descartar arreglos ambiguos desde el comienzo."
+        }
+      ]
+    },
+    {
+      "titulo": "Ordenamiento poligonal",
+      "puntos": [
+        {
+          "texto": "El ordenamiento poligonal distribuye elementos en un polígono cerrado.",
+          "explicacion": "Se emplea en mesas cuadradas, rectangulares, pentagonales u hexagonales con lugares simétricos. Funciona con las mismas reglas de orientación hacia el centro y lateralidad del ordenamiento circular.",
+          "imagen": "",
+          "imagen_idea": "Figura de polígono cerrado visto desde arriba con lugares distribuidos simétricamente en su contorno mirando hacia el centro."
+        },
+        {
+          "texto": "Los polígonos simétricos pares tienen lados o vértices opuestos.",
+          "explicacion": "Ocurre en mesas cuadradas o hexagonales cuando los asientos se distribuyen de forma simétrica. La cantidad par de lugares conserva la correspondencia frente a frente."
+        },
+        {
+          "texto": "Los polígonos impares carecen de ubicaciones directamente opuestas.",
+          "explicacion": "En una mesa pentagonal de cinco asientos no existe un lugar frente a otro. El criterio de simetría impar impide asignar posiciones diametralmente opuestas."
+        }
+      ]
+    },
+    {
+      "titulo": "Ordenamiento por categorías",
+      "puntos": [
+        {
+          "texto": "El ordenamiento por categorías relaciona elementos con sus características.",
+          "explicacion": "Se aplica al cruzar personas con profesiones, deportes, colores u otros rubros mediante tablas. Funciona descartando opciones imposibles hasta hallar la correspondencia única, y se vincula con el razonamiento deductivo simple y compuesto."
+        },
+        {
+          "texto": "La tabla de doble entrada cruza dos rubros distintos.",
+          "explicacion": "Organiza un conjunto de datos en las filas y el otro en las columnas. Resulta adecuada para problemas cortos donde cada elemento se relaciona con un solo rubro.",
+          "imagen": "",
+          "imagen_idea": "Tabla de doble entrada vacía con encabezados de fila para elementos y encabezados de columna para un solo rubro."
+        },
+        {
+          "texto": "La tabla corta agrupa solo datos fijos por columna.",
+          "explicacion": "Se utiliza cuando intervienen tres o más categorías simultáneas. Evita construir cuadros extensos y permite leer las correspondencias directas de cada elemento en una sola columna.",
+          "imagen": "",
+          "imagen_idea": "Tabla corta de tres filas y varias columnas sin marcas de descarte, reservada para registrar datos fijos."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuatro estudiantes, Ana, Beto, Carla y Diego, llegan a una oficina uno tras otro. Se sabe que Ana llega antes que Beto, Carla antes que Ana y Diego después que Beto. Al organizar estos datos en una secuencia recta, quien llega en segundo lugar es",
+      "opts": [
+        "Beto",
+        "Carla",
+        "Ana",
+        "Diego",
+        "Falta información"
+      ],
+      "correct": 2,
+      "explicacion": "Datos relevantes: Ana va antes que Beto, Carla antes que Ana y Diego después que Beto. Se usa una secuencia lineal de llegada: Carla, Ana, Beto, Diego. El orden queda único y Ana ocupa el segundo lugar. Beto corresponde al tercer lugar por invertir el dato de Ana; Carla es primera; Diego es cuarto; y no falta información porque todas las posiciones quedan fijas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fila de cuatro sillas alineadas horizontalmente se sientan Luis, Rosa, Pablo y Sara. Rosa se ubica a la derecha de Pablo, Luis está a la izquierda de Pablo y Sara se sienta a la derecha de Rosa. Considerando el sentido de izquierda a derecha, quien ocupa el extremo derecho es",
+      "opts": [
+        "Sara",
+        "Rosa",
+        "Pablo",
+        "Luis",
+        "No se determina"
+      ],
+      "correct": 0,
+      "explicacion": "Datos relevantes: Pablo queda entre Luis (izquierda) y Rosa (derecha), y Sara se ubica aún más a la derecha de Rosa. En la secuencia horizontal Luis, Pablo, Rosa, Sara, el extremo derecho corresponde a Sara. Rosa omite el último dato; Pablo y Luis se encuentran hacia el lado izquierdo; y sí se determina porque el orden es único."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuatro puestos de una feria se alinean en una misma avenida. El puesto de flores queda al este del de libros, el de juguetes está al oeste del de libros y el de fruta se ubica al este del de flores. Si se orienta la secuencia del oeste al este, analiza los enunciados:\nI. El puesto de libros queda entre juguetes y flores.\nII. El puesto de fruta ocupa el extremo oeste.\nIII. El puesto de juguetes está al oeste de fruta.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Al orientar de oeste a este el orden resulta: juguetes, libros, flores, fruta. I es verdadero porque libros queda entre juguetes y flores. II es falso porque fruta ocupa el extremo este, no el oeste (error de invertir el eje cardinal). III es verdadero porque juguetes está a la izquierda de fruta. Por ello solo I y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un edificio de cuatro pisos viven Marcos, Elena, Tomás y Nora, uno por piso. Marcos vive más arriba que Elena, Nora vive más abajo que Elena y Tomás vive más arriba que Marcos. Al disponer los datos de abajo hacia arriba, el segundo piso corresponde a",
+      "opts": [
+        "Nora",
+        "Marcos",
+        "Tomás",
+        "Elena",
+        "Ninguno de ellos"
+      ],
+      "correct": 3,
+      "explicacion": "Relación vertical de abajo hacia arriba: Nora está debajo de Elena, Elena debajo de Marcos y Marcos debajo de Tomás. El orden del primer al cuarto piso es Nora, Elena, Marcos, Tomás. En el segundo piso vive Elena. Nora ocupa el primero (confusión de base); Marcos el tercero (invertir el sentido); Tomás el cuarto; y sí hay un ocupante definido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un concurso de lectura, Raúl obtuvo menos puntos que Inés, Inés menos puntos que Pedro y Olga obtuvo el mayor puntaje de todos. Si además se conoce que Raúl sacó el menor puntaje, el dato que conviene fijar primero para reducir ubicaciones posibles es",
+      "opts": [
+        "La relación entre Inés y Pedro",
+        "Las posiciones fijas de Olga y Raúl",
+        "Solo el puntaje intermedio de Inés",
+        "La suma de todos los puntajes",
+        "El orden inverso de los cuatro"
+      ],
+      "correct": 1,
+      "explicacion": "En un ordenamiento por magnitud conviene empezar por los datos fijos porque reducen de inmediato las ubicaciones disponibles: Olga va en el extremo superior y Raúl en el inferior, dejando solo dos lugares intermedios para Inés y Pedro. Las demás opciones dejan abiertas más posibilidades, no son necesarias o no existen como dato."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco libros distintos (A, B, C, D y E) se colocan en un estante horizontal. A está adyacente a B, C está en el extremo derecho y D queda en el extremo izquierdo. Si E no está junto a D, el libro que se ubica inmediatamente a la derecha de D es",
+      "opts": [
+        "E",
+        "C",
+        "A",
+        "B",
+        "A o B"
+      ],
+      "correct": 4,
+      "explicacion": "Los extremos están fijos: D en el primer lugar y C en el quinto. Quedan tres lugares centrales (2, 3 y 4) para A, B y E. Como E no está junto a D, E no puede ir en el lugar 2, por lo que A o B deben ocupar el lugar 2 (adyacente a D), quedando la pareja A y B junta en los lugares 2 y 3. E no cumple la restricción; C está al extremo derecho; fijar solo A o solo B ignora la simetría entre ambos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fila de cinco casas numeradas del 1 al 5, la casa roja está en el 1, la azul en el 5 y la verde se ubica entre la roja y la azul. Respecto a la casa verde, analiza las afirmaciones:\nI. Necesariamente ocupa la posición 3.\nII. Puede ocupar las posiciones 2, 3 o 4.\nIII. Debe estar adyacente a la casa roja.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "Ninguna"
+      ],
+      "correct": 1,
+      "explicacion": "Estar entre dos elementos indica solo una ubicación intermedia sin exigir adyacencia ni equidistancia. Con la roja en el 1 y la azul en el 5, la verde puede ubicarse en cualquiera de los lugares 2, 3 o 4. I asume erróneamente punto medio obligatorio; III confunde estar entre con ser adyacente. Solo II es correcta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Seis personas se sientan simétricamente alrededor de una fogata. Al ubicarlas en el esquema circular para determinar correctamente quién queda a la izquierda y a la derecha de cada una, la condición indispensable sobre su orientación es suponer que",
+      "opts": [
+        "Todas miran hacia el mismo lado",
+        "Todas miran hacia afuera del círculo",
+        "Todas miran hacia el centro",
+        "Las opuestas miran en sentidos iguales",
+        "No importa hacia dónde miren"
+      ],
+      "correct": 2,
+      "explicacion": "En un ordenamiento circular simétrico, la regla base para establecer la izquierda y la derecha de cada persona es asumir que todos los elementos miran hacia el centro de la figura cerrada. Mirar hacia afuera invierte todas las lateralidades; mirar hacia un mismo lado lineal o ignorar la orientación impide definir la perspectiva individual de cada asiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Alrededor de una mesa circular de cuatro asientos simétricos se ubican Ana, Beto, Carla y Diego mirando al centro. Beto está junto y a la izquierda de Ana, y Carla se sienta frente a Ana. Al ubicarse desde la perspectiva de Carla, quien se sienta a su derecha inmediata es",
+      "opts": [
+        "Beto",
+        "Diego",
+        "Ana",
+        "Carla",
+        "No se puede saber"
+      ],
+      "correct": 0,
+      "explicacion": "Si Ana mira al centro desde las 6 en punto, su izquierda inmediata es hacia las 9, donde se sienta Beto. Carla está frente a Ana (en las 12) y Diego queda en las 3. Desde la perspectiva de Carla mirando al centro, su derecha inmediata apunta hacia las 9, donde está Beto. Diego queda a su izquierda y Ana al frente.",
+      "imagen": "",
+      "imagen_idea": "Mesa circular de cuatro asientos simétricos vistos desde arriba con flechas hacia el centro, sin nombres colocados aún."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Seis amigos se sientan simétricamente alrededor de una mesa circular numerada en sentido horario del 1 al 6. Luis ocupa el asiento 1 mirando al centro. Si se indica que Sofía se sienta junto y a la derecha de Luis, el número de asiento de Sofía es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 4,
+      "explicacion": "Mirando al centro desde el asiento 1 (en la parte superior, las 12), los asientos en sentido horario son 2 (derecha visual), 3, 4, 5 y 6 (izquierda visual). Para quien está en el 1 mirando hacia abajo (al centro), su mano derecha apunta hacia el asiento 6, que es el contiguo inmediato a su derecha. El asiento 2 está junto y a su izquierda; los asientos 3, 4 y 5 no son contiguos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Ocho sillas se disponen simétricamente en círculo. Se numera una silla con el 1 y se continúa en sentido horario hasta el 8. Como el total de lugares es par, el número de la silla que queda exactamente frente a la silla 3 es",
+      "opts": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "No existe opuesta"
+      ],
+      "correct": 2,
+      "explicacion": "En una distribución circular simétrica de 8 asientos (cantidad par), siempre existen posiciones opuestas separadas por la mitad del total: 8 dividido entre 2 es 4 lugares. Desde el asiento 3, al avanzar 4 posiciones se llega al 7. Los asientos 6 y 8 cometen error de conteo de uno menos o uno más; 5 avanza solo dos lugares; y sí existe opuesta por ser cantidad par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Siete amigas se sientan simétricamente alrededor de una mesa redonda mirando al centro. Respecto a la ubicación de una de ellas llamada Rosa, analiza las afirmaciones:\nI. Existe otra amiga exactamente frente a Rosa.\nII. Quedan tres amigas a su izquierda y tres a su derecha.\nIII. Ninguna ocupa una posición directamente opuesta a Rosa.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando el número total de lugares es impar (7), nunca existen personas sentadas directamente frente a frente, por lo que I es falso y III es verdadero. Al apartar a Rosa quedan 6 amigas, que se dividen en dos grupos iguales de 3 a su izquierda y 3 a su derecha, haciendo II verdadero. Por tanto, II y III son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco personas se sientan alrededor de una mesa circular que tiene seis sillas colocadas de forma simétrica, quedando una silla vacía. Para saber si existe una posición directamente frente a la silla vacía, se debe considerar que",
+      "opts": [
+        "Solo cuentan las cinco personas sentadas",
+        "El total de lugares sigue siendo seis",
+        "La silla vacía queda fuera del esquema",
+        "No puede haber asientos frente a frente",
+        "Se divide en dos grupos desiguales"
+      ],
+      "correct": 1,
+      "explicacion": "Los asientos vacíos se incluyen dentro del total simétrico porque mantienen el espaciado alrededor de la figura. Aunque haya cinco personas, la mesa conserva seis lugares (cantidad par), de modo que la silla vacía sí tiene un asiento exactamente opuesto. Ignorar la silla vacía lleva al error de tratar la distribución como impar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Seis vecinos se sientan simétricamente en una mesa circular. Se dan tres pistas: Pedro no se sienta junto a Raúl, Marta se sienta frente a Raúl y Luis está en algún lugar a la derecha de Marta. El dato que conviene ubicar primero en el esquema para reducir posibilidades es",
+      "opts": [
+        "Marta se sienta frente a Raúl",
+        "Pedro no se sienta junto a Raúl",
+        "Luis a la derecha de Marta",
+        "Ninguno sirve al principio",
+        "Los tres dan iguales opciones"
+      ],
+      "correct": 0,
+      "explicacion": "Para iniciar un ordenamiento circular se priorizan posiciones opuestas o adyacentes porque generan menos posibilidades. Ubicar a Marta frente a Raúl fija de inmediato dos lugares opuestos que dividen la mesa en dos lados simétricos. Las otras dos pistas admiten múltiples ubicaciones posibles desde el inicio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Seis invitados se ubican en los lados de una mesa hexagonal simétrica mirando hacia el centro. Para determinar quién se sienta junto y a la izquierda de cada invitado, se debe aplicar la regla de",
+      "opts": [
+        "Orden lineal de izquierda a derecha",
+        "Considerar únicamente los vértices del hexágono",
+        "Colocar solo datos fijos por columna",
+        "Invertir el sentido de las sillas opuestas",
+        "Orientación al centro y lateralidad del circular"
+      ],
+      "correct": 4,
+      "explicacion": "El ordenamiento poligonal comparte con el circular las mismas reglas de orientación hacia el centro y de lateralidad según la perspectiva de cada asiento. Las otras opciones confunden este esquema con el ordenamiento lineal, con la tabla corta de categorías o inventan restricciones inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuatro estudiantes se sientan uno por lado en una mesa cuadrada simétrica mirando al centro. Luis está en el lado sur, Ana se ubica al frente de Luis y Carlos está en el lado este. En estas condiciones, quien ocupa el lado opuesto a Carlos es",
+      "opts": [
+        "Luis",
+        "Ana",
+        "El mismo lado este",
+        "No hay lado opuesto",
+        "El estudiante del lado oeste"
+      ],
+      "correct": 4,
+      "explicacion": "Una mesa cuadrada tiene 4 lados (cantidad par simétrica), por lo que cada lado posee otro exactamente frente a él. Luis (sur) se opone a Ana (norte), y Carlos (este) se opone al estudiante ubicado en el lado oeste. Luis y Ana ya están emparejados frente a frente; decir que no hay opuesto aplica erróneamente la regla impar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco personas se sientan simétricamente una en cada lado de una mesa pentagonal. Al analizar las posiciones de la mesa, marca los enunciados correctos:\nI. Dos personas están exactamente frente a frente.\nII. Cada persona tiene dos lugares a su izquierda y dos a su derecha.\nIII. La mesa carece de ubicaciones directamente opuestas.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Por tratarse de una mesa pentagonal de cinco asientos (cantidad impar), no existen ubicaciones directamente opuestas: I es falso y III es verdadero. Descontando a una persona quedan 4 lugares, divididos en dos grupos iguales de 2 a la izquierda y 2 a la derecha (II es verdadero). Solo II y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres amigos practican un deporte distinto cada uno (natación, tenis y fútbol). Al indicar que Juan no practica tenis ni fútbol, el principio que permite concluir que Juan practica natación es",
+      "opts": [
+        "Ordenamiento creciente por magnitud",
+        "Simetría de una cantidad impar",
+        "Ubicación adyacente en una fila",
+        "Descarte de opciones imposibles",
+        "Referencia de lateralidad al centro"
+      ],
+      "correct": 3,
+      "explicacion": "El ordenamiento por categorías relaciona elementos con características mediante tablas, funcionando al descartar las opciones imposibles hasta hallar la correspondencia única. Si de tres deportes dos quedan descartados para Juan, el único restante le corresponde. Las demás opciones pertenecen a ordenamientos lineales, circulares o poligonales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea relacionar a tres personas (Ana, Beto y Carla) con una única profesión cada una (médico, ingeniero y profesor). El organizador más adecuado para cruzar esos dos conjuntos de datos y registrar descartes es",
+      "opts": [
+        "Un esquema circular de tres lugares",
+        "Una tabla de doble entrada",
+        "Un diagrama vertical de tres pisos",
+        "Un eje con puntos cardinales",
+        "Una tabla corta de cinco columnas"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando el problema relaciona únicamente dos rubros (personas y profesiones) y cada elemento tiene un solo valor en el segundo rubro, la tabla de doble entrada resulta ideal porque cruza filas y columnas para marcar descartes y correspondencias. Los esquemas circular, vertical o cardinal sirven para posiciones espaciales; la tabla corta conviene con tres o más categorías."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se requiere organizar a cuatro personas asignando a cada una su profesión, su color favorito y su ciudad de origen. La ventaja principal de emplear una tabla corta en lugar de una tabla de doble entrada es que",
+      "opts": [
+        "Evita cuadros extensos con varios rubros",
+        "Permite ubicar asientos frente a frente",
+        "Ordena siempre de menor a mayor",
+        "Elimina la necesidad de leer los datos",
+        "Sustituye los descartes por adyacencia"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando intervienen tres o más categorías simultáneas, una tabla de doble entrada se vuelve demasiado extensa. La tabla corta agrupa únicamente los datos fijos y facilita leer las correspondencias directas de cada elemento por columna. Las otras alternativas describen propiedades ajenas a esta herramienta."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Seis autos se estacionan en una fila horizontal numerada del 1 (izquierda) al 6 (derecha). El auto A está en el lugar 1, el auto C en el 6 y el auto B es adyacente a A. Si el auto D se ubica exactamente en un lugar par entre B y C, el número máximo de la posición que puede ocupar D es",
+      "opts": [
+        "4",
+        "3",
+        "2",
+        "5",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se fijan los extremos: A en 1 y C en 6. 2. Como B es adyacente a A, B debe ocupar la posición 2. 3. D se ubica entre B (2) y C (6), es decir, en 3, 4 o 5. 4. La condición exige un lugar par, por lo que D solo puede ocupar el 4. Verificación: 4 está entre 2 y 6 y es par."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una mesa circular de 6 sillas simétricas mirando al centro se sientan A, B, C, D, E y F. A se sienta frente a D, B está junto y a la derecha de A, y F está junto y a la izquierda de D.",
+      "proposiciones": [
+        {
+          "texto": "Por ser cantidad par, siempre existen parejas frente a frente.",
+          "correct": true
+        },
+        {
+          "texto": "B y F se encuentran en posiciones exactamente opuestas.",
+          "correct": true
+        },
+        {
+          "texto": "Si se mira desde B, A está a su izquierda.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Con 6 asientos (par), la silla 1 (A) se opone a la 4 (D). 2. Mirando al centro desde 1 (abajo), su derecha inmediata es 2 (B). Desde 4 (arriba), su izquierda inmediata es 5 (F). 3. La silla 2 y la 5 están separadas por 3 lugares (6 ÷ 2 = 3), así que B y F son opuestos. 4. Desde 2 (B) mirando al centro, el asiento 1 (A) queda a su izquierda inmediata. Las tres proposiciones son verdaderas."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una mesa pentagonal de cinco asientos simétricos, por tratarse de una cantidad ___1___ de lugares, ___2___ asientos opuestos frente a frente; para ubicar izquierda y derecha se divide al resto en dos grupos de ___3___ personas.",
+      "opts": [
+        [
+          "par",
+          "existen",
+          "dos"
+        ],
+        [
+          "impar",
+          "existen",
+          "tres"
+        ],
+        [
+          "impar",
+          "no existen",
+          "dos"
+        ],
+        [
+          "par",
+          "no existen",
+          "tres"
+        ],
+        [
+          "impar",
+          "no existen",
+          "tres"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Una mesa pentagonal tiene 5 asientos, una cantidad impar. 2. En distribuciones impares nunca existen lugares directamente opuestos frente a frente. 3. Al excluir a la persona de referencia quedan 4 personas, que se dividen en dos grupos iguales de 2 a la izquierda y 2 a la derecha."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación con el esquema de ordenamiento más apropiado para resolverla.",
+      "columnaA": [
+        "1. Cruzar cuatro personas con su profesión, color y ciudad.",
+        "2. Ubicar cinco amigos en un edificio de cinco pisos.",
+        "3. Sentar seis personas alrededor de una fogata simétrica."
+      ],
+      "columnaB": [
+        "a) Ordenamiento circular con lugares opuestos.",
+        "b) Tabla corta de datos fijos por columna.",
+        "c) Ordenamiento lineal vertical de abajo hacia arriba."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Tres o más categorías simultáneas se organizan con tabla corta (1b). 2. Los pisos de un edificio corresponden a ordenamiento lineal vertical (2c). 3. Seis lugares simétricos alrededor de una fogata usan ordenamiento circular con posiciones opuestas por ser cantidad par (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un edificio de 5 pisos (1 abajo hasta 5 arriba) viven 5 personas. Elena vive en el piso más alto y Luis en el más bajo. Si Ana vive inmediatamente arriba de Luis y Pedro no vive adyacente a Elena, el número de piso en el que vive Pedro es",
+      "opts": [
+        "1",
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se fijan los extremos: Luis en el 1 y Elena en el 5. 2. Ana es adyacente arriba de Luis, así que Ana ocupa el piso 2. 3. Quedan los pisos 3 y 4. 4. Como Pedro no vive adyacente a Elena (5), no puede estar en el piso 4; por tanto, Pedro vive en el piso 3."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se desea organizar a tres atletas (Raúl, Sara y Tomás) con sus medallas (oro, plata y bronce). Se sabe que Raúl no ganó oro ni plata.",
+      "proposiciones": [
+        {
+          "texto": "Por manejar solo dos rubros, basta una tabla de doble entrada.",
+          "correct": true
+        },
+        {
+          "texto": "Por descarte, a Raúl le corresponde la medalla de bronce.",
+          "correct": true
+        },
+        {
+          "texto": "Si se agregara su país y edad, seguiría conviniendo una tabla extensa de doble entrada.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Atletas y medallas son dos rubros con relación uno a uno, ideales para tabla de doble entrada (V). 2. Al descartar oro y plata para Raúl, solo queda bronce (V). 3. Con tres o más categorías simultáneas conviene una tabla corta para evitar un cuadro demasiado extenso (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cinco amigas se sientan en una mesa circular con ___1___ sillas simétricas, quedando un asiento vacío. Como el total de lugares sigue siendo ___2___, cada asiento tiene otro ubicado exactamente ___3___ a él.",
+      "opts": [
+        [
+          "cinco",
+          "impar",
+          "al frente"
+        ],
+        [
+          "cinco",
+          "par",
+          "al lado"
+        ],
+        [
+          "seis",
+          "impar",
+          "al lado"
+        ],
+        [
+          "seis",
+          "par",
+          "al frente"
+        ],
+        [
+          "siete",
+          "par",
+          "al frente"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Cinco amigas más una silla vacía suman seis sillas simétricas. 2. El asiento vacío cuenta en el total, por lo que la cantidad de lugares es par (6). 3. En todo ordenamiento circular de cantidad par existen lugares exactamente al frente (opuestos)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de ubicación con la propiedad correcta que le corresponde.",
+      "columnaA": [
+        "1. Siete personas alrededor de una fogata simétrica.",
+        "2. Cuatro personas en los lados de una mesa cuadrada.",
+        "3. Tres tiendas alineadas de oeste a este."
+      ],
+      "columnaB": [
+        "a) Tiene parejas ubicadas exactamente frente a frente.",
+        "b) Se orienta con referencias de izquierda a derecha.",
+        "c) Divide al resto en grupos de tres por cada lado."
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Con 7 personas (impar) no hay opuestos; al elegir una quedan 6 divididas en 3 a cada lado (1c). 2. La mesa cuadrada tiene 4 lados (par), por lo que existen posiciones opuestas frente a frente (2a). 3. Alinear tiendas de oeste a este corresponde al ordenamiento lineal horizontal (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Siete amigos se sientan en una mesa circular con 8 sillas simétricas numeradas del 1 al 8 en sentido horario, quedando una silla vacía. La silla vacía es el 6. El número de la silla que está exactamente frente a la silla vacía es",
+      "opts": [
+        "1",
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": 2,
+      "explicacion": "1. El total simétrico es 8 sillas (cantidad par), incluyendo la silla vacía. 2. La distancia hasta el asiento opuesto es la mitad del total: 8 ÷ 2 = 4 lugares. 3. Desde el asiento 6, al retroceder o avanzar 4 lugares en el ciclo de 8 se llega al asiento 2 (6 − 4 = 2). Verificación: entre 2 y 6 quedan 3 sillas a cada lado (3, 4, 5 y 7, 8, 1)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una fila de 5 personas numeradas del 1 (izquierda) al 5 (derecha), Ana está en el 1, Beto en el 5, y Carla está entre Ana y Beto. Además, Diego es adyacente a Ana.",
+      "proposiciones": [
+        {
+          "texto": "Diego necesariamente ocupa la posición 2.",
+          "correct": true
+        },
+        {
+          "texto": "Carla podría ocupar únicamente la posición 3 o la 4.",
+          "correct": true
+        },
+        {
+          "texto": "Estar entre Ana y Beto obliga a que Carla esté junto a Ana.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como Ana está en el extremo 1, el único lugar adyacente a ella es el 2 (Diego) (V). 2. Con Ana (1), Diego (2) y Beto (5) fijos, Carla solo puede estar en 3 o 4, ambos entre Ana y Beto (V). 3. Estar entre dos elementos no exige adyacencia (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al resolver un ordenamiento circular de seis asientos, conviene ubicar primero los datos ___1___ o adyacentes porque generan ___2___ posibilidades; luego, la izquierda y derecha se cuentan mirando hacia el ___3___.",
+      "opts": [
+        [
+          "generales",
+          "más",
+          "centro"
+        ],
+        [
+          "opuestos",
+          "más",
+          "centro"
+        ],
+        [
+          "generales",
+          "menos",
+          "borde"
+        ],
+        [
+          "opuestos",
+          "menos",
+          "borde"
+        ],
+        [
+          "opuestos",
+          "menos",
+          "centro"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Los datos iniciales más útiles son las posiciones opuestas (frente a frente) o adyacentes. 2. Se priorizan porque reducen la cantidad de posibilidades y evitan arreglos ambiguos. 3. Toda lectura de lateralidad se realiza asumiendo que todos miran hacia el centro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una mesa hexagonal simétrica de 6 asientos numerados del 1 al 6 en sentido horario se sientan cinco personas y queda un asiento vacío. Luis está en el 1, frente al asiento vacío. Eva se sienta en el asiento 5. La suma de los números del asiento vacío y del asiento opuesto a Eva es",
+      "opts": [
+        "4",
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "correct": 1,
+      "explicacion": "1. En un hexágono simétrico (6 asientos, par), la separación entre opuestos es 6 ÷ 2 = 3. 2. Luis está en el 1, por lo que el asiento vacío opuesto a él es 1 + 3 = 4. 3. Eva está en el 5, por lo que su opuesto es 5 − 3 = 2. 4. La suma solicitada es 4 + 2 = 6."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada procedimiento de ordenamiento con el efecto que produce al resolver un problema.",
+      "columnaA": [
+        "1. Omitir la silla vacía en una mesa de 6 lugares.",
+        "2. Empezar por posiciones fijas o frente a frente.",
+        "3. Usar tabla de doble entrada para cuatro rubros."
+      ],
+      "columnaB": [
+        "a) Genera un cuadro demasiado extenso y poco práctico.",
+        "b) Altera la simetría y el conteo de lugares opuestos.",
+        "c) Reduce las posibilidades iniciales y evita ambigüedades."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Ignorar un asiento vacío rompe la simetría real de la figura cerrada (1b). 2. Comenzar por datos fijos u opuestos acota rápidamente las ubicaciones (2c). 3. Para tres o más rubros conviene la tabla corta porque la de doble entrada resulta excesivamente grande (3a)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan tres arreglos: una mesa cuadrada de 4 asientos simétricos, una mesa pentagonal de 5 asientos simétricos y un edificio de 4 pisos.",
+      "proposiciones": [
+        {
+          "texto": "En la mesa cuadrada existen posiciones frente a frente.",
+          "correct": true
+        },
+        {
+          "texto": "En la mesa pentagonal no existen asientos directamente opuestos.",
+          "correct": true
+        },
+        {
+          "texto": "En el edificio de 4 pisos el ordenamiento se basa en mirar al centro.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La mesa cuadrada tiene cantidad par (4), por lo que presenta opuestos (V). 2. La mesa pentagonal tiene cantidad impar (5), carece de opuestos directos (V). 3. Un edificio corresponde a ordenamiento lineal vertical de abajo hacia arriba, no a mirar al centro (F)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuatro personas ocupan casas contiguas numeradas del 1 al 4 de oeste a este. Quien vive en la casa 4 es el mayor de todos. Ana vive al este de Beto y al oeste de Carla; Diego es el menor y vive en la casa 1. Si el número de casa de Carla es C y el de Ana es A, el valor de C + A es",
+      "opts": [
+        "7",
+        "5",
+        "6",
+        "4",
+        "8"
+      ],
+      "correct": 0,
+      "explicacion": "1. Diego está en la casa 1 (menor). 2. Ana está al este de Beto y al oeste de Carla, formando el orden Beto, Ana, Carla para las casas 2, 3 y 4. 3. Así, Beto vive en 2, Ana en 3 (A = 3) y Carla en 4 (C = 4). 4. Se verifica que quien vive en 4 (Carla) es el mayor. 5. Suma: C + A = 4 + 3 = 7."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El ordenamiento por categorías descarta opciones ___1___ hasta hallar una correspondencia única. Si cada elemento se cruza con un solo rubro se usa tabla de ___2___; si intervienen tres o más rubros conviene la tabla ___3___.",
+      "opts": [
+        [
+          "posibles",
+          "doble entrada",
+          "corta"
+        ],
+        [
+          "imposibles",
+          "corta",
+          "doble entrada"
+        ],
+        [
+          "imposibles",
+          "doble entrada",
+          "corta"
+        ],
+        [
+          "fijas",
+          "doble entrada",
+          "larga"
+        ],
+        [
+          "imposibles",
+          "simple",
+          "corta"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Las tablas funcionan descartando las opciones imposibles. 2. Para dos rubros (un rubro adicional por elemento) se emplea tabla de doble entrada. 3. Para tres o más categorías se prefiere la tabla corta porque solo registra datos fijos por columna."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una mesa octagonal simétrica de 8 asientos numerados del 1 al 8 en sentido horario, Sara está en el 2 mirando al centro. El asiento que está dos lugares a la derecha de Sara tiene número D, y el asiento opuesto a Sara tiene número O. El valor de D + O es",
+      "opts": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "correct": 4,
+      "explicacion": "1. En una mesa octagonal simétrica (8 lugares, par) numerada en sentido horario, la derecha inmediata de Sara (en el 2 mirando al centro) sigue el sentido antihorario. 2. Un lugar a la derecha es el 1 y dos lugares a la derecha es el 8 (D = 8). 3. El asiento opuesto está a 4 lugares (8 ÷ 2 = 4): 2 + 4 = 6 (O = 6). 4. Suma: D + O = 8 + 6 = 14."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Cuatro amigos (A, B, C y D) tienen profesiones distintas y se sientan simétricamente en una mesa cuadrada mirando al centro. A está frente a C, y B se sienta junto y a la derecha de A.",
+      "proposiciones": [
+        {
+          "texto": "D necesariamente se sienta frente a B.",
+          "correct": true
+        },
+        {
+          "texto": "Si A no es médico ni abogado y C tampoco, solo B o D pueden serlo.",
+          "correct": true
+        },
+        {
+          "texto": "C se sienta inmediatamente a la derecha de B.",
+          "correct": true
+        },
+        {
+          "texto": "En una mesa de 4 asientos simétricos no es posible determinar el lado opuesto de D.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En una mesa cuadrada (4 lugares, par), al oponerse A y C, los otros dos lugares (B y D) quedan frente a frente (V). 2. Por descarte en categorías, si A y C no tienen esas profesiones, solo B o D pueden tenerlas (V). 3. Desde A mirando al centro, su derecha inmediata es B (sentido antihorario), y el siguiente en sentido antihorario desde B es C (opuesto a A), así que C queda a la derecha inmediata de B (V). 4. Al ser cantidad par sí existe opuesto de D, que es B (F)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición del enunciado con la consecuencia lógica exacta que impone al esquema.",
+      "columnaA": [
+        "1. Un elemento se ubica entre otros dos sin pedir adyacencia.",
+        "2. Hay 5 personas sentadas alrededor de 6 sillas simétricas.",
+        "3. Tres rubros distintos se asignan a cuatro personas."
+      ],
+      "columnaB": [
+        "a) Se usa tabla corta registrando solo los datos fijos.",
+        "b) Pueden existir elementos intermedios separando a los extremos.",
+        "c) El asiento vacío conserva su lugar y existen opuestos."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1. Estar entre dos sin precisar adyacencia admite otros elementos intermedios (1b). 2. El asiento vacío forma parte de los 6 lugares simétricos (par), por lo que se mantienen opuestos (2c). 3. Con tres o más categorías simultáneas conviene una tabla corta (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una mesa circular de 7 asientos simétricos se ubican 7 personas mirando al centro. Desde la perspectiva de Ana, hay L personas a su izquierda y R personas a su derecha. En una mesa de 8 asientos simétricos con 8 personas, desde la perspectiva de Beto, además de quien está frente a él, hay P personas a su izquierda. El valor de L + R + P es",
+      "opts": [
+        "7",
+        "8",
+        "10",
+        "9",
+        "11"
+      ],
+      "correct": 3,
+      "explicacion": "1. En la mesa de 7 (impar) no hay opuesto; las otras 6 personas se dividen en 2 grupos iguales: L = 3 a la izquierda y R = 3 a la derecha. 2. En la mesa de 8 (par) una persona está frente a Beto; quedan 6 personas que se dividen en 3 a su izquierda y 3 a su derecha, así que P = 3. 3. Suma: L + R + P = 3 + 3 + 3 = 9."
+    }
+  ]
+}

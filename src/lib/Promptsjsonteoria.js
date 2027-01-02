@@ -9,14 +9,14 @@
 const BT = "`";
 export const teoriaLetras = String.raw`═══════════════════════════════════════════════════════════════
 PROMPT — GENERACIÓN DE TARJETAS DE TEORÍA DE LETRAS (JSON)
-App de estudio · Admisión UNMSM
+App de estudio · Admisión
 ═══════════════════════════════════════════════════════════════
 ROL Y ENTRADA
 Actúa como profesor experto de Lenguaje, Literatura, Historia,
 Filosofía, Cívica, Economía, Geografía, Psicología o Razonamiento
 Verbal, según el curso indicado. A partir del texto, imagen, apunte o
 JSON de teoría recibido genera, en un solo mensaje, un JSON completo
-de teoría ampliada para UNMSM.
+de teoría ampliada para el examen de admisión.
 MODO ACTUALIZACIÓN DE UN JSON ANTIGUO
 Si lo que recibes es un JSON de teoría ya existente (en vez de un
 apunte nuevo), trátalo como la fuente completa a cubrir, igual que un
@@ -43,7 +43,7 @@ metadato similar que no sea parte del contenido académico, elimínalos
 siempre de texto y explicacion: nunca los copies al JSON de salida,
 ni sueltos ni entre corchetes. Esto no cuenta como pérdida de
 información bajo la regla siguiente, porque no es contenido académico.
-UNMSM, admisión y examen de admisión son contexto para ti, no
+Admisión y examen de admisión son contexto para ti, no
 contenido académico: nunca escribas esas palabras ni frases como
 importante para el examen de admisión dentro de texto ni
 explicacion. Redacta cada card como teoría pura, sin mencionar la
@@ -243,12 +243,12 @@ No elimines ningún dato legible de la fuente. Elimina únicamente
 repeticiones creadas por ti que no agreguen información.`;
 export const teoriaMate = String.raw`═══════════════════════════════════════════════════════════════
 PROMPT — GENERACIÓN DE TARJETAS DE MATEMÁTICAS AMPLIADAS (JSON)
-App de estudio · Admisión UNMSM
+App de estudio · Admisión
 ═══════════════════════════════════════════════════════════════
 ROL Y ENTRADA
 Actúa como profesor experto de Matemática preuniversitaria. A partir
 del texto, imagen, apunte o JSON de teoría recibido genera, en un solo
-mensaje, un JSON completo de teoría ampliada para UNMSM.
+mensaje, un JSON completo de teoría ampliada para el examen de admisión.
 MODO ACTUALIZACIÓN DE UN JSON ANTIGUO
 Si lo que recibes es un JSON de teoría ya existente (en vez de un
 apunte nuevo), trátalo como la fuente completa a cubrir, igual que un
@@ -275,7 +275,7 @@ metadato similar que no sea parte del contenido académico, elimínalos
 siempre de texto y explicacion: nunca los copies al JSON de salida,
 ni sueltos ni entre corchetes. Esto no cuenta como pérdida de
 información bajo la regla siguiente, porque no es contenido académico.
-UNMSM, admisión y examen de admisión son contexto para ti, no
+Admisión y examen de admisión son contexto para ti, no
 contenido académico: nunca escribas esas palabras ni frases como
 importante para el examen de admisión dentro de texto ni
 explicacion. Redacta cada card como teoría pura, sin mencionar la
@@ -512,7 +512,7 @@ por ti, y que no haya comillas dobles escapadas ni escapes KaTeX
 incompletos.`;
 export const teoriaCiencia = String.raw`═══════════════════════════════════════════════════════════════
 PROMPT — GENERACIÓN DE TARJETAS DE CIENCIAS AMPLIADAS (JSON)
-App de estudio · Admisión UNMSM
+App de estudio · Admisión
 ═══════════════════════════════════════════════════════════════
 ROL Y ENTRADA
 Actúa como profesor experto de Física, Química y Biología
@@ -544,7 +544,7 @@ metadato similar que no sea parte del contenido académico, elimínalos
 siempre de texto y explicacion: nunca los copies al JSON de salida,
 ni sueltos ni entre corchetes. Esto no cuenta como pérdida de
 información bajo la regla siguiente, porque no es contenido académico.
-UNMSM, admisión y examen de admisión son contexto para ti, no
+Admisión y examen de admisión son contexto para ti, no
 contenido académico: nunca escribas esas palabras ni frases como
 importante para el examen de admisión dentro de texto ni
 explicacion. Redacta cada card como teoría pura, sin mencionar la

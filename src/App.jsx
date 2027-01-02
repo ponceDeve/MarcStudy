@@ -24,7 +24,6 @@ import {
   useFooterVisibility,
 } from "./context/FooterVisibilityContext";
 import AppFooter from "./components/AppFooter";
-import BienvenidaModal from "./components/BienvenidaModal";
 import AvisoAppGlobal from "./components/AvisoAppGlobal";
 import { PreguntaAgregarPomodoroGlobal } from "./components/PreguntaAgregarPomodoro";
 import { useAtajosGlobales } from "./hooks/useAtajosGlobales";
@@ -63,7 +62,6 @@ export default function App() {
           <AppFooterGate />
           <PreguntaAgregarPomodoroGlobal />
           <AvisoAppGlobal />
-          <BienvenidaModal />
         </FooterVisibilityProvider>
       </PomodoroProvider>
     </BrowserRouter>

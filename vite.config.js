@@ -48,7 +48,7 @@ export default defineConfig(({ mode }) => {
         name: "MarcStudy",
         short_name: "MarcStudy",
         description:
-          "Aplicación de estudio para preparar el examen de admisión de la UNMSM",
+          "Aplicación de estudio para preparar el examen de admisión",
         theme_color: "#F3F4F1",
         background_color: "#F3F4F1",
         display: "standalone",

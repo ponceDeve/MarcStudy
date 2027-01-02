@@ -26,7 +26,7 @@ export const AREAS_UNMSM = {
 // ============================================================================
 export const CURSOS_SIMULACRO = [
   "ACT", // Actitudinal
-  "RVE", // Habilidad Verbal
+  "RMV", // Habilidad Verbal
   "RMA", // Habilidad Lógico-Matemática
   "ARI", // Aritmética
   "GEM", // Geometría
@@ -51,7 +51,7 @@ export const CURSOS_SIMULACRO = [
 //
 // Cada área:
 // 10 ACT
-// 10 RVE
+// 10 RMV
 // 10 RMA
 // 70 conocimientos
 // ----------------
@@ -64,7 +64,7 @@ export const DISTRIBUCION_UNMSM = {
   // ==========================================================================
   A: {
     ACT: 10,
-    RVE: 10,
+    RMV: 10,
     RMA: 10,
     ARI: 4,
     GEM: 3,
@@ -88,7 +88,7 @@ export const DISTRIBUCION_UNMSM = {
   // ==========================================================================
   B: {
     ACT: 10,
-    RVE: 10,
+    RMV: 10,
     RMA: 10,
     ARI: 4,
     GEM: 4,
@@ -112,7 +112,7 @@ export const DISTRIBUCION_UNMSM = {
   // ==========================================================================
   C: {
     ACT: 10,
-    RVE: 10,
+    RMV: 10,
     RMA: 10,
     ARI: 4,
     GEM: 4,
@@ -136,7 +136,7 @@ export const DISTRIBUCION_UNMSM = {
   // ==========================================================================
   D: {
     ACT: 10,
-    RVE: 10,
+    RMV: 10,
     RMA: 10,
     ARI: 4,
     GEM: 4,
@@ -160,7 +160,7 @@ export const DISTRIBUCION_UNMSM = {
   // ==========================================================================
   E: {
     ACT: 10,
-    RVE: 10,
+    RMV: 10,
     RMA: 10,
     ARI: 2,
     GEM: 2,
@@ -196,7 +196,7 @@ Object.entries(DISTRIBUCION_UNMSM).forEach(
     );
     if (total !== 100) {
       console.warn(
-        `[UNMSM] El área ${area} tiene ${total} preguntas. ` +
+        `[Simulacro] El área ${area} tiene ${total} preguntas. ` +
         `Debe tener exactamente 100.`
       );
     }

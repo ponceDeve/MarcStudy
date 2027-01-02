@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CampoBusqueda, OpcionLista } from "./Buscador";
 
 /* Desplegable con búsqueda (cursos del examen y secciones de un tema). */
@@ -12,6 +12,7 @@ export default function SelectorBusqueda({
 }) {
   const [abierto, setAbierto] = useState(false);
   const [busqueda, setBusqueda] = useState("");
+  const [abreArriba, setAbreArriba] = useState(false);
   const selectorRef = useRef(null);
 
   const actual = opciones.find((o) => o.clave === seleccionada);
@@ -40,6 +41,21 @@ export default function SelectorBusqueda({
     };
   }, [abierto]);
 
+  // Si no hay lugar debajo del campo para la lista y sí arriba, se abre hacia arriba.
+  useLayoutEffect(() => {
+    if (!abierto || !selectorRef.current) return;
+    const campo = selectorRef.current.querySelector(".buscador-campo");
+    const panel = selectorRef.current.querySelector(".buscador-panel");
+    if (!campo || !panel) return;
+    const rect = campo.getBoundingClientRect();
+    const espacioAbajo = window.innerHeight - rect.bottom;
+    const espacioArriba = rect.top;
+    const altoPanel = panel.offsetHeight;
+    setAbreArriba(
+      espacioAbajo < altoPanel + 8 && espacioArriba > espacioAbajo
+    );
+  }, [abierto, busqueda]);
+
   function abrir() {
     setBusqueda("");
     setAbierto(true);
@@ -48,12 +64,15 @@ export default function SelectorBusqueda({
   function cerrar() {
     setBusqueda("");
     setAbierto(false);
+    setAbreArriba(false);
   }
 
   return (
     <div
       ref={selectorRef}
-      className={`selector-busqueda ${abierto ? "is-abierto" : ""}`}
+      className={`selector-busqueda ${abierto ? "is-abierto" : ""} ${
+        abreArriba ? "selector-busqueda--arriba" : ""
+      }`}
     >
       {!abierto ? (
         <button

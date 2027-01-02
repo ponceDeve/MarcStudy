@@ -2,7 +2,7 @@ import { forwardRef, useImperativeHandle, useRef } from "react";
 
 /* Iconos por curso: los mismos en el simulacro y en los buscadores. */
 export const ICONO_CURSO = {
-  RVE: "bi-chat-left-text",
+  RMV: "bi-chat-left-text",
   RMA: "bi-calculator",
   ARI: "bi-123",
   GEM: "bi-bounding-box",
@@ -23,7 +23,7 @@ export const ICONO_CURSO = {
 };
 
 const CODIGO_POR_NOMBRE = {
-  "habilidad verbal": "RVE",
+  "habilidad verbal": "RMV",
   "habilidad logico matematico": "RMA",
   "habilidad logico-matematica": "RMA",
   aritmetica: "ARI",

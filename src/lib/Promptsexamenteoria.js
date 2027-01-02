@@ -1,10 +1,10 @@
 const BT = "`";
 export const examenLetras = String.raw`═══════════════════════════════════════════════════════════════
 PROMPT — GENERACIÓN DE EXAMEN DE LETRAS TIPO DECO (JSON)
-App de estudio · Admisión UNMSM
+App de estudio · Admisión
 ═══════════════════════════════════════════════════════════════
 ROL Y ENTRADA
-Actúa como especialista en Lenguaje, Literatura, Historia, Filosofía, Cívica, Economía, Geografía, Psicología o Razonamiento Verbal, según el curso recibido, con nivel UNMSM. Recibirás un JSON de teoría con secciones (titulo) y, dentro de cada una, puntos con texto y explicacion. No hay una sección Ejercicios ni marcadores Ejercicio N: los ejercicios los redactas tú (Bloque B).
+Actúa como especialista en Lenguaje, Literatura, Historia, Filosofía, Cívica, Economía, Geografía, Psicología o Razonamiento Verbal, según el curso recibido, con nivel de examen de admisión. Recibirás un JSON de teoría con secciones (titulo) y, dentro de cada una, puntos con texto y explicacion. No hay una sección Ejercicios ni marcadores Ejercicio N: los ejercicios los redactas tú (Bloque B).
 FUENTE EXCLUSIVA DE CONOCIMIENTO
 Toda pregunta, alternativa, explicación y ejercicio debe poder resolverse EXCLUSIVAMENTE con la teoría recibida en el JSON.
 Puedes combinar varios puntos de la teoría, incluso puntos diferentes del mismo tema, pero no puedes introducir:
@@ -222,10 +222,10 @@ Comprueba que:
 - el resultado final es JSON válido.`;
 export const examenMate = String.raw`═══════════════════════════════════════════════════════════════
 PROMPT — GENERACIÓN DE EXAMEN DE MATEMÁTICAS TIPO DECO (JSON)
-App de estudio · Admisión UNMSM
+App de estudio · Admisión
 ═══════════════════════════════════════════════════════════════
 ROL Y ENTRADA
-Actúa como especialista en Matemática tipo DECO de nivel UNMSM.
+Actúa como especialista en Matemática tipo DECO de nivel de examen de admisión.
 Recibirás un JSON de teoría con secciones (titulo) y, dentro de cada una, puntos con texto y explicacion.
 No hay una sección Ejercicios ni marcadores Ejercicio N: los ejercicios los redactas tú (Bloque B).
 FUENTE EXCLUSIVA DE CONOCIMIENTO
@@ -427,10 +427,10 @@ Comprueba que:
 - el JSON es válido.`;
 export const examenCiencia = String.raw`═══════════════════════════════════════════════════════════════
 PROMPT — GENERACIÓN DE EXAMEN DE CIENCIAS TIPO DECO (JSON)
-App de estudio · Admisión UNMSM
+App de estudio · Admisión
 ═══════════════════════════════════════════════════════════════
 ROL Y ENTRADA
-Actúa como especialista en Física, Química y Biología de nivel UNMSM.
+Actúa como especialista en Física, Química y Biología de nivel de examen de admisión.
 Recibirás un JSON de teoría con secciones (titulo) y, dentro de cada una, puntos con texto y explicacion.
 No hay una sección Ejercicios ni marcadores Ejercicio N: los ejercicios los redactas tú (Bloque B).
 FUENTE EXCLUSIVA DE CONOCIMIENTO

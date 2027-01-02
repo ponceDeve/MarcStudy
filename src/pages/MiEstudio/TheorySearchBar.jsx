@@ -151,21 +151,21 @@ export function ResaltarCoincidencia({
         <GlossaryText
           text={antes}
           glosario={glosario}
-        interactivo={interactivo}
+          interactivo={interactivo}
         />
       )}
       <span className="search-match">
         <GlossaryText
           text={coincidencia}
           glosario={glosario}
-        interactivo={interactivo}
+          interactivo={interactivo}
         />
       </span>
       {despues && (
         <GlossaryText
           text={despues}
           glosario={glosario}
-        interactivo={interactivo}
+          interactivo={interactivo}
         />
       )}
     </>
@@ -384,9 +384,8 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
           promesa: embeberTextos(
             flatPuntos.map(
               (punto) =>
-                `${punto.texto || ""} ${
-                  punto.explicacion || ""
-                }`.trim()
+                `${punto.texto || ""} ${punto.explicacion || ""
+                  }`.trim()
             )
           ),
         };
@@ -594,7 +593,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
     ) {
       elegir(
         resultadosVisibles[
-          focusedIdx >= 0 ? focusedIdx : 0
+        focusedIdx >= 0 ? focusedIdx : 0
         ]
       );
       return;
@@ -720,9 +719,9 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
     ? null
     : modoElegirTema
       ? () => {
-          setModoElegirTema(false);
-          setQuery("");
-        }
+        setModoElegirTema(false);
+        setQuery("");
+      }
       : mostrarMensajesChat
         ? limpiarBusqueda
         : vistaActual === "secciones" && hayMenu
@@ -832,7 +831,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
         : punto.explicacion;
       const matchExplicacionMostrado = esTriple
         ? buscarCoincidencia(textoExplicacion, terminoBuscado) ||
-          buscarTypo(textoExplicacion, terminoBuscado)
+        buscarTypo(textoExplicacion, terminoBuscado)
         : matchExplicacion;
       return (
         <button
@@ -840,9 +839,8 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => elegir(r)}
-          className={`theory-search__item ${
-            idx === focusedIdx ? "is-focused" : ""
-          }`}
+          className={`theory-search__item ${idx === focusedIdx ? "is-focused" : ""
+            }`}
         >
           {mostrarTitulo && (
             <span className="theory-search__item-seccion">
@@ -864,7 +862,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                 query={r.esSemantico ? "" : terminoBuscado}
                 match={r.esSemantico ? null : matchTexto}
                 glosario={glosario}
-                  interactivo={false}
+                interactivo={false}
               />
             </span>
           )}
@@ -877,7 +875,7 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                   r.esSemantico ? null : matchExplicacionMostrado
                 }
                 glosario={glosario}
-                  interactivo={false}
+                interactivo={false}
               />
             </span>
           )}
@@ -1008,9 +1006,8 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                   </div>
                 ) : (
                   <div
-                    className={`theory-search__burbuja ${
-                      entrada.entrando ? "theory-search__burbuja--entra" : ""
-                    }`}
+                    className={`theory-search__burbuja ${entrada.entrando ? "theory-search__burbuja--entra" : ""
+                      }`}
                   >
                     Escribe un concepto de la teoría, o busca por sección
                     {temasDelCurso && temasDelCurso.length > 0
@@ -1043,11 +1040,10 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                     </div>
                   )}
                   <div
-                    className={`chat-grupo ${
-                      entrada.entrando
+                    className={`chat-grupo ${entrada.entrando
                         ? "theory-search__sugerencias--entrada"
                         : ""
-                    }`}
+                      }`}
                   >
                     <div className="theory-search__sugerencias">
                       {(verTodasSecciones
@@ -1092,11 +1088,10 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
                 (sugerenciasTitulos.length > 0 ||
                   (temasDelCurso && temasDelCurso.length > 0)) && (
                   <div
-                    className={`chat-grupo ${
-                      entrada.entrando
+                    className={`chat-grupo ${entrada.entrando
                         ? "theory-search__sugerencias--entrada"
                         : ""
-                    }`}
+                      }`}
                   >
                     <div className="theory-search__sugerencias">
                       {sugerenciasTitulos.length > 0 && (
@@ -1204,11 +1199,10 @@ const TheorySearchBar = forwardRef(function TheorySearchBar(
               title={vaAChatGpt ? "Preguntar a ChatGPT" : "Buscar"}
             >
               <i
-                className={`fa-solid ${
-                  vaAChatGpt
+                className={`fa-solid ${vaAChatGpt
                     ? "fa-arrow-up-right-from-square"
                     : "fa-magnifying-glass"
-                }`}
+                  }`}
                 aria-hidden="true"
               />
             </button>

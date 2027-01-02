@@ -36,9 +36,9 @@ async function poolDelCurso(codigoCurso) {
     };
   }
   // ==========================================================
-  // RVE NO USA LOS EXÁMENES DE LOS TEMAS
+  // RMV NO USA LOS EXÁMENES DE LOS TEMAS
   // ==========================================================
-  if (codigoCurso === "RVE") {
+  if (codigoCurso === "RMV") {
     return {
       nombre: curso.nombre,
       preguntas: [],
@@ -53,8 +53,8 @@ async function poolDelCurso(codigoCurso) {
   const preguntas = [];
   // ==========================================================
   // DE CADA TEMA:
-  // SOLO SE TOMAN LAS ÚLTIMAS 20 PREGUNTAS
-  // Y SE ESCOGE 1 AL AZAR
+  // SE TOMAN LAS ÚLTIMAS 20 PREGUNTAS COMO POOL.
+  // LA SELECCIÓN AL AZAR SE HACE DESPUÉS, EN armarSimulacro.
   // ==========================================================
   temasJson.forEach((data) => {
     if (
@@ -75,10 +75,11 @@ async function poolDelCurso(codigoCurso) {
     if (ultimas20.length === 0) {
       return;
     }
-    const ejercicio = shuffle(ultimas20)[0];
-    preguntas.push({
-      ...ejercicio,
-      tema: data.tema || "",
+    ultimas20.forEach((ejercicio) => {
+      preguntas.push({
+        ...ejercicio,
+        tema: data.tema || "",
+      });
     });
   });
   // ==========================================================
@@ -226,10 +227,10 @@ export function prepararPregunta(
   };
 }
 // ============================================================
-// PREPARAR PREGUNTAS DE RVE
+// PREPARAR PREGUNTAS DE RMV
 // ============================================================
 //
-// RVE utiliza textosRV.json.
+// RMV utiliza textosRV.json.
 //
 // Se seleccionan:
 //
@@ -352,7 +353,7 @@ export function prepararPreguntasRV(bancoEntrada) {
       ) {
         console.warn(
           `El texto ${texto.id} tiene solo ${texto.preguntas.length} preguntas. ` +
-            `Se necesitan ${cantidadPreguntas}.`
+          `Se necesitan ${cantidadPreguntas}.`
         );
       }
       const preguntasDisponibles =
@@ -437,7 +438,61 @@ export function prepararPreguntasRV(bancoEntrada) {
 // ============================================================
 // ARMAR SIMULACRO
 // ============================================================
+// Cursos que el usuario marcó para completar las 100 preguntas.
+export const CLAVE_RELLENO = "examen_simulacro_relleno";
+
+// Cuántas preguntas tendrá de verdad cada curso y cuántas le sobran.
+export async function contarSimulacro(area) {
+  const distribucion = DISTRIBUCION_UNMSM[area] || {};
+  const codigos = Object.keys(distribucion).filter((c) => distribucion[c] > 0);
+  const pools = await Promise.all(codigos.map((c) => poolDelCurso(c)));
+  return codigos
+    .map((codigo, i) => {
+      const { nombre, preguntas } = pools[i];
+      if (codigo === "RMV") {
+        return { codigo, nombre, cantidad: prepararPreguntasRV(textosRV).length, extras: 0 };
+      }
+      const cantidad = Math.min(distribucion[codigo], preguntas.length);
+      return { codigo, nombre, cantidad, extras: preguntas.length - cantidad };
+    })
+    .filter((c) => c.cantidad > 0);
+}
+
+// Reparte las que faltan, de una en una, entre los cursos elegidos.
+// Cada curso suma como máximo la mitad de lo que ya tiene en el área.
+export function repartirRelleno(cursos, elegidos, faltan) {
+  const reparto = {};
+  const marcados = cursos
+    .filter((c) => elegidos.includes(c.codigo))
+    .map((c) => ({
+      codigo: c.codigo,
+      tope: Math.min(c.extras, Math.ceil(c.cantidad / 2)),
+    }));
+  let restan = faltan;
+  let avanzo = true;
+  while (restan > 0 && avanzo) {
+    avanzo = false;
+    for (const c of marcados) {
+      if (restan > 0 && (reparto[c.codigo] || 0) < c.tope) {
+        reparto[c.codigo] = (reparto[c.codigo] || 0) + 1;
+        restan -= 1;
+        avanzo = true;
+      }
+    }
+  }
+  return reparto;
+}
+
 export async function armarSimulacro(area) {
+  const cursos = await contarSimulacro(area);
+  const total = cursos.reduce((suma, c) => suma + c.cantidad, 0);
+  let elegidos = [];
+  try {
+    elegidos = JSON.parse(localStorage.getItem(CLAVE_RELLENO)) || [];
+  } catch {
+    elegidos = [];
+  }
+  const reparto = repartirRelleno(cursos, elegidos, Math.max(0, 100 - total));
   const distribucion =
     DISTRIBUCION_UNMSM[area] || {};
   const codigos = Object.keys(
@@ -455,15 +510,16 @@ export async function armarSimulacro(area) {
   codigos.forEach(
     (codigo, i) => {
       const cantidadPedida =
-        distribucion[codigo];
+        distribucion[codigo] +
+        (reparto[codigo] || 0);
       const {
         nombre,
         preguntas: pool,
       } = pools[i];
       // ======================================================
-      // RVE
+      // RMV
       // ======================================================
-      if (codigo === "RVE") {
+      if (codigo === "RMV") {
         const preguntasRV =
           prepararPreguntasRV(
             textosRV
@@ -622,4 +678,4 @@ export function calcularResultados(
         porCurso.values()
       ),
   };
-}
+}

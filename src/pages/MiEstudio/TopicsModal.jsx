@@ -3,7 +3,7 @@ import { puntajeDeTexto } from "../../lib/buscador";
 import { useArrowKeyList } from "../../hooks/useArrowKeyList";
 import TheorySearchBar, { ResaltarCoincidencia } from "./TheorySearchBar";
 import { CampoBusqueda, OpcionLista } from "../../components/Buscador";
-import MapaNiveles from "./MapaNiveles";
+import MapaNiveles, { repartirEnBloques } from "./MapaNiveles";
 import TutorialModal from "../../components/TutorialModal";
 import { APP_PAGO } from "../../lib/plataforma";
 import { tieneLicencia } from "../../lib/licencia";
@@ -238,7 +238,11 @@ export default function TopicsModal({
 
     const idx = listaTemas.findIndex((t) => t.tema === temaActual);
 
-    setPagina(idx >= 0 ? Math.floor(idx / porEtapa) : 0);
+    setPagina(
+      idx >= 0
+        ? repartirEnBloques(listaTemas.length, porEtapa).findIndex((b) => idx < b.fin)
+        : 0
+    );
     setDireccion(null);
   }, [open, listaTemas, temaActual, porEtapa]);
 
@@ -352,16 +356,14 @@ export default function TopicsModal({
     handleKeyDown(e);
   }
 
-  const totalPaginas = Math.max(
-    1,
-    Math.ceil(temasFiltrados.length / porEtapa)
-  );
+  const bloques = repartirEnBloques(temasFiltrados.length, porEtapa);
+  const totalPaginas = bloques.length;
 
   const paginaActual = Math.min(pagina, totalPaginas - 1);
 
   const temasPagina = temasFiltrados.slice(
-    paginaActual * porEtapa,
-    paginaActual * porEtapa + porEtapa
+    bloques[paginaActual].inicio,
+    bloques[paginaActual].fin
   );
 
   function irAPagina(nueva) {
