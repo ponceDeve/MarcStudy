@@ -1,0 +1,1168 @@
+{
+  "curso": "Álgebra",
+  "tema": "Funciones monótonas",
+  "glosario": {
+    "Función monótona": "Conserva o invierte el orden en su dominio.",
+    "Dominio": "Conjunto de entradas válidas de una función.",
+    "Imagen": "Valor de salida asignado a cada entrada.",
+    "Rango": "Conjunto total de valores de salida obtenidos.",
+    "Intervalo cerrado": "Subconjunto real que incluye ambos puntos extremos.",
+    "Intervalo abierto": "Subconjunto real que excluye ambos puntos extremos.",
+    "Tasa de variación media": "Pendiente secante entre dos puntos del dominio.",
+    "Recta secante": "Recta que corta una gráfica en dos puntos.",
+    "Discontinuidad de salto": "Interrupción vertical brusca en una gráfica.",
+    "Función inyectiva": "Asigna salidas distintas a entradas diferentes.",
+    "Función inversa": "Revierte la correspondencia de una función biyectiva.",
+    "Paridad": "Simetría de una función respecto al origen.",
+    "Función par": "Conserva su valor al cambiar el signo.",
+    "Función impar": "Cambia el signo de salida con entrada opuesta.",
+    "Numerable": "Conjunto cuyos elementos se pueden contar."
+  },
+  "theory": [
+    {
+      "titulo": "Definición de monotonía",
+      "puntos": [
+        {
+          "texto": "Una «función monótona» conserva o invierte el orden en su dominio.",
+          "explicacion": "Esta propiedad se analiza comparando cualquier par de entradas ordenadas en el dominio. Si las salidas siguen siempre la misma dirección de orden, o siempre la opuesta, el comportamiento global resulta predecible sin oscilaciones."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de monotonía",
+      "puntos": [
+        {
+          "texto": "Una «función creciente» cumple f(x) ≤ f(y) cuando x < y.",
+          "explicacion": "Su gráfica sube o permanece horizontal al avanzar hacia la derecha. Al admitir igualdad entre salidas, permite tramos planos sin perder la condición de crecimiento."
+        },
+        {
+          "texto": "Una «función no decreciente» equivale exactamente a una función creciente.",
+          "explicacion": "Esta denominación destaca que el valor nunca baja aunque pueda mantenerse constante en algunos tramos. Resulta útil cuando interesa incluir funciones con partes horizontales."
+        },
+        {
+          "texto": "Una «función estrictamente creciente» cumple f(x) < f(y) cuando x < y.",
+          "explicacion": "Su gráfica siempre asciende al aumentar la entrada, sin permitir ningún tramo horizontal. La desigualdad estricta garantiza que dos valores distintos del dominio nunca compartan la misma salida."
+        },
+        {
+          "texto": "Una «función decreciente» cumple f(x) ≥ f(y) cuando x < y.",
+          "explicacion": "Su gráfica desciende o se mantiene plana al avanzar hacia la derecha. La posibilidad de igualdad permite incluir segmentos horizontales sin romper el decrecimiento."
+        },
+        {
+          "texto": "Una «función no creciente» equivale exactamente a una función decreciente.",
+          "explicacion": "El término enfatiza que la salida jamás aumenta, aunque pueda permanecer igual entre distintas entradas. Sirve para distinguirla de las funciones que descienden de manera estricta."
+        },
+        {
+          "texto": "Una «función estrictamente decreciente» cumple f(x) > f(y) cuando x < y.",
+          "explicacion": "Su gráfica baja de forma continua sin tramos planos al aumentar x. Al exigir desigualdad estricta, cada entrada mayor produce necesariamente una imagen menor."
+        },
+        {
+          "texto": "Una «función constante» es simultáneamente creciente y decreciente.",
+          "explicacion": "Al mantener siempre la misma salida, satisface a la vez f(x) ≤ f(y) y f(x) ≥ f(y). Constituye el caso límite donde ambos sentidos de monotonía no estricta coinciden."
+        },
+        {
+          "texto": "Una «función no monótona» combina tramos crecientes con tramos decrecientes.",
+          "explicacion": "Al cambiar la dirección del orden dentro de su dominio, deja de conservar o invertir el orden de manera global. Aun así, puede analizarse como monótona dentro de subconjuntos más pequeños."
+        },
+        {
+          "texto": "La «monotonía estricta» aplica cuando las imágenes no pueden repetirse.",
+          "explicacion": "Se elige la desigualdad estricta siempre que una situación exija correspondencia única entre entradas y salidas. Esto descarta por completo los segmentos horizontales y la función constante."
+        }
+      ]
+    },
+    {
+      "titulo": "Monotonía por intervalos",
+      "puntos": [
+        {
+          "texto": "La «monotonía en intervalo» evalúa el crecimiento dentro de un subconjunto.",
+          "explicacion": "Resulta necesaria cuando la función cambia de dirección a lo largo de su dominio total. Permite describir dónde sube o baja sin exigir un único comportamiento global."
+        },
+        {
+          "texto": "Una «tasa de variación media» positiva indica crecimiento en el intervalo.",
+          "explicacion": "El signo positivo muestra que la salida aumenta al avanzar hacia una entrada mayor. Esta prueba se utiliza para clasificar el comportamiento en el tramo comparado."
+        },
+        {
+          "texto": "Una «tasa de variación media» negativa indica decrecimiento en el intervalo.",
+          "explicacion": "El signo negativo confirma que la imagen disminuye conforme la entrada crece. Por ello permite descartar que el tramo sea creciente."
+        },
+        {
+          "texto": "La «tasa de variación media» funciona midiendo una pendiente secante.",
+          "explicacion": "Al comparar el cambio en las salidas respecto al cambio en las entradas entre dos puntos, el signo revela la inclinación de la recta que los une. Ese sentido de inclinación refleja la tendencia entre ambos extremos."
+        },
+        {
+          "texto": "El «cambio de monotonía» origina funciones no monótonas por tramos.",
+          "explicacion": "Una función puede ser continua y cambiar de creciente a decreciente al cruzar ciertos puntos. En esos casos se divide el dominio en intervalos donde cada tramo sí conserve un único sentido."
+        },
+        {
+          "texto": "Una «función monótona» no requiere continuidad en todo su dominio.",
+          "explicacion": "Puede presentar saltos verticales sin dejar de conservar o invertir el orden de las entradas. Por eso es incorrecto asumir que todo crecimiento o decrecimiento forma una curva sin cortes."
+        }
+      ]
+    },
+    {
+      "titulo": "Rango por extremos",
+      "puntos": [
+        {
+          "texto": "El «rango por extremos» requiere continuidad y monotonía en intervalo cerrado.",
+          "explicacion": "Ambas condiciones aseguran que la gráfica forme un solo trazo entre los extremos del dominio [a; b]. Si falta cualquiera de ellas, los extremos no bastan para acotar todas las salidas."
+        },
+        {
+          "texto": "Si f es «creciente» en [a; b], su rango es [f(a); f(b)].",
+          "explicacion": "El menor valor del dominio entrega el mínimo de la salida y el mayor entrega el máximo. Por ejemplo, si f(2) = 5 y f(6) = 13 en una función creciente continua, el rango en [2; 6] es [5; 13]."
+        },
+        {
+          "texto": "Si f es «decreciente» en [a; b], su rango es [f(b); f(a)].",
+          "explicacion": "Al invertirse el orden, el extremo derecho produce el mínimo y el izquierdo produce el máximo. Por ejemplo, si f(1) = 10 y f(4) = 2 en una función decreciente continua, el rango en [1; 4] es [2; 10]."
+        },
+        {
+          "texto": "La «regla de extremos» funciona evitando saltos entre valores límite.",
+          "explicacion": "Al no existir interrupciones verticales ni cambios de dirección, la función recorre sin omitir ningún número real entre las imágenes de los extremos. Así el intervalo de salida queda completamente determinado por dos evaluaciones."
+        },
+        {
+          "texto": "En intervalo abierto (a; b) aplica cuando existen f(a) y f(b).",
+          "explicacion": "Aunque los extremos no pertenezcan al dominio abierto, sus imágenes sirven como cotas del rango siempre que estén definidas. Si alguno de los extremos no tiene imagen real, la regla directa no puede usarse."
+        },
+        {
+          "texto": "Las «discontinuidades de salto» invalidan el cálculo directo del rango.",
+          "explicacion": "Un corte vertical deja valores sin cubrir entre las imágenes de los extremos. En consecuencia, evaluar solo a y b incluiría números que la función nunca alcanza."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación con inyectividad",
+      "puntos": [
+        {
+          "texto": "Toda «función estrictamente monótona» siempre resulta inyectiva.",
+          "explicacion": "Como el orden es estricto, no existe ninguna posibilidad de repetir una salida con dos entradas distintas. Esta conexión permite verificar inyectividad demostrando únicamente que la función crece o decrece siempre."
+        },
+        {
+          "texto": "Funciona porque entradas distintas nunca producen valores de salida iguales.",
+          "explicacion": "Si x es menor que y, entonces f(x) resulta estrictamente menor o estrictamente mayor que f(y). En cualquiera de ambos casos, las imágenes quedan separadas y nunca coinciden."
+        },
+        {
+          "texto": "Una función continua e «inyectiva» en intervalo es estrictamente monótona.",
+          "explicacion": "Este recíproco exige continuidad y que el dominio sea un intervalo completo sin huecos. Bajo esas condiciones, la gráfica no puede cambiar de sentido sin repetir alguna salida."
+        },
+        {
+          "texto": "Si el dominio no es un «intervalo», el recíproco falla.",
+          "explicacion": "Un dominio partido en tramos separados permite que la función sea inyectiva y continua en cada pieza sin mantener un único sentido global. Por ello debe verificarse siempre la forma del dominio antes de aplicar el teorema."
+        }
+      ]
+    },
+    {
+      "titulo": "Función inversa",
+      "puntos": [
+        {
+          "texto": "La «inversa» de una función estrictamente creciente también es creciente.",
+          "explicacion": "Al intercambiar entradas por salidas, el orden original no se invierte porque dos valores mayores siguen proviniendo de entradas mayores. Esto permite deducir la monotonía de la inversa sin necesidad de graficarla."
+        },
+        {
+          "texto": "La «inversa» de una función estrictamente decreciente permanece decreciente.",
+          "explicacion": "El intercambio entre dominio y rango conserva la inversión del orden de la función original. Por tanto, toda función estrictamente decreciente tiene una inversa que también baja en todo su dominio."
+        }
+      ]
+    },
+    {
+      "titulo": "Monotonía por simetría",
+      "puntos": [
+        {
+          "texto": "La «paridad» deduce monotonía negativa desde el tramo no negativo.",
+          "explicacion": "Cuando una función posee simetría par o impar, basta estudiar su comportamiento en [0; +∞). A partir de esa mitad se determina automáticamente qué ocurre para entradas menores o iguales que cero."
+        },
+        {
+          "texto": "Una «función par» creciente en [0; +∞) decrece en (−∞; 0].",
+          "explicacion": "Al reflejar la gráfica respecto al eje vertical, el ascenso del lado derecho se convierte en descenso en el lado izquierdo. Esto impide que una función par sea monótona en todo su dominio simétrico."
+        },
+        {
+          "texto": "Una «función par» decreciente en [0; +∞) crece en (−∞; 0].",
+          "explicacion": "La simetría vertical invierte la dirección del trazo al pasar al semieje negativo. Por eso una bajada hacia la derecha corresponde necesariamente a una subida hacia la izquierda."
+        },
+        {
+          "texto": "Una «función impar» mantiene su misma monotonía en todo dominio.",
+          "explicacion": "Si crece en [0; +∞), también crece en (−∞; 0]; y si decrece en [0; +∞), igualmente decrece en (−∞; 0]. La doble simetría conserva la orientación original del crecimiento."
+        },
+        {
+          "texto": "Funciona porque la «simetría» refleja o conserva el orden horizontal.",
+          "explicacion": "Cambiar el signo de la entrada invierte las desigualdades en el eje horizontal. En funciones pares la salida no cambia y el orden se invierte; en impares ambos signos cambian y el orden se restaura."
+        }
+      ]
+    },
+    {
+      "titulo": "Cambio de signo",
+      "puntos": [
+        {
+          "texto": "La función f es «creciente» cuando −f es decreciente.",
+          "explicacion": "Multiplicar las salidas por −1 invierte todas las desigualdades entre imágenes. Esta equivalencia permite transformar cualquier análisis de decrecimiento en uno de crecimiento cambiando el signo."
+        }
+      ]
+    },
+    {
+      "titulo": "Funciones potencia",
+      "puntos": [
+        {
+          "texto": "Una «potencia impar» resulta estrictamente creciente en los reales.",
+          "explicacion": "El exponente impar conserva el signo de la base, por lo que entradas menores siempre producen salidas menores en toda la recta real. No presenta cambios de sentido en el origen."
+        },
+        {
+          "texto": "Una «potencia par» es monótona solo en cada semieje.",
+          "explicacion": "Al producir siempre resultados no negativos, no conserva un único orden global en los reales. Solo mantiene monotonía si se restringe al semieje no negativo o al no positivo."
+        }
+      ]
+    },
+    {
+      "titulo": "Continuidad",
+      "puntos": [
+        {
+          "texto": "Una «función monótona» con imagen igual a intervalo es continua.",
+          "explicacion": "Si la función conserva o invierte el orden y además no deja huecos en su rango, resulta imposible que existan saltos verticales. Por esta razón, la forma del rango garantiza la continuidad."
+        },
+        {
+          "texto": "Las «discontinuidades permitidas» son únicamente de salto y numerables.",
+          "explicacion": "Al no poder oscilar, una función monótona solo puede interrumpirse dando un brinco vertical finito. Además, la cantidad de esos saltos siempre es finita o contable."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tarifa telefónica asigna el costo f(t) según los minutos t en [0; 60]. Se registra f(10) = 12, f(25) = 18 y f(40) = 15. Respecto a la monotonía global de f en [0; 60], se concluye que",
+      "opts": [
+        "no es monótona en el dominio",
+        "invierte el orden en todo dominio",
+        "conserva el orden en todo intervalo",
+        "es creciente en todo el tramo",
+        "es constante desde el minuto diez"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: f(10) = 12, f(25) = 18 y f(40) = 15. 2. Relación: una función monótona conserva o invierte el orden en todo su dominio. 3. Operaciones: de 10 a 25 sube de 12 a 18, pero de 25 a 40 baja de 18 a 15. 4. Validez: al cambiar de dirección, no es monótona en [0; 60]. 5. Distractores: las otras opciones ignoran el tramo donde disminuye o el tramo donde aumenta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén cobra f(x) por x cajas en [1; 20]: f(3) = 15, f(8) = 15 y f(15) = 30, sin bajar nunca. Sobre el tipo de función f en [1; 20], se afirma que es",
+      "opts": [
+        "estrictamente creciente en todo tramo",
+        "creciente con un tramo horizontal",
+        "decreciente por repetir el valor",
+        "estrictamente decreciente hasta quince cajas",
+        "constante en todo el dominio"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f(3) = 15, f(8) = 15 y f(15) = 30, sin descensos. 2. Relación: una función creciente cumple f(x) ≤ f(y) cuando x < y. 3. Operaciones: 15 ≤ 15 para 3 < 8 y 15 ≤ 30 para 8 < 15. 4. Validez: es creciente con tramo horizontal. 5. Distractores: no es estricta porque repite 15; tampoco baja ni permanece igual en todo el dominio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El nivel de agua f(t) de un tanque nunca desciende durante el llenado, aunque permanece igual mientras cierra la válvula. Según esta condición, la función f puede clasificarse como",
+      "opts": [
+        "no creciente, equivalente a decreciente",
+        "estrictamente creciente en todo momento",
+        "no decreciente, equivalente a creciente",
+        "constante en todo el llenado",
+        "estrictamente decreciente al cerrar válvula"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f(t) no baja y presenta un tramo plano. 2. Relación: una función no decreciente equivale exactamente a una función creciente. 3. Operaciones: cumple f(x) ≤ f(y) para x < y. 4. Validez: admite tramos horizontales sin descender. 5. Distractores: estrictamente creciente prohíbe tramos planos; no creciente y decreciente implican bajar; constante niega que suba en otros tramos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para una función estrictamente creciente g con dominio real, se comparan los valores a = −2 y b = 5. Si g(−2) = 4, respecto a g(5) se cumple necesariamente que",
+      "opts": [
+        "g(5) es menor que cuatro",
+        "g(5) es igual a cuatro",
+        "g(5) es menor o igual",
+        "g(5) es mayor que cuatro",
+        "g(5) resulta siempre negativo"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: g estrictamente creciente, −2 < 5 y g(−2) = 4. 2. Relación: si x < y, entonces g(x) < g(y). 3. Operaciones: al ser −2 < 5, resulta g(−2) < g(5), es decir, 4 < g(5). 4. Validez: g(5) debe ser estrictamente mayor que cuatro. 5. Distractores: menor, igual o menor o igual violan la desigualdad estricta; negativo no se deduce del enunciado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La batería f(t) de un equipo nunca aumenta su carga con el tiempo t y mantiene el mismo porcentaje en reposo. En el intervalo medido, f es",
+      "opts": [
+        "estrictamente decreciente durante todo periodo",
+        "creciente en el tiempo total",
+        "no monótona durante la descarga",
+        "estrictamente creciente por quedar fija",
+        "decreciente al admitir valores iguales"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: nunca sube y se mantiene igual en reposo. 2. Relación: una función decreciente cumple f(x) ≥ f(y) cuando x < y. 3. Operaciones: en reposo cumple igualdad y en uso baja. 4. Validez: es decreciente. 5. Distractores: estrictamente decreciente impide igualdad; creciente y estrictamente creciente contradicen la descarga; no monótona exige subidas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una reserva f(t) se consume sin recargas y conserva el mismo volumen cuando no hay actividad. Si se analiza el comportamiento de f, identifique qué enunciados son correctos:\nI. Cumple ser una función no creciente.\nII. Equivale a una función decreciente.\nIII. Obliga que f(x) > f(y) siempre.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "Solo III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: no aumenta y tiene tramos iguales. 2. Relación: una función no creciente equivale a decreciente y cumple f(x) ≥ f(y). 3. Operaciones: I es verdadero, II es verdadero y III es falso porque la igualdad está permitida en reposo. 4. Validez: I y II. 5. Distractores: los combos con III confunden decreciente con estrictamente decreciente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si h es una función estrictamente decreciente en los reales y se sabe que h(3) = 7, además h(m) = 11 para cierto real m, respecto a m se deduce que",
+      "opts": [
+        "m es menor que tres",
+        "m es mayor que tres",
+        "m es igual a tres",
+        "m es mayor o igual",
+        "m vale exactamente once"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: h estrictamente decreciente, h(3) = 7 y h(m) = 11. 2. Relación: x < y implica h(x) > h(y). 3. Operaciones: como 11 > 7, es decir, h(m) > h(3), se invierte el orden y queda m < 3. 4. Validez: m es menor que tres. 5. Distractores: m > 3 invierte la propiedad hacia creciente; m = 3 contradice h(3) = 7; m = 11 confunde entrada con salida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un servicio cobra una tarifa fija f(x) = 25 para cualquier cantidad x de horas en [1; 10]. Sobre la monotonía de esta función f, identifique los enunciados correctos:\nI. Es creciente en [1; 10].\nII. Es decreciente en [1; 10].\nIII. Es estrictamente creciente en [1; 10].",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I, II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: f(x) = 25 constante en [1; 10]. 2. Relación: la función constante cumple simultáneamente f(x) ≤ f(y) y f(x) ≥ f(y). 3. Operaciones: I y II son verdaderos; III es falso porque no cumple f(x) < f(y). 4. Validez: I y II. 5. Distractores: incluir III confunde monotonía no estricta con estricta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un día, la temperatura f(t) en [0; 24] sube en [0; 12] de 10 a 22 y baja en [12; 24] de 22 a 11. Sobre f en [0; 24], se determina que es",
+      "opts": [
+        "creciente en todo el día",
+        "no monótona en el dominio",
+        "constante en ambos tramos",
+        "decreciente en todo el día",
+        "estrictamente creciente sin excepciones"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: sube en [0; 12] y baja en [12; 24]. 2. Relación: una función no monótona combina tramos crecientes con tramos decrecientes. 3. Operaciones: al cambiar de sentido en t = 12, pierde monotonía global. 4. Validez: es no monótona en [0; 24]. 5. Distractores: creciente o decreciente ignoran una mitad del día; constante contradice la variación de valores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema asigna códigos f(n) a distintos lotes n de forma que ningún par de lotes reciba el mismo código, manteniendo el orden. Para asegurar ello, f debe ser",
+      "opts": [
+        "no monótona por varios tramos",
+        "constante en todo el dominio",
+        "no decreciente con tramos planos",
+        "estrictamente monótona en su dominio",
+        "no creciente con valores repetidos"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: los códigos no pueden repetirse y mantienen el orden. 2. Relación: la monotonía estricta aplica cuando las imágenes no pueden repetirse. 3. Operaciones: descartar igualdad exige f(x) < f(y) o f(x) > f(y). 4. Validez: debe ser estrictamente monótona. 5. Distractores: constante y funciones con tramos planos o valores repetidos permiten códigos iguales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función tiene dominio [−5; 10]; decrece en [−5; 0] y crece en [0; 10]. Si un técnico requiere un modelo creciente para trabajar, debe restringir el estudio al intervalo",
+      "opts": [
+        "cerrado desde −5 hasta 10",
+        "cerrado desde −5 hasta 0",
+        "cerrado desde −2 hasta 2",
+        "abierto desde −5 hasta 5",
+        "cerrado desde 0 hasta 10"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: decrece en [−5; 0] y crece en [0; 10]. 2. Relación: la monotonía en intervalo evalúa el crecimiento en un subconjunto. 3. Operaciones: el único subconjunto indicado donde siempre crece es [0; 10]. 4. Validez: [0; 10]. 5. Distractores: los demás incluyen parte o todo el tramo decreciente [−5; 0]."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para f en el intervalo [2; 6], se mide f(2) = 5 y f(6) = 17. Respecto a la tasa de variación media y el comportamiento en ese tramo, se obtiene",
+      "opts": [
+        "tasa negativa e indica decrecimiento",
+        "tasa igual a cero y constante",
+        "tasa igual a tres y crecimiento",
+        "tasa igual a cuatro y crecimiento",
+        "tasa igual a tres y decrecimiento"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f(2) = 5 y f(6) = 17 en [2; 6]. 2. Relación: la tasa de variación media positiva indica crecimiento. 3. Operaciones: (17 − 5) ÷ (6 − 2) = 12 ÷ 4 = 3 > 0. 4. Validez: tasa igual a tres y crecimiento. 5. Distractores: tasa 4 comete error de división; signo negativo o decrecimiento confunden la resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En [1; 5], una función registra g(1) = 20 y g(5) = 8. Calculando la tasa de variación media en dicho intervalo, se concluye que la tasa es",
+      "opts": [
+        "−12, indicando que g decrece",
+        "3, indicando que g crece",
+        "−4, indicando que g decrece",
+        "−3, indicando que g decrece",
+        "0, indicando que g es constante"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: g(1) = 20 y g(5) = 8 en [1; 5]. 2. Relación: una tasa negativa indica decrecimiento en el intervalo. 3. Operaciones: (8 − 20) ÷ (5 − 1) = −12 ÷ 4 = −3 < 0. 4. Validez: −3, indica decrecimiento. 5. Distractores: 3 invierte el orden de la resta; −4 divide entre 3; −12 olvida dividir entre el ancho del intervalo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una gráfica entre los puntos (3; 4) y (7; 16), la pendiente de la recta secante que une ambos puntos determina directamente la",
+      "opts": [
+        "tasa de variación media en [3; 7]",
+        "cantidad total de saltos verticales",
+        "paridad simétrica de la función",
+        "longitud total de todo el dominio",
+        "discontinuidad de salto en tres"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: puntos (3; 4) y (7; 16) en [3; 7]. 2. Relación: la tasa de variación media funciona midiendo la pendiente secante entre dos puntos. 3. Operaciones: (16 − 4) ÷ (7 − 3) = 3, que es la pendiente secante. 4. Validez: tasa de variación media en [3; 7]. 5. Distractores: las otras opciones corresponden a conceptos distintos que no mide una secante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una gráfica continua sube en (−∞; 2], baja en [2; 6] y vuelve a subir en [6; +∞). Sobre este comportamiento, identifique los enunciados correctos:\nI. Presenta cambios de monotonía en 2 y 6.\nII. Es monótona en todos los reales.\nIII. Resulta no monótona por tramos.",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "Solo III",
+        "Solo II",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: sube en (−∞; 2], baja en [2; 6] y sube en [6; +∞). 2. Relación: el cambio de monotonía origina funciones no monótonas por tramos. 3. Operaciones: I y III son verdaderos; II es falso porque no conserva un único sentido global. 4. Validez: I y III. 5. Distractores: incluir II contradice el cambio de dirección en [2; 6]."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función f asigna f(x) = 1 en [0; 2) y f(x) = 5 en [2; 4], presentando un salto en x = 2. Respecto a su monotonía en [0; 4], se determina que",
+      "opts": [
+        "no puede ser monótona por saltar",
+        "sigue siendo creciente pese al salto",
+        "resulta decreciente en el valor dos",
+        "carece de orden en todo tramo",
+        "resulta estrictamente creciente en [0; 4]"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f(x) = 1 en [0; 2) y f(x) = 5 en [2; 4]. 2. Relación: una función monótona no requiere continuidad en todo su dominio. 3. Operaciones: para todo x < y en [0; 4] se cumple f(x) ≤ f(y), pues 1 ≤ 1, 1 ≤ 5 y 5 ≤ 5. 4. Validez: sigue siendo creciente. 5. Distractores: no exige continuidad ni es estricta porque repite valores 1 y 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el rango de una función evaluando únicamente los extremos de [a; b], se requiere cumplir simultáneamente las condiciones de",
+      "opts": [
+        "dominio partido y valores negativos",
+        "paridad y simetría en dominio abierto",
+        "cambio de signo y saltos verticales",
+        "constancia y discontinuidad en el origen",
+        "continuidad y monotonía en intervalo cerrado"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: cálculo del rango usando solo f(a) y f(b) en [a; b]. 2. Relación: el rango por extremos exige continuidad y monotonía en intervalo cerrado. 3. Operaciones: ambas garantizan trazo único sin oscilaciones ni saltos. 4. Validez: continuidad y monotonía en intervalo cerrado. 5. Distractores: las demás combinan propiedades que no aseguran cubrir el intervalo entre extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función continua y creciente f tiene dominio [3; 8], con f(3) = 4 y f(8) = 19. Si la salida se mide en metros, el rango de f es",
+      "opts": [
+        "[4; 19] m",
+        "[3; 8] m",
+        "[19; 4] m",
+        "[4; 15] m",
+        "[7; 27] m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: continua, creciente en [3; 8], f(3) = 4 y f(8) = 19. 2. Relación: si f es creciente en [a; b], su rango es [f(a); f(b)]. 3. Operaciones: sustituyendo a = 3 y b = 8, resulta [4; 19] m. 4. Validez: [4; 19] m. 5. Distractores: [3; 8] confunde dominio con rango; [19; 4] invierte orden; [4; 15] resta 19 − 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función continua y decreciente g está definida en [2; 7], con g(2) = 14 y g(7) = −1. Considerando el orden correcto de los extremos, el rango de g es",
+      "opts": [
+        "[14; −1]",
+        "[2; 7]",
+        "[−1; 15]",
+        "[−1; 14]",
+        "[−1; 7]"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: continua, decreciente en [2; 7], g(2) = 14 y g(7) = −1. 2. Relación: si g es decreciente en [a; b], su rango es [g(b); g(a)]. 3. Operaciones: g(7) = −1 es el mínimo y g(2) = 14 el máximo, dando [−1; 14]. 4. Validez: [−1; 14]. 5. Distractores: [14; −1] no ordena de menor a mayor; [2; 7] copia el dominio; [−1; 15] calcula la amplitud."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una función continua y creciente definida en [1; 5], con f(1) = 2 y f(5) = 10, un valor como 6 pertenece necesariamente al rango porque",
+      "opts": [
+        "el dominio siempre contiene al seis",
+        "la función presenta salto en tres",
+        "no existen saltos entre valores límite",
+        "todo número positivo es imagen",
+        "f(1) más f(5) vale exactamente doce"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f continua y creciente en [1; 5], f(1) = 2, f(5) = 10 y valor 6. 2. Relación: la regla de extremos funciona evitando saltos entre valores límite. 3. Operaciones: como 2 < 6 < 10 y no hay cortes, f alcanza el 6. 4. Validez: ausencia de saltos. 5. Distractores: el dominio no incluye 6; saltos o sumas no justifican pertenencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada una función continua y creciente con dominio abierto (0; 4), identifique los enunciados correctos:\nI. Si existen f(0) = 1 y f(4) = 9, el rango es (1; 9).\nII. La regla aplica aun si f(0) no existe.\nIII. Los extremos del rango quedan abiertos.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: continua y creciente en intervalo abierto (0; 4). 2. Relación: en (a; b) la regla de extremos aplica cuando existen f(a) y f(b). 3. Operaciones: I y III son verdaderos porque (1; 9) excluye los extremos; II es falso porque exige existencia de f(a). 4. Validez: I y III. 5. Distractores: incluir II ignora la restricción de existencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea h creciente en [0; 4], definida como h(x) = 2 en [0; 2) y h(x) = 8 en [2; 4]. Respecto a afirmar que el rango de h es [2; 8], se concluye que",
+      "opts": [
+        "es correcto por ser creciente",
+        "es falso por discontinuidad de salto",
+        "es correcto porque h(0) es dos",
+        "es falso porque h no es monótona",
+        "es correcto al incluir el ocho"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: h(x) = 2 en [0; 2) y h(x) = 8 en [2; 4]. 2. Relación: las discontinuidades de salto invalidan el cálculo directo del rango. 3. Operaciones: el rango real solo contiene {2; 8} y omite valores entre 2 y 8. 4. Validez: es falso por discontinuidad de salto. 5. Distractores: sigue siendo monótona, pero el salto rompe la regla de extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista verifica que una función f es estrictamente decreciente en todo su dominio [1; 9]. A partir únicamente de ese dato, puede asegurar directamente que f es",
+      "opts": [
+        "necesariamente una función constante",
+        "obligatoriamente una función par",
+        "necesariamente una función inyectiva",
+        "discontinua en todo su dominio",
+        "no monótona en intervalos abiertos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f estrictamente decreciente en [1; 9]. 2. Relación: toda función estrictamente monótona siempre resulta inyectiva. 3. Operaciones: si x < y, f(x) > f(y), por lo que nunca coinciden imágenes. 4. Validez: es inyectiva. 5. Distractores: par, constante, discontinua o no monótona no se desprenden ni son compatibles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una función estrictamente creciente, si se toman dos entradas distintas x e y de su dominio, la propiedad que garantiza su inyectividad es que",
+      "opts": [
+        "ambas entradas comparten igual salida",
+        "las imágenes resultan siempre negativas",
+        "la suma de salidas vale cero",
+        "el dominio siempre es intervalo abierto",
+        "sus valores de salida nunca coinciden"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: x distinto de y en función estrictamente creciente. 2. Relación: una función es inyectiva porque entradas distintas nunca producen salidas iguales. 3. Operaciones: o bien x < y implica f(x) < f(y), o bien y < x implica f(y) < f(x). 4. Validez: sus valores de salida nunca coinciden. 5. Distractores: las otras opciones contradicen o no implican inyectividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función f tiene dominio [0; 12], es continua e inyectiva en todo ese tramo, y cumple f(0) = 3 y f(12) = 11. Por el teorema recíproco, f es",
+      "opts": [
+        "estrictamente creciente en [0; 12]",
+        "constante en todo el intervalo",
+        "estrictamente decreciente en [0; 12]",
+        "no monótona en el intervalo",
+        "discontinua en el punto seis"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: continua e inyectiva en intervalo [0; 12], f(0) = 3 y f(12) = 11. 2. Relación: continua e inyectiva en un intervalo es estrictamente monótona. 3. Operaciones: como 0 < 12 y 3 < 11, el único sentido posible es estrictamente creciente. 4. Validez: estrictamente creciente. 5. Distractores: decreciente contradice 3 < 11; constante no es inyectiva; no monótona viola el recíproco."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función continua e inyectiva f está definida en el dominio partido [−3; −1] ∪ [2; 4]. Respecto a garantizar que f sea estrictamente monótona en todo su dominio, identifique los enunciados correctos:\nI. El dominio no es un solo intervalo.\nII. El teorema recíproco falla por el hueco.\nIII. Obligatoriamente crece en ambos tramos.",
+      "opts": [
+        "I y II",
+        "Solo II",
+        "Solo III",
+        "Solo I",
+        "I y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: dominio [−3; −1] ∪ [2; 4], continua e inyectiva. 2. Relación: si el dominio no es un intervalo, el recíproco falla. 3. Operaciones: I y II son verdaderos porque hay separación entre −1 y 2; III es falso porque puede crecer en un tramo y decrecer en otro sin perder inyectividad. 4. Validez: I y II. 5. Distractores: III asume falsamente monotonía global."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función f es estrictamente creciente en [1; 5] y admite función inversa f⁻¹. Si u < v dentro del dominio de f⁻¹, entonces se cumple necesariamente que",
+      "opts": [
+        "f⁻¹ no conserva orden alguno",
+        "f⁻¹(u) es mayor que f⁻¹(v)",
+        "f⁻¹(u) es igual a f⁻¹(v)",
+        "f⁻¹(u) es menor que f⁻¹(v)",
+        "f⁻¹ resulta función constante"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: f estrictamente creciente y u < v en el dominio de f⁻¹. 2. Relación: la inversa de una estrictamente creciente también es estrictamente creciente. 3. Operaciones: al conservar el orden, u < v implica f⁻¹(u) < f⁻¹(v). 4. Validez: f⁻¹(u) < f⁻¹(v). 5. Distractores: mayor invierte el orden hacia decreciente; igual o constante niegan la inyectividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La relación de demanda f es estrictamente decreciente y posee inversa f⁻¹. Si p₁ = 10 y p₂ = 25 pertenecen al dominio de f⁻¹, se deduce que",
+      "opts": [
+        "f⁻¹(10) es menor que f⁻¹(25)",
+        "f⁻¹(10) es mayor que f⁻¹(25)",
+        "f⁻¹(10) es igual a f⁻¹(25)",
+        "f⁻¹ cambia a función creciente",
+        "f⁻¹ resulta par en su dominio"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: f estrictamente decreciente y 10 < 25 en el dominio de f⁻¹. 2. Relación: la inversa de una estrictamente decreciente permanece estrictamente decreciente. 3. Operaciones: al invertir el orden, 10 < 25 implica f⁻¹(10) > f⁻¹(25). 4. Validez: f⁻¹(10) > f⁻¹(25). 5. Distractores: menor o creciente suponen inversión incorrecta del sentido; igual contradice monotonía estricta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función con simetría par o impar se analiza solo en [0; +∞). Este estudio basta para conocer su comportamiento en (−∞; 0] gracias a su propiedad de",
+      "opts": [
+        "tasa de variación nula",
+        "carácter de función constante",
+        "discontinuidad de salto finito",
+        "rango igual a cero",
+        "paridad de la función"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: función con simetría conocida en [0; +∞). 2. Relación: la paridad permite deducir la monotonía negativa desde el tramo no negativo. 3. Operaciones: reflejar o conservar el orden según sea par o impar cubre (−∞; 0]. 4. Validez: paridad. 5. Distractores: las demás opciones no vinculan el semieje positivo con el negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si f es una función par en los reales y resulta estrictamente creciente en [0; +∞), entonces en el tramo (−∞; 0] y sobre todo su dominio se afirma que",
+      "opts": [
+        "es constante en todo (−∞; 0]",
+        "crece en (−∞; 0] con monotonía global",
+        "decrece en (−∞; 0] sin monotonía global",
+        "decrece en (−∞; 0] siendo creciente global",
+        "crece en (−∞; 0] y decrece luego"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f par y creciente en [0; +∞). 2. Relación: una función par creciente en [0; +∞) decrece en (−∞; 0]. 3. Operaciones: al bajar en (−∞; 0] y subir en [0; +∞), no es monótona en todos los reales. 4. Validez: decrece en (−∞; 0] y no es monótona. 5. Distractores: crece en (−∞; 0] confunde con impar; creciente global contradice el descenso izquierdo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea g una función par definida en los reales tal que decrece en [0; +∞). Al comparar las entradas −5 y −2 dentro del semieje negativo, se deduce que",
+      "opts": [
+        "g(−5) es igual a g(−2)",
+        "g(−5) es mayor que g(−2)",
+        "g(−5) es menor que g(−2)",
+        "g es decreciente en (−∞; 0]",
+        "g resulta constante en (−∞; 0]"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: g par, decreciente en [0; +∞), y −5 < −2 en (−∞; 0]. 2. Relación: una función par decreciente en [0; +∞) crece en (−∞; 0]. 3. Operaciones: al ser −5 < −2 y crecer en ese tramo, g(−5) < g(−2). 4. Validez: g(−5) < g(−2). 5. Distractores: mayor o decreciente olvidan que la simetría par invierte la monotonía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea h una función impar en todos los reales. Si en [0; +∞) cumple ser estrictamente decreciente, identifique los enunciados correctos:\nI. En (−∞; 0] resulta estrictamente decreciente.\nII. Es estrictamente decreciente en todo su dominio.\nIII. En (−∞; 0] cambia a estrictamente creciente.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: h impar y estrictamente decreciente en [0; +∞). 2. Relación: una función impar mantiene su misma monotonía en todo el dominio. 3. Operaciones: I y II son verdaderos; III es falso porque cambiar sentido corresponde a una función par. 4. Validez: I y II. 5. Distractores: incluir III confunde paridad impar con paridad par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando se pasa de x < y en el semieje positivo a −y < −x en el negativo, una función par invierte la monotonía y una impar la conserva porque",
+      "opts": [
+        "ninguna función par posee valores positivos",
+        "toda función simétrica carece de dominio",
+        "los signos negativos anulan las imágenes",
+        "la simetría refleja o conserva el orden",
+        "la impar mantiene igual toda salida"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: paso de x < y a −y < −x en funciones par e impar. 2. Relación: la simetría refleja o conserva el orden horizontal. 3. Operaciones: en la par, f(−x) = f(x) y el orden se invierte; en la impar, f(−x) = −f(x) y el doble cambio restaura el orden. 4. Validez: refleja o conserva el orden. 5. Distractores: las demás opciones contradicen las propiedades básicas de simetría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función g = −f resulta estrictamente decreciente en el intervalo [2; 8]. Respecto al comportamiento de la función original f en ese mismo intervalo, se concluye que",
+      "opts": [
+        "f es estrictamente decreciente en [2; 8]",
+        "f es estrictamente creciente en [2; 8]",
+        "f resulta constante en todo [2; 8]",
+        "f carece de orden en [2; 8]",
+        "f resulta no monótona en [2; 8]"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: g = −f estrictamente decreciente en [2; 8]. 2. Relación: f es creciente cuando −f es decreciente. 3. Operaciones: para x < y, −f(x) > −f(y); multiplicando por −1 cambia el signo y resulta f(x) < f(y). 4. Validez: f es estrictamente creciente. 5. Distractores: decreciente omite la inversión del signo; constante o no monótona contradicen la desigualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere la función potencia f(x) = x³ con dominio real y compare los puntos −2 y 1. Aplicando la propiedad de su exponente, se afirma que f es",
+      "opts": [
+        "estrictamente creciente en todos los reales",
+        "decreciente en los negativos y creciente luego",
+        "estrictamente decreciente en todos los reales",
+        "monótona solo en valores no negativos",
+        "constante al evaluar exponentes impares"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: f(x) = x³ con exponente impar 3. 2. Relación: una potencia de exponente impar es estrictamente creciente en todos los reales. 3. Operaciones: f(−2) = −8 < 1 = f(1) porque conserva el signo. 4. Validez: estrictamente creciente en todos los reales. 5. Distractores: partir en negativos y positivos corresponde a potencia par."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre la función potencia h(x) = x⁴ en los reales, identifique los enunciados correctos:\nI. Es no monótona en toda la recta real.\nII. Es monótona en el semieje [0; +∞).\nIII. Es estrictamente creciente en (−∞; 0].",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "Solo II",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: h(x) = x⁴ con exponente par 4. 2. Relación: una potencia par es monótona solo en cada semieje. 3. Operaciones: I y II son verdaderos porque en (−∞; 0] baja y en [0; +∞) sube; III es falso porque en (−∞; 0] decrece. 4. Validez: I y II. 5. Distractores: III invierte el comportamiento del semieje negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función monótona f tiene como imagen o rango exactamente el intervalo [3; 15], sin ningún hueco. Por el criterio de continuidad, se asegura que f es",
+      "opts": [
+        "discontinua con salto en tres",
+        "no monótona en ese rango",
+        "continua en todo su dominio",
+        "constante igual a nueve siempre",
+        "carente de extremos en dominio"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: f monótona cuya imagen es el intervalo [3; 15]. 2. Relación: una función monótona con imagen igual a intervalo es continua. 3. Operaciones: al conservar o invertir orden sin omitir ningún valor entre 3 y 15, no pueden existir saltos. 4. Validez: continua en todo su dominio. 5. Distractores: salto vertical rompería la imagen de intervalo; no monótona o constante contradicen el enunciado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función f es estrictamente creciente en el intervalo [0; 10] pero no es continua, sobre el tipo y cantidad de discontinuidades que admite, se concluye que son",
+      "opts": [
+        "imposibles porque toda monótona es continua",
+        "de salto y no numerables siempre",
+        "infinitas sin posibilidad de contarse",
+        "de salto y en cantidad numerable",
+        "solo en los puntos extremos cero"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: f estrictamente creciente y discontinua en [0; 10]. 2. Relación: las discontinuidades permitidas en funciones monótonas son únicamente de salto y numerables. 3. Operaciones: al no poder oscilar, cada discontinuidad es un brinco vertical y el conjunto es contable. 4. Validez: de salto y en cantidad numerable. 5. Distractores: las demás opciones contradicen el teorema de discontinuidades de funciones monótonas."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función continua y creciente f en [2; 6] tiene f(2) = 5 y una tasa de variación media igual a 3 en todo el intervalo [2; 6]. Si su rango es [m; n], el valor de n − m es",
+      "opts": [
+        "12",
+        "10",
+        "8",
+        "15",
+        "17"
+      ],
+      "correct": 0,
+      "explicacion": "1. Como la tasa de variación media en [2; 6] es 3, se cumple (f(6) − f(2)) ÷ (6 − 2) = 3. 2. Sustituyendo f(2) = 5, resulta f(6) − 5 = 12, de donde f(6) = 17. 3. Por ser continua y creciente en [2; 6], su rango es [f(2); f(6)] = [5; 17]. 4. Así m = 5 y n = 17, por lo que n − m = 12."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sea f una función con dominio [1; 8] tal que f(x) = 6 para todo x en [1; 8]. Evalúe las siguientes proposiciones sobre f:",
+      "proposiciones": [
+        {
+          "texto": "Es simultáneamente creciente y decreciente en [1; 8].",
+          "correct": true
+        },
+        {
+          "texto": "Resulta ser una función estrictamente creciente.",
+          "correct": false
+        },
+        {
+          "texto": "El rango obtenido por sus extremos es [6; 6].",
+          "correct": true
+        },
+        {
+          "texto": "Es inyectiva por ser función monótona.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La función constante cumple f(x) ≤ f(y) y f(x) ≥ f(y), por lo que es creciente y decreciente (V). 2. No cumple f(x) < f(y) al repetir siempre 6 (F). 3. Como es continua y monótona en [1; 8], su rango es [f(1); f(8)] = [6; 6] (V). 4. Solo la monotonía estricta garantiza inyectividad (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si g = −f es estrictamente decreciente y continua en [1; 4], entonces f es ___1___ y su rango se calcula como ___2___.",
+      "opts": [
+        [
+          "creciente",
+          "[f(4); f(1)]"
+        ],
+        [
+          "decreciente",
+          "[f(4); f(1)]"
+        ],
+        [
+          "creciente",
+          "[f(1); f(4)]"
+        ],
+        [
+          "decreciente",
+          "[f(1); f(4)]"
+        ],
+        [
+          "constante",
+          "[f(1); f(4)]"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Por la regla de cambio de signo, si −f es decreciente, entonces f es estrictamente creciente. 2. Al ser continua y creciente en el intervalo cerrado [1; 4], el menor valor está en 1 y el mayor en 4. 3. Por ello, el rango de f es [f(1); f(4)]."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre una función f con la conclusión correcta que se deduce de la teoría:",
+      "columnaA": [
+        "1. Par y creciente en [0; +∞)",
+        "2. Impar y decreciente en [0; +∞)",
+        "3. Estrictamente creciente con inversa"
+      ],
+      "columnaB": [
+        "a) Su inversa también es estrictamente creciente",
+        "b) Resulta decreciente en (−∞; 0]",
+        "c) Mantiene el decrecimiento en todo dominio"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Una función par creciente en [0; +∞) invierte su sentido al reflejarse y decrece en (−∞; 0] (1b). 2. Una función impar conserva su monotonía en todo el dominio (2c). 3. La inversa de una estrictamente creciente conserva su crecimiento estricto (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f(x) = x² restringida al intervalo [−3; 2]. Conociendo que es decreciente en [−3; 0] y creciente en [0; 2], el valor máximo de su rango sumado al valor mínimo es",
+      "opts": [
+        "4",
+        "9",
+        "5",
+        "10",
+        "13"
+      ],
+      "correct": 1,
+      "explicacion": "1. En [−3; 0] la función es decreciente y continua, así el rango parcial es [f(0); f(−3)] = [0; 9]. 2. En [0; 2] es creciente y continua, dando rango parcial [f(0); f(2)] = [0; 4]. 3. El rango total en [−3; 2] es [0; 9]. 4. La suma del máximo y mínimo es 9 + 0 = 9."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El costo de envío f(x) según peso x en [0; 10] vale 10 para x en [0; 5) y vale 25 para x en [5; 10]. Analice las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La función f es creciente en [0; 10].",
+          "correct": true
+        },
+        {
+          "texto": "La tasa de variación media entre 2 y 8 es 2,5.",
+          "correct": true
+        },
+        {
+          "texto": "El rango exacto de f es el intervalo [10; 25].",
+          "correct": false
+        },
+        {
+          "texto": "Presenta una discontinuidad de salto permitida.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al pasar de 10 a 25 sin bajar, cumple f(x) ≤ f(y) (V). 2. Entre 2 y 8: (25 − 10) ÷ (8 − 2) = 15 ÷ 6 = 2,5 (V). 3. Por el salto en x = 5, omite valores entre 10 y 25; su rango es {10; 25} (F). 4. Las monótonas admiten discontinuidades de salto (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La altura f(t) de un arco es función par continua en [−4; 4]. Si decrece en [0; 4] con f(0) = 12 y f(4) = 3, entonces ___1___ en [−4; 0] y su rango total es ___2___.",
+      "opts": [
+        [
+          "decrece",
+          "[12; 3]"
+        ],
+        [
+          "decrece",
+          "[3; 12]"
+        ],
+        [
+          "crece",
+          "[12; 3]"
+        ],
+        [
+          "crece",
+          "[3; 12]"
+        ],
+        [
+          "crece",
+          "[3; 15]"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Como f es par y decrece en [0; 4], por simetría crece en [−4; 0]. 2. En [0; 4] el rango es [f(4); f(0)] = [3; 12] y en [−4; 0] también es [f(−4); f(0)] = [3; 12]. 3. Por ello el rango total es [3; 12]."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada registro de datos en [0; 6] con la propiedad matemática garantizada:",
+      "columnaA": [
+        "1. Continua y decreciente con f(0) = 20, f(6) = 8",
+        "2. Estrictamente creciente en [0; 6]",
+        "3. Monótona con imagen igual a [4; 16]"
+      ],
+      "columnaB": [
+        "a) Resulta necesariamente continua en [0; 6]",
+        "b) Tiene rango igual a [8; 20]",
+        "c) Garantiza inyectividad e inversa creciente"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Continua y decreciente en [0; 6] da rango [f(6); f(0)] = [8; 20] (1b). 2. Estrictamente creciente garantiza inyectividad e inversa estrictamente creciente (2c). 3. Monótona cuya imagen es un intervalo resulta continua (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un depósito tiene volumen f(t) continuo y estrictamente decreciente en [1; 5], de modo que g(t) = −f(t) cumple g(1) = −30 y g(5) = −10. Si el rango de f es [a; b], el valor de a + b es",
+      "opts": [
+        "20",
+        "30",
+        "50",
+        "40",
+        "60"
+      ],
+      "correct": 3,
+      "explicacion": "1. Como g(t) = −f(t), entonces f(1) = −g(1) = 30 y f(5) = −g(5) = 10. 2. Por ser f continua y estrictamente decreciente en [1; 5], su rango es [f(5); f(1)] = [10; 30]. 3. Identificando a = 10 y b = 30, resulta a + b = 40."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Analice la función potencia f(x) = x³ definida en el intervalo cerrado [−2; 3] y determine el valor de verdad:",
+      "proposiciones": [
+        {
+          "texto": "Es estrictamente creciente e inyectiva en [−2; 3].",
+          "correct": true
+        },
+        {
+          "texto": "Su rango exacto es [−8; 27].",
+          "correct": true
+        },
+        {
+          "texto": "Su inversa resulta estrictamente decreciente.",
+          "correct": false
+        },
+        {
+          "texto": "Por ser impar mantiene su monotonía en todo el dominio.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Toda potencia impar es estrictamente creciente en los reales, por lo que es inyectiva (V). 2. Siendo continua y creciente en [−2; 3], su rango es [f(−2); f(3)] = [−8; 27] (V). 3. La inversa de una estrictamente creciente también es estrictamente creciente (F). 4. Por simetría impar conserva su monotonía (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una función continua e inyectiva en el intervalo [2; 9] es estrictamente ___1___, y si f(2) = 15 > f(9) = 3, entonces su inversa es estrictamente ___2___ en el intervalo ___3___.",
+      "opts": [
+        [
+          "monótona",
+          "decreciente",
+          "[3; 15]"
+        ],
+        [
+          "monótona",
+          "creciente",
+          "[3; 15]"
+        ],
+        [
+          "par",
+          "decreciente",
+          "[2; 9]"
+        ],
+        [
+          "monótona",
+          "decreciente",
+          "[2; 9]"
+        ],
+        [
+          "constante",
+          "creciente",
+          "[3; 15]"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por el teorema recíproco, continua e inyectiva en un intervalo implica estrictamente monótona. 2. Al ser f(2) = 15 > f(9) = 3, f es estrictamente decreciente, por lo que su inversa también es estrictamente decreciente. 3. El dominio de la inversa es el rango de f, igual a [3; 15]."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un estudiante comete un error en tres análisis distintos. Relacione cada situación con el principio que refuta su error:",
+      "columnaA": [
+        "1. Afirma que f creciente implica f continua",
+        "2. Calcula rango [f(a); f(b)] en función decreciente",
+        "3. Aplica recíproco en dominio [−2; 0] ∪ [1; 3]"
+      ],
+      "columnaB": [
+        "a) Invierte orden de extremos a [f(b); f(a)]",
+        "b) Falla porque el dominio no es un intervalo",
+        "c) Admite discontinuidades de salto numerables"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Una función monótona no exige continuidad y admite saltos numerables (1c). 2. Si es decreciente en [a; b], el rango correcto es [f(b); f(a)] (2a). 3. El recíproco continua más inyectiva falla cuando el dominio está partido (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f continua en [−2; 4]. Se sabe que g = −f es estrictamente decreciente con tasa de variación media igual a −2 en [−2; 4]. Si f(−2) = 1, el máximo valor del rango de f en [−2; 4] es",
+      "opts": [
+        "9",
+        "11",
+        "12",
+        "15",
+        "13"
+      ],
+      "correct": 4,
+      "explicacion": "1. Como g = −f es decreciente, f es estrictamente creciente y su tasa de variación media es el opuesto: 2. 2. En [−2; 4], (f(4) − f(−2)) ÷ (4 − (−2)) = 2, luego f(4) − 1 = 12. 3. Así f(4) = 13. 4. Por ser continua y creciente, el rango es [1; 13], cuyo máximo es 13."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sea f una función par y continua en [−5; 5], estrictamente creciente en [0; 5] con f(0) = 2 y f(5) = 17. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "En [−5; 0] la función resulta estrictamente decreciente.",
+          "correct": true
+        },
+        {
+          "texto": "En todo [−5; 5] la función f es inyectiva.",
+          "correct": false
+        },
+        {
+          "texto": "El rango de f en [−5; 5] es [2; 17].",
+          "correct": true
+        },
+        {
+          "texto": "Restringida a [0; 5], su inversa es estrictamente creciente.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Par creciente en [0; 5] implica decreciente en [−5; 0] (V). 2. Al ser no monótona y repetir salidas simétricas f(−x) = f(x), no es inyectiva en [−5; 5] (F). 3. Ambos tramos cubren exactamente [2; 17] (V). 4. En [0; 5] es estrictamente creciente, luego su inversa también lo es (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una función monótona en [0; 6] solo admite discontinuidades de tipo ___1___ en cantidad ___2___; pero si su imagen forma un único intervalo, resulta necesariamente ___3___.",
+      "opts": [
+        [
+          "hueco",
+          "infinita",
+          "continua"
+        ],
+        [
+          "salto",
+          "no numerable",
+          "continua"
+        ],
+        [
+          "asíntota",
+          "numerable",
+          "decreciente"
+        ],
+        [
+          "salto",
+          "numerable",
+          "constante"
+        ],
+        [
+          "salto",
+          "numerable",
+          "continua"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Las únicas discontinuidades permitidas en funciones monótonas son de salto. 2. La cantidad de esos saltos siempre es numerable. 3. Por el criterio de continuidad, si su imagen es un intervalo, no hay saltos y resulta continua."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Compare tres funciones continuas en [1; 5] y relacione cada descripción con la inferencia correcta:",
+      "columnaA": [
+        "1. f inyectiva con f(1) = 4 y f(5) = 12",
+        "2. g impar con g estrictamente creciente en [1; 5]",
+        "3. h tal que −h es estrictamente creciente en [1; 5]"
+      ],
+      "columnaB": [
+        "a) h es estrictamente decreciente con rango [h(5); h(1)]",
+        "b) f es estrictamente creciente con inversa creciente",
+        "c) g mantiene crecimiento en [−5; −1]"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. Continua e inyectiva en intervalo [1; 5] con f(1) < f(5) es estrictamente creciente, luego su inversa también crece (1b). 2. Por simetría impar conserva su crecimiento en [−5; −1] (2c). 3. Si −h crece, h decrece y su rango es [h(5); h(1)] (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f continua y estrictamente decreciente en (0; 4) tal que existen f(0) = 18 y f(4) = 6. Sea g = −f. Si el rango de f es (m; n) y el rango de g es (p; q), el valor de n − p es",
+      "opts": [
+        "12",
+        "24",
+        "30",
+        "36",
+        "42"
+      ],
+      "correct": 3,
+      "explicacion": "1. Como f es decreciente continua en (0; 4) y existen f(0) = 18, f(4) = 6, su rango es (6; 18), dando m = 6 y n = 18. 2. Para g = −f, g es creciente continua en (0; 4) con g(0) = −18 y g(4) = −6. 3. El rango de g es (−18; −6), dando p = −18 y q = −6. 4. Finalmente n − p = 18 − (−18) = 36."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Compare p(x) = x³ y q(x) = x⁴ en sus dominios reales. Verifique la validez de cada afirmación:",
+      "proposiciones": [
+        {
+          "texto": "La función p es inyectiva y admite inversa estrictamente creciente.",
+          "correct": true
+        },
+        {
+          "texto": "La función q no es monótona en todo su dominio real.",
+          "correct": true
+        },
+        {
+          "texto": "Ambas funciones son monótonas en el semieje [0; +∞).",
+          "correct": true
+        },
+        {
+          "texto": "En el semieje (−∞; 0], tanto p como q resultan decrecientes.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La potencia impar p es estrictamente creciente en los reales, luego inyectiva con inversa creciente (V). 2. La potencia par q baja en negativos y sube en positivos, no es monótona global (V). 3. En [0; +∞) ambas crecen (V). 4. En (−∞; 0], q decrece pero p sigue creciendo (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una función impar continua f en (−3; 3) cumple f(3) = 9 y es decreciente en [0; 3). Entonces f(−3) = ___1___, es ___2___ en (−3; 0] y el rango de su inversa es ___3___.",
+      "opts": [
+        [
+          "−9",
+          "decreciente",
+          "(−3; 3)"
+        ],
+        [
+          "9",
+          "creciente",
+          "(−3; 3)"
+        ],
+        [
+          "−9",
+          "creciente",
+          "(−9; 9)"
+        ],
+        [
+          "−9",
+          "decreciente",
+          "(−9; 9)"
+        ],
+        [
+          "9",
+          "decreciente",
+          "(−3; 3)"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por simetría impar, f(−3) = −f(3) = −9. 2. Una función impar conserva su monotonía, así sigue decreciendo en (−3; 0]. 3. El rango de la función inversa coincide con el dominio original de f, que es (−3; 3)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función continua y estrictamente creciente f en [−1; 5] cumple f(−1) = 4 y f(5) = 22. Si m es la tasa de variación media en [−1; 5] y M el máximo valor de su rango, el valor de M ÷ m es",
+      "opts": [
+        "4",
+        "6",
+        "22/3",
+        "11/3",
+        "18"
+      ],
+      "correct": 2,
+      "explicacion": "1. La tasa de variación media en [−1; 5] es m = (f(5) − f(−1)) ÷ (5 − (−1)) = (22 − 4) ÷ 6 = 18 ÷ 6 = 3. 2. Por ser continua y creciente en [−1; 5], su rango es [4; 22], por lo que el máximo valor es M = 22. 3. Calculando el cociente M ÷ m resulta 22/3."
+    }
+  ]
+}

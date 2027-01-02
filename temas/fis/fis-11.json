@@ -1,0 +1,1427 @@
+{
+  "curso": "Física",
+  "tema": "Equilibrio de fuerzas concurrentes, Fuerza elástica, Torque, Equilibrio de fuerzas paralelas y Condiciones de equilibrio",
+  "glosario": {
+    "Aceleración angular": "Cambio de velocidad angular por unidad de tiempo.",
+    "Brazo de palanca": "Distancia perpendicular del eje a la fuerza.",
+    "Centro de gravedad": "Punto donde se aplica el peso del cuerpo.",
+    "Constante elástica": "Fuerza requerida para deformar un metro el resorte.",
+    "Cupla": "Par de fuerzas paralelas, iguales y opuestas.",
+    "Deformación": "Cambio de longitud respecto a la longitud libre.",
+    "Diagrama de cuerpo libre": "Gráfico que aísla fuerzas reales sobre el cuerpo.",
+    "Dinamómetro": "Instrumento que mide fuerzas mediante un resorte.",
+    "Fuerzas concurrentes": "Fuerzas cuyas líneas de acción coinciden.",
+    "Fuerzas coplanares": "Fuerzas contenidas dentro de un mismo plano.",
+    "Límite elástico": "Deformación máxima reversible antes de daño permanente.",
+    "Pivote": "Punto de apoyo elegido para medir torques.",
+    "Torque": "Magnitud vectorial que mide tendencia a rotar."
+  },
+  "theory": [
+    {
+      "titulo": "Condiciones de equilibrio",
+      "puntos": [
+        {
+          "texto": "El «equilibrio mecánico» ocurre sin aceleración lineal ni angular.",
+          "explicacion": "Un cuerpo conserva su estado de movimiento cuando ni su velocidad de traslación ni su velocidad de rotación cambian. Esto exige que las interacciones externas se compensen tanto en empuje como en giro."
+        },
+        {
+          "texto": "El «equilibrio estático» mantiene la velocidad del centro nula.",
+          "explicacion": "Cuando la velocidad del centro de masa es cero y permanece así, el cuerpo se mantiene en reposo respecto al sistema de referencia elegido. No existen aceleraciones que inicien su desplazamiento."
+        },
+        {
+          "texto": "El «equilibrio cinético» corresponde al Movimiento Rectilíneo Uniforme (MRU).",
+          "explicacion": "Si un cuerpo se traslada en línea recta con rapidez constante, su aceleración también es nula. Por tanto, el equilibrio no exige necesariamente quietud, sino ausencia de cambio en la velocidad."
+        },
+        {
+          "texto": "La «primera condición» exige suma vectorial nula: $\\sum F = 0$.",
+          "explicacion": "Esta relación garantiza el equilibrio traslacional porque al anularse la resultante de todas las fuerzas externas, el centro de masa no adquiere aceleración lineal."
+        },
+        {
+          "texto": "Las componentes escalares en equilibrio cumplen $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum F_z = 0$.",
+          "explicacion": "Descomponer la ecuación vectorial en tres ejes perpendiculares permite analizar cada dirección de forma independiente. Si la resultante falla en un solo eje, el cuerpo acelera en esa dirección."
+        },
+        {
+          "texto": "La «segunda condición» exige suma de torques nula: $\\sum \\tau = 0$.",
+          "explicacion": "Esta condición asegura el equilibrio rotacional. Aunque la fuerza neta sea cero, un cuerpo todavía puede girar si los torques externos no se compensan entre sí."
+        },
+        {
+          "texto": "Los ejes rotacionales cumplen $\\sum \\tau_x = 0$, $\\sum \\tau_y = 0$ y $\\sum \\tau_z = 0$.",
+          "explicacion": "Para impedir cualquier giro en el espacio tridimensional, el torque neto debe anularse alrededor de cada uno de los tres ejes mutuamente perpendiculares."
+        },
+        {
+          "texto": "El «pivote» se elige libremente sin alterar el resultado.",
+          "explicacion": "En un cuerpo en equilibrio total, la suma de torques es nula respecto a cualquier eje de rotación. Por ello, cambiar la ubicación del punto de referencia no modifica los valores físicos de las fuerzas."
+        },
+        {
+          "texto": "El «diagrama de cuerpo libre» aísla las fuerzas reales.",
+          "explicacion": "Consiste en representar gráficamente únicamente al cuerpo estudiado junto con las fuerzas externas reales que actúan sobre él, lo cual facilita plantear con orden las ecuaciones de equilibrio."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de equilibrio",
+      "puntos": [
+        {
+          "texto": "El «equilibrio estable» hace volver al cuerpo por gravedad.",
+          "explicacion": "Al apartar ligeramente el objeto de su posición inicial, su centro de gravedad queda debajo del punto de suspensión y la gravedad genera un efecto restaurador que lo regresa al origen, como en un péndulo o una plomada."
+        },
+        {
+          "texto": "El «equilibrio inestable» aleja al cuerpo tras ser apartado.",
+          "explicacion": "El centro de gravedad pasa por el límite de la base de apoyo. Cualquier perturbación mínima hace que la gravedad lo empuje cada vez más lejos de su postura inicial, como un bolígrafo equilibrado sobre su punta."
+        },
+        {
+          "texto": "El «equilibrio indiferente» conserva equilibrio en cualquier nueva posición.",
+          "explicacion": "Como el centro de gravedad coincide con el punto de apoyo o suspensión, al desplazar el cuerpo no surge ningún giro restaurador ni desestabilizador, como ocurre con una canica sobre un suelo horizontal."
+        }
+      ]
+    },
+    {
+      "titulo": "Equilibrio de fuerzas concurrentes",
+      "puntos": [
+        {
+          "texto": "Las «fuerzas concurrentes» cortan sus líneas en un punto.",
+          "explicacion": "Cuando las rectas de acción de varias fuerzas se intersecan en un mismo punto, todas comparten ese punto de concurrencia y pueden analizarse como un sistema que actúa sobre una partícula."
+        },
+        {
+          "texto": "Un «polígono cerrado» representa fuerzas en equilibrio traslacional.",
+          "explicacion": "Al ubicar gráficamente los vectores fuerza uno a continuación del otro, el extremo del último coincide con el origen del primero. Recorrer la figura cerrada en un solo sentido demuestra que su resultante es cero."
+        },
+        {
+          "texto": "Tres fuerzas «coplanares» en equilibrio concurren en un punto.",
+          "explicacion": "Si un cuerpo está sometido únicamente a tres fuerzas situadas en el mismo plano y no son paralelas, deben intersecarse en un punto común para que tampoco exista un torque neto que produzca giro."
+        },
+        {
+          "texto": "El «teorema de Lamy» relaciona fuerzas con ángulos opuestos.",
+          "explicacion": "En un sistema de tres fuerzas coplanares y concurrentes en equilibrio, el módulo de cada fuerza es directamente proporcional al seno del ángulo formado entre las otras dos fuerzas."
+        },
+        {
+          "texto": "La «fórmula de Lamy» es $\\frac{F_1}{\\sin \\alpha} = \\frac{F_2}{\\sin \\beta} = \\frac{F_3}{\\sin \\gamma}$.",
+          "explicacion": "Aquí $F_1$, $F_2$ y $F_3$ son los módulos en newton (N), y $\\alpha$, $\\beta$ y $\\gamma$ son sus respectivos ángulos opuestos. Por ejemplo, si $\\alpha = 30°$, $\\beta = 90°$ y $F_2 = 40$ N, entonces $\\frac{F_1}{\\sin 30°} = \\frac{40}{\\sin 90°}$; como $\\sin 30° = 0{,}5$ y $\\sin 90° = 1$, se obtiene $\\frac{F_1}{0{,}5} = 40$, de modo que $F_1 = 40 \\times 0{,}5 = 20$ N."
+        },
+        {
+          "texto": "Despeje de $F_1$: $F_1 = \\frac{F_2 \\sin \\alpha}{\\sin \\beta}$.",
+          "explicacion": "Fórmula inicial: $\\frac{F_1}{\\sin \\alpha} = \\frac{F_2}{\\sin \\beta}$. Variable buscada: $F_1$. Datos ilustrativos: $F_2 = 40$ N, $\\alpha = 30°$ y $\\beta = 90°$. Se multiplica ambos lados por $\\sin \\alpha$ para aislar $F_1$: $F_1 = \\frac{F_2 \\sin \\alpha}{\\sin \\beta}$. Al sustituir, $F_1 = \\frac{40 \\times 0{,}5}{1} = 20$ N. Este resultado indica que la fuerza opuesta a $30°$ debe tener un módulo de 20 N para sostener el equilibrio."
+        }
+      ]
+    },
+    {
+      "titulo": "Fuerza elástica",
+      "puntos": [
+        {
+          "texto": "La «fuerza elástica» es vectorial y restaura deformaciones reversibles.",
+          "explicacion": "Aparece en cuerpos elásticos cuando se estiran o comprimen, y siempre actúa intentando devolver al objeto su longitud original una vez que cesa la fuerza deformadora."
+        },
+        {
+          "texto": "La «ley de Hooke» se expresa como $F = -kx$.",
+          "explicacion": "El signo negativo refleja el carácter vectorial restaurador: la fuerza elástica apunta en sentido contrario a la deformación $x$. Si se estira el resorte en una dirección, la fuerza tira hacia el lado opuesto."
+        },
+        {
+          "texto": "El módulo elástico se calcula con $F = kx$.",
+          "explicacion": "Aquí $F$ es el módulo de la fuerza en newton (N), $k$ es la constante elástica en newton por metro (N/m) y $x$ es la deformación en metro (m). Ejemplo: si $k = 200$ N/m y $x = 0{,}05$ m, sustituimos $F = 200 \\times 0{,}05 = 10$ N, que es la fuerza restauradora ejercida por el resorte."
+        },
+        {
+          "texto": "Despeje de $k$: $k = \\frac{F}{x}$.",
+          "explicacion": "Fórmula inicial: $F = kx$. Variable buscada: constante elástica $k$. Datos ilustrativos: $F = 15$ N y $x = 0{,}05$ m. Se dividen ambos lados entre $x$ para aislar $k$: $k = \\frac{F}{x}$. Al sustituir, $k = \\frac{15}{0{,}05} = 300$ N/m. Significa que se requieren 300 N para deformar ese resorte un metro."
+        },
+        {
+          "texto": "Despeje de $x$: $x = \\frac{F}{k}$.",
+          "explicacion": "Fórmula inicial: $F = kx$. Variable buscada: deformación $x$. Datos ilustrativos: $F = 24$ N y $k = 120$ N/m. Se dividen ambos lados entre $k$ para aislar $x$: $x = \\frac{F}{k}$. Al sustituir, $x = \\frac{24}{120} = 0{,}2$ m. El resorte se alarga o comprime 0,2 m bajo esa carga."
+        },
+        {
+          "texto": "La «constante elástica» ($k$) se mide en N/m.",
+          "explicacion": "Esta magnitud indica qué tanta fuerza se necesita para deformar un resorte en un metro dentro del Sistema Internacional (SI). Un valor mayor de $k$ describe un resorte más rígido."
+        },
+        {
+          "texto": "La «deformación» ($x$) es la diferencia $x = L - L_0$.",
+          "explicacion": "Representa cuánto cambió la longitud del resorte respecto a su estado sin estirar. $L$ es la longitud deformada y $L_0$ es la longitud libre, ambas en metro (m). Ejemplo: si $L = 0{,}35$ m y $L_0 = 0{,}25$ m, entonces $x = 0{,}35 - 0{,}25 = 0{,}10$ m de estiramiento."
+        },
+        {
+          "texto": "Despeje de $L$: $L = L_0 + x$.",
+          "explicacion": "Fórmula inicial: $x = L - L_0$. Variable buscada: longitud deformada $L$. Datos ilustrativos: $L_0 = 0{,}40$ m y $x = 0{,}08$ m. Se suma $L_0$ a ambos lados para aislar $L$: $L = L_0 + x$. Al sustituir, $L = 0{,}40 + 0{,}08 = 0{,}48$ m. Esa es la nueva longitud total del resorte estirado."
+        },
+        {
+          "texto": "Despeje de $L_0$: $L_0 = L - x$.",
+          "explicacion": "Fórmula inicial: $x = L - L_0$. Variable buscada: longitud libre $L_0$. Datos ilustrativos: $L = 0{,}50$ m y $x = 0{,}12$ m. Primero se suma $L_0$ a ambos lados ($x + L_0 = L$) y luego se resta $x$ ($L_0 = L - x$). Al sustituir, $L_0 = 0{,}50 - 0{,}12 = 0{,}38$ m antes de aplicar la fuerza."
+        },
+        {
+          "texto": "La ley rige dentro del «límite de proporcionalidad».",
+          "explicacion": "Solo mientras no se supere el límite elástico se mantiene la relación lineal entre fuerza y deformación. Si se excede, el cuerpo no recupera su forma original al retirar la carga."
+        },
+        {
+          "texto": "La pendiente de la «gráfica fuerza-deformación» equivale a $k$.",
+          "explicacion": "En la recta que relaciona fuerza aplicada frente a estiramiento, la inclinación mide la rigidez del resorte. Además, el área bajo dicha recta representa la energía elástica almacenada."
+        },
+        {
+          "texto": "En «resortes en serie» se cumple $\\frac{1}{k_{eq}} = \\frac{1}{k_1} + \\frac{1}{k_2}$.",
+          "explicacion": "Al conectar resortes uno tras otro, la constante equivalente $k_{eq}$ resulta menor que cada constante individual. Ejemplo: con $k_1 = 60$ N/m y $k_2 = 30$ N/m, $\\frac{1}{k_{eq}} = \\frac{1}{60} + \\frac{1}{30} = \\frac{3}{60} = \\frac{1}{20}$; por lo tanto, $k_{eq} = 20$ N/m."
+        },
+        {
+          "texto": "Despeje de $k_1$ en serie: $\\frac{1}{k_1} = \\frac{1}{k_{eq}} - \\frac{1}{k_2}$.",
+          "explicacion": "Fórmula inicial: $\\frac{1}{k_{eq}} = \\frac{1}{k_1} + \\frac{1}{k_2}$. Variable buscada: $k_1$. Datos ilustrativos: $k_{eq} = 20$ N/m y $k_2 = 60$ N/m. Se resta $\\frac{1}{k_2}$ en ambos lados: $\\frac{1}{k_1} = \\frac{1}{20} - \\frac{1}{60} = \\frac{3 - 1}{60} = \\frac{2}{60} = \\frac{1}{30}$. Invirtiendo ambos lados se obtiene $k_1 = 30$ N/m."
+        },
+        {
+          "texto": "En «resortes en paralelo» se cumple $k_{eq} = k_1 + k_2$.",
+          "explicacion": "Cuando los resortes se ubican lado a lado, la rigidez se suma y el sistema se vuelve más duro. Ejemplo: si $k_1 = 100$ N/m y $k_2 = 150$ N/m, al sustituir obtenemos $k_{eq} = 100 + 150 = 250$ N/m."
+        },
+        {
+          "texto": "Despeje de $k_1$ en paralelo: $k_1 = k_{eq} - k_2$.",
+          "explicacion": "Fórmula inicial: $k_{eq} = k_1 + k_2$. Variable buscada: $k_1$. Datos ilustrativos: $k_{eq} = 300$ N/m y $k_2 = 120$ N/m. Se resta $k_2$ en ambos lados para aislar $k_1$: $k_1 = k_{eq} - k_2$. Al sustituir, $k_1 = 300 - 120 = 180$ N/m, la constante del primer resorte."
+        },
+        {
+          "texto": "El «dinamómetro» mide fuerzas usando un resorte elástico.",
+          "explicacion": "Este instrumento aprovecha la proporcionalidad entre fuerza y estiramiento: al colgar un cuerpo o tirar del gancho, la longitud deformada señala directamente el valor de la fuerza en una escala calibrada."
+        }
+      ]
+    },
+    {
+      "titulo": "Torque de una fuerza",
+      "puntos": [
+        {
+          "texto": "El «torque» mide la capacidad de producir rotación.",
+          "explicacion": "Es una magnitud vectorial definida respecto a un eje o punto de apoyo. Su valor depende tanto de la intensidad de la fuerza como de qué tan lejos y con qué ángulo se aplique."
+        },
+        {
+          "texto": "Su fórmula vectorial es el producto cruz $\\tau = r \\times F$.",
+          "explicacion": "El torque vector resulta del producto vectorial entre el vector posición $r$ (desde el eje hasta el punto de aplicación) y el vector fuerza $F$."
+        },
+        {
+          "texto": "El módulo del torque es $\\tau = rF \\sin \\theta$.",
+          "explicacion": "Aquí $r$ es la distancia en metro (m), $F$ es la fuerza en newton (N) y $\\theta$ es el ángulo entre ambos vectores. Ejemplo: con $r = 0{,}5$ m, $F = 20$ N y $\\theta = 30°$, como $\\sin 30° = 0{,}5$, se calcula $\\tau = 0{,}5 \\times 20 \\times 0{,}5 = 5$ N·m."
+        },
+        {
+          "texto": "Despeje de $F$: $F = \\frac{\\tau}{r \\sin \\theta}$.",
+          "explicacion": "Fórmula inicial: $\\tau = rF \\sin \\theta$. Variable buscada: fuerza $F$. Datos ilustrativos: $\\tau = 12$ N·m, $r = 0{,}4$ m y $\\theta = 30°$. Se dividen ambos lados entre $r \\sin \\theta$ para aislar $F$. Como $\\sin 30° = 0{,}5$, sustituimos $F = \\frac{12}{0{,}4 \\times 0{,}5} = \\frac{12}{0{,}2} = 60$ N."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{\\tau}{F \\sin \\theta}$.",
+          "explicacion": "Fórmula inicial: $\\tau = rF \\sin \\theta$. Variable buscada: distancia $r$. Datos ilustrativos: $\\tau = 15$ N·m, $F = 30$ N y $\\theta = 30°$. Se dividen ambos lados entre $F \\sin \\theta$ para aislar $r$. Sustituyendo, $r = \\frac{15}{30 \\times 0{,}5} = \\frac{15}{15} = 1$ m desde el eje."
+        },
+        {
+          "texto": "También se expresa con brazo de palanca: $\\tau = r_{\\perp} F$.",
+          "explicacion": "El brazo de palanca $r_{\\perp}$ es la distancia perpendicular desde el eje hasta la línea de acción de la fuerza en metro (m). Ejemplo: si $r_{\\perp} = 0{,}25$ m y $F = 40$ N, entonces $\\tau = 0{,}25 \\times 40 = 10$ N·m."
+        },
+        {
+          "texto": "Despeje de $r_{\\perp}$: $r_{\\perp} = \\frac{\\tau}{F}$.",
+          "explicacion": "Fórmula inicial: $\\tau = r_{\\perp} F$. Variable buscada: brazo de palanca $r_{\\perp}$. Datos ilustrativos: $\\tau = 18$ N·m y $F = 60$ N. Se dividen ambos lados entre $F$ para aislar $r_{\\perp}$. Sustituyendo, $r_{\\perp} = \\frac{18}{60} = 0{,}3$ m de distancia perpendicular."
+        },
+        {
+          "texto": "Despeje de $F$ con brazo: $F = \\frac{\\tau}{r_{\\perp}}$.",
+          "explicacion": "Fórmula inicial: $\\tau = r_{\\perp} F$. Variable buscada: fuerza $F$. Datos ilustrativos: $\\tau = 24$ N·m y $r_{\\perp} = 0{,}8$ m. Se dividen ambos lados entre $r_{\\perp}$ para aislar $F$. Al sustituir, $F = \\frac{24}{0{,}8} = 30$ N requeridos para generar ese giro."
+        },
+        {
+          "texto": "El «newton-metro» (N·m) es la unidad del torque.",
+          "explicacion": "En el Sistema Internacional (SI) resulta de multiplicar la unidad de fuerza (newton) por la unidad de distancia (metro), simbolizado como N·m."
+        },
+        {
+          "texto": "La «regla de la mano derecha» determina su dirección.",
+          "explicacion": "Al curvar los dedos desde el vector posición hacia el vector fuerza siguiendo el ángulo menor, el pulgar señala la dirección perpendicular del vector torque."
+        },
+        {
+          "texto": "El giro «antihorario» es positivo y el «horario» negativo.",
+          "explicacion": "Por convención de signos en problemas planos, toda fuerza que tiende a girar el cuerpo en sentido contrario a las agujas del reloj aporta un torque positivo, y en el mismo sentido aporta un torque negativo."
+        },
+        {
+          "texto": "El torque es «nulo» si $\\theta = 0°$.",
+          "explicacion": "Cuando la línea de acción de la fuerza pasa directamente por el eje de rotación, el ángulo entre los vectores es cero o el brazo de palanca se anula, por lo que no genera giro."
+        },
+        {
+          "texto": "El «teorema de Varignon» suma momentos de fuerzas componentes.",
+          "explicacion": "Establece que el momento de la fuerza resultante respecto a un punto es igual a la suma algebraica de los momentos que produce cada fuerza componente respecto al mismo punto."
+        }
+      ]
+    },
+    {
+      "titulo": "Equilibrio de fuerzas paralelas",
+      "puntos": [
+        {
+          "texto": "Las «fuerzas paralelas» tienen líneas que no se cortan.",
+          "explicacion": "Actúan en direcciones paralelas sobre diferentes puntos de un cuerpo rígido, por lo que nunca concurren en un punto común."
+        },
+        {
+          "texto": "Su equilibrio exige cumplir $\\sum F = 0$ y $\\sum \\tau = 0$.",
+          "explicacion": "No basta que las fuerzas hacia un lado igualen a las del lado opuesto; sus distancias respecto al pivote también deben compensarse para evitar que el cuerpo rote."
+        },
+        {
+          "texto": "Una «cupla» reúne dos fuerzas paralelas, iguales y opuestas.",
+          "explicacion": "También llamada par de fuerzas, está formada por dos fuerzas de igual módulo, líneas de acción paralelas separadas cierta distancia y sentidos contrarios."
+        },
+        {
+          "texto": "Una cupla no tiene resultante; solo produce «rotación».",
+          "explicacion": "Como las dos fuerzas tienen igual intensidad y sentidos opuestos, su suma vectorial es cero y no trasladan al cuerpo, pero sí generan un giro neto."
+        },
+        {
+          "texto": "El «momento de la cupla» es $M = F \\times d$.",
+          "explicacion": "Aquí $F$ es el módulo de una de las fuerzas en newton (N) y $d$ es la distancia perpendicular entre ambas paralelas en metro (m). Ejemplo: si $F = 25$ N y $d = 0{,}4$ m, al sustituir obtenemos $M = 25 \\times 0{,}4 = 10$ N·m."
+        },
+        {
+          "texto": "Despeje de $F$ en cupla: $F = \\frac{M}{d}$.",
+          "explicacion": "Fórmula inicial: $M = F \\times d$. Variable buscada: fuerza $F$. Datos ilustrativos: $M = 16$ N·m y $d = 0{,}8$ m. Se dividen ambos lados entre $d$ para aislar $F$. Al sustituir, $F = \\frac{16}{0{,}8} = 20$ N en cada extremo del par."
+        },
+        {
+          "texto": "Despeje de $d$ en cupla: $d = \\frac{M}{F}$.",
+          "explicacion": "Fórmula inicial: $M = F \\times d$. Variable buscada: distancia $d$. Datos ilustrativos: $M = 12$ N·m y $F = 30$ N. Se dividen ambos lados entre $F$ para aislar $d$. Al sustituir, $d = \\frac{12}{30} = 0{,}4$ m de separación entre ambas fuerzas."
+        },
+        {
+          "texto": "El momento de una cupla es «independiente del eje».",
+          "explicacion": "Cualquiera que sea el punto elegido como centro de momentos, la suma de los momentos de las dos fuerzas del par siempre arroja el mismo valor $F \\times d$."
+        },
+        {
+          "texto": "Una cupla solo se equilibra con «otra cupla» opuesta.",
+          "explicacion": "Como no puede reducirse a una única fuerza resultante, el único modo de anular su giro es aplicar otro par con el mismo momento y sentido contrario."
+        },
+        {
+          "texto": "La «llave cruz» aplica una cupla al girar tuercas.",
+          "explicacion": "Al empujar con ambas manos en sentidos opuestos sobre los extremos opuestos de la herramienta, se generan dos fuerzas paralelas iguales separadas por la distancia entre las manos, logrando el par necesario para aflojar o ajustar."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa rígida permanece completamente detenida mientras varias cuerdas tiran de ella desde distintos bordes. A partir de esta observación, se puede afirmar que la placa presenta",
+      "opts": [
+        "aceleración lineal y angular nulas",
+        "aceleración lineal nula y giro constante",
+        "aceleración angular nula y traslación acelerada",
+        "fuerza neta distinta de cero",
+        "torque neto que varía suavemente"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia clave es que la placa no cambia su traslación ni su rotación. Según el equilibrio mecánico, esto ocurre cuando no existe aceleración lineal ni aceleración angular. Las otras opciones contradicen esa condición al admitir aceleraciones o resultantes no nulas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque cúbico permanece quieto sobre una mesa horizontal mientras recibe empujes opuestos de igual intensidad. Respecto al sistema de referencia de la mesa, el bloque se halla en",
+      "opts": [
+        "equilibrio cinético con rapidez constante",
+        "equilibrio estático por velocidad nula",
+        "movimiento acelerado sin rotación",
+        "rotación pura sin traslación",
+        "desequilibrio mecánico por fuerzas opuestas"
+      ],
+      "correct": 1,
+      "explicacion": "El bloque no se desplaza respecto a la mesa, por lo que la velocidad de su centro de masa es cero. Esa condición define al equilibrio estático. El equilibrio cinético implicaría desplazamiento en línea recta con velocidad constante, y las demás opciones suponen aceleración o giro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ascensor sube en línea recta marcando una rapidez constante en todo momento respecto al edificio. Con base en este comportamiento, se deduce que el ascensor se encuentra en",
+      "opts": [
+        "equilibrio estático por rapidez constante",
+        "equilibrio inestable por movimiento vertical",
+        "equilibrio cinético con aceleración nula",
+        "desequilibrio traslacional por fuerza neta",
+        "equilibrio indiferente en cualquier piso"
+      ],
+      "correct": 2,
+      "explicacion": "Un desplazamiento rectilíneo con rapidez constante corresponde al Movimiento Rectilíneo Uniforme (MRU). Como su velocidad no cambia, su aceleración es nula y cumple equilibrio cinético. No es equilibrio estático porque sí existe movimiento respecto al edificio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un semáforo cuelga inmóvil de dos cables tensados y soporta la atracción vertical hacia abajo. Para garantizar su equilibrio traslacional, se debe cumplir necesariamente que",
+      "opts": [
+        "solo las fuerzas verticales sean nulas",
+        "cada fuerza tenga igual módulo",
+        "la suma escalar de fuerzas sea cero",
+        "la suma vectorial externa sea nula",
+        "los cables formen ángulos rectos"
+      ],
+      "correct": 3,
+      "explicacion": "La primera condición de equilibrio exige que la suma vectorial de todas las fuerzas externas sea cero ($\\sum F = 0$). Sumar solo módulos escalares o exigir fuerzas iguales ignora las direcciones vectoriales; además, no hace falta que los cables formen ángulos rectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor espacial recibe fuerzas en los ejes x, y, z. Analice los enunciados:\nI. Si $\\sum F_x = 0$ y $\\sum F_y = 0$, ya hay equilibrio.\nII. Se requiere $\\sum F_z = 0$ también.\nIII. Un fallo en un solo eje genera aceleración.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "En el espacio tridimensional, la primera condición exige simultáneamente $\\sum F_x = 0$, $\\sum F_y = 0$ y $\\sum F_z = 0$. Si falla cualquiera de los tres ejes, aparece aceleración en esa dirección. Por ello I es falso y II y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una barra horizontal apoyada en su centro recibe fuerzas opuestas cuyas líneas de acción no coinciden, haciendo que comience a girar. Este efecto ocurre porque no se cumple que",
+      "opts": [
+        "la suma de torques sea nula",
+        "la suma de fuerzas sea nula",
+        "el peso actúe en el centro",
+        "exista un pivote fijo central",
+        "las fuerzas sean coplanares"
+      ],
+      "correct": 0,
+      "explicacion": "Aunque la fuerza neta pueda ser cero, la barra gira porque los torques externos no se compensan. La segunda condición de equilibrio establece $\\sum \\tau = 0$ para garantizar ausencia de rotación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dron suspendido en el aire necesita evitar cabeceo, alabeo y guiñada respecto a tres ejes perpendiculares. Para mantener su equilibrio rotacional tridimensional, se debe asegurar que",
+      "opts": [
+        "solo el torque vertical sea cero",
+        "el torque neto se anule en cada eje",
+        "la fuerza vertical iguale al torque",
+        "dos ejes tengan torques opuestos",
+        "el giro horizontal compense al vertical"
+      ],
+      "correct": 1,
+      "explicacion": "El equilibrio rotacional en el espacio requiere que $\\sum \\tau_x = 0$, $\\sum \\tau_y = 0$ y $\\sum \\tau_z = 0$ al mismo tiempo. Anular el torque en un solo eje o comparar fuerza con torque no impide la rotación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos estudiantes analizan una viga en equilibrio total; el primero ubica el pivote en el extremo izquierdo y el segundo en el centro. Al comparar sus resultados físicos, se concluye que",
+      "opts": [
+        "el primer cálculo duplica las fuerzas",
+        "el segundo cálculo anula el peso",
+        "ambos obtienen las mismas fuerzas",
+        "solo el centro garantiza equilibrio",
+        "los extremos alteran el torque neto"
+      ],
+      "correct": 2,
+      "explicacion": "Cuando un cuerpo está en equilibrio total, la suma de torques es nula respecto a cualquier punto elegido como pivote. Por ello, cambiar la ubicación del punto de referencia no modifica los valores físicos de las fuerzas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para estudiar una caja apoyada en reposo sobre un piso inclinado, un alumno traza su diagrama de cuerpo libre. En dicho gráfico debe incluir únicamente",
+      "opts": [
+        "fuerzas internas entre moléculas",
+        "velocidades del centro de masa",
+        "aceleraciones de los cuerpos vecinos",
+        "fuerzas externas reales sobre la caja",
+        "solo las fuerzas que el piso recibe"
+      ],
+      "correct": 3,
+      "explicacion": "El diagrama de cuerpo libre aísla al objeto de estudio y muestra todas las fuerzas externas reales aplicadas sobre él. No incluye velocidades, aceleraciones ni fuerzas que el cuerpo ejerce sobre otros objetos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo inmóvil es desplazado levemente hacia un lado y luego soltado, regresando espontáneamente hacia su punto inicial por efecto de la gravedad. Esto evidencia que su posición original corresponde a",
+      "opts": [
+        "equilibrio inestable sin retorno",
+        "equilibrio indiferente continuo",
+        "equilibrio cinético acelerado",
+        "equilibrio rotacional nulo",
+        "equilibrio estable con retorno"
+      ],
+      "correct": 4,
+      "explicacion": "En el equilibrio estable, el centro de gravedad se ubica debajo del punto de suspensión. Al apartar el cuerpo, la gravedad produce un efecto restaurador que lo hace volver a su posición inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bolígrafo sostenido verticalmente sobre su punta recibe una leve brisa y cae alejándose de su postura inicial. Sobre el tipo de equilibrio de esa postura inicial, se concluye que era",
+      "opts": [
+        "inestable por alejamiento gravitatorio",
+        "estable con retorno lento",
+        "indiferente respecto a la mesa",
+        "cinético por giro continuo",
+        "traslacional sin centro de gravedad"
+      ],
+      "correct": 0,
+      "explicacion": "En el equilibrio inestable, el centro de gravedad pasa por el límite de la base de apoyo. Cualquier perturbación mínima hace que la gravedad aleje al cuerpo de su posición inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una canica sobre una mesa perfectamente horizontal es empujada suavemente unos centímetros y queda detenida en equilibrio en su nueva ubicación. Esta situación ilustra un equilibrio",
+      "opts": [
+        "estable por regreso inmediato",
+        "indiferente en cualquier posición",
+        "inestable de base estrecha",
+        "estático imposible de mover",
+        "rotacional con aceleración constante"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando el centro de gravedad coincide con el punto de apoyo o suspensión, al desplazar el cuerpo no aparece giro restaurador ni desestabilizador. Por ello permanece en equilibrio en cualquier nueva posición (equilibrio indiferente)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres cables distintos tiran de una argolla metálica pequeña ubicada en el techo de un taller. Como las líneas de acción de las tres fuerzas pasan por la argolla, se clasifican como",
+      "opts": [
+        "fuerzas paralelas sin corte",
+        "par de fuerzas opuestas",
+        "fuerzas concurrentes",
+        "fuerzas elásticas restauradoras",
+        "cuplas independientes"
+      ],
+      "correct": 2,
+      "explicacion": "Las fuerzas cuyas líneas de acción se intersecan en un mismo punto se denominan fuerzas concurrentes. Comparten un punto de concurrencia y pueden analizarse como un sistema que actúa sobre una partícula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dibujar sucesivamente los tres vectores de fuerza que actúan sobre un cartel inmóvil, el extremo del tercer vector coincide exactamente con el origen del primero. Este polígono cerrado indica que",
+      "opts": [
+        "la fuerza resultante es máxima",
+        "el cartel acelera en círculo",
+        "existe una cupla neta",
+        "la resultante traslacional es cero",
+        "solo dos fuerzas actúan realmente"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando los vectores fuerza colocados uno tras otro forman un polígono cerrado recorrido en un solo sentido, su suma vectorial es nula. Esto demuestra que el sistema está en equilibrio traslacional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una barra rígida en reposo soporta únicamente tres fuerzas no paralelas ubicadas dentro de un mismo plano vertical. Para evitar que la barra gire, dichas fuerzas deben necesariamente",
+      "opts": [
+        "tener módulos exactamente iguales",
+        "ser perpendiculares entre sí",
+        "actuar en los extremos opuestos",
+        "apuntar hacia el mismo sentido",
+        "concurrir en un mismo punto"
+      ],
+      "correct": 4,
+      "explicacion": "Si tres fuerzas coplanares no paralelas mantienen en equilibrio a un cuerpo rígido, sus líneas de acción deben intersecarse en un punto común. De lo contrario, aparecería un torque neto que haría rotar la barra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una grúa inmóvil, tres fuerzas coplanares concurrentes sostienen una carga. Analice:\nI. Cada fuerza es proporcional al seno de su ángulo opuesto.\nII. El teorema relaciona cada fuerza con el coseno opuesto.\nIII. Los ángulos se miden entre las otras dos fuerzas.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "El teorema de Lamy establece que en equilibrio de tres fuerzas coplanares concurrentes, el módulo de cada fuerza es directamente proporcional al seno del ángulo formado entre las otras dos fuerzas. Por eso II es falso al mencionar coseno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres fuerzas coplanares concurrentes mantienen en equilibrio un nudo. Si $F_2 = 60$ N tiene ángulo opuesto $\\beta = 90°$ y $F_1$ tiene ángulo opuesto $\\alpha = 30°$, el valor de $F_1$ es",
+      "opts": [
+        "15 N",
+        "30 N",
+        "45 N",
+        "60 N",
+        "120 N"
+      ],
+      "correct": 1,
+      "explicacion": "Aplicamos la fórmula de Lamy: $\\frac{F_1}{\\sin \\alpha} = \\frac{F_2}{\\sin \\beta}$. Sustituyendo: $\\frac{F_1}{\\sin 30°} = \\frac{60}{\\sin 90°}$. Como $\\sin 30° = 0{,}5$ y $\\sin 90° = 1$, queda $\\frac{F_1}{0{,}5} = 60$, luego $F_1 = 60 \\times 0{,}5 = 30$ N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un soporte en equilibrio presenta tres fuerzas concurrentes con $F_2 = 80$ N opuesta a $\\beta = 90°$. Si el ángulo opuesto a $F_1$ es $\\alpha = 30°$, el módulo de $F_1$ calculado es",
+      "opts": [
+        "20 N",
+        "30 N",
+        "40 N",
+        "80 N",
+        "160 N"
+      ],
+      "correct": 2,
+      "explicacion": "Partiendo de $\\frac{F_1}{\\sin \\alpha} = \\frac{F_2}{\\sin \\beta}$, multiplicamos ambos lados por $\\sin \\alpha$ para despejar $F_1 = \\frac{F_2 \\sin \\alpha}{\\sin \\beta}$. Sustituyendo $F_2 = 80$ N, $\\sin 30° = 0{,}5$ y $\\sin 90° = 1$: $F_1 = \\frac{80 \\times 0{,}5}{1} = 40$ N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comprimir con la mano un resorte helicoidal sobre una mesa, se siente un empuje contrario que recupera la forma al soltarlo. Esta fuerza se caracteriza por ser",
+      "opts": [
+        "escalar y siempre atractiva",
+        "vectorial y deformadora permanente",
+        "constante para cualquier estiramiento",
+        "vectorial y restauradora reversible",
+        "perpendicular al eje del resorte"
+      ],
+      "correct": 3,
+      "explicacion": "La fuerza elástica es una magnitud vectorial que surge ante deformaciones reversibles y tiende a devolver al cuerpo su longitud original. No es escalar ni produce deformaciones permanentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte horizontal se estira hacia la derecha una distancia $x$ respecto a su posición natural. En la ley de Hooke $F = -kx$, el signo negativo indica que la fuerza elástica",
+      "opts": [
+        "disminuye al aumentar el estiramiento",
+        "es nula cuando hay compresión",
+        "siempre apunta hacia la derecha",
+        "convierte la masa en negativa",
+        "actúa opuesta a la deformación"
+      ],
+      "correct": 4,
+      "explicacion": "En $F = -kx$, el signo menos expresa el carácter restaurador: el vector fuerza elástica siempre apunta en sentido contrario al vector deformación $x$. Si el resorte se estira a la derecha, tira hacia la izquierda."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte de constante elástica $k = 150$ N/m se estira una longitud $x = 0{,}08$ m dentro de su rango elástico. El módulo de la fuerza restauradora desarrollada es",
+      "opts": [
+        "12 N",
+        "15 N",
+        "18 N",
+        "20 N",
+        "24 N"
+      ],
+      "correct": 0,
+      "explicacion": "Usamos el módulo de la ley de Hooke: $F = kx$. Sustituyendo $k = 150$ N/m y $x = 0{,}08$ m, obtenemos $F = 150 \\times 0{,}08 = 12$ N. Los distractores provienen de errores en la multiplicación decimal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un amortiguador experimental requiere una fuerza de $F = 18$ N para comprimirse $x = 0{,}06$ m sin dañarse. El valor de su constante elástica $k$ es",
+      "opts": [
+        "180 N/m",
+        "300 N/m",
+        "250 N/m",
+        "360 N/m",
+        "108 N/m"
+      ],
+      "correct": 1,
+      "explicacion": "De $F = kx$ despejamos dividiendo entre $x$: $k = \\frac{F}{x}$. Sustituimos $F = 18$ N y $x = 0{,}06$ m: $k = \\frac{18}{0{,}06} = 300$ N/m. Significa que requiere 300 N para deformarse un metro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A un resorte de constante $k = 140$ N/m se le aplica una tracción axial de $F = 35$ N dentro del límite elástico. La deformación producida en el resorte es",
+      "opts": [
+        "0,15 m",
+        "0,20 m",
+        "0,25 m",
+        "0,40 m",
+        "0,50 m"
+      ],
+      "correct": 2,
+      "explicacion": "Despejamos $x$ de $F = kx$ dividiendo entre $k$: $x = \\frac{F}{k}$. Con $F = 35$ N y $k = 140$ N/m, resulta $x = \\frac{35}{140} = 0{,}25$ m de estiramiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes distintos son evaluados en un laboratorio: el resorte A posee $k_A = 400$ N/m y el resorte B posee $k_B = 150$ N/m. Comparando ambos valores en el SI, se deduce que",
+      "opts": [
+        "el resorte B es más rígido",
+        "ambos se estiran igual distancia",
+        "el resorte A mide 400 metros",
+        "el resorte A es más rígido",
+        "su unidad equivale a N·m"
+      ],
+      "correct": 3,
+      "explicacion": "La constante elástica $k$ se mide en newton por metro (N/m) e indica la fuerza necesaria para deformar el resorte un metro. Un valor mayor de $k$ corresponde a un resorte más rígido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte sin carga tiene una longitud libre $L_0 = 0{,}30$ m y al colgarle un peso alcanza una longitud deformada $L = 0{,}42$ m. La deformación experimentada es",
+      "opts": [
+        "0,06 m",
+        "0,10 m",
+        "0,30 m",
+        "0,72 m",
+        "0,12 m"
+      ],
+      "correct": 4,
+      "explicacion": "La deformación se calcula como $x = L - L_0$. Sustituyendo $L = 0{,}42$ m y $L_0 = 0{,}30$ m, obtenemos $x = 0{,}42 - 0{,}30 = 0{,}12$ m. Sumar ambas longitudes es un error frecuente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un muelle cuya longitud natural es $L_0 = 0{,}28$ m se estira $x = 0{,}07$ m al sostener una lámpara. La longitud total deformada que alcanza el muelle es",
+      "opts": [
+        "0,35 m",
+        "0,21 m",
+        "0,32 m",
+        "0,40 m",
+        "0,42 m"
+      ],
+      "correct": 0,
+      "explicacion": "De $x = L - L_0$ sumamos $L_0$ a ambos lados para despejar $L = L_0 + x$. Sustituyendo $L_0 = 0{,}28$ m y $x = 0{,}07$ m, obtenemos $L = 0{,}28 + 0{,}07 = 0{,}35$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte bajo tensión mide $L = 0{,}65$ m y presenta un alargamiento registrado de $x = 0{,}15$ m. La longitud libre original que tenía antes de cargarse era",
+      "opts": [
+        "0,45 m",
+        "0,50 m",
+        "0,55 m",
+        "0,80 m",
+        "0,35 m"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando $L_0$ de $x = L - L_0$ se obtiene $L_0 = L - x$. Al sustituir $L = 0{,}65$ m y $x = 0{,}15$ m, resulta $L_0 = 0{,}65 - 0{,}15 = 0{,}50$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre elástico es estirado con fuerza excesiva hasta que, al retirar la carga, queda alargado permanentemente. Esto sucedió porque el ensayo superó el",
+      "opts": [
+        "equilibrio mecánico del soporte",
+        "valor del centro de gravedad",
+        "límite de proporcionalidad elástico",
+        "módulo de la fuerza normal",
+        "punto de concurrencia plana"
+      ],
+      "correct": 2,
+      "explicacion": "La ley de Hooke solo rige dentro del límite de proporcionalidad o límite elástico. Si se supera, la deformación deja de ser reversible y el material no recupera su longitud inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la gráfica lineal fuerza frente a deformación de un resorte ideal, el punto $(0{,}04\\text{ m};\\ 12\\text{ N})$ pertenece a la recta que pasa por el origen. La constante elástica es",
+      "opts": [
+        "150 N/m",
+        "200 N/m",
+        "240 N/m",
+        "300 N/m",
+        "480 N/m"
+      ],
+      "correct": 3,
+      "explicacion": "La pendiente de la gráfica fuerza-deformación equivale a la constante elástica $k$. Dividiendo el cambio vertical entre el horizontal: $k = \\frac{12\\text{ N}}{0{,}04\\text{ m}} = 300$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes con constantes $k_1 = 60$ N/m y $k_2 = 40$ N/m se unen uno a continuación del otro en serie. La constante elástica equivalente del conjunto es",
+      "opts": [
+        "100 N/m",
+        "50 N/m",
+        "30 N/m",
+        "12 N/m",
+        "24 N/m"
+      ],
+      "correct": 4,
+      "explicacion": "En serie se cumple $\\frac{1}{k_{eq}} = \\frac{1}{k_1} + \\frac{1}{k_2}$. Sustituyendo: $\\frac{1}{k_{eq}} = \\frac{1}{60} + \\frac{1}{40} = \\frac{2 + 3}{120} = \\frac{5}{120} = \\frac{1}{24}$. Invirtiendo resulta $k_{eq} = 24$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes conectados en serie presentan una constante equivalente $k_{eq} = 20$ N/m. Si uno de ellos tiene constante $k_2 = 30$ N/m, la constante $k_1$ del otro es",
+      "opts": [
+        "60 N/m",
+        "50 N/m",
+        "10 N/m",
+        "12 N/m",
+        "40 N/m"
+      ],
+      "correct": 0,
+      "explicacion": "Despejamos $\\frac{1}{k_1} = \\frac{1}{k_{eq}} - \\frac{1}{k_2}$. Sustituimos $k_{eq} = 20$ N/m y $k_2 = 30$ N/m: $\\frac{1}{k_1} = \\frac{1}{20} - \\frac{1}{30} = \\frac{3 - 2}{60} = \\frac{1}{60}$. Invirtiendo, $k_1 = 60$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para sostener una plataforma se colocan dos resortes lado a lado en paralelo con constantes $k_1 = 80$ N/m y $k_2 = 120$ N/m. La constante equivalente del sistema es",
+      "opts": [
+        "48 N/m",
+        "200 N/m",
+        "100 N/m",
+        "40 N/m",
+        "160 N/m"
+      ],
+      "correct": 1,
+      "explicacion": "En una conexión en paralelo, la rigidez se suma directamente: $k_{eq} = k_1 + k_2$. Sustituyendo $k_1 = 80$ N/m y $k_2 = 120$ N/m, obtenemos $k_{eq} = 80 + 120 = 200$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema de dos resortes en paralelo ofrece una rigidez total $k_{eq} = 260$ N/m. Sabiendo que el segundo resorte tiene $k_2 = 90$ N/m, el valor de $k_1$ es",
+      "opts": [
+        "150 N/m",
+        "160 N/m",
+        "170 N/m",
+        "190 N/m",
+        "350 N/m"
+      ],
+      "correct": 2,
+      "explicacion": "De $k_{eq} = k_1 + k_2$ restamos $k_2$ en ambos lados: $k_1 = k_{eq} - k_2$. Sustituyendo $k_{eq} = 260$ N/m y $k_2 = 90$ N/m, resulta $k_1 = 260 - 90 = 170$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una práctica de laboratorio se desea medir el módulo de una fuerza desconocida usando un dispositivo calibrado con un resorte. El principio de funcionamiento del dinamómetro se basa en",
+      "opts": [
+        "el equilibrio indiferente de masas",
+        "el teorema de las tres fuerzas",
+        "el par de fuerzas en cuplas",
+        "la proporcionalidad fuerza y estiramiento",
+        "el torque nulo en el eje"
+      ],
+      "correct": 3,
+      "explicacion": "El dinamómetro mide fuerzas aprovechando que el estiramiento elástico de su resorte interno es proporcional a la fuerza aplicada dentro del límite elástico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al empujar una puerta cerca de las bisagras se requiere mayor esfuerzo que al empujarla desde la manija. Esta diferencia ocurre porque el torque depende de",
+      "opts": [
+        "la masa total de la puerta",
+        "el color de la bisagra fija",
+        "la deformación elástica del marco",
+        "solo la magnitud de la fuerza",
+        "la fuerza, distancia y ángulo"
+      ],
+      "correct": 4,
+      "explicacion": "El torque es la magnitud vectorial que mide la capacidad de producir rotación respecto a un eje. Depende de la intensidad de la fuerza, la distancia al eje y el ángulo de aplicación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un análisis tridimensional de una palanca, el vector posición desde el eje hasta el punto de aplicación es $r$ y la fuerza aplicada es $F$. El vector torque se define mediante",
+      "opts": [
+        "el producto cruz $\\tau = r \\times F$",
+        "la suma vectorial $r + F$",
+        "la resta vectorial $r - F$",
+        "el cociente entre $r$ y $F$",
+        "el producto cruz $F \\times F$"
+      ],
+      "correct": 0,
+      "explicacion": "La fórmula vectorial del torque es el producto cruz $\\tau = r \\times F$, en ese orden exacto desde el eje hacia el punto donde actúa la fuerza."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuerza de $F = 25$ N se aplica a una llave a distancia $r = 0{,}8$ m del eje formando un ángulo $\\theta = 30°$ con el brazo. El módulo del torque generado es",
+      "opts": [
+        "5 N·m",
+        "10 N·m",
+        "15 N·m",
+        "20 N·m",
+        "25 N·m"
+      ],
+      "correct": 1,
+      "explicacion": "Calculamos con $\\tau = rF \\sin \\theta$. Sustituimos $r = 0{,}8$ m, $F = 25$ N y $\\sin 30° = 0{,}5$: $\\tau = 0{,}8 \\times 25 \\times 0{,}5 = 10$ N·m. Olvidar el seno da el distractor 20 N·m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se requiere un torque de $\\tau = 15$ N·m sobre una barra aplicando una fuerza a $r = 0{,}6$ m del eje con ángulo $\\theta = 30°$. La magnitud de la fuerza necesaria es",
+      "opts": [
+        "25 N",
+        "30 N",
+        "50 N",
+        "45 N",
+        "60 N"
+      ],
+      "correct": 2,
+      "explicacion": "Despejamos $F$ de $\\tau = rF \\sin \\theta$: $F = \\frac{\\tau}{r \\sin \\theta}$. Sustituimos $\\tau = 15$ N·m, $r = 0{,}6$ m y $\\sin 30° = 0{,}5$: $F = \\frac{15}{0{,}6 \\times 0{,}5} = \\frac{15}{0{,}3} = 50$ N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuerza de $F = 45$ N aplicada formando $\\theta = 30°$ con una palanca genera un torque de $\\tau = 18$ N·m respecto al pivote. La distancia $r$ desde el pivote es",
+      "opts": [
+        "0,4 m",
+        "0,6 m",
+        "1,0 m",
+        "0,8 m",
+        "1,2 m"
+      ],
+      "correct": 3,
+      "explicacion": "Despejamos $r = \\frac{\\tau}{F \\sin \\theta}$. Sustituyendo $\\tau = 18$ N·m, $F = 45$ N y $\\sin 30° = 0{,}5$: $r = \\frac{18}{45 \\times 0{,}5} = \\frac{18}{22{,}5} = 0{,}8$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuerza de $F = 35$ N tiene un brazo de palanca perpendicular $r_{\\perp} = 0{,}4$ m respecto al eje de giro de una compuerta. El torque producido sobre la compuerta es",
+      "opts": [
+        "7 N·m",
+        "10 N·m",
+        "12 N·m",
+        "28 N·m",
+        "14 N·m"
+      ],
+      "correct": 4,
+      "explicacion": "Con el brazo de palanca usamos directamente $\\tau = r_{\\perp} F$. Sustituyendo $r_{\\perp} = 0{,}4$ m y $F = 35$ N, resulta $\\tau = 0{,}4 \\times 35 = 14$ N·m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una válvula gira con un torque de $\\tau = 21$ N·m cuando se le aplica una fuerza de $F = 70$ N. El brazo de palanca perpendicular $r_{\\perp}$ correspondiente mide",
+      "opts": [
+        "0,3 m",
+        "0,4 m",
+        "0,5 m",
+        "0,6 m",
+        "0,7 m"
+      ],
+      "correct": 0,
+      "explicacion": "De $\\tau = r_{\\perp} F$ dividimos entre $F$: $r_{\\perp} = \\frac{\\tau}{F}$. Sustituimos $\\tau = 21$ N·m y $F = 70$ N: $r_{\\perp} = \\frac{21}{70} = 0{,}3$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para generar un torque de $\\tau = 27$ N·m disponiendo de un brazo de palanca perpendicular $r_{\\perp} = 0{,}9$ m, la fuerza perpendicular mínima que debe aplicarse es",
+      "opts": [
+        "24 N",
+        "30 N",
+        "27 N",
+        "36 N",
+        "45 N"
+      ],
+      "correct": 1,
+      "explicacion": "De $\\tau = r_{\\perp} F$ despejamos $F = \\frac{\\tau}{r_{\\perp}}$. Sustituyendo $\\tau = 27$ N·m y $r_{\\perp} = 0{,}9$ m: $F = \\frac{27}{0{,}9} = 30$ N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el informe técnico de un motor, el técnico olvidó escribir la unidad del torque en el Sistema Internacional (SI). La unidad correcta que debe anotar es",
+      "opts": [
+        "newton por metro (N/m)",
+        "metro entre newton (m/N)",
+        "newton-metro (N·m)",
+        "kilogramo por metro (kg/m)",
+        "newton por segundo (N/s)"
+      ],
+      "correct": 2,
+      "explicacion": "El torque resulta de multiplicar fuerza (newton) por distancia (metro), cuya unidad en el SI es newton-metro (N·m). No debe confundirse con N/m, que corresponde a la constante elástica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante quiere hallar la dirección perpendicular del vector torque $\\tau = r \\times F$ respecto al plano que contiene a ambos vectores. El criterio que debe aplicar es",
+      "opts": [
+        "el polígono cerrado de fuerzas",
+        "el teorema de las tres fuerzas",
+        "la ley de Hooke vectorial",
+        "la regla de la mano derecha",
+        "la pendiente de la recta"
+      ],
+      "correct": 3,
+      "explicacion": "La regla de la mano derecha determina la dirección del vector torque: al curvar los dedos de $r$ hacia $F$ por el ángulo menor, el pulgar señala la dirección perpendicular de $\\tau$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre un disco en el plano actúan dos fuerzas. Analice los enunciados:\nI. La que induce giro antihorario aporta torque positivo.\nII. La que induce giro horario aporta torque negativo.\nIII. Ambos giros llevan siempre signo positivo.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "Según la convención de signos en problemas planos, el giro antihorario se toma como positivo y el giro horario como negativo. Por ello III es incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un operario empuja directamente hacia el eje de giro de una rueda pesada de modo que el ángulo entre $r$ y $F$ es $\\theta = 0°$. Como resultado, la rueda",
+      "opts": [
+        "no recibe torque alguno",
+        "gira en sentido antihorario",
+        "gira con torque máximo",
+        "sufre una cupla pura",
+        "acelera angularmente rápido"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando $\\theta = 0°$, la línea de acción de la fuerza pasa por el eje de rotación y el brazo de palanca se anula. Por ello el torque es exactamente cero y no produce giro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuerza inclinada se descompone en dos componentes rectangulares para facilitar el cálculo del giro respecto a un pivote. La suma algebraica de los momentos de esas componentes es",
+      "opts": [
+        "siempre nula en equilibrio",
+        "igual al momento de la resultante",
+        "el doble del momento original",
+        "independiente del ángulo inicial",
+        "igual a la fuerza resultante"
+      ],
+      "correct": 1,
+      "explicacion": "Según el teorema de Varignon, el momento de la fuerza resultante respecto a un punto equivale a la suma algebraica de los momentos de sus fuerzas componentes respecto al mismo punto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cables verticales sostienen una viga horizontal por puntos separados, ejerciendo tensiones hacia arriba que nunca se cruzan. Estas fuerzas se identifican como",
+      "opts": [
+        "fuerzas concurrentes centrales",
+        "fuerzas elásticas en serie",
+        "fuerzas paralelas",
+        "fuerzas de módulo decreciente",
+        "fuerzas de pivote nulo"
+      ],
+      "correct": 2,
+      "explicacion": "Las fuerzas paralelas presentan líneas de acción paralelas que no se cortan ni concurren en un punto común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla larga recibe fuerzas verticales paralelas cuya suma hacia arriba iguala a la suma hacia abajo, pero las distancias al apoyo están descompensadas. Sobre su estado se afirma que",
+      "opts": [
+        "está en equilibrio mecánico total",
+        "permanece inmóvil sin girar",
+        "solo puede trasladarse verticalmente",
+        "carece de equilibrio rotacional",
+        "anula automáticamente sus torques"
+      ],
+      "correct": 3,
+      "explicacion": "El equilibrio de fuerzas paralelas exige cumplir simultáneamente $\\sum F = 0$ y $\\sum \\tau = 0$. Aunque las fuerzas verticales se cancelen, si los momentos no se compensan la tabla rotará."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos personas empujan los extremos opuestos de una barra giratoria aplicando fuerzas paralelas de igual magnitud pero sentidos contrarios. Ese par de fuerzas constituye",
+      "opts": [
+        "un sistema concurrente plano",
+        "un equilibrio estático puro",
+        "una deformación elástica lineal",
+        "un diagrama de cuerpo libre",
+        "una cupla"
+      ],
+      "correct": 4,
+      "explicacion": "Una cupla o par de fuerzas está formada por dos fuerzas paralelas, de igual módulo y sentidos opuestos, separadas por cierta distancia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo libre en el espacio recibe únicamente la acción de una cupla. Analice:\nI. Su fuerza resultante es cero.\nII. Produce únicamente rotación.\nIII. Genera traslación neta acelerada.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "En una cupla, las dos fuerzas iguales y opuestas anulan su resultante traslacional ($\\sum F = 0$), por lo que el cuerpo no se traslada y solo experimenta rotación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos fuerzas paralelas opuestas de módulo $F = 40$ N están separadas una distancia perpendicular $d = 0{,}35$ m formando una cupla. El momento de dicha cupla es",
+      "opts": [
+        "7 N·m",
+        "14 N·m",
+        "20 N·m",
+        "28 N·m",
+        "40 N·m"
+      ],
+      "correct": 1,
+      "explicacion": "El momento de la cupla se calcula con $M = F \\times d$. Sustituyendo $F = 40$ N y $d = 0{,}35$ m, obtenemos $M = 40 \\times 0{,}35 = 14$ N·m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aflojar una rueda se necesita una cupla de momento $M = 18$ N·m aplicada sobre brazos separados $d = 0{,}6$ m. La magnitud de la fuerza en cada extremo es",
+      "opts": [
+        "15 N",
+        "24 N",
+        "30 N",
+        "36 N",
+        "60 N"
+      ],
+      "correct": 2,
+      "explicacion": "De $M = F \\times d$ despejamos $F = \\frac{M}{d}$. Sustituimos $M = 18$ N·m y $d = 0{,}6$ m: $F = \\frac{18}{0{,}6} = 30$ N en cada extremo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un mecanismo exige generar una cupla de $M = 20$ N·m disponiendo de dos fuerzas opuestas de $F = 50$ N cada una. La separación perpendicular $d$ entre ellas debe ser",
+      "opts": [
+        "0,2 m",
+        "0,25 m",
+        "0,5 m",
+        "0,4 m",
+        "0,8 m"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando $d$ de $M = F \\times d$ resulta $d = \\frac{M}{F}$. Con $M = 20$ N·m y $F = 50$ N, obtenemos $d = \\frac{20}{50} = 0{,}4$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero calcula el momento de una misma cupla primero respecto a su punto medio y luego respecto a un punto exterior distante. Al comparar ambos valores, descubre que",
+      "opts": [
+        "el punto exterior duplica el valor",
+        "el punto medio anula el momento",
+        "solo coincide si la distancia cambia",
+        "el signo se invierte siempre",
+        "ambos resultados son exactamente iguales"
+      ],
+      "correct": 4,
+      "explicacion": "Una propiedad fundamental de la cupla es que su momento $M = F \\times d$ es independiente del punto elegido como eje o centro de momentos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una barra rígida está sometida a una cupla que tiende a hacerla girar en sentido horario. Para equilibrar completamente ese efecto rotacional, se requiere aplicar",
+      "opts": [
+        "otra cupla igual y opuesta",
+        "una sola fuerza en el centro",
+        "un peso mayor en un extremo",
+        "una fuerza paralela del mismo lado",
+        "un cambio de pivote hacia afuera"
+      ],
+      "correct": 0,
+      "explicacion": "Dado que una cupla no puede reducirse a una única fuerza resultante, solo puede ser equilibrada por otra cupla con igual momento y sentido opuesto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al usar una llave cruz para retirar las tuercas de un neumático, el conductor empuja con ambas manos en sentidos opuestos sobre brazos opuestos. Esta herramienta ejemplifica",
+      "opts": [
+        "un equilibrio indiferente lineal",
+        "una cupla o par de fuerzas",
+        "una conexión de resortes paralelos",
+        "un teorema de Lamy aplicado",
+        "una deformación elástica axial"
+      ],
+      "correct": 1,
+      "explicacion": "Las dos manos generan fuerzas paralelas, iguales en módulo y opuestas en sentido, separadas por la distancia entre los extremos de la llave cruz, produciendo el par necesario para girar la tuerca."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes ideales de constantes $k_1 = 60$ N/m y $k_2 = 30$ N/m se conectan en serie para sostener en equilibrio vertical un bloque que ejerce una fuerza de $F = 10$ N. Si la longitud permanece dentro del límite elástico, la deformación total del sistema es",
+      "opts": [
+        "0,2 m",
+        "0,5 m",
+        "0,1 m",
+        "1,0 m",
+        "0,25 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos la constante equivalente en serie: $\\frac{1}{k_{eq}} = \\frac{1}{60} + \\frac{1}{30} = \\frac{3}{60} = \\frac{1}{20}$, de modo que $k_{eq} = 20$ N/m.\n2. Aplicamos la ley de Hooke despejada: $x = \\frac{F}{k_{eq}} = \\frac{10}{20} = 0{,}5$ m.\n3. Verificación: $20 \\times 0{,}5 = 10$ N."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una esfera homogénea rueda suavemente por una pista perfectamente horizontal con velocidad constante (MRU). Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La esfera presenta equilibrio cinético porque su aceleración lineal es nula.",
+          "correct": true
+        },
+        {
+          "texto": "Al cambiar de posición sobre la pista horizontal, presenta equilibrio inestable.",
+          "correct": false
+        },
+        {
+          "texto": "Si estuviera en equilibrio total, la suma de torques sería nula desde cualquier pivote.",
+          "correct": true
+        }
+      ],
+      "explicacion": "La velocidad constante en línea recta define equilibrio cinético ($\\sum F = 0$). Sobre un plano horizontal el equilibrio es indiferente, no inestable. En equilibrio total, el pivote se elige libremente sin alterar el resultado."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Tres fuerzas coplanares no paralelas mantienen en equilibrio un nudo; por ello deben ___1___ en un punto, formar un polígono ___2___ y cumplir que cada módulo es proporcional al ___3___ del ángulo opuesto.",
+      "opts": [
+        [
+          "concurrir",
+          "cerrado",
+          "seno"
+        ],
+        [
+          "separarse",
+          "abierto",
+          "coseno"
+        ],
+        [
+          "concurrir",
+          "abierto",
+          "seno"
+        ],
+        [
+          "paralelarse",
+          "cerrado",
+          "seno"
+        ],
+        [
+          "concurrir",
+          "cerrado",
+          "coseno"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "En el equilibrio de tres fuerzas coplanares no paralelas, sus líneas concurren en un punto, sus vectores dibujan un polígono cerrado y el teorema de Lamy establece proporcionalidad con el seno del ángulo opuesto."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación física con la interpretación teórica que le corresponde:",
+      "columnaA": [
+        "1. Un bloque se mueve en MRU sobre una superficie.",
+        "2. Un lápiz erguido sobre su punta cae al soplar.",
+        "3. Una llave cruz recibe dos fuerzas opuestas iguales."
+      ],
+      "columnaB": [
+        "a) Equilibrio inestable por alejamiento gravitatorio.",
+        "b) Cupla con resultante nula y rotación pura.",
+        "c) Equilibrio cinético con aceleración nula."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "El MRU corresponde a equilibrio cinético (1c). El lápiz sobre su punta ejemplifica equilibrio inestable (2a). La llave cruz genera un par de fuerzas o cupla que produce solo rotación (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes en paralelo de constantes $k_1 = 100$ N/m y $k_2 = 150$ N/m tienen longitud libre $L_0 = 0{,}20$ m. Al colgar una carga en equilibrio estático, ambos se estiran hasta $L = 0{,}28$ m. El módulo de la fuerza que soportan juntos es",
+      "opts": [
+        "12 N",
+        "16 N",
+        "20 N",
+        "24 N",
+        "28 N"
+      ],
+      "correct": 2,
+      "explicacion": "1. Constante equivalente en paralelo: $k_{eq} = 100 + 150 = 250$ N/m.\n2. Deformación: $x = L - L_0 = 0{,}28 - 0{,}20 = 0{,}08$ m.\n3. Fuerza elástica total: $F = k_{eq}x = 250 \\times 0{,}08 = 20$ N."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sobre una rueda actúan primero una cupla ($F_1 = 30$ N, $d = 0{,}4$ m) y luego una fuerza única ($F_2 = 40$ N) a $r = 0{,}6$ m formando $\\theta = 30°$ con el radio. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "El momento de la cupla es 12 N·m desde cualquier punto.",
+          "correct": true
+        },
+        {
+          "texto": "El módulo del torque de $F_2$ es 24 N·m.",
+          "correct": false
+        },
+        {
+          "texto": "El momento de la cupla depende de la ubicación del pivote.",
+          "correct": false
+        },
+        {
+          "texto": "Una cupla opuesta de 12 N·m equilibra a la primera cupla.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Cupla: $M = 30 \\times 0{,}4 = 12$ N·m, independiente del eje. Torque de $F_2$: $\\tau = 0{,}6 \\times 40 \\times \\sin 30° = 0{,}6 \\times 40 \\times 0{,}5 = 12$ N·m (no 24 N·m). Una cupla solo se equilibra con otra cupla igual y opuesta."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si una fuerza se aplica con ángulo $\\theta = 0°$ respecto al vector posición, su torque es ___1___; en cambio, si genera giro antihorario su signo es ___2___ y su dirección vectorial se obtiene con la regla de la ___3___.",
+      "opts": [
+        [
+          "máximo",
+          "negativo",
+          "mano derecha"
+        ],
+        [
+          "nulo",
+          "negativo",
+          "mano izquierda"
+        ],
+        [
+          "nulo",
+          "positivo",
+          "mano derecha"
+        ],
+        [
+          "constante",
+          "positivo",
+          "mano derecha"
+        ],
+        [
+          "nulo",
+          "positivo",
+          "paralela"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "Con $\\theta = 0°$, la línea de acción pasa por el eje y el torque es nulo. Por convención, el sentido antihorario es positivo y la dirección del vector se halla con la regla de la mano derecha."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocie cada caso físico con la unidad del SI o relación matemática que lo rige:",
+      "columnaA": [
+        "1. Rigidez de un resorte en la gráfica F-x.",
+        "2. Capacidad de rotación de una fuerza con brazo.",
+        "3. Tres fuerzas concurrentes coplanares en reposo."
+      ],
+      "columnaB": [
+        "a) Newton-metro (N·m).",
+        "b) Proporcionalidad entre fuerza y seno opuesto.",
+        "c) Pendiente medida en N/m."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "La pendiente de la gráfica fuerza-deformación es $k$ en N/m (1c). El torque se mide en N·m (2a). Tres fuerzas concurrentes en equilibrio obedecen el teorema de Lamy (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte de $k = 200$ N/m y longitud libre $L_0 = 0{,}30$ m se estira hasta $L = 0{,}35$ m y tira perpendicularmente del extremo de una barra con brazo de palanca $r_{\\perp} = 0{,}4$ m. El torque ejercido sobre el pivote por el resorte es",
+      "opts": [
+        "2 N·m",
+        "5 N·m",
+        "6 N·m",
+        "8 N·m",
+        "4 N·m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Deformación: $x = 0{,}35 - 0{,}30 = 0{,}05$ m.\n2. Fuerza elástica: $F = kx = 200 \\times 0{,}05 = 10$ N.\n3. Torque con brazo perpendicular: $\\tau = r_{\\perp}F = 0{,}4 \\times 10 = 4$ N·m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una viga horizontal está sometida a fuerzas verticales paralelas cuya suma vectorial es cero. Analice las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La condición $\\sum F = 0$ basta siempre para garantizar equilibrio rotacional.",
+          "correct": false
+        },
+        {
+          "texto": "El diagrama de cuerpo libre debe incluir las fuerzas externas reales.",
+          "correct": true
+        },
+        {
+          "texto": "Si también se cumple $\\sum \\tau = 0$, el pivote puede elegirse en cualquier punto.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Las fuerzas paralelas pueden anular su suma vectorial y aun así provocar giro si sus torques no se compensan. El DCL aísla fuerzas externas reales y en equilibrio total el pivote es arbitrario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un ensayo con resortes dentro del límite elástico, un alumno afirma:\nI. El área bajo la gráfica fuerza-deformación representa energía elástica.\nII. Si se supera el límite elástico, la deformación se vuelve permanente.\nIII. Un dinamómetro mide fuerzas usando el estiramiento elástico de un resorte.\nIV. Dos resortes en serie siempre ofrecen mayor $k_{eq}$ que cada uno.\n¿Cuáles son correctos?",
+      "opts": [
+        "I, II y III",
+        "Solo I y II",
+        "II, III y IV",
+        "Solo I y III",
+        "I, II y IV"
+      ],
+      "correct": 0,
+      "explicacion": "I, II y III describen propiedades verdaderas de la fuerza elástica y el dinamómetro. IV es falso porque en serie $\\frac{1}{k_{eq}} = \\frac{1}{k_1} + \\frac{1}{k_2}$, resultando $k_{eq}$ menor que cada constante individual."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El teorema de ___1___ establece que el momento de la resultante equivale a la suma algebraica de los momentos componentes; además, para impedir rotación en fuerzas paralelas se exige ___2___ y una cupla solo se anula con otra cupla ___3___.",
+      "opts": [
+        [
+          "Lamy",
+          "$\\sum F = 0$",
+          "paralela"
+        ],
+        [
+          "Varignon",
+          "$\\sum \\tau = 0$",
+          "opuesta"
+        ],
+        [
+          "Varignon",
+          "$\\sum F = 0$",
+          "opuesta"
+        ],
+        [
+          "Hooke",
+          "$\\sum \\tau = 0$",
+          "idéntica"
+        ],
+        [
+          "Varignon",
+          "$\\sum \\tau = 0$",
+          "menor"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "El teorema de Varignon suma momentos componentes; el equilibrio rotacional exige $\\sum \\tau = 0$; y una cupla solo puede equilibrarse con otra cupla de igual momento y sentido opuesto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte de constante $k = 200$ N/m sujeta el extremo de una barra a $r = 0{,}9$ m del pivote formando un ángulo $\\theta = 30°$ con ella. Si el resorte produce un torque de $\\tau = 18$ N·m para equilibrar la barra, su deformación es",
+      "opts": [
+        "0,1 m",
+        "0,15 m",
+        "0,2 m",
+        "0,25 m",
+        "0,4 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despejamos la fuerza del torque: $F = \\frac{\\tau}{r \\sin \\theta} = \\frac{18}{0{,}9 \\times 0{,}5} = \\frac{18}{0{,}45} = 40$ N.\n2. Despejamos la deformación de Hooke: $x = \\frac{F}{k} = \\frac{40}{200} = 0{,}2$ m."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición física con su consecuencia directa en un cuerpo rígido:",
+      "columnaA": [
+        "1. Fuerza aplicada directamente hacia el eje ($\\theta = 0°$).",
+        "2. Centro de gravedad debajo del punto de suspensión.",
+        "3. Tres fuerzas concurrentes que cierran un polígono."
+      ],
+      "columnaB": [
+        "a) Equilibrio estable con retorno por gravedad.",
+        "b) Ausencia total de aceleración traslacional.",
+        "c) Brazo de palanca y torque nulos."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "Con $\\theta = 0°$ el torque es nulo (1c). Con centro de gravedad bajo la suspensión hay equilibrio estable (2a). Un polígono cerrado indica resultante nula (3b)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una esfera inmóvil cuelga de un resorte vertical y dos cables inclinados en un mismo plano, formando tres fuerzas no paralelas concurrentes. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La fuerza elástica del resorte apunta opuesta a su deformación.",
+          "correct": true
+        },
+        {
+          "texto": "Los módulos de las tres fuerzas cumplen la relación de senos de Lamy.",
+          "correct": true
+        },
+        {
+          "texto": "El sistema solo está en equilibrio si las tres fuerzas son paralelas.",
+          "correct": false
+        }
+      ],
+      "explicacion": "La fuerza elástica es restauradora (V). Tres fuerzas coplanares concurrentes en equilibrio cumplen el teorema de Lamy (V). No tienen que ser paralelas; al ser no paralelas deben concurrir en un punto (F)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre un cuerpo rígido en equilibrio mecánico total se analizan cuatro afirmaciones:\nI. Su velocidad de traslación puede ser constante y distinta de cero.\nII. Si el torque neto en un eje es no nulo, el cuerpo rota aceleradamente.\nIII. Una sola fuerza puede equilibrar a una cupla sin alterar la traslación.\nIV. El giro horario recibe signo negativo por convención plana.\n¿Cuáles son correctas?",
+      "opts": [
+        "I y II",
+        "Solo I y IV",
+        "II, III y IV",
+        "I, III y IV",
+        "I, II y IV"
+      ],
+      "correct": 4,
+      "explicacion": "I (equilibrio cinético MRU), II (segunda condición) y IV (convención de signos) son correctas. III es falsa porque una cupla solo puede equilibrarse con otra cupla igual y opuesta; añadir una sola fuerza rompería $\\sum F = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un volante recibe una cupla horaria formada por fuerzas de $F_1 = 20$ N separadas $d_1 = 0{,}5$ m. Para equilibrar exactamente el volante se aplica una cupla antihoraria con separación $d_2 = 0{,}25$ m. La fuerza $F_2$ requerida en cada extremo de la segunda cupla es",
+      "opts": [
+        "40 N",
+        "10 N",
+        "20 N",
+        "30 N",
+        "50 N"
+      ],
+      "correct": 0,
+      "explicacion": "1. Momento de la primera cupla: $M = F_1 \\times d_1 = 20 \\times 0{,}5 = 10$ N·m.\n2. Para equilibrarla, la segunda cupla debe tener igual momento $M = 10$ N·m.\n3. Despejamos $F_2 = \\frac{M}{d_2} = \\frac{10}{0{,}25} = 40$ N."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una estructura plana con varias fuerzas externas, un ingeniero evalúa torques y equilibrio. Determine el valor de verdad:",
+      "proposiciones": [
+        {
+          "texto": "En $\\tau = r \\times F$, el vector torque es perpendicular al plano de $r$ y $F$.",
+          "correct": true
+        },
+        {
+          "texto": "El teorema de Varignon solo es válido para fuerzas paralelas.",
+          "correct": false
+        },
+        {
+          "texto": "Si la fuerza resultante es cero y el torque neto es cero, hay equilibrio mecánico.",
+          "correct": true
+        }
+      ],
+      "explicacion": "El producto cruz genera un vector perpendicular dado por la regla de la mano derecha (V). Varignon aplica a fuerzas componentes en general, no solo paralelas (F). Ambas condiciones nulas garantizan equilibrio mecánico total (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al conectar en serie resortes de $120$ N/m y $40$ N/m, su constante equivalente es ___1___; si la fuerza aplicada es $15$ N dentro del límite elástico, la deformación total resulta ___2___.",
+      "opts": [
+        [
+          "160 N/m",
+          "0,5 m"
+        ],
+        [
+          "30 N/m",
+          "0,5 m"
+        ],
+        [
+          "30 N/m",
+          "2,0 m"
+        ],
+        [
+          "80 N/m",
+          "0,2 m"
+        ],
+        [
+          "40 N/m",
+          "0,3 m"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "En serie: $\\frac{1}{k_{eq}} = \\frac{1}{120} + \\frac{1}{40} = \\frac{1 + 3}{120} = \\frac{4}{120} = \\frac{1}{30}$, entonces $k_{eq} = 30$ N/m. Luego $x = \\frac{F}{k_{eq}} = \\frac{15}{30} = 0{,}5$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una barra en equilibrio horizontal lleva un dinamómetro vertical en su extremo que lee $F = 20$ N cuando el brazo de palanca es $r_{\\perp} = 0{,}5$ m. Analice:\nI. El torque del dinamómetro es 10 N·m.\nII. Si el dinamómetro se acerca a la mitad del brazo, necesitaría 40 N para el mismo torque.\nIII. La lectura del dinamómetro se basa en deformación elástica proporcional.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo I y II",
+        "I, II y III",
+        "Solo II y III",
+        "Solo I y III"
+      ],
+      "correct": 2,
+      "explicacion": "I. $\\tau = 0{,}5 \\times 20 = 10$ N·m (V).\nII. Con $r_{\\perp} = 0{,}25$ m, $F = \\frac{10}{0{,}25} = 40$ N (V).\nIII. El dinamómetro mide fuerzas usando el estiramiento elástico de un resorte (V)."
+    }
+  ]
+}

@@ -1,0 +1,1326 @@
+{
+  "curso": "Álgebra",
+  "tema": "Función cuadrática",
+  "glosario": {
+    "Función cuadrática": "Relación polinómica de segundo grado con gráfica parabólica.",
+    "Coeficiente": "Número real constante que multiplica a cada variable.",
+    "Parábola": "Curva simétrica abierta hacia arriba o hacia abajo.",
+    "Forma canónica": "Expresión cuadrática que muestra directamente el vértice.",
+    "Forma factorizada": "Expresión escrita como producto de factores lineales.",
+    "Concavidad": "Orientación de apertura de las ramas parabólicas.",
+    "Vértice": "Punto donde la parábola cambia de dirección.",
+    "Eje de simetría": "Recta vertical que divide la parábola en mitades.",
+    "Dominio": "Conjunto de valores permitidos para la variable independiente.",
+    "Rango": "Conjunto de valores obtenidos al evaluar la función.",
+    "Discriminante": "Expresión que determina cuántas raíces reales existen.",
+    "Trinomio positivo": "Polinomio cuadrático mayor que cero para todo real.",
+    "Recta secante": "Recta que corta una curva en dos puntos.",
+    "Recta tangente": "Recta que toca una curva sin atravesarla.",
+    "Recta exterior": "Recta sin puntos comunes con la parábola."
+  },
+  "theory": [
+    {
+      "titulo": "Definición de función cuadrática",
+      "puntos": [
+        {
+          "texto": "La «función cuadrática» tiene la forma $f(x) = ax^2 + bx + c$.",
+          "explicacion": "El mayor exponente de la variable independiente es dos, lo cual define su comportamiento curvo y garantiza que exista un único término cuadrático dominante."
+        },
+        {
+          "texto": "Los coeficientes a, b y c son números reales.",
+          "explicacion": "Estos valores permanecen constantes en una misma función y determinan tanto la ubicación como la forma exacta de la curva en el plano cartesiano."
+        },
+        {
+          "texto": "El coeficiente principal a debe ser distinto de cero.",
+          "explicacion": "Esta restricción resulta indispensable porque el término $ax^2$ es el único responsable de conservar el segundo grado de la expresión."
+        },
+        {
+          "texto": "Cuando a vale cero, la función pasa a ser «lineal».",
+          "explicacion": "Al anularse el término cuadrático desaparece la curvatura; si además b también es cero, la expresión se reduce a una función constante."
+        },
+        {
+          "texto": "Su gráfica siempre es una «parábola vertical».",
+          "explicacion": "A diferencia de otras curvas abiertas, esta siempre se orienta hacia arriba o hacia abajo porque a cada valor de x le corresponde una única imagen."
+        }
+      ]
+    },
+    {
+      "titulo": "Formas de escritura",
+      "puntos": [
+        {
+          "texto": "La «forma canónica» se escribe como $f(x) = a(x - h)^2 + k$.",
+          "explicacion": "Se obtiene al completar cuadrados sobre la forma general y resulta útil porque permite leer de inmediato las coordenadas del vértice V(h, k) sin aplicar fórmulas adicionales."
+        },
+        {
+          "texto": "La «forma factorizada» se escribe como $f(x) = a(x - r)(x - s)$.",
+          "explicacion": "Solo puede aplicarse cuando la función posee raíces reales r y s; al sustituir cualquiera de ellas, uno de los factores se anula y devuelve cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Funciones incompletas",
+      "puntos": [
+        {
+          "texto": "Una «función incompleta» carece de término lineal o término independiente.",
+          "explicacion": "Aun cuando falten b o c, la función sigue siendo cuadrática mientras el coeficiente principal a sea diferente de cero."
+        },
+        {
+          "texto": "Cuando b vale cero, el eje coincide con el eje y.",
+          "explicacion": "Al no existir término lineal, la fórmula del eje vertical da cero, por lo que la curva queda centrada respecto al eje de ordenadas."
+        },
+        {
+          "texto": "Cuando c vale cero, la gráfica pasa por el origen.",
+          "explicacion": "Al evaluar la expresión en x = 0 desaparecen ambos términos con variable, lo que obliga a que la imagen también sea cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Concavidad",
+      "puntos": [
+        {
+          "texto": "El coeficiente principal a define la «concavidad» de la parábola.",
+          "explicacion": "Como el cuadrado de cualquier número real es siempre no negativo, el signo de a determina hacia qué sentido crece indefinidamente la curva."
+        },
+        {
+          "texto": "Cuando a > 0, la parábola abre hacia arriba.",
+          "explicacion": "Al alejarse del vértice el término $ax^2$ crece de manera positiva, de modo que la curva desciende primero hasta un punto mínimo y luego sube."
+        },
+        {
+          "texto": "Cuando a < 0, la parábola abre hacia abajo.",
+          "explicacion": "El signo negativo invierte la orientación vertical, generando un punto máximo en el vértice desde el cual ambas ramas descienden."
+        }
+      ]
+    },
+    {
+      "titulo": "Apertura de ramas",
+      "puntos": [
+        {
+          "texto": "El valor absoluto de a determina la «apertura» parabólica.",
+          "explicacion": "Este valor funciona como factor de estiramiento vertical y actúa de igual forma ya sea que la parábola abra hacia arriba o hacia abajo."
+        },
+        {
+          "texto": "Un mayor valor absoluto de a produce ramas más estrechas.",
+          "explicacion": "Al multiplicar $x^2$ por un número más grande, la ordenada cambia con mayor rapidez ante pequeños desplazamientos horizontales desde el vértice."
+        },
+        {
+          "texto": "Un menor valor absoluto de a produce ramas más anchas.",
+          "explicacion": "Si el factor es cercano a cero, las imágenes varían lentamente, haciendo que la curva se extienda horizontalmente de manera más abierta."
+        }
+      ]
+    },
+    {
+      "titulo": "Vértice de la parábola",
+      "puntos": [
+        {
+          "texto": "El «vértice» V(h, k) marca el cambio de dirección.",
+          "explicacion": "Es el único punto que pertenece al mismo tiempo a la curva y a su eje vertical, separando la rama que baja de la rama que sube."
+        },
+        {
+          "texto": "La abscisa del vértice es $h = -\\frac{b}{2a}$.",
+          "explicacion": "Proviene de completar cuadrados en la forma general y permite ubicar horizontalmente el punto extremo a partir únicamente de los coeficientes a y b."
+        },
+        {
+          "texto": "La ordenada del vértice cumple $k = f(h)$.",
+          "explicacion": "Como el vértice pertenece a la propia gráfica, evaluar la función en h entrega directamente la altura exacta de la curva en ese punto."
+        },
+        {
+          "texto": "La ordenada también equivale a $k = -\\frac{\\Delta}{4a}$.",
+          "explicacion": "Esta expresión relaciona directamente la altura del vértice con el discriminante $\\Delta$, lo que permite vincular la posición vertical con la cantidad de raíces reales."
+        }
+      ]
+    },
+    {
+      "titulo": "Eje de simetría",
+      "puntos": [
+        {
+          "texto": "El «eje de simetría» es la recta vertical $x = h$.",
+          "explicacion": "Divide la parábola en dos ramas exactamente iguales porque el término $(x - h)^2$ toma el mismo valor a igual distancia a izquierda o derecha de h."
+        },
+        {
+          "texto": "Puntos con igual ordenada equidistan del eje de simetría.",
+          "explicacion": "Si dos valores distintos de x producen la misma imagen, ambos deben encontrarse reflejados a la misma distancia horizontal respecto a la recta vertical x = h."
+        },
+        {
+          "texto": "Con raíces reales r y s, se cumple $h = \\frac{r + s}{2}$.",
+          "explicacion": "Dado que ambas raíces comparten la ordenada cero, por simetría el vértice se ubica exactamente en el punto medio entre ellas."
+        },
+        {
+          "texto": "Si a y b tienen signos opuestos, el eje está a derecha.",
+          "explicacion": "En la fórmula $h = -\\frac{b}{2a}$, el cociente entre b y a resulta negativo; al multiplicarlo por el signo menos inicial, h pasa a ser positivo."
+        }
+      ]
+    },
+    {
+      "titulo": "Dominio",
+      "puntos": [
+        {
+          "texto": "El «dominio» natural abarca todos los números reales.",
+          "explicacion": "La expresión contiene únicamente sumas y potencias enteras positivas, sin denominadores variables ni raíces, por lo que cualquier número real produce una imagen válida."
+        }
+      ]
+    },
+    {
+      "titulo": "Rango",
+      "puntos": [
+        {
+          "texto": "El «rango» depende del signo de a y de k.",
+          "explicacion": "Al no poder ser negativo el término $(x - h)^2$, todas las imágenes quedan acotadas desde la ordenada k hacia un solo sentido vertical."
+        },
+        {
+          "texto": "Si a > 0, el rango es el intervalo $[k, +\\infty)$.",
+          "explicacion": "El término cuadrático solo suma cantidades mayores o iguales a cero sobre k, por lo que ninguna imagen puede ubicarse por debajo del vértice."
+        },
+        {
+          "texto": "Si a < 0, el rango es el intervalo $(-\\infty, k]$.",
+          "explicacion": "En este caso el término cuadrático resta cantidades no negativas a k, dejando todas las imágenes por debajo o al nivel del vértice."
+        }
+      ]
+    },
+    {
+      "titulo": "Valores extremos",
+      "puntos": [
+        {
+          "texto": "El «valor extremo» coincide siempre con la ordenada k.",
+          "explicacion": "Se alcanza únicamente cuando x = h, instante en que el cuadrado $(x - h)^2$ se anula; según el signo de a representa el mínimo o el máximo."
+        },
+        {
+          "texto": "En modelación de ingresos o áreas, se busca el vértice.",
+          "explicacion": "Cuando una magnitud cotidiana queda expresada mediante una función cuadrática, la mayor ganancia o mayor superficie se encuentra evaluando precisamente ese valor extremo."
+        }
+      ]
+    },
+    {
+      "titulo": "Dominio restringido",
+      "puntos": [
+        {
+          "texto": "Con «dominio restringido», primero se usa la forma canónica.",
+          "explicacion": "Esta reescritura aísla la variable x dentro de un único binomio al cuadrado, lo cual evita acotar por separado los términos $ax^2$ y bx."
+        },
+        {
+          "texto": "Luego se acota el cuadrado desde el intervalo dado.",
+          "explicacion": "Al elevar al cuadrado un intervalo, se debe cuidar si contiene al cero, pues en ese caso el mínimo valor del cuadrado pasa a ser cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Monotonía",
+      "puntos": [
+        {
+          "texto": "La «monotonía» cambia justo en la abscisa h.",
+          "explicacion": "El vértice separa dos tramos con comportamiento opuesto: si la parábola abre hacia arriba primero decrece y luego crece, y al revés si abre hacia abajo."
+        }
+      ]
+    },
+    {
+      "titulo": "Intersección con ejes",
+      "puntos": [
+        {
+          "texto": "El corte con el «eje y» es el punto (0, c).",
+          "explicacion": "Para encontrarlo se evalúa la función en x = 0, lo cual anula tanto el término cuadrático como el término lineal y deja únicamente el término independiente."
+        },
+        {
+          "texto": "Los cortes con el «eje x» coinciden con las raíces reales.",
+          "explicacion": "Todo punto sobre el eje horizontal tiene ordenada cero, por lo que hallar estos cortes equivale a resolver la ecuación cuadrática f(x) = 0."
+        }
+      ]
+    },
+    {
+      "titulo": "Discriminante",
+      "puntos": [
+        {
+          "texto": "El «discriminante» se define como $\\Delta = b^2 - 4ac$.",
+          "explicacion": "Su signo anticipa la cantidad exacta de intersecciones con el eje horizontal sin necesidad de calcular numéricamente las raíces de la ecuación asociada."
+        },
+        {
+          "texto": "Si $\\Delta > 0$, existen dos raíces reales distintas.",
+          "explicacion": "La parábola atraviesa el eje x en dos puntos separados porque la ecuación cuadrática admite dos soluciones reales diferentes."
+        },
+        {
+          "texto": "Si $\\Delta = 0$, existe una única raíz real doble.",
+          "explicacion": "La curva toca el eje x en un solo punto que coincide con el vértice, pues ambos cortes se confunden en un mismo valor."
+        },
+        {
+          "texto": "Si $\\Delta < 0$, no existen raíces reales.",
+          "explicacion": "La parábola nunca interseca al eje horizontal y permanece completamente por encima o completamente por debajo de él según el signo de a."
+        }
+      ]
+    },
+    {
+      "titulo": "Signo constante",
+      "puntos": [
+        {
+          "texto": "Un «trinomio positivo» cumple f(x) > 0 para todo real.",
+          "explicacion": "Exige al mismo tiempo que a > 0 y $\\Delta < 0$: la abertura hacia arriba impide valores negativos y el discriminante negativo asegura que nunca toque cero."
+        },
+        {
+          "texto": "La función es «siempre negativa» cuando a < 0 y $\\Delta < 0$.",
+          "explicacion": "Como abre hacia abajo y carece de raíces reales, toda la curva permanece estrictamente bajo el eje horizontal y no se anula para ningún valor de x."
+        },
+        {
+          "texto": "Esta propiedad distingue casos particulares en inecuaciones cuadráticas.",
+          "explicacion": "Permite identificar cuándo el conjunto solución de una desigualdad de segundo grado abarca todos los números reales o resulta vacío."
+        }
+      ]
+    },
+    {
+      "titulo": "Posición con una recta",
+      "puntos": [
+        {
+          "texto": "La intersección iguala la parábola con una recta no vertical.",
+          "explicacion": "Al igualar ambas expresiones y agrupar términos se forma la ecuación $ax^2 + (b - m)x + (c - q) = 0$, cuyas soluciones reales corresponden a los puntos compartidos."
+        },
+        {
+          "texto": "Si el discriminante es positivo, la recta es «secante».",
+          "explicacion": "Un discriminante mayor que cero garantiza dos raíces reales distintas en la ecuación igualada, lo cual equivale geométricamente a dos cortes diferentes."
+        },
+        {
+          "texto": "Si el discriminante es cero, la recta es «tangente».",
+          "explicacion": "La ecuación resultante posee una única raíz real doble, de modo que la recta toca la curva en un solo punto de tangencia."
+        },
+        {
+          "texto": "Si el discriminante es negativo, la recta es «exterior».",
+          "explicacion": "Al no existir soluciones reales para la igualdad, las dos gráficas no comparten ningún punto en el plano cartesiano."
+        },
+        {
+          "texto": "Una «recta vertical» corta la parábola una sola vez.",
+          "explicacion": "Aunque solo presenta un punto común, es paralela al eje de simetría y constituye un caso límite que no se considera recta tangente."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela la altura de un proyectil mediante distintas expresiones algebraicas. La única expresión que corresponde efectivamente a una función cuadrática es",
+      "opts": [
+        "$f(x) = 3x^2 - 5x + 1$",
+        "$g(x) = 4x^3 - 2x^2 + 7$",
+        "$h(x) = 6x - 9$",
+        "$p(x) = 2x + 5x^{-1} - 3$",
+        "$q(x) = 8$"
+      ],
+      "correct": 0,
+      "explicacion": "Una función cuadrática tiene la forma $f(x) = ax^2 + bx + c$ con a distinto de cero. Solo $f(x) = 3x^2 - 5x + 1$ cumple esa estructura de segundo grado. Las demás son cúbica, lineal, con exponente negativo y constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la función $f(x) = mx^2 + nx + p$, un estudiante analiza qué valores admiten los coeficientes reales. Respecto a las condiciones válidas:\nI. m puede ser una fracción negativa.\nII. n puede valer cero.\nIII. p debe ser siempre entero positivo.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Los coeficientes a, b y c pertenecen a los números reales, por lo que pueden ser negativos, fraccionarios o cero (excepto a). Así, I y II son correctas. En III es falso exigir que p sea entero positivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La expresión $f(x) = (k - 4)x^2 + 3x - 2$ debe conservar su naturaleza de función cuadrática para cierto análisis. El valor que k no puede tomar es",
+      "opts": [
+        "0",
+        "-4",
+        "4",
+        "2",
+        "3"
+      ],
+      "correct": 2,
+      "explicacion": "El coeficiente principal es $a = k - 4$, y debe ser distinto de cero para mantener el segundo grado. Al igualar $k - 4 = 0$ resulta $k = 4$, único valor prohibido. Los distractores confunden el signo (-4) o toman otros coeficientes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión $f(x) = (m - 3)x^2 + 5x + 2$, un analista fija $m = 3$ por error. Como consecuencia inmediata, la nueva expresión representa una",
+      "opts": [
+        "parábola abierta arriba",
+        "función constante nula",
+        "función cuadrática incompleta",
+        "función lineal creciente",
+        "parábola con vértice origen"
+      ],
+      "correct": 3,
+      "explicacion": "Al sustituir $m = 3$, el coeficiente principal se anula y queda $f(x) = 5x + 2$, que es una función lineal con término independiente 2. No es constante porque b = 5 es distinto de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar cuatro curvas en el plano cartesiano, un estudiante debe descartar aquellas que no pueden corresponder a una función cuadrática. La característica obligatoria de toda gráfica cuadrática es que",
+      "opts": [
+        "corta siempre al eje horizontal",
+        "se abre hacia la derecha",
+        "pasa siempre por el origen",
+        "tiene dos vértices simétricos",
+        "es una parábola vertical"
+      ],
+      "correct": 4,
+      "explicacion": "Toda función cuadrática tiene como gráfica una parábola vertical, abierta hacia arriba o hacia abajo. Abrir hacia la derecha no corresponde a una función, y cortar el eje horizontal o pasar por el origen no son condiciones obligatorias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un arquitecto modela un arco mediante $f(x) = -2(x - 3)^2 + 18$. Sin expandir la expresión, las coordenadas del vértice V(h, k) del arco son",
+      "opts": [
+        "(3, 18)",
+        "(-3, 18)",
+        "(2, 18)",
+        "(3, -18)",
+        "(-3, -18)"
+      ],
+      "correct": 0,
+      "explicacion": "Comparando con la forma canónica $f(x) = a(x - h)^2 + k$, identificamos $h = 3$ y $k = 18$. El distractor (-3, 18) comete el error de cambiar el signo de h en $(x - 3)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La trayectoria de un objeto se modela por $f(x) = -1(x - 2)(x - 8)$. Para determinar los valores de x donde la función se anula, se concluye que estos son",
+      "opts": [
+        "-2 y -8",
+        "2 y 8",
+        "2 y -8",
+        "-2 y 8",
+        "1 y 10"
+      ],
+      "correct": 1,
+      "explicacion": "En la forma factorizada $f(x) = a(x - r)(x - s)$, las raíces reales r y s son los valores que anulan cada factor. Aquí $x - 2 = 0$ da 2 y $x - 8 = 0$ da 8. Los demás resultados provienen de errores de signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De las siguientes expresiones algebraicas, un estudiante analiza cuáles son funciones cuadráticas incompletas:\nI. $f(x) = 3x^2 - 12$\nII. $g(x) = -x^2 + 5x$\nIII. $h(x) = 2x^2 + 3x - 1$\nSon funciones incompletas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Una función cuadrática incompleta carece de término lineal (b = 0) o de término independiente (c = 0). En I falta b, y en II falta c; en III están presentes los tres términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar la función $f(x) = 4x^2 - 9$, el estudiante quiere ubicar rápidamente su eje de simetría. Por ser $b = 0$, la recta de simetría coincide con el",
+      "opts": [
+        "eje horizontal x",
+        "origen de coordenadas",
+        "punto de corte inferior",
+        "eje vertical y",
+        "eje x desplazado"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando b vale cero, la abscisa del vértice es $h = -0 \\div (2a) = 0$. Por tanto, el eje de simetría es la recta vertical $x = 0$, que coincide exactamente con el eje y."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio registra una relación de la forma $f(x) = 2x^2 - 7x$. Al verificar la gráfica en el plano cartesiano, se asegura de antemano que pasa por el punto",
+      "opts": [
+        "(0, -7)",
+        "(2, 0)",
+        "(7, 0)",
+        "(0, 2)",
+        "(0, 0)"
+      ],
+      "correct": 4,
+      "explicacion": "Como el término independiente es $c = 0$, al evaluar en $x = 0$ ambos términos se anulan y resulta $f(0) = 0$. Así, la gráfica pasa necesariamente por el origen (0, 0)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno compara $f(x) = 3x^2 - 2x + 5$ con $g(x) = -3x^2 - 2x + 5$. El elemento algebraico que determina por qué ambas curvas tienen orientaciones verticales opuestas es",
+      "opts": [
+        "el signo de a",
+        "el valor de c",
+        "el signo de b",
+        "el valor absoluto de b",
+        "la suma de coeficientes"
+      ],
+      "correct": 0,
+      "explicacion": "El coeficiente principal a define la concavidad de la parábola. En f vale 3 (positivo) y en g vale -3 (negativo), lo cual invierte el sentido de apertura aunque b y c sean iguales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El costo de operación de una máquina sigue la función $C(x) = 2x^2 - 12x + 25$. Antes de calcular valores, se sabe que la parábola abre hacia",
+      "opts": [
+        "abajo con un máximo",
+        "arriba con un mínimo",
+        "la derecha sin extremo",
+        "la izquierda con mínimo",
+        "arriba con un máximo"
+      ],
+      "correct": 1,
+      "explicacion": "Aquí $a = 2 > 0$. Cuando el coeficiente principal es positivo, la parábola abre hacia arriba y su vértice corresponde al valor mínimo de la función."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La altura de una pelota lanzada hacia arriba sigue $H(t) = -5t^2 + 20t + 1$. Dado el signo del coeficiente principal, la trayectoria parabólica tiene",
+      "opts": [
+        "apertura arriba y mínimo",
+        "apertura horizontal y máximo",
+        "apertura abajo y máximo",
+        "apertura abajo y mínimo",
+        "apertura arriba sin extremo"
+      ],
+      "correct": 2,
+      "explicacion": "Como $a = -5 < 0$, el término cuadrático resta cantidades crecientes al alejarse del vértice. En consecuencia, la parábola abre hacia abajo y presenta un valor máximo en el vértice."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se grafican en un mismo plano $f(x) = 5x^2$ y $g(x) = -5x^2$. Respecto a la amplitud de apertura entre ambas ramas parabólicas, se cumple que",
+      "opts": [
+        "f es mucho más ancha",
+        "g es mucho más estrecha",
+        "f no tiene eje vertical",
+        "tienen igual apertura parabólica",
+        "g crece hacia arriba"
+      ],
+      "correct": 3,
+      "explicacion": "La apertura depende del valor absoluto de a. Como $|5| = |-5| = 5$, ambas parábolas tienen exactamente la misma amplitud de apertura, diferenciándose únicamente en el sentido hacia el cual abren."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar las gráficas de $f(x) = 4x^2$, $g(x) = 2x^2$ y $h(x) = x^2$, la parábola cuyas ramas resultan más estrechas respecto al eje vertical es",
+      "opts": [
+        "h(x) por tener menor a",
+        "g(x) por ser valor medio",
+        "todas tienen igual apertura",
+        "h(x) por ser función base",
+        "f(x) por tener mayor |a|"
+      ],
+      "correct": 4,
+      "explicacion": "A mayor valor absoluto de a, la ordenada crece más rápido ante desplazamientos horizontales y las ramas se cierran. Como $|4| > |2| > |1|$, la gráfica más estrecha es f(x)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador busca la curva parabólica más ancha posible entre cinco modelos con coeficientes principales diferentes. El coeficiente que produce la apertura más ancha es",
+      "opts": [
+        "0.25",
+        "-3",
+        "2",
+        "-1.5",
+        "4"
+      ],
+      "correct": 0,
+      "explicacion": "Un menor valor absoluto de a produce ramas más anchas. Comparando valores absolutos: $|0.25| = 0.25$, $|-1.5| = 1.5$, $|2| = 2$, $|-3| = 3$, $|4| = 4$. El menor es 0.25."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa analiza su ganancia $G(x)$ mediante una parábola que pasa de aumentar a disminuir en el punto (6, 40). Ese punto (6, 40) corresponde al",
+      "opts": [
+        "corte con el eje y",
+        "vértice de la parábola",
+        "discriminante de la función",
+        "cero real de la curva",
+        "punto de simetría nula"
+      ],
+      "correct": 1,
+      "explicacion": "El vértice V(h, k) es precisamente el único punto donde la parábola cambia de dirección, separando el tramo creciente del decreciente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la función cuadrática $f(x) = 2x^2 - 12x + 7$, la abscisa h del vértice se obtiene correctamente como",
+      "opts": [
+        "-3",
+        "6",
+        "3",
+        "-6",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "Aplicando $h = -\\frac{b}{2a}$ con $a = 2$ y $b = -12$, resulta $h = -\\frac{-12}{2(2)} = \\frac{12}{4} = 3$. El distractor -3 omite el signo menos inicial y 6 divide entre 2 en lugar de 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que la función $f(x) = x^2 - 6x + 11$ tiene abscisa del vértice $h = 3$, el valor exacto de la ordenada k del vértice es",
+      "opts": [
+        "20",
+        "11",
+        "-2",
+        "2",
+        "5"
+      ],
+      "correct": 3,
+      "explicacion": "Evaluando la función en $x = h = 3$: $k = f(3) = 3^2 - 6(3) + 11 = 9 - 18 + 11 = 2$. El distractor 20 suma en vez de restar 18."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una función cuadrática con coeficiente principal $a = -2$ se ha calculado que su discriminante es $\\Delta = 32$. Utilizando la relación con el discriminante, la ordenada k del vértice vale",
+      "opts": [
+        "-4",
+        "8",
+        "16",
+        "-8",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "Usando $k = -\\frac{\\Delta}{4a}$, sustituimos $\\Delta = 32$ y $a = -2$: $k = -\\frac{32}{4(-2)} = -\\frac{32}{-8} = 4$. El distractor -4 olvida el signo menos de la fórmula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una parábola tiene su vértice ubicado en el punto (-4, 9). La ecuación de la recta vertical que actúa como eje de simetría es",
+      "opts": [
+        "$x = -4$",
+        "$y = 9$",
+        "$x = 9$",
+        "$y = -4$",
+        "$x = 4$"
+      ],
+      "correct": 0,
+      "explicacion": "El eje de simetría es la recta vertical $x = h$. Como el vértice es V(-4, 9), tenemos $h = -4$, por lo que la ecuación del eje es $x = -4$. Confundirla con $y = 9$ toma la recta horizontal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una función cuadrática, los puntos (1, 10) y (7, 10) pertenecen a la misma parábola. Considerando la simetría respecto al eje vertical, el eje pasa por",
+      "opts": [
+        "$x = 3$",
+        "$x = 4$",
+        "$x = 6$",
+        "$x = 8$",
+        "$x = 3.5$"
+      ],
+      "correct": 1,
+      "explicacion": "Dos puntos con igual ordenada equidistan del eje de simetría. El punto medio entre $x = 1$ y $x = 7$ es $(1 + 7) \\div 2 = 4$, por lo que el eje es $x = 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conoce que una parábola corta al eje x en los puntos (-2, 0) y (10, 0). Sin conocer el valor de a, la abscisa h de su vértice es",
+      "opts": [
+        "6",
+        "8",
+        "4",
+        "-4",
+        "5"
+      ],
+      "correct": 2,
+      "explicacion": "Con raíces reales r = -2 y s = 10, se cumple $h = \\frac{r + s}{2} = \\frac{-2 + 10}{2} = \\frac{8}{2} = 4$. El distractor 6 resta en lugar de sumar con signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza $f(x) = -3x^2 + 12x + 5$ para ubicar el lado del plano donde se encuentra su eje de simetría. Dado que a y b tienen signos opuestos, el eje está",
+      "opts": [
+        "a la izquierda del eje y",
+        "coincidiendo con el eje y",
+        "sobre el eje horizontal x",
+        "a la derecha del eje y",
+        "pasando por el origen"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando a y b tienen signos opuestos, el cociente $b \\div a$ es negativo; al aplicar $h = -\\frac{b}{2a}$ resulta positivo ($h = 2$), por lo que el eje queda a la derecha del eje y."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide indicar el dominio natural de la función $f(x) = -3x^2 + 4x - 17$ sin restricciones adicionales. El conjunto correcto de valores permitidos para x es",
+      "opts": [
+        "solo los reales positivos",
+        "solo los enteros reales",
+        "el intervalo desde -17",
+        "los reales salvo el vértice",
+        "todos los números reales"
+      ],
+      "correct": 4,
+      "explicacion": "Una función cuadrática solo realiza sumas y potencias enteras positivas, sin raíces ni divisiones variables. Por ello, su dominio natural abarca todos los números reales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para determinar el rango natural de una función cuadrática $f(x) = a(x - h)^2 + k$, los únicos dos datos estrictamente necesarios son",
+      "opts": [
+        "el signo de a y k",
+        "el valor de h y c",
+        "las dos raíces reales",
+        "el signo de b y c",
+        "el discriminante y h"
+      ],
+      "correct": 0,
+      "explicacion": "El rango queda totalmente determinado por la ordenada k del vértice y por si la parábola abre hacia arriba ($a > 0$) o hacia abajo ($a < 0$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función $f(x) = 3(x - 2)^2 - 5$, cuyo vértice es (2, -5), el rango natural de la función corresponde al intervalo",
+      "opts": [
+        "$(-\\infty, -5]$",
+        "$[-5, +\\infty)$",
+        "$[2, +\\infty)$",
+        "$(-\\infty, 2]$",
+        "$[-5, 2]$"
+      ],
+      "correct": 1,
+      "explicacion": "Como $a = 3 > 0$, la parábola abre hacia arriba y su mínimo es $k = -5$. Por tanto, el rango es $[k, +\\infty) = [-5, +\\infty)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función cuadrática escrita como $g(x) = -2(x + 1)^2 + 9$ tiene como conjunto de imágenes o rango al intervalo",
+      "opts": [
+        "$[9, +\\infty)$",
+        "$[-1, +\\infty)$",
+        "$(-\\infty, 9]$",
+        "$(-\\infty, -1]$",
+        "$[-9, 9]$"
+      ],
+      "correct": 2,
+      "explicacion": "El coeficiente principal es $a = -2 < 0$, de modo que la parábola abre hacia abajo y su máximo es $k = 9$. El rango resulta $(-\\infty, 9]$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil alcanza su punto más alto cuando $f(t) = -4(t - 3)^2 + 50$, donde t es el tiempo en segundos. Sobre esta situación:\nI. El valor máximo es 50.\nII. El máximo ocurre cuando t = 3.\nIII. El valor extremo es 3.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "El valor extremo coincide siempre con la ordenada k (50) y se alcanza en la abscisa h (3). Así, I y II son correctas, mientras III confunde h con k."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El ingreso diario de un taller depende de la cantidad x de artículos vendidos según $I(x) = -x^2 + 40x$. Para maximizar el ingreso diario, se debe determinar",
+      "opts": [
+        "el corte con el eje y",
+        "las dos raíces de I(x)",
+        "el signo de la pendiente",
+        "el discriminante de I(x)",
+        "el vértice de la parábola"
+      ],
+      "correct": 4,
+      "explicacion": "En problemas de modelación de ingresos o áreas donde la función es cuadrática con $a < 0$, la mayor ganancia o mayor área corresponde precisamente al vértice."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el rango de $f(x) = x^2 - 4x + 7$ sabiendo que $x \\in [1, 5]$, la estrategia inicial más adecuada consiste en",
+      "opts": [
+        "expresarla en forma canónica",
+        "calcular solo las dos raíces",
+        "evaluar únicamente en x = 0",
+        "igualar el discriminante a cero",
+        "eliminar el término lineal"
+      ],
+      "correct": 0,
+      "explicacion": "Con dominio restringido, primero se reescribe la función en forma canónica $(x - 2)^2 + 3$ para aislar la variable x en un solo término y evitar acotar $x^2$ y $-4x$ por separado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al transformar $f(x) = (x - 2)^2 + 3$ con $x \\in [0, 5]$, un estudiante resta 2 y obtiene $x - 2 \\in [-2, 3]$. Al elevar al cuadrado ese intervalo, el resultado correcto es",
+      "opts": [
+        "$[4, 9]$",
+        "$[0, 9]$",
+        "$[0, 4]$",
+        "$[-4, 9]$",
+        "$[2, 9]$"
+      ],
+      "correct": 1,
+      "explicacion": "Como el intervalo $[-2, 3]$ contiene al cero, el mínimo valor de su cuadrado es 0 y el máximo es el mayor entre $(-2)^2 = 4$ y $3^2 = 9$, dando $[0, 9]$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función cuadrática con $a = 2$ tiene su vértice en (5, -8). Respecto al comportamiento de crecimiento y decrecimiento de la curva, esta función",
+      "opts": [
+        "crece en todos los reales",
+        "decrece desde 5 hacia adelante",
+        "decrece antes de x = 5",
+        "cambia de sentido en -8",
+        "decrece solo en el origen"
+      ],
+      "correct": 2,
+      "explicacion": "La monotonía cambia exactamente en la abscisa $h = 5$. Como $a > 0$, la parábola primero desciende (decrece en $(-\\infty, 5)$) y después asciende (crece en $(5, +\\infty)$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una curva parabólica responde a la ecuación $f(x) = 3x^2 - 8x - 11$. Las coordenadas exactas del punto donde esta gráfica corta al eje vertical y son",
+      "opts": [
+        "(-11, 0)",
+        "(0, 3)",
+        "(0, -8)",
+        "(0, -11)",
+        "(3, -11)"
+      ],
+      "correct": 3,
+      "explicacion": "El corte con el eje y ocurre cuando $x = 0$, lo que da $(0, c)$. Aquí $c = -11$, por lo que el punto es (0, -11)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa una parábola que atraviesa el eje x en x = -1 y en x = 4. Dichos valores representan exactamente",
+      "opts": [
+        "los coeficientes a y c",
+        "el vértice de la curva",
+        "el valor máximo y mínimo",
+        "las ecuaciones del eje vertical",
+        "las raíces reales de f(x)"
+      ],
+      "correct": 4,
+      "explicacion": "Los cortes con el eje horizontal tienen ordenada cero, por lo que coinciden exactamente con las raíces reales obtenidas al resolver $f(x) = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la función cuadrática $f(x) = 2x^2 - 5x + 3$, el valor numérico exacto de su discriminante $\\Delta$ es",
+      "opts": [
+        "1",
+        "49",
+        "-1",
+        "19",
+        "25"
+      ],
+      "correct": 0,
+      "explicacion": "Con $a = 2$, $b = -5$ y $c = 3$, calculamos $\\Delta = (-5)^2 - 4(2)(3) = 25 - 24 = 1$. El distractor 49 suma $25 + 24$ por error de signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la función $f(x) = x^2 - 3x - 10$, un alumno calcula $\\Delta = 49 > 0$. Sin hallar las raíces, se puede afirmar con seguridad que la gráfica",
+      "opts": [
+        "toca el eje x una vez",
+        "corta al eje x dos veces",
+        "no toca nunca al eje x",
+        "es una recta secante horizontal",
+        "tiene vértice en el origen"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando $\\Delta > 0$, la ecuación $f(x) = 0$ tiene dos raíces reales distintas, lo que geométricamente significa que la parábola corta al eje x en dos puntos diferentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que la parábola $f(x) = x^2 + kx + 9$ toque al eje horizontal x únicamente en su vértice, los posibles valores reales de k son",
+      "opts": [
+        "solo 6",
+        "solo -6",
+        "6 y -6",
+        "9 y -9",
+        "3 y -3"
+      ],
+      "correct": 2,
+      "explicacion": "Tocar al eje x solo en el vértice exige $\\Delta = 0$. Entonces $k^2 - 4(1)(9) = 0$, de donde $k^2 = 36$, resultando $k = 6$ o $k = -6$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan las características de $f(x) = x^2 + 2x + 5$. Respecto a su comportamiento:\nI. Su discriminante vale -16.\nII. Tiene dos raíces reales distintas.\nIII. Nunca corta al eje x.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Calculamos $\\Delta = 2^2 - 4(1)(5) = 4 - 20 = -16 < 0$. Al ser negativo no existen raíces reales y la curva nunca corta al eje x. Así, I y III son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función $f(x) = ax^2 + bx + c$ debe comportarse como un trinomio positivo ($f(x) > 0$ para todo real). Las condiciones simultáneas obligatorias son",
+      "opts": [
+        "a < 0 y $\\Delta > 0$",
+        "a > 0 y $\\Delta > 0$",
+        "a > 0 y $\\Delta = 0$",
+        "a < 0 y $\\Delta < 0$",
+        "a > 0 y $\\Delta < 0$"
+      ],
+      "correct": 4,
+      "explicacion": "Un trinomio positivo exige que la parábola abra hacia arriba ($a > 0$) y que no corte ni toque al eje x ($\\Delta < 0$), asegurando valores estrictamente mayores que cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para garantizar que $f(x) = -x^2 + 4x + m$ resulte siempre negativa para cualquier valor real de x, el parámetro m debe cumplir",
+      "opts": [
+        "m < -4",
+        "m > -4",
+        "m < 4",
+        "m > 4",
+        "m = -4"
+      ],
+      "correct": 0,
+      "explicacion": "Ya tenemos $a = -1 < 0$. Falta exigir $\\Delta < 0$: $4^2 - 4(-1)(m) < 0$ da $16 + 4m < 0$, luego $4m < -16$ y $m < -4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante resuelve la inecuación $x^2 + 2x + 7 > 0$ y comprueba que $a = 1 > 0$ y $\\Delta = -24 < 0$. Por esta propiedad, el conjunto solución de la inecuación es",
+      "opts": [
+        "el conjunto vacío",
+        "todos los números reales",
+        "solo el punto del vértice",
+        "únicamente los reales positivos",
+        "los reales distintos de cero"
+      ],
+      "correct": 1,
+      "explicacion": "Como el trinomio es positivo para todo x real, la desigualdad $x^2 + 2x + 7 > 0$ se cumple sin excepción, de modo que el conjunto solución abarca todos los reales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar la intersección entre la parábola $y = x^2 + 3x + 1$ y la recta $y = x + 4$, la ecuación cuadrática resultante al igualar ambas expresiones es",
+      "opts": [
+        "$x^2 + 4x + 5 = 0$",
+        "$x^2 + 2x + 5 = 0$",
+        "$x^2 + 2x - 3 = 0$",
+        "$x^2 - 2x - 3 = 0$",
+        "$x^2 + 3x - 3 = 0$"
+      ],
+      "correct": 2,
+      "explicacion": "Igualamos $x^2 + 3x + 1 = x + 4$. Agrupando al lado izquierdo queda $x^2 + (3 - 1)x + (1 - 4) = 0$, es decir $x^2 + 2x - 3 = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al igualar una parábola con una recta oblicua, se obtiene la ecuación $x^2 - 5x + 4 = 0$. Evaluando su discriminante, la recta resulta",
+      "opts": [
+        "exterior sin puntos comunes",
+        "tangente en un punto",
+        "paralela al eje vertical",
+        "secante en dos puntos",
+        "coincidente con la curva"
+      ],
+      "correct": 3,
+      "explicacion": "El discriminante es $\\Delta = (-5)^2 - 4(1)(4) = 25 - 16 = 9 > 0$. Al ser positivo, existen dos puntos de corte y la recta es secante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una recta no vertical es tangente a una parábola cuando, al igualar sus ecuaciones, el discriminante de la cuadrática formada resulta",
+      "opts": [
+        "mayor que cero",
+        "menor que cero",
+        "igual al coeficiente a",
+        "mayor que el vértice",
+        "igual a cero"
+      ],
+      "correct": 4,
+      "explicacion": "Cuando $\\Delta = 0$, la ecuación igualada posee una única raíz real doble, lo que indica un solo punto de tangencia entre ambas gráficas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dadas la parábola $y = x^2 + 2$ y la recta $y = 2x - 3$, se igualan para obtener $x^2 - 2x + 5 = 0$. Por su discriminante, la recta respecto a la parábola es",
+      "opts": [
+        "exterior sin cortes",
+        "secante con dos cortes",
+        "tangente en el vértice",
+        "vertical paralela al eje",
+        "secante en el origen"
+      ],
+      "correct": 0,
+      "explicacion": "Calculamos $\\Delta = (-2)^2 - 4(1)(5) = 4 - 20 = -16 < 0$. Al no existir soluciones reales, la recta es exterior y no comparte ningún punto con la parábola."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que toda recta que interseca a una parábola en un solo punto es tangente. Al analizar la recta vertical $x = 3$ frente a $y = x^2$, se concluye que",
+      "opts": [
+        "es tangente porque corta once veces",
+        "es un caso límite no tangente",
+        "no corta nunca a la parábola",
+        "corta a la parábola en dos puntos",
+        "tiene discriminante estrictamente positivo"
+      ],
+      "correct": 1,
+      "explicacion": "La recta vertical $x = 3$ es paralela al eje de simetría y corta a la parábola en un único punto (3, 9), pero constituye un caso límite que no se considera recta tangente."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una parábola tiene raíces reales en $x = -2$ y $x = 6$, y además su coeficiente principal es $a = 1$. Evaluando la ordenada del vértice $k = f(h)$, el valor absoluto de k que corresponde al mínimo de la función es",
+      "opts": [
+        "16",
+        "12",
+        "8",
+        "4",
+        "20"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por simetría entre las raíces r = -2 y s = 6, la abscisa del vértice es $h = \\frac{-2 + 6}{2} = 2$.\n2. Usando la forma factorizada $f(x) = 1(x + 2)(x - 6)$, evaluamos $k = f(2) = (2 + 2)(2 - 6) = 4(-4) = -16$.\n3. El valor absoluto de la ordenada mínima es $|-16| = 16$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analiza la función cuadrática $f(x) = -2x^2 + 8$ en el plano cartesiano. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Su eje de simetría coincide con el eje vertical y.",
+          "correct": true
+        },
+        {
+          "texto": "La parábola presenta un valor mínimo en el vértice.",
+          "correct": false
+        },
+        {
+          "texto": "Corta al eje y en el punto (0, 8).",
+          "correct": true
+        },
+        {
+          "texto": "No tiene cortes con el eje horizontal x.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como $b = 0$, el eje de simetría es $x = 0$ (eje y): verdadero.\n2. Como $a = -2 < 0$, la parábola abre hacia abajo y tiene un máximo, no un mínimo: falso.\n3. Evaluando en $x = 0$ se obtiene $(0, c) = (0, 8)$: verdadero.\n4. Calculando $\\Delta = 0^2 - 4(-2)(8) = 64 > 0$, sí existen dos cortes reales con x: falso."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para $f(x) = 2x^2 - 8x + 11$, la abscisa del vértice vale ___1___, su ordenada mínima es ___2___ y su rango natural es ___3___.",
+      "opts": [
+        [
+          "-2",
+          "3",
+          "$[3, +\\infty)$"
+        ],
+        [
+          "2",
+          "3",
+          "$[3, +\\infty)$"
+        ],
+        [
+          "2",
+          "11",
+          "$[11, +\\infty)$"
+        ],
+        [
+          "4",
+          "3",
+          "$(-\\infty, 3]$"
+        ],
+        [
+          "2",
+          "3",
+          "$(-\\infty, 3]$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos la abscisa: $h = -\\frac{-8}{2(2)} = 2$.\n2. Hallamos la ordenada: $k = f(2) = 2(4) - 8(2) + 11 = 8 - 16 + 11 = 3$.\n3. Como $a = 2 > 0$, la parábola abre hacia arriba y su rango es $[3, +\\infty)$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada función cuadrática con la característica geométrica que le corresponde según su coeficiente principal y discriminante:",
+      "columnaA": [
+        "1. $f(x) = x^2 + 2x + 5$",
+        "2. $g(x) = -x^2 + 4x - 4$",
+        "3. $h(x) = 2x^2 - 5x - 3$"
+      ],
+      "columnaB": [
+        "a) Abre hacia abajo y toca al eje x una vez.",
+        "b) Abre hacia arriba y corta al eje x dos veces.",
+        "c) Abre hacia arriba y nunca corta al eje x."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $f(x)$, $a = 1 > 0$ y $\\Delta = 4 - 20 = -16 < 0$: abre arriba sin cortar x (1c).\n2. En $g(x)$, $a = -1 < 0$ y $\\Delta = 16 - 16 = 0$: abre abajo y toca x en el vértice (2a).\n3. En $h(x)$, $a = 2 > 0$ y $\\Delta = 25 + 24 = 49 > 0$: abre arriba y corta x dos veces (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una parábola tiene vértice en (3, -4) y corta al eje y en (0, 5). Si se expresa en forma canónica $f(x) = a(x - h)^2 + k$, el valor numérico de $f(5)$ es",
+      "opts": [
+        "4",
+        "1",
+        "2",
+        "0",
+        "5"
+      ],
+      "correct": 3,
+      "explicacion": "1. Con el vértice (3, -4), escribimos $f(x) = a(x - 3)^2 - 4$.\n2. Usando el corte (0, 5): $5 = a(0 - 3)^2 - 4$ implica $9a = 9$, así $a = 1$.\n3. Evaluamos en $x = 5$: $f(5) = 1(5 - 3)^2 - 4 = 4 - 4 = 0$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El ingreso diario (en soles) de un pequeño negocio por vender x polos es $I(x) = -2x^2 + 80x$, con $x \\ge 0$. Analice las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El ingreso máximo se obtiene vendiendo 20 polos.",
+          "correct": true
+        },
+        {
+          "texto": "El ingreso máximo alcanza los 800 soles.",
+          "correct": true
+        },
+        {
+          "texto": "Si se venden 40 polos el ingreso sigue aumentando.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La abscisa del vértice es $h = -\\frac{80}{2(-2)} = 20$ polos: verdadero.\n2. Evaluando $k = I(20) = -2(400) + 80(20) = -800 + 1600 = 800$ soles: verdadero.\n3. En $x = 40$ el ingreso es $I(40) = -2(1600) + 3200 = 0$; tras el vértice la función decrece: falso."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El área rectangular cercada se modela con $A(x) = -x^2 + 24x$. Al completar cuadrados queda $-(x - 12)^2 +$ ___1___, logrando el área máxima con $x =$ ___2___ y valor máximo igual a ___3___.",
+      "opts": [
+        [
+          "144",
+          "12",
+          "24"
+        ],
+        [
+          "24",
+          "12",
+          "144"
+        ],
+        [
+          "144",
+          "24",
+          "144"
+        ],
+        [
+          "12",
+          "12",
+          "24"
+        ],
+        [
+          "144",
+          "12",
+          "144"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Completamos cuadrados: $-x^2 + 24x = -(x^2 - 24x + 144) + 144 = -(x - 12)^2 + 144$.\n2. La abscisa del vértice es $h = 12$ y el valor máximo es $k = 144$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Frente a la parábola $y = x^2 + 1$, relacione cada recta dada con su posición relativa respecto a la curva:",
+      "columnaA": [
+        "1. $y = 2x$",
+        "2. $y = 3x - 5$",
+        "3. $y = 4$"
+      ],
+      "columnaB": [
+        "a) Recta exterior (ningún corte).",
+        "b) Recta tangente (un punto de tangencia).",
+        "c) Recta secante (dos cortes distintos)."
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1. $x^2 + 1 = 2x$ da $x^2 - 2x + 1 = 0$, $\\Delta = 4 - 4 = 0$: tangente (1b).\n2. $x^2 + 1 = 3x - 5$ da $x^2 - 3x + 6 = 0$, $\\Delta = 9 - 24 = -15 < 0$: exterior (2a).\n3. $x^2 + 1 = 4$ da $x^2 - 3 = 0$, $\\Delta = 0 + 12 = 12 > 0$: secante (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se define la función $f(x) = x^2 - 6x + 13$ únicamente para el dominio restringido $x \\in [1, 6]$. Si M es el valor máximo y m es el valor mínimo que toma f(x) en dicho intervalo, la suma $M + m$ es igual a",
+      "opts": [
+        "12",
+        "15",
+        "17",
+        "21",
+        "19"
+      ],
+      "correct": 2,
+      "explicacion": "1. Pasamos a forma canónica: $f(x) = (x - 3)^2 + 4$.\n2. Restamos 3 al dominio: $x - 3 \\in [-2, 3]$.\n3. Como incluye al cero, al elevar al cuadrado obtenemos $(x - 3)^2 \\in [0, 9]$.\n4. Sumamos 4: $f(x) \\in [4, 13]$, así $m = 4$ y $M = 13$.\n5. La suma es $13 + 4 = 17$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La recta $y = 4x + q$ resulta tangente a la parábola $y = x^2 + 2x + 5$. El valor numérico exacto de q que garantiza esa única intersección es",
+      "opts": [
+        "2",
+        "3",
+        "6",
+        "4",
+        "5"
+      ],
+      "correct": 3,
+      "explicacion": "1. Igualamos ambas expresiones: $x^2 + 2x + 5 = 4x + q$, obteniendo $x^2 - 2x + (5 - q) = 0$.\n2. Para que sea tangente, imponemos $\\Delta = 0$: $(-2)^2 - 4(1)(5 - q) = 0$.\n3. Resolvemos: $4 - 20 + 4q = 0$, luego $4q = 16$ y $q = 4$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere la función cuadrática $f(x) = 2x^2 + 4x + c$ con c constante real. Analice las afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "Si $c = 5$, la función es un trinomio positivo para todo real.",
+          "correct": true
+        },
+        {
+          "texto": "El eje de simetría cambia cuando se modifica el valor de c.",
+          "correct": false
+        },
+        {
+          "texto": "Si $c = 2$, la parábola toca al eje x en su vértice.",
+          "correct": true
+        },
+        {
+          "texto": "Si $c = 0$, la gráfica pasa por el origen.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Para $c = 5$: $a = 2 > 0$ y $\\Delta = 16 - 40 = -24 < 0$, es trinomio positivo: verdadero.\n2. El eje depende de $h = -\\frac{b}{2a} = -1$, independiente de c: falso.\n3. Para $c = 2$: $\\Delta = 16 - 16 = 0$, toca x en el vértice: verdadero.\n4. Para $c = 0$, $f(0) = 0$, pasa por (0, 0): verdadero."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una función $f(x) = ax^2 + bx + 6$ tiene raíces r = 2 y s = 6. Su eje de simetría es $x =$ ___1___, el valor del coeficiente a es ___2___ y su ordenada mínima vale ___3___.",
+      "opts": [
+        [
+          "3",
+          "0.5",
+          "-2"
+        ],
+        [
+          "4",
+          "1",
+          "-4"
+        ],
+        [
+          "2",
+          "0.5",
+          "-2"
+        ],
+        [
+          "4",
+          "0.5",
+          "2"
+        ],
+        [
+          "4",
+          "0.5",
+          "-2"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Por simetría de raíces: $h = \\frac{2 + 6}{2} = 4$.\n2. En forma factorizada $f(x) = a(x - 2)(x - 6)$, usamos $(0, 6)$: $6 = a(-2)(-6) = 12a$, así $a = 0.5$.\n3. Evaluamos $k = f(4) = 0.5(4 - 2)(4 - 6) = 0.5(2)(-2) = -2$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Para la función $f(x) = -x^2 + 6x - 10$, relacione cada aspecto analizado con su conclusión matemática correcta:",
+      "columnaA": [
+        "1. Signo de $f(x)$ en todos los reales",
+        "2. Intervalo donde la función decrece",
+        "3. Rango natural de la función"
+      ],
+      "columnaB": [
+        "a) $(-\\infty, -1]$",
+        "b) Siempre negativa ($a < 0$ y $\\Delta < 0$)",
+        "c) $(3, +\\infty)$"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Como $a = -1 < 0$ y $\\Delta = 36 - 40 = -4 < 0$, la función es siempre negativa (1b).\n2. La abscisa del vértice es $h = -\\frac{6}{2(-1)} = 3$; como abre hacia abajo, decrece en $(3, +\\infty)$ (2c).\n3. La ordenada es $k = f(3) = -9 + 18 - 10 = -1$, por lo que su rango es $(-\\infty, -1]$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la función cuadrática $f(x) = x^2 - 8x + m$, se exige que sea un trinomio positivo y que además m sea el menor número entero que lo cumpla. Con ese valor de m, la ordenada mínima k de la parábola es",
+      "opts": [
+        "4",
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correct": 1,
+      "explicacion": "1. Ya tenemos $a = 1 > 0$. Para ser trinomio positivo exigimos $\\Delta < 0$: $(-8)^2 - 4(1)(m) < 0$.\n2. Despejando: $64 - 4m < 0$ implica $m > 16$.\n3. El menor entero mayor que 16 es $m = 17$.\n4. Con $m = 17$, el vértice tiene $h = 4$ y $k = 4^2 - 8(4) + 17 = 16 - 32 + 17 = 1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza $f(x) = -x^2 + 4x + 5$ en el dominio restringido $x \\in [0, 3]$. Evalúa:\nI. El vértice (2, 9) pertenece al dominio restringido.\nII. La función alcanza su valor máximo en $x = 2$.\nIII. En dicho intervalo, el valor mínimo ocurre en $x = 3$.\nIV. El rango restringido es $[5, 9]$.\nSon correctas",
+      "opts": [
+        "II, III y IV",
+        "I y II",
+        "I, II y IV",
+        "I, III y IV",
+        "Solo I y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Forma canónica: $f(x) = -(x - 2)^2 + 9$; el vértice (2, 9) tiene $h = 2 \\in [0, 3]$ (I correcta).\n2. Como abre abajo, el máximo es 9 en $x = 2$ (II correcta).\n3. En los extremos: $f(0) = 5$ y $f(3) = 8$, así el mínimo ocurre en $x = 0$, no en 3 (III falsa).\n4. Por tanto el rango restringido es $[5, 9]$ (IV correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una parábola $P(x) = ax^2 + bx + c$ abre hacia arriba, corta al eje x en (-1, 0) y (5, 0), y corta al eje y en (0, -5). Respecto a P(x):\nI. El coeficiente principal vale $a = 1$.\nII. El eje de simetría es la recta $x = 2$.\nIII. El valor mínimo es -9.\nIV. La recta $y = -10$ es exterior a la parábola.\nSon correctas",
+      "opts": [
+        "I, II y III",
+        "I, II y IV",
+        "II, III y IV",
+        "I, II, III y IV",
+        "Solo I y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por raíces: $P(x) = a(x + 1)(x - 5)$. Con (0, -5): $-5 = a(1)(-5) = -5a$, luego $a = 1$ (I correcta).\n2. Eje: $h = (-1 + 5) \\div 2 = 2$ (II correcta).\n3. Mínimo: $k = P(2) = (3)(-3) = -9$ (III correcta).\n4. Como el rango es $[-9, +\\infty)$, la recta $y = -10$ queda por debajo y es exterior (IV correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan dos funciones cuadráticas: $f(x) = 3(x - 1)^2 - 12$ y $g(x) = -\\frac{1}{2}(x - 1)^2 + 2$. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Ambas parábolas comparten el mismo eje de simetría.",
+          "correct": true
+        },
+        {
+          "texto": "Las ramas de g(x) son más anchas que las de f(x).",
+          "correct": true
+        },
+        {
+          "texto": "Ambas funciones tienen valores extremos del mismo tipo.",
+          "correct": false
+        },
+        {
+          "texto": "El punto (1, 2) es el punto más bajo de g(x).",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Ambas tienen $h = 1$, luego comparten el eje $x = 1$: verdadero.\n2. Como $|-0.5| < |3|$, las ramas de g son más anchas: verdadero.\n3. f abre hacia arriba (mínimo) y g hacia abajo (máximo): falso.\n4. El punto (1, 2) es el máximo (más alto) de g(x): falso."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al intersectar $y = x^2 + 3$ con $y = mx + 2$, resulta $x^2 - mx + 1 = 0$. Para ser tangente con $m > 0$, se cumple $m =$ ___1___, el punto de tangencia es (1, ___2___) y el discriminante vale ___3___.",
+      "opts": [
+        [
+          "2",
+          "4",
+          "1"
+        ],
+        [
+          "-2",
+          "4",
+          "0"
+        ],
+        [
+          "2",
+          "2",
+          "0"
+        ],
+        [
+          "4",
+          "4",
+          "0"
+        ],
+        [
+          "2",
+          "4",
+          "0"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Para que la recta sea tangente, $\\Delta = (-m)^2 - 4(1)(1) = m^2 - 4 = 0$.\n2. Con la condición $m > 0$, obtenemos $m = 2$.\n3. Sustituimos $m = 2$ en $x^2 - 2x + 1 = 0$, cuya única raíz doble es $x = 1$; evaluando en la recta $y = 2(1) + 2 = 4$, dando el punto (1, 4)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre una función cuadrática $f(x) = ax^2 + bx + c$ con la consecuencia necesaria que se deduce:",
+      "columnaA": [
+        "1. $a < 0$ y su vértice es (3, -2)",
+        "2. $a > 0$, $b < 0$ y $c = 0$",
+        "3. $a = 0$ y $b \\ne 0$"
+      ],
+      "columnaB": [
+        "a) Pasa por el origen y su eje está a la derecha.",
+        "b) Deja de ser parábola y pasa a ser lineal.",
+        "c) Su función es siempre negativa para todo real."
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Si abre hacia abajo y su máximo es $k = -2 < 0$, toda la curva queda bajo el eje x (1c).\n2. Si $c = 0$ pasa por el origen, y al tener a y b signos opuestos, $h > 0$ (eje a la derecha) (2a).\n3. Si $a = 0$ y $b \\ne 0$, la función se reduce a $bx + c$, que es lineal (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una parábola $y = x^2 - 4x + 7$ es cortada por la recta horizontal $y = 12$ en dos puntos A y B. Si además el vértice de la parábola es V, la suma de la distancia horizontal entre A y B más la ordenada del vértice V resulta",
+      "opts": [
+        "6",
+        "9",
+        "8",
+        "7",
+        "10"
+      ],
+      "correct": 1,
+      "explicacion": "1. Igualamos $x^2 - 4x + 7 = 12$, resultando $x^2 - 4x - 5 = 0$.\n2. Factorizando: $(x - 5)(x + 1) = 0$, por lo que los cortes ocurren en $x = -1$ y $x = 5$.\n3. La distancia horizontal entre A y B es $5 - (-1) = 6$.\n4. Para el vértice V: $h = -\\frac{-4}{2(1)} = 2$ y $k = 2^2 - 4(2) + 7 = 3$.\n5. Sumando ambos resultados: $6 + 3 = 9$."
+    }
+  ]
+}

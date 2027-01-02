@@ -1,0 +1,1248 @@
+{
+  "curso": "Aritmética",
+  "tema": "Relación de pertenencia, Cardinalidad, Relación de inclusión y Conjunto potencia",
+  "glosario": {
+    "Conjunto potencia": "Conjunto formado por todos los subconjuntos posibles.",
+    "Subconjunto": "Conjunto cuyos elementos pertenecen a otro conjunto.",
+    "Subconjunto propio": "Subconjunto incluido en otro sin ser igual.",
+    "Conjunto vacío": "Conjunto que carece totalmente de elementos.",
+    "Cardinalidad": "Número de elementos distintos de un conjunto.",
+    "Conjunto finito": "Conjunto con cantidad limitada de elementos.",
+    "Conjunto infinito": "Conjunto con cantidad ilimitada de elementos.",
+    "Conjuntos coordinables": "Conjuntos que comparten exactamente la misma cardinalidad.",
+    "Conjuntos equivalentes": "Conjuntos que poseen igual número de elementos.",
+    "Conjuntos comparables": "Conjuntos donde uno está incluido en el otro.",
+    "Propiedad reflexiva": "Todo conjunto está incluido en sí mismo.",
+    "Propiedad antisimétrica": "Inclusión mutua implica igualdad entre ambos conjuntos.",
+    "Propiedad transitiva": "Tres inclusiones consecutivas pueden encadenarse ordenadamente.",
+    "Inclusión": "Relación de contención entre dos conjuntos.",
+    "Pertenencia": "Vínculo entre un elemento y su conjunto."
+  },
+  "theory": [
+    {
+      "titulo": "Conjunto potencia",
+      "puntos": [
+        {
+          "texto": "El «conjunto potencia» P(A) reúne todos los subconjuntos de A.",
+          "explicacion": "Esta agrupación transforma todas las selecciones posibles del conjunto original en una nueva colección de segundo nivel. Sirve como estructura base para analizar cuántas agrupaciones distintas pueden formarse a partir de A sin omitir ningún caso."
+        },
+        {
+          "texto": "Cada subconjunto de A funciona como elemento de «P(A)».",
+          "explicacion": "A diferencia de A, cuyos elementos son objetos individuales, los integrantes de P(A) son conjuntos completos. Por eso, al evaluar si un subconjunto está dentro de P(A), la relación que corresponde usar es la pertenencia y no la inclusión."
+        },
+        {
+          "texto": "El «conjunto vacío» pertenece siempre a todo conjunto potencia.",
+          "explicacion": "Como el vacío está incluido en cualquier conjunto A, constituye automáticamente un subconjunto válido de A. Al reunir todos los subconjuntos dentro de P(A), el vacío aparece inevitablemente como uno de sus elementos, incluso cuando A no tiene elementos."
+        },
+        {
+          "texto": "El conjunto potencia permite contar «agrupaciones posibles» de un conjunto.",
+          "explicacion": "Se aplica cuando se necesita enumerar o cuantificar todas las combinaciones posibles de los elementos de A, desde la selección vacía hasta la colección completa. Funciona porque cada agrupación válida corresponde exactamente a un subconjunto distinto."
+        },
+        {
+          "texto": "El «número de subconjuntos» de A equivale a $2^{n}$.",
+          "explicacion": "La expresión calcula n(P(A)) elevando dos a la cantidad de elementos distintos de A. Si n = 3, se sustituye en la fórmula para obtener $2^{3} = 2 \\times 2 \\times 2 = 8$ subconjuntos en total, contando al vacío y al propio conjunto A."
+        },
+        {
+          "texto": "La letra «n» representa el cardinal n(A) del conjunto.",
+          "explicacion": "En la fórmula de la cantidad de subconjuntos, el exponente depende únicamente de cuántos elementos distintos contiene A. Si un conjunto presenta elementos repetidos, primero se descartan las repeticiones antes de determinar el valor de n."
+        },
+        {
+          "texto": "El total suma subconjuntos desde cero hasta «n elementos».",
+          "explicacion": "Cada subconjunto se clasifica según su tamaño: cero elementos, un elemento, dos elementos y así sucesivamente hasta llegar a n. Por ejemplo, si n = 3, los conteos por tamaño son 1 de cero, 3 de uno, 3 de dos y 1 de tres; al sumar $1 + 3 + 3 + 1$ se obtiene 8."
+        },
+        {
+          "texto": "El «mínimo cardinal» posible de P(A) es uno.",
+          "explicacion": "Este caso límite ocurre cuando A es el conjunto vacío, cuya cardinalidad es n = 0. Al sustituir en la fórmula resulta $2^{0} = 1$, porque el único subconjunto que posee el vacío es él mismo."
+        },
+        {
+          "texto": "El número de «subconjuntos propios» equivale a $2^{n} - 1$.",
+          "explicacion": "A partir del total de subconjuntos se descuenta exactamente uno para dejar fuera al propio conjunto A. Si n = 3, primero se calcula $2^{3} = 8$ y luego se resta $8 - 1 = 7$ subconjuntos propios."
+        },
+        {
+          "texto": "Se resta «uno» para excluir al propio conjunto A.",
+          "explicacion": "El propio conjunto A cumple la inclusión en sí mismo, pero no cumple la condición de ser diferente de A. Por esa razón, descontar la unidad separa los subconjuntos propios del único subconjunto no propio."
+        },
+        {
+          "texto": "Los subconjuntos de «k elementos» se cuentan con combinaciones.",
+          "explicacion": "Se usa la fórmula combinatoria $C(n, k)$ cuando interesa únicamente el grupo de tamaño k y no el orden interno. Para n = 3 y k = 2, se calcula $C(3, 2) = 3! \\div (2! \\times 1!) = 6 \\div 2 = 3$ subconjuntos distintos de dos elementos."
+        },
+        {
+          "texto": "Si A está incluido en B, «P(A)» está incluido en P(B).",
+          "explicacion": "Cuando todo elemento de A pertenece también a B, cualquier subconjunto formado con elementos de A también es un subconjunto de B. Esta consecuencia permite trasladar la relación de inclusión entre dos conjuntos hacia sus respectivos conjuntos potencia."
+        },
+        {
+          "texto": "Si un elemento pertenece a P(A), está incluido en «A».",
+          "explicacion": "La equivalencia se debe a que P(A) contiene exclusivamente subconjuntos de A. Por lo tanto, afirmar pertenencia respecto a P(A) significa exactamente lo mismo que afirmar inclusión respecto al conjunto original A."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación de inclusión",
+      "puntos": [
+        {
+          "texto": "La «inclusión» relaciona dos conjuntos cuando el primero cabe entero.",
+          "explicacion": "Se evalúa verificando uno por uno que ninguno de los elementos del primer conjunto quede fuera del segundo. Es un vínculo exclusivo entre colecciones y nunca se emplea para comparar un elemento suelto con un conjunto."
+        },
+        {
+          "texto": "La notación «$A \\subseteq B$» exige todo elemento de A en B.",
+          "explicacion": "Basta comprobar que cada integrante de A figura también dentro de B para validar la inclusión. Si ambos conjuntos poseen exactamente los mismos elementos, la afirmación sigue siendo verdadera."
+        },
+        {
+          "texto": "Se escribe «$A \\not\\subset B$» si falta algún elemento en B.",
+          "explicacion": "Para refutar una inclusión no es necesario que todos los elementos sean distintos. La existencia de un solo elemento presente en A y ausente en B basta para que la relación deje de cumplirse."
+        },
+        {
+          "texto": "La inclusión establece «jerarquías» entre colecciones o categorías.",
+          "explicacion": "Se aplica cuando una clase más específica queda contenida dentro de una clase más general. Esto permite ordenar conjuntos según si comparten todos los requisitos de otro conjunto mayor."
+        },
+        {
+          "texto": "Todo conjunto es «subconjunto de sí mismo» por propiedad reflexiva.",
+          "explicacion": "Cualquier elemento tomado de A pertenece evidentemente al mismo A, por lo que no existe ningún elemento que incumpla la condición de inclusión. Por esta razón, la inclusión de un conjunto consigo mismo es siempre verdadera."
+        },
+        {
+          "texto": "La propiedad «antisimétrica» garantiza igualdad con inclusión mutua.",
+          "explicacion": "Si A está incluido en B y al mismo tiempo B está incluido en A, ningún conjunto puede tener un elemento ausente en el otro. En consecuencia, ambos reúnen exactamente los mismos elementos y son conjuntos iguales."
+        },
+        {
+          "texto": "La propiedad «transitiva» permite encadenar tres inclusiones seguidas.",
+          "explicacion": "Cuando todos los elementos de A están en B y todos los de B están en C, los elementos de A quedan necesariamente dentro de C. Esto permite deducir contención indirecta sin revisar nuevamente los elementos iniciales."
+        },
+        {
+          "texto": "El «conjunto vacío» está incluido en cualquier conjunto.",
+          "explicacion": "Como carece de elementos, no existe ningún integrante del vacío que pueda faltar dentro de otro conjunto A. Por ese motivo se cumple sin excepción incluso cuando A también es vacío."
+        },
+        {
+          "texto": "Dos conjuntos son «comparables» si uno contiene al otro.",
+          "explicacion": "La condición se satisface cuando A está incluido en B o cuando B está incluido en A. Si cada uno posee al menos un elemento que falta en el otro, dejan de ser comparables por inclusión."
+        },
+        {
+          "texto": "Un «subconjunto propio» cumple inclusión sin igualdad entre conjuntos.",
+          "explicacion": "En la notación $A \\subset B$, todos los elementos de A deben estar en B y además B debe conservar al menos un elemento ausente en A. Esta exigencia diferencia la inclusión estricta de la inclusión que admite igualdad."
+        },
+        {
+          "texto": "El propio conjunto A no es «subconjunto propio» de sí mismo.",
+          "explicacion": "Aunque A cumple la inclusión en A, ambos son iguales y no existe ningún elemento adicional que los diferencie. Por eso A queda clasificado como subconjunto no propio o impropio."
+        },
+        {
+          "texto": "El conjunto vacío es «subconjunto propio» de todo conjunto no vacío.",
+          "explicacion": "Si A posee al menos un elemento, el vacío está incluido en A y al mismo tiempo es distinto de A. El único caso en que el vacío deja de ser subconjunto propio ocurre frente a otro conjunto vacío."
+        }
+      ]
+    },
+    {
+      "titulo": "Cardinalidad",
+      "puntos": [
+        {
+          "texto": "La «cardinalidad» n(A) cuenta los elementos distintos de A.",
+          "explicacion": "Mide el tamaño real de una colección contando únicamente los objetos diferentes que la integran. Esta cantidad determina de forma directa otros resultados posteriores, como el número de subconjuntos."
+        },
+        {
+          "texto": "La notación «#(A)» también representa la cardinalidad de A.",
+          "explicacion": "Ambos símbolos, n(A) y #(A), cumplen exactamente la misma función al expresar cuántos elementos diferentes posee un conjunto. Reconocer las dos escrituras evita confusiones al leer enunciados matemáticos."
+        },
+        {
+          "texto": "Los «elementos repetidos» se cuentan una sola vez.",
+          "explicacion": "En un conjunto, repetir un elemento entre llaves no agrega nuevos integrantes ni modifica su contenido. Por ejemplo, si se escribe un mismo valor dos veces, se considera una sola unidad al determinar n(A)."
+        },
+        {
+          "texto": "La cardinalidad mide el «tamaño» de un conjunto finito.",
+          "explicacion": "Se aplica cuando es posible finalizar el conteo de todos los elementos diferentes de una colección. Permite cuantificar y comparar conjuntos según la cantidad exacta de integrantes que reúnen."
+        },
+        {
+          "texto": "El conjunto vacío tiene cardinalidad igual a «cero».",
+          "explicacion": "Al carecer de elementos, el conteo de integrantes distintos resulta nulo. Este valor actúa como el piso mínimo de la cardinalidad y nunca puede ser un número negativo."
+        },
+        {
+          "texto": "Un conjunto «finito» tiene una cantidad limitada de elementos.",
+          "explicacion": "Significa que el proceso de conteo termina en un número natural específico. Esta condición resulta indispensable para aplicar la fórmula finita del cardinal del conjunto potencia."
+        },
+        {
+          "texto": "Un conjunto «infinito» tiene una cantidad ilimitada de elementos.",
+          "explicacion": "Su conteo no puede completarse con un número finito porque siempre existen más elementos que considerar. En este caso no se puede asignar un valor entero finito a n(A)."
+        },
+        {
+          "texto": "Dos conjuntos «coordinables» comparten la misma cardinalidad.",
+          "explicacion": "Cuando sus elementos pueden emparejarse uno a uno sin que sobre ninguno, ambos conjuntos tienen exactamente el mismo tamaño. No necesitan contener los mismos objetos, solo coincidir en cantidad."
+        },
+        {
+          "texto": "Dos conjuntos «equivalentes» comparten la misma cardinalidad.",
+          "explicacion": "Esta denominación resalta que dos conjuntos distintos pueden poseer el mismo valor de n(A). Se diferencia de la igualdad porque la igualdad exige coincidencia de elementos, no únicamente de cantidad."
+        },
+        {
+          "texto": "La cardinalidad sirve de base para calcular el «conjunto potencia».",
+          "explicacion": "Antes de hallar cuántos subconjuntos existen, resulta indispensable conocer primero el valor exacto de n(A). Cualquier error al omitir repeticiones o al contar elementos altera exponencialmente el resultado de $2^{n}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación de pertenencia",
+      "puntos": [
+        {
+          "texto": "La «pertenencia» vincula un elemento con el conjunto que lo contiene.",
+          "explicacion": "El símbolo $\\in$ se coloca siempre con el elemento a la izquierda y el conjunto a la derecha. Sirve para declarar formalmente que un objeto individual forma parte de esa colección."
+        },
+        {
+          "texto": "La pertenencia no vincula «dos elementos» entre sí.",
+          "explicacion": "Un elemento individual carece de estructura de colección respecto a otro objeto del mismo nivel. Por eso no tiene sentido lógico afirmar que un elemento pertenece a otro elemento."
+        },
+        {
+          "texto": "La pertenencia no vincula «dos conjuntos» entre sí.",
+          "explicacion": "Para comparar dos conjuntos en términos de contención corresponde emplear la relación de inclusión y no la pertenencia. Solo se usa pertenencia con un conjunto a la izquierda cuando ese conjunto figura literalmente como elemento dentro de otro."
+        },
+        {
+          "texto": "Se escribe «$x \\notin A$» cuando x no integra A.",
+          "explicacion": "El símbolo negado indica que, al revisar todos los elementos del conjunto A, el objeto x no aparece entre ellos. Es la única forma simbólica correcta de negar la relación de pertenencia."
+        },
+        {
+          "texto": "La pertenencia comprueba si un «objeto» integra una colección.",
+          "explicacion": "Se aplica como criterio de verificación básica antes de contar elementos o decidir inclusiones. Determinar con precisión qué objetos pertenecen a A define por completo al conjunto."
+        }
+      ]
+    },
+    {
+      "titulo": "Comparación de símbolos",
+      "puntos": [
+        {
+          "texto": "El símbolo «$\\in$» vincula elemento con conjunto sin evaluar igualdad.",
+          "explicacion": "A diferencia de los símbolos de inclusión, la pertenencia no compara dos colecciones del mismo nivel. Por esa razón no corresponde preguntarse si permite o prohíbe la igualdad entre ambos lados."
+        },
+        {
+          "texto": "El símbolo «$\\subseteq$» vincula dos conjuntos permitiendo igualdad.",
+          "explicacion": "Se cumple tanto cuando el primer conjunto tiene menos elementos como cuando ambos coinciden exactamente. Por esta propiedad, todo conjunto satisface esta relación respecto de sí mismo."
+        },
+        {
+          "texto": "El símbolo «$\\subset$» vincula subconjunto propio sin permitir igualdad.",
+          "explicacion": "Exige una diferencia real entre los dos conjuntos: el segundo debe contener al menos un elemento que no esté en el primero. Al excluir la igualdad, ningún conjunto puede colocarse a ambos lados de este símbolo."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un catálogo ofrece los sabores fresa y mango para preparar jugos combinables o simples. Considerando también la opción de no elegir sabor, la colección que reúne todas esas elecciones posibles corresponde a",
+      "opts": [
+        "el conjunto potencia de los sabores",
+        "solo la pareja con ambos sabores",
+        "únicamente los sabores tomados individualmente",
+        "el conjunto vacío sin ningún sabor",
+        "una lista ordenada de dos sabores"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: dos sabores distintos y la posibilidad de elegir ninguno, uno o ambos.\n2. Relación: el conjunto potencia P(A) reúne todos los subconjuntos posibles de A.\n3. Operación: los subconjuntos son vacío, {fresa}, {mango} y {fresa, mango}.\n4. Validez: esa colección completa coincide exactamente con P(A).\n5. Distractores: omitir subconjuntos individuales, la pareja o el vacío deja incompleto a P(A)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado $A = \\{a, b\\}$, se forma su conjunto potencia $P(A) = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{a, b\\}\\}$.\nI. $\\{a\\}$ funciona como elemento de $P(A)$.\nII. $a$ funciona como elemento de $P(A)$.\nIII. $\\{a, b\\}$ funciona como elemento de $P(A)$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: A tiene elementos a y b; P(A) tiene como elementos a los subconjuntos de A.\n2. Relación: cada subconjunto de A actúa como elemento dentro de P(A).\n3. Análisis: I es verdadero porque {a} es subconjunto de A; II es falso porque a es elemento de A, no subconjunto; III es verdadero porque {a, b} es subconjunto de A.\n4. Validez: cumplen I y III.\n5. Distractores: las otras combinaciones incluyen II o excluyen un subconjunto válido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa el conjunto potencia de un conjunto no vacío $M$ y duda si el vacío aparece allí. De acuerdo con la estructura de $P(M)$, se cumple que el conjunto vacío",
+      "opts": [
+        "solo aparece si M es vacío",
+        "no puede ser elemento de P(M)",
+        "solo figura si M es unitario",
+        "aparece únicamente cuando M es infinito",
+        "pertenece siempre a todo conjunto potencia"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: conjunto no vacío M y su conjunto potencia P(M).\n2. Relación: el conjunto vacío es subconjunto de cualquier conjunto y pertenece a todo P(M).\n3. Operación: al listar los subconjuntos de M, siempre se incluye el vacío.\n4. Validez: por tanto, el vacío pertenece siempre a P(M).\n5. Distractores: restringirlo a conjuntos vacíos, unitarios o infinitos contradice que esté incluido en todo conjunto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una biblioteca se desean elegir libros distintos entre novela, poesía y ensayo para armar lotes, incluyendo el lote vacío. La herramienta teórica que permite cuantificar todas las agrupaciones posibles es",
+      "opts": [
+        "la cardinalidad del conjunto vacío",
+        "el conjunto potencia de los libros",
+        "la relación de pertenencia individual",
+        "una sola pareja de dos libros",
+        "la lista sin repetir ningún título"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: tres libros distintos y la tarea de contar todas las agrupaciones posibles.\n2. Relación: cada agrupación válida corresponde a un subconjunto y el conjunto potencia las reúne todas.\n3. Operación: contar P(A) abarca desde cero hasta tres libros.\n4. Validez: el conjunto potencia es el modelo exacto para ese conteo.\n5. Distractores: la pertenencia verifica un solo objeto y la cardinalidad del vacío solo da cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo de cuatro colores distintos permite formar banderas combinando ninguno, uno o varios de ellos. El número total de subconjuntos que componen su conjunto potencia es",
+      "opts": [
+        "8",
+        "12",
+        "15",
+        "16",
+        "32"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $n(A) = 4$ colores distintos.\n2. Relación: $n(P(A)) = 2^{n}$.\n3. Operación: $2^{4} = 2 \\times 2 \\times 2 \\times 2 = 16$.\n4. Validez: hay 16 subconjuntos en total.\n5. Distractores: 8 proviene de $2^{3}$ o $2 \\times 4$; 15 resta uno como si fueran propios; 32 corresponde a $2^{5}$; 12 confunde con $4 \\times 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el conjunto $K = \\{2, 4, 2, 6, 4\\}$, un alumno sustituye $n = 5$ en $2^{n}$ y obtiene 32. El valor correcto que debe usar para $n$ es",
+      "opts": [
+        "3",
+        "2",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $K = \\{2, 4, 2, 6, 4\\}$ con elementos repetidos.\n2. Relación: en $2^{n}$, la letra n representa la cardinalidad n(K), es decir, los elementos distintos.\n3. Operación: los elementos distintos son 2, 4 y 6, entonces $n = 3$.\n4. Validez: debe sustituir $n = 3$ y no 5.\n5. Distractores: 5 cuenta repeticiones; 2 omite un elemento; 4 y 6 confunden el conteo de distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto $B$ posee 1 subconjunto de cero elementos, 3 de un elemento, 3 de dos elementos y 1 de tres elementos. El total de subconjuntos de $B$ obtenido al sumar todos los tamaños es",
+      "opts": [
+        "4",
+        "6",
+        "8",
+        "7",
+        "9"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: conteos por tamaño 1, 3, 3 y 1.\n2. Relación: el total de subconjuntos suma desde cero hasta n elementos.\n3. Operación: $1 + 3 + 3 + 1 = 8$.\n4. Validez: coincide con $2^{3} = 8$.\n5. Distractores: 7 omite el subconjunto vacío o el total; 6 solo suma los de uno y dos; 4 omite los intermedios; 9 suma uno de más."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar el conjunto potencia de varios conjuntos finitos, incluyendo el conjunto vacío, el menor cardinal posible que puede resultar para $P(A)$ es",
+      "opts": [
+        "0",
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: conjuntos finitos desde el vacío en adelante.\n2. Relación: el mínimo cardinal ocurre cuando $n(A) = 0$.\n3. Operación: $n(P(\\emptyset)) = 2^{0} = 1$.\n4. Validez: el único elemento de $P(\\emptyset)$ es el propio vacío.\n5. Distractores: 0 olvida que el vacío es subconjunto de sí mismo; 2, 3 y 4 corresponden a conjuntos no vacíos o errores de potencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un restaurante dispone de 5 ingredientes distintos y desea crear combinaciones que no incluyan a los cinco juntos a la vez (sí permite la base sola sin ingredientes). El número de subconjuntos propios es",
+      "opts": [
+        "15",
+        "31",
+        "30",
+        "16",
+        "32"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $n = 5$ ingredientes distintos y se excluye usar los cinco juntos.\n2. Relación: subconjuntos propios = $2^{n} - 1$.\n3. Operación: $2^{5} = 32$; luego $32 - 1 = 31$.\n4. Validez: 31 incluye desde cero hasta cuatro ingredientes.\n5. Distractores: 32 no resta uno; 30 resta dos (vacío y total); 15 y 16 usan $n = 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un grupo tiene 4 voluntarios distintos. Al calcular sus subconjuntos propios se obtiene $2^{4} - 1 = 15$ en lugar de 16. La razón por la cual se resta una unidad es excluir",
+      "opts": [
+        "al conjunto vacío del conteo",
+        "a los grupos de un voluntario",
+        "al primer voluntario de la lista",
+        "al propio conjunto de cuatro voluntarios",
+        "a las parejas repetidas entre sí"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: total 16 y subconjuntos propios 15.\n2. Relación: en $2^{n} - 1$ se resta uno para excluir al propio conjunto A.\n3. Operación: $16 - 1 = 15$ porque A no es subconjunto propio de sí mismo.\n4. Validez: solo se descarta el grupo completo de los cuatro.\n5. Distractores: el vacío sí se cuenta como propio; los unitarios y parejas también son propios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con 4 frutas distintas se desean preparar ensaladas que contengan exactamente 2 frutas. Aplicando combinaciones para contar los subconjuntos de $k = 2$ elementos, la cantidad obtenida es",
+      "opts": [
+        "6",
+        "4",
+        "8",
+        "12",
+        "16"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $n = 4$ y $k = 2$.\n2. Relación: los subconjuntos de k elementos se cuentan con $C(n, k)$.\n3. Operación: $C(4, 2) = 4! \\div (2! \\times 2!) = 24 \\div 4 = 6$.\n4. Validez: existen exactamente 6 subconjuntos binarios.\n5. Distractores: 12 no divide entre $2!$; 8 duplica n; 16 calcula el total de subconjuntos; 4 cuenta solo unitarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que todo elemento de $A$ pertenece también a $B$.\nI. $A \\subseteq B$.\nII. $P(A) \\subseteq P(B)$.\nIII. $n(P(A)) \\leq n(P(B))$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: todo elemento de A está en B.\n2. Relación: si $A \\subseteq B$, entonces $P(A) \\subseteq P(B)$.\n3. Análisis: I es verdadera por definición de inclusión; II es verdadera por la propiedad de conjuntos potencia; III se deduce porque P(A) cabe entero en P(B).\n4. Validez: los tres enunciados son correctos.\n5. Distractores: las otras opciones omiten al menos una consecuencia válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se afirma que $X$ pertenece al conjunto potencia de $A$ (es decir, $X \\in P(A)$), la conclusión necesaria sobre la relación entre $X$ y $A$ es que",
+      "opts": [
+        "X es un elemento de A",
+        "X y A no son comparables",
+        "A está incluido en X",
+        "X tiene más elementos que A",
+        "X está incluido en A"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $X \\in P(A)$.\n2. Relación: todo elemento de P(A) es un subconjunto de A.\n3. Operación: por equivalencia lógica, si $X \\in P(A)$, entonces $X \\subseteq A$.\n4. Validez: X queda necesariamente incluido en A.\n5. Distractores: decir que X es elemento de A confunde pertenencia con inclusión; las otras invierten o niegan la contención."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico agrupa tornillos de acero inoxidable en el conjunto $T$ y todos los tornillos del almacén en el conjunto $A$. Como cada tornillo de $T$ también está en $A$, entre $T$ y $A$ existe una relación de",
+      "opts": [
+        "pertenencia de T en A",
+        "inclusión de T en A",
+        "exclusión total entre ambos",
+        "no comparabilidad entre conjuntos",
+        "igualdad obligatoria de elementos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: dos conjuntos T y A; todo elemento de T pertenece a A.\n2. Relación: cuando el primer conjunto cabe entero en el segundo, hay inclusión.\n3. Operación: se verifica que ningún tornillo de T queda fuera de A.\n4. Validez: corresponde a la inclusión de T en A.\n5. Distractores: la pertenencia vincula un elemento con un conjunto; no necesariamente hay igualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados $P = \\{1, 3\\}$ y $Q = \\{1, 2, 3, 4\\}$, la afirmación $P \\subseteq Q$ resulta válida porque",
+      "opts": [
+        "ambos tienen igual número de elementos",
+        "el número 1 pertenece a ambos",
+        "algún elemento de Q falta en P",
+        "todo elemento de P pertenece a Q",
+        "P no contiene al conjunto vacío"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $P = \\{1, 3\\}$ y $Q = \\{1, 2, 3, 4\\}$.\n2. Relación: $P \\subseteq Q$ exige que todo elemento de P pertenezca a Q.\n3. Operación: 1 está en Q y 3 está en Q.\n4. Validez: no queda ningún elemento de P fuera de Q.\n5. Distractores: no tienen igual cantidad de elementos; compartir solo el 1 no garantiza inclusión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen los conjuntos $R = \\{2, 4, 7\\}$ y $S = \\{2, 4, 6, 8\\}$. La razón por la cual corresponde escribir $R \\not\\subset S$ es que",
+      "opts": [
+        "el elemento 7 falta en S",
+        "R tiene menos elementos que S",
+        "S no contiene al elemento 2",
+        "el elemento 6 falta en R",
+        "ambos comparten el elemento 4"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $R = \\{2, 4, 7\\}$ y $S = \\{2, 4, 6, 8\\}$.\n2. Relación: se escribe $R \\not\\subset S$ si algún elemento de R falta en S.\n3. Operación: revisando R, el 2 está en S, el 4 está en S, pero el 7 no está en S.\n4. Validez: basta un solo elemento ausente para negar la inclusión.\n5. Distractores: que 6 falte en R no impide que R esté en S; tener menos elementos tampoco impide."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un hospital se clasifican los grupos «cirujanos» ($C$), «médicos» ($M$) y «personal de salud» ($S$). Para expresar la jerarquía donde cada categoría más específica cabe en la siguiente, la relación que sirve es la",
+      "opts": [
+        "negación de elementos repetidos",
+        "pertenencia de un grupo en otro",
+        "inclusión entre categorías sucesivas",
+        "cardinalidad nula del personal",
+        "comparación sin elementos comunes"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: tres categorías ordenadas de específica a general.\n2. Relación: la inclusión establece jerarquías entre colecciones o categorías.\n3. Operación: $C \\subseteq M$ y $M \\subseteq S$.\n4. Validez: organiza adecuadamente la contención de categorías.\n5. Distractores: pertenencia se usa para una persona individual, no entre colecciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al conjunto $D = \\{m, n, p\\}$:\nI. $D \\subseteq D$ es verdadero.\nII. Se justifica por la propiedad reflexiva.\nIII. Exige un elemento distinto fuera de $D$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: conjunto D evaluado frente a sí mismo.\n2. Relación: todo conjunto es subconjunto de sí mismo por propiedad reflexiva.\n3. Análisis: I es verdadero; II es verdadero; III es falso porque no hace falta ningún elemento externo.\n4. Validez: cumplen I y II.\n5. Distractores: cualquier opción que incluya III confunde subconjunto con subconjunto propio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos archivos digitales $X$ y $Y$ cumplen que todos los datos de $X$ están en $Y$ y todos los datos de $Y$ están en $X$. Por propiedad antisimétrica se concluye que",
+      "opts": [
+        "X tiene más datos que Y",
+        "X y Y son conjuntos iguales",
+        "ambos archivos carecen de datos",
+        "X no está incluido en Y",
+        "Y es subconjunto propio de X"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $X \\subseteq Y$ y $Y \\subseteq X$.\n2. Relación: la propiedad antisimétrica garantiza igualdad cuando hay inclusión mutua.\n3. Operación: ningún archivo posee un dato ausente en el otro.\n4. Validez: necesariamente $X = Y$.\n5. Distractores: ninguno puede ser mayor ni subconjunto propio del otro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se cumple que $A \\subseteq B$ y $B \\subseteq C$.\nI. Necesariamente $A \\subseteq C$.\nII. Se aplica la propiedad transitiva.\nIII. Necesariamente $C \\subseteq A$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: cadena de inclusiones $A \\subseteq B$ y $B \\subseteq C$.\n2. Relación: la propiedad transitiva permite encadenar inclusiones consecutivas.\n3. Análisis: I es verdadero; II es verdadero; III es falso porque C puede tener elementos fuera de A.\n4. Validez: cumplen I y II.\n5. Distractores: III asume igualdad sin haber inclusión inversa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba se pregunta si $\\emptyset \\subseteq Z$ para un conjunto $Z = \\{5, 10, 15\\}$. La decisión correcta respecto a esta inclusión es que",
+      "opts": [
+        "es verdadera para cualquier conjunto Z",
+        "es falsa porque faltan números",
+        "solo vale si Z es vacío",
+        "requiere que Z tenga cero elementos",
+        "es falsa por ser conjunto especial"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: conjunto vacío $\\emptyset$ y conjunto $Z = \\{5, 10, 15\\}$.\n2. Relación: el conjunto vacío está incluido en cualquier conjunto.\n3. Operación: como no tiene elementos, ninguno puede faltar en Z.\n4. Validez: $\\emptyset \\subseteq Z$ siempre es verdadera.\n5. Distractores: exigir que Z sea vacío contradice la propiedad general."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados $A = \\{1, 2\\}$, $B = \\{1, 2, 3\\}$ y $C = \\{2, 4\\}$, el par de conjuntos que resultan comparables por inclusión es",
+      "opts": [
+        "A y C únicamente",
+        "B y C únicamente",
+        "A y B únicamente",
+        "los tres pares posibles",
+        "ningún par resulta comparable"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: tres conjuntos con elementos conocidos.\n2. Relación: dos conjuntos son comparables si uno está incluido en el otro.\n3. Operación: $A \\subseteq B$ se cumple; entre A y C faltan 1 y 4; entre B y C faltan 1, 3 y 4.\n4. Validez: solo A y B son comparables.\n5. Distractores: compartir el elemento 2 no hace comparables a A y C ni a B y C."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto $M = \\{a, b\\}$ cumple que todo elemento suyo está en $N$, pero $M$ es subconjunto propio de $N$. Esto implica necesariamente que $N$",
+      "opts": [
+        "es exactamente igual al conjunto M",
+        "solo contiene al conjunto vacío",
+        "no puede contener a la letra a",
+        "posee menos elementos que M",
+        "tiene al menos un elemento adicional"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: M es subconjunto propio de N.\n2. Relación: un subconjunto propio cumple inclusión sin igualdad.\n3. Operación: para no ser iguales teniendo M dentro de N, N debe tener al menos un elemento extra.\n4. Validez: N posee como mínimo un elemento que no está en M.\n5. Distractores: ser igual contradice la inclusión propia; tener menos impide la inclusión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado $G = \\{10, 20, 30\\}$, se analiza si $G$ es subconjunto propio de $G$. La evaluación correcta es que",
+      "opts": [
+        "sí lo es por propiedad reflexiva",
+        "no lo es porque ambos son iguales",
+        "sí lo es si tiene tres elementos",
+        "no lo es por carecer de cero",
+        "sí lo es por propiedad transitiva"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: el conjunto G comparado consigo mismo.\n2. Relación: el propio conjunto A no es subconjunto propio de sí mismo.\n3. Operación: G está incluido en G, pero $G = G$.\n4. Validez: al fallar la condición de desigualdad, no es subconjunto propio.\n5. Distractores: la propiedad reflexiva garantiza inclusión simple, no inclusión propia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan dos conjuntos: $P = \\{7\\}$ y $Q = \\emptyset$.\nI. $\\emptyset$ es subconjunto propio de $P$.\nII. $\\emptyset$ es subconjunto propio de $Q$.\nIII. $\\emptyset$ está incluido en $Q$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $P$ no vacío y $Q$ vacío.\n2. Relación: el vacío es subconjunto propio de todo conjunto no vacío y subconjunto de todo conjunto.\n3. Análisis: I es verdadero porque P no es vacío; II es falso porque $\\emptyset = Q$; III es verdadero por reflexividad.\n4. Validez: cumplen I y III.\n5. Distractores: las otras opciones incluyen II o descartan una verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un registro guarda los códigos de turno $\\{M, T, N, T, M\\}$. La cardinalidad $n(A)$ de ese conjunto de turnos distintos es",
+      "opts": [
+        "3",
+        "2",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: códigos M, T, N, T, M.\n2. Relación: la cardinalidad n(A) cuenta los elementos distintos de A.\n3. Operación: los distintos son M, T y N, por lo que $n(A) = 3$.\n4. Validez: el resultado es 3.\n5. Distractores: 5 cuenta repeticiones; 4 elimina solo una repetición; 2 y 6 son conteos erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una guía aparece escrito $\\#(B) = 4$ para un conjunto finito $B$. La interpretación correcta de esa expresión es que",
+      "opts": [
+        "el elemento 4 pertenece a B",
+        "B tiene cuatro subconjuntos totales",
+        "B contiene cuatro elementos distintos",
+        "la suma de elementos es cuatro",
+        "B posee cuatro elementos repetidos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: notación $\\#(B) = 4$.\n2. Relación: $\\#(B)$ también representa la cardinalidad de B, igual que $n(B)$.\n3. Operación: se interpreta directamente como conteo de elementos diferentes.\n4. Validez: indica cuatro elementos distintos en B.\n5. Distractores: no refiere al valor del elemento ni al número de subconjuntos ($2^{4} = 16$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al formar el conjunto con las letras de la palabra «ALMA», un alumno escribe $L = \\{A, L, M, A\\}$. Al contar los elementos repetidos una sola vez, resulta",
+      "opts": [
+        "2",
+        "1",
+        "4",
+        "5",
+        "3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: letras A, L, M, A.\n2. Relación: los elementos repetidos se cuentan una sola vez.\n3. Operación: la letra A se repite y queda A, L, M; total 3.\n4. Validez: la cardinalidad es 3.\n5. Distractores: 4 cuenta ambas letras A; 2 omite una letra distinta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén tiene una lista cerrada de 12 herramientas diferentes. El concepto que permite expresar numéricamente el tamaño exacto de esa colección es",
+      "opts": [
+        "la pertenencia del almacén",
+        "la cardinalidad del conjunto",
+        "la inclusión entre herramientas",
+        "el conjunto vacío equivalente",
+        "un subconjunto propio único"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: colección finita de 12 herramientas distintas.\n2. Relación: la cardinalidad mide el tamaño de un conjunto finito.\n3. Operación: contar las herramientas diferentes produce 12.\n4. Validez: corresponde directamente al concepto de cardinalidad.\n5. Distractores: pertenencia e inclusión son relaciones, no medidas de tamaño."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja no contiene ningún objeto válido según las reglas de inspección, por lo que forma el conjunto vacío $V$. El valor de $n(V)$ es",
+      "opts": [
+        "-1",
+        "2",
+        "1",
+        "0",
+        "indeterminado"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: conjunto vacío V.\n2. Relación: el conjunto vacío tiene cardinalidad igual a cero.\n3. Operación: al no existir elementos distintos, el conteo es 0.\n4. Validez: $n(V) = 0$.\n5. Distractores: 1 confunde n(V) con n(P(V)); -1 no existe como cardinalidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se presentan tres conjuntos:\nI. Los días de la semana son un conjunto finito.\nII. Tiene una cantidad limitada de elementos.\nIII. No permite asignar un número entero a su cardinalidad.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: conjunto de los días de la semana.\n2. Relación: un conjunto finito tiene una cantidad limitada de elementos.\n3. Análisis: I es verdadero; II es verdadero porque son 7; III es falso porque sí se le asigna un número entero.\n4. Validez: cumplen I y II.\n5. Distractores: las otras incluyen III, que corresponde a un conjunto infinito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al intentar contar todos los elementos de un conjunto $E$ y notar que el proceso nunca termina porque siempre aparece otro elemento nuevo, se concluye que $E$ es un conjunto",
+      "opts": [
+        "vacío",
+        "finito",
+        "infinito",
+        "unitario",
+        "coordinable con cero"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: el conteo nunca termina.\n2. Relación: un conjunto infinito tiene una cantidad ilimitada de elementos.\n3. Operación: no existe un número natural que cierre el conteo.\n4. Validez: E es un conjunto infinito.\n5. Distractores: finito, vacío y unitario tienen cantidades limitadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Los conjuntos $A = \\{x, y, z\\}$ y $B = \\{1, 2, 3\\}$ permiten emparejar cada elemento de $A$ con uno de $B$ sin que sobre ninguno. Por ser coordinables, se afirma que",
+      "opts": [
+        "ambos contienen los mismos objetos",
+        "ninguno tiene conjunto potencia",
+        "A está incluido en B",
+        "B es subconjunto propio de A",
+        "comparten la misma cardinalidad"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: emparejamiento exacto entre A y B.\n2. Relación: dos conjuntos coordinables comparten la misma cardinalidad.\n3. Operación: $n(A) = 3$ y $n(B) = 3$.\n4. Validez: tienen igual número de elementos.\n5. Distractores: no son iguales porque sus objetos son distintos; tampoco uno contiene al otro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $M = \\{a, e, i, o\\}$ y $N = \\{2, 4, 6, 8\\}$ se describen como conjuntos equivalentes, esto significa que necesariamente",
+      "opts": [
+        "tienen exactamente los mismos elementos",
+        "tienen igual valor de cardinalidad",
+        "cumplen $M = N$ por igualdad",
+        "uno está contenido en el otro",
+        "M posee menos subconjuntos que N"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: M y N son equivalentes.\n2. Relación: dos conjuntos equivalentes comparten la misma cardinalidad.\n3. Operación: $n(M) = 4$ y $n(N) = 4$.\n4. Validez: coinciden en cantidad de elementos.\n5. Distractores: no coinciden en elementos ni uno incluye al otro; sus conjuntos potencia también miden igual."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita saber cuántos subconjuntos tiene $C = \\{1, 3, 1, 5, 3, 7\\}$. El primer paso indispensable que sirve de base para calcular el conjunto potencia es",
+      "opts": [
+        "verificar si C es un conjunto infinito",
+        "multiplicar todos los números entre sí",
+        "descartar el número más grande",
+        "hallar la cardinalidad distinta de C",
+        "asumir que n vale seis elementos"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $C = \\{1, 3, 1, 5, 3, 7\\}$ con repeticiones.\n2. Relación: la cardinalidad sirve de base para calcular el conjunto potencia.\n3. Operación: los distintos son 1, 3, 5 y 7, así $n(C) = 4$ y $2^{4} = 16$.\n4. Validez: hallar n(C) evita usar el valor erróneo 6.\n5. Distractores: usar 6 da $2^{6} = 64$, error grave por no depurar repeticiones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el conjunto de herramientas $H = \\{martillo, llave, sierra\\}$, para afirmar que la llave forma parte de esa colección se utiliza una relación de",
+      "opts": [
+        "pertenencia del elemento al conjunto",
+        "inclusión entre dos herramientas",
+        "cardinalidad nula del conjunto",
+        "equivalencia de conjuntos iguales",
+        "comparabilidad de subconjuntos propios"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: objeto llave y conjunto H.\n2. Relación: la pertenencia vincula un elemento con el conjunto que lo contiene.\n3. Operación: se escribe llave $\\in H$.\n4. Validez: es la relación correcta entre elemento y conjunto.\n5. Distractores: inclusión exige dos conjuntos; cardinalidad mide cantidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante escribe «$2 \\in 4$» para expresar que el 2 forma parte del 4. Esta escritura es incorrecta porque la pertenencia",
+      "opts": [
+        "solo se usa con letras mayúsculas",
+        "exige únicamente números negativos",
+        "no vincula dos elementos entre sí",
+        "requiere que ambos sean vacíos",
+        "se reserva para conjuntos infinitos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: expresión $2 \\in 4$.\n2. Relación: la pertenencia no vincula dos elementos entre sí.\n3. Operación: a la derecha debe figurar un conjunto, no un número suelto.\n4. Validez: la expresión carece de sentido lógico en teoría de conjuntos.\n5. Distractores: no depende de letras, signos ni infinitud."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados $A = \\{1, 2\\}$ y $B = \\{1, 2, 3\\}$, un alumno afirma que $A \\in B$. El error principal es olvidar que la pertenencia",
+      "opts": [
+        "no permite ningún número par",
+        "solo aplica a conjuntos vacíos",
+        "exige usar elementos repetidos",
+        "siempre exige que A sea mayor",
+        "no vincula dos conjuntos entre sí"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $A = \\{1, 2\\}$ y $B = \\{1, 2, 3\\}$; A no figura como elemento literal de B.\n2. Relación: la pertenencia no vincula dos conjuntos entre sí.\n3. Operación: entre A y B corresponde escribir inclusión ($A \\subseteq B$), no pertenencia.\n4. Validez: A es subconjunto de B, no elemento de B.\n5. Distractores: las demás opciones inventan restricciones inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el conjunto $W = \\{a, e, i, o, u\\}$, se revisa la letra $k$ y se comprueba que no figura entre sus integrantes. La forma simbólica exacta de registrarlo es",
+      "opts": [
+        "$k \\in W$",
+        "$k \\notin W$",
+        "$k \\subseteq W$",
+        "$k \\subset W$",
+        "$W \\notin k$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: objeto k ausente en el conjunto W.\n2. Relación: se escribe $x \\notin A$ cuando x no integra A.\n3. Operación: se coloca el elemento a la izquierda, el símbolo negado y W a la derecha.\n4. Validez: $k \\notin W$ expresa la negación correcta.\n5. Distractores: $k \\in W$ afirma lo opuesto; inclusión se usa entre conjuntos; $W \\notin k$ invierte los lados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Antes de contar los elementos de un conjunto $T$, un analista revisa uno por uno qué objetos forman parte de $T$. Esa verificación inicial aplica directamente la",
+      "opts": [
+        "resta de subconjuntos propios",
+        "fórmula del conjunto potencia",
+        "propiedad transitiva de inclusión",
+        "relación de pertenencia",
+        "cardinalidad del conjunto infinito"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: verificación de qué objetos integran T.\n2. Relación: la pertenencia comprueba si un objeto integra una colección.\n3. Operación: cada objeto aceptado queda vinculado con $\\in$ a T.\n4. Validez: definir pertenencias determina el conjunto antes de contar.\n5. Distractores: las otras herramientas requieren ya conocer el conjunto o su tamaño."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante pregunta si el símbolo $\\in$ permite igualdad entre sus dos lados.\nI. $\\in$ vincula un elemento con un conjunto.\nII. No corresponde evaluar igualdad entre ambos lados.\nIII. Exige que ambos lados sean conjuntos iguales.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: análisis del símbolo $\\in$.\n2. Relación: $\\in$ vincula elemento con conjunto sin evaluar igualdad.\n3. Análisis: I es verdadero; II es verdadero porque vincula niveles distintos; III es falso.\n4. Validez: cumplen I y II.\n5. Distractores: III confunde pertenencia con igualdad de conjuntos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos conjuntos iguales $A = \\{5, 8\\}$ y $B = \\{8, 5\\}$, el símbolo que mantiene una relación verdadera permitiendo igualdad es",
+      "opts": [
+        "$\\in$",
+        "$\\subset$",
+        "$\\subseteq$",
+        "$\\notin$",
+        "$\\not\\subset$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: conjuntos iguales A y B.\n2. Relación: el símbolo $\\subseteq$ vincula dos conjuntos permitiendo igualdad.\n3. Operación: todo elemento de A está en B y ambos coinciden.\n4. Validez: $A \\subseteq B$ es verdadera.\n5. Distractores: $\\subset$ prohíbe la igualdad; $\\in$ y $\\notin$ se usan con elementos; $\\not\\subset$ niega la inclusión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea escribir una relación entre dos conjuntos $X$ y $Y$ que prohíba que ambos sean iguales. El símbolo que corresponde emplear es",
+      "opts": [
+        "$\\in$",
+        "$\\subset$",
+        "$\\subseteq$",
+        "$\\notin$",
+        "no existe tal símbolo"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: dos conjuntos donde se prohíbe la igualdad.\n2. Relación: el símbolo $\\subset$ vincula subconjunto propio sin permitir igualdad.\n3. Operación: exige que todo elemento de X esté en Y y además $X$ sea distinto de $Y$.\n4. Validez: $\\subset$ es el símbolo exacto.\n5. Distractores: $\\subseteq$ sí permite igualdad; $\\in$ y $\\notin$ vinculan elemento con conjunto."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto $A = \\{2, 4, 2, 6, 4, 8\\}$ reúne códigos de acceso con posibles repeticiones al digitarse. Si se calcula la cantidad total de subconjuntos de $A$ y luego se le resta la cantidad de subconjuntos propios de otro conjunto vacío $V$, el valor obtenido es",
+      "opts": [
+        "15",
+        "16",
+        "31",
+        "63",
+        "64"
+      ],
+      "correct": 1,
+      "explicacion": "1. Depurar elementos repetidos de A: los distintos son 2, 4, 6 y 8, así $n(A) = 4$.\n2. Total de subconjuntos de A: $n(P(A)) = 2^{4} = 16$.\n3. Cardinalidad del conjunto vacío: $n(V) = 0$.\n4. Subconjuntos propios del vacío: $2^{0} - 1 = 1 - 1 = 0$.\n5. Diferencia pedida: $16 - 0 = 16$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se definen los conjuntos $M = \\{1, 2\\}$ y $N = \\{1, 2, 3\\}$, junto con sus conjuntos potencia $P(M)$ y $P(N)$. Analiza las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Como $M \\subseteq N$, también se cumple $P(M) \\subseteq P(N)$.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto vacío cumple $\\emptyset \\in P(M)$ y $\\emptyset \\subset N$.",
+          "correct": true
+        },
+        {
+          "texto": "El número 3 cumple $3 \\in P(N)$.",
+          "correct": false
+        },
+        {
+          "texto": "El conjunto $M$ cumple $M \\in P(N)$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $M \\subseteq N$ traslada la inclusión a sus conjuntos potencia: $P(M) \\subseteq P(N)$ (verdadero).\n2. El vacío pertenece a todo conjunto potencia y es subconjunto propio de todo conjunto no vacío (verdadero).\n3. El número 3 es un elemento de N, no un subconjunto de N, por lo que no pertenece a P(N) (falso).\n4. Como M es subconjunto de N, M funciona como elemento dentro de P(N) (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $K = \\{a, b, a, c\\}$, su cardinalidad distinta es $n(K) = $ ___1___, su conjunto potencia tiene ___2___ elementos y posee ___3___ subconjuntos propios.",
+      "opts": [
+        [
+          "3",
+          "8",
+          "7"
+        ],
+        [
+          "4",
+          "16",
+          "15"
+        ],
+        [
+          "3",
+          "7",
+          "8"
+        ],
+        [
+          "3",
+          "6",
+          "5"
+        ],
+        [
+          "4",
+          "8",
+          "7"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Se cuentan elementos distintos: a, b y c, por lo que $n(K) = 3$.\n2. El cardinal del conjunto potencia es $2^{3} = 8$.\n3. Al excluir al propio conjunto K, los subconjuntos propios son $8 - 1 = 7$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Con $A = \\{5, 6\\}$ y $B = \\{5, 6, 7\\}$, relaciona cada expresión con su evaluación correcta:",
+      "columnaA": [
+        "1. $5 \\in A$",
+        "2. $A \\subset B$",
+        "3. $B \\subseteq B$"
+      ],
+      "columnaB": [
+        "a) Inclusión que permite igualdad.",
+        "b) Pertenencia entre elemento y conjunto.",
+        "c) Subconjunto propio sin igualdad."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. $5 \\in A$ vincula un elemento con su conjunto (1b).\n2. $A \\subset B$ expresa subconjunto propio porque falta el 7 en A (2c).\n3. $B \\subseteq B$ cumple inclusión por propiedad reflexiva permitiendo igualdad (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos conjuntos $A$ y $B$ son coordinables. Si $A$ tiene exactamente 31 subconjuntos propios, entonces la suma del cardinal de $B$ más el cardinal del conjunto potencia de $A$ es",
+      "opts": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "63"
+      ],
+      "correct": 2,
+      "explicacion": "1. Subconjuntos propios de A: $2^{n(A)} - 1 = 31$, entonces $2^{n(A)} = 32$.\n2. Como $2^{5} = 32$, se deduce $n(A) = 5$.\n3. Por ser coordinables, $n(B) = n(A) = 5$.\n4. Cardinal de P(A): $n(P(A)) = 32$.\n5. Suma pedida: $5 + 32 = 37$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una biblioteca, todo libro de física ($F$) está en la sección de ciencias ($C$), y todo libro de ciencias está en el catálogo general ($G$). Además, existen libros de química en $C$ que no están en $F$. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "Por transitividad se cumple $F \\subseteq G$.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto $F$ es un subconjunto propio de $C$.",
+          "correct": true
+        },
+        {
+          "texto": "Si también $C \\subseteq F$, por antisimetría ambos serían iguales.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto $G$ es un subconjunto propio de $F$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. De $F \\subseteq C$ y $C \\subseteq G$ se encadena $F \\subseteq G$ por transitividad (verdadero).\n2. Todo F está en C y química está fuera de F, así $F \\subset C$ (verdadero).\n3. La inclusión mutua garantiza igualdad por antisimetría (verdadero).\n4. G contiene a F, no al revés (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un menú ofrece 4 ensaladas distintas. El total de selecciones posibles es $n(P(A)) = $ ___1___, las selecciones propias son ___2___ y las selecciones de exactamente 2 ensaladas son ___3___.",
+      "opts": [
+        [
+          "16",
+          "15",
+          "8"
+        ],
+        [
+          "15",
+          "16",
+          "6"
+        ],
+        [
+          "16",
+          "15",
+          "6"
+        ],
+        [
+          "8",
+          "7",
+          "6"
+        ],
+        [
+          "16",
+          "14",
+          "12"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Total de subconjuntos: $2^{4} = 16$.\n2. Subconjuntos propios: $16 - 1 = 15$.\n3. Subconjuntos de 2 elementos: $C(4, 2) = 4! \\div (2! \\times 2!) = 6$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada conjunto con la cantidad de elementos de su conjunto potencia:",
+      "columnaA": [
+        "1. $V = \\emptyset$",
+        "2. $U = \\{9, 9, 9\\}$",
+        "3. $D = \\{a, b, a\\}$"
+      ],
+      "columnaB": [
+        "a) $n(P) = 4$",
+        "b) $n(P) = 1$",
+        "c) $n(P) = 2$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. $n(V) = 0$, entonces $n(P(V)) = 2^{0} = 1$ (1b).\n2. $U$ tiene un único elemento distinto (9), entonces $n(P(U)) = 2^{1} = 2$ (2c).\n3. $D$ tiene dos elementos distintos (a y b), entonces $n(P(D)) = 2^{2} = 4$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico posee 5 llaves distintas. Si se suman la cantidad de subconjuntos de exactamente 2 llaves y la cantidad de subconjuntos propios de todo el conjunto de llaves, el resultado total es",
+      "opts": [
+        "40",
+        "41",
+        "42",
+        "47",
+        "51"
+      ],
+      "correct": 1,
+      "explicacion": "1. Subconjuntos de 2 elementos con $n = 5$: $C(5, 2) = 5! \\div (2! \\times 3!) = 120 \\div 12 = 10$.\n2. Total de subconjuntos: $2^{5} = 32$.\n3. Subconjuntos propios: $32 - 1 = 31$.\n4. Suma pedida: $10 + 31 = 41$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se tienen los registros $R = \\{x, y, x, z\\}$ y $S = \\{1, 2, 3, 2\\}$. Analiza las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Los conjuntos $R$ y $S$ son equivalentes porque $\\#(R) = \\#(S) = 3$.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto $R$ es coordinable con $S$.",
+          "correct": true
+        },
+        {
+          "texto": "Como ambos tienen igual cardinalidad, necesariamente $R = S$.",
+          "correct": false
+        },
+        {
+          "texto": "Ambos conjuntos generan la misma cantidad de subconjuntos propios: 7.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al depurar repeticiones, $n(R) = 3$ y $n(S) = 3$, así son equivalentes (verdadero).\n2. Tener la misma cardinalidad equivale a ser coordinables (verdadero).\n3. Tener igual cantidad de elementos no obliga a tener los mismos objetos (falso).\n4. Con $n = 3$, ambos tienen $2^{3} - 1 = 7$ subconjuntos propios (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cuando $A$ cabe en $B$ y $B$ cabe en $A$, por propiedad ___1___ se cumple $A = B$. En ese caso, la relación $A$ ___2___ $B$ es verdadera, mientras que $A$ ___3___ $B$ es falsa.",
+      "opts": [
+        [
+          "transitiva",
+          "$\\subseteq$",
+          "$\\subset$"
+        ],
+        [
+          "antisimétrica",
+          "$\\subset$",
+          "$\\subseteq$"
+        ],
+        [
+          "reflexiva",
+          "$\\subseteq$",
+          "$\\subset$"
+        ],
+        [
+          "antisimétrica",
+          "$\\subseteq$",
+          "$\\in$"
+        ],
+        [
+          "antisimétrica",
+          "$\\subseteq$",
+          "$\\subset$"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. La inclusión mutua implica igualdad por propiedad antisimétrica.\n2. Al permitir igualdad, $A \\subseteq B$ es verdadera.\n3. Al prohibir igualdad, $A \\subset B$ resulta falsa."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Para un conjunto $A$ con $n(A) = 3$, relaciona cada conteo con su valor correspondiente:",
+      "columnaA": [
+        "1. Subconjuntos de 0 o 3 elementos en conjunto",
+        "2. Subconjuntos de exactamente 2 elementos",
+        "3. Subconjuntos propios totales"
+      ],
+      "columnaB": [
+        "a) 7",
+        "b) 2",
+        "c) 3"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. De 0 elementos hay 1 (vacío) y de 3 hay 1 (propio A): $1 + 1 = 2$ (1b).\n2. $C(3, 2) = 3! \\div (2! \\times 1!) = 3$ (2c).\n3. Propios totales: $2^{3} - 1 = 7$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El conjunto $A$ posee 63 subconjuntos propios y $B$ es un conjunto equivalente a $A$. Si un tercer conjunto $C$ cumple $B \\subset C$ con exactamente un elemento adicional respecto a $B$, la diferencia $n(P(C)) - n(P(A))$ es",
+      "opts": [
+        "32",
+        "63",
+        "64",
+        "65",
+        "128"
+      ],
+      "correct": 2,
+      "explicacion": "1. $2^{n(A)} - 1 = 63$, así $2^{n(A)} = 64$ y $n(A) = 6$.\n2. Por ser equivalente, $n(B) = 6$.\n3. Como $B \\subset C$ con un elemento adicional, $n(C) = 6 + 1 = 7$.\n4. $n(P(C)) = 2^{7} = 128$.\n5. Diferencia: $128 - 64 = 64$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dado $A = \\{4, 8\\}$ y su conjunto potencia $P(A)$, evalúa las siguientes afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "La expresión $\\{4\\} \\in P(A)$ equivale a $\\{4\\} \\subseteq A$.",
+          "correct": true
+        },
+        {
+          "texto": "La expresión $8 \\notin P(A)$ es verdadera.",
+          "correct": true
+        },
+        {
+          "texto": "La expresión $P(A) \\subseteq A$ es verdadera.",
+          "correct": false
+        },
+        {
+          "texto": "El mínimo cardinal de $P(\\emptyset)$ es menor que $n(P(A))$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Un elemento pertenece a P(A) si y solo si está incluido en A (verdadero).\n2. El 8 es elemento de A, no un subconjunto, así $8 \\notin P(A)$ (verdadero).\n3. P(A) tiene 4 elementos y A tiene 2; además sus elementos son conjuntos, no números (falso).\n4. $n(P(\\emptyset)) = 1$ y $n(P(A)) = 4$, así $1 < 4$ (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $A = \\{1, 2\\}$ y $B = \\{1, 2, 3\\}$, entonces $A$ y $B$ son ___1___ porque $A \\subseteq B$. Además, como $A$ no es igual a $B$, $A$ es un subconjunto ___2___ de $B$, y por ello $n(P(A)) = $ ___3___ es menor que $n(P(B))$.",
+      "opts": [
+        [
+          "coordinables",
+          "propio",
+          "4"
+        ],
+        [
+          "comparables",
+          "propio",
+          "4"
+        ],
+        [
+          "comparables",
+          "impropio",
+          "4"
+        ],
+        [
+          "comparables",
+          "propio",
+          "3"
+        ],
+        [
+          "equivalentes",
+          "vacío",
+          "2"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Dos conjuntos son comparables si uno está incluido en el otro.\n2. Inclusión sin igualdad define un subconjunto propio.\n3. Con $n(A) = 2$, se obtiene $n(P(A)) = 2^{2} = 4$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Con $A = \\{3, 5\\}$ y $B = \\{3, 5, 7\\}$, relaciona cada error conceptual con su explicación correcta:",
+      "columnaA": [
+        "1. Escribir $A \\in B$",
+        "2. Escribir $n(\\{3, 3, 5\\}) = 3$",
+        "3. Escribir $B \\subset B$"
+      ],
+      "columnaB": [
+        "a) Los elementos repetidos se cuentan una sola vez.",
+        "b) Ningún conjunto es subconjunto propio de sí mismo.",
+        "c) La pertenencia no vincula dos conjuntos entre sí."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. $A \\in B$ confunde inclusión con pertenencia entre dos conjuntos (1c).\n2. En $\\{3, 3, 5\\}$ solo hay 2 elementos distintos (2a).\n3. $B \\subset B$ falla porque el subconjunto propio prohíbe la igualdad (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto $T$ tiene $n(T) = 4$ elementos. Se forman todos los subconjuntos posibles desde 0 hasta 4 elementos, pero se descartan el vacío, los unitarios y el propio $T$. La cantidad de subconjuntos que permanecen es",
+      "opts": [
+        "6",
+        "8",
+        "10",
+        "11",
+        "14"
+      ],
+      "correct": 2,
+      "explicacion": "1. Total de subconjuntos: $2^{4} = 16$.\n2. Subconjunto vacío (tamaño 0): 1.\n3. Subconjuntos unitarios (tamaño 1): $C(4, 1) = 4$.\n4. Propio conjunto T (tamaño 4): 1.\n5. Subconjuntos restantes: $16 - (1 + 4 + 1) = 16 - 6 = 10$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para dos conjuntos finitos $X$ y $Y$, se sabe que $P(X) \\subseteq P(Y)$ y $n(X) = n(Y) = 3$. Evalúa las siguientes inferencias:",
+      "proposiciones": [
+        {
+          "texto": "Tanto $n(P(X))$ como $n(P(Y))$ valen 8.",
+          "correct": true
+        },
+        {
+          "texto": "El vacío es subconjunto propio tanto de $X$ como de $Y$.",
+          "correct": true
+        },
+        {
+          "texto": "Si además $Y \\subseteq X$, ambos conjuntos cumplen $X = Y$.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto $X$ posee 8 subconjuntos propios.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Con $n = 3$, ambos conjuntos potencia tienen $2^{3} = 8$ elementos (verdadero).\n2. Como ambos son no vacíos, el vacío es subconjunto propio de ambos (verdadero).\n3. Con inclusión mutua, la propiedad antisimétrica garantiza $X = Y$ (verdadero).\n4. Los subconjuntos propios son $8 - 1 = 7$, no 8 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos conjuntos equivalentes $A$ y $B$ suman $n(P(A)) + n(P(B)) = 32$. Por tanto, $n(P(A)) = $ ___1___, cada conjunto tiene $n = $ ___2___ elementos y $A$ posee ___3___ subconjuntos de 2 elementos.",
+      "opts": [
+        [
+          "16",
+          "4",
+          "6"
+        ],
+        [
+          "16",
+          "5",
+          "10"
+        ],
+        [
+          "8",
+          "3",
+          "3"
+        ],
+        [
+          "16",
+          "4",
+          "8"
+        ],
+        [
+          "32",
+          "4",
+          "6"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Como A y B son equivalentes, $n(A) = n(B)$, entonces $n(P(A)) = n(P(B)) = 32 \\div 2 = 16$.\n2. De $2^{n} = 16$ se obtiene $n = 4$.\n3. Subconjuntos de 2 elementos: $C(4, 2) = 4! \\div (2! \\times 2!) = 6$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición verificada con la conclusión matemática que se deduce directamente:",
+      "columnaA": [
+        "1. $n(P(A)) = 1$",
+        "2. $A \\subseteq B$ y $B \\subseteq C$",
+        "3. $x \\in P(A)$"
+      ],
+      "columnaB": [
+        "a) $A \\subseteq C$ por transitividad.",
+        "b) $x \\subseteq A$ por definición de conjunto potencia.",
+        "c) $A$ es el conjunto vacío con $n(A) = 0$."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 3,
+      "explicacion": "1. El único conjunto cuyo conjunto potencia tiene cardinal 1 es el vacío, pues $2^{0} = 1$ (1c).\n2. Las inclusiones consecutivas se encadenan por propiedad transitiva (2a).\n3. Pertenecer a P(A) significa exactamente estar incluido en A (3b)."
+    }
+  ]
+}

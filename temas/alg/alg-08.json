@@ -1,0 +1,1003 @@
+{
+  "curso": "Álgebra",
+  "tema": "Inecuaciones fraccionarias",
+  "glosario": {
+    "Inecuación fraccionaria": "Desigualdad con incógnita en el denominador polinómico.",
+    "Restricción": "Valor que anula el denominador y queda excluido.",
+    "Indeterminación": "Expresión sin valor real por dividir entre cero.",
+    "Común denominador": "Denominador compartido para sumar o restar fracciones.",
+    "Puntos críticos": "Valores reales que anulan numerador o denominador.",
+    "Coeficiente principal": "Número que multiplica al término de mayor grado.",
+    "Extremo abierto": "Límite excluido del conjunto solución en la recta.",
+    "Extremo cerrado": "Límite incluido en el conjunto solución.",
+    "Exponente impar": "Potencia natural no divisible exactamente entre dos.",
+    "Exponente par": "Potencia natural divisible exactamente entre dos.",
+    "Signo constante": "Expresión siempre positiva o negativa sin anularse."
+  },
+  "theory": [
+    {
+      "titulo": "Forma general",
+      "puntos": [
+        {
+          "texto": "La «inecuación fraccionaria» compara el cociente $\\frac{P(x)}{Q(x)}$ con cero.",
+          "explicacion": "Esta estructura reúne un polinomio numerador P(x) y un polinomio denominador Q(x) frente a cero para poder estudiar directamente en qué tramos de la recta real la fracción resulta positiva, negativa o nula."
+        },
+        {
+          "texto": "La relación emplea los signos $<$, $>$, $\\leq$ o $\\geq$.",
+          "explicacion": "Los signos estrictos $<$ y $>$ excluyen los valores donde la fracción vale cero, mientras que los no estrictos $\\leq$ y $\\geq$ sí admiten la igualdad cuando el numerador se anula."
+        },
+        {
+          "texto": "La incógnita aparece obligatoriamente en el «denominador» Q(x).",
+          "explicacion": "Si la variable solo estuviera en el numerador y el denominador fuera una constante fija, el signo del denominador sería conocido desde el inicio y no exigiría restricciones sobre la variable."
+        }
+      ]
+    },
+    {
+      "titulo": "Restricción del denominador",
+      "puntos": [
+        {
+          "texto": "El denominador Q(x) nunca puede ser igual a cero.",
+          "explicacion": "Todo valor de x que anule Q(x) queda fuera del dominio real desde el comienzo, sin importar si la desigualdad usa signo estricto o no estricto."
+        },
+        {
+          "texto": "Dividir entre cero genera una «indeterminación» en los reales.",
+          "explicacion": "Por esta imposibilidad algebraica, los ceros del denominador jamás pueden incluirse en la respuesta aunque satisfagan aparentemente otras condiciones de la expresión."
+        },
+        {
+          "texto": "No se pasa multiplicando un denominador con incógnita.",
+          "explicacion": "Al desconocer si Q(x) toma valores positivos o negativos según el valor de x, no es posible saber si el sentido de la desigualdad debe mantenerse o invertirse al despejarlo."
+        }
+      ]
+    },
+    {
+      "titulo": "Expresión no reducida",
+      "puntos": [
+        {
+          "texto": "La «forma no reducida» compara una fracción con otra expresión.",
+          "explicacion": "Cuando en el lado derecho aparece una constante distinta de cero u otra expresión algebraica, la comparación directa no indica si el cociente es positivo o negativo."
+        },
+        {
+          "texto": "Todos los términos se trasladan primero a un mismo miembro.",
+          "explicacion": "Dejar cero en uno de los lados transforma cualquier comparación en un problema de signos, donde solo interesa saber cuándo el resultado es positivo, negativo o igual a cero."
+        },
+        {
+          "texto": "Las expresiones se reducen luego con un «común denominador».",
+          "explicacion": "Agrupar los términos en una sola fracción permite identificar con precisión los polinomios finales del numerador y del denominador para obtener sus puntos críticos sin omitir restricciones."
+        }
+      ]
+    },
+    {
+      "titulo": "Equivalencia con producto",
+      "puntos": [
+        {
+          "texto": "El cociente $\\frac{P(x)}{Q(x)}$ comparte signo con el producto $P(x) \\times Q(x)$.",
+          "explicacion": "Tanto la división como la multiplicación obedecen la misma ley de signos: dos factores con signos iguales producen un resultado positivo y con signos distintos producen uno negativo."
+        },
+        {
+          "texto": "Con $>$ o $<$, ambas formas resultan equivalentes.",
+          "explicacion": "Como ninguno de los dos polinomios puede anularse en una desigualdad estricta, los valores que harían cero a Q(x) quedan automáticamente excluidos en ambos planteamientos."
+        },
+        {
+          "texto": "Con $\\leq$ o $\\geq$, se exige Q(x) diferente de cero.",
+          "explicacion": "El producto sí acepta valores donde Q(x) se anula porque multiplicar por cero da cero, pero la fracción original se indetermina en esos puntos; por eso la restricción se mantiene explícita."
+        }
+      ]
+    },
+    {
+      "titulo": "Puntos críticos",
+      "puntos": [
+        {
+          "texto": "Los «puntos críticos» anulan el numerador o el denominador.",
+          "explicacion": "Son los únicos lugares donde el signo de la fracción puede cambiar a lo largo de la recta real, pues dividen la recta en tramos de signo constante."
+        },
+        {
+          "texto": "Ambos polinomios requieren factorizarse con «coeficiente principal» positivo.",
+          "explicacion": "Factorizar expone todos los factores que determinan el signo en cada intervalo y asegurar coeficientes principales positivos permite asignar los signos de manera ordenada y uniforme."
+        },
+        {
+          "texto": "Multiplicar por -1 invierte el sentido de la desigualdad.",
+          "explicacion": "Este ajuste se aplica cuando un factor presenta coeficiente principal negativo, ya que cambiar el signo de ambos lados conserva el conjunto solución solo si se revierte el símbolo de orden."
+        }
+      ]
+    },
+    {
+      "titulo": "Extremos del intervalo",
+      "puntos": [
+        {
+          "texto": "Con $<$ o $>$, todos los puntos críticos son abiertos.",
+          "explicacion": "Una desigualdad estricta rechaza que la fracción valga cero o se indetermine, de modo que ningún punto crítico forma parte del conjunto solución."
+        },
+        {
+          "texto": "Con $\\leq$ o $\\geq$, los puntos del numerador son cerrados.",
+          "explicacion": "Cuando el numerador se anula y el denominador permanece distinto de cero, la fracción vale exactamente cero y cumple la condición de igualdad."
+        },
+        {
+          "texto": "Los puntos críticos del denominador son siempre «extremos abiertos».",
+          "explicacion": "Aunque la desigualdad permita la igualdad con cero, un valor que anule el denominador produce una indeterminación y debe excluirse en todos los casos."
+        },
+        {
+          "texto": "Las zonas positivas responden a $>$ o $\\geq$.",
+          "explicacion": "En esos intervalos el cociente entre numerador y denominador resulta mayor que cero, cumpliendo el sentido pedido por la desigualdad."
+        },
+        {
+          "texto": "Las zonas negativas responden a $<$ o $\\leq$.",
+          "explicacion": "Allí el numerador y el denominador tienen signos opuestos, haciendo que la fracción tome valores estrictamente menores que cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Factores de exponente impar",
+      "puntos": [
+        {
+          "texto": "Un factor con «exponente impar» se reduce a exponente uno.",
+          "explicacion": "Elevar una cantidad real a una potencia impar conserva su mismo signo: si la base es positiva sigue positiva y si es negativa sigue negativa, por lo que no altera el análisis de intervalos."
+        }
+      ]
+    },
+    {
+      "titulo": "Factores de exponente par",
+      "puntos": [
+        {
+          "texto": "Un factor con «exponente par» puede cancelarse con restricción.",
+          "explicacion": "Toda potencia par es siempre no negativa, por lo que no cambia el signo del resto de la fracción al cruzar su raíz; aun así, su punto crítico debe evaluarse aparte."
+        },
+        {
+          "texto": "En el denominador, su punto crítico queda excluido siempre.",
+          "explicacion": "Cancelar el factor no elimina el hecho de que, en la expresión original, ese valor anula el denominador y produce una indeterminación."
+        },
+        {
+          "texto": "En el numerador con $\\leq$ o $\\geq$, su raíz cumple igualdad.",
+          "explicacion": "Al evaluar ese valor concreto en la fracción original, el numerador se hace cero y la expresión entera resulta cero, verificando la desigualdad no estricta como solución puntual."
+        }
+      ]
+    },
+    {
+      "titulo": "Factores de signo constante",
+      "puntos": [
+        {
+          "texto": "Un «factor de signo constante» nunca se anula.",
+          "explicacion": "Como jamás alcanza el valor cero en los números reales, no puede cambiar de signo ni genera indeterminaciones cuando se ubica en el denominador."
+        },
+        {
+          "texto": "Estos factores no aportan puntos críticos a la recta.",
+          "explicacion": "Al no poseer raíces reales, no parten la recta numérica en nuevos tramos y simplifican el estudio de signos al retirarlos con la regla adecuada."
+        },
+        {
+          "texto": "Un factor siempre positivo se cancela manteniendo el sentido.",
+          "explicacion": "Multiplicar o dividir ambos miembros de una desigualdad por una cantidad estrictamente positiva preserva intacto el orden entre sus valores."
+        },
+        {
+          "texto": "Un factor siempre negativo se cancela invirtiendo el sentido.",
+          "explicacion": "Operar ambos miembros con una cantidad estrictamente negativa cambia el signo de la comparación, por lo que el símbolo de desigualdad debe voltearse."
+        }
+      ]
+    },
+    {
+      "titulo": "Numerador constante",
+      "puntos": [
+        {
+          "texto": "Un «numerador constante» distinto de cero no genera puntos críticos.",
+          "explicacion": "Al ser un número fijo diferente de cero, nunca se anula para ningún valor real de la incógnita y mantiene siempre su propio signo."
+        },
+        {
+          "texto": "Solo el denominador determina los extremos de los intervalos.",
+          "explicacion": "Como el numerador aporta un signo invariable, el cambio de signo de toda la fracción depende únicamente de las raíces del denominador, todas ellas abiertas."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela el rendimiento neto de una mezcla con la expresión $\\frac{x - 4}{x + 2} > 0$ para decidir qué lotes son aceptables. Según la forma general de esta relación, la expresión permite analizar directamente",
+      "opts": [
+        "solo los valores enteros positivos de x",
+        "únicamente el signo del polinomio del numerador",
+        "el valor exacto de x sin restricciones",
+        "los puntos donde el denominador vale uno",
+        "los tramos donde el cociente es positivo"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: cociente $\\frac{x - 4}{x + 2}$ comparado con cero mediante $>$. 2. Relación: la forma general compara $\\frac{P(x)}{Q(x)}$ con cero para estudiar en qué tramos de la recta la fracción resulta positiva, negativa o nula. 3. Respuesta válida: el signo $>$ pide los tramos donde el cociente es positivo. 4. Distractores: limitar a enteros, ignorar restricciones, fijar el denominador en uno o mirar solo el numerador distorsionan el análisis de signos de la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la desigualdad $\\frac{x - 5}{x + 1} \\leq 0$, un estudiante nota que x = 5 hace que el numerador valga cero. Respecto a la inclusión de x = 5 en la solución, se cumple que",
+      "opts": [
+        "se excluye porque toda fracción evita ceros",
+        "se excluye porque el signo es menor",
+        "se incluye porque admite igualdad con cero",
+        "se incluye solo si x es negativo",
+        "se excluye porque el denominador es positivo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $\\frac{x - 5}{x + 1} \\leq 0$ y el valor x = 5. 2. Relación: los signos no estrictos $\\leq$ y $\\geq$ admiten la igualdad cuando el numerador se anula y el denominador no es cero. 3. Sustitución: para x = 5, $\\frac{5 - 5}{5 + 1} = \\frac{0}{6} = 0$, que sí cumple $\\leq 0$. 4. Distractores: confunden signos estrictos con no estrictos o añaden condiciones inexistentes sobre el signo de x."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista revisa cuatro expresiones algebraicas para identificar cuáles son inecuaciones fraccionarias:\nI. $\\frac{x + 3}{5} > 0$\nII. $\\frac{2}{x - 1} \\leq 0$\nIII. $\\frac{x^2 - 1}{x + 4} < 0$\nIV. $\\frac{x - 2}{3} \\geq 0$\nSon inecuaciones fraccionarias únicamente",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "I, II y III",
+        "II y III",
+        "I, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: cuatro desigualdades con denominadores distintos. 2. Relación: la incógnita debe aparecer obligatoriamente en el denominador Q(x). 3. Evaluación: I y IV tienen denominadores constantes (5 y 3), mientras que II y III sí contienen x en el denominador. 4. Respuesta válida: II y III. 5. Distractores: incluyen expresiones con denominador constante o dejan fuera II por tener numerador constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el diseño de un circuito se obtiene $\\frac{x + 1}{x - 6} \\leq 0$. Antes de buscar intervalos, la condición obligatoria de existencia sobre la variable x establece que",
+      "opts": [
+        "x debe ser diferente de seis",
+        "x debe ser mayor que seis",
+        "x debe ser diferente de menos uno",
+        "x debe ser menor que menos uno",
+        "x puede tomar cualquier valor real"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: denominador Q(x) = x - 6. 2. Relación: el denominador nunca puede ser igual a cero, sin importar el signo de la desigualdad. 3. Operación: x - 6 = 0 da x = 6, por lo que x debe ser diferente de seis. 4. Distractores: restringen el numerador (-1), imponen un sentido arbitrario (< o >) o ignoran la restricción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que x = 3 pertenece a la solución de $\\frac{x - 3}{x^2 - 9} \\geq 0$ porque anula el numerador. Al evaluar directamente x = 3 en la expresión original se produce",
+      "opts": [
+        "el valor cero y sí cumple",
+        "un número positivo menor que uno",
+        "un número negativo mayor que cero",
+        "una indeterminación por dividir entre cero",
+        "una identidad válida en los reales"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: expresión $\\frac{x - 3}{x^2 - 9} \\geq 0$ evaluada en x = 3. 2. Relación: dividir entre cero genera una indeterminación en los reales. 3. Sustitución: numerador 3 - 3 = 0 y denominador $3^2 - 9 = 0$, quedando división entre cero. 4. Respuesta válida: genera una indeterminación y queda excluido. 5. Distractores: suponen erróneamente que el cero en el numerador basta para validar la expresión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para resolver $\\frac{x + 2}{x - 1} > 3$, un compañero propone multiplicar ambos lados por (x - 1) y obtener $x + 2 > 3(x - 1)$. Ese paso es incorrecto porque",
+      "opts": [
+        "el tres no puede multiplicarse por paréntesis",
+        "se desconoce el signo real del denominador",
+        "el numerador debe pasarse primero dividiendo",
+        "la desigualdad siempre cambia con constantes positivas",
+        "los polinomios lineales no admiten multiplicación"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: paso propuesto multiplicando por (x - 1). 2. Relación: no se pasa multiplicando un denominador con incógnita porque se desconoce si su signo es positivo o negativo. 3. Consecuencia: sin conocer el signo de (x - 1), no se sabe si el sentido $>$ debe conservarse o invertirse. 4. Distractores: inventan reglas falsas sobre paréntesis, constantes positivas o polinomios lineales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un presupuesto se compara con la condición $\\frac{2x + 1}{x - 2} \\geq 1$. Antes de determinar el signo de la fracción, esta expresión se clasifica como no reducida porque",
+      "opts": [
+        "el numerador tiene un coeficiente mayor que uno",
+        "la desigualdad incluye el signo de igualdad",
+        "no está comparada directamente con cero",
+        "el denominador contiene una resta simple",
+        "posee una sola variable en ambos lados"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $\\frac{2x + 1}{x - 2} \\geq 1$. 2. Relación: la forma no reducida compara una fracción con una constante distinta de cero u otra expresión. 3. Respuesta válida: al compararse con 1 y no con 0, todavía no indica directamente si un cociente es positivo o negativo. 4. Distractores: señalan rasgos irrelevantes como el coeficiente 2, el signo $\\geq$ o la resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al transformar $\\frac{x + 4}{x - 3} < 2$ para poder estudiar sus signos, el primer movimiento válido en el planteamiento consiste en",
+      "opts": [
+        "igualar el denominador directamente a cero",
+        "multiplicar ambos miembros por dos negativo",
+        "eliminar el denominador dejando solo numeradores",
+        "invertir el sentido de la desigualdad",
+        "trasladar el dos al primer miembro"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $\\frac{x + 4}{x - 3} < 2$. 2. Relación: en una expresión no reducida, todos los términos se trasladan primero a un mismo miembro para dejar cero en el otro lado. 3. Operación inicial: $\\frac{x + 4}{x - 3} - 2 < 0$. 4. Distractores: omiten la resta, alteran el sentido sin motivo o suprimen el denominador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Después de trasladar el término en $\\frac{x + 5}{x + 1} - 1 \\geq 0$, se aplica común denominador para obtener una única fracción equivalente. La expresión resultante es",
+      "opts": [
+        "$\\frac{4}{x + 1} \\geq 0$",
+        "$\\frac{6}{x + 1} \\geq 0$",
+        "$\\frac{x + 4}{x + 1} \\geq 0$",
+        "$\\frac{2x + 6}{x + 1} \\geq 0$",
+        "$\\frac{4}{x - 1} \\geq 0$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $\\frac{x + 5}{x + 1} - 1 \\geq 0$. 2. Procedimiento: reducir con común denominador (x + 1). 3. Operación: $\\frac{(x + 5) - (x + 1)}{x + 1} = \\frac{x + 5 - x - 1}{x + 1} = \\frac{4}{x + 1} \\geq 0$. 4. Distractores: el 6 sale de olvidar el signo menos ante 1; x+4 omite restar x; 2x+6 suma en vez de restar; x-1 cambia el denominador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita saber en qué valores la expresión $\\frac{x - 3}{x + 4}$ tiene el mismo signo que $(x - 3)(x + 4)$. Esto ocurre siempre que $x \\neq -4$ porque",
+      "opts": [
+        "ambos términos siempre toman valores positivos",
+        "sumar y restar mantienen igual signo",
+        "cociente y producto comparten ley de signos",
+        "los factores lineales no cambian de signo",
+        "el denominador siempre supera al numerador"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $\\frac{x - 3}{x + 4}$ y $(x - 3)(x + 4)$ con x diferente de -4. 2. Relación: división y multiplicación obedecen la misma ley de signos: signos iguales dan positivo y signos opuestos dan negativo. 3. Respuesta válida: comparten ley de signos. 4. Distractores: afirman falsedades sobre positividad constante, suma/resta o magnitud relativa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la inecuación $\\frac{x - 1}{x + 2} > 0$, se analizan los siguientes enunciados:\nI. Es equivalente a $(x - 1)(x + 2) > 0$.\nII. El valor x = -2 queda excluido automáticamente.\nIII. El valor x = 1 pertenece a la solución.\nSon correctos únicamente",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $\\frac{x - 1}{x + 2} > 0$ (desigualdad estricta). 2. Relación: con $>$ o $<$, el cociente y el producto son equivalentes y los ceros quedan excluidos. 3. Evaluación: I es verdadero; II es verdadero porque el producto valdría cero en -2 y no cumple $>$; III es falso porque en x = 1 el cociente vale 0. 4. Respuesta válida: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para resolver $\\frac{x - 4}{x + 3} \\leq 0$, un alumno la cambia por $(x - 4)(x + 3) \\leq 0$ y olvida anotar la restricción del denominador. Como consecuencia, su respuesta incluirá erróneamente el valor",
+      "opts": [
+        "x = 4",
+        "x = 3",
+        "x = 0",
+        "x = -4",
+        "x = -3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $\\frac{x - 4}{x + 3} \\leq 0$ reemplazada por $(x - 4)(x + 3) \\leq 0$. 2. Relación: con $\\leq$ o $\\geq$, la equivalencia exige añadir que Q(x) sea diferente de cero. 3. Operación: x + 3 = 0 da x = -3, que cumple $(x-4)(x+3) = 0$ pero indetermina la fracción original. 4. Distractores: x = 4 sí cumple $\\leq 0$; 3, 0 y -4 no anulan el denominador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la inecuación $\\frac{x - 5}{(x + 2)(x - 1)} < 0$, los valores reales que dividen la recta en tramos de signo constante son",
+      "opts": [
+        "-2, 1 y 5",
+        "solo -2 y 1",
+        "solo 5",
+        "-5, -1 y 2",
+        "0, 1 y 5"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: numerador (x - 5) y denominador (x + 2)(x - 1). 2. Relación: los puntos críticos son todos los valores que anulan el numerador o el denominador. 3. Operación: x - 5 = 0 da 5; x + 2 = 0 da -2; x - 1 = 0 da 1. Ordenados: -2, 1 y 5. 4. Distractores: omiten el numerador, omiten el denominador, cambian todos los signos o añaden 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar $\\frac{x^2 - 4}{3 - x} \\geq 0$ con el método de puntos críticos, antes de ubicar los signos en la recta conviene",
+      "opts": [
+        "sumar los términos de mayor grado",
+        "factorizar dejando coeficientes principales positivos",
+        "eliminar el término independiente en ambos lados",
+        "sustituir x por cero en el denominador",
+        "cambiar el signo solo al número cuatro"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $\\frac{x^2 - 4}{3 - x} \\geq 0$. 2. Relación: ambos polinomios requieren factorizarse con coeficiente principal positivo para asignar los signos de manera ordenada. 3. Aplicación: $x^2 - 4 = (x - 2)(x + 2)$ y $(3 - x) = -(x - 3)$ tiene coeficiente principal negativo que conviene volver positivo. 4. Distractores: operaciones sin sustento en la teoría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión $\\frac{x + 1}{2 - x} \\leq 0$, se multiplica toda la inecuación por -1 para volver positivo el coeficiente principal del denominador. La inecuación equivalente correcta es",
+      "opts": [
+        "$\\frac{x + 1}{x - 2} \\leq 0$",
+        "$\\frac{-x - 1}{x - 2} \\geq 0$",
+        "$\\frac{x + 1}{x + 2} \\geq 0$",
+        "$\\frac{x + 1}{x - 2} \\geq 0$",
+        "$\\frac{x - 1}{x - 2} \\geq 0$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $\\frac{x + 1}{2 - x} \\leq 0$. 2. Relación: multiplicar por -1 invierte el sentido de la desigualdad. 3. Operación: en el denominador, $-(2 - x) = x - 2$; el numerador (x + 1) queda intacto y $\\leq$ pasa a $\\geq$, resultando $\\frac{x + 1}{x - 2} \\geq 0$. 4. Distractores: olvidan invertir $\\leq$, multiplican arriba y abajo, o alteran signos erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al representar en la recta los puntos críticos -3 y 4 de la inecuación $\\frac{x + 3}{x - 4} > 0$, la condición que corresponde a sus extremos es que",
+      "opts": [
+        "ambos puntos críticos son cerrados",
+        "solo el punto cuatro es abierto",
+        "ambos puntos críticos son abiertos",
+        "solo el punto menos tres es abierto",
+        "ambos se excluyen solo si son negativos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: puntos críticos -3 (numerador) y 4 (denominador) con signo $>$. 2. Relación: en desigualdades estrictas ($<$ o $>$), todos los puntos críticos son abiertos porque se rechaza que la fracción valga cero o se indetermine. 3. Distractores: cierran extremos indebidamente o condicionan según el signo numérico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada $\\frac{x - 7}{x + 2} \\geq 0$, se evalúan los siguientes enunciados sobre sus extremos:\nI. x = 7 es un extremo cerrado.\nII. x = -2 es un extremo cerrado.\nIII. En x = 7 la fracción vale cero.\nSon correctos únicamente",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $\\frac{x - 7}{x + 2} \\geq 0$. 2. Relación: con $\\leq$ o $\\geq$, los puntos críticos del numerador son cerrados y los del denominador siempre abiertos. 3. Evaluación: I verdadero; II falso (x = -2 anula el denominador); III verdadero pues $\\frac{7 - 7}{7 + 2} = 0$. 4. Respuesta válida: I y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el problema $\\frac{x + 1}{x - 5} \\leq 0$, un alumno cierra ambos extremos argumentando que aparece el signo $\\leq$. El error cometido afecta específicamente al valor",
+      "opts": [
+        "x = 5 por anular el denominador",
+        "x = -1 por ser número negativo",
+        "x = 0 por estar entre ambos",
+        "x = 1 por no ser punto crítico",
+        "x = -5 por cambiar el signo"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $\\frac{x + 1}{x - 5} \\leq 0$. 2. Relación: los puntos críticos del denominador son siempre extremos abiertos por restricción. 3. Operación: x - 5 = 0 da x = 5, que indetermina la fracción y nunca se cierra. 4. Distractores: señalan -1 (sí cerrado) u otros valores ajenos a la restricción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una vez ubicados los signos $+$, $-$ y $+$ en la recta para $\\frac{x - 1}{x + 3} \\geq 0$, los intervalos que conforman la solución corresponden a",
+      "opts": [
+        "únicamente el tramo con signo menos",
+        "los tramos con signo más",
+        "solo el punto donde se anula",
+        "ningún tramo de la recta real",
+        "el tramo central sin los extremos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: desigualdad $\\geq 0$ con tramos $+$, $-$ y $+$. 2. Relación: las zonas positivas responden a $>$ o $\\geq$. 3. Conclusión: se eligen los tramos con signo más, manteniendo cerrado 1 y abierto -3. 4. Distractores: toman zonas negativas, solo un punto o descartan toda la recta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la expresión $\\frac{x + 2}{x - 3} < 0$, los signos obtenidos en la recta son $+$, $-$ y $+$ en ese orden de izquierda a derecha. El conjunto solución es",
+      "opts": [
+        "la unión de los tramos con signo más",
+        "los extremos menores que menos dos",
+        "el intervalo cerrado de menos dos a tres",
+        "los valores mayores que tres solamente",
+        "el intervalo abierto de menos dos a tres"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $\\frac{x + 2}{x - 3} < 0$ y signos $+$, $-$, $+$. 2. Relación: las zonas negativas responden a $<$ o $\\leq$ y, por ser estricta, ambos extremos quedan abiertos. 3. Respuesta válida: el tramo central, abierto de -2 a 3. 4. Distractores: cierran extremos o seleccionan tramos positivos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante debe determinar el signo de $\\frac{(x - 2)^3}{x + 1} > 0$. Según la regla para potencias impares, el factor $(x - 2)^3$ puede sustituirse sin alterar los intervalos por",
+      "opts": [
+        "$(x - 2)^2$ porque conserva su signo",
+        "$(2 - x)$ porque invierte su signo",
+        "el número uno para simplificar todo",
+        "$(x - 2)$ porque mantiene igual signo",
+        "ningún factor porque altera la raíz"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: factor $(x - 2)^3$ con exponente impar 3. 2. Relación: un factor con exponente impar se reduce a exponente uno porque elevar a potencia impar conserva el signo de la base. 3. Respuesta válida: $(x - 2)$. 4. Distractores: exponente par cambia el comportamiento de signo; omitirlo pierde la raíz; invertirlo altera el signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al simplificar $\\frac{(x - 4)^2(x + 1)}{x - 3} \\leq 0$, se decide cancelar $(x - 4)^2$ porque no cambia el signo al cruzar su raíz. La condición indispensable al hacerlo es",
+      "opts": [
+        "invertir el signo de la desigualdad",
+        "cancelar también el factor del denominador",
+        "evaluar aparte el punto crítico cuatro",
+        "considerar cuatro como siempre prohibido",
+        "cambiar el signo de los otros factores"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: factor $(x - 4)^2$ en el numerador. 2. Relación: un factor con exponente par puede cancelarse conservando la restricción de su raíz para evaluarla aparte. 3. Aplicación: x = 4 debe comprobarse en la expresión original. 4. Distractores: invertir la desigualdad no corresponde porque $(x-4)^2$ no es negativo; excluirlo siempre falla en $\\leq$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la inecuación $\\frac{x - 1}{(x + 3)^2} \\geq 0$, se cancela $(x + 3)^2$ para analizar $\\frac{x - 1}{1} \\geq 0$. El efecto correcto sobre x = -3 en la solución final es que",
+      "opts": [
+        "se incluye porque cumple la igualdad",
+        "se excluye porque anula el denominador",
+        "se agrega solo como punto aislado",
+        "invierte el signo del intervalo vecino",
+        "no requiere verificarse en ningún caso"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $(x + 3)^2$ ubicado en el denominador. 2. Relación: si un factor de exponente par está en el denominador, su punto crítico queda excluido siempre. 3. Operación: x + 3 = 0 da x = -3, que genera indeterminación en la expresión original. 4. Distractores: tratarlo como punto incluido o ignorarlo omite la restricción del denominador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza la inecuación $\\frac{(x - 5)^2}{x + 2} \\leq 0$ y los siguientes enunciados:\nI. El factor $(x - 5)^2$ se cancela sin invertir el signo.\nII. El valor x = 5 se verifica aparte y cumple igualdad.\nIII. El valor x = -2 se incluye por ser extremo.\nSon correctos únicamente",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $\\frac{(x - 5)^2}{x + 2} \\leq 0$. 2. Relación: un factor par en el numerador con $\\leq$ o $\\geq$ se cancela manteniendo su raíz como posible solución puntual; el denominador siempre es abierto. 3. Evaluación: I verdadero; II verdadero pues en x = 5 resulta $\\frac{0}{7} = 0 \\leq 0$; III falso pues x = -2 anula el denominador. 4. Respuesta válida: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante encuentra el factor $(x^2 + 5)$ dentro del denominador de $\\frac{x - 1}{x^2 + 5} > 0$. Respecto al dominio real de la expresión, este factor",
+      "opts": [
+        "nunca se anula en los reales",
+        "genera una restricción en x = -5",
+        "obliga a excluir x = 0 siempre",
+        "produce dos puntos críticos opuestos",
+        "cambia de signo al cruzar cero"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: factor $x^2 + 5$. 2. Relación: un factor de signo constante nunca se anula en los reales, por lo que no genera indeterminaciones en el denominador. 3. Sustitución mental: $x^2$ es al menos 0, así que $x^2 + 5$ es siempre positivo. 4. Distractores: suponen raíces inexistentes en -5, 0 o dos valores opuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $\\frac{(x^2 + 4)(x - 3)}{x + 1} < 0$, el factor $(x^2 + 4)$ no genera nuevos tramos en la recta real porque",
+      "opts": [
+        "tiene coeficiente principal mayor que dos",
+        "se cancela únicamente cuando hay igualdad",
+        "no posee raíces reales que partir",
+        "siempre se ubica en el numerador",
+        "su exponente mayor es exactamente par"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: factor $x^2 + 4$. 2. Relación: los factores de signo constante no aportan puntos críticos porque no poseen raíces reales que dividan la recta numérica en nuevos tramos. 3. Distractores: aluden al coeficiente, a la igualdad, a su posición o únicamente al grado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la desigualdad $\\frac{x - 2}{x^2 + 1} \\leq 0$, al retirar el factor siempre positivo $(x^2 + 1)$, la inecuación equivalente que queda por resolver es",
+      "opts": [
+        "$x - 2 \\geq 0$",
+        "$x + 2 \\leq 0$",
+        "$x - 2 < 0$",
+        "$x - 2 \\leq 0$",
+        "$x - 2 > 0$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $\\frac{x - 2}{x^2 + 1} \\leq 0$ y factor $x^2 + 1$ siempre positivo. 2. Relación: un factor siempre positivo se cancela manteniendo el sentido de la desigualdad. 3. Resultado: $x - 2 \\leq 0$. 4. Distractores: invierten $\\leq$ a $\\geq$, quitan la igualdad o cambian el signo del 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al simplificar $\\frac{-(x^2 + 3)(x + 4)}{x - 2} > 0$, retirar el factor siempre negativo $-(x^2 + 3)$ produce la inecuación equivalente",
+      "opts": [
+        "$\\frac{x + 4}{x - 2} > 0$",
+        "$\\frac{x - 4}{x - 2} < 0$",
+        "$\\frac{x + 4}{x + 2} < 0$",
+        "$\\frac{x + 4}{x - 2} \\leq 0$",
+        "$\\frac{x + 4}{x - 2} < 0$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: factor $-(x^2 + 3)$ siempre negativo. 2. Relación: un factor siempre negativo se cancela invirtiendo el sentido de la desigualdad. 3. Resultado: $>$ cambia a $<$, quedando $\\frac{x + 4}{x - 2} < 0$. 4. Distractores: olvidan invertir el signo, agregan igualdad o cambian signos en los otros factores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el estudio de $\\frac{7}{x - 4} \\geq 0$, un estudiante busca el punto crítico del numerador igualando 7 a cero. Ese procedimiento es innecesario porque",
+      "opts": [
+        "siete es positivo y siempre abierto",
+        "un numerador constante no nulo jamás se anula",
+        "las fracciones sin x no tienen solución",
+        "el denominador absorbe todo el signo siempre",
+        "todo número primo se cancela sin reglas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $\\frac{7}{x - 4} \\geq 0$. 2. Relación: un numerador constante distinto de cero nunca se anula para ningún valor real y no genera puntos críticos. 3. Distractores: inventan reglas sobre números primos, ausencia de solución o absorción del signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la inecuación $\\frac{-5}{x + 3} \\leq 0$, se proponen los siguientes enunciados:\nI. El único punto crítico es x = -3.\nII. El extremo x = -3 debe ser abierto.\nIII. La fracción puede valer cero.\nSon correctos únicamente",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $\\frac{-5}{x + 3} \\leq 0$. 2. Relación: con numerador constante distinto de cero, solo el denominador determina los extremos de los intervalos, siempre abiertos; la fracción nunca vale cero. 3. Evaluación: I y II verdaderos; III falso porque -5 nunca es 0. 4. Respuesta válida: I y II."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver la inecuación fraccionaria $\\frac{x + 5}{x - 1} \\leq 2$, se traslada el 2 al primer miembro y se reduce a una sola fracción para hallar los puntos críticos. El producto de los dos puntos críticos obtenidos es",
+      "opts": [
+        "5",
+        "-7",
+        "7",
+        "8",
+        "-5"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: Trasladamos el 2 al primer miembro para comparar con cero: $\\frac{x + 5}{x - 1} - 2 \\leq 0$.\nPaso 2: Reducimos con común denominador (x - 1): $\\frac{(x + 5) - 2(x - 1)}{x - 1} = \\frac{x + 5 - 2x + 2}{x - 1} = \\frac{7 - x}{x - 1} \\leq 0$.\nPaso 3: Multiplicamos por -1 para dejar positivo el coeficiente principal del numerador, invirtiendo el sentido: $\\frac{x - 7}{x - 1} \\geq 0$.\nPaso 4: Los puntos críticos son x = 7 (del numerador) y x = 1 (del denominador).\nPaso 5: Su producto es $7 \\times 1 = 7$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un alumno reemplaza la inecuación $\\frac{x - 4}{x + 2} \\leq 0$ por el producto $(x - 4)(x + 2) \\leq 0$ para estudiar sus signos. Analiza las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Ambas expresiones son completamente equivalentes sin añadir restricciones adicionales.",
+          "correct": false
+        },
+        {
+          "texto": "El valor x = -2 debe excluirse porque anula el denominador original.",
+          "correct": true
+        },
+        {
+          "texto": "El valor x = 4 sí cumple la desigualdad original.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: Con signos $\\leq$ o $\\geq$, la equivalencia entre $\\frac{P(x)}{Q(x)}$ y $P(x) \\times Q(x)$ exige agregar que Q(x) sea diferente de cero.\nPaso 2: En x = -2, el denominador x + 2 se hace cero y genera indeterminación, por lo que queda excluido (extremo abierto).\nPaso 3: En x = 4, $\\frac{4 - 4}{4 + 2} = \\frac{0}{6} = 0$, que sí cumple $\\leq 0$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al reducir $\\frac{x + 3}{x - 1} > 1$ se traslada el 1 para obtener $\\frac{___1___}{x - 1} > 0$; como el numerador es constante, el único punto crítico es x = ___2___ y debe ser ___3___.",
+      "opts": [
+        [
+          "4",
+          "1",
+          "cerrado"
+        ],
+        [
+          "2",
+          "1",
+          "abierto"
+        ],
+        [
+          "4",
+          "-1",
+          "abierto"
+        ],
+        [
+          "4",
+          "1",
+          "abierto"
+        ],
+        [
+          "2",
+          "-1",
+          "cerrado"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Trasladamos 1: $\\frac{x + 3}{x - 1} - 1 > 0$.\nPaso 2: Reducimos con común denominador: $\\frac{(x + 3) - (x - 1)}{x - 1} = \\frac{x + 3 - x + 1}{x - 1} = \\frac{4}{x - 1} > 0$.\nPaso 3: El numerador constante 4 no genera puntos críticos; solo x - 1 = 0 da x = 1.\nPaso 4: Por ser del denominador (y además desigualdad estricta), x = 1 es un extremo abierto."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada caso de factorización en una inecuación fraccionaria con la consecuencia correcta sobre el procedimiento:",
+      "columnaA": [
+        "1. Factor $(x - 2)^3$ en el numerador",
+        "2. Factor $(x^2 + 6)$ en el denominador",
+        "3. Factor $-(x^2 + 1)$ en el numerador"
+      ],
+      "columnaB": [
+        "a) Se cancela invirtiendo el sentido",
+        "b) Se reduce a exponente uno",
+        "c) Se cancela manteniendo el sentido"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: $(x - 2)^3$ tiene exponente impar, por lo que se reduce a $(x - 2)$ sin alterar signos (1b).\nPaso 2: $(x^2 + 6)$ es un factor de signo constante siempre positivo, así que se cancela manteniendo el sentido (2c).\nPaso 3: $-(x^2 + 1)$ es siempre negativo, por lo que se cancela invirtiendo el sentido de la desigualdad (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para resolver $\\frac{x + 2}{3 - x} \\geq 0$, se busca dejar positivo el coeficiente principal del denominador. Evalúa los enunciados:\nI. Al multiplicar por -1 se obtiene $\\frac{x + 2}{x - 3} \\leq 0$.\nII. Los puntos críticos son -2 y 3.\nIII. Ambos extremos son cerrados en la solución.\nSon correctos únicamente",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: Multiplicamos por -1 el denominador $(3 - x) = -(x - 3)$ e invertimos $\\geq$ a $\\leq$, logrando $\\frac{x + 2}{x - 3} \\leq 0$ (I verdadero).\nPaso 2: Igualando numerador y denominador a cero obtenemos x = -2 y x = 3 (II verdadero).\nPaso 3: En $\\leq 0$, x = -2 es cerrado pero x = 3 es abierto por anular el denominador (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller acepta lotes cuya variable entera x cumple $\\frac{2x + 1}{x - 2} \\leq 1$. Tras reducir a una sola fracción y hallar el intervalo de solución, la cantidad de valores enteros de x que cumplen la condición es",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "3",
+        "7"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: Trasladamos 1: $\\frac{2x + 1}{x - 2} - 1 \\leq 0$.\nPaso 2: Reducimos: $\\frac{(2x + 1) - (x - 2)}{x - 2} = \\frac{x + 3}{x - 2} \\leq 0$.\nPaso 3: Puntos críticos: x = -3 (cerrado por ser del numerador con $\\leq$) y x = 2 (abierto por ser del denominador).\nPaso 4: Como pide $\\leq 0$, tomamos la zona negativa: $[-3, 2)$.\nPaso 5: Los valores enteros en $[-3, 2)$ son -3, -2, -1, 0 y 1; en total 5 valores."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "La rentabilidad de un proyecto depende de $\\frac{(x - 3)^2(x + 1)}{x - 5} \\leq 0$, donde x es un parámetro real. Considerando la simplificación de potencias pares y restricciones, evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Al cancelar $(x - 3)^2$, el valor x = 3 queda fuera de la solución.",
+          "correct": false
+        },
+        {
+          "texto": "El valor x = 5 debe permanecer abierto por anular el denominador.",
+          "correct": true
+        },
+        {
+          "texto": "Para x = -1 la expresión completa vale cero y cumple la condición.",
+          "correct": true
+        },
+        {
+          "texto": "Cancelar $(x - 3)^2$ exige invertir el signo de la desigualdad.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: $(x - 3)^2$ tiene exponente par y está en el numerador con $\\leq$; al evaluarse aparte en x = 3, da $\\frac{0}{-2} = 0 \\leq 0$, por lo que sí pertenece a la solución.\nPaso 2: En x = 5 el denominador es cero (indeterminación), así que siempre es abierto.\nPaso 3: En x = -1, el numerador se anula y el denominador es -6, resultando 0 $\\leq 0$.\nPaso 4: $(x - 3)^2$ no es negativo, por lo que no invierte el signo."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La concentración segura exige $\\frac{x + 6}{x + 2} < 3$. Al restar 3 y reducir se obtiene $\\frac{-2x}{x + 2} < 0$; dividiendo entre -2 la desigualdad queda $\\frac{x}{x + 2}$ ___1___ 0, con puntos críticos ___2___ y ___3___.",
+      "opts": [
+        [
+          "<",
+          "0",
+          "-2"
+        ],
+        [
+          ">",
+          "0",
+          "2"
+        ],
+        [
+          ">",
+          "0",
+          "-2"
+        ],
+        [
+          "<",
+          "0",
+          "2"
+        ],
+        [
+          ">",
+          "2",
+          "-2"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: $\\frac{x + 6}{x + 2} - 3 < 0$.\nPaso 2: Reducimos: $\\frac{(x + 6) - 3(x + 2)}{x + 2} = \\frac{x + 6 - 3x - 6}{x + 2} = \\frac{-2x}{x + 2} < 0$.\nPaso 3: Al cancelar el factor negativo -2 se invierte el sentido de $<$ a $>$, quedando $\\frac{x}{x + 2} > 0$.\nPaso 4: Los puntos críticos son x = 0 (numerador) y x = -2 (denominador)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un sistema exige evaluar tres valores candidatos en la condición $\\frac{(x - 2)^2}{x - 5} \\leq 0$. Relaciona cada valor de x con su clasificación correcta:",
+      "columnaA": [
+        "1. x = 2",
+        "2. x = 5",
+        "3. x = 6"
+      ],
+      "columnaB": [
+        "a) No cumple porque el cociente resulta positivo",
+        "b) Cumple como raíz puntual del numerador",
+        "c) Excluido porque genera indeterminación"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Para x = 2, $\\frac{(2-2)^2}{2-5} = \\frac{0}{-3} = 0 \\leq 0$, cumple como raíz puntual del numerador (1b).\nPaso 2: Para x = 5, el denominador 5 - 5 = 0 genera indeterminación (2c).\nPaso 3: Para x = 6, $\\frac{(6-2)^2}{6-5} = \\frac{16}{1} = 16$, no cumple $\\leq 0$ por ser positivo (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El nivel de eficiencia de una bomba satisface $\\frac{x^2 + 3}{x - 4} > 0$. Como $(x^2 + 3)$ es siempre positivo, el menor valor entero de x que garantiza una eficiencia positiva es",
+      "opts": [
+        "4",
+        "5",
+        "3",
+        "6",
+        "1"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: El factor $(x^2 + 3)$ es siempre positivo y no se anula en los reales.\nPaso 2: Se cancela manteniendo el sentido: $\\frac{1}{x - 4} > 0$.\nPaso 3: Solo el denominador aporta el punto crítico x = 4, abierto por restricción y por signo $>$.\nPaso 4: La zona positiva es $(4, +\\infty)$, por lo que el menor entero que pertenece es 5."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para resolver $\\frac{-(x^2 + 2)(x - 1)}{(x + 3)^2} \\geq 0$, un alumno cancela $-(x^2 + 2)$ y $(x + 3)^2$, quedándose con $x - 1 \\leq 0$. Analiza su procedimiento:",
+      "proposiciones": [
+        {
+          "texto": "Invertir $\\geq$ a $\\leq$ fue correcto al retirar $-(x^2 + 2)$.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto solución final es todos los valores menores o iguales a 1.",
+          "correct": false
+        },
+        {
+          "texto": "El valor x = -3 debe excluirse explícitamente de la respuesta.",
+          "correct": true
+        },
+        {
+          "texto": "El valor x = 1 sí pertenece al conjunto solución.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: $-(x^2 + 2)$ es siempre negativo; cancelarlo invierte $\\geq$ a $\\leq$ (primera verdadera).\nPaso 2: $(x + 3)^2$ está en el denominador; aunque se cancele, x = -3 queda excluido para evitar división entre cero (tercera verdadera).\nPaso 3: Por excluir -3, la solución no es todo $(-\\infty, 1]$, sino $(-\\infty, 1] - \\{-3\\}$ (segunda falsa).\nPaso 4: En x = 1, el numerador vale 0 y el denominador es 16, dando 0 $\\geq 0$ (cuarta verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $\\frac{(x - 2)^3}{5 - x} \\leq 0$, un estudiante reduce exponentes impares y acomoda el coeficiente principal. Evalúa:\nI. La expresión equivale a $\\frac{x - 2}{x - 5} \\geq 0$.\nII. El extremo x = 2 es cerrado.\nIII. El extremo x = 5 es cerrado.\nIV. La zona solución corresponde a los tramos positivos tras el ajuste.\nSon correctos únicamente",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II, III y IV",
+        "I, II y IV",
+        "Solo I y IV"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: $(x - 2)^3$ se reduce a $(x - 2)$ por exponente impar.\nPaso 2: En $5 - x = -(x - 5)$, multiplicar por -1 invierte $\\leq$ a $\\geq$, dando $\\frac{x - 2}{x - 5} \\geq 0$ (I verdadero).\nPaso 3: Con $\\geq 0$, x = 2 (numerador) es cerrado y x = 5 (denominador) es abierto (II verdadero, III falso).\nPaso 4: Tras el ajuste, $\\geq 0$ pide zonas positivas (IV verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $\\frac{(x + 1)^3(x - 4)^2}{x - 2} \\geq 0$, el factor cúbico se reduce a exponente ___1___, el factor cuadrático se cancela verificando x = ___2___ aparte y el valor x = ___3___ queda siempre abierto.",
+      "opts": [
+        [
+          "1",
+          "4",
+          "2"
+        ],
+        [
+          "2",
+          "4",
+          "2"
+        ],
+        [
+          "1",
+          "2",
+          "4"
+        ],
+        [
+          "1",
+          "-1",
+          "2"
+        ],
+        [
+          "3",
+          "4",
+          "2"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: $(x + 1)^3$ tiene exponente impar, así que se reduce a exponente 1 sin alterar el signo.\nPaso 2: $(x - 4)^2$ tiene exponente par en el numerador; se cancela evaluando x = 4 aparte (donde da 0 $\\geq 0$).\nPaso 3: x = 2 anula el denominador (x - 2), por lo que permanece abierto siempre."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada procedimiento erróneo cometido al resolver inecuaciones fraccionarias con la regla que fue incumplida:",
+      "columnaA": [
+        "1. Pasar multiplicando $(x - 3)$ en $\\frac{x+1}{x-3} > 2$",
+        "2. Retirar $-(x^2 + 4)$ manteniendo el signo $<$",
+        "3. Cerrar x = 5 en $\\frac{x-1}{x-5} \\leq 0$"
+      ],
+      "columnaB": [
+        "a) Los puntos críticos del denominador son siempre abiertos",
+        "b) Un factor siempre negativo invierte el sentido",
+        "c) Se desconoce el signo del denominador con incógnita"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: No se multiplica en cruz un denominador con incógnita porque se desconoce si es positivo o negativo (1c).\nPaso 2: Retirar un factor siempre negativo obliga a invertir el sentido de la desigualdad (2b).\nPaso 3: En el denominador, x = 5 produce indeterminación y siempre es extremo abierto (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante reduce $\\frac{2x - 5}{x - 1} \\leq 2$ y obtiene una fracción con numerador constante. Respecto al resultado:\nI. La fracción reducida es $\\frac{-3}{x - 1} \\leq 0$.\nII. Al retirar el -3 negativo queda $\\frac{1}{x - 1} \\geq 0$.\nIII. El valor x = 1 se incluye en la solución.\nSon correctos únicamente",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: Trasladamos 2: $\\frac{(2x - 5) - 2(x - 1)}{x - 1} = \\frac{2x - 5 - 2x + 2}{x - 1} = \\frac{-3}{x - 1} \\leq 0$ (I verdadero).\nPaso 2: Retirar el factor negativo -3 invierte $\\leq$ a $\\geq$, quedando $\\frac{1}{x - 1} \\geq 0$ (II verdadero).\nPaso 3: x = 1 anula el denominador, por lo que queda abierto siempre (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reducir $\\frac{3x - 2}{x + 1} \\leq 3$ y aplicar la regla de factores constantes negativos, se obtiene una inecuación equivalente cuyo único punto crítico proviene del denominador. El menor entero positivo que satisface la desigualdad es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "1",
+        "0"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Trasladamos 3: $\\frac{3x - 2}{x + 1} - 3 \\leq 0$.\nPaso 2: Reducimos: $\\frac{(3x - 2) - 3(x + 1)}{x + 1} = \\frac{3x - 2 - 3x - 3}{x + 1} = \\frac{-5}{x + 1} \\leq 0$.\nPaso 3: Retiramos -5 (siempre negativo) invirtiendo $\\leq$ a $\\geq$: $\\frac{1}{x + 1} \\geq 0$.\nPaso 4: El único punto crítico es x = -1 (abierto por ser del denominador). La solución es $(-1, +\\infty)$.\nPaso 5: El menor entero positivo en $(-1, +\\infty)$ es 1."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan dos condiciones de un proceso: $A: \\frac{(x - 2)^2}{x - 4} \\leq 0$ y $B: \\frac{(x - 2)^2}{x - 4} < 0$. Considerando las reglas de cancelación y extremos, evalúa:",
+      "proposiciones": [
+        {
+          "texto": "Ambos conjuntos solución comparten el intervalo abierto $(-\\infty, 4)$ excluyendo o incluyendo el 2.",
+          "correct": true
+        },
+        {
+          "texto": "El valor x = 2 pertenece a la solución de A, pero no a la de B.",
+          "correct": true
+        },
+        {
+          "texto": "El valor x = 4 pertenece únicamente a la solución de A.",
+          "correct": false
+        },
+        {
+          "texto": "En ambas condiciones se puede cancelar $(x - 2)^2$ sin invertir el signo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: $(x - 2)^2$ es par y no negativo; en ambos casos se cancela sin invertir el sentido (cuarta verdadera).\nPaso 2: Tras cancelar queda x - 4 $\\leq$ 0 o x - 4 $<$ 0; con x = 4 abierto siempre por anular el denominador, así que x = 4 no pertenece ni a A ni a B (tercera falsa).\nPaso 3: En A ($\\leq$), x = 2 da 0 $\\leq 0$ y sí entra; en B ($<$), da 0 $<$ 0 y no entra (primera y segunda verdaderas)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dada $\\frac{-(x^2 + 1)(x - 3)}{(x + 2)^2} \\geq 0$, al retirar el factor negativo el sentido cambia a ___1___; la solución contiene los valores menores o iguales a ___2___ excluyendo x = ___3___.",
+      "opts": [
+        [
+          "<",
+          "3",
+          "-2"
+        ],
+        [
+          "≤",
+          "3",
+          "2"
+        ],
+        [
+          "≤",
+          "3",
+          "-2"
+        ],
+        [
+          "≥",
+          "3",
+          "-2"
+        ],
+        [
+          "≤",
+          "-2",
+          "3"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: $-(x^2 + 1)$ es siempre negativo; cancelarlo invierte $\\geq$ a $\\leq$.\nPaso 2: $(x + 2)^2$ en el denominador se cancela manteniendo la restricción x diferente de -2.\nPaso 3: Queda $x - 3 \\leq 0$ con x diferente de -2, es decir, valores menores o iguales a 3 excluyendo x = -2."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada inecuación fraccionaria con la característica exacta que define su conjunto solución:",
+      "columnaA": [
+        "1. $\\frac{x^2 + 5}{(x - 1)^2} > 0$",
+        "2. $\\frac{(x - 3)^2}{x^2 + 2} \\leq 0$",
+        "3. $\\frac{-4}{x - 2} \\geq 0$"
+      ],
+      "columnaB": [
+        "a) Solo admite la raíz puntual x = 3",
+        "b) Incluye todos los reales menos x = 1",
+        "c) Solo admite valores menores que 2"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: En 1, numerador siempre positivo y denominador par siempre positivo salvo x = 1; cumple todo real distinto de 1 (1b).\nPaso 2: En 2, denominador siempre positivo y numerador no negativo; solo puede valer cero cuando x = 3 (2a).\nPaso 3: En 3, retirar -4 invierte $\\geq$ a $\\leq$, quedando $\\frac{1}{x - 2} \\leq 0$, es decir, x < 2 con 2 abierto (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se estudia $\\frac{-(x - 1)^3(x + 4)^2}{(x - 5)(x^2 + 3)} \\geq 0$ aplicando reducción de exponentes, factores de signo constante y extremos. Analiza:\nI. Equivale a $\\frac{x - 1}{x - 5} \\leq 0$ verificando aparte x = -4.\nII. El valor x = -4 sí pertenece a la solución.\nIII. El valor x = 5 es un extremo abierto.\nIV. La solución incluye el intervalo cerrado $[1, 5]$.\nSon correctos únicamente",
+      "opts": [
+        "I y II",
+        "I, II y IV",
+        "II, III y IV",
+        "I, III y IV",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: $(x - 1)^3$ se reduce a $(x - 1)$; $(x^2 + 3)$ se cancela sin invertir; el signo negativo delante invierte $\\geq$ a $\\leq$; $(x + 4)^2$ se cancela verificando x = -4 aparte (I verdadero).\nPaso 2: Evaluando x = -4 en la original, el numerador vale 0 y el denominador $(-9)(19)$ es distinto de cero, así que da 0 $\\geq 0$ (II verdadero).\nPaso 3: x = 5 anula el denominador, por lo que es extremo abierto (III verdadero).\nPaso 4: Por ser 5 abierto, el intervalo es $[1, 5)$, no cerrado en 5 (IV falso)."
+    }
+  ]
+}

@@ -1,0 +1,1860 @@
+{
+  "curso": "Física",
+  "tema": "Movimiento armónico simple y Péndulo simple",
+  "glosario": {
+    "Elongación": "Distancia respecto a la posición de equilibrio.",
+    "Amplitud": "Desplazamiento máximo desde la posición de equilibrio.",
+    "Periodo": "Tiempo empleado en completar una oscilación.",
+    "Frecuencia": "Número de oscilaciones realizadas en cada segundo.",
+    "Frecuencia angular": "Rapidez de cambio de la fase oscilatoria.",
+    "Fase inicial": "Ángulo que indica el estado al inicio.",
+    "Hercio": "Unidad de frecuencia equivalente a ciclos por segundo.",
+    "Oscilación": "Movimiento de ida y vuelta completo.",
+    "Fuerza recuperadora": "Fuerza orientada siempre hacia la posición de equilibrio.",
+    "Constante elástica": "Medida de rigidez de un resorte ideal.",
+    "Péndulo simple": "Masa puntual suspendida por un hilo inextensible.",
+    "Isocronismo": "Independencia del periodo frente a amplitudes pequeñas.",
+    "Hilo inextensible": "Cuerda ideal que no cambia su longitud.",
+    "Julio": "Unidad de energía en el Sistema Internacional."
+  },
+  "theory": [
+    {
+      "titulo": "Movimiento armónico simple",
+      "puntos": [
+        {
+          "texto": "El «Movimiento Armónico Simple (MAS)» es un movimiento periódico con fuerza recuperadora.",
+          "explicacion": "Se repite en intervalos iguales porque la fuerza que actúa sobre el cuerpo es proporcional a su desplazamiento y apunta en sentido contrario, devolviéndolo continuamente hacia el centro."
+        },
+        {
+          "texto": "La «fuerza recuperadora» se calcula como $F = -k \\times x$.",
+          "explicacion": "Es una magnitud vectorial medida en newtons (N); el signo negativo indica que siempre se opone a la elongación. Si un resorte con $k = 50$ N/m se estira $x = 0,2$ m, entonces $F = -50 \\times 0,2 = -10$ N, dirigidos hacia el equilibrio."
+        },
+        {
+          "texto": "Despeje de $k$: $k = -\\frac{F}{x}$.",
+          "explicacion": "De $F = -k \\times x$ se busca $k$. Con datos ilustrativos $F = -12$ N y $x = 0,3$ m, se divide ambos lados entre $-x$ para aislar $k$: $k = -\\frac{F}{x}$. Sustituyendo: $k = -\\frac{-12}{0,3} = 40$ N/m, que representa la rigidez del resorte."
+        },
+        {
+          "texto": "Despeje de $x$: $x = -\\frac{F}{k}$.",
+          "explicacion": "De $F = -k \\times x$ se busca $x$. Con datos ilustrativos $F = -15$ N y $k = 30$ N/m, se divide ambos lados entre $-k$ para aislar $x$: $x = -\\frac{F}{k}$. Sustituyendo: $x = -\\frac{-15}{30} = 0,5$ m de desplazamiento respecto al equilibrio."
+        },
+        {
+          "texto": "La «elongación» $x$ mide la distancia al equilibrio en metros.",
+          "explicacion": "Indica en cada instante qué tan lejos se encuentra el cuerpo del centro de oscilación, tomando valores positivos en un lado y negativos en el opuesto."
+        },
+        {
+          "texto": "La «posición de equilibrio» cumple $x = 0$ con fuerza neta nula.",
+          "explicacion": "En este punto la fuerza recuperadora desaparece porque el desplazamiento es cero, por lo que el cuerpo no sufre aceleración al pasar por allí."
+        },
+        {
+          "texto": "La «amplitud» $A$ es la distancia máxima al equilibrio en metros.",
+          "explicacion": "Marca los extremos de la trayectoria entre $-A$ y $+A$, donde el cuerpo se detiene momentáneamente antes de invertir el sentido de su recorrido."
+        },
+        {
+          "texto": "El «periodo» $T$ es el tiempo de una oscilación completa.",
+          "explicacion": "Se mide en segundos (s) y contabiliza lo que tarda el móvil en salir de una posición, recorrer toda la trayectoria de ida y vuelta, y regresar al mismo estado."
+        },
+        {
+          "texto": "La «frecuencia» $f$ se calcula como $f = \\frac{1}{T}$ en hercios.",
+          "explicacion": "Expresa cuántas oscilaciones completas suceden en cada segundo (Hz). Si el periodo es $T = 0,25$ s, entonces $f = \\frac{1}{0,25} = 4$ Hz, es decir, cuatro oscilaciones por segundo."
+        },
+        {
+          "texto": "Despeje de $T$: $T = \\frac{1}{f}$.",
+          "explicacion": "De $f = \\frac{1}{T}$ se busca $T$. Con dato ilustrativo $f = 5$ Hz, se multiplica ambos lados por $T$ y luego se divide entre $f$ para aislar $T$: $T = \\frac{1}{f}$. Sustituyendo: $T = \\frac{1}{5} = 0,2$ s por cada oscilación completa."
+        },
+        {
+          "texto": "La «frecuencia angular» se relaciona con el periodo como $\\omega = \\frac{2\\pi}{T}$.",
+          "explicacion": "Se expresa en radianes por segundo (rad/s) y vincula una oscilación completa ($2\\pi$ radianes) con su duración. Si $T = 0,5$ s, entonces $\\omega = \\frac{2\\pi}{0,5} = 4\\pi$ rad/s."
+        },
+        {
+          "texto": "Despeje de $T$: $T = \\frac{2\\pi}{\\omega}$.",
+          "explicacion": "De $\\omega = \\frac{2\\pi}{T}$ se busca $T$. Con dato ilustrativo $\\omega = 2\\pi$ rad/s, se multiplica ambos lados por $T$ y se divide entre $\\omega$: $T = \\frac{2\\pi}{\\omega}$. Sustituyendo: $T = \\frac{2\\pi}{2\\pi} = 1$ s por oscilación."
+        },
+        {
+          "texto": "La «frecuencia angular» equivale a $\\omega = 2\\pi f$ en rad/s.",
+          "explicacion": "Al sustituir $f = \\frac{1}{T}$ se obtiene directamente en función de las oscilaciones por segundo. Si $f = 3$ Hz, entonces $\\omega = 2\\pi \\times 3 = 6\\pi$ rad/s."
+        },
+        {
+          "texto": "Despeje de $f$: $f = \\frac{\\omega}{2\\pi}$.",
+          "explicacion": "De $\\omega = 2\\pi f$ se busca $f$. Con dato ilustrativo $\\omega = 10\\pi$ rad/s, se divide ambos lados entre $2\\pi$ para aislar $f$: $f = \\frac{\\omega}{2\\pi}$. Sustituyendo: $f = \\frac{10\\pi}{2\\pi} = 5$ Hz."
+        },
+        {
+          "texto": "La «fase inicial» $\\phi$ indica el estado inicial en radianes.",
+          "explicacion": "Determina la posición del cuerpo cuando el cronómetro arranca en $t = 0$, permitiendo diferenciar dos oscilaciones iguales que comenzaron en puntos distintos."
+        },
+        {
+          "texto": "El MAS requiere ausencia de fricción y fuerza elástica lineal.",
+          "explicacion": "Sin rozamiento la energía no se disipa y las oscilaciones mantienen su amplitud; con fuerza lineal se garantiza la proporcionalidad exacta respecto a la elongación."
+        }
+      ]
+    },
+    {
+      "titulo": "Cinemática del MAS",
+      "puntos": [
+        {
+          "texto": "Las ecuaciones cinemáticas del MAS son funciones «sinusoidales» del tiempo.",
+          "explicacion": "Tanto la posición como la velocidad y la aceleración varían suavemente entre un valor máximo positivo y su opuesto negativo de forma repetitiva."
+        },
+        {
+          "texto": "La «posición» se expresa como $x(t) = A \\sin(\\omega t + \\phi)$.",
+          "explicacion": "Modela la elongación en metros cuando el movimiento se describe con función seno. Con $A = 0,2$ m, $\\omega = \\pi$ rad/s, $\\phi = 0$ y $t = 0,5$ s: $x = 0,2 \\sin(\\frac{\\pi}{2}) = 0,2 \\times 1 = 0,2$ m."
+        },
+        {
+          "texto": "La «posición» también se expresa como $x(t) = A \\cos(\\omega t + \\phi)$.",
+          "explicacion": "Usa la función coseno cuando resulta conveniente arrancar en un extremo. Con $A = 0,5$ m, $\\omega = 2\\pi$ rad/s, $\\phi = 0$ y $t = 0$ s: $x = 0,5 \\cos(0) = 0,5 \\times 1 = 0,5$ m."
+        },
+        {
+          "texto": "La «velocidad» asociada al seno es $v(t) = A\\omega \\cos(\\omega t + \\phi)$.",
+          "explicacion": "Corresponde a la variación temporal de $x(t) = A \\sin(\\omega t + \\phi)$ y se mide en m/s. Con $A = 0,1$ m, $\\omega = 4$ rad/s, $\\phi = 0$ y $t = 0$ s: $v = 0,1 \\times 4 \\times \\cos(0) = 0,4$ m/s."
+        },
+        {
+          "texto": "La «velocidad» asociada al coseno es $v(t) = -A\\omega \\sin(\\omega t + \\phi)$.",
+          "explicacion": "Corresponde a la variación temporal de $x(t) = A \\cos(\\omega t + \\phi)$. Con $A = 0,2$ m, $\\omega = \\pi$ rad/s, $\\phi = 0$ y $t = 0,5$ s: $v = -0,2\\pi \\times \\sin(\\frac{\\pi}{2}) = -0,2\\pi$ m/s."
+        },
+        {
+          "texto": "La relación velocidad-posición es $v = \\pm \\omega \\sqrt{A^2 - x^2}$.",
+          "explicacion": "Permite calcular la velocidad en m/s sin conocer el tiempo; el signo $\\pm$ indica que en cada punto hay dos sentidos posibles. Con $\\omega = 5$ rad/s, $A = 0,5$ m y $x = 0,3$ m: $v = \\pm 5\\sqrt{0,25 - 0,09} = \\pm 5\\sqrt{0,16} = \\pm 5 \\times 0,4 = \\pm 2$ m/s."
+        },
+        {
+          "texto": "Despeje de $\\omega$: $\\omega = \\frac{|v|}{\\sqrt{A^2 - x^2}}$.",
+          "explicacion": "De $v = \\pm \\omega \\sqrt{A^2 - x^2}$ se busca $\\omega$ (positiva por definición). Con datos ilustrativos $v = 2$ m/s, $A = 0,5$ m y $x = 0,3$ m, se divide ambos lados entre $\\sqrt{A^2 - x^2}$. Sustituyendo: $\\omega = \\frac{2}{\\sqrt{0,25 - 0,09}} = \\frac{2}{0,4} = 5$ rad/s."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\sqrt{x^2 + \\frac{v^2}{\\omega^2}}$.",
+          "explicacion": "De $v = \\pm \\omega \\sqrt{A^2 - x^2}$ se busca $A$ (positiva). Con datos ilustrativos $x = 0,3$ m, $v = 4$ m/s y $\\omega = 10$ rad/s, se eleva ambos lados al cuadrado ($v^2 = \\omega^2(A^2 - x^2)$), se divide entre $\\omega^2$, se suma $x^2$ y se extrae raíz cuadrada. Sustituyendo: $A = \\sqrt{0,09 + \\frac{16}{100}} = \\sqrt{0,25} = 0,5$ m."
+        },
+        {
+          "texto": "Despeje de $x$: $x = \\pm \\sqrt{A^2 - \\frac{v^2}{\\omega^2}}$.",
+          "explicacion": "De $v = \\pm \\omega \\sqrt{A^2 - x^2}$ se busca $x$. Con datos ilustrativos $A = 0,5$ m, $v = 3$ m/s y $\\omega = 10$ rad/s, se eleva al cuadrado, se divide entre $\\omega^2$, se despeja $x^2$ y se extrae raíz cuadrada, produciendo dos valores simétricos: $x = \\pm \\sqrt{0,25 - \\frac{9}{100}} = \\pm \\sqrt{0,16} = \\pm 0,4$ m."
+        },
+        {
+          "texto": "La «velocidad máxima» es $v_{m\\acute{a}x} = A \\times \\omega$ en el equilibrio.",
+          "explicacion": "Se alcanza en $x = 0$ porque allí toda la capacidad de movimiento está concentrada en rapidez. Con $A = 0,4$ m y $\\omega = 5$ rad/s, entonces $v_{m\\acute{a}x} = 0,4 \\times 5 = 2$ m/s."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{v_{m\\acute{a}x}}{\\omega}$.",
+          "explicacion": "De $v_{m\\acute{a}x} = A \\times \\omega$ se busca $A$. Con datos ilustrativos $v_{m\\acute{a}x} = 3$ m/s y $\\omega = 6$ rad/s, se divide ambos lados entre $\\omega$ para aislar $A$: $A = \\frac{v_{m\\acute{a}x}}{\\omega}$. Sustituyendo: $A = \\frac{3}{6} = 0,5$ m."
+        },
+        {
+          "texto": "Despeje de $\\omega$: $\\omega = \\frac{v_{m\\acute{a}x}}{A}$.",
+          "explicacion": "De $v_{m\\acute{a}x} = A \\times \\omega$ se busca $\\omega$. Con datos ilustrativos $v_{m\\acute{a}x} = 4$ m/s y $A = 0,2$ m, se divide ambos lados entre $A$ para aislar $\\omega$: $\\omega = \\frac{v_{m\\acute{a}x}}{A}$. Sustituyendo: $\\omega = \\frac{4}{0,2} = 20$ rad/s."
+        },
+        {
+          "texto": "La «aceleración» se calcula como $a = -\\omega^2 \\times x$ en m/s².",
+          "explicacion": "Es proporcional a la elongación y de sentido opuesto. Con $\\omega = 4$ rad/s y $x = 0,25$ m, entonces $a = -(4)^2 \\times 0,25 = -16 \\times 0,25 = -4$ m/s²."
+        },
+        {
+          "texto": "Despeje de $x$: $x = -\\frac{a}{\\omega^2}$.",
+          "explicacion": "De $a = -\\omega^2 \\times x$ se busca $x$. Con datos ilustrativos $a = -18$ m/s² y $\\omega = 3$ rad/s, se divide ambos lados entre $-\\omega^2$ para aislar $x$: $x = -\\frac{a}{\\omega^2}$. Sustituyendo: $x = -\\frac{-18}{9} = 2$ m."
+        },
+        {
+          "texto": "Despeje de $\\omega$: $\\omega = \\sqrt{-\\frac{a}{x}}$.",
+          "explicacion": "De $a = -\\omega^2 \\times x$ se busca $\\omega$ (positiva). Con datos ilustrativos $a = -8$ m/s² y $x = 0,5$ m, se divide entre $-x$ y se extrae raíz cuadrada: $\\omega = \\sqrt{-\\frac{-8}{0,5}} = \\sqrt{16} = 4$ rad/s."
+        },
+        {
+          "texto": "La «aceleración máxima» es $a_{m\\acute{a}x} = A \\times \\omega^2$ en los extremos.",
+          "explicacion": "Ocurre en $x = \\pm A$ porque allí la elongación y la fuerza recuperadora alcanzan su mayor magnitud. Con $A = 0,2$ m y $\\omega = 5$ rad/s, entonces $a_{m\\acute{a}x} = 0,2 \\times 25 = 5$ m/s²."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{a_{m\\acute{a}x}}{\\omega^2}$.",
+          "explicacion": "De $a_{m\\acute{a}x} = A \\times \\omega^2$ se busca $A$. Con datos ilustrativos $a_{m\\acute{a}x} = 12$ m/s² y $\\omega = 2$ rad/s, se divide ambos lados entre $\\omega^2$: $A = \\frac{12}{4} = 3$ m."
+        },
+        {
+          "texto": "Despeje de $\\omega$: $\\omega = \\sqrt{\\frac{a_{m\\acute{a}x}}{A}}$.",
+          "explicacion": "De $a_{m\\acute{a}x} = A \\times \\omega^2$ se busca $\\omega$ (positiva). Con datos ilustrativos $a_{m\\acute{a}x} = 18$ m/s² y $A = 0,5$ m, se divide ambos lados entre $A$ y se extrae raíz cuadrada: $\\omega = \\sqrt{\\frac{18}{0,5}} = \\sqrt{36} = 6$ rad/s."
+        },
+        {
+          "texto": "La «aceleración» siempre apunta hacia la posición de equilibrio.",
+          "explicacion": "Esto sucede porque la fuerza recuperadora que la origina está dirigida continuamente hacia $x = 0$, frenando al cuerpo cuando se aleja y acelerándolo cuando regresa."
+        }
+      ]
+    },
+    {
+      "titulo": "Sistema masa-resorte",
+      "puntos": [
+        {
+          "texto": "El «sistema masa-resorte» oscila sin rozamiento con un resorte ideal.",
+          "explicacion": "Es el modelo básico del MAS donde una masa $m$ se une a un resorte de constante $k$ cuya fuerza recuperadora mantiene el vaivén periódico."
+        },
+        {
+          "texto": "La frecuencia angular del resorte es $\\omega = \\sqrt{\\frac{k}{m}}$.",
+          "explicacion": "Depende únicamente de la rigidez del resorte en N/m y de la masa en kg. Con $k = 100$ N/m y $m = 4$ kg, entonces $\\omega = \\sqrt{\\frac{100}{4}} = \\sqrt{25} = 5$ rad/s."
+        },
+        {
+          "texto": "Despeje de $k$: $k = m \\times \\omega^2$.",
+          "explicacion": "De $\\omega = \\sqrt{\\frac{k}{m}}$ se busca $k$. Con datos ilustrativos $m = 2$ kg y $\\omega = 6$ rad/s, se eleva ambos lados al cuadrado ($\\omega^2 = \\frac{k}{m}$) y se multiplica por $m$: $k = m \\times \\omega^2$. Sustituyendo: $k = 2 \\times 36 = 72$ N/m."
+        },
+        {
+          "texto": "Despeje de $m$: $m = \\frac{k}{\\omega^2}$.",
+          "explicacion": "De $\\omega = \\sqrt{\\frac{k}{m}}$ se busca $m$. Con datos ilustrativos $k = 80$ N/m y $\\omega = 4$ rad/s, se eleva al cuadrado ($\\omega^2 = \\frac{k}{m}$), se multiplica por $m$ y se divide entre $\\omega^2$: $m = \\frac{k}{\\omega^2}$. Sustituyendo: $m = \\frac{80}{16} = 5$ kg."
+        },
+        {
+          "texto": "El periodo del sistema masa-resorte es $T = 2\\pi \\sqrt{\\frac{m}{k}}$.",
+          "explicacion": "Se mide en segundos; mayor masa hace más lenta la oscilación y mayor rigidez la acelera. Con $m = 1$ kg y $k = 25$ N/m, entonces $T = 2\\pi \\sqrt{\\frac{1}{25}} = 2\\pi \\times 0,2 = 0,4\\pi$ s."
+        },
+        {
+          "texto": "Despeje de $m$: $m = k \\left(\\frac{T}{2\\pi}\\right)^2$.",
+          "explicacion": "De $T = 2\\pi \\sqrt{\\frac{m}{k}}$ se busca $m$. Con datos ilustrativos $T = \\pi$ s y $k = 16$ N/m, se divide entre $2\\pi$, se eleva al cuadrado y se multiplica por $k$. Sustituyendo: $m = 16 \\left(\\frac{\\pi}{2\\pi}\\right)^2 = 16 \\times 0,25 = 4$ kg."
+        },
+        {
+          "texto": "Despeje de $k$: $k = m \\left(\\frac{2\\pi}{T}\\right)^2$.",
+          "explicacion": "De $T = 2\\pi \\sqrt{\\frac{m}{k}}$ se busca $k$. Con datos ilustrativos $m = 3$ kg y $T = 2\\pi$ s, se divide entre $2\\pi$, se eleva al cuadrado, se despeja $k$ multiplicando y dividiendo: $k = m \\left(\\frac{2\\pi}{T}\\right)^2$. Sustituyendo: $k = 3 \\times (1)^2 = 3$ N/m."
+        },
+        {
+          "texto": "La frecuencia del sistema es $f = \\frac{1}{2\\pi} \\sqrt{\\frac{k}{m}}$.",
+          "explicacion": "Indica las oscilaciones por segundo en hercios (Hz). Con $k = 64$ N/m y $m = 4$ kg, entonces $f = \\frac{1}{2\\pi} \\sqrt{\\frac{64}{4}} = \\frac{4}{2\\pi} = \\frac{2}{\\pi}$ Hz."
+        },
+        {
+          "texto": "Despeje de $k$: $k = 4\\pi^2 f^2 m$.",
+          "explicacion": "De $f = \\frac{1}{2\\pi} \\sqrt{\\frac{k}{m}}$ se busca $k$. Con datos ilustrativos $f = \\frac{1}{\\pi}$ Hz y $m = 2$ kg, se multiplica por $2\\pi$, se eleva al cuadrado y se multiplica por $m$. Sustituyendo: $k = 4\\pi^2 \\left(\\frac{1}{\\pi^2}\\right) \\times 2 = 8$ N/m."
+        },
+        {
+          "texto": "Despeje de $m$: $m = \\frac{k}{4\\pi^2 f^2}$.",
+          "explicacion": "De $f = \\frac{1}{2\\pi} \\sqrt{\\frac{k}{m}}$ se busca $m$. Con datos ilustrativos $k = 16$ N/m y $f = \\frac{1}{\\pi}$ Hz, se multiplica por $2\\pi$, se eleva al cuadrado y se despeja $m$. Sustituyendo: $m = \\frac{16}{4\\pi^2 \\times \\frac{1}{\\pi^2}} = \\frac{16}{4} = 4$ kg."
+        },
+        {
+          "texto": "El periodo no depende de la «amplitud» del movimiento.",
+          "explicacion": "Sin importar si la masa se estira poco o mucho, el tiempo para completar una oscilación completa permanece idéntico mientras el resorte sea lineal."
+        },
+        {
+          "texto": "Mayor amplitud aumenta fuerza recuperadora y rapidez proporcionalmente.",
+          "explicacion": "Esta es la razón física por la que el periodo no cambia: aunque el cuerpo recorre mayor distancia, se mueve más rápido y compensa el tiempo."
+        },
+        {
+          "texto": "En el caso vertical la «gravedad» solo desplaza el equilibrio.",
+          "explicacion": "El peso produce un estiramiento inicial constante, pero una vez fijada la nueva posición de equilibrio, el cuerpo oscila con el mismo periodo que en horizontal."
+        }
+      ]
+    },
+    {
+      "titulo": "Asociación de resortes",
+      "puntos": [
+        {
+          "texto": "Una «asociación de resortes» equivale a un solo resorte resultante.",
+          "explicacion": "Permite reemplazar dos o más resortes acoplados por una única constante equivalente $k_{eq}$ que reproduce el mismo comportamiento frente a una fuerza externa."
+        },
+        {
+          "texto": "En «serie» cada resorte soporta fuerza igual y suma deformaciones.",
+          "explicacion": "Como los resortes están colocados uno a continuación del otro, la misma fuerza los atraviesa y el estiramiento total resulta de sumar lo que se estira cada uno."
+        },
+        {
+          "texto": "La constante equivalente en serie cumple $\\frac{1}{k_{eq}} = \\frac{1}{k_1} + \\frac{1}{k_2} + \\frac{1}{k_n}$.",
+          "explicacion": "El conjunto resulta más flexible que cualquiera de los resortes individuales. Con $k_1 = 60$ N/m y $k_2 = 30$ N/m: $\\frac{1}{k_{eq}} = \\frac{1}{60} + \\frac{1}{30} = \\frac{3}{60} = \\frac{1}{20}$, por lo que $k_{eq} = 20$ N/m."
+        },
+        {
+          "texto": "En «paralelo» cada resorte sufre deformación igual y suma fuerzas.",
+          "explicacion": "Al estar conectados entre los mismos extremos, todos se estiran o comprimen la misma distancia y sus fuerzas recuperadoras se suman para equilibrar la carga."
+        },
+        {
+          "texto": "La constante equivalente en paralelo es $k_{eq} = k_1 + k_2 + k_n$.",
+          "explicacion": "La asociación resulta más rígida que cada resorte por separado. Con $k_1 = 40$ N/m y $k_2 = 60$ N/m, entonces $k_{eq} = 40 + 60 = 100$ N/m."
+        },
+        {
+          "texto": "Para $n$ resortes idénticos en serie vale $k_{eq} = \\frac{k}{n}$.",
+          "explicacion": "Simplifica el cálculo cuando todas las constantes son iguales. Con $n = 3$ resortes de $k = 90$ N/m en serie: $k_{eq} = \\frac{90}{3} = 30$ N/m."
+        },
+        {
+          "texto": "Para $n$ resortes idénticos en paralelo vale $k_{eq} = n \\times k$.",
+          "explicacion": "La rigidez total se multiplica por el número de resortes. Con $n = 3$ resortes de $k = 90$ N/m en paralelo: $k_{eq} = 3 \\times 90 = 270$ N/m."
+        }
+      ]
+    },
+    {
+      "titulo": "Energía del MAS",
+      "puntos": [
+        {
+          "texto": "La «energía mecánica total» del MAS se conserva en julios.",
+          "explicacion": "Es una magnitud escalar constante porque, al no existir fricción, la energía cinética y la potencial elástica se transforman mutuamente sin pérdidas."
+        },
+        {
+          "texto": "La «energía cinética» es $E_c = \\frac{1}{2} m v^2$ en julios.",
+          "explicacion": "Es máxima en la posición de equilibrio donde la velocidad alcanza su mayor valor. Con $m = 2$ kg y $v = 3$ m/s, entonces $E_c = \\frac{1}{2} \\times 2 \\times 9 = 9$ J."
+        },
+        {
+          "texto": "Despeje de $m$: $m = \\frac{2E_c}{v^2}$.",
+          "explicacion": "De $E_c = \\frac{1}{2} m v^2$ se busca $m$. Con datos ilustrativos $E_c = 16$ J y $v = 4$ m/s, se multiplica ambos lados por $2$ y se divide entre $v^2$. Sustituyendo: $m = \\frac{2 \\times 16}{16} = 2$ kg."
+        },
+        {
+          "texto": "Despeje de $v$: $v = \\pm \\sqrt{\\frac{2E_c}{m}}$.",
+          "explicacion": "De $E_c = \\frac{1}{2} m v^2$ se busca $v$. Con datos ilustrativos $E_c = 18$ J y $m = 4$ kg, se multiplica por $2$, se divide entre $m$ y se extrae raíz cuadrada, con dos sentidos posibles: $v = \\pm \\sqrt{\\frac{36}{4}} = \\pm 3$ m/s."
+        },
+        {
+          "texto": "La «energía potencial elástica» es $E_p = \\frac{1}{2} k x^2$ en julios.",
+          "explicacion": "Es máxima en los extremos donde el resorte tiene su mayor deformación. Con $k = 100$ N/m y $x = 0,2$ m, entonces $E_p = \\frac{1}{2} \\times 100 \\times 0,04 = 2$ J."
+        },
+        {
+          "texto": "Despeje de $k$: $k = \\frac{2E_p}{x^2}$.",
+          "explicacion": "De $E_p = \\frac{1}{2} k x^2$ se busca $k$. Con datos ilustrativos $E_p = 9$ J y $x = 0,3$ m, se multiplica por $2$ y se divide entre $x^2$. Sustituyendo: $k = \\frac{2 \\times 9}{0,09} = 200$ N/m."
+        },
+        {
+          "texto": "Despeje de $x$: $x = \\pm \\sqrt{\\frac{2E_p}{k}}$.",
+          "explicacion": "De $E_p = \\frac{1}{2} k x^2$ se busca $x$. Con datos ilustrativos $E_p = 4$ J y $k = 50$ N/m, se multiplica por $2$, se divide entre $k$ y se extrae raíz cuadrada, obteniendo dos posiciones simétricas: $x = \\pm \\sqrt{\\frac{8}{50}} = \\pm \\sqrt{0,16} = \\pm 0,4$ m."
+        },
+        {
+          "texto": "La energía total equivale a $E = E_c + E_p = \\frac{1}{2} k A^2$.",
+          "explicacion": "En cualquier punto la suma permanece igual al valor almacenado en los extremos. Con $k = 200$ N/m y $A = 0,1$ m, entonces $E = \\frac{1}{2} \\times 200 \\times 0,01 = 1$ J."
+        },
+        {
+          "texto": "Despeje de $k$: $k = \\frac{2E}{A^2}$.",
+          "explicacion": "De $E = \\frac{1}{2} k A^2$ se busca $k$. Con datos ilustrativos $E = 5$ J y $A = 0,5$ m, se multiplica ambos lados por $2$ y se divide entre $A^2$. Sustituyendo: $k = \\frac{10}{0,25} = 40$ N/m."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\sqrt{\\frac{2E}{k}}$.",
+          "explicacion": "De $E = \\frac{1}{2} k A^2$ se busca $A$ (positiva). Con datos ilustrativos $E = 10$ J y $k = 80$ N/m, se multiplica por $2$, se divide entre $k$ y se extrae raíz cuadrada. Sustituyendo: $A = \\sqrt{\\frac{20}{80}} = \\sqrt{0,25} = 0,5$ m."
+        },
+        {
+          "texto": "En el equilibrio solo existe energía cinética y la potencial se anula.",
+          "explicacion": "Al pasar por $x = 0$ el resorte no está deformado, de modo que toda la energía total del sistema se manifiesta como movimiento."
+        },
+        {
+          "texto": "En los extremos solo existe energía potencial y la cinética se anula.",
+          "explicacion": "Al llegar a $x = \\pm A$ la masa se detiene un instante para cambiar de sentido, almacenando toda la energía en la deformación del resorte."
+        }
+      ]
+    },
+    {
+      "titulo": "Péndulo simple",
+      "puntos": [
+        {
+          "texto": "El «péndulo simple» tiene masa puntual y un hilo inextensible sin masa.",
+          "explicacion": "Es un modelo ideal donde el cuerpo cuelga de un punto fijo y oscila describiendo un arco circular bajo la acción de su peso y la tensión del hilo."
+        },
+        {
+          "texto": "El modelo ideal excluye fricción del pivote y resistencia del aire.",
+          "explicacion": "Eliminar estas pérdidas permite que el péndulo mantenga su amplitud constante durante el análisis teórico de las oscilaciones."
+        },
+        {
+          "texto": "La fuerza recuperadora tangencial es $F_t = -m \\times g \\times \\sin(\\theta)$.",
+          "explicacion": "Proviene de la componente tangencial del peso que siempre apunta hacia la vertical. Con $m = 2$ kg, $g = 10$ m/s² y $\\sin(\\theta) = 0,1$, entonces $F_t = -2 \\times 10 \\times 0,1 = -2$ N."
+        },
+        {
+          "texto": "La aproximación a MAS exige ángulos menores a $10^\\circ$.",
+          "explicacion": "Para oscilaciones amplias el movimiento deja de ser armónico simple; mantener el ángulo pequeño asegura un error mínimo en el cálculo del periodo."
+        },
+        {
+          "texto": "Con ángulos pequeños $\\sin(\\theta)$ equivale aproximadamente a $\\theta$ en radianes.",
+          "explicacion": "Esta equivalencia convierte la fuerza tangencial en una relación lineal respecto al ángulo, que coincide con la condición matemática del MAS."
+        },
+        {
+          "texto": "El periodo del péndulo simple es $T = 2\\pi \\sqrt{\\frac{L}{g}}$.",
+          "explicacion": "Se mide en segundos, con longitud $L$ en metros y gravedad $g$ en m/s². Con $L = 0,4$ m y $g = 10$ m/s²: $T = 2\\pi \\sqrt{\\frac{0,4}{10}} = 2\\pi \\sqrt{0,04} = 2\\pi \\times 0,2 = 0,4\\pi$ s."
+        },
+        {
+          "texto": "Despeje de $L$: $L = g \\left(\\frac{T}{2\\pi}\\right)^2$.",
+          "explicacion": "De $T = 2\\pi \\sqrt{\\frac{L}{g}}$ se busca $L$. Con datos ilustrativos $T = \\pi$ s y $g = 10$ m/s², se divide ambos lados entre $2\\pi$, se eleva al cuadrado y se multiplica por $g$. Sustituyendo: $L = 10 \\times \\left(\\frac{\\pi}{2\\pi}\\right)^2 = 10 \\times 0,25 = 2,5$ m."
+        },
+        {
+          "texto": "Despeje de $g$: $g = L \\left(\\frac{2\\pi}{T}\\right)^2$.",
+          "explicacion": "De $T = 2\\pi \\sqrt{\\frac{L}{g}}$ se busca $g$. Con datos ilustrativos $L = 1$ m y $T = 2$ s, se divide entre $2\\pi$, se eleva al cuadrado y se despeja $g$: $g = 1 \\times \\left(\\frac{2\\pi}{2}\\right)^2 = \\pi^2$ m/s²."
+        },
+        {
+          "texto": "La «tensión máxima» del hilo ocurre en el punto más bajo.",
+          "explicacion": "Allí el peso se opone totalmente a la tensión y la velocidad es máxima, exigiendo la mayor fuerza del hilo para sostener la trayectoria circular."
+        },
+        {
+          "texto": "La «tensión mínima» del hilo ocurre en los extremos.",
+          "explicacion": "En las posiciones más altas la velocidad es nula y solo actúa una fracción del peso en la dirección del hilo."
+        },
+        {
+          "texto": "El péndulo que bate segundos tiene periodo $2$ s.",
+          "explicacion": "Al exigir $T = 2$ s en la Tierra, la longitud del hilo resulta muy cercana a $1$ m."
+        }
+      ]
+    },
+    {
+      "titulo": "Leyes del péndulo",
+      "puntos": [
+        {
+          "texto": "Las leyes del péndulo rigen oscilaciones de pequeña amplitud.",
+          "explicacion": "Resumen cómo responde el periodo $T$ ante cambios en amplitud, masa, longitud y aceleración de la gravedad bajo condiciones ideales."
+        },
+        {
+          "texto": "El «isocronismo» establece independencia del periodo frente a amplitudes pequeñas.",
+          "explicacion": "Si se suelta el péndulo desde distintos ángulos pequeños, el tiempo de cada oscilación completa se mantiene prácticamente igual."
+        },
+        {
+          "texto": "El periodo es «independiente de la masa» suspendida.",
+          "explicacion": "Cambiar la esfera por otra más pesada o ligera con el mismo hilo no modifica el periodo, porque la masa no interviene en la ecuación del movimiento."
+        },
+        {
+          "texto": "El periodo es proporcional a la «raíz cuadrada de la longitud».",
+          "explicacion": "Un péndulo más largo tarda más tiempo en oscilar y uno más corto lo hace más rápido según $\\sqrt{L}$."
+        },
+        {
+          "texto": "El periodo es inversamente proporcional a la «raíz cuadrada de la gravedad».",
+          "explicacion": "En lugares donde la gravedad es mayor, la fuerza recuperadora es más intensa y el péndulo oscila con un periodo menor."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque sobre una mesa lisa oscila entre dos puntos fijos. Al apartarlo hacia la derecha, una fuerza lo jala hacia la izquierda con magnitud proporcional a la distancia al centro. ¿Qué caracteriza a este movimiento?",
+      "opts": [
+        "Es periódico con fuerza recuperadora variable",
+        "Es periódico con aceleración constante",
+        "Es uniforme con velocidad constante",
+        "Es rectilíneo con fuerza neta constante",
+        "Es circular con rapidez tangencial constante"
+      ],
+      "correct": 0,
+      "explicacion": "1. La fuerza apunta al centro y es proporcional a la distancia. 2. Eso define al Movimiento Armónico Simple (MAS). 3. La trayectoria se repite en tiempos iguales con fuerza variable. 4. Por tanto, es periódico con fuerza recuperadora variable. 5. Las otras opciones contradicen que la fuerza cambie con la posición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte horizontal de constante 40 N/m se estira 0,25 m hacia la derecha desde su equilibrio. ¿Cuál es la fuerza recuperadora que ejerce el resorte sobre el bloque unido a él?",
+      "opts": [
+        "10 N",
+        "-10 N",
+        "-160 N",
+        "-2,5 N",
+        "160 N"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $F = -k \\times x$. 2. Datos: $k = 40$ N/m y $x = 0,25$ m. 3. Sustitución: $F = -40 \\times 0,25 = -10$ N. 4. El signo negativo indica que apunta en sentido opuesto al estiramiento. 5. 10 N omite el signo; 160 N divide en lugar de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comprimir un resorte 0,2 m hacia la izquierda ($x = -0,2$ m), este responde con una fuerza recuperadora de $+12$ N hacia la derecha. ¿Cuál es la constante elástica del resorte?",
+      "opts": [
+        "2,4 N/m",
+        "30 N/m",
+        "60 N/m",
+        "-60 N/m",
+        "120 N/m"
+      ],
+      "correct": 2,
+      "explicacion": "1. De $F = -k \\times x$ se despeja $k = -\\frac{F}{x}$. 2. Datos: $F = 12$ N y $x = -0,2$ m. 3. Sustitución: $k = -\\frac{12}{-0,2} = 60$ N/m. 4. La constante elástica es positiva. 5. -60 N/m ignora el signo negativo de la fórmula; 2,4 N/m multiplica en vez de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte de rigidez 80 N/m ejerce una fuerza recuperadora de $-20$ N sobre un carrito. ¿En qué posición respecto al equilibrio se encuentra el carrito?",
+      "opts": [
+        "-0,25 m",
+        "4 m",
+        "-4 m",
+        "0,25 m",
+        "0,50 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. De $F = -k \\times x$ se despeja $x = -\\frac{F}{k}$. 2. Datos: $F = -20$ N y $k = 80$ N/m. 3. Sustitución: $x = -\\frac{-20}{80} = 0,25$ m. 4. La fuerza negativa indica estiramiento hacia el lado positivo. 5. -0,25 m pierde el signo; 4 m invierte la división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera oscila sobre un riel con su centro de equilibrio en 0 cm. Un sensor la registra primero en $-6$ cm y luego en $+4$ cm. A partir de esta evidencia, evalúe los enunciados:\nI. Ambas lecturas indican su elongación instantánea.\nII. En el Sistema Internacional equivalen a $-0,06$ m y $+0,04$ m.\nIII. La elongación es siempre igual a la amplitud.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. I es verdadero: la elongación es la posición respecto al equilibrio en cualquier instante. 2. II es verdadero: se expresa en metros dividiendo centímetros entre 100. 3. III es falso: la amplitud es solo el valor máximo. 4. Respuesta correcta: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un instante determinado, un deslizador que realiza un movimiento armónico simple pasa por el punto donde no actúa ninguna fuerza resultante sobre él. Se puede concluir que en ese instante",
+      "opts": [
+        "su elongación es igual a cero",
+        "su velocidad es igual a cero",
+        "su elongación es máxima positiva",
+        "su resorte tiene máxima deformación",
+        "su aceleración alcanza valor máximo"
+      ],
+      "correct": 0,
+      "explicacion": "1. La fuerza neta nula ocurre únicamente en la posición de equilibrio. 2. En ese punto la elongación es $x = 0$. 3. En los extremos la deformación y la fuerza son máximas, mientras la velocidad es nula. 4. Por ello las demás alternativas fallan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque unido a un resorte oscila simétricamente entre los puntos $-15$ cm y $+15$ cm sobre un eje horizontal. ¿Cuál es la amplitud de esta oscilación en el Sistema Internacional?",
+      "opts": [
+        "0,30 m",
+        "0,15 m",
+        "15 m",
+        "0,075 m",
+        "30 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. La amplitud $A$ es la distancia máxima desde el equilibrio ($x = 0$) hasta un extremo. 2. De 0 a 15 cm hay 15 cm. 3. Conversión a metros: $15 \\div 100 = 0,15$ m. 4. 0,30 m es la distancia total entre extremos; 15 m omite la conversión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante cronometra un oscilador y registra que completa exactamente 10 idas y vueltas en 25 segundos. A partir de esta medición, ¿cuál es el periodo del movimiento?",
+      "opts": [
+        "0,4 s",
+        "25 s",
+        "2,5 s",
+        "10 s",
+        "5 s"
+      ],
+      "correct": 2,
+      "explicacion": "1. El periodo $T$ es el tiempo de una sola oscilación completa. 2. Se divide el tiempo total entre el número de oscilaciones: $T = \\frac{25}{10} = 2,5$ s. 3. 0,4 es la frecuencia en Hz. 4. 25 s es el tiempo total de diez ciclos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diapasón vibra completando cada ciclo en $0,005$ s. ¿Con qué frecuencia oscila el diapasón?",
+      "opts": [
+        "20 Hz",
+        "50 Hz",
+        "500 Hz",
+        "200 Hz",
+        "0,005 Hz"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $f = \\frac{1}{T}$. 2. Dato: $T = 0,005$ s. 3. Sustitución: $f = \\frac{1}{0,005} = 200$ Hz. 4. Realiza 200 oscilaciones cada segundo. 5. 20 Hz y 50 Hz provienen de errores de posición decimal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un altavoz emite una vibración cuya frecuencia medida es de 8 Hz. ¿Cuánto tiempo tarda el cono del altavoz en efectuar una oscilación completa?",
+      "opts": [
+        "8 s",
+        "0,25 s",
+        "0,8 s",
+        "1,25 s",
+        "0,125 s"
+      ],
+      "correct": 4,
+      "explicacion": "1. De $f = \\frac{1}{T}$ se despeja $T = \\frac{1}{f}$. 2. Dato: $f = 8$ Hz. 3. Sustitución: $T = \\frac{1}{8} = 0,125$ s. 4. Cada ciclo completo dura un octavo de segundo. 5. 0,25 s corresponde a 4 Hz; 8 s confunde frecuencia con periodo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo realiza un movimiento armónico simple con un periodo de $0,5$ s. ¿Cuál es su frecuencia angular?",
+      "opts": [
+        "$4\\pi$ rad/s",
+        "$2\\pi$ rad/s",
+        "$\\pi$ rad/s",
+        "$0,5\\pi$ rad/s",
+        "$8\\pi$ rad/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $\\omega = \\frac{2\\pi}{T}$. 2. Dato: $T = 0,5$ s. 3. Sustitución: $\\omega = \\frac{2\\pi}{0,5} = 4\\pi$ rad/s. 4. En un segundo recorre $4\\pi$ radianes de fase. 5. $\\pi$ rad/s multiplica en vez de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un pistón oscila con una frecuencia angular constante de $5\\pi$ rad/s. ¿Cuál es el periodo de su oscilación?",
+      "opts": [
+        "2,5 s",
+        "0,4 s",
+        "0,2 s",
+        "5 s",
+        "10 s"
+      ],
+      "correct": 1,
+      "explicacion": "1. De $\\omega = \\frac{2\\pi}{T}$ se despeja $T = \\frac{2\\pi}{\\omega}$. 2. Dato: $\\omega = 5\\pi$ rad/s. 3. Sustitución: $T = \\frac{2\\pi}{5\\pi} = 0,4$ s. 4. Se cancela $\\pi$ en numerador y denominador. 5. 2,5 s invierte la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa vibratoria registra 4 ciclos completos en cada segundo. ¿Qué valor corresponde a su frecuencia angular?",
+      "opts": [
+        "$2\\pi$ rad/s",
+        "$4\\pi$ rad/s",
+        "$8\\pi$ rad/s",
+        "$16\\pi$ rad/s",
+        "$0,5\\pi$ rad/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato: $f = 4$ Hz. 2. Relación: $\\omega = 2\\pi f$. 3. Sustitución: $\\omega = 2\\pi \\times 4 = 8\\pi$ rad/s. 4. $4\\pi$ rad/s olvida el factor 2; $0,5\\pi$ divide en vez de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El movimiento armónico de un sensor tiene una frecuencia angular de $12\\pi$ rad/s. ¿Cuántas oscilaciones realiza el sensor en un segundo?",
+      "opts": [
+        "24 Hz",
+        "12 Hz",
+        "3 Hz",
+        "6 Hz",
+        "2 Hz"
+      ],
+      "correct": 3,
+      "explicacion": "1. De $\\omega = 2\\pi f$ se despeja $f = \\frac{\\omega}{2\\pi}$. 2. Dato: $\\omega = 12\\pi$ rad/s. 3. Sustitución: $f = \\frac{12\\pi}{2\\pi} = 6$ Hz. 4. 24 Hz multiplica por 2 en lugar de dividir; 12 Hz omite el factor 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos osciladores idénticos tienen la misma amplitud y frecuencia angular, pero uno arranca en el equilibrio y el otro en el extremo derecho cuando $t = 0$. ¿Qué magnitud física diferencia a ambos movimientos?",
+      "opts": [
+        "El periodo de oscilación",
+        "La constante elástica",
+        "La frecuencia lineal",
+        "La energía total",
+        "La fase inicial"
+      ],
+      "correct": 4,
+      "explicacion": "1. Ambos comparten $A$, $\\omega$, $T$ y $f$. 2. Solo difieren en su estado cuando el cronómetro marca $t = 0$. 3. El ángulo que codifica ese estado inicial es la fase inicial $\\phi$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa un bloque que oscila sobre una superficie áspera y cuya amplitud disminuye en cada ciclo. Evalúe los enunciados:\nI. El rozamiento impide que sea un MAS ideal.\nII. Para mantener el MAS se requiere ausencia de fricción.\nIII. La fuerza recuperadora debe ser lineal.\n¿Cuáles son correctos?",
+      "opts": [
+        "I, II y III",
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 0,
+      "explicacion": "1. I es correcto: la fricción disipa energía y reduce la amplitud. 2. II es correcto: sin rozamiento no hay pérdida energética. 3. III es correcto: la fuerza debe ser proporcional al desplazamiento. 4. Por tanto, I, II y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una gráfica registra cómo cambian la posición, la velocidad y la aceleración de un oscilador respecto al tiempo. ¿Qué tipo de forma describen estas curvas?",
+      "opts": [
+        "Rectas con pendiente constante",
+        "Curvas sinusoidales periódicas",
+        "Parábolas abiertas hacia arriba",
+        "Hipérbolas asintóticas al origen",
+        "Rectas paralelas al eje horizontal"
+      ],
+      "correct": 1,
+      "explicacion": "1. Las ecuaciones cinemáticas del MAS dependen de seno o coseno del tiempo. 2. Por ello sus gráficas son ondas sinusoidales repetitivas entre valores opuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La posición de un deslizador sigue la ecuación $x(t) = 0,4 \\sin(\\pi t)$ en metros y segundos. ¿Cuál es su posición cuando $t = 0,5$ s?",
+      "opts": [
+        "0 m",
+        "0,2 m",
+        "0,4 m",
+        "-0,4 m",
+        "0,8 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Se evalúa la ecuación en $t = 0,5$ s. 2. El argumento angular es $\\pi \\times 0,5 = \\frac{\\pi}{2}$ rad. 3. Como $\\sin(\\frac{\\pi}{2}) = 1$, se obtiene $x = 0,4 \\times 1 = 0,4$ m. 4. 0 m ocurre si se confunde seno con coseno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque conectado a un resorte cumple $x(t) = 0,6 \\cos(2\\pi t)$ en metros y segundos. ¿Dónde se ubica exactamente en el instante $t = 0,5$ s?",
+      "opts": [
+        "0 m",
+        "0,6 m",
+        "0,3 m",
+        "-0,6 m",
+        "-0,3 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Argumento en $t = 0,5$ s: $2\\pi \\times 0,5 = \\pi$ rad. 2. Como $\\cos(\\pi) = -1$, resulta $x = 0,6 \\times (-1) = -0,6$ m. 3. Está en el extremo negativo. 4. 0,6 m ignora el signo negativo del coseno en $\\pi$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un oscilador tiene posición $x(t) = 0,2 \\sin(5t)$ en unidades del Sistema Internacional. ¿Cuál es su velocidad instantánea en $t = 0$ s?",
+      "opts": [
+        "0 m/s",
+        "0,2 m/s",
+        "5 m/s",
+        "-1 m/s",
+        "1 m/s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Con posición seno, la velocidad es $v(t) = A\\omega \\cos(\\omega t + \\phi)$. 2. Datos: $A = 0,2$ m, $\\omega = 5$ rad/s, $\\phi = 0$. 3. En $t = 0$: $v = 0,2 \\times 5 \\times \\cos(0) = 1 \\times 1 = 1$ m/s. 4. 0 m/s confunde con la función seno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La elongación de una partícula es $x(t) = 0,5 \\cos(\\pi t)$ en metros y segundos. ¿Cuál es su velocidad en el instante $t = 0,5$ s?",
+      "opts": [
+        "$-0,5\\pi$ m/s",
+        "$0,5\\pi$ m/s",
+        "0 m/s",
+        "$-\\pi$ m/s",
+        "$\\pi$ m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Con posición coseno, $v(t) = -A\\omega \\sin(\\omega t + \\phi)$. 2. En $t = 0,5$ s: $\\omega t = \\frac{\\pi}{2}$ y $\\sin(\\frac{\\pi}{2}) = 1$. 3. Sustitución: $v = -0,5 \\times \\pi \\times 1 = -0,5\\pi$ m/s. 4. $0,5\\pi$ m/s pierde el signo negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil en MAS tiene amplitud de 0,5 m y frecuencia angular de 6 rad/s. ¿Cuál es la magnitud de su velocidad cuando se encuentra en $x = 0,4$ m?",
+      "opts": [
+        "2,4 m/s",
+        "1,8 m/s",
+        "3,0 m/s",
+        "0,9 m/s",
+        "3,6 m/s"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $v = \\pm \\omega \\sqrt{A^2 - x^2}$. 2. Sustitución: $v = \\pm 6 \\sqrt{0,5^2 - 0,4^2} = \\pm 6 \\sqrt{0,25 - 0,16}$. 3. Operación: $6 \\sqrt{0,09} = 6 \\times 0,3 = 1,8$ m/s. 4. 3,0 m/s es la velocidad máxima en $x = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera oscila con amplitud de 10 cm ($0,1$ m). Al pasar por $x = 0,06$ m su rapidez es $0,32$ m/s. ¿Cuál es su frecuencia angular?",
+      "opts": [
+        "2 rad/s",
+        "3,2 rad/s",
+        "4 rad/s",
+        "5 rad/s",
+        "8 rad/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $\\omega = \\frac{|v|}{\\sqrt{A^2 - x^2}}$. 2. Denominador: $\\sqrt{0,1^2 - 0,06^2} = \\sqrt{0,01 - 0,0036} = \\sqrt{0,0064} = 0,08$ m. 3. División: $\\omega = \\frac{0,32}{0,08} = 4$ rad/s. 4. 3,2 rad/s usa $A$ en lugar de la raíz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque con $\\omega = 5$ rad/s pasa por $x = 0,6$ m con una rapidez de 4 m/s. ¿Cuál es la amplitud de su oscilación?",
+      "opts": [
+        "0,6 m",
+        "0,8 m",
+        "1,4 m",
+        "1,0 m",
+        "1,2 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $A = \\sqrt{x^2 + \\frac{v^2}{\\omega^2}}$. 2. Cociente: $\\frac{v^2}{\\omega^2} = \\frac{16}{25} = 0,64$. 3. Suma y raíz: $A = \\sqrt{0,36 + 0,64} = \\sqrt{1,00} = 1,0$ m. 4. 1,4 m suma sin elevar al cuadrado ni extraer raíz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una masa oscila con amplitud de 0,5 m y frecuencia angular de 10 rad/s. ¿A qué distancia del equilibrio su rapidez es de 4 m/s?",
+      "opts": [
+        "0,1 m",
+        "0,2 m",
+        "0,4 m",
+        "0,5 m",
+        "0,3 m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $x = \\pm \\sqrt{A^2 - \\frac{v^2}{\\omega^2}}$. 2. Sustitución: $x = \\pm \\sqrt{0,25 - \\frac{16}{100}} = \\pm \\sqrt{0,25 - 0,16}$. 3. Resultado: $x = \\pm \\sqrt{0,09} = \\pm 0,3$ m. 4. La distancia al equilibrio es 0,3 m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un oscilador armónico de amplitud $0,25$ m completa una oscilación con frecuencia angular de $8$ rad/s. ¿Cuál es la máxima rapidez que alcanza?",
+      "opts": [
+        "2 m/s",
+        "4 m/s",
+        "16 m/s",
+        "1 m/s",
+        "8 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. En $x = 0$ se cumple $v_{m\\acute{a}x} = A \\times \\omega$. 2. Sustitución: $v_{m\\acute{a}x} = 0,25 \\times 8 = 2$ m/s. 3. 16 m/s corresponde a $A\\omega^2$, que es la aceleración máxima."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo oscila con una rapidez máxima de 6 m/s y una frecuencia angular de 12 rad/s. ¿Cuál es su amplitud?",
+      "opts": [
+        "2 m",
+        "0,5 m",
+        "72 m",
+        "0,25 m",
+        "1,5 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. De $v_{m\\acute{a}x} = A \\times \\omega$ se despeja $A = \\frac{v_{m\\acute{a}x}}{\\omega}$. 2. Sustitución: $A = \\frac{6}{12} = 0,5$ m. 3. 2 m invierte la división; 72 m multiplica los datos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un pistón vibra con amplitud de 0,1 m y alcanza 3 m/s al cruzar el punto medio. ¿Cuál es su frecuencia angular?",
+      "opts": [
+        "0,3 rad/s",
+        "3 rad/s",
+        "30 rad/s",
+        "15 rad/s",
+        "300 rad/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. De $v_{m\\acute{a}x} = A \\times \\omega$ se despeja $\\omega = \\frac{v_{m\\acute{a}x}}{A}$. 2. Sustitución: $\\omega = \\frac{3}{0,1} = 30$ rad/s. 3. 0,3 rad/s multiplica en vez de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un deslizador oscila con $\\omega = 4$ rad/s. ¿Cuál es su aceleración en el instante en que su elongación es $x = 0,5$ m?",
+      "opts": [
+        "8 m/s²",
+        "-2 m/s²",
+        "2 m/s²",
+        "-8 m/s²",
+        "-16 m/s²"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $a = -\\omega^2 \\times x$. 2. Sustitución: $a = -(4)^2 \\times 0,5 = -16 \\times 0,5 = -8$ m/s². 3. El signo negativo indica que apunta hacia $x = 0$. 4. -2 m/s² olvida elevar $\\omega$ al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un MAS con $\\omega = 5$ rad/s, un bloque experimenta una aceleración de $-10$ m/s². ¿Cuál es su elongación en ese instante?",
+      "opts": [
+        "-0,4 m",
+        "2 m",
+        "-2 m",
+        "2,5 m",
+        "0,4 m"
+      ],
+      "correct": 4,
+      "explicacion": "1. De $a = -\\omega^2 \\times x$ se despeja $x = -\\frac{a}{\\omega^2}$. 2. Sustitución: $x = -\\frac{-10}{25} = 0,4$ m. 3. La aceleración negativa corresponde a posición positiva. 4. 2 m olvida elevar 5 al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando una partícula oscilante se encuentra en $x = 0,2$ m, su aceleración instantánea es $-18$ m/s². ¿Cuál es su frecuencia angular?",
+      "opts": [
+        "9,5 rad/s",
+        "3 rad/s",
+        "90 rad/s",
+        "6 rad/s",
+        "18 rad/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $\\omega = \\sqrt{-\\frac{a}{x}}$. 2. Sustitución: $\\omega = \\sqrt{-\\frac{-18}{0,2}} = \\sqrt{90} \\approx 9,5$ rad/s. 3. 90 rad/s olvida extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un oscilador tiene amplitud de 0,3 m y frecuencia angular de 10 rad/s. ¿Cuál es la magnitud de su aceleración máxima?",
+      "opts": [
+        "3 m/s²",
+        "30 m/s²",
+        "10 m/s²",
+        "9 m/s²",
+        "300 m/s²"
+      ],
+      "correct": 1,
+      "explicacion": "1. En los extremos $x = \\pm A$, $a_{m\\acute{a}x} = A \\times \\omega^2$. 2. Sustitución: $a_{m\\acute{a}x} = 0,3 \\times 10^2 = 0,3 \\times 100 = 30$ m/s². 3. 3 m/s² corresponde a la velocidad máxima."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo oscila con $\\omega = 4$ rad/s y su aceleración en los extremos es de 8 m/s². ¿Cuál es la amplitud?",
+      "opts": [
+        "2 m",
+        "1 m",
+        "0,5 m",
+        "0,25 m",
+        "4 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $A = \\frac{a_{m\\acute{a}x}}{\\omega^2}$. 2. Sustitución: $A = \\frac{8}{16} = 0,5$ m. 3. 2 m omite elevar $\\omega$ al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa vibratoria de amplitud 0,25 m alcanza una aceleración máxima de 16 m/s². ¿Qué frecuencia angular posee?",
+      "opts": [
+        "4 rad/s",
+        "16 rad/s",
+        "64 rad/s",
+        "8 rad/s",
+        "2 rad/s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $\\omega = \\sqrt{\\frac{a_{m\\acute{a}x}}{A}}$. 2. Sustitución: $\\omega = \\sqrt{\\frac{16}{0,25}} = \\sqrt{64} = 8$ rad/s. 3. 64 rad/s no extrae la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un deslizador oscila entre $-A$ y $+A$ pasando por $x = 0$. Cuando se aleja hacia $+A$ y también cuando regresa hacia el centro, ¿hacia dónde apunta siempre su aceleración?",
+      "opts": [
+        "En el sentido de la velocidad",
+        "Hacia el extremo más cercano",
+        "Siempre hacia el extremo $+A$",
+        "Siempre hacia el extremo $-A$",
+        "Hacia la posición de equilibrio"
+      ],
+      "correct": 4,
+      "explicacion": "1. La aceleración proviene de la fuerza recuperadora. 2. Esa fuerza apunta siempre hacia $x = 0$. 3. Por ello frena al móvil cuando se aleja y lo acelera cuando retorna."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de masa $m$ se une a un resorte ideal de constante $k$ sobre una superficie sin rozamiento. ¿Qué papel cumple la fuerza del resorte en el sistema?",
+      "opts": [
+        "Suministra la fuerza recuperadora oscilatoria",
+        "Mantiene la velocidad del bloque constante",
+        "Aumenta la amplitud en cada ciclo",
+        "Detiene el movimiento en el equilibrio",
+        "Anula la inercia de la masa"
+      ],
+      "correct": 0,
+      "explicacion": "1. Sin fricción, el resorte ideal aporta la fuerza recuperadora proporcional al desplazamiento. 2. Eso sostiene el vaivén periódico indefinidamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de 2 kg se acopla a un resorte ideal de constante 72 N/m en un riel sin fricción. ¿Cuál es su frecuencia angular de oscilación?",
+      "opts": [
+        "3 rad/s",
+        "6 rad/s",
+        "36 rad/s",
+        "12 rad/s",
+        "9 rad/s"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $\\omega = \\sqrt{\\frac{k}{m}}$. 2. Sustitución: $\\omega = \\sqrt{\\frac{72}{2}} = \\sqrt{36} = 6$ rad/s. 3. 36 rad/s olvida extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una masa de 3 kg unida a un resorte horizontal oscila con una frecuencia angular de 4 rad/s. ¿Cuál es la constante elástica del resorte?",
+      "opts": [
+        "12 N/m",
+        "24 N/m",
+        "48 N/m",
+        "36 N/m",
+        "16 N/m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $k = m \\times \\omega^2$. 2. Sustitución: $k = 3 \\times 4^2 = 3 \\times 16 = 48$ N/m. 3. 12 N/m olvida elevar $\\omega$ al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte de rigidez 100 N/m hace oscilar un objeto desconocido con $\\omega = 5$ rad/s. ¿Cuál es la masa del objeto?",
+      "opts": [
+        "20 kg",
+        "2 kg",
+        "5 kg",
+        "4 kg",
+        "25 kg"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $m = \\frac{k}{\\omega^2}$. 2. Sustitución: $m = \\frac{100}{5^2} = \\frac{100}{25} = 4$ kg. 3. 20 kg omite elevar $\\omega$ al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se cuelga un bloque de 4 kg de un resorte ideal de constante 64 N/m. ¿Cuál es su periodo de oscilación?",
+      "opts": [
+        "$2\\pi$ s",
+        "$\\pi$ s",
+        "$0,25\\pi$ s",
+        "$4\\pi$ s",
+        "$0,5\\pi$ s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $T = 2\\pi \\sqrt{\\frac{m}{k}}$. 2. Sustitución: $T = 2\\pi \\sqrt{\\frac{4}{64}} = 2\\pi \\sqrt{\\frac{1}{16}} = 2\\pi \\times \\frac{1}{4} = 0,5\\pi$ s. 3. $8\\pi$ o $4\\pi$ invierten la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque unido a un resorte de 36 N/m oscila con un periodo de $\\frac{\\pi}{3}$ s. ¿Qué masa tiene el bloque?",
+      "opts": [
+        "1 kg",
+        "2 kg",
+        "3 kg",
+        "4 kg",
+        "6 kg"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $m = k \\left(\\frac{T}{2\\pi}\\right)^2$. 2. Cociente: $\\frac{T}{2\\pi} = \\frac{\\pi/3}{2\\pi} = \\frac{1}{6}$. 3. Sustitución: $m = 36 \\times \\left(\\frac{1}{6}\\right)^2 = 36 \\times \\frac{1}{36} = 1$ kg."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo de 2 kg oscila verticalmente unido a un resorte ideal con un periodo de $\\pi$ s. ¿Cuál es la constante elástica del resorte?",
+      "opts": [
+        "4 N/m",
+        "8 N/m",
+        "2 N/m",
+        "16 N/m",
+        "6 N/m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $k = m \\left(\\frac{2\\pi}{T}\\right)^2$. 2. Cociente: $\\frac{2\\pi}{\\pi} = 2$. 3. Sustitución: $k = 2 \\times 2^2 = 2 \\times 4 = 8$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una masa de 1 kg oscila unida a un resorte de constante 100 N/m. ¿Cuál es la frecuencia del sistema?",
+      "opts": [
+        "$\\frac{10}{\\pi}$ Hz",
+        "$\\frac{2}{\\pi}$ Hz",
+        "$\\frac{5}{\\pi}$ Hz",
+        "$\\frac{20}{\\pi}$ Hz",
+        "$\\frac{1}{\\pi}$ Hz"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $f = \\frac{1}{2\\pi} \\sqrt{\\frac{k}{m}}$. 2. Sustitución: $f = \\frac{1}{2\\pi} \\sqrt{\\frac{100}{1}} = \\frac{10}{2\\pi} = \\frac{5}{\\pi}$ Hz. 3. $\\frac{10}{\\pi}$ omite dividir entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de 0,5 kg conectado a un resorte vibra con frecuencia de $\\frac{2}{\\pi}$ Hz. ¿Cuál es la constante del resorte?",
+      "opts": [
+        "4 N/m",
+        "2 N/m",
+        "16 N/m",
+        "8 N/m",
+        "12 N/m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $k = 4\\pi^2 f^2 m$. 2. Sustitución: $k = 4\\pi^2 \\times \\frac{4}{\\pi^2} \\times 0,5$. 3. Operación: $16 \\times 0,5 = 8$ N/m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte de 32 N/m sostiene un cuerpo que oscila a $\\frac{2}{\\pi}$ Hz. ¿Cuál es la masa del cuerpo?",
+      "opts": [
+        "1 kg",
+        "4 kg",
+        "8 kg",
+        "0,5 kg",
+        "2 kg"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $m = \\frac{k}{4\\pi^2 f^2}$. 2. Denominador: $4\\pi^2 \\times \\frac{4}{\\pi^2} = 16$. 3. División: $m = \\frac{32}{16} = 2$ kg."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante estira un resorte con bloque 5 cm y mide su periodo; luego repite el experimento estirándolo 10 cm. ¿Cómo cambia el periodo?",
+      "opts": [
+        "Permanece igual en ambos casos",
+        "Se duplica en el segundo caso",
+        "Se reduce a la mitad",
+        "Aumenta en un factor $\\sqrt{2}$",
+        "Disminuye a la cuarta parte"
+      ],
+      "correct": 0,
+      "explicacion": "1. El periodo $T = 2\\pi \\sqrt{\\frac{m}{k}}$ solo depende de la masa y la rigidez del resorte. 2. No depende de la amplitud del movimiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en un sistema masa-resorte ideal se duplica la amplitud de oscilación sin cambiar la masa ni el resorte, ¿por qué el periodo se mantiene constante?",
+      "opts": [
+        "La gravedad compensa la distancia",
+        "Aumentan proporcionalmente fuerza recuperadora y rapidez",
+        "Disminuye la masa efectiva oscilante",
+        "La constante elástica crece temporalmente",
+        "El bloque recorre menos distancia"
+      ],
+      "correct": 1,
+      "explicacion": "1. Al aumentar la amplitud crece la distancia recorrida. 2. Sin embargo, también aumentan proporcionalmente la fuerza recuperadora y la rapidez, compensando el tiempo total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un mismo sistema masa-resorte se prueba horizontalmente sobre una mesa lisa y luego colgado verticalmente del techo. Evalúe los enunciados:\nI. En vertical la gravedad desplaza la posición de equilibrio.\nII. El periodo vertical es distinto al horizontal.\nIII. La frecuencia angular depende solo de $k$ y $m$.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. I es verdadero: el peso produce un estiramiento inicial constante. 2. II es falso: el periodo no cambia respecto al horizontal. 3. III es verdadero: $\\omega = \\sqrt{\\frac{k}{m}}$ no incluye $g$. 4. Respuesta correcta: I y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller se acoplan dos resortes distintos a un mismo bloque para reemplazarlos por un único modelo en el diseño. ¿Qué representa la constante equivalente del arreglo?",
+      "opts": [
+        "El promedio de las masas",
+        "La suma de las longitudes",
+        "La amplitud máxima permitida",
+        "La rigidez de un solo resorte equivalente",
+        "La fuerza gravitatoria sobre el bloque"
+      ],
+      "correct": 3,
+      "explicacion": "1. Una asociación de resortes se comporta externamente como un único resorte. 2. Su constante equivalente $k_{eq}$ reproduce la misma respuesta frente a la fuerza aplicada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes ideales de diferente rigidez se unen uno a continuación del otro y se tira del extremo libre con una fuerza horizontal constante. ¿Qué ocurre en el arreglo?",
+      "opts": [
+        "Ambos sufren la misma deformación",
+        "La fuerza se divide en mitades",
+        "Solo se estira el más rígido",
+        "La deformación total es nula",
+        "Soportan igual fuerza y suman deformaciones"
+      ],
+      "correct": 4,
+      "explicacion": "1. Al estar conectados en serie, la misma fuerza atraviesa ambos resortes. 2. El estiramiento total resulta de sumar lo que se deforma cada uno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes de constantes 30 N/m y 60 N/m se conectan en serie. ¿Cuál es la constante elástica equivalente del conjunto?",
+      "opts": [
+        "20 N/m",
+        "90 N/m",
+        "45 N/m",
+        "15 N/m",
+        "30 N/m"
+      ],
+      "correct": 0,
+      "explicacion": "1. En serie: $\\frac{1}{k_{eq}} = \\frac{1}{30} + \\frac{1}{60}$. 2. Suma: $\\frac{2 + 1}{60} = \\frac{3}{60} = \\frac{1}{20}$. 3. Invirtiendo: $k_{eq} = 20$ N/m. 4. 90 N/m suma como si estuvieran en paralelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes distintos se fijan entre la misma pared y el mismo bloque. Al desplazar el bloque horizontalmente, evalúe los enunciados:\nI. Ambos resortes sufren la misma deformación.\nII. Las fuerzas recuperadoras de ambos se suman.\nIII. La asociación es más flexible que cada resorte.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. I es verdadero: comparten los mismos extremos y desplazamiento. 2. II es verdadero: sus fuerzas se suman para equilibrar la carga. 3. III es falso: en paralelo el conjunto es más rígido. 4. Respuesta: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque oscila sujeto por tres resortes en paralelo de 25 N/m, 35 N/m y 40 N/m. ¿Cuál es la constante equivalente?",
+      "opts": [
+        "33,3 N/m",
+        "60 N/m",
+        "100 N/m",
+        "10 N/m",
+        "75 N/m"
+      ],
+      "correct": 2,
+      "explicacion": "1. En paralelo: $k_{eq} = k_1 + k_2 + k_3$. 2. Suma: $25 + 35 + 40 = 100$ N/m. 3. 33,3 N/m promedia en vez de sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se acoplan en serie cuatro resortes idénticos de constante 120 N/m cada uno. ¿Qué constante equivalente presenta el arreglo?",
+      "opts": [
+        "480 N/m",
+        "60 N/m",
+        "120 N/m",
+        "30 N/m",
+        "24 N/m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Para $n$ resortes idénticos en serie: $k_{eq} = \\frac{k}{n}$. 2. Sustitución: $k_{eq} = \\frac{120}{4} = 30$ N/m. 3. 480 N/m corresponde al arreglo en paralelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres resortes iguales de 50 N/m se disponen en paralelo para sostener una plataforma oscilante. ¿Cuál es la rigidez equivalente?",
+      "opts": [
+        "16,7 N/m",
+        "50 N/m",
+        "100 N/m",
+        "250 N/m",
+        "150 N/m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Para $n$ resortes idénticos en paralelo: $k_{eq} = n \\times k$. 2. Sustitución: $k_{eq} = 3 \\times 50 = 150$ N/m. 3. 16,7 N/m corresponde al arreglo en serie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante la oscilación ideal de un bloque unido a un resorte sin rozamiento, la rapidez cambia continuamente. ¿Qué sucede con la energía mecánica total del sistema?",
+      "opts": [
+        "Permanece constante en julios",
+        "Es máxima solo en el equilibrio",
+        "Es nula en ambos extremos",
+        "Disminuye en cada oscilación completa",
+        "Aumenta cuando el bloque acelera"
+      ],
+      "correct": 0,
+      "explicacion": "1. Al no haber fricción, la energía cinética y la potencial elástica se transforman mutuamente sin pérdidas. 2. Por ello la energía mecánica total permanece constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de 4 kg que oscila con MAS cruza una posición con rapidez de 3 m/s. ¿Cuál es su energía cinética en ese instante?",
+      "opts": [
+        "6 J",
+        "18 J",
+        "12 J",
+        "36 J",
+        "9 J"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $E_c = \\frac{1}{2} m v^2$. 2. Sustitución: $E_c = \\frac{1}{2} \\times 4 \\times 3^2 = 2 \\times 9 = 18$ J. 3. 36 J olvida el factor $\\frac{1}{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el instante en que un oscilador lleva una rapidez de 4 m/s, su energía cinética es de 24 J. ¿Cuál es su masa?",
+      "opts": [
+        "1,5 kg",
+        "6 kg",
+        "3 kg",
+        "12 kg",
+        "4 kg"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $m = \\frac{2E_c}{v^2}$. 2. Sustitución: $m = \\frac{2 \\times 24}{4^2} = \\frac{48}{16} = 3$ kg. 3. 1,5 kg omite multiplicar por 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de 2 kg tiene 25 J de energía cinética durante una oscilación armónica. ¿Cuál es la magnitud de su velocidad?",
+      "opts": [
+        "25 m/s",
+        "2,5 m/s",
+        "10 m/s",
+        "5 m/s",
+        "7 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $v = \\pm \\sqrt{\\frac{2E_c}{m}}$. 2. Sustitución: $v = \\pm \\sqrt{\\frac{2 \\times 25}{2}} = \\pm \\sqrt{25} = \\pm 5$ m/s. 3. La magnitud es 5 m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte ideal de constante 200 N/m se encuentra comprimido 0,1 m respecto a su equilibrio. ¿Qué energía potencial elástica almacena?",
+      "opts": [
+        "2 J",
+        "10 J",
+        "20 J",
+        "0,5 J",
+        "1 J"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $E_p = \\frac{1}{2} k x^2$. 2. Sustitución: $E_p = \\frac{1}{2} \\times 200 \\times (0,1)^2 = 100 \\times 0,01 = 1$ J. 3. 2 J olvida el factor $\\frac{1}{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al estirarse 0,2 m desde su posición de equilibrio, un resorte almacena 4 J de energía potencial elástica. ¿Cuál es su constante elástica?",
+      "opts": [
+        "200 N/m",
+        "100 N/m",
+        "40 N/m",
+        "50 N/m",
+        "400 N/m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $k = \\frac{2E_p}{x^2}$. 2. Sustitución: $k = \\frac{2 \\times 4}{0,04} = \\frac{8}{0,04} = 200$ N/m. 3. 100 N/m omite multiplicar por 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte de 80 N/m almacena 10 J de energía potencial elástica en un instante de la oscilación. ¿A qué distancia del equilibrio se halla el bloque?",
+      "opts": [
+        "0,25 m",
+        "0,5 m",
+        "1,0 m",
+        "0,4 m",
+        "0,8 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $x = \\pm \\sqrt{\\frac{2E_p}{k}}$. 2. Sustitución: $x = \\pm \\sqrt{\\frac{20}{80}} = \\pm \\sqrt{0,25} = \\pm 0,5$ m. 3. La distancia es 0,5 m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque conectado a un resorte de 100 N/m oscila con una amplitud de 0,4 m. ¿Cuál es la energía mecánica total del sistema?",
+      "opts": [
+        "4 J",
+        "16 J",
+        "8 J",
+        "20 J",
+        "40 J"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $E = \\frac{1}{2} k A^2$. 2. Sustitución: $E = \\frac{1}{2} \\times 100 \\times (0,4)^2 = 50 \\times 0,16 = 8$ J. 3. 16 J omite el factor $\\frac{1}{2}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema masa-resorte oscila con amplitud de 0,5 m y posee una energía mecánica total de 15 J. ¿Cuál es la constante elástica del resorte?",
+      "opts": [
+        "60 N/m",
+        "30 N/m",
+        "90 N/m",
+        "120 N/m",
+        "150 N/m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $k = \\frac{2E}{A^2}$. 2. Sustitución: $k = \\frac{2 \\times 15}{0,25} = \\frac{30}{0,25} = 120$ N/m. 3. 60 N/m olvida el factor 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un oscilador de constante 50 N/m tiene una energía mecánica total de 9 J. ¿Cuál es la amplitud de su movimiento?",
+      "opts": [
+        "0,36 m",
+        "0,4 m",
+        "0,8 m",
+        "0,3 m",
+        "0,6 m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $A = \\sqrt{\\frac{2E}{k}}$. 2. Sustitución: $A = \\sqrt{\\frac{18}{50}} = \\sqrt{0,36} = 0,6$ m. 3. 0,36 m omite extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al cruzar exactamente la posición de equilibrio ($x = 0$), ¿cómo se distribuye la energía mecánica total de un oscilador armónico ideal?",
+      "opts": [
+        "Solo existe energía cinética",
+        "Solo existe energía potencial elástica",
+        "Se reparte en partes iguales",
+        "Ambas energías se vuelven nulas",
+        "La cinética vale la mitad"
+      ],
+      "correct": 0,
+      "explicacion": "1. En $x = 0$ el resorte no tiene deformación, así que $E_p = 0$. 2. Toda la energía total se manifiesta como energía cinética."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque llega al extremo derecho ($x = +A$) y se detiene un instante para invertir su movimiento. Evalúe los enunciados:\nI. Su energía cinética es nula.\nII. Su energía potencial elástica es máxima.\nIII. La energía total coincide con la potencial.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "Solo II",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. En el extremo $v = 0$, luego $E_c = 0$ (I correcto). 2. La deformación es máxima, luego $E_p$ es máxima (II correcto). 3. Como $E = E_c + E_p$, toda la energía es potencial (III correcto)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el laboratorio se diseña un modelo teórico de péndulo simple para estudiar oscilaciones. ¿Qué elementos lo conforman?",
+      "opts": [
+        "Barra rígida con masa distribuida",
+        "Esfera grande con resorte helicoidal",
+        "Masa puntual e hilo inextensible sin masa",
+        "Cilindro giratorio con cuerda elástica",
+        "Bloque extenso sobre plano inclinado"
+      ],
+      "correct": 2,
+      "explicacion": "1. El péndulo simple es un sistema ideal formado por una masa puntual suspendida de un hilo inextensible y de masa despreciable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo real se detiene lentamente después de varios minutos de oscilar. Para tratarlo como un péndulo ideal en la teoría, ¿qué factores deben excluirse?",
+      "opts": [
+        "La gravedad y la masa",
+        "La longitud y la tensión",
+        "El ángulo y la vertical",
+        "Fricción del pivote y resistencia del aire",
+        "La trayectoria circular y el peso"
+      ],
+      "correct": 3,
+      "explicacion": "1. El péndulo simple ideal desprecia la fricción en el pivote y la resistencia del aire, evitando la disipación de energía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera pendular de 3 kg se desvía hasta un ángulo donde $\\sin(\\theta) = 0,2$ en un lugar con $g = 10$ m/s². ¿Cuál es la fuerza recuperadora tangencial?",
+      "opts": [
+        "6 N",
+        "30 N",
+        "-30 N",
+        "-3 N",
+        "-6 N"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $F_t = -m \\times g \\times \\sin(\\theta)$. 2. Sustitución: $F_t = -3 \\times 10 \\times 0,2 = -6$ N. 3. El signo negativo indica que apunta hacia la vertical."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante quiere que un péndulo simple se comporte con buena aproximación como un movimiento armónico simple. ¿Qué condición angular debe respetar?",
+      "opts": [
+        "Usar ángulos menores a $10^\\circ$",
+        "Soltarlo desde $90^\\circ$ exactos",
+        "Superar siempre los $45^\\circ$",
+        "Mantener ángulos mayores a $30^\\circ$",
+        "Hacerlo girar en círculo completo"
+      ],
+      "correct": 0,
+      "explicacion": "1. Solo para pequeñas amplitudes angulares menores a $10^\\circ$ el movimiento del péndulo simple se aproxima adecuadamente a un MAS."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "¿Por qué la ecuación del péndulo simple puede aproximarse a la de un movimiento armónico simple cuando las oscilaciones son pequeñas?",
+      "opts": [
+        "Porque la gravedad se vuelve nula",
+        "Porque $\\sin(\\theta)$ equivale aproximadamente a $\\theta$",
+        "Porque la tensión se vuelve constante",
+        "Porque la cuerda cambia su longitud",
+        "Porque la masa deja de actuar"
+      ],
+      "correct": 1,
+      "explicacion": "1. Con ángulos pequeños en radianes, $\\sin(\\theta) \\approx \\theta$. 2. Eso vuelve lineal la fuerza recuperadora tangencial respecto al desplazamiento angular."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo simple ideal de longitud 0,9 m oscila con amplitud pequeña en un lugar donde $g = 10$ m/s². ¿Cuál es su periodo?",
+      "opts": [
+        "$0,3\\pi$ s",
+        "$0,9\\pi$ s",
+        "$0,6\\pi$ s",
+        "$1,2\\pi$ s",
+        "$3\\pi$ s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $T = 2\\pi \\sqrt{\\frac{L}{g}}$. 2. Sustitución: $T = 2\\pi \\sqrt{\\frac{0,9}{10}} = 2\\pi \\sqrt{0,09} = 2\\pi \\times 0,3 = 0,6\\pi$ s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se necesita construir un péndulo simple con periodo de $2\\pi$ s en un lugar donde $g = 9,8$ m/s². ¿Qué longitud debe tener el hilo?",
+      "opts": [
+        "4,9 m",
+        "19,6 m",
+        "2,45 m",
+        "9,8 m",
+        "1,0 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $L = g \\left(\\frac{T}{2\\pi}\\right)^2$. 2. Sustitución: $L = 9,8 \\times \\left(\\frac{2\\pi}{2\\pi}\\right)^2 = 9,8 \\times 1 = 9,8$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba experimental, un péndulo de 0,4 m oscila con periodo de $\\frac{2\\pi}{5}$ s. ¿Cuál es el valor de la gravedad en ese lugar?",
+      "opts": [
+        "2 m/s²",
+        "5 m/s²",
+        "20 m/s²",
+        "8 m/s²",
+        "10 m/s²"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $g = L \\left(\\frac{2\\pi}{T}\\right)^2$. 2. Cociente: $\\frac{2\\pi}{2\\pi/5} = 5$. 3. Sustitución: $g = 0,4 \\times 5^2 = 0,4 \\times 25 = 10$ m/s²."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante el vaivén de un péndulo simple, la fuerza que ejerce la cuerda varía con la posición. ¿En qué punto de la trayectoria se alcanza la tensión máxima?",
+      "opts": [
+        "En el punto más bajo",
+        "En el extremo izquierdo",
+        "En el extremo derecho",
+        "A mitad de subida",
+        "Es igual en todo el arco"
+      ],
+      "correct": 0,
+      "explicacion": "1. En el punto más bajo la velocidad es máxima y el peso se opone totalmente a la tensión. 2. Por ello el hilo soporta allí la mayor fuerza."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "¿En qué ubicación de su oscilación soporta el hilo de un péndulo simple la tensión mínima?",
+      "opts": [
+        "Al pasar por la vertical",
+        "En los extremos de su trayectoria",
+        "Antes de llegar al equilibrio",
+        "Cuando alcanza rapidez máxima",
+        "En ningún punto varía"
+      ],
+      "correct": 1,
+      "explicacion": "1. En los extremos la velocidad es nula y solo actúa una componente del peso en la dirección del hilo. 2. Allí la tensión alcanza su valor mínimo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reloj antiguo emplea un péndulo que bate segundos en la Tierra. Evalúe los enunciados:\nI. Su periodo completo es de 2 s.\nII. Su longitud es cercana a 1 m.\nIII. Cada ida y vuelta tarda 1 s.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. I es verdadero: el péndulo que bate segundos tiene periodo $T = 2$ s. 2. II es verdadero: su longitud es casi 1 m. 3. III es falso: 1 s es medio periodo. 4. Respuesta: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las leyes del péndulo simple permiten predecir cómo cambia el periodo al variar parámetros del montaje. ¿Bajo qué condición fundamental se aplican?",
+      "opts": [
+        "Con rozamiento constante del aire",
+        "Solo con esferas muy pesadas",
+        "Para ángulos mayores a $45^\\circ$",
+        "Para oscilaciones de pequeña amplitud",
+        "Únicamente en cuerdas elásticas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Las cuatro leyes del péndulo simple describen el comportamiento de $T = 2\\pi \\sqrt{\\frac{L}{g}}$. 2. Solo rigen cuando la amplitud angular es pequeña."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo de longitud fija se suelta primero desde $4^\\circ$ y luego desde $8^\\circ$. ¿Qué establece la ley del isocronismo respecto a ambos ensayos?",
+      "opts": [
+        "El periodo se duplica",
+        "El periodo disminuye a la mitad",
+        "La frecuencia aumenta cuatro veces",
+        "La tensión no cambia",
+        "El periodo prácticamente no cambia"
+      ],
+      "correct": 4,
+      "explicacion": "1. La ley del isocronismo indica que el periodo no depende de la amplitud cuando esta es pequeña. 2. Ambos ensayos dan el mismo periodo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un péndulo simple se reemplaza una esfera de 200 g por otra de 800 g manteniendo la misma cuerda y el mismo lugar. ¿Qué sucede con el periodo?",
+      "opts": [
+        "Se mantiene sin cambio",
+        "Se duplica por mayor masa",
+        "Se cuadruplica inmediatamente",
+        "Se reduce a la mitad",
+        "Disminuye en factor $\\sqrt{2}$"
+      ],
+      "correct": 0,
+      "explicacion": "1. La masa no interviene en la ecuación del periodo del péndulo simple. 2. Por la ley de independencia de la masa, el periodo no varía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la longitud de un péndulo simple se cuadruplica en el mismo lugar, ¿cómo se modifica su periodo de oscilación?",
+      "opts": [
+        "Permanece igual",
+        "Se duplica",
+        "Se cuadruplica",
+        "Se reduce a la mitad",
+        "Aumenta en $\\sqrt{2}$"
+      ],
+      "correct": 1,
+      "explicacion": "1. El periodo es proporcional a $\\sqrt{L}$. 2. Al multiplicar $L$ por 4, el periodo se multiplica por $\\sqrt{4} = 2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo de longitud fija se traslada a un lugar donde la aceleración de la gravedad es cuatro veces mayor. ¿Qué ocurre con su periodo?",
+      "opts": [
+        "Se duplica",
+        "Se cuadruplica",
+        "Se reduce a la mitad",
+        "Permanece constante",
+        "Se divide entre cuatro"
+      ],
+      "correct": 2,
+      "explicacion": "1. El periodo es inversamente proporcional a $\\sqrt{g}$. 2. Al cuadruplicar $g$, el periodo se divide entre $\\sqrt{4} = 2$."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de 2 kg unido a un resorte horizontal oscila con periodo $\\pi$ s. ¿Cuál es la constante elástica del resorte?",
+      "opts": [
+        "4 N/m",
+        "8 N/m",
+        "2 N/m",
+        "16 N/m",
+        "6 N/m"
+      ],
+      "correct": 1,
+      "explicacion": "1. De $T = \\pi$ s se obtiene $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{\\pi} = 2$ rad/s. 2. De $\\omega = \\sqrt{\\frac{k}{m}}$ se despeja $k = m\\omega^2$. 3. Sustituyendo: $k = 2 \\times 2^2 = 8$ N/m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un bloque ideal oscila con amplitud $A$ entre $-A$ y $+A$ pasando por $x = 0$. Evalúe las proposiciones sobre su movimiento:",
+      "proposiciones": [
+        {
+          "texto": "En $x = 0$ la velocidad y la energía cinética son máximas.",
+          "correct": true
+        },
+        {
+          "texto": "En $x = +A$ la aceleración es nula y la energía potencial máxima.",
+          "correct": false
+        },
+        {
+          "texto": "La aceleración apunta siempre hacia $x = 0$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En $x = 0$ toda la energía es cinética y la rapidez es máxima (verdadero). 2. En $x = +A$ la aceleración es máxima, no nula (falso). 3. La fuerza recuperadora siempre dirige la aceleración al equilibrio (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al acoplar dos resortes idénticos de 50 N/m en paralelo, la constante equivalente es ___1___ y el periodo de una masa de 1 kg resulta ___2___.",
+      "opts": [
+        [
+          "100 N/m",
+          "$0,2\\pi$ s"
+        ],
+        [
+          "25 N/m",
+          "$0,4\\pi$ s"
+        ],
+        [
+          "100 N/m",
+          "$0,4\\pi$ s"
+        ],
+        [
+          "25 N/m",
+          "$0,2\\pi$ s"
+        ],
+        [
+          "50 N/m",
+          "$0,2\\pi$ s"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. En paralelo: $k_{eq} = 2 \\times 50 = 100$ N/m. 2. Periodo: $T = 2\\pi \\sqrt{\\frac{m}{k_{eq}}} = 2\\pi \\sqrt{\\frac{1}{100}} = 2\\pi \\times 0,1 = 0,2\\pi$ s."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada posición o condición del péndulo simple ideal con su consecuencia física:",
+      "columnaA": [
+        "1. Paso por el punto más bajo",
+        "2. Llegada a los extremos",
+        "3. Aumento de masa sin cambiar $L$"
+      ],
+      "columnaB": [
+        "a) Tensión mínima del hilo",
+        "b) Periodo sin modificación",
+        "c) Tensión máxima del hilo"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En el punto más bajo la tensión es máxima (1c). 2. En los extremos la velocidad es nula y la tensión es mínima (2a). 3. El periodo no depende de la masa (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resorte ejerce una fuerza recuperadora de $-20$ N al estirarse $0,4$ m desde su equilibrio. ¿Qué energía potencial elástica almacena en ese punto?",
+      "opts": [
+        "2 J",
+        "8 J",
+        "16 J",
+        "4 J",
+        "10 J"
+      ],
+      "correct": 3,
+      "explicacion": "1. Constante elástica: $k = -\\frac{F}{x} = -\\frac{-20}{0,4} = 50$ N/m. 2. Energía potencial: $E_p = \\frac{1}{2} k x^2 = \\frac{1}{2} \\times 50 \\times 0,16 = 4$ J."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan un sistema masa-resorte vertical y un péndulo simple ideal de pequeña amplitud en la Tierra. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Duplicar la masa aumenta el periodo del resorte, pero no el del péndulo.",
+          "correct": true
+        },
+        {
+          "texto": "Duplicar la amplitud pequeña altera el periodo en ambos sistemas.",
+          "correct": false
+        },
+        {
+          "texto": "Ambos dependen de la aceleración de la gravedad para su periodo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. El resorte depende de $\\sqrt{m}$, mientras el péndulo es independiente de la masa (verdadero). 2. Ninguno depende de la amplitud pequeña (falso). 3. Solo el péndulo depende de $g$ en su periodo (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un oscilador de amplitud 0,2 m y frecuencia angular 5 rad/s alcanza una rapidez máxima de ___1___ y una aceleración máxima de ___2___.",
+      "opts": [
+        [
+          "1 m/s",
+          "5 m/s²"
+        ],
+        [
+          "2 m/s",
+          "5 m/s²"
+        ],
+        [
+          "1 m/s",
+          "2,5 m/s²"
+        ],
+        [
+          "0,4 m/s",
+          "10 m/s²"
+        ],
+        [
+          "5 m/s",
+          "1 m/s²"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Velocidad máxima: $v_{m\\acute{a}x} = A\\omega = 0,2 \\times 5 = 1$ m/s. 2. Aceleración máxima: $a_{m\\acute{a}x} = A\\omega^2 = 0,2 \\times 25 = 5$ m/s²."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada configuración de dos resortes de 40 N/m con la propiedad correspondiente:",
+      "columnaA": [
+        "1. Conexión en serie",
+        "2. Conexión en paralelo",
+        "3. Un solo resorte"
+      ],
+      "columnaB": [
+        "a) $k_{eq} = 80$ N/m (mayor rigidez)",
+        "b) $k_{eq} = 20$ N/m (mayor flexibilidad)",
+        "c) $k_{eq} = 40$ N/m (referencia)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. En serie: $k_{eq} = \\frac{40}{2} = 20$ N/m (1b). 2. En paralelo: $k_{eq} = 2 \\times 40 = 80$ N/m (2a). 3. Un solo resorte mantiene 40 N/m (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque ideal unido a un resorte oscila con amplitud $A = 0,5$ m. En el instante en que cruza $x = 0,3$ m, evalúe los enunciados:\nI. La energía total es igual a la suma de energía cinética y potencial.\nII. La fuerza recuperadora apunta hacia $x = 0$.\nIII. La rapidez en ese punto es máxima.\nIV. La energía potencial elástica es menor que la energía total.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "I, II y IV",
+        "II, III y IV",
+        "Solo IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. I es correcto: conservación de energía mecánica. 2. II es correcto: fuerza opuesta a $x > 0$. 3. III es falso: la rapidez máxima ocurre en $x = 0$. 4. IV es correcto: como hay $E_c > 0$, $E_p < E$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo que bate segundos ($T = 2$ s) en la Tierra ve cuadruplicada su longitud sin cambiar la gravedad. ¿Cuál es su nueva frecuencia de oscilación?",
+      "opts": [
+        "0,5 Hz",
+        "1,0 Hz",
+        "2,0 Hz",
+        "0,25 Hz",
+        "4,0 Hz"
+      ],
+      "correct": 3,
+      "explicacion": "1. Al cuadruplicar $L$, el periodo se duplica: $T' = 2 \\times 2 = 4$ s. 2. Frecuencia: $f' = \\frac{1}{T'} = \\frac{1}{4} = 0,25$ Hz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque de 2 kg unido a un resorte sigue $x(t) = 0,5 \\cos(4t)$ en unidades del Sistema Internacional. ¿Cuál es la energía mecánica total del sistema?",
+      "opts": [
+        "2 J",
+        "8 J",
+        "16 J",
+        "1 J",
+        "4 J"
+      ],
+      "correct": 4,
+      "explicacion": "1. De la ecuación: $A = 0,5$ m y $\\omega = 4$ rad/s. 2. Constante elástica: $k = m\\omega^2 = 2 \\times 16 = 32$ N/m. 3. Energía total: $E = \\frac{1}{2} k A^2 = \\frac{1}{2} \\times 32 \\times 0,25 = 4$ J."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un mismo bloque oscila primero unido a dos resortes idénticos en serie y luego unido a los mismos dos en paralelo. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La constante equivalente en paralelo es cuatro veces la de serie.",
+          "correct": true
+        },
+        {
+          "texto": "La frecuencia angular en paralelo duplica a la de serie.",
+          "correct": true
+        },
+        {
+          "texto": "El periodo en paralelo es el doble del periodo en serie.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $k_{par} = 2k$ y $k_{ser} = k/2$, razón igual a 4 (verdadero). 2. Como $\\omega \\propto \\sqrt{k}$, se duplica (verdadero). 3. Al duplicarse $\\omega$, el periodo se reduce a la mitad, no se duplica (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si un oscilador de 1 kg y amplitud 0,5 m tiene $E = 2$ J y pasa por un punto con $E_p = 1,5$ J, entonces su energía cinética es ___1___ y su rapidez vale ___2___.",
+      "opts": [
+        [
+          "0,5 J",
+          "1 m/s"
+        ],
+        [
+          "3,5 J",
+          "2 m/s"
+        ],
+        [
+          "0,5 J",
+          "2 m/s"
+        ],
+        [
+          "1,5 J",
+          "1 m/s"
+        ],
+        [
+          "1,0 J",
+          "1,4 m/s"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Conservación: $E_c = E - E_p = 2 - 1,5 = 0,5$ J. 2. Rapidez: $v = \\sqrt{\\frac{2E_c}{m}} = \\sqrt{\\frac{2 \\times 0,5}{1}} = \\sqrt{1} = 1$ m/s."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada valor dado en un MAS con la magnitud física que permite hallar directamente junto con la amplitud $A$:",
+      "columnaA": [
+        "1. Frecuencia $f$ en Hz",
+        "2. Rapidez máxima $v_{m\\acute{a}x}$",
+        "3. Energía total $E$"
+      ],
+      "columnaB": [
+        "a) Constante elástica $k = \\frac{2E}{A^2}$",
+        "b) Frecuencia angular $\\omega = \\frac{v_{m\\acute{a}x}}{A}$",
+        "c) Periodo $T = \\frac{1}{f}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. La frecuencia permite obtener $T = 1/f$ (1c). 2. Con $v_{m\\acute{a}x}$ y $A$ se obtiene $\\omega = v_{m\\acute{a}x}/A$ (2b). 3. Con $E$ y $A$ se despeja $k = 2E/A^2$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo simple ideal de longitud $L$ oscila con ángulo pequeño en un planeta cuya gravedad es cuatro veces la terrestre. Evalúe los enunciados:\nI. Su periodo se reduce a la mitad respecto al terrestre.\nII. Su frecuencia de oscilación se duplica.\nIII. La fuerza recuperadora tangencial para igual ángulo se cuadruplica.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I, II y III",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. I es correcto: $T \\propto \\frac{1}{\\sqrt{g}}$, si $g$ se cuadruplica $T$ se divide entre 2. 2. II es correcto: $f = \\frac{1}{T}$ se duplica. 3. III es correcto: $F_t = -mg\\sin(\\theta)$ es proporcional a $g$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resortes de 60 N/m y 30 N/m se unen en serie para hacer oscilar un bloque de 5 kg con amplitud de 0,4 m. ¿Cuál es la energía mecánica total del sistema?",
+      "opts": [
+        "0,8 J",
+        "3,2 J",
+        "4,8 J",
+        "1,6 J",
+        "2,4 J"
+      ],
+      "correct": 3,
+      "explicacion": "1. Constante en serie: $\\frac{1}{k_{eq}} = \\frac{1}{60} + \\frac{1}{30} = \\frac{3}{60} = \\frac{1}{20}$, luego $k_{eq} = 20$ N/m. 2. Energía total: $E = \\frac{1}{2} k_{eq} A^2 = \\frac{1}{2} \\times 20 \\times 0,16 = 1,6$ J."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante cambia un bloque en un resorte vertical por otro de doble masa y además traslada todo el experimento a un lugar con mayor gravedad. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "El periodo del sistema masa-resorte aumenta por el cambio de masa.",
+          "correct": true
+        },
+        {
+          "texto": "La mayor gravedad reduce el periodo del sistema masa-resorte.",
+          "correct": false
+        },
+        {
+          "texto": "Un péndulo simple llevado a ese mismo lugar reduciría su periodo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $T = 2\\pi\\sqrt{m/k}$ aumenta con $m$ (verdadero). 2. La gravedad solo desplaza el equilibrio del resorte vertical, no afecta $T$ (falso). 3. En el péndulo $T = 2\\pi\\sqrt{L/g}$, mayor $g$ reduce $T$ (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un bloque de 1 kg con $k = 25$ N/m y amplitud 0,5 m pasa por $x = 0,3$ m; su frecuencia angular es ___1___ y la magnitud de su aceleración allí vale ___2___.",
+      "opts": [
+        [
+          "5 rad/s",
+          "7,5 m/s²"
+        ],
+        [
+          "25 rad/s",
+          "7,5 m/s²"
+        ],
+        [
+          "5 rad/s",
+          "12,5 m/s²"
+        ],
+        [
+          "2,5 rad/s",
+          "1,5 m/s²"
+        ],
+        [
+          "10 rad/s",
+          "3 m/s²"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Frecuencia angular: $\\omega = \\sqrt{\\frac{25}{1}} = 5$ rad/s. 2. Aceleración: $|a| = \\omega^2 x = 25 \\times 0,3 = 7,5$ m/s²."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio compara tres sistemas oscilantes ideales: un resorte único de constante $k$, dos resortes iguales en paralelo de constante $k$ cada uno, y un péndulo simple de longitud $L$ y masa $m$. Evalúe los enunciados:\nI. El arreglo en paralelo tiene menor periodo que el resorte único.\nII. Si la masa $m$ aumenta en el péndulo, su periodo permanece igual.\nIII. La fricción despreciable permite conservar la energía mecánica en el MAS.\nIV. Si el péndulo oscila con $45^\\circ$, cumple exactamente la aproximación lineal.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "I, III y IV",
+        "II, III y IV",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. I es correcto: $k_{par} = 2k > k$, luego $T$ es menor. 2. II es correcto: el periodo pendular es independiente de la masa. 3. III es correcto: sin fricción se conserva $E$. 4. IV es falso: la aproximación a MAS exige ángulos menores a $10^\\circ$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada modificación experimental con el efecto exacto que produce según la teoría:",
+      "columnaA": [
+        "1. Duplicar la amplitud en un MAS ideal",
+        "2. Cuadruplicar la longitud de un péndulo",
+        "3. Conectar 4 resortes iguales en serie"
+      ],
+      "columnaB": [
+        "a) La constante equivalente pasa a $k/4$",
+        "b) La energía total se cuadruplica",
+        "c) El periodo pendular se duplica"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como $E = \\frac{1}{2}kA^2$, duplicar $A$ cuadruplica la energía total (1b). 2. Como $T \\propto \\sqrt{L}$, cuadruplicar $L$ duplica $T$ (2c). 3. Para 4 resortes idénticos en serie $k_{eq} = k/4$ (3a)."
+    }
+  ]
+}

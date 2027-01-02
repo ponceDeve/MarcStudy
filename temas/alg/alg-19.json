@@ -1,0 +1,1045 @@
+{
+  "curso": "Álgebra",
+  "tema": "Cocientes notables",
+  "glosario": {
+    "Cociente notable": "División exacta de binomios con residuo cero.",
+    "Cociente completo": "Resultado de una división con residuo distinto de cero.",
+    "Teorema del resto": "Regla para hallar el residuo evaluando el divisor.",
+    "Término general": "Fórmula que obtiene cualquier término sin desarrollar todo.",
+    "Término central": "Término ubicado en la posición media del desarrollo.",
+    "Binomio": "Expresión algebraica formada por dos términos.",
+    "Residuo": "Parte sobrante tras efectuar una división algebraica.",
+    "Paridad": "Propiedad de un entero de ser par o impar."
+  },
+  "theory": [
+    {
+      "titulo": "Definición básica",
+      "puntos": [
+        {
+          "texto": "Un «cociente notable» es una división exacta de binomios.",
+          "explicacion": "Esta condición de exactitud permite escribir el resultado sin residuos sobrantes ni fracciones finales. Su desarrollo se vincula directamente con los productos notables, la división de polinomios y la factorización."
+        },
+        {
+          "texto": "El cociente notable evita efectuar la división tradicional.",
+          "explicacion": "Al reconocer la estructura exacta entre dividendo y divisor, el desarrollo algebraico se obtiene de forma directa. Esto reduce operaciones largas cuando los exponentes son elevados."
+        },
+        {
+          "texto": "Las bases de ambos binomios deben ser iguales.",
+          "explicacion": "Si las bases no coinciden, los términos del dividendo y divisor no guardan la relación necesaria para anular el residuo. Por esa razón, la igualdad de bases es requisito previo."
+        },
+        {
+          "texto": "El resto distinto de cero genera un «cociente completo».",
+          "explicacion": "Cuando el residuo no se anula, la división deja una parte fraccionaria pendiente al final. En ese escenario deja de ser un cociente notable exacto."
+        }
+      ]
+    },
+    {
+      "titulo": "Condiciones de existencia",
+      "puntos": [
+        {
+          "texto": "El residuo debe resultar igual a cero siempre.",
+          "explicacion": "Solo cuando no sobra nada tras dividir se garantiza una identidad algebraica exacta. Esta condición decide si la expresión pertenece a los cocientes notables."
+        },
+        {
+          "texto": "El «teorema del resto» comprueba si el residuo es cero.",
+          "explicacion": "Se evalúa el divisor en el dividendo para obtener el residuo sin completar la división. Si el resultado obtenido es cero, la división genera un cociente notable."
+        },
+        {
+          "texto": "La forma base usa exponentes iguales mayores o iguales a 2.",
+          "explicacion": "Cuando los exponentes del dividendo son unitarios, el cociente se reduce a la unidad o no desarrolla términos. Por eso se exige un exponente mínimo de dos."
+        },
+        {
+          "texto": "El cociente notable se conecta con la «factorización».",
+          "explicacion": "Al ser una división exacta, el dividendo puede reescribirse como el producto del divisor por el desarrollo obtenido. Esto facilita descomponer expresiones polinómicas."
+        }
+      ]
+    },
+    {
+      "titulo": "Formas según signos",
+      "puntos": [
+        {
+          "texto": "La división $(x^n - a^n) \\div (x - a)$ siempre es notable.",
+          "explicacion": "Aplica cuando $n$ es par o impar porque el residuo se anula al evaluar el divisor en ambos casos. Todos los términos de su desarrollo llevan signo positivo."
+        },
+        {
+          "texto": "La división $(x^n - a^n) \\div (x + a)$ exige $n$ par.",
+          "explicacion": "Al evaluar el divisor de suma en el dividendo, el residuo solo se anula cuando la potencia es par. Si $n$ es impar, la división deja residuo distinto de cero."
+        },
+        {
+          "texto": "En $(x^n - a^n) \\div (x + a)$ los signos se alternan.",
+          "explicacion": "El desarrollo comienza con signo positivo y cambia de signo en cada término siguiente. Esta alternancia se debe al signo positivo presente en el divisor."
+        },
+        {
+          "texto": "La división $(x^n + a^n) \\div (x + a)$ exige $n$ impar.",
+          "explicacion": "La suma de potencias dividida entre una suma solo produce residuo cero cuando la potencia impar conserva el signo negativo al evaluarse. Sus signos también se alternan iniciando en positivo."
+        },
+        {
+          "texto": "La división $(x^n + a^n) \\div (x - a)$ nunca es notable.",
+          "explicacion": "Ningún valor de $n$, sea par o impar, consigue anular el residuo en esta combinación de signos. Por ello queda descartada dentro de las formas exactas."
+        }
+      ]
+    },
+    {
+      "titulo": "Forma general",
+      "puntos": [
+        {
+          "texto": "La «forma general» divide potencias con exponentes distintos de uno.",
+          "explicacion": "Esta estructura amplía las formas básicas cuando el divisor contiene potencias mayores que uno. Permite identificar cocientes notables más generales sin perder la exactitud."
+        },
+        {
+          "texto": "Su expresión es $(x^p \\pm y^q) \\div (x^r \\pm y^s)$.",
+          "explicacion": "En esta notación, $x$ e $y$ representan las bases iguales del numerador y denominador. Los valores $p$ y $q$ son exponentes del dividendo, mientras $r$ y $s$ pertenecen al divisor."
+        },
+        {
+          "texto": "Se cumple la igualdad $p \\div r = q \\div s = n$.",
+          "explicacion": "Esta proporción es la condición necesaria y suficiente para que la forma general sea cociente notable. Garantiza que ambas variables se agoten al mismo tiempo durante el desarrollo."
+        },
+        {
+          "texto": "El exponente de la primera base baja de $r$ en $r$.",
+          "explicacion": "En cada término consecutivo se resta el exponente $r$ del divisor a la potencia de la primera base. Esto asegura una progresión ordenada hasta llegar a cero."
+        },
+        {
+          "texto": "El exponente de la segunda base sube de $s$ en $s$.",
+          "explicacion": "Mientras la primera base decrece, la segunda aumenta sumando $s$ en cada nuevo término. El cambio simultáneo mantiene equilibrada la estructura del desarrollo."
+        }
+      ]
+    },
+    {
+      "titulo": "Número de términos",
+      "puntos": [
+        {
+          "texto": "El entero positivo $n$ indica el «número de términos».",
+          "explicacion": "El cociente exacto entre los exponentes correspondientes de cada base define cuántos términos componen todo el desarrollo. Solo un entero positivo tiene sentido como conteo de términos."
+        },
+        {
+          "texto": "Esta regla aplica cuando el divisor no tiene exponente unitario.",
+          "explicacion": "Cuando $r$ o $s$ son distintos de uno, el número de términos ya no coincide con el exponente del numerador. Calcular $p \\div r$ o $q \\div s$ evita confundir ambos valores."
+        }
+      ]
+    },
+    {
+      "titulo": "Término general",
+      "puntos": [
+        {
+          "texto": "El «término general» inicial es $t_k = \\pm x^{n-k} a^{k-1}$.",
+          "explicacion": "Esta fórmula permite hallar un término específico sin escribir los términos anteriores del desarrollo. Por ejemplo, para $n = 5$ y $k = 2$, el término resulta $\\pm x^{5-2} a^{2-1} = \\pm x^3 a^1$, con signos según el divisor."
+        },
+        {
+          "texto": "La variable $k$ indica la posición del término buscado.",
+          "explicacion": "Representa el orden que ocupa el término dentro del desarrollo cuando se cuenta desde el inicio. Su valor determina tanto los exponentes como el signo cuando los términos se alternan."
+        },
+        {
+          "texto": "La variable $n$ representa el total de términos.",
+          "explicacion": "Se obtiene del cociente de exponentes o directamente del exponente común en la forma base. Interviene en el exponente de la primera base para asegurar el descenso correcto."
+        },
+        {
+          "texto": "Desde el final la fórmula es $t_k = \\pm x^{k-1} a^{n-k}$.",
+          "explicacion": "Al invertir el orden de conteo de derecha a izquierda, se intercambian los exponentes de las dos bases. Por ejemplo, con $n = 5$ y $k = 2$ desde el final se obtiene $\\pm x^{2-1} a^{5-2} = \\pm x^1 a^3$."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla de signos",
+      "puntos": [
+        {
+          "texto": "Con divisor $(x - a)$ todos los términos son positivos.",
+          "explicacion": "La resta en el denominador impide la aparición de signos negativos a lo largo del desarrollo. Por ello no hace falta comprobar si la posición $k$ es par o impar."
+        },
+        {
+          "texto": "Con divisor $(x + a)$ los lugares impares son positivos.",
+          "explicacion": "Como los signos se alternan empezando por el positivo, las posiciones primera, tercera y siguientes impares conservan signo positivo. Esto aplica tanto en la forma par de resta como en la impar de suma."
+        },
+        {
+          "texto": "Con divisor $(x + a)$ los lugares pares son negativos.",
+          "explicacion": "Debido a la misma alternancia de signos provocada por la suma en el divisor, el segundo, cuarto y demás lugares pares llevan signo negativo."
+        }
+      ]
+    },
+    {
+      "titulo": "Término central",
+      "puntos": [
+        {
+          "texto": "El «término central» ocupa la posición media del desarrollo.",
+          "explicacion": "Divide la secuencia de términos en dos mitades con la misma cantidad de elementos a cada lado. Se identifica a partir del número total de términos $n$."
+        },
+        {
+          "texto": "Cuando $n$ es impar existe un solo término central.",
+          "explicacion": "Un conteo impar de elementos siempre deja exactamente un término en medio, con igual número de términos antes y después de él."
+        },
+        {
+          "texto": "La cantidad de centros depende de la paridad de $n$.",
+          "explicacion": "Mientras la cantidad impar genera un único centro, variar la paridad modifica cuántos términos ocupan la zona central del desarrollo."
+        }
+      ]
+    },
+    {
+      "titulo": "Casos no notables",
+      "puntos": [
+        {
+          "texto": "La expresión $(x^n + y^n) \\div (x - y)$ deja residuo $2y^n$.",
+          "explicacion": "Al evaluar $x = y$ en el numerador, las dos potencias se suman en lugar de restarse. Como $2y^n$ no es cero, la división nunca resulta exacta."
+        },
+        {
+          "texto": "Las bases distintas impiden formar un cociente notable.",
+          "explicacion": "Las reglas de exactitud y las fórmulas de término general dependen de repetir las mismas bases en numerador y denominador. Sin esa coincidencia no hay cancelación del residuo."
+        },
+        {
+          "texto": "Los exponentes negativos y positivos mezclados impiden exactitud.",
+          "explicacion": "Cuando una expresión combina potencias de signos opuestos en los exponentes, rompe la estructura de división polinómica exacta. Por eso no puede tratarse como cociente notable."
+        },
+        {
+          "texto": "Los exponentes del divisor mayores generan resultado infinito.",
+          "explicacion": "Si una potencia del denominador supera a la del numerador, la división no produce un polinomio finito de términos. En consecuencia, queda fuera de los cocientes notables."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa cuatro divisiones de binomios y desea seleccionar solo aquellas que califican como cocientes notables según su residuo.\nI. $(x^4 - 16) \\div (x - 2)$ deja residuo cero.\nII. $(x^3 + 1) \\div (x - 1)$ deja residuo dos.\nIII. $(x^5 + 32) \\div (x + 2)$ deja residuo cero.\nLos casos que sí califican como cociente notable son",
+      "opts": [
+        "I y III",
+        "Solo III",
+        "I y II",
+        "Solo I",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: residuos reportados al dividir tres pares de binomios. 2. Regla aplicada: un cociente notable exige división exacta con residuo cero. 3. Evaluación: I y III tienen residuo cero, por lo que sí son cocientes notables; II deja residuo dos y queda descartado. 4. Respuesta válida: I y III. 5. Distractores: incluir II confunde residuo no nulo con división exacta; marcar solo I o solo III omite uno de los casos exactos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para simplificar $(x^{20} - y^{20}) \\div (x - y)$ sin ejecutar veinte pasos de división tradicional, la estrategia más directa que permite obtener el resultado de forma exacta consiste en",
+      "opts": [
+        "sumar los exponentes de ambos binomios",
+        "aplicar la estructura de cociente notable",
+        "multiplicar ambos términos por el divisor",
+        "evaluar el numerador en cero",
+        "efectuar veinte divisiones sucesivas largas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: binomios con exponente elevado (20) en forma exacta. 2. Relación aplicada: el cociente notable permite escribir el desarrollo directamente sin efectuar la división tradicional. 3. Procedimiento: reconocer la estructura exacta entre dividendo y divisor ahorra operaciones extensas. 4. Respuesta válida: aplicar la estructura de cociente notable. 5. Distractores: sumar exponentes o multiplicar altera la división; evaluar en cero no entrega el desarrollo; las divisiones sucesivas son innecesarias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar si $(m^6 - n^6) \\div (p - q)$ puede desarrollarse como cociente notable sin transformaciones previas, se concluye que no es posible porque",
+      "opts": [
+        "los exponentes son números pares",
+        "el divisor presenta una resta",
+        "las bases no son iguales",
+        "el dividendo tiene dos términos",
+        "el exponente supera al cinco"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: dividendo con bases $m, n$ y divisor con bases $p, q$. 2. Condición aplicada: las bases de ambos binomios deben ser iguales. 3. Análisis: como $m \\neq p$ y $n \\neq q$, los términos no guardan la relación que anula el residuo. 4. Respuesta válida: las bases no son iguales. 5. Distractores: los exponentes pares y la resta en el divisor sí permiten cocientes notables cuando las bases coinciden."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir dos binomios con igual base, un alumno obtiene un polinomio seguido de una fracción pendiente cuyo numerador es 6. Dicha expresión corresponde a",
+      "opts": [
+        "un cociente notable exacto",
+        "un término central único",
+        "un producto notable exacto",
+        "un cociente completo",
+        "una base polinómica nula"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: división de binomios con residuo 6 (distinto de cero). 2. Concepto aplicado: cuando el resto no es cero, la división forma un cociente completo. 3. Verificación: la fracción pendiente confirma que el residuo no se anuló. 4. Respuesta válida: un cociente completo. 5. Distractores: un cociente notable exacto requiere residuo cero; los demás términos no describen una división con residuo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela una división de binomios y obtiene un residuo expresado como $k - 8$. Para que la división sea un cociente notable, el valor que debe tomar $k$ es",
+      "opts": [
+        "0",
+        "4",
+        "6",
+        "-8",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: residuo igual a $k - 8$. 2. Condición aplicada: el residuo debe resultar igual a cero siempre. 3. Operación: $k - 8 = 0$, de donde $k = 8$. 4. Verificación: sustituyendo $k = 8$ se obtiene $8 - 8 = 0$. 5. Distractores: $-8$ surge de no cambiar el signo al despejar; $0$ confunde el valor de $k$ con el valor del residuo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si $(x^4 - 81) \\div (x - 3)$ es un cociente notable sin ejecutar toda la división, se sustituye $x = 3$ en el dividendo. El residuo obtenido y la conclusión son",
+      "opts": [
+        "residuo 0, sí es cociente notable",
+        "residuo 162, no es cociente notable",
+        "residuo 27, sí es cociente notable",
+        "residuo 0, forma cociente completo",
+        "residuo 81, no es cociente notable"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: dividendo $x^4 - 81$ y divisor $x - 3$. 2. Procedimiento: aplicar el teorema del resto evaluando $x = 3$. 3. Operación: $3^4 - 81 = 81 - 81 = 0$. 4. Conclusión: al ser cero el residuo, sí es cociente notable. 5. Distractores: 162 resulta de sumar $81 + 81$ por error de signo; 27 proviene de calcular $3^3$ en vez de $3^4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al exponente $n$ en la forma base de un cociente notable, un estudiante evalúa tres propuestas.\nI. $n = 1$ genera un desarrollo de varios términos.\nII. $n = 2$ cumple la condición mínima de exponente.\nIII. $n = 5$ cumple la condición de exponente.\nLas propuestas válidas son",
+      "opts": [
+        "Solo I",
+        "II y III",
+        "I y II",
+        "Solo II",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: tres valores propuestos para $n$ (1, 2 y 5). 2. Condición aplicada: la forma base usa exponentes iguales mayores o iguales a 2. 3. Análisis: $n = 1$ reduce el cociente a la unidad sin desarrollar términos; $n = 2$ y $n = 5$ cumplen $n \\ge 2$. 4. Respuesta válida: II y III. 5. Distractores: incluir I ignora la restricción mínima del exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una división exacta de binomios da como resultado el desarrollo $Q(x, y)$, la manera correcta de reescribir el dividendo $D(x, y)$ aprovechando la conexión con la factorización es",
+      "opts": [
+        "dividendo igual al divisor más desarrollo",
+        "dividendo igual al desarrollo menos divisor",
+        "dividendo igual al divisor por desarrollo",
+        "divisor igual al dividendo por desarrollo",
+        "dividendo igual al residuo por divisor"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: división exacta con divisor y desarrollo $Q(x, y)$. 2. Relación aplicada: en una división exacta, el dividendo es igual al producto del divisor por el desarrollo obtenido. 3. Consecuencia: esto permite factorizar el dividendo en dos factores. 4. Respuesta válida: dividendo igual al divisor por desarrollo. 5. Distractores: sumar o restar confunde la relación multiplicativa de la división exacta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa la expresión $(x^n - a^n) \\div (x - a)$ para $n = 4$ y para $n = 7$. Sobre la existencia del cociente notable y los signos del desarrollo, se afirma correctamente que",
+      "opts": [
+        "solo es notable cuando n es 4",
+        "solo es notable cuando n es 7",
+        "ambos son notables con signos alternados",
+        "ambos son notables con signos positivos",
+        "ninguno forma un cociente notable exacto"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: forma $(x^n - a^n) \\div (x - a)$ con $n = 4$ (par) y $n = 7$ (impar). 2. Propiedad aplicada: esta forma es cociente notable para $n$ par o impar y todos sus términos son positivos. 3. Verificación: al evaluar $x = a$, $a^n - a^n = 0$ en ambos casos. 4. Respuesta válida: ambos son notables con signos positivos. 5. Distractores: restringir a par o impar confunde este caso con las formas de divisor suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la expresión $(x^m - y^m) \\div (x + y)$, se sabe que genera un cociente notable exacto. De las siguientes opciones, el único valor posible para el exponente $m$ es",
+      "opts": [
+        "5",
+        "7",
+        "11",
+        "9",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: forma $(x^m - y^m) \\div (x + y)$. 2. Condición aplicada: esta división solo es cociente notable cuando el exponente $m$ es par. 3. Análisis de opciones: 5, 7, 9 y 11 son impares; únicamente 8 es par. 4. Respuesta válida: 8. 5. Distractores: los impares dejan residuo distinto de cero al evaluar $x = -y$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo exacto de $(x^6 - a^6) \\div (x + a)$, la secuencia de signos que corresponde desde el primero hasta el sexto término es",
+      "opts": [
+        "+, -, +, -, +, -",
+        "-, +, -, +, -, +",
+        "+, +, +, +, +, +",
+        "+, +, -, -, +, +",
+        "-, -, -, -, -, -"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: cociente notable de divisor suma $(x + a)$ con $n = 6$ términos. 2. Regla aplicada: el desarrollo comienza con signo positivo y se alterna en cada término siguiente. 3. Secuencia: 1.º (+), 2.º (-), 3.º (+), 4.º (-), 5.º (+), 6.º (-). 4. Respuesta válida: +, -, +, -, +, -. 5. Distractores: todos positivos corresponde a divisor resta; iniciar en negativo invierte la regla."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que $(x^{k} + a^{k}) \\div (x + a)$ sea una división exacta con cociente notable, un grupo de alumnos propone distintos valores de $k$:\nI. $k = 4$\nII. $k = 5$\nIII. $k = 9$\nLos valores que sí garantizan un cociente notable son",
+      "opts": [
+        "Solo I",
+        "II y III",
+        "I y II",
+        "I y III",
+        "Solo II"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: forma $(x^k + a^k) \\div (x + a)$ con $k$ igual a 4, 5 y 9. 2. Condición aplicada: la suma de potencias dividida entre una suma exige $k$ impar. 3. Evaluación: $k = 4$ es par y deja residuo; $k = 5$ y $k = 9$ son impares y sí cumplen. 4. Respuesta válida: II y III. 5. Distractores: incluir I confunde la condición de $(x^n + a^n)/(x + a)$ con la de $(x^n - a^n)/(x + a)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan las siguientes afirmaciones sobre la expresión $(x^n + a^n) \\div (x - a)$ para enteros $n \\ge 2$:\nI. Es notable si $n$ es par.\nII. Es notable si $n$ es impar.\nIII. Nunca es un cociente notable.\n¿Cuáles afirmaciones son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: expresión $(x^n + a^n) \\div (x - a)$ para $n \\ge 2$. 2. Regla aplicada: ningún valor de $n$, sea par o impar, anula el residuo en esta combinación de signos. 3. Verificación: al evaluar $x = a$ el residuo siempre es $2a^n \\neq 0$. 4. Respuesta válida: Solo III. 5. Distractores: I y II confunden esta forma descartada con las tres formas válidas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una división exacta entre binomios presenta el divisor $(x^3 - y^4)$, para analizarla correctamente dentro de los cocientes notables corresponde emplear",
+      "opts": [
+        "una regla exclusiva de exponente negativo",
+        "la forma base de exponente unitario",
+        "un cociente completo de residuo unitario",
+        "la forma general con exponentes no unitarios",
+        "la división de bases siempre distintas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: divisor $(x^3 - y^4)$ cuyos exponentes son 3 y 4 (distintos de uno). 2. Concepto aplicado: la forma general divide potencias con exponentes distintos de uno en el divisor. 3. Consecuencia: amplía las formas básicas sin perder la exactitud. 4. Respuesta válida: la forma general con exponentes no unitarios. 5. Distractores: la forma base solo cubre exponentes iguales a uno en el divisor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la división $(x^{18} - y^{24}) \\div (x^3 - y^4)$, al identificar los parámetros de la forma general $(x^p \\pm y^q) \\div (x^r \\pm y^s)$, se cumple que",
+      "opts": [
+        "p = 3, q = 4, r = 18, s = 24",
+        "p = 6, q = 6, r = 3, s = 4",
+        "p = 18, q = 3, r = 24, s = 4",
+        "p = 24, q = 18, r = 4, s = 3",
+        "p = 18, q = 24, r = 3, s = 4"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: numerador $(x^{18} - y^{24})$ y denominador $(x^3 - y^4)$. 2. Regla aplicada: $p$ y $q$ son los exponentes del dividendo; $r$ y $s$ son los exponentes del divisor. 3. Asignación: $p = 18$, $q = 24$, $r = 3$, $s = 4$. 4. Respuesta válida: p = 18, q = 24, r = 3, s = 4. 5. Distractores: las otras opciones intercambian dividendo con divisor, confunden las bases o reemplazan $p, q$ por el número de términos 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $(x^{20} - y^m) \\div (x^4 - y^3)$ genera un cociente notable exacto, el valor de $m$ que mantiene la proporción requerida entre exponentes es",
+      "opts": [
+        "15",
+        "12",
+        "16",
+        "20",
+        "24"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $p = 20$, $r = 4$, $q = m$, $s = 3$. 2. Relación aplicada: $p \\div r = q \\div s = n$. 3. Operación: $20 \\div 4 = 5$, luego $m \\div 3 = 5$, por tanto $m = 5 \\times 3 = 15$. 4. Verificación: $20/4 = 5$ y $15/3 = 5$. 5. Distractores: 12 usa $n = 4$; 16 resta 4 a 20; 20 iguala los exponentes del numerador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de $(x^{15} - y^{10}) \\div (x^3 - y^2)$, los exponentes sucesivos de la primera base $x$ desde el primer hasta el cuarto término son",
+      "opts": [
+        "15, 12, 9, 6",
+        "12, 9, 6, 3",
+        "12, 10, 8, 6",
+        "12, 11, 10, 9",
+        "0, 3, 6, 9"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $p = 15$, $r = 3$. 2. Regla aplicada: el primer término inicia con exponente $p - r = 15 - 3 = 12$ y baja de $r$ en $r$ (de 3 en 3). 3. Secuencia: $12, 9, 6, 3$. 4. Respuesta válida: 12, 9, 6, 3. 5. Distractores: 15, 12, 9, 6 olvida restar $r$ en el primer término; 12, 10, 8, 6 baja de $s$ en $s$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el cociente notable $(x^{15} - y^{10}) \\div (x^3 - y^2)$, los exponentes sucesivos de la segunda base $y$ en los cuatro primeros términos son",
+      "opts": [
+        "2, 4, 6, 8",
+        "0, 3, 6, 9",
+        "0, 2, 4, 6",
+        "10, 8, 6, 4",
+        "0, 1, 2, 3"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $q = 10$, $s = 2$. 2. Regla aplicada: la segunda base inicia en 0 y sube de $s$ en $s$ (de 2 en 2). 3. Secuencia: $0, 2, 4, 6$. 4. Respuesta válida: 0, 2, 4, 6. 5. Distractores: 2, 4, 6, 8 omite el exponente inicial 0; 0, 3, 6, 9 sube de $r$ en $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una expresión de la forma $(x^{28} - y^{21}) \\div (x^4 - y^3)$ es un cociente notable exacto. La cantidad total de términos que tendrá su desarrollo es",
+      "opts": [
+        "4",
+        "6",
+        "8",
+        "7",
+        "21"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $p = 28$, $r = 4$, $q = 21$, $s = 3$. 2. Relación aplicada: $n = p \\div r = q \\div s$. 3. Operación: $28 \\div 4 = 7$ y $21 \\div 3 = 7$. 4. Respuesta válida: 7 términos. 5. Distractores: 21 toma el exponente del numerador; 6 y 8 provienen de errores al dividir 28 entre 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar $(x^{12} - y^{12}) \\div (x - y)$ con $(x^{12} - y^{12}) \\div (x^3 - y^3)$, la afirmación verdadera sobre el número de términos en ambos desarrollos es",
+      "opts": [
+        "ambos desarrollos tienen exactamente 12 términos",
+        "ambos desarrollos tienen exactamente 4 términos",
+        "el primero tiene 4 y el segundo tiene 12",
+        "el segundo tiene 9 términos por resta",
+        "el primero tiene 12 y el segundo tiene 4"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: dos divisiones con numerador de exponente 12 y divisores con exponentes 1 y 3. 2. Regla aplicada: cuando el divisor no es unitario, el total de términos es $p \\div r$ y no coincide con el exponente del numerador. 3. Cálculo: en el primero $n = 12 \\div 1 = 12$; en el segundo $n = 12 \\div 3 = 4$. 4. Respuesta válida: 12 y 4. 5. Distractores: decir 12 en ambos olvida dividir entre el exponente del divisor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de $(x^7 - a^7) \\div (x - a)$, al aplicar la fórmula del término general desde el inicio, el cuarto término ($k = 4$) resulta ser",
+      "opts": [
+        "$x^3 a^3$",
+        "$x^4 a^3$",
+        "$-x^3 a^3$",
+        "$x^3 a^4$",
+        "$x^2 a^4$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $n = 7$, $k = 4$, divisor $(x - a)$ (signo positivo). 2. Fórmula aplicada: $t_k = + x^{n-k} a^{k-1}$. 3. Operación: $t_4 = x^{7-4} a^{4-1} = x^3 a^3$. 4. Verificación: $3 + 3 = 6 = n - 1$. 5. Distractores: $x^4 a^3$ y $x^3 a^4$ omiten restar 1 al exponente de $a$ o de $x$; el signo negativo corresponde a divisor suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en el cociente notable $(x^9 - a^9) \\div (x - a)$ un término aislado tiene la forma $x^4 a^4$, el lugar $k$ que ocupa contado desde el inicio es",
+      "opts": [
+        "3",
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $n = 9$ y término $x^4 a^4$. 2. Relación aplicada: el exponente de $a$ es $k - 1$ y el de $x$ es $n - k$. 3. Operación: $k - 1 = 4 \\implies k = 5$ (y comprobando en $x$: $9 - 5 = 4$). 4. Respuesta válida: 5. 5. Distractores: 4 confunde el exponente de $a$ con la posición $k$; 6 suma 1 de más."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de un cociente notable con divisor $(x - a)$, el tercer término es $x^5 a^2$. El valor de $n$ (total de términos) que corresponde a este cociente es",
+      "opts": [
+        "5",
+        "6",
+        "8",
+        "7",
+        "9"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $k = 3$ y exponente de $x$ igual a 5. 2. Fórmula aplicada: $n - k = 5$. 3. Operación: $n - 3 = 5$, entonces $n = 8$. 4. Verificación: $t_3 = x^{8-3} a^{3-1} = x^5 a^2$. 5. Distractores: 7 suma $5 + 2$ sin considerar $n - 1$; 5 confunde $n$ con el exponente de $x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el cociente notable $(x^8 - a^8) \\div (x - a)$, al contar desde el final (de derecha a izquierda), el tercer término ($k = 3$) es igual a",
+      "opts": [
+        "$x^5 a^2$",
+        "$x^5 a^3$",
+        "$x^3 a^5$",
+        "$x^2 a^5$",
+        "$x^2 a^6$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $n = 8$, $k = 3$ contado desde el final, divisor resta (signo positivo). 2. Fórmula aplicada: $t_k = x^{k-1} a^{n-k}$. 3. Operación: $t_3 = x^{3-1} a^{8-3} = x^2 a^5$. 4. Respuesta válida: $x^2 a^5$. 5. Distractores: $x^5 a^2$ usa la fórmula desde el inicio sin invertir exponentes; $x^3 a^5$ olvida restar 1 en $k - 1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita el signo del segundo, cuarto y quinto término en el desarrollo de $(x^6 - a^6) \\div (x - a)$. Los signos respectivos son",
+      "opts": [
+        "negativo, negativo, positivo",
+        "negativo, negativo, negativo",
+        "negativo, positivo, negativo",
+        "positivo, negativo, positivo",
+        "positivo, positivo, positivo"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: divisor $(x - a)$ y posiciones 2, 4 y 5. 2. Regla aplicada: con divisor resta todos los términos son positivos sin importar si $k$ es par o impar. 3. Respuesta válida: positivo, positivo, positivo. 4. Distractores: asignar negativo a los lugares pares aplica erróneamente la regla del divisor suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de $(x^7 + a^7) \\div (x + a)$, el signo que le corresponde al quinto término ($k = 5$) es positivo porque",
+      "opts": [
+        "el divisor suma da lugares impares positivos",
+        "todos los términos son positivos siempre",
+        "el divisor resta altera solo los pares",
+        "el exponente del primer término es par",
+        "el segundo término lleva exponente impar"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: divisor $(x + a)$ y lugar impar $k = 5$. 2. Regla aplicada: con divisor suma, los términos de lugar impar llevan signo positivo. 3. Verificación: la alternancia inicia en positivo (lugar 1), negativo (2), positivo (3), negativo (4), positivo (5). 4. Respuesta válida: el divisor suma da lugares impares positivos. 5. Distractores: decir que todos son positivos corresponde únicamente al divisor resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el sexto término ($k = 6$) del cociente notable $(x^8 - a^8) \\div (x + a)$, se obtiene la expresión $x^2 a^5$ precedida obligatoriamente por signo",
+      "opts": [
+        "positivo porque n es par",
+        "negativo porque el lugar es par",
+        "positivo porque el divisor suma",
+        "negativo porque el exponente es par",
+        "positivo porque los signos se repiten"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: divisor $(x + a)$, $n = 8$ y lugar par $k = 6$. 2. Regla aplicada: con divisor suma los lugares pares son negativos. 3. Resultado: el sexto término es $-x^2 a^5$. 4. Distractores: justificar positivo por $n$ par confunde la condición de existencia con la regla de signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un desarrollo de cociente notable con 7 términos ($t_1, t_2, t_3, t_4, t_5, t_6, t_7$), el término que deja exactamente tres términos antes y tres después es",
+      "opts": [
+        "$t_2$",
+        "$t_3$",
+        "$t_4$",
+        "$t_5$",
+        "$t_6$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 7 términos ordenados del 1 al 7. 2. Concepto aplicado: el término central ocupa la posición media dividiendo el desarrollo en dos mitades iguales. 3. Verificación: antes de $t_4$ están $t_1, t_2, t_3$ (3 términos) y después $t_5, t_6, t_7$ (3 términos). 4. Respuesta válida: $t_4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cociente notable tiene un desarrollo de 9 términos. Respecto al número de términos centrales que posee este desarrollo, se cumple que tiene",
+      "opts": [
+        "ningún término central",
+        "tres términos centrales",
+        "dos términos centrales",
+        "un solo término central",
+        "nueve términos centrales"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $n = 9$ (número impar). 2. Propiedad aplicada: cuando el número de términos es impar, existe un solo término central. 3. Verificación: quedan 4 términos a cada lado del quinto término. 4. Respuesta válida: un solo término central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe las siguientes afirmaciones sobre el término central de un cociente notable de $n$ términos:\nI. La cantidad de centros depende de la paridad de $n$.\nII. Con $n$ impar siempre hay un único término central.\nIII. Un desarrollo de 5 términos no tiene término central.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: tres afirmaciones sobre paridad y término central. 2. Teoría aplicada: la cantidad de centros cambia según la paridad de $n$, y cuando $n$ es impar hay un solo centro. 3. Análisis: I y II son correctas; III es falsa porque 5 es impar y sí tiene un único centro. 4. Respuesta válida: I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar el teorema del resto evaluando $x = y$ en la división $(x^5 + y^5) \\div (x - y)$, el residuo que demuestra que no es cociente notable es",
+      "opts": [
+        "$2y^5$",
+        "$y^5$",
+        "$0$",
+        "$-2y^5$",
+        "$5y^5$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: dividendo $x^5 + y^5$ y divisor $x - y$. 2. Procedimiento: sustituir $x = y$ en el numerador. 3. Operación: $y^5 + y^5 = 2y^5$. 4. Conclusión: al no ser cero, no es cociente notable. 5. Distractores: $0$ corresponde a una resta de potencias; $-2y^5$ comete error de signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta aplicar la fórmula de término general a $(a^8 - b^8) \\div (a - c)$. La razón por la cual el procedimiento falla es que",
+      "opts": [
+        "los exponentes del numerador son pares",
+        "las bases no coinciden en ambos términos",
+        "el divisor contiene una operación de resta",
+        "el exponente del divisor es unitario",
+        "los términos del numerador se restan"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: segunda base $b$ en el numerador y $c$ en el divisor. 2. Condición aplicada: las bases distintas impiden formar un cociente notable porque no permiten la cancelación del residuo. 3. Respuesta válida: las bases no coinciden en ambos términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre las siguientes expresiones con bases iguales, la que queda descartada como cociente notable por mezclar exponentes positivos y negativos es",
+      "opts": [
+        "$(x^6 - y^6) \\div (x - y)$",
+        "$(x^5 + y^5) \\div (x + y)$",
+        "$(x^4 - y^{-4}) \\div (x - y)$",
+        "$(x^{12} - y^8) \\div (x^3 - y^2)$",
+        "$(x^8 - y^8) \\div (x + y)$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: cinco expresiones de binomios con bases iguales. 2. Condición aplicada: los exponentes negativos y positivos mezclados rompen la estructura polinómica exacta. 3. Análisis: únicamente $(x^4 - y^{-4}) \\div (x - y)$ mezcla exponente positivo ($4$) y negativo ($-4$). 4. Respuesta válida: $(x^4 - y^{-4}) \\div (x - y)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno analiza $(x^4 - y^4) \\div (x^6 - y^6)$ pensando que genera un cociente notable de pocos términos. Su error radica en que",
+      "opts": [
+        "las bases del numerador son distintas",
+        "los signos del divisor deben ser positivos",
+        "el numerador debe tener tres términos",
+        "los exponentes del divisor son mayores",
+        "los exponentes pares nunca son notables"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: exponentes 4 en el numerador y 6 en el divisor. 2. Regla aplicada: cuando los exponentes del divisor superan a los del numerador, la división genera resultado infinito y no forma un polinomio finito. 3. Respuesta válida: los exponentes del divisor son mayores."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "La división $(x^{18} - y^{a+6}) \\div (x^3 - y^4)$ genera un cociente notable exacto. Si $n$ es su número de términos, el valor de $a + n$ que corresponde es",
+      "opts": [
+        "24",
+        "22",
+        "20",
+        "26",
+        "30"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se aplica la condición de forma general: $p \\div r = q \\div s = n$. 2. Con $p = 18$ y $r = 3$, hallamos $n = 18 \\div 3 = 6$. 3. Igualamos para la segunda base: $(a + 6) \\div 4 = 6$, entonces $a + 6 = 24$ y $a = 18$. 4. Calculamos la suma pedida: $a + n = 18 + 6 = 24$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza la división $(x^6 - a^6) \\div (x + a)$ y plantea tres afirmaciones sobre su desarrollo.",
+      "proposiciones": [
+        {
+          "texto": "Es un cociente notable porque el exponente 6 es par.",
+          "correct": true
+        },
+        {
+          "texto": "Todos los términos de su desarrollo llevan signo positivo.",
+          "correct": false
+        },
+        {
+          "texto": "El cuarto término contado desde el inicio lleva signo negativo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. La forma $(x^n - a^n) \\div (x + a)$ es notable cuando $n$ es par; como 6 es par, la primera proposición es verdadera. 2. Con divisor suma $(x + a)$ los signos se alternan, no son todos positivos (falsa). 3. Al alternarse empezando en positivo, el lugar par 4 es negativo (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el cociente notable $(x^{20} - y^{15}) \\div (x^4 - y^3)$, el número de términos es ___1___, los exponentes de $x$ bajan de ___2___ en ___2___ y todos los términos llevan signo ___3___.",
+      "opts": [
+        [
+          "3",
+          "4",
+          "positivo"
+        ],
+        [
+          "5",
+          "4",
+          "positivo"
+        ],
+        [
+          "5",
+          "3",
+          "alternado"
+        ],
+        [
+          "5",
+          "4",
+          "negativo"
+        ],
+        [
+          "4",
+          "5",
+          "positivo"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos $n = 20 \\div 4 = 5$ términos. 2. El exponente de la primera base $x$ baja de $r$ en $r$, es decir, de 4 en 4. 3. Como el divisor es una resta $(x^4 - y^3)$, todos los términos del desarrollo son positivos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada división de binomios con la condición que determina si es cociente notable exacto:",
+      "columnaA": [
+        "1. $(x^n - a^n) \\div (x - a)$",
+        "2. $(x^n - a^n) \\div (x + a)$",
+        "3. $(x^n + a^n) \\div (x - a)$"
+      ],
+      "columnaB": [
+        "a) solo es notable cuando $n$ es par",
+        "b) nunca es notable y deja residuo $2a^n$",
+        "c) siempre es notable para $n$ par o impar"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. La diferencia entre diferencia es notable para $n$ par o impar (1c). 2. La diferencia entre suma exige $n$ par para anular el residuo (2a). 3. La suma entre diferencia nunca anula el residuo y deja $2a^n$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de $(x^8 - a^8) \\div (x + a)$, el coeficiente numérico (con signo) del sexto término multiplicado por el número total de términos es",
+      "opts": [
+        "8",
+        "6",
+        "-6",
+        "-8",
+        "-16"
+      ],
+      "correct": 3,
+      "explicacion": "1. El número de términos es $n = 8$. 2. Como el divisor es suma $(x + a)$ y la posición $k = 6$ es par, el sexto término lleva signo negativo, así que su coeficiente es $-1$. 3. Multiplicamos: $(-1) \\times 8 = -8$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén agrupa cajas en filas según el desarrollo del cociente notable $(x^{36} - y^{24}) \\div (x^6 - y^4)$. Si cada fila equivale a un término y en el tercer término el exponente de $x$ representa el precio en soles de un cuaderno, dicho precio es",
+      "opts": [
+        "12",
+        "24",
+        "36",
+        "30",
+        "18"
+      ],
+      "correct": 4,
+      "explicacion": "1. Hallamos el número de términos: $n = 36 \\div 6 = 6$ y $24 \\div 4 = 6$. 2. La primera base $x$ inicia en $36 - 6 = 30$ (término 1) y baja de 6 en 6. 3. Segundo término: $30 - 6 = 24$; tercer término: $24 - 6 = 18$. 4. Por tanto, el precio es 18."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El ingreso de un taller se modela con los exponentes del término central de $(x^{25} + y^{25}) \\div (x + y)$ dividido entre su número de términos. Sobre este cociente notable se afirma:",
+      "proposiciones": [
+        {
+          "texto": "Es notable porque el exponente 25 es impar.",
+          "correct": true
+        },
+        {
+          "texto": "Posee dos términos centrales distintos.",
+          "correct": false
+        },
+        {
+          "texto": "El término central ocupa la posición 13 y es positivo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En $(x^n + y^n) \\div (x + y)$ el exponente debe ser impar; como 25 es impar, sí es notable (verdadera). 2. Cuando $n$ es impar existe un solo término central (falsa). 3. Antes del lugar 13 hay 12 términos y después también 12; como 13 es impar y el divisor es suma, su signo es positivo (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para verificar $(x^7 + y^7) \\div (x - y)$ se evalúa el dividendo en $x = y$ y resulta un residuo igual a ___1___, por lo que forma un cociente ___2___ y no un cociente ___3___.",
+      "opts": [
+        [
+          "2y⁷",
+          "completo",
+          "notable"
+        ],
+        [
+          "2y⁷",
+          "exacto",
+          "completo"
+        ],
+        [
+          "2y⁷",
+          "notable",
+          "completo"
+        ],
+        [
+          "y⁷",
+          "completo",
+          "notable"
+        ],
+        [
+          "0",
+          "notable",
+          "completo"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Al evaluar $x = y$ en $x^7 + y^7$ obtenemos $y^7 + y^7 = 2y^7$. 2. Como el residuo es distinto de cero, la división genera un cociente completo. 3. En consecuencia, no es un cociente notable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular se factoriza usando $(x^{10} - a^{10}) \\div (x - a)$, donde $k$ representa la ubicación de un poste contado desde el inicio. Analiza:\nI. El desarrollo tiene 10 términos positivos.\nII. El término $k = 4$ es $x^6 a^3$.\nIII. El término $k = 4$ desde el final es $x^3 a^6$.\nLa cantidad de enunciados correctos es",
+      "opts": [
+        "1",
+        "3",
+        "2",
+        "0",
+        "4"
+      ],
+      "correct": 1,
+      "explicacion": "1. En I: como $n = 10$ y el divisor es resta, hay 10 términos todos positivos (correcto). 2. En II: $t_4 = x^{10-4} a^{4-1} = x^6 a^3$ (correcto). 3. En III: desde el final, $t_4 = x^{4-1} a^{10-4} = x^3 a^6$ (correcto). 4. Por tanto, los 3 enunciados son correctos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En la gestión de presupuestos algebraicos, relaciona cada expresión con la causa por la que no forma un cociente notable:",
+      "columnaA": [
+        "1. $(x^6 - y^6) \\div (x^8 - y^8)$",
+        "2. $(x^5 - y^{-5}) \\div (x - y)$",
+        "3. $(x^4 - y^4) \\div (x - z)$"
+      ],
+      "columnaB": [
+        "a) mezcla exponentes positivos y negativos",
+        "b) bases distintas impiden cancelar el residuo",
+        "c) exponentes del divisor mayores dan resultado infinito"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. En la primera expresión, 8 > 6 en el divisor, generando resultado infinito (1c). 2. En la segunda se mezclan 5 y $-5$, impidiendo exactitud (2a). 3. En la tercera la segunda base cambia de $y$ a $z$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cociente notable tiene la forma $(x^{2a} - y^{3b}) \\div (x^2 - y^3)$. Si tiene 7 términos, la suma de los exponentes de $x$ e $y$ en el quinto término contado desde el inicio es",
+      "opts": [
+        "10",
+        "14",
+        "18",
+        "16",
+        "20"
+      ],
+      "correct": 3,
+      "explicacion": "1. Al ser $n = 7$, el cociente cumple $2a \\div 2 = 7$ y $3b \\div 3 = 7$, así $2a = 14$ y $3b = 21$. 2. En el primer término ($k = 1$), $x$ inicia en $14 - 2 = 12$ y baja de 2 en 2; $y$ inicia en 0 y sube de 3 en 3. 3. Para $k = 5$: exponente de $x$ es $12 - 4(2) = 4$; exponente de $y$ es $0 + 4(3) = 12$. 4. La suma es $4 + 12 = 16$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al calcular el tercer término contado desde el final de $(x^{10} - a^{10}) \\div (x + a)$, un estudiante escribe $+x^2 a^7$ y realiza los siguientes juicios:",
+      "proposiciones": [
+        {
+          "texto": "El exponente de $x$ debe ser $k - 1 = 2$.",
+          "correct": true
+        },
+        {
+          "texto": "El exponente de $a$ debe ser $n - k = 7$.",
+          "correct": true
+        },
+        {
+          "texto": "Contado desde el inicio, ese término ocupa el lugar 8 (par).",
+          "correct": true
+        },
+        {
+          "texto": "El signo positivo es correcto porque $k = 3$ desde el final es impar.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Desde el final: $x^{k-1} a^{n-k} = x^{3-1} a^{10-3} = x^2 a^7$ (I y II verdaderas). 2. En 10 términos, el 3.º desde el final es el término 8 desde el inicio (III verdadera). 3. Como 8 es par y el divisor es $(x + a)$, su signo real es negativo, no positivo (IV falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $(x^{24} - y^{18}) \\div (x^4 - y^3)$ genera un cociente notable, entonces $n = $ ___1___; en el término de lugar 4, el exponente de $x$ es ___2___ y el exponente de $y$ es ___3___.",
+      "opts": [
+        [
+          "6",
+          "9",
+          "8"
+        ],
+        [
+          "6",
+          "12",
+          "9"
+        ],
+        [
+          "6",
+          "8",
+          "6"
+        ],
+        [
+          "8",
+          "8",
+          "9"
+        ],
+        [
+          "6",
+          "8",
+          "9"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Calculamos $n = 24 \\div 4 = 6$. 2. Para $k = 4$, $x$ inicia en $24 - 4 = 20$ y baja tres veces de 4 en 4: $20 - 3(4) = 8$. 3. Para $y$, inicia en 0 y sube tres veces de 3 en 3: $0 + 3(3) = 9$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el cociente notable $(x^9 + a^9) \\div (x + a)$, si $c$ es la posición del único término central y $d$ es el valor del exponente de $a$ en dicho término, el valor de $c + d$ es",
+      "opts": [
+        "9",
+        "8",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct": 0,
+      "explicacion": "1. Como $n = 9$ es impar, existe un único término central que deja 4 términos a cada lado, por lo tanto su posición es $c = 5$. 2. En $t_5 = x^{9-5} a^{5-1} = x^4 a^4$, el exponente de $a$ es $d = 4$. 3. Sumamos: $c + d = 5 + 4 = 9$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Para el cociente notable $(x^{10} - a^{10}) \\div (x + a)$, relaciona cada término con su signo y sus exponentes correctos:",
+      "columnaA": [
+        "1. $t_2$ desde el inicio",
+        "2. $t_5$ desde el inicio",
+        "3. $t_2$ desde el final"
+      ],
+      "columnaB": [
+        "a) $+x^5 a^4$",
+        "b) $-x^8 a^1$",
+        "c) $+x^1 a^8$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. $t_2$ inicial: lugar par (signo $-$), $x^{10-2} a^{2-1} = -x^8 a^1$ (1b). 2. $t_5$ inicial: lugar impar (signo $+$), $x^{10-5} a^{5-1} = +x^5 a^4$ (2a). 3. $t_2$ desde el final es $t_9$ inicial (lugar impar, signo $+$), $x^{2-1} a^{10-2} = +x^1 a^8$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene $(x^{m+4} - y^{18}) \\div (x^5 - y^3)$ que genera un cociente notable. Evalúa:\nI. El número de términos es $n = 6$.\nII. El valor de $m$ es $26$.\nIII. El término central es único porque $n$ es par.\nEl número de enunciados falsos es",
+      "opts": [
+        "0",
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. I: $n = 18 \\div 3 = 6$ (verdadero). 2. II: $(m + 4) \\div 5 = 6 \\implies m + 4 = 30 \\implies m = 26$ (verdadero). 3. III: solo cuando $n$ es impar existe un único término central; como $n = 6$ es par, la afirmación es falsa. 4. Hay exactamente 1 enunciado falso."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un analista compara dos cocientes notables: $A = (x^{15} - y^{15}) \\div (x - y)$ y $B = (x^{15} - y^{15}) \\div (x^3 - y^3)$. Con respecto a ambos desarrollos:",
+      "proposiciones": [
+        {
+          "texto": "El desarrollo de A tiene el triple de términos que el de B.",
+          "correct": true
+        },
+        {
+          "texto": "Tanto A como B poseen exactamente un término central.",
+          "correct": true
+        },
+        {
+          "texto": "El divisor de B permite afirmar que sus signos se alternan.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $n_A = 15 \\div 1 = 15$ y $n_B = 15 \\div 3 = 5$; como $15 = 3 \\times 5$, I es verdadera. 2. Tanto 15 como 5 son impares, por lo que ambos tienen un solo término central (II verdadera). 3. El divisor de B es una resta $(x^3 - y^3)$, así que todos sus términos son positivos (III falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el cociente notable $(x^{14} - y^{21}) \\div (x^2 - y^3)$, si $n$ es el total de términos, $p_c$ es la posición del único término central y $e_x$ es el exponente de $x$ en dicho término central, el valor de $n + p_c + e_x$ es",
+      "opts": [
+        "15",
+        "23",
+        "19",
+        "17",
+        "21"
+      ],
+      "correct": 3,
+      "explicacion": "1. Total de términos: $n = 14 \\div 2 = 7$ (y $21 \\div 3 = 7$). 2. Como 7 es impar, el único término central deja 3 términos antes y 3 después, ocupando la posición $p_c = 4$. 3. Para $k = 4$, $x$ inicia en $14 - 2 = 12$ y baja tres veces de 2 en 2: $e_x = 12 - 3(2) = 6$. 4. Sumamos: $7 + 4 + 6 = 17$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $(x^n + y^n) \\div (x - y)$ el residuo siempre es ___1___; en $(x^6 + y^6) \\div (x + y)$ el exponente 6 es ___2___ y tampoco es notable; en cambio, $(x^5 + y^5) \\div (x + y)$ sí es notable con signo ___3___ en su primer término.",
+      "opts": [
+        [
+          "yⁿ",
+          "par",
+          "positivo"
+        ],
+        [
+          "0",
+          "par",
+          "positivo"
+        ],
+        [
+          "2yⁿ",
+          "impar",
+          "negativo"
+        ],
+        [
+          "2yⁿ",
+          "par",
+          "negativo"
+        ],
+        [
+          "2yⁿ",
+          "par",
+          "positivo"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. $(x^n + y^n) \\div (x - y)$ nunca es notable y deja residuo $2y^n$. 2. En $(x^6 + y^6) \\div (x + y)$ la suma dividida entre suma exige $n$ impar, y 6 es par. 3. En $(x^5 + y^5) \\div (x + y)$, al ser 5 impar sí es notable y los signos alternados inician en positivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cociente notable de divisor resta tiene $n = 11$ términos. Si el tercer término desde el inicio es $x^{a} y^{b}$ (con $r = 1, s = 1$), el valor de $(a - b) + n$ evaluado después de comprobar que el residuo es cero es",
+      "opts": [
+        "17",
+        "15",
+        "16",
+        "18",
+        "19"
+      ],
+      "correct": 0,
+      "explicacion": "1. Aplicamos $t_k = x^{n-k} y^{k-1}$ con $n = 11$ y $k = 3$. 2. Obtenemos $a = 11 - 3 = 8$ y $b = 3 - 1 = 2$. 3. Comprobamos la condición $a + b = 8 + 2 = 10 = n - 1$. 4. Calculamos $(a - b) + n = (8 - 2) + 11 = 6 + 11 = 17$."
+    }
+  ]
+}

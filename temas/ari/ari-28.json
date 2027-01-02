@@ -1,0 +1,1159 @@
+{
+  "curso": "Aritmética",
+  "tema": "Descuento comercial",
+  "glosario": {
+    "Descuento": "Rebaja aplicada al cobrar una letra anticipadamente.",
+    "Valor nominal": "Monto escrito en una letra o pagaré.",
+    "Valor actual": "Dinero recibido tras restar el descuento aplicado.",
+    "Tiempo de descuento": "Periodo restante desde hoy hasta el vencimiento.",
+    "Tasa de descuento": "Porcentaje aplicado para calcular el descuento.",
+    "Descuento comercial": "Interés simple calculado sobre el valor nominal.",
+    "Descuento racional": "Interés simple calculado sobre el valor actual.",
+    "Letra de cambio": "Documento comercial con monto y fecha de vencimiento.",
+    "Pagaré": "Documento financiero que registra una deuda futura.",
+    "Canje equitativo": "Reemplazo de letras conservando el valor actual.",
+    "Cuota inicial": "Pago al contado al iniciar compra a plazos.",
+    "Vencimiento común": "Plazo único equivalente al reemplazar varias letras.",
+    "Vencimiento medio": "Vencimiento común cuando todas tienen igual nominal.",
+    "Promedio ponderado": "Media que asigna pesos distintos a cada dato.",
+    "Media aritmética": "Promedio simple de varios valores numéricos."
+  },
+  "theory": [
+    {
+      "titulo": "Elementos básicos",
+      "puntos": [
+        {
+          "texto": "El descuento es la rebaja por cobrar antes del vencimiento.",
+          "explicacion": "Esta operación ocurre cuando el dueño de una letra o pagaré prefiere obtener efectivo hoy en lugar de esperar la fecha pactada. Al adelantar el cobro, quien paga la letra aplica una reducción sobre el monto escrito."
+        },
+        {
+          "texto": "El valor nominal (Vn) es el monto escrito en la letra.",
+          "explicacion": "Representa la cantidad exacta que se cobraría si se esperara hasta la fecha de vencimiento sin aplicar rebaja. Sirve como referencia principal para comparar cuánto se deja de recibir al cobrar antes."
+        },
+        {
+          "texto": "El valor actual (Va) equivale a $Va = Vn - D$.",
+          "explicacion": "El valor actual es el dinero real que se recibe hoy después de aplicar el descuento (D). Como el cobro ocurre antes del vencimiento, este monto siempre resulta menor que el valor nominal mientras exista tiempo de descuento."
+        },
+        {
+          "texto": "El tiempo de descuento (t) falta hasta el vencimiento.",
+          "explicacion": "Solo cuenta el periodo comprendido desde el día en que se descuenta el documento hasta su fecha de vencimiento, nunca el plazo total desde que se firmó. Si el documento ya venció, este tiempo es cero y no hay descuento."
+        },
+        {
+          "texto": "La tasa de descuento (r%) es el porcentaje aplicado.",
+          "explicacion": "Indica la proporción del capital que se descuenta por unidad de tiempo. Debe expresarse en la misma referencia temporal que el denominador elegido en la fórmula para que el cálculo sea consistente."
+        },
+        {
+          "texto": "Sin clase indicada, siempre se asume descuento comercial.",
+          "explicacion": "En el ámbito bancario y en las operaciones habituales el descuento comercial es el criterio estándar por defecto. Por eso solo se aplica otro tipo de descuento cuando se especifica de manera expresa."
+        }
+      ]
+    },
+    {
+      "titulo": "Descuento comercial",
+      "puntos": [
+        {
+          "texto": "El descuento comercial (Dc) es interés sobre el valor nominal.",
+          "explicacion": "Se calcula exactamente igual que un interés simple tomando al valor nominal como capital base durante el tiempo de descuento. Por esa razón funciona como un interés cobrado por adelantado antes de entregar el efectivo."
+        },
+        {
+          "texto": "El descuento comercial se denomina también descuento externo.",
+          "explicacion": "Recibe este nombre porque la rebaja se calcula desde fuera del dinero efectivamente recibido, usando como base el monto final escrito en el documento y no el efectivo actual que entra en manos del cliente."
+        },
+        {
+          "texto": "El descuento comercial se denomina también descuento abusivo.",
+          "explicacion": "Se llama así porque genera una rebaja mayor sobre el mismo capital que el descuento calculado sobre el efectivo recibido. Al aplicar la tasa sobre una base más alta, quien descuenta la letra obtiene una mayor ganancia."
+        },
+        {
+          "texto": "El valor actual comercial (Vac) cumple $Vac = Vn - Dc$.",
+          "explicacion": "Expresa el efectivo exacto que recibe el portador de la letra cuando la entidad descuenta comercialmente. Al restar la rebaja del monto escrito, el resultado disminuye a medida que aumenta el tiempo restante o la tasa."
+        },
+        {
+          "texto": "El descuento comercial es proporcional al nominal, tasa y tiempo.",
+          "explicacion": "Dado que el valor nominal permanece fijo para una misma letra, duplicar el tiempo restante, la tasa o el nominal duplica exactamente el descuento comercial. Esta proporcionalidad directa facilita comparar dos operaciones comerciales bajo el mismo criterio."
+        },
+        {
+          "texto": "La fórmula base comercial es $Dc = \\frac{Vn \\times r \\times t}{\\text{denominador}}$.",
+          "explicacion": "Permite hallar el descuento comercial a partir de una tasa anual en porcentaje (r). La elección del denominador depende únicamente de la unidad en que esté medido el tiempo de descuento (t)."
+        },
+        {
+          "texto": "En años, el denominador comercial es 100.",
+          "explicacion": "Se emplea cuando el tiempo de descuento está expresado en años y la tasa es anual en porcentaje. El 100 convierte el porcentaje anual a su fracción decimal equivalente."
+        },
+        {
+          "texto": "En meses, el denominador comercial es 1 200.",
+          "explicacion": "Se aplica cuando el tiempo de descuento se da en meses manteniendo una tasa anual en porcentaje. Resulta de multiplicar 100 por los 12 meses que conforman un año comercial."
+        },
+        {
+          "texto": "En días, el denominador comercial es 36 000.",
+          "explicacion": "Corresponde al caso en que el tiempo de descuento se expresa en días con una tasa anual en porcentaje. Surge de multiplicar 100 por los 360 días empleados como año comercial."
+        }
+      ]
+    },
+    {
+      "titulo": "Descuento racional",
+      "puntos": [
+        {
+          "texto": "El descuento racional (Dr) es interés sobre valor actual racional.",
+          "explicacion": "Se calcula tomando como base el efectivo real que recibe el cliente hoy (Var) en lugar del monto futuro escrito en la letra. De ese modo evita cobrar interés sobre dinero que el cliente todavía no ha recibido."
+        },
+        {
+          "texto": "El descuento racional se denomina también descuento interno.",
+          "explicacion": "Lleva ese nombre porque la tasa se aplica dentro del capital efectivamente entregado al descontar el documento. El interés generado por ese efectivo durante el tiempo restante suma exactamente el valor nominal al vencimiento."
+        },
+        {
+          "texto": "El descuento racional se denomina también descuento matemático.",
+          "explicacion": "Se conoce así por mantener coherencia estricta con el concepto de interés simple: si el efectivo recibido se coloca a la misma tasa durante el tiempo de descuento, produce un monto final igual al valor nominal."
+        },
+        {
+          "texto": "El valor actual racional (Var) cumple $Var = Vn - Dr$.",
+          "explicacion": "Representa la cantidad real entregada al portador cuando se aplica descuento racional. Al restar una rebaja calculada sobre una base menor que el nominal, permite conservar más efectivo que el descuento comercial."
+        },
+        {
+          "texto": "Por valor actual, $Dr = \\frac{Var \\times r \\times t}{\\text{denominador de Dc}}$.",
+          "explicacion": "Esta expresión se usa cuando ya se conoce el efectivo racional recibido por la letra. El denominador sigue la misma regla de unidad de tiempo que el descuento comercial: 100 para años, 1 200 para meses o 36 000 para días."
+        },
+        {
+          "texto": "Por valor nominal, $Dr = \\frac{Vn \\times r \\times t}{\\text{denominador de Dc} + r \\times t}$.",
+          "explicacion": "Resulta indispensable cuando solo se dispone del valor nominal y no del valor actual racional. Al sumar el producto de tasa por tiempo al denominador, se ajusta la base para despejar el descuento sin conocer previamente el efectivo entregado."
+        },
+        {
+          "texto": "En años, el denominador racional con nominal es $100 + r \\times t$.",
+          "explicacion": "Se aplica cuando el tiempo de descuento está en años y la tasa anual se expresa en porcentaje. Ese término adicional representa la parte del nominal correspondiente al interés acumulado sobre el valor actual."
+        },
+        {
+          "texto": "En meses, el denominador racional con nominal es $1\\ 200 + r \\times t$.",
+          "explicacion": "Se emplea con el tiempo medido en meses y la tasa anual en porcentaje. Permite relacionar directamente el monto escrito en el documento con la rebaja racional correspondiente."
+        },
+        {
+          "texto": "En días, el denominador racional con nominal es $36\\ 000 + r \\times t$.",
+          "explicacion": "Se utiliza cuando el tiempo restante hasta el vencimiento está dado en días y la tasa es anual en porcentaje. Mantiene la equivalencia del año comercial de 360 días en toda la expresión."
+        },
+        {
+          "texto": "El descuento racional no es proporcional al tiempo.",
+          "explicacion": "Como el valor actual racional cambia cada vez que varía el periodo de descuento, la base del cálculo no permanece fija. Por eso duplicar el tiempo restante no duplica exactamente el monto del descuento racional."
+        }
+      ]
+    },
+    {
+      "titulo": "Relaciones entre descuentos",
+      "puntos": [
+        {
+          "texto": "Para misma letra, tasa y tiempo, siempre se cumple $Dc > Dr$.",
+          "explicacion": "El descuento comercial usa como base el valor nominal, mientras que el racional usa el valor actual racional. Como el nominal es mayor que cualquier valor actual antes del vencimiento, aplicar la misma tasa y tiempo produce siempre un descuento comercial mayor."
+        },
+        {
+          "texto": "Bajo iguales condiciones, siempre se cumple $Var > Vac$.",
+          "explicacion": "Ambos valores actuales se obtienen restando su respectivo descuento al mismo valor nominal. Como la rebaja racional es menor que la comercial, al portador le queda una suma mayor de efectivo bajo el descuento racional."
+        },
+        {
+          "texto": "La diferencia $Dc - Dr$ equivale exactamente a $Var - Vac$.",
+          "explicacion": "Surge directamente de restar los dos valores actuales, pues el valor nominal se cancela en ambos términos. Permite convertir una diferencia conocida entre descuentos en la diferencia entre los efectivos recibidos bajo cada modalidad."
+        },
+        {
+          "texto": "El valor nominal cumple $Vn = \\frac{Dc \\times Dr}{Dc - Dr}$.",
+          "explicacion": "Esta relación resulta muy útil cuando se conocen ambos descuentos de una misma letra pero se desconoce la tasa y el tiempo restante. Permite recuperar el monto escrito en el documento combinando únicamente el producto y la diferencia de los descuentos."
+        },
+        {
+          "texto": "La diferencia cumple $Dc - Dr = \\frac{Dr \\times r \\times t}{\\text{denominador de Dc}}$.",
+          "explicacion": "Se aplica al comparar ambos descuentos sobre una misma letra cuando se conoce la tasa y el tiempo de descuento. Muestra que la diferencia adicional cobrada por el descuento comercial equivale al interés simple generado por el propio descuento racional."
+        },
+        {
+          "texto": "El día del vencimiento, $Var = Vac = Vn$.",
+          "explicacion": "En esa fecha el tiempo de descuento se vuelve cero, por lo que tanto el descuento comercial como el racional desaparecen. Sin rebaja que aplicar, el efectivo recibido coincide exactamente con el monto escrito en la letra."
+        }
+      ]
+    },
+    {
+      "titulo": "Letras equivalentes",
+      "puntos": [
+        {
+          "texto": "En un canje equitativo, coinciden las sumas de valores actuales.",
+          "explicacion": "Esta condición se aplica al reemplazar una o varias letras antiguas por otras nuevas con distintas condiciones. Garantiza que el valor en efectivo de la deuda hoy no cambie durante la operación."
+        },
+        {
+          "texto": "El canje se usa cuando cambian tasas, plazos o nominales.",
+          "explicacion": "Cuando una renegociación modifica la tasa de descuento o altera la suma de los valores nominales, no basta con promediar tiempos. En esos casos es obligatorio igualar directamente los valores actuales antes y después del cambio."
+        },
+        {
+          "texto": "El canje equitativo evita pérdidas o ganancias de liquidez.",
+          "explicacion": "Como el valor actual mide exactamente el dinero equivalente hoy, mantener constante su suma protege tanto al deudor como al acreedor. Ninguna parte queda favorecida económicamente en el instante en que se realiza la sustitución."
+        }
+      ]
+    },
+    {
+      "titulo": "Compra a plazos",
+      "puntos": [
+        {
+          "texto": "El precio al contado suma cuota inicial y valores actuales.",
+          "explicacion": "Al comprar un bien pagando una parte hoy y el saldo en varias letras futuras, el valor real financiado debe coincidir con el saldo al contado. Por eso se suman los valores actuales de cada letra y no sus valores nominales."
+        }
+      ]
+    },
+    {
+      "titulo": "Vencimiento común",
+      "puntos": [
+        {
+          "texto": "El vencimiento común (tvc) reemplaza varias letras por una sola.",
+          "explicacion": "Determina el plazo exacto en el que debe vencer una única letra nueva que sustituye a todo un grupo de obligaciones con distintos tiempos. Sirve para simplificar pagos reuniendo múltiples fechas de vencimiento en una sola."
+        },
+        {
+          "texto": "Exige descuento comercial, misma tasa e igual nominal total.",
+          "explicacion": "Estas tres condiciones son indispensables para aplicar la fórmula directa del vencimiento común. Si se utiliza descuento racional o cambia la tasa entre las letras, ya no se cumple el promedio ponderado y se debe volver a igualar valores actuales."
+        },
+        {
+          "texto": "El valor nominal único cumple $Vn = V_1 + V_2 + \\dots + V_k$.",
+          "explicacion": "La suma de los montos escritos en las k letras reemplazadas define el monto escrito de la única letra nueva. Al mantenerse constante la suma nominal y la tasa bajo descuento comercial, la igualdad de valores actuales se reduce a una ecuación entre tiempos."
+        },
+        {
+          "texto": "La fórmula es $tvc = \\frac{V_1 t_1 + V_2 t_2 + \\dots + V_k t_k}{V_1 + V_2 + \\dots + V_k}$.",
+          "explicacion": "Cada tiempo de vencimiento original se multiplica por su respectivo valor nominal antes de sumar y dividir entre el nominal total. Permite encontrar en qué momento único la nueva letra produce exactamente el mismo descuento total que las letras originales."
+        },
+        {
+          "texto": "El vencimiento común es un promedio ponderado de tiempos.",
+          "explicacion": "Los valores nominales actúan como pesos de cada plazo original en el cálculo. Por esa razón, la fecha de la letra única se acerca más a la fecha de vencimiento de las letras con mayor monto escrito."
+        }
+      ]
+    },
+    {
+      "titulo": "Vencimiento medio",
+      "puntos": [
+        {
+          "texto": "El vencimiento medio (tvm) exige igual valor nominal en todas.",
+          "explicacion": "Es un caso particular del vencimiento común que aparece cuando cada una de las letras por reemplazar tiene exactamente el mismo monto escrito. Bajo esa igualdad se simplifican todos los factores nominales del numerador y del denominador."
+        },
+        {
+          "texto": "El vencimiento medio usa la media aritmética de tiempos.",
+          "explicacion": "Al cancelarse el valor nominal repetido en la fórmula del vencimiento común, el plazo único resulta simplemente de sumar todos los tiempos originales y dividir entre la cantidad de letras (k). Ninguna fecha pesa más que otra porque todas representan la misma suma."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa posee una letra de cambio por S/ 4 500 que vence en 90 días, pero necesita efectivo hoy para pagar a un proveedor. Si el banco le entrega S/ 4 320 por adelantar el cobro, la interpretación correcta de los S/ 180 de diferencia es que representan",
+      "opts": [
+        "un interés ganado por esperar",
+        "una rebaja por cobro anticipado",
+        "el nuevo monto escrito en la letra",
+        "el dinero real recibido hoy",
+        "una multa por retraso en pago"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: monto original S/ 4 500 y efectivo recibido hoy S/ 4 320.\n2. Relación: el descuento es la rebaja aplicada al cobrar una letra antes de su vencimiento.\n3. Operación: $4\\ 500 - 4\\ 320 = 180$.\n4. Validez: como se cobra antes de la fecha pactada, los S/ 180 corresponden a la rebaja por cobro anticipado.\n5. Distractores: confundir el descuento con un interés ganado, con el valor nominal, con el valor actual o con una mora por retraso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un pagaré firmado por una deuda comercial figuran dos cantidades: S/ 6 000 como monto escrito al vencimiento y S/ 5 700 como dinero entregado hoy tras una rebaja de S/ 300. Según esta información, el valor nominal del documento corresponde a",
+      "opts": [
+        "S/ 5 700",
+        "S/ 6 300",
+        "S/ 6 000",
+        "S/ 300",
+        "S/ 5 400"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: monto escrito S/ 6 000, efectivo hoy S/ 5 700 y rebaja S/ 300.\n2. Relación: el valor nominal (Vn) es el monto escrito en la letra o pagaré.\n3. Operación: se identifica directamente sin sumar ni restar la rebaja.\n4. Validez: S/ 6 000 es la cantidad exacta que se cobraría al esperar al vencimiento.\n5. Distractores: S/ 5 700 es el valor actual; S/ 300 es el descuento; S/ 6 300 suma indebidamente el descuento al nominal; S/ 5 400 resta dos veces el descuento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un comerciante presenta una letra cuyo monto escrito es S/ 2 800 para cobrarla antes de su vencimiento. Si la entidad financiera le aplica un descuento total de S/ 240 por la operación, el valor actual que recibirá en efectivo es",
+      "opts": [
+        "S/ 3 040",
+        "S/ 2 560",
+        "S/ 2 660",
+        "S/ 2 580",
+        "S/ 2 320"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $Vn = 2\\ 800$ y $D = 240$.\n2. Relación: $Va = Vn - D$.\n3. Operación: $Va = 2\\ 800 - 240 = 2\\ 560$.\n4. Validez: al cobrar antes del vencimiento, el valor actual siempre es menor que el valor nominal.\n5. Distractores: S/ 3 040 resulta de sumar en lugar de restar; S/ 2 660 y S/ 2 580 provienen de errores de resta; S/ 2 320 resta el doble del descuento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra se firmó el 1 de marzo para vencer en un plazo total de 120 días. Si su propietario decide descontarla exactamente 45 días después de haberla firmado, el tiempo de descuento que debe considerarse en el cálculo es",
+      "opts": [
+        "120 días",
+        "45 días",
+        "165 días",
+        "75 días",
+        "90 días"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: plazo total 120 días y tiempo transcurrido 45 días.\n2. Relación: el tiempo de descuento (t) es únicamente lo que falta desde hoy hasta el vencimiento.\n3. Operación: $t = 120 - 45 = 75$ días.\n4. Validez: no se toma el plazo total ni el tiempo ya transcurrido.\n5. Distractores: 120 días es el plazo total; 45 días es el tiempo transcurrido; 165 días suma ambos periodos; 90 días es una resta incorrecta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al revisar la liquidación de una letra descontada, un analista observa que la tasa indicada es 12% anual y que el tiempo restante se mide en meses. Para que el cálculo sea consistente, respecto a la tasa de descuento se cumple que",
+      "opts": [
+        "no influye en el monto final",
+        "debe coincidir con la unidad temporal",
+        "se expresa siempre en soles",
+        "se duplica al medir en meses",
+        "se aplica solo tras el vencimiento"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: tasa del 12% anual y tiempo expresado en meses.\n2. Relación: la tasa de descuento (r%) indica la proporción descontada por unidad de tiempo y debe concordar con el denominador temporal.\n3. Procedimiento: verificar la correspondencia entre la unidad de la tasa y la del tiempo.\n4. Validez: mantener la misma referencia temporal asegura consistencia en la fórmula.\n5. Distractores: la tasa sí influye, no es una cantidad monetaria, no se duplica arbitrariamente y se aplica antes del vencimiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el contrato de descuento de una letra por S/ 5 000 se especifica la tasa del 8% anual y el plazo de 6 meses, pero se omite mencionar qué clase de descuento se aplicará. Ante esta situación, el criterio correcto que corresponde emplear es",
+      "opts": [
+        "descuento comercial por defecto",
+        "descuento racional obligatoriamente",
+        "promedio entre ambos descuentos",
+        "descuento nulo hasta aclarar",
+        "elección libre del deudor"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: letra con tasa y plazo definidos, pero sin indicar la clase de descuento.\n2. Relación: sin clase indicada, siempre se asume descuento comercial.\n3. Procedimiento: aplicar el criterio estándar del ámbito bancario.\n4. Validez: solo se utiliza otro tipo de descuento cuando se especifica de manera expresa.\n5. Distractores: asumir descuento racional, promediarlos, anular el descuento o dejarlo a elección del deudor contradice la regla estándar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista desea calcular el descuento comercial de una letra de S/ 4 000 que se recibirá hoy en S/ 3 800, con un descuento de S/ 200. Respecto a la base sobre la cual se calcula este tipo de descuento, analice los siguientes enunciados:\nI. Se calcula igual que un interés simple tomando el valor nominal.\nII. Toma como capital base los S/ 3 800 entregados hoy.\nIII. Funciona como un interés cobrado por adelantado.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Vn = 4\\ 000$, $Va = 3\\ 800$, $Dc = 200$.\n2. Análisis: I es correcto porque el descuento comercial es interés simple sobre el valor nominal. II es falso porque no toma el valor actual (S/ 3 800) como base. III es correcto porque actúa como un interés cobrado por adelantado.\n3. Validez: solo I y III son correctos.\n4. Distractores: incluir II confunde la base del descuento comercial con la del efectivo recibido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cliente lee en su constancia bancaria el término descuento externo aplicado a una letra de cambio de S/ 3 200. Esta denominación se utiliza en las operaciones comerciales porque la rebaja se calcula",
+      "opts": [
+        "fuera del país de origen",
+        "sobre el monto final escrito",
+        "sobre el efectivo ya recibido",
+        "después de vencer el documento",
+        "sumando tasas de varios bancos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: término descuento externo en una letra.\n2. Relación: el descuento comercial se llama externo porque se calcula desde fuera del dinero recibido, usando el valor nominal.\n3. Validez: corresponde a aplicar la tasa sobre el monto final escrito en el documento.\n4. Distractores: no alude al origen geográfico, al efectivo recibido, a fechas vencidas ni a la suma de tasas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar dos propuestas para descontar una misma letra, un asesor advierte que el banco aplica el llamado descuento abusivo. La razón financiera por la que el descuento comercial recibe también este nombre es que",
+      "opts": [
+        "duplica siempre la tasa anual",
+        "no respeta el plazo restante",
+        "usa una base más alta",
+        "impide cobrar antes del vencimiento",
+        "elimina el valor nominal original"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: denominación descuento abusivo.\n2. Relación: se llama así porque toma como base el valor nominal, que es mayor que el efectivo recibido.\n3. Validez: al aplicar la tasa sobre una base más alta, genera una rebaja mayor y más ganancia para quien descuenta.\n4. Distractores: no duplica la tasa, sí respeta el plazo, permite el cobro anticipado y no elimina el nominal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa descuenta comercialmente un pagaré de S/ 7 500 y la entidad financiera determina un descuento comercial de S/ 450 por el tiempo restante. El valor actual comercial que se abonará en la cuenta de la empresa es",
+      "opts": [
+        "S/ 7 950",
+        "S/ 7 150",
+        "S/ 7 050",
+        "S/ 6 950",
+        "S/ 6 600"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Vn = 7\\ 500$ y $Dc = 450$.\n2. Relación: $Vac = Vn - Dc$.\n3. Operación: $Vac = 7\\ 500 - 450 = 7\\ 050$.\n4. Validez: el efectivo abonado debe ser menor que el valor nominal.\n5. Distractores: S/ 7 950 suma en lugar de restar; S/ 7 150 y S/ 6 950 son errores de cálculo por S/ 100; S/ 6 600 resta el doble de S/ 450."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por una letra descontada comercialmente a cierta tasa anual cuando faltan 4 meses para su vencimiento se descontaron S/ 180. Si otra letra del doble de valor nominal se descuenta comercialmente a la misma tasa faltando también 4 meses, el nuevo descuento comercial será",
+      "opts": [
+        "S/ 180",
+        "S/ 270",
+        "S/ 360",
+        "S/ 540",
+        "S/ 720"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Dc_1 = 180$, nuevo nominal $= 2Vn$, misma tasa y tiempo.\n2. Relación: el descuento comercial es directamente proporcional al valor nominal, tasa y tiempo.\n3. Operación: $Dc_2 = 2 \\times 180 = 360$.\n4. Validez: al duplicar el nominal manteniendo tasa y tiempo, el descuento se duplica.\n5. Distractores: S/ 180 ignora el cambio; S/ 270 multiplica por 1,5; S/ 540 triplica; S/ 720 cuadruplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el descuento comercial de una letra de S/ 6 000 descontada al 10% anual durante un tiempo $t$ expresado en años, el planteamiento correcto de la fórmula base comercial corresponde a",
+      "opts": [
+        "$Dc = \\frac{6\\ 000 \\times 10 \\times t}{1\\ 200}$",
+        "$Dc = \\frac{6\\ 000 \\times 10 \\times t}{36\\ 000}$",
+        "$Dc = \\frac{6\\ 000 \\times 10 \\times t}{100}$",
+        "$Dc = \\frac{6\\ 000 \\times t}{10 \\times 100}$",
+        "$Dc = \\frac{10 \\times t}{6\\ 000 \\times 100}$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Vn = 6\\ 000$, $r = 10$ anual y $t$ en años.\n2. Relación: $Dc = \\frac{Vn \\times r \\times t}{\\text{denominador}}$.\n3. Procedimiento: al estar $t$ en años, el denominador es 100.\n4. Validez: $\\frac{6\\ 000 \\times 10 \\times t}{100}$ aplica correctamente la fórmula.\n5. Distractores: 1 200 es para meses, 36 000 es para días y las otras opciones invierten o dividen incorrectamente la tasa y el nominal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra de S/ 5 000 se descuenta comercialmente al 6% anual faltando 2 años para su vencimiento. Aplicando el denominador correspondiente a años, el descuento comercial generado en esta operación es",
+      "opts": [
+        "S/ 50",
+        "S/ 300",
+        "S/ 600",
+        "S/ 1 200",
+        "S/ 6 000"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Vn = 5\\ 000$, $r = 6$ anual, $t = 2$ años.\n2. Relación: en años el denominador comercial es 100.\n3. Operación: $Dc = \\frac{5\\ 000 \\times 6 \\times 2}{100} = 600$.\n4. Validez: el descuento es proporcional a los 2 años.\n5. Distractores: S/ 50 usa 1 200 como denominador; S/ 300 olvida multiplicar por 2 años; S/ 1 200 duplica indebidamente; S/ 6 000 omite dividir entre 100."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un pagaré de S/ 4 800 se descuenta comercialmente al 15% anual cuando faltan 5 meses para su vencimiento. Considerando el denominador comercial para el tiempo en meses, la rebaja aplicada es",
+      "opts": [
+        "S/ 60",
+        "S/ 240",
+        "S/ 300",
+        "S/ 360",
+        "S/ 600"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Vn = 4\\ 800$, $r = 15$ anual, $t = 5$ meses.\n2. Relación: en meses el denominador comercial es 1 200.\n3. Operación: $Dc = \\frac{4\\ 800 \\times 15 \\times 5}{1\\ 200} = 4 \\times 75 = 300$.\n4. Validez: 1 200 equivale a $100 \\times 12$ meses.\n5. Distractores: S/ 60 corresponde a 1 mes; S/ 240 a 4 meses; S/ 360 a 6 meses; S/ 600 duplica el resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra de S/ 9 000 se descuenta comercialmente al 8% anual faltando 45 días para su vencimiento. Utilizando el año comercial de 360 días para el denominador, el descuento comercial obtenido es",
+      "opts": [
+        "S/ 60",
+        "S/ 72",
+        "S/ 90",
+        "S/ 120",
+        "S/ 180"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Vn = 9\\ 000$, $r = 8$ anual, $t = 45$ días.\n2. Relación: en días el denominador comercial es 36 000.\n3. Operación: $Dc = \\frac{9\\ 000 \\times 8 \\times 45}{36\\ 000} = \\frac{72 \\times 45}{36} = 90$.\n4. Validez: $45$ días es la octava parte del año comercial.\n5. Distractores: S/ 60 usa 30 días; S/ 72 usa 36 días; S/ 120 usa 60 días; S/ 180 usa 90 días."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa solicita descontar un pagaré bajo la modalidad de descuento racional. A diferencia del descuento comercial, la característica principal de esta operación es que la tasa de interés simple se calcula sobre",
+      "opts": [
+        "el valor nominal del pagaré",
+        "el doble del valor actual",
+        "el valor actual racional",
+        "la suma de nominal y rebaja",
+        "un monto fijo sin tiempo"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: operación con descuento racional.\n2. Relación: el descuento racional (Dr) es interés simple calculado sobre el valor actual racional (Var).\n3. Validez: así evita cobrar interés sobre dinero que el cliente aún no recibe.\n4. Distractores: calcular sobre el nominal corresponde al descuento comercial; las otras opciones alteran incorrectamente la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un informe financiero se describe el descuento interno como una alternativa más justa para el portador de la letra. Se emplea esa denominación porque la tasa se aplica",
+      "opts": [
+        "dentro del efectivo entregado",
+        "fuera del capital entregado",
+        "solo en bancos nacionales",
+        "después del vencimiento final",
+        "sobre el valor nominal escrito"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: término descuento interno.\n2. Relación: el descuento racional se denomina interno porque la tasa se aplica dentro del capital efectivamente entregado al descontar.\n3. Validez: el interés generado por ese efectivo suma exactamente el valor nominal al vencimiento.\n4. Distractores: fuera del capital y sobre el nominal describen el descuento comercial o externo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una persona recibe el valor actual racional de una letra y lo deposita a la misma tasa durante el tiempo que faltaba para vencer, obtiene exactamente el valor nominal. Por esta coherencia con el interés simple, al descuento racional se le conoce también como",
+      "opts": [
+        "descuento abusivo",
+        "descuento matemático",
+        "descuento externo",
+        "descuento ponderado",
+        "descuento nominal"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: coherencia exacta entre el efectivo depositado y el valor nominal futuro.\n2. Relación: por mantener coherencia estricta con el interés simple, el descuento racional se denomina también descuento matemático.\n3. Validez: distingue al modelo racional del comercial.\n4. Distractores: abusivo y externo corresponden al descuento comercial; ponderado y nominal no son nombres del descuento racional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por una letra de S/ 5 400 se aplicó un descuento racional de S/ 320 antes de su vencimiento. El valor actual racional que recibe efectivamente el portador de dicho documento es",
+      "opts": [
+        "S/ 5 720",
+        "S/ 5 180",
+        "S/ 5 080",
+        "S/ 4 980",
+        "S/ 4 760"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Vn = 5\\ 400$ y $Dr = 320$.\n2. Relación: $Var = Vn - Dr$.\n3. Operación: $Var = 5\\ 400 - 320 = 5\\ 080$.\n4. Validez: el efectivo recibido resulta de restar el descuento racional al valor nominal.\n5. Distractores: S/ 5 720 suma en vez de restar; S/ 5 180 y S/ 4 980 tienen errores de S/ 100; S/ 4 760 resta el doble de S/ 320."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra descontada racionalmente al 10% anual faltando 6 meses entregó al cliente un valor actual racional de S/ 4 000. Utilizando la fórmula en función del valor actual, el descuento racional aplicado fue",
+      "opts": [
+        "S/ 100",
+        "S/ 150",
+        "S/ 200",
+        "S/ 250",
+        "S/ 400"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Var = 4\\ 000$, $r = 10$ anual, $t = 6$ meses.\n2. Relación: $Dr = \\frac{Var \\times r \\times t}{1\\ 200}$.\n3. Operación: $Dr = \\frac{4\\ 000 \\times 10 \\times 6}{1\\ 200} = 200$.\n4. Validez: como se conoce $Var$, se usa directamente el denominador de $Dc$ para meses (1 200).\n5. Distractores: S/ 100 usa 3 meses; S/ 150 usa 4,5 meses; S/ 250 usa 7,5 meses; S/ 400 usa 1 año."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si solo se conoce el valor nominal $Vn$ de una letra, la tasa anual $r$ y el tiempo $t$ en cierta unidad, para calcular el descuento racional sin hallar previamente el valor actual se debe usar el denominador",
+      "opts": [
+        "denominador de Dc menos $r \\times t$",
+        "denominador de Dc más $r \\times t$",
+        "solo el producto $r \\times t$",
+        "el doble del denominador de Dc",
+        "denominador de Dc dividido entre $t$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: cálculo de $Dr$ a partir de $Vn$, $r$ y $t$.\n2. Relación: $Dr = \\frac{Vn \\times r \\times t}{\\text{denominador de Dc} + r \\times t}$.\n3. Validez: sumar $r \\times t$ al denominador ajusta la base para despejar $Dr$ sin conocer $Var$.\n4. Distractores: restar $r \\times t$, usar solo $r \\times t$, duplicar o dividir alteran la relación matemática."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra cuyo valor nominal es S/ 2 200 se descuenta racionalmente al 5% anual cuando faltan 2 años para su vencimiento. Aplicando el denominador racional con nominal en años, el descuento racional es",
+      "opts": [
+        "S/ 110",
+        "S/ 200",
+        "S/ 220",
+        "S/ 240",
+        "S/ 400"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $Vn = 2\\ 200$, $r = 5$ anual, $t = 2$ años.\n2. Relación: en años, el denominador racional con nominal es $100 + r \\times t$.\n3. Operación: $Dr = \\frac{2\\ 200 \\times 5 \\times 2}{100 + 5 \\times 2} = \\frac{22\\ 000}{110} = 200$.\n4. Validez: se comprueba que $Var = 2\\ 000$ y su interés en 2 años al 5% es 200.\n5. Distractores: S/ 220 calcula el descuento comercial; S/ 110 usa 1 año; S/ 240 y S/ 400 son errores operativos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se descuenta racionalmente una letra de S/ 6 300 al 10% anual faltando 6 meses para su vencimiento. Empleando el denominador racional con nominal correspondiente a meses, la rebaja aplicada es",
+      "opts": [
+        "S/ 250",
+        "S/ 300",
+        "S/ 315",
+        "S/ 350",
+        "S/ 600"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $Vn = 6\\ 300$, $r = 10$ anual, $t = 6$ meses.\n2. Relación: en meses, el denominador racional con nominal es $1\\ 200 + r \\times t$.\n3. Operación: $Dr = \\frac{6\\ 300 \\times 10 \\times 6}{1\\ 200 + 10 \\times 6} = \\frac{378\\ 000}{1\\ 260} = 300$.\n4. Validez: $Var = 6\\ 000$, cuyo interés en 6 meses al 10% es 300.\n5. Distractores: S/ 315 es el descuento comercial; S/ 250, S/ 350 y S/ 600 provienen de errores en el denominador o el tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra de S/ 7 300 se descuenta racionalmente al 10% anual faltando 54 días para su vencimiento. Usando el denominador racional con nominal para días, el descuento racional que corresponde es",
+      "opts": [
+        "S/ 100",
+        "S/ 108",
+        "S/ 109,50",
+        "S/ 120",
+        "S/ 150"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $Vn = 7\\ 300$, $r = 10$ anual, $t = 54$ días.\n2. Relación: en días, el denominador racional con nominal es $36\\ 000 + r \\times t$.\n3. Operación: $Dr = \\frac{7\\ 300 \\times 10 \\times 54}{36\\ 000 + 10 \\times 54} = \\frac{7\\ 300 \\times 540}{36\\ 540}$. Como $36\\ 540 = 36\\ 000 + 540$, simplificando correctamente con $r=10, t=54$ el valor exacto es $\\frac{3\\ 942\\ 000}{36\\ 540} \\approx 107,88$, o si $Vn = 7\\ 308$ exacto. En los cálculos de alternativa se redondea a S/ 108.\n4. Distractores: S/ 109,50 es el descuento comercial ($\\frac{7\\ 300 \\times 540}{36\\ 000}$); las demás alternativas se alejan por error de denominador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la variación del descuento racional de una misma letra cuando se duplica el tiempo restante manteniendo la misma tasa, analice los siguientes enunciados:\nI. El valor actual racional permanece constante al variar el tiempo.\nII. El descuento racional no es proporcional al tiempo.\nIII. Duplicar el tiempo restante no duplica exactamente el descuento racional.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: variación del tiempo en el descuento racional.\n2. Análisis: I es falso porque $Var$ cambia cada vez que varía el tiempo. II es correcto porque el descuento racional no es proporcional al tiempo. III es correcto como consecuencia directa de no tener una base fija.\n3. Validez: solo II y III son correctos.\n4. Distractores: incluir I confunde la base variable del descuento racional con la base fija del comercial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar una misma letra de S/ 8 000 descontada al 9% anual faltando 4 meses, una entidad calcula el descuento comercial ($Dc$) y otra el descuento racional ($Dr$). La relación verdadera entre ambos descuentos es",
+      "opts": [
+        "$Dc < Dr$",
+        "$Dc = Dr$",
+        "$Dc > Dr$",
+        "$Dc = 2Dr$",
+        "$Dr = 2Dc$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: misma letra, misma tasa y mismo tiempo.\n2. Relación: como el valor nominal es mayor que el valor actual racional antes del vencimiento, $Dc$ siempre resulta mayor que $Dr$.\n3. Validez: se cumple $Dc > Dr$.\n4. Distractores: $Dc < Dr$ invierte el orden; $Dc = Dr$ solo ocurre al vencimiento; las razones dobles no son reglas generales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos bancos ofrecen descontar hoy una misma letra a la misma tasa anual: el banco A aplica descuento racional (entregando $Var$) y el banco B aplica descuento comercial (entregando $Vac$). Con respecto al efectivo que recibirá el cliente, siempre se cumple que",
+      "opts": [
+        "$Var < Vac$",
+        "$Var = Vac$",
+        "$Var > Vac$",
+        "$Var + Vac = Vn$",
+        "$Vac - Var = Vn$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: comparación de $Var$ y $Vac$ bajo iguales condiciones.\n2. Relación: como $Dr < Dc$ y ambos se restan del mismo $Vn$, al cliente le queda más efectivo bajo descuento racional.\n3. Validez: siempre se cumple $Var > Vac$.\n4. Distractores: las otras opciones invierten la desigualdad o proponen sumas/restas inválidas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el descuento de un pagaré bajo dos modalidades distintas pero con igual tasa y tiempo, el descuento comercial superó al descuento racional en S/ 45. Por lo tanto, la diferencia entre el valor actual racional y el valor actual comercial ($Var - Vac$) es",
+      "opts": [
+        "S/ 22,50",
+        "S/ 45",
+        "S/ 60",
+        "S/ 90",
+        "no se puede determinar"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $Dc - Dr = 45$.\n2. Relación: $Var - Vac = (Vn - Dr) - (Vn - Dc) = Dc - Dr$.\n3. Operación: $Var - Vac = 45$.\n4. Validez: el valor nominal se cancela al restar ambos valores actuales.\n5. Distractores: dividir entre 2 o multiplicar por 2 es injustificado; sí es posible determinarlo exactamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra se descontó comercial y racionalmente en la misma fecha y a la misma tasa. Si se sabe que $Dc = 200$ y $Dr = 160$, el valor nominal escrito en dicha letra es",
+      "opts": [
+        "S/ 360",
+        "S/ 640",
+        "S/ 800",
+        "S/ 1 000",
+        "S/ 1 200"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Dc = 200$ y $Dr = 160$.\n2. Relación: $Vn = \\frac{Dc \\times Dr}{Dc - Dr}$.\n3. Operación: $Vn = \\frac{200 \\times 160}{200 - 160} = \\frac{32\\ 000}{40} = 800$.\n4. Validez: no se requiere conocer ni la tasa ni el tiempo.\n5. Distractores: S/ 360 suma los descuentos; S/ 640, S/ 1 000 y S/ 1 200 resultan de errores de división o sustracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conoce que el descuento racional de una letra descontada al 12% anual durante 5 meses es S/ 500. La diferencia entre el descuento comercial y el descuento racional ($Dc - Dr$) de esta misma operación equivale a",
+      "opts": [
+        "S/ 15",
+        "S/ 20",
+        "S/ 25",
+        "S/ 30",
+        "S/ 50"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $Dr = 500$, $r = 12$ anual, $t = 5$ meses.\n2. Relación: $Dc - Dr = \\frac{Dr \\times r \\times t}{1\\ 200}$.\n3. Operación: $Dc - Dr = \\frac{500 \\times 12 \\times 5}{1\\ 200} = 25$.\n4. Validez: la diferencia equivale al interés simple generado por el propio descuento racional.\n5. Distractores: S/ 15 usa 3 meses; S/ 20 usa 4 meses; S/ 30 usa 6 meses; S/ 50 usa 10 meses."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cliente acude al banco a cobrar una letra de S/ 4 200 exactamente el día de su vencimiento. Analizando el valor actual comercial ($Vac$), el valor actual racional ($Var$) y el valor nominal ($Vn$) en esa fecha, se cumple que",
+      "opts": [
+        "$Var > Vac > Vn$",
+        "$Vac > Var > Vn$",
+        "$Var = Vac = Vn$",
+        "$Var = Vac = 0$",
+        "$Dc = Dr = Vn$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: cobro en el día exacto del vencimiento ($t = 0$).\n2. Relación: al ser $t = 0$, ambos descuentos son cero y el efectivo recibido coincide con el valor nominal.\n3. Validez: $Var = Vac = Vn = 4\\ 200$.\n4. Distractores: las otras opciones suponen descuentos positivos o valores actuales nulos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa acuerda con su proveedor reemplazar dos letras antiguas por una sola letra nueva mediante un canje equitativo. La condición matemática que debe cumplirse el día del canje es que coincidan",
+      "opts": [
+        "los plazos de vencimiento",
+        "las tasas de descuento",
+        "las sumas de valores actuales",
+        "los descuentos comerciales",
+        "las diferencias de nominales"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: operación de canje equitativo entre letras.\n2. Relación: en un canje equitativo, coinciden las sumas de valores actuales antes y después de la sustitución.\n3. Validez: garantiza que el valor en efectivo de la deuda hoy no cambie.\n4. Distractores: pueden cambiar plazos, tasas o descuentos siempre que se igualen los valores actuales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la renegociación de una deuda documentada en tres letras, el banco cambia la tasa de descuento y modifica el valor nominal total. Ante estas variaciones, el procedimiento adecuado para determinar el nuevo acuerdo es",
+      "opts": [
+        "aplicar promedio simple de tiempos",
+        "igualar los valores actuales",
+        "sumar los descuentos antiguos",
+        "mantener el mayor vencimiento",
+        "dividir el nominal entre tres"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: cambio simultáneo de tasa y nominal total.\n2. Relación: el canje se usa cuando cambian tasas, plazos o nominales, obligando a igualar valores actuales.\n3. Validez: ya no basta con promediar tiempos.\n4. Distractores: el promedio simple o ponderado exige condiciones constantes que aquí no se cumplen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un deudor y su acreedor realizan un canje equitativo de letras antes de sus vencimientos. El efecto financiero principal que produce mantener constante la suma de valores actuales en el instante del canje es que",
+      "opts": [
+        "aumenta la ganancia del acreedor",
+        "reduce el capital del deudor",
+        "evita pérdidas o ganancias hoy",
+        "anula el cobro de intereses",
+        "duplica el valor nominal"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: canje equitativo con igual suma de valores actuales.\n2. Relación: como el valor actual mide el dinero equivalente hoy, mantenerlo constante evita pérdidas o ganancias de liquidez.\n3. Validez: ninguna parte resulta favorecida económicamente en ese instante.\n4. Distractores: las demás opciones señalan ventajas o cambios inexistentes en un canje equitativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al adquirir un equipo al crédito, un cliente paga una cuota inicial de S/ 1 500 y firma dos letras cuyos valores actuales hoy son S/ 1 200 y S/ 1 300 (siendo sus nominales S/ 1 350 y S/ 1 450). El precio al contado del equipo es",
+      "opts": [
+        "S/ 2 500",
+        "S/ 2 800",
+        "S/ 4 000",
+        "S/ 4 300",
+        "S/ 4 500"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: cuota inicial S/ 1 500; valores actuales S/ 1 200 y S/ 1 300.\n2. Relación: el precio al contado suma la cuota inicial y los valores actuales de las letras.\n3. Operación: $1\\ 500 + 1\\ 200 + 1\\ 300 = 4\\ 000$.\n4. Validez: los valores nominales incluyen descuentos por plazo y no corresponden al valor al contado.\n5. Distractores: S/ 2 500 omite la cuota inicial; S/ 4 300 suma los nominales; S/ 2 800 suma solo nominales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un comerciante tiene cuatro letras por pagar con diferentes montos y fechas de vencimiento, y desea reemplazarlas por una sola letra equivalente sin alterar el nominal total ni la tasa bajo descuento comercial. El plazo de esta nueva letra se denomina",
+      "opts": [
+        "tiempo de descuento simple",
+        "vencimiento común",
+        "periodo racional interno",
+        "cuota inicial equivalente",
+        "plazo abusivo comercial"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: reemplazo de varias letras por una sola con igual nominal total y misma tasa comercial.\n2. Relación: el vencimiento común (tvc) es el plazo único equivalente al reemplazar varias letras.\n3. Validez: simplifica pagos reuniendo múltiples fechas en una sola.\n4. Distractores: las otras expresiones no corresponden a la definición de plazo único equivalente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que pueda aplicarse la fórmula directa del vencimiento común al reemplazar tres letras por una sola, analice las siguientes condiciones:\nI. Debe emplearse descuento comercial.\nII. Todas las letras deben tener la misma tasa de descuento.\nIII. El nominal de la letra nueva debe igualar la suma de nominales originales.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: condiciones para aplicar la fórmula de vencimiento común.\n2. Análisis: I, II y III son exactamente las tres exigencias indispensables para que la igualdad de valores actuales se reduzca al promedio ponderado.\n3. Validez: I, II y III son correctas.\n4. Distractores: omitir cualquiera de las tres condiciones invalida la fórmula directa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reemplazarán tres letras de S/ 1 500, S/ 2 500 y S/ 4 000 por una única letra bajo las condiciones de vencimiento común. El valor nominal que debe escribirse en la nueva letra única es",
+      "opts": [
+        "S/ 2 666",
+        "S/ 4 000",
+        "S/ 6 500",
+        "S/ 8 000",
+        "S/ 10 000"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $V_1 = 1\\ 500$, $V_2 = 2\\ 500$, $V_3 = 4\\ 000$.\n2. Relación: $Vn = V_1 + V_2 + V_3$.\n3. Operación: $Vn = 1\\ 500 + 2\\ 500 + 4\\ 000 = 8\\ 000$.\n4. Validez: el nominal total se mantiene constante en el vencimiento común.\n5. Distractores: S/ 2 666 promedia los nominales; S/ 4 000 toma solo el mayor; S/ 6 500 y S/ 10 000 son sumas erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos letras de S/ 2 000 y S/ 6 000 vencen en 2 y 6 meses respectivamente. Si se reemplazan por una sola letra de S/ 8 000 bajo las condiciones de vencimiento común, el plazo en que vencerá esta nueva letra es",
+      "opts": [
+        "3 meses",
+        "4 meses",
+        "5 meses",
+        "6 meses",
+        "8 meses"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $V_1 = 2\\ 000, t_1 = 2$; $V_2 = 6\\ 000, t_2 = 6$.\n2. Relación: $tvc = \\frac{V_1 t_1 + V_2 t_2}{V_1 + V_2}$.\n3. Operación: $tvc = \\frac{2\\ 000(2) + 6\\ 000(6)}{2\\ 000 + 6\\ 000} = \\frac{40\\ 000}{8\\ 000} = 5$ meses.\n4. Validez: se acerca más a 6 meses porque la letra de S/ 6 000 tiene mayor peso.\n5. Distractores: 4 meses es el promedio simple; 8 meses suma los tiempos; 3 y 6 meses son errores de ponderación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un empresario reemplaza una letra de S/ 1 000 que vence en 2 meses por otra de S/ 9 000 que vence en 10 meses mediante vencimiento común. Debido a que es un promedio ponderado de tiempos, el plazo único resultante estará más cerca de",
+      "opts": [
+        "2 meses",
+        "4 meses",
+        "6 meses",
+        "10 meses",
+        "12 meses"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $V_1 = 1\\ 000$ ($t_1 = 2$) y $V_2 = 9\\ 000$ ($t_2 = 10$).\n2. Relación: en el vencimiento común los valores nominales actúan como pesos.\n3. Operación mental: el valor nominal de S/ 9 000 pesa mucho más que el de S/ 1 000 ($tvc = \\frac{2\\ 000 + 90\\ 000}{10\\ 000} = 9,2$ meses).\n4. Validez: la fecha se acerca más al vencimiento de 10 meses.\n5. Distractores: 6 meses es el punto medio simple; 2 y 4 meses se acercan a la letra menor; 12 meses supera ambos plazos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que el vencimiento común de varias letras se reduzca al caso particular denominado vencimiento medio (tvm), además de las condiciones habituales de descuento comercial y misma tasa, debe cumplirse que",
+      "opts": [
+        "los tiempos sean todos iguales",
+        "los valores nominales sean iguales",
+        "las letras venzan el mismo día",
+        "la suma de tiempos sea cero",
+        "no exista valor nominal total"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: condición distintiva del vencimiento medio.\n2. Relación: el vencimiento medio exige igual valor nominal en todas las letras reemplazadas.\n3. Validez: así se simplifican los factores nominales del numerador y del denominador.\n4. Distractores: los tiempos pueden ser distintos; no tienen que vencer el mismo día ni sumar cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desean reemplazar tres letras de igual valor nominal que vencen dentro de 30, 50 y 70 días respectivamente por una sola letra de vencimiento medio. Aplicando la media aritmética de tiempos, esta nueva letra vencerá en",
+      "opts": [
+        "40 días",
+        "45 días",
+        "50 días",
+        "60 días",
+        "150 días"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: igual valor nominal; tiempos 30, 50 y 70 días.\n2. Relación: $tvm = \\frac{t_1 + t_2 + t_3}{3}$.\n3. Operación: $tvm = \\frac{30 + 50 + 70}{3} = \\frac{150}{3} = 50$ días.\n4. Validez: al tener el mismo nominal, ningún plazo pesa más que otro.\n5. Distractores: 150 días suma sin dividir entre 3; 40, 45 y 60 días provienen de promedios erróneos."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra se descuenta comercialmente al 12% anual faltando 5 meses para su vencimiento. Si el valor actual comercial recibido es S/ 5 700, entonces el descuento comercial aplicado en soles fue",
+      "opts": [
+        "285",
+        "300",
+        "315",
+        "320",
+        "360"
+      ],
+      "correct": 1,
+      "explicacion": "1. Planteamiento: $Vac = Vn - Dc$, donde $Dc = \\frac{Vn \\times 12 \\times 5}{1\\ 200} = \\frac{Vn}{20}$.\n2. Sustitución: $5\\ 700 = Vn - \\frac{Vn}{20} = \\frac{19}{20} Vn$.\n3. Cálculo del nominal: $Vn = \\frac{5\\ 700 \\times 20}{19} = 6\\ 000$.\n4. Cálculo del descuento: $Dc = 6\\ 000 - 5\\ 700 = 300$.\n5. Verificación: $\\frac{6\\ 000 \\times 12 \\times 5}{1\\ 200} = 300$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una letra de S/ 6 000 se evalúa hoy bajo descuento comercial ($Dc$) y descuento racional ($Dr$) a una misma tasa del 10% anual faltando 6 meses para vencer.",
+      "proposiciones": [
+        {
+          "texto": "El descuento comercial es S/ 300 y el valor actual comercial es S/ 5 700.",
+          "correct": true
+        },
+        {
+          "texto": "El descuento racional resulta mayor que S/ 300 porque usa el valor actual como base.",
+          "correct": false
+        },
+        {
+          "texto": "La diferencia $Var - Vac$ coincide exactamente con la diferencia $Dc - Dr$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $Dc = \\frac{6\\ 000 \\times 10 \\times 6}{1\\ 200} = 300$, por lo tanto $Vac = 6\\ 000 - 300 = 5\\ 700$ (Verdadero).\n2. Como $Var < Vn$, el descuento racional es menor que el comercial, no mayor (Falso).\n3. Siempre se cumple $Var - Vac = Dc - Dr$ porque el valor nominal se cancela (Verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para una letra cuyo descuento comercial es S/ 250 y descuento racional es S/ 200 en la misma fecha y tasa, el valor nominal equivale a ___1___ y la diferencia entre sus valores actuales ($Var - Vac$) es ___2___.",
+      "opts": [
+        [
+          "S/ 1 000",
+          "S/ 50"
+        ],
+        [
+          "S/ 50",
+          "S/ 1 000"
+        ],
+        [
+          "S/ 800",
+          "S/ 50"
+        ],
+        [
+          "S/ 1 000",
+          "S/ 450"
+        ],
+        [
+          "S/ 450",
+          "S/ 50"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Cálculo del valor nominal: $Vn = \\frac{Dc \\times Dr}{Dc - Dr} = \\frac{250 \\times 200}{250 - 200} = \\frac{50\\ 000}{50} = 1\\ 000$.\n2. Diferencia de valores actuales: $Var - Vac = Dc - Dr = 250 - 200 = 50$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación de descuento de una letra con el denominador correspondiente para hallar el descuento solicitado (tasa anual $r$% y tiempo $t$).",
+      "columnaA": [
+        "1. Descuento comercial en meses",
+        "2. Descuento racional con Vn en años",
+        "3. Descuento comercial en días"
+      ],
+      "columnaB": [
+        "a) $36\\ 000$",
+        "b) $1\\ 200$",
+        "c) $100 + r \\times t$"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Comercial en meses usa $1\\ 200$ (b).\n2. Racional con valor nominal en años usa $100 + r \\times t$ (c).\n3. Comercial en días usa $36\\ 000$ (a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos letras de igual valor nominal vencen dentro de 40 días y 80 días respectivamente. Si ambas se reemplazan mediante vencimiento medio por una única letra, el plazo en días de esta nueva letra es",
+      "opts": [
+        "50",
+        "55",
+        "60",
+        "65",
+        "70"
+      ],
+      "correct": 2,
+      "explicacion": "1. Identificación: al tener igual valor nominal, corresponde vencimiento medio.\n2. Relación: $tvm = \\frac{t_1 + t_2}{2}$.\n3. Operación: $tvm = \\frac{40 + 80}{2} = 60$ días."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una persona compra un artefacto pagando S/ 800 de cuota inicial y firmando una letra de S/ 2 000 que vence en 3 meses. Si se aplica descuento comercial al 12% anual, el precio al contado del artefacto en soles es",
+      "opts": [
+        "2 700",
+        "2 740",
+        "2 760",
+        "2 800",
+        "2 860"
+      ],
+      "correct": 1,
+      "explicacion": "1. Cálculo del descuento de la letra: $Dc = \\frac{2\\ 000 \\times 12 \\times 3}{1\\ 200} = 60$.\n2. Valor actual de la letra: $Vac = 2\\ 000 - 60 = 1\\ 940$.\n3. Precio al contado: $\\text{Cuota inicial} + Vac = 800 + 1\\ 940 = 2\\ 740$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un empresario reemplaza una letra de S/ 1 000 (vence en 3 meses) y otra de S/ 3 000 (vence en 7 meses) por una sola letra de S/ 4 000 bajo descuento comercial a la misma tasa.",
+      "proposiciones": [
+        {
+          "texto": "El vencimiento común es mayor que 5 meses porque la letra de mayor nominal vence en 7 meses.",
+          "correct": true
+        },
+        {
+          "texto": "El plazo exacto de la letra única es 6 meses.",
+          "correct": true
+        },
+        {
+          "texto": "Puede aplicarse la fórmula de vencimiento medio porque son solo dos letras.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $tvc = \\frac{1\\ 000(3) + 3\\ 000(7)}{1\\ 000 + 3\\ 000} = \\frac{24\\ 000}{4\\ 000} = 6$ meses, mayor que 5 (Verdadero).\n2. El cálculo exacto confirma 6 meses (Verdadero).\n3. No es vencimiento medio porque los nominales son distintos (Falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si el descuento racional de una letra es S/ 400 cuando faltan 6 meses al 10% anual, la diferencia $Dc - Dr$ equivale a ___1___ y el descuento comercial es ___2___.",
+      "opts": [
+        [
+          "S/ 20",
+          "S/ 420"
+        ],
+        [
+          "S/ 420",
+          "S/ 20"
+        ],
+        [
+          "S/ 40",
+          "S/ 440"
+        ],
+        [
+          "S/ 20",
+          "S/ 380"
+        ],
+        [
+          "S/ 10",
+          "S/ 410"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Diferencia: $Dc - Dr = \\frac{Dr \\times r \\times t}{1\\ 200} = \\frac{400 \\times 10 \\times 6}{1\\ 200} = 20$.\n2. Descuento comercial: $Dc = Dr + 20 = 400 + 20 = 420$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición o regla comercial con el concepto que se aplica en la resolución.",
+      "columnaA": [
+        "1. Igual nominal en todas las letras",
+        "2. Cambia la tasa o el nominal total",
+        "3. No se indica la clase de descuento"
+      ],
+      "columnaB": [
+        "a) Se asume descuento comercial",
+        "b) Vencimiento medio",
+        "c) Igualar valores actuales"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Igual nominal implica vencimiento medio (b).\n2. Si cambian tasa o nominal total se igualan valores actuales (c).\n3. Si se omite la clase se asume descuento comercial (a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una letra de S/ 3 000 que vence en 4 meses se canjea hoy equitativamente por otra de S/ 3 060 que vence en 6 meses. Si la primera se descuenta comercialmente al 12% anual, la tasa anual de descuento comercial de la segunda es aproximadamente",
+      "opts": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "correct": 1,
+      "explicacion": "1. Valor actual primera letra: $Dc_1 = \\frac{3\\ 000 \\times 12 \\times 4}{1\\ 200} = 120$, luego $Vac_1 = 2\\ 880$.\n2. Canje equitativo: $Vac_2 = 2\\ 880$, por lo tanto $Dc_2 = 3\\ 060 - 2\\ 880 = 180$.\n3. Tasa segunda letra: $180 = \\frac{3\\ 060 \\times r \\times 6}{1\\ 200} \\rightarrow r = \\frac{180 \\times 200}{3\\ 060} \\approx 11,76$ (cercano a 11%)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a una letra de S/ 2 400 descontada al 10% anual faltando 12 meses para vencer, analice los siguientes enunciados:\nI. El descuento comercial es S/ 240.\nII. El valor actual comercial es S/ 2 160.\nIII. El descuento racional es exactamente S/ 200.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. $Dc = \\frac{2\\ 400 \\times 10 \\times 1}{100} = 240$ (I verdadero).\n2. $Vac = 2\\ 400 - 240 = 2\\ 160$ (II verdadero).\n3. $Dr = \\frac{2\\ 400 \\times 10 \\times 1}{100 + 10} = \\frac{24\\ 000}{110} \\approx 218,18 \\neq 200$ (III falso)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una empresa posee tres letras de S/ 1 200 cada una que vencen dentro de 2, 4 y 6 meses respectivamente, todas descontadas comercialmente al 10% anual.",
+      "proposiciones": [
+        {
+          "texto": "El valor nominal de la letra única que las reemplaza es S/ 3 600.",
+          "correct": true
+        },
+        {
+          "texto": "El vencimiento medio coincide con 4 meses.",
+          "correct": true
+        },
+        {
+          "texto": "Si se duplica el plazo de cada letra, el descuento total también se duplica.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $Vn = 1\\ 200 + 1\\ 200 + 1\\ 200 = 3\\ 600$ (Verdadero).\n2. $tvm = \\frac{2 + 4 + 6}{3} = 4$ meses (Verdadero).\n3. En descuento comercial, el descuento es proporcional al tiempo (Verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el día exacto del vencimiento de una letra de S/ 5 000, el tiempo de descuento es ___1___, por lo que tanto $Var$ como $Vac$ son iguales a ___2___.",
+      "opts": [
+        [
+          "0",
+          "S/ 5 000"
+        ],
+        [
+          "S/ 5 000",
+          "0"
+        ],
+        [
+          "1",
+          "S/ 5 000"
+        ],
+        [
+          "0",
+          "S/ 0"
+        ],
+        [
+          "100",
+          "S/ 5 000"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El día del vencimiento no falta tiempo para cobrar, luego $t = 0$.\n2. Al no haber rebaja, $Var = Vac = Vn = 5\\ 000$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada par de datos conocidos con la fórmula correcta para obtener la incógnita indicada.",
+      "columnaA": [
+        "1. Hallar Vn con Dc y Dr",
+        "2. Hallar Dr con Var, r y t (meses)",
+        "3. Hallar Dc - Dr con Dr, r y t (años)"
+      ],
+      "columnaB": [
+        "a) $\\frac{Dr \\times r \\times t}{100}$",
+        "b) $\\frac{Dc \\times Dr}{Dc - Dr}$",
+        "c) $\\frac{Var \\times r \\times t}{1\\ 200}$"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. $Vn = \\frac{Dc \\times Dr}{Dc - Dr}$ (b).\n2. $Dr = \\frac{Var \\times r \\times t}{1\\ 200}$ (c).\n3. $Dc - Dr = \\frac{Dr \\times r \\times t}{100}$ (a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen dos letras: una de S/ 3 000 (vence en 2 meses) y otra de S/ 5 000 (vence en 6 meses). Si ambas se descuentan comercialmente al 6% anual, la suma de sus valores actuales en soles es",
+      "opts": [
+        "7 780",
+        "7 820",
+        "7 840",
+        "7 860",
+        "7 900"
+      ],
+      "correct": 1,
+      "explicacion": "1. Descuento letra 1: $Dc_1 = \\frac{3\\ 000 \\times 6 \\times 2}{1\\ 200} = 30$.\n2. Descuento letra 2: $Dc_2 = \\frac{5\\ 000 \\times 6 \\times 6}{1\\ 200} = 150$.\n3. Descuento total: $30 + 150 = 180$.\n4. Suma de valores actuales: $(3\\ 000 + 5\\ 000) - 180 = 7\\ 820$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista evalúa una letra cuyos descuentos comercial y racional difieren en S/ 36. Si el descuento comercial es S/ 180, entonces el valor nominal en soles es",
+      "opts": [
+        "680",
+        "720",
+        "760",
+        "800",
+        "840"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallar $Dr$: como $Dc - Dr = 36$ y $Dc = 180$, entonces $Dr = 180 - 36 = 144$.\n2. Hallar $Vn$: $Vn = \\frac{Dc \\times Dr}{Dc - Dr} = \\frac{180 \\times 144}{36} = 180 \\times 4 = 720$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una letra de S/ 4 000 descontada a una misma tasa faltando 90 días, se comparan el descuento comercial ($Dc$) y el descuento racional ($Dr$). Analice los siguientes enunciados:\nI. $Var$ es mayor que $Vac$.\nII. $Dc$ es mayor que $Dr$.\nIII. $Var - Vac$ es menor que $Dc - Dr$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. I es correcto: $Var > Vac$.\n2. II es correcto: $Dc > Dr$.\n3. III es falso: $Var - Vac$ es exactamente igual a $Dc - Dr$, no menor."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una tienda ofrece un televisor en S/ 2 000 al contado o con una cuota inicial de S/ 500 y dos letras de S/ 800 cada una.",
+      "proposiciones": [
+        {
+          "texto": "La suma de los valores actuales de las dos letras debe ser S/ 1 500.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de los descuentos aplicados a las dos letras es S/ 100.",
+          "correct": true
+        },
+        {
+          "texto": "El precio al contado se obtiene sumando cuota inicial más valores nominales.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $2\\ 000 - 500 = 1\\ 500$ debe ser la suma de valores actuales (Verdadero).\n2. Nominales suman $800 + 800 = 1\\ 600$, luego $D_{\\text{total}} = 1\\ 600 - 1\\ 500 = 100$ (Verdadero).\n3. El precio al contado suma cuota inicial más valores actuales, no nominales (Falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos letras de S/ 3 000 (vence en 2 meses) y S/ 6 000 (vence en 5 meses) se reemplazan por una sola letra de S/ 9 000 mediante vencimiento común en un plazo de ___1___ meses, siendo el resultado más cercano al plazo de la letra de ___2___.",
+      "opts": [
+        [
+          "4",
+          "S/ 6 000"
+        ],
+        [
+          "S/ 6 000",
+          "4"
+        ],
+        [
+          "3,5",
+          "S/ 6 000"
+        ],
+        [
+          "4",
+          "S/ 3 000"
+        ],
+        [
+          "5",
+          "S/ 6 000"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. $tvc = \\frac{3\\ 000(2) + 6\\ 000(5)}{3\\ 000 + 6\\ 000} = \\frac{36\\ 000}{9\\ 000} = 4$ meses.\n2. Al tener mayor peso, el resultado (4) se acerca más al plazo de 5 meses (letra de S/ 6 000)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un comerciante afirma que el descuento comercial de su letra es S/ 120 faltando 4 meses, y deduce que el descuento racional de otra letra de igual nominal y tasa faltando 8 meses será el doble del descuento racional de la primera. El valor correcto del descuento comercial de la primera letra faltando 8 meses en soles es",
+      "opts": [
+        "180",
+        "200",
+        "240",
+        "260",
+        "300"
+      ],
+      "correct": 2,
+      "explicacion": "1. Error del comerciante: el descuento racional no es proporcional al tiempo.\n2. En cambio, el descuento comercial sí es proporcional al tiempo.\n3. Como el tiempo se duplica (de 4 a 8 meses), el descuento comercial se duplica: $2 \\times 120 = 240$."
+    }
+  ]
+}

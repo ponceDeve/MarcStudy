@@ -1,0 +1,1138 @@
+{
+  "curso": "Álgebra",
+  "tema": "Ecuaciones bicuadradas",
+  "glosario": {
+    "ecuación bicuadrada": "Ecuación de cuarto grado con solo potencias pares.",
+    "coeficiente": "Factor numérico que multiplica a una potencia.",
+    "cambio de variable": "Sustitución de una expresión por otra incógnita auxiliar.",
+    "raíces simétricas": "Dos soluciones con igual magnitud y signo opuesto.",
+    "discriminante": "Expresión que determina el tipo de raíces cuadráticas.",
+    "progresión aritmética": "Sucesión con diferencia constante entre términos consecutivos.",
+    "ecuación trinomia": "Ecuación con tres términos de exponentes proporcionales.",
+    "ecuación recíproca": "Ecuación que no se limita a potencias pares.",
+    "ecuación tricuadrada": "Ecuación de grado mayor al cuarto con sustitución.",
+    "número complejo": "Número que surge al extraer raíces de negativos."
+  },
+  "theory": [
+    {
+      "titulo": "Definición básica",
+      "puntos": [
+        {
+          "texto": "La «ecuación bicuadrada» es polinomial de cuarto grado con potencias pares.",
+          "explicacion": "Solo contiene los exponentes cuatro, dos y cero en su incógnita, lo que garantiza que sus soluciones vengan en pares opuestos al elevarlas al cuadrado."
+        },
+        {
+          "texto": "Su «forma general» es $ax^4 + bx^2 + c = 0$ con $a$ no nulo.",
+          "explicacion": "El coeficiente $a$ debe ser diferente de cero para conservar el cuarto grado. Si $a$ valiera cero, la ecuación dejaría de ser bicuadrada y pasaría a ser cuadrática."
+        },
+        {
+          "texto": "Los coeficientes $b$ y $c$ sí pueden ser iguales a cero.",
+          "explicacion": "Aunque falte el término cuadrático o el término independiente, el mayor exponente sigue siendo cuatro y se conserva la estructura par. Por ejemplo, $x^4 - 16 = 0$ tiene $a = 1$, $b = 0$ y $c = -16$, y sigue siendo bicuadrada."
+        },
+        {
+          "texto": "Es un caso particular de la «ecuación trinomia».",
+          "explicacion": "Presenta tres términos cuyos exponentes mantienen la relación $4$, $2$ y $0$, que corresponde al caso en que el exponente intermedio vale dos."
+        },
+        {
+          "texto": "La ecuación es «simétrica» cuando $a$ y $c$ son iguales.",
+          "explicacion": "Esta igualdad entre el coeficiente principal y el término independiente hace que la expresión conserve la misma forma al leer sus coeficientes de izquierda a derecha o al revés. Por ejemplo, en $2x^4 - 5x^2 + 2 = 0$ se cumple $a = c = 2$."
+        },
+        {
+          "texto": "La ecuación es «antisimétrica» cuando $a$ y $c$ son opuestos.",
+          "explicacion": "El coeficiente principal y el término independiente tienen igual magnitud pero signo contrario, es decir, $c = -a$. Por ejemplo, en $3x^4 + 2x^2 - 3 = 0$ se cumple $a = 3$ y $c = -3$."
+        }
+      ]
+    },
+    {
+      "titulo": "Cambio de variable",
+      "puntos": [
+        {
+          "texto": "Se aplica el «cambio de variable» $t = x^2$ para resolverla.",
+          "explicacion": "Reemplazar $x^2$ por una incógnita auxiliar reduce el grado de la ecuación a la mitad sin alterar las potencias pares presentes."
+        },
+        {
+          "texto": "La sustitución produce la cuadrática «$at^2 + bt + c = 0$».",
+          "explicacion": "Como $x^4 = (x^2)^2 = t^2$, el término de cuarto grado pasa a ser cuadrático. En $x^4 - 5x^2 + 4 = 0$, la sustitución da $t^2 - 5t + 4 = 0$."
+        },
+        {
+          "texto": "Primero se resuelve la «ecuación cuadrática» para hallar $t_1$ y $t_2$.",
+          "explicacion": "Al trabajar en segundo grado se pueden aplicar los métodos conocidos de ese tipo de ecuación para obtener los dos valores de la variable auxiliar $t$. En $t^2 - 5t + 4 = 0$, los valores obtenidos son $t_1 = 4$ y $t_2 = 1$."
+        },
+        {
+          "texto": "Luego se extraen raíces cuadradas «positivas y negativas» de $t$.",
+          "explicacion": "Al deshacer el cambio $x^2 = t$, cada valor positivo de $t$ genera dos soluciones opuestas. Si $t_1 = 4$ y $t_2 = 1$, entonces $x = \\pm\\sqrt{4} = \\pm 2$ y $x = \\pm\\sqrt{1} = \\pm 1$."
+        },
+        {
+          "texto": "El método funciona incluso cuando las raíces no son «enteras».",
+          "explicacion": "No requiere tantear divisores enteros del término independiente, porque la ecuación cuadrática auxiliar permite obtener directamente soluciones fraccionarias, irracionales o complejas."
+        },
+        {
+          "texto": "Algunas bicuadradas admiten «factorización» en dos factores cuadráticos.",
+          "explicacion": "Cuando los coeficientes lo permiten, descomponer la expresión de cuarto grado en dos paréntesis de segundo grado ahorra introducir la variable auxiliar. En $x^4 - 5x^2 + 4 = 0$, la factorización da $(x^2 - 4)(x^2 - 1) = 0$."
+        },
+        {
+          "texto": "Este enfoque evita usar «Ruffini» sin raíces enteras.",
+          "explicacion": "La regla de Ruffini depende de encontrar al menos una raíz entera o racional para bajar el grado, mientras que el cambio de variable reduce el grado en cualquier caso."
+        }
+      ]
+    },
+    {
+      "titulo": "Raíces simétricas",
+      "puntos": [
+        {
+          "texto": "Sus cuatro raíces son «simétricas» dos a dos.",
+          "explicacion": "Adoptan la forma $m$, $-m$, $n$ y $-n$ porque cada valor de $t$ produce una raíz y su opuesta al extraer la raíz cuadrada."
+        },
+        {
+          "texto": "La «suma total» de las cuatro raíces vale cero.",
+          "explicacion": "Al agrupar cada raíz con su opuesta se obtiene $(m - m) + (n - n) = 0$. Esta propiedad se cumple en toda ecuación bicuadrada sin importar los valores de sus coeficientes."
+        },
+        {
+          "texto": "La suma «$m^2 + n^2$» equivale a $-\\frac{b}{a}$.",
+          "explicacion": "Los valores $m^2$ y $n^2$ coinciden con $t_1$ y $t_2$ de la cuadrática $at^2 + bt + c = 0$, cuya suma es $-\\frac{b}{a}$. En $x^4 - 5x^2 + 4 = 0$ con raíces $\\pm 2$ y $\\pm 1$, se verifica $2^2 + 1^2 = 5 = -\\frac{-5}{1}$."
+        },
+        {
+          "texto": "El producto «$m^2 \\times n^2$» equivale a $\\frac{c}{a}$.",
+          "explicacion": "Proviene del producto $t_1 \\times t_2 = \\frac{c}{a}$ en la cuadrática transformada. En $x^4 - 5x^2 + 4 = 0$ con raíces $\\pm 2$ y $\\pm 1$, se verifica $2^2 \\times 1^2 = 4 = \\frac{4}{1}$."
+        },
+        {
+          "texto": "El «producto total» de las cuatro raíces vale $\\frac{c}{a}$.",
+          "explicacion": "Al multiplicar las cuatro soluciones simétricas se obtiene $m(-m)n(-n) = (-m^2)(-n^2) = m^2n^2$. Como los signos negativos se cancelan en pareja, el resultado coincide con $\\frac{c}{a}$."
+        },
+        {
+          "texto": "Estas propiedades provienen de la «ecuación cuadrática» transformada.",
+          "explicacion": "Al identificar $t_1 = m^2$ y $t_2 = n^2$ en $at^2 + bt + c = 0$, las relaciones entre raíces y coeficientes de segundo grado se trasladan directamente a las raíces bicuadradas."
+        }
+      ]
+    },
+    {
+      "titulo": "Reconstrucción",
+      "puntos": [
+        {
+          "texto": "Basta conocer «dos raíces» no simétricas $m$ y $n$.",
+          "explicacion": "No hace falta recibir las cuatro soluciones, siempre que las dos dadas no sean opuestas entre sí, porque cada una determina automáticamente a la otra."
+        },
+        {
+          "texto": "La ecuación reconstruida es «$x^4 - (m^2 + n^2)x^2 + m^2n^2 = 0$».",
+          "explicacion": "Esta fórmula arma el polinomio directamente desde los cuadrados de las raíces conocidas. Si $m = 2$ y $n = 3$, entonces $m^2 + n^2 = 4 + 9 = 13$ y $m^2n^2 = 4 \\times 9 = 36$, obteniéndose $x^4 - 13x^2 + 36 = 0$."
+        },
+        {
+          "texto": "Equivale al producto «$(x - m)(x + m)(x - n)(x + n) = 0$».",
+          "explicacion": "Al agrupar cada par opuesto se obtiene $(x^2 - m^2)(x^2 - n^2) = 0$, y al desarrollar ese producto resulta exactamente la fórmula reconstruida."
+        },
+        {
+          "texto": "Funciona porque la «simetría» aporta la raíz opuesta.",
+          "explicacion": "Si un número satisface la ecuación de potencias pares, su negativo también la satisface porque ambos dan el mismo valor al elevarse al cuadrado y a la cuarta."
+        }
+      ]
+    },
+    {
+      "titulo": "Soluciones reales",
+      "puntos": [
+        {
+          "texto": "Tiene hasta «cuatro soluciones reales» según los valores de $t$.",
+          "explicacion": "Al deshacer el cambio $x^2 = t$, la cantidad de raíces reales depende del signo y de la repetición de $t_1$ y $t_2$ en la ecuación cuadrática auxiliar."
+        },
+        {
+          "texto": "Dos valores positivos distintos de $t$ dan «cuatro raíces reales».",
+          "explicacion": "Cada $t$ positivo produce dos raíces reales opuestas, y al ser distintos los dos valores de $t$, ninguna solución se repite."
+        },
+        {
+          "texto": "Un valor positivo y cero dan «tres raíces reales» distintas.",
+          "explicacion": "El valor positivo aporta dos soluciones reales opuestas, mientras que $t = 0$ genera únicamente la raíz cero."
+        },
+        {
+          "texto": "Un positivo doble o uno negativo dan «dos raíces reales».",
+          "explicacion": "Si $t$ es positivo doble, ambas parejas de raíces coinciden en solo dos valores opuestos. Si un $t$ es positivo y otro negativo, el negativo no aporta soluciones reales."
+        },
+        {
+          "texto": "Un valor cero y uno negativo dan «una raíz real».",
+          "explicacion": "Solo el valor $t = 0$ genera la solución real cero, mientras que el valor negativo produce dos soluciones que no son reales."
+        },
+        {
+          "texto": "Dos negativos o «discriminante» negativo dan cero raíces reales.",
+          "explicacion": "En ninguno de estos casos existe un $t$ real mayor o igual que cero, por lo que todas las raíces pertenecen a los números complejos."
+        }
+      ]
+    },
+    {
+      "titulo": "Progresión aritmética",
+      "puntos": [
+        {
+          "texto": "En «progresión aritmética», las cuatro raíces adoptan una forma fija.",
+          "explicacion": "Al combinar la simetría de la ecuación bicuadrada con la diferencia constante entre raíces consecutivas, los cuatro valores quedan determinados por un solo parámetro $r$."
+        },
+        {
+          "texto": "Las raíces ordenadas son «$-3r$, $-r$, $r$ y $3r$».",
+          "explicacion": "Entre cada par consecutivo existe una misma diferencia igual a $2r$, y al mismo tiempo cada raíz positiva tiene su opuesta exacta."
+        },
+        {
+          "texto": "Estas raíces generan la ecuación «$x^4 - 10r^2x^2 + 9r^4 = 0$».",
+          "explicacion": "Se obtiene usando $m = r$ y $n = 3r$ en la reconstrucción: la suma de cuadrados es $r^2 + 9r^2 = 10r^2$ y el producto de cuadrados es $r^2 \\times 9r^2 = 9r^4$. Si $r = 1$, la ecuación es $x^4 - 10x^2 + 9 = 0$."
+        },
+        {
+          "texto": "Sus coeficientes cumplen la condición «$9b^2 = 100ac$».",
+          "explicacion": "En $x^4 - 10r^2x^2 + 9r^4 = 0$ se tiene $a = 1$, $b = -10r^2$ y $c = 9r^4$. Al sustituir resulta $9(-10r^2)^2 = 900r^4$ y $100(1)(9r^4) = 900r^4$, verificando la igualdad."
+        },
+        {
+          "texto": "Esta relación permite hallar «parámetros» sin resolver la ecuación.",
+          "explicacion": "Cuando una bicuadrada contiene una incógnita adicional en sus coeficientes, igualar $9b^2 = 100ac$ despeja ese parámetro de forma directa."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuaciones vecinas",
+      "puntos": [
+        {
+          "texto": "La «ecuación trinomia» $ax^{2n} + bx^n + c = 0$ generaliza el método.",
+          "explicacion": "Conserva la estructura de tres términos con el exponente mayor igual al doble del intermedio, por lo que engloba a la bicuadrada como el caso $n = 2$."
+        },
+        {
+          "texto": "Una trinomia se transforma con «$t = x^n$» para cualquier $n$.",
+          "explicacion": "Al sustituir la potencia intermedia por $t$, el término $x^{2n}$ se convierte en $t^2$ y resulta nuevamente la cuadrática $at^2 + bt + c = 0$."
+        },
+        {
+          "texto": "La «ecuación recíproca» no se limita a potencias pares.",
+          "explicacion": "Se distingue de la bicuadrada porque puede incluir exponentes impares de la incógnita, de modo que sus raíces no necesariamente vienen en pares opuestos."
+        },
+        {
+          "texto": "La «ecuación tricuadrada» es distractor por no tener cuarto grado.",
+          "explicacion": "Aunque también se resuelve mediante cambio de variable hacia una cuadrática, su grado es distinto de cuatro y no cumple la forma general bicuadrada."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al clasificar cuatro expresiones polinomiales de una variable, se analizan los exponentes presentes en:\nI. $3x^4 - 7x^2 + 2 = 0$\nII. $x^4 + 2x^3 - x^2 + 1 = 0$\nIII. $5x^4 + 4x = 0$\nSon ecuaciones bicuadradas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Una ecuación bicuadrada es polinomial de cuarto grado con solo potencias pares. En I los exponentes son 4, 2 y 0, todos pares. II incluye $x^3$ (impar) y III incluye $x^1$ (impar), por lo que quedan descartadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide que la ecuación $(k - 3)x^4 + 5x^2 - 8 = 0$ conserve su naturaleza bicuadrada. Respecto al valor que puede tomar $k$, la condición necesaria es",
+      "opts": [
+        "$k = 3$",
+        "$k \\neq 3$",
+        "$k > 3$",
+        "$k < 3$",
+        "$k = 0$"
+      ],
+      "correct": 1,
+      "explicacion": "En la forma general $ax^4 + bx^2 + c = 0$, el coeficiente principal $a$ debe ser no nulo. Aquí $a = k - 3$, de modo que $k - 3 \\neq 0$ implica $k \\neq 3$. Elegir $k = 3$ la convierte en cuadrática, y exigir signo o $k = 0$ restringe valores válidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa las ecuaciones $2x^4 - 18 = 0$ y $4x^4 + 9x^2 = 0$ y afirma que no son bicuadradas por faltarles un término. Al evaluar dicha afirmación, la conclusión correcta es",
+      "opts": [
+        "Ambas son bicuadradas porque $a$ no es nulo",
+        "Ninguna es bicuadrada por tener dos términos",
+        "Solo la primera es bicuadrada por tener $c$",
+        "Solo la segunda es bicuadrada por tener $b$",
+        "La primera es lineal y la segunda cuadrática"
+      ],
+      "correct": 0,
+      "explicacion": "Los coeficientes $b$ y $c$ sí pueden valer cero mientras $a$ sea diferente de cero y los exponentes sean pares. En $2x^4 - 18 = 0$, $b = 0$; en $4x^4 + 9x^2 = 0$, $c = 0$. Los distractores exigen innecesariamente que $b$ o $c$ no sean nulos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseño requiere expresar $x^4 - 6x^2 + 5 = 0$ como un caso particular de ecuación trinomia $ax^{2n} + bx^n + c = 0$. El valor de $n$ que corresponde a la bicuadrada es",
+      "opts": [
+        "$n = 1$",
+        "$n = 4$",
+        "$n = 2$",
+        "$n = 3$",
+        "$n = 0$"
+      ],
+      "correct": 2,
+      "explicacion": "Los exponentes de la bicuadrada son $4$, $2$ y $0$, que coinciden con $2n$, $n$ y $0$ cuando $n = 2$. Tomar $n = 1$ produce una cuadrática, $n = 4$ genera grado ocho, $n = 3$ genera grado seis y $n = 0$ anula la incógnita."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que la ecuación bicuadrada $5x^4 - 11x^2 + (2m - 1) = 0$ resulte simétrica, el valor que debe asignarse al parámetro $m$ es",
+      "opts": [
+        "$m = 2$",
+        "$m = 5$",
+        "$m = -2$",
+        "$m = 3$",
+        "$m = -3$"
+      ],
+      "correct": 3,
+      "explicacion": "Una ecuación bicuadrada es simétrica cuando $a = c$. Aquí $a = 5$ y $c = 2m - 1$. Igualando: $2m - 1 = 5$, luego $2m = 6$ y $m = 3$. El distractor $m = 2$ proviene de restar 1 en vez de sumar; $m = -2$ resuelve $2m - 1 = -5$ (antisimétrica)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se busca que la ecuación bicuadrada $(p + 1)x^4 + 7x^2 - 4 = 0$ sea antisimétrica. Bajo esa condición, el valor de $p$ es",
+      "opts": [
+        "$p = -5$",
+        "$p = 4$",
+        "$p = -3$",
+        "$p = 5$",
+        "$p = 3$"
+      ],
+      "correct": 4,
+      "explicacion": "Es antisimétrica cuando $a$ y $c$ son opuestos, es decir, $c = -a$. Como $c = -4$, se necesita $a = 4$. Entonces $p + 1 = 4$, lo que da $p = 3$. El error $p = -5$ surge al igualar $a = c = -4$ (simétrica), y $p = 5$ al sumar 1 en lugar de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para reducir el grado de la ecuación $3x^4 - 10x^2 + 3 = 0$ a la mitad manteniendo intacta la estructura de potencias pares, la sustitución que corresponde aplicar es",
+      "opts": [
+        "$t = x^2$",
+        "$t = x^4$",
+        "$t = 2x$",
+        "$t = x$",
+        "$t = 3x^2$"
+      ],
+      "correct": 0,
+      "explicacion": "El cambio de variable estándar es $t = x^2$, porque convierte $x^4 = (x^2)^2$ en $t^2$ y $x^2$ en $t$. Usar $t = x^4$ deja $x^2$ en raíz cuadrada, $t = x$ no reduce el grado y $t = 3x^2$ introduce coeficientes fraccionarios innecesarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sustituir $t = x^2$ en la ecuación $2x^4 - 9x^2 + 4 = 0$, la ecuación cuadrática auxiliar que se obtiene es",
+      "opts": [
+        "$2t^2 + 9t + 4 = 0$",
+        "$2t^2 - 9t + 4 = 0$",
+        "$4t^2 - 9t + 2 = 0$",
+        "$2t^2 - 9t - 4 = 0$",
+        "$t^2 - 9t + 8 = 0$"
+      ],
+      "correct": 1,
+      "explicacion": "Se conserva cada coeficiente original: $a = 2$, $b = -9$ y $c = 4$, cambiando $x^4$ por $t^2$ y $x^2$ por $t$, lo que da $2t^2 - 9t + 4 = 0$. Los distractores alteran signos o intercambian coeficientes erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Luego de aplicar $t = x^2$ en $x^4 - 10x^2 + 9 = 0$, se obtiene $t^2 - 10t + 9 = 0$. Los dos valores de la variable auxiliar $t$ que resuelven esta cuadrática son",
+      "opts": [
+        "$t_1 = -9$ y $t_2 = -1$",
+        "$t_1 = 3$ y $t_2 = 1$",
+        "$t_1 = 9$ y $t_2 = 1$",
+        "$t_1 = 9$ y $t_2 = -1$",
+        "$t_1 = 10$ y $t_2 = 9$"
+      ],
+      "correct": 2,
+      "explicacion": "La cuadrática $t^2 - 10t + 9 = 0$ se factoriza como $(t - 9)(t - 1) = 0$, dando $t_1 = 9$ y $t_2 = 1$. Los valores $-9$ y $-1$ invierten el signo; $3$ y $1$ confunden $t$ con las raíces positivas finales de $x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras resolver la cuadrática auxiliar de una bicuadrada, se obtienen $t_1 = 16$ y $t_2 = 9$. Al deshacer el cambio $x^2 = t$, el conjunto de todas las soluciones reales es",
+      "opts": [
+        "$\\{4; 3\\}$",
+        "$\\{16; -16; 9; -9\\}$",
+        "$\\{4; -4\\}$",
+        "$\\{4; -4; 3; -3\\}$",
+        "$\\{8; -8; 3; -3\\}$"
+      ],
+      "correct": 3,
+      "explicacion": "Como $x^2 = t$, se extraen raíces cuadradas positivas y negativas de cada valor de $t$: de $t_1 = 16$ surgen $x = \\pm 4$, y de $t_2 = 9$ surgen $x = \\pm 3$. El distractor $\\{4; 3\\}$ omite las raíces negativas; $\\{16; -16; 9; -9\\}$ olvida extraer la raíz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la utilidad del cambio de variable $t = x^2$ en una ecuación bicuadrada cuyas soluciones no son enteras, se evalúan:\nI. Permite hallar raíces fraccionarias mediante la cuadrática auxiliar.\nII. Obliga a tantear divisores enteros del término independiente.\nIII. Funciona aunque las soluciones finales sean irracionales.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "El cambio de variable lleva siempre a una ecuación cuadrática, permitiendo obtener soluciones fraccionarias, irracionales o complejas sin tantear divisores enteros. Por eso I y III son correctas, mientras que II es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante prefiere factorizar directamente $x^4 - 13x^2 + 36 = 0$ en dos factores cuadráticos sin introducir la variable auxiliar. La factorización correcta es",
+      "opts": [
+        "$(x^2 - 9)(x^2 - 4) = 0$",
+        "$(x^2 + 9)(x^2 + 4) = 0$",
+        "$(x^2 - 9)(x^2 + 4) = 0$",
+        "$(x^2 - 12)(x^2 - 3) = 0$",
+        "$(x^2 - 6)(x^2 - 6) = 0$"
+      ],
+      "correct": 0,
+      "explicacion": "Se buscan dos números cuyo producto sea $36$ y cuya suma sea $-13$: son $-9$ y $-4$. Al desarrollar $(x^2 - 9)(x^2 - 4)$ se obtiene $x^4 - 13x^2 + 36$. Los distractores fallan en los signos o en la suma/producto requeridos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene la bicuadrada $4x^4 - 5x^2 + 1 = 0$ y una segunda bicuadrada sin raíces enteras. Respecto a evitar la regla de Ruffini mediante el cambio $t = x^2$, la afirmación correcta es",
+      "opts": [
+        "Ruffini funciona siempre sin buscar raíces",
+        "El cambio reduce el grado en cualquier caso",
+        "Ruffini solo evita hallar raíces irracionales",
+        "El cambio solo sirve para raíces enteras",
+        "Ambos métodos exigen una raíz entera previa"
+      ],
+      "correct": 1,
+      "explicacion": "Ruffini requiere encontrar al menos una raíz entera o racional para bajar el grado. En cambio, $t = x^2$ transforma toda bicuadrada en una ecuación de segundo grado independientemente del tipo de raíces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se sabe que $x = 5$ y $x = -2$ son dos soluciones de una ecuación bicuadrada, el par de soluciones faltantes para completar las cuatro raíces es",
+      "opts": [
+        "$5$ y $-2$",
+        "$-5$ y $-2$",
+        "$-5$ y $2$",
+        "$5$ y $2$",
+        "$\\sqrt{5}$ y $\\sqrt{2}$"
+      ],
+      "correct": 2,
+      "explicacion": "Las raíces de una bicuadrada son simétricas dos a dos: si $m$ y $n$ son raíces, entonces $-m$ y $-n$ también lo son. La opuesta de $5$ es $-5$ y la opuesta de $-2$ es $2$. Los distractores repiten signos o aplican raíces innecesarias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación bicuadrada $3x^4 - 17x^2 + 10 = 0$, cuyas cuatro raíces son $x_1, x_2, x_3$ y $x_4$, el valor exacto de la suma $x_1 + x_2 + x_3 + x_4$ es",
+      "opts": [
+        "$\\frac{17}{3}$",
+        "$-\\frac{17}{3}$",
+        "$\\frac{10}{3}$",
+        "$0$",
+        "$17$"
+      ],
+      "correct": 3,
+      "explicacion": "En toda ecuación bicuadrada las cuatro raíces son $m, -m, n$ y $-n$, por lo que $(m - m) + (n - n) = 0$. Los distractores $\\frac{17}{3}$ y $-\\frac{17}{3}$ confunden la suma total con $-\\frac{b}{a}$ (que corresponde a $m^2 + n^2$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las cuatro raíces de $2x^4 - 14x^2 + 12 = 0$ son $m, -m, n$ y $-n$. El valor que corresponde a la expresión $m^2 + n^2$ es",
+      "opts": [
+        "$-7$",
+        "$6$",
+        "$14$",
+        "$-14$",
+        "$7$"
+      ],
+      "correct": 4,
+      "explicacion": "De la cuadrática transformada, $m^2 + n^2 = -\\frac{b}{a}$. Con $a = 2$ y $b = -14$, resulta $-\\frac{-14}{2} = 7$. El distractor $-7$ olvida el signo menos de la fórmula; $6$ calcula $\\frac{c}{a}$ (el producto) y $14$ omite dividir entre $a$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la ecuación bicuadrada $3x^4 - 15x^2 + 27 = 0$ de raíces $m, -m, n$ y $-n$, el valor que se obtiene al calcular $m^2 \\times n^2$ es",
+      "opts": [
+        "$9$",
+        "$5$",
+        "$-9$",
+        "$27$",
+        "$-5$"
+      ],
+      "correct": 0,
+      "explicacion": "El producto de los cuadrados de las raíces no simétricas equivale a $\\frac{c}{a}$. Aquí $a = 3$ y $c = 27$, así que $m^2 \\times n^2 = \\frac{27}{3} = 9$. El distractor $5$ halla la suma $-\\frac{b}{a}$; $-9$ agrega un signo erróneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si las cuatro raíces de $4x^4 - 20x^2 + 16 = 0$ se denotan como $x_1, x_2, x_3$ y $x_4$, el resultado de multiplicarlas todas entre sí ($x_1 \\cdot x_2 \\cdot x_3 \\cdot x_4$) es",
+      "opts": [
+        "$-4$",
+        "$4$",
+        "$5$",
+        "$16$",
+        "$0$"
+      ],
+      "correct": 1,
+      "explicacion": "Por simetría, $m(-m)n(-n) = (-m^2)(-n^2) = m^2n^2 = \\frac{c}{a}$. Como $c = 16$ y $a = 4$, se obtiene $\\frac{16}{4} = 4$. El distractor $-4$ falla en la regla de signos de dos parejas negativas; $5$ calcula $-\\frac{b}{a}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al origen de las propiedades de las raíces en $ax^4 + bx^2 + c = 0$, analice los enunciados:\nI. Provienen de la ecuación cuadrática transformada $at^2 + bt + c = 0$.\nII. Identifican $t_1 = m^2$ y $t_2 = n^2$ para relacionar coeficientes.\nIII. La suma $t_1 + t_2$ equivale al producto total de las cuatro raíces.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Al hacer $t = x^2$, se obtiene $at^2 + bt + c = 0$ con raíces $t_1 = m^2$ y $t_2 = n^2$, trasladando las relaciones de segundo grado (I y II correctas). III es falsa porque $t_1 + t_2 = m^2 + n^2 = -\\frac{b}{a}$, no el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pretende reconstruir una única ecuación bicuadrada entregando solo dos de sus raíces. De los siguientes pares de datos, aquel que SÍ permite reconstruirla sin información adicional es",
+      "opts": [
+        "$3$ y $-3$",
+        "$\\sqrt{2}$ y $-\\sqrt{2}$",
+        "$0$ y $0$",
+        "$3$ y $2$",
+        "$-4$ y $4$"
+      ],
+      "correct": 3,
+      "explicacion": "Para reconstruir una bicuadrada se requieren dos raíces no simétricas $m$ y $n$ (que no sean opuestas). En los distractores, cada par consta de una raíz y su opuesta, aportando en realidad un solo valor de $t$. El par $3$ y $2$ sí define dos valores distintos de $t$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una ecuación bicuadrada tiene entre sus raíces a $m = 2$ y $n = 3$, la ecuación reconstruida con coeficiente principal igual a $1$ es",
+      "opts": [
+        "$x^4 - 5x^2 + 6 = 0$",
+        "$x^4 + 13x^2 + 36 = 0$",
+        "$x^4 - 13x^2 - 36 = 0$",
+        "$x^4 - 36x^2 + 13 = 0$",
+        "$x^4 - 13x^2 + 36 = 0$"
+      ],
+      "correct": 4,
+      "explicacion": "Aplicando $x^4 - (m^2 + n^2)x^2 + m^2n^2 = 0$: con $m = 2$ y $n = 3$, se obtiene $m^2 + n^2 = 4 + 9 = 13$ y $m^2n^2 = 4 \\times 9 = 36$. Resulta $x^4 - 13x^2 + 36 = 0$. El distractor con $5$ y $6$ omitió elevar al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ecuación bicuadrada se plantea como $(x - 4)(x + 4)(x - 1)(x + 1) = 0$. Al agrupar cada par de factores opuestos y desarrollar, la ecuación equivalente que se obtiene es",
+      "opts": [
+        "$x^4 - 17x^2 + 16 = 0$",
+        "$x^4 - 5x^2 + 4 = 0$",
+        "$x^4 + 17x^2 + 16 = 0$",
+        "$x^4 - 16x^2 + 17 = 0$",
+        "$x^4 - 15x^2 - 16 = 0$"
+      ],
+      "correct": 0,
+      "explicacion": "Agrupando cada pareja opuesta: $(x^2 - 16)(x^2 - 1) = 0$. Al desarrollar resulta $x^4 - x^2 - 16x^2 + 16 = x^4 - 17x^2 + 16 = 0$. Los distractores confunden las raíces con sus cuadrados o yerran en el signo del término central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al fundamento que permite reconstruir $ax^4 + bx^2 + c = 0$ usando solo dos raíces no opuestas, evalúe las afirmaciones:\nI. Si $m$ satisface potencias pares, $-m$ también la satisface.\nII. Ambas raíces opuestas producen el mismo valor al elevarse al cuadrado y a la cuarta.\nIII. La simetría obliga a que $m$ y $n$ sean siempre enteros.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "La simetría ocurre porque los exponentes pares eliminan el signo negativo, haciendo que $m$ y $-m$ arrojen los mismos resultados (I y II correctas). III es falsa porque las raíces pueden ser fraccionarias, irracionales o complejas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La cantidad máxima de soluciones reales que puede poseer una ecuación bicuadrada $ax^4 + bx^2 + c = 0$ queda determinada directamente por",
+      "opts": [
+        "El signo del coeficiente principal únicamente",
+        "La suma de las cuatro raíces",
+        "Los signos y repetición de $t_1$ y $t_2$",
+        "El valor absoluto del término independiente",
+        "La igualdad entre $b$ y $c$"
+      ],
+      "correct": 2,
+      "explicacion": "Al deshacer $x^2 = t$, cada $t$ positivo da dos raíces reales opuestas, $t = 0$ da una raíz real (cero) y $t$ negativo no aporta raíces reales. Por ello la cantidad de soluciones reales (hasta cuatro) depende de los signos y repetición de $t_1$ y $t_2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación bicuadrada $x^4 - 7x^2 + 12 = 0$, la cuadrática auxiliar $t^2 - 7t + 12 = 0$ arroja $t_1 = 4$ y $t_2 = 3$. La cantidad de soluciones reales distintas de la bicuadrada es",
+      "opts": [
+        "$2$",
+        "$3$",
+        "$1$",
+        "$4$",
+        "$0$"
+      ],
+      "correct": 3,
+      "explicacion": "Como $t_1 = 4$ y $t_2 = 3$ son dos valores positivos y distintos, cada uno genera dos raíces reales opuestas ($\\pm 2$ y $\\pm\\sqrt{3}$), totalizando $4$ soluciones reales distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al transformar la bicuadrada $x^4 - 9x^2 = 0$ mediante $t = x^2$, se obtiene $t^2 - 9t = 0$ con $t_1 = 9$ y $t_2 = 0$. El número de soluciones reales distintas es",
+      "opts": [
+        "$4$",
+        "$2$",
+        "$1$",
+        "$0$",
+        "$3$"
+      ],
+      "correct": 4,
+      "explicacion": "El valor positivo $t_1 = 9$ aporta dos soluciones reales opuestas ($3$ y $-3$), mientras que $t_2 = 0$ aporta una sola solución ($0$). En total hay $3$ soluciones reales distintas: $-3$, $0$ y $3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere dos ecuaciones bicuadradas: la primera tiene $t_1 = t_2 = 5$ en su auxiliar y la segunda tiene $t_1 = 4$ y $t_2 = -1$. Sobre la cantidad de soluciones reales distintas de ambas, se cumple que",
+      "opts": [
+        "Ambas tienen exactamente dos raíces reales",
+        "La primera tiene cuatro y la segunda dos",
+        "La primera tiene una y la segunda cuatro",
+        "Ambas tienen exactamente tres raíces reales",
+        "La primera tiene dos y la segunda cero"
+      ],
+      "correct": 0,
+      "explicacion": "Un valor de $t$ positivo doble produce dos parejas idénticas, es decir, solo dos raíces reales opuestas ($\\pm\\sqrt{5}$). Un valor positivo y uno negativo solo aportan las dos raíces del positivo ($\\pm 2$), porque el negativo no tiene raíz real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver una bicuadrada cuya auxiliar tiene soluciones $t_1 = 0$ y $t_2 = -7$, la cantidad de raíces reales obtenidas es",
+      "opts": [
+        "$2$",
+        "$1$",
+        "$0$",
+        "$3$",
+        "$4$"
+      ],
+      "correct": 1,
+      "explicacion": "El valor $t_1 = 0$ produce únicamente la solución real $x = 0$, mientras que $t_2 = -7$ genera dos soluciones complejas que no son reales. Por lo tanto, solo existe $1$ raíz real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan dos ecuaciones bicuadradas:\nI. $x^4 + 5x^2 + 6 = 0$, cuya auxiliar tiene $t_1 = -2$ y $t_2 = -3$.\nII. $x^4 + 2x^2 + 5 = 0$, cuya auxiliar tiene discriminante negativo.\nIII. $x^4 - 4x^2 + 4 = 0$, cuya auxiliar tiene $t_1 = t_2 = 2$.\nNo tienen ninguna solución real",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Cuando los dos valores de $t$ son negativos (caso I) o el discriminante es negativo (caso II), no existe ningún $t$ real mayor o igual que cero y todas las raíces son complejas. En III, $t = 2$ sí produce dos raíces reales opuestas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si las cuatro raíces reales de una ecuación bicuadrada están en progresión aritmética, estas quedan determinadas por un único parámetro $r$ debido a",
+      "opts": [
+        "Que el término independiente es nulo",
+        "Que $a$ y $c$ son siempre opuestos",
+        "Que el discriminante es siempre cero",
+        "La simetría más la diferencia constante",
+        "Que una raíz vale siempre cero"
+      ],
+      "correct": 3,
+      "explicacion": "Al combinar la simetría de toda bicuadrada (pares opuestos) con la condición de diferencia constante entre raíces consecutivas, las cuatro soluciones quedan fijadas únicamente en función de $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que las cuatro raíces de una ecuación bicuadrada forman una progresión aritmética y que la menor raíz positiva es $2$, las cuatro raíces ordenadas de menor a mayor son",
+      "opts": [
+        "$-4, -2, 2, 4$",
+        "$-8, -2, 2, 8$",
+        "$-3, -2, 2, 3$",
+        "$-6, -4, 4, 6$",
+        "$-6, -2, 2, 6$"
+      ],
+      "correct": 4,
+      "explicacion": "En progresión aritmética las raíces ordenadas son $-3r, -r, r$ y $3r$. Si la menor raíz positiva es $r = 2$, entonces $3r = 6$, dando $-6, -2, 2$ y $6$, con diferencia constante igual a $2r = 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en una ecuación bicuadrada con raíces en progresión aritmética se tiene $r = 2$, la ecuación mónica que generan sus cuatro raíces es",
+      "opts": [
+        "$x^4 - 40x^2 + 144 = 0$",
+        "$x^4 - 20x^2 + 36 = 0$",
+        "$x^4 - 40x^2 + 36 = 0$",
+        "$x^4 - 10x^2 + 9 = 0$",
+        "$x^4 - 20x^2 + 144 = 0$"
+      ],
+      "correct": 0,
+      "explicacion": "La identidad general es $x^4 - 10r^2x^2 + 9r^4 = 0$. Sustituyendo $r = 2$: $10r^2 = 10(4) = 40$ y $9r^4 = 9(16) = 144$. Resulta $x^4 - 40x^2 + 144 = 0$. Los distractores olvidan elevar $r$ al cuadrado o a la cuarta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista evalúa la ecuación $x^4 - 30x^2 + k = 0$ sabiendo que sus cuatro raíces están en progresión aritmética. Aplicando la relación entre coeficientes, el valor de $k$ es",
+      "opts": [
+        "$27$",
+        "$81$",
+        "$90$",
+        "$100$",
+        "$9$"
+      ],
+      "correct": 1,
+      "explicacion": "Las raíces en progresión aritmética cumplen $9b^2 = 100ac$. Con $a = 1$, $b = -30$ y $c = k$, se tiene $9(-30)^2 = 100(1)(k)$. Esto da $9(900) = 100k$, luego $8100 = 100k$ y $k = 81$. El distractor $27$ divide mal o confunde el exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $x^4 - 10x^2 + (m + 1) = 0$, las cuatro raíces están en progresión aritmética. Para determinar el valor de $m$ sin resolver toda la ecuación, el procedimiento válido da",
+      "opts": [
+        "$m = 9$",
+        "$m = 10$",
+        "$m = 8$",
+        "$m = -8$",
+        "$m = 0$"
+      ],
+      "correct": 2,
+      "explicacion": "Aplicando $9b^2 = 100ac$ directamente: $9(-10)^2 = 100(1)(m + 1)$. Así $900 = 100(m + 1)$, luego $9 = m + 1$ y $m = 8$. El distractor $m = 9$ olvida restar $1$ después de hallar $m + 1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al examinar tres ecuaciones de una variable:\nI. $x^6 - 9x^3 + 8 = 0$\nII. $x^8 - 17x^4 + 16 = 0$\nIII. $x^5 - 3x^2 + 2 = 0$\nCorresponden a ecuaciones trinomias $ax^{2n} + bx^n + c = 0$ que generalizan el método",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "En una ecuación trinomia el mayor exponente es el doble del intermedio. En I ($6 = 2 \\times 3$) y II ($8 = 2 \\times 4$) sí se cumple. En III, $5$ no es el doble de $2$, por lo que queda descartada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para transformar la ecuación trinomia $x^6 - 9x^3 + 8 = 0$ en una cuadrática $at^2 + bt + c = 0$, la sustitución adecuada es",
+      "opts": [
+        "$t = x^2$",
+        "$t = x^6$",
+        "$t = x$",
+        "$t = x^4$",
+        "$t = x^3$"
+      ],
+      "correct": 4,
+      "explicacion": "En la trinomia $ax^{2n} + bx^n + c = 0$ se usa $t = x^n$. Aquí $n = 3$, así que $t = x^3$ transforma $x^6$ en $t^2$ y produce $t^2 - 9t + 8 = 0$. Usar $t = x^2$ no reduce $x^3$ a $t$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa una ecuación de cuarto grado que contiene términos en $x^3$ y $x^1$, pero sus coeficientes extremos coinciden. Dicha ecuación se descarta como bicuadrada y se reconoce como",
+      "opts": [
+        "Ecuación recíproca con potencias impares",
+        "Ecuación bicuadrada simétrica completa",
+        "Ecuación bicuadrada antisimétrica de cuarto grado",
+        "Ecuación trinomia de exponente par",
+        "Ecuación cuadrática con cambio auxiliar"
+      ],
+      "correct": 0,
+      "explicacion": "La ecuación recíproca no se limita a potencias pares y puede incluir términos en $x^3$ y $x^1$. Por esta razón sus raíces no necesariamente vienen en pares opuestos y no pertenece a las bicuadradas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un problema muestra una ecuación que se resuelve con cambio de variable hacia una cuadrática, pero se descarta como bicuadrada por tener grado distinto de cuatro. Ese distractor corresponde a una",
+      "opts": [
+        "Ecuación bicuadrada simétrica",
+        "Ecuación tricuadrada",
+        "Ecuación bicuadrada antisimétrica",
+        "Ecuación cuadrática auxiliar",
+        "Ecuación con raíces simétricas"
+      ],
+      "correct": 1,
+      "explicacion": "La ecuación tricuadrada también admite una sustitución que la lleva a segundo grado, pero funciona como distractor respecto a la bicuadrada porque su grado es distinto de cuatro y no cumple la forma $ax^4 + bx^2 + c = 0$."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ecuación bicuadrada mónica tiene entre sus raíces no simétricas a $m = 2$ y $n = 3$. Al reconstruir la ecuación y calcular la suma de sus coeficientes $a + b + c$, se obtiene",
+      "opts": [
+        "24",
+        "13",
+        "36",
+        "50",
+        "18"
+      ],
+      "correct": 0,
+      "explicacion": "1. Usando la reconstrucción con $m = 2$ y $n = 3$, calculamos $m^2 + n^2 = 4 + 9 = 13$ y $m^2n^2 = 4 \\times 9 = 36$.\n2. La ecuación es $x^4 - 13x^2 + 36 = 0$, con $a = 1$, $b = -13$ y $c = 36$.\n3. Sumamos los coeficientes: $1 + (-13) + 36 = 24$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analiza la ecuación bicuadrada $2x^4 - 10x^2 + 8 = 0$ de raíces $m, -m, n$ y $-n$.",
+      "proposiciones": [
+        {
+          "texto": "La ecuación auxiliar es $t^2 - 5t + 4 = 0$ al dividir entre 2.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de las cuatro raíces de la ecuación vale $5$.",
+          "correct": false
+        },
+        {
+          "texto": "La ecuación tiene exactamente cuatro raíces reales distintas.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al hacer $t = x^2$ resulta $2t^2 - 10t + 8 = 0$, equivalente a $t^2 - 5t + 4 = 0$ (verdadera).\n2. La suma total de las cuatro raíces simétricas siempre vale $0$, no $5$ (falsa).\n3. De $(t - 4)(t - 1) = 0$ salen $t_1 = 4$ y $t_2 = 1$, ambos positivos distintos, dando cuatro raíces reales distintas: $\\pm 2$ y $\\pm 1$ (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En la bicuadrada $x^4 - 20x^2 + 64 = 0$, la sustitución ___1___ produce la cuadrática con raíces $t_1 = 16$ y $t_2 = 4$, por lo que $m^2 + n^2$ vale ___2___ y el producto total de las cuatro raíces vale ___3___.",
+      "opts": [
+        [
+          "$t = x^2$",
+          "64",
+          "20"
+        ],
+        [
+          "$t = x^2$",
+          "20",
+          "64"
+        ],
+        [
+          "$t = x$",
+          "20",
+          "64"
+        ],
+        [
+          "$t = x^2$",
+          "-20",
+          "64"
+        ],
+        [
+          "$t = x^4$",
+          "64",
+          "20"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. El cambio de variable estándar es $t = x^2$.\n2. La suma de cuadrados $m^2 + n^2 = -\\frac{b}{a} = -\\frac{-20}{1} = 20$, igual a $16 + 4$.\n3. El producto de las cuatro raíces es $\\frac{c}{a} = \\frac{64}{1} = 64$, igual a $16 \\times 4$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada ecuación bicuadrada con la clasificación o propiedad que le corresponde.",
+      "columnaA": [
+        "1. $3x^4 - 7x^2 + 3 = 0$",
+        "2. $4x^4 + 9x^2 - 4 = 0$",
+        "3. $x^4 + 5x^2 + 6 = 0$"
+      ],
+      "columnaB": [
+        "a) Antisimétrica con $a$ y $c$ opuestos",
+        "b) Cero soluciones reales",
+        "c) Simétrica con $a = c$"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $3x^4 - 7x^2 + 3 = 0$ se cumple $a = c = 3$, es simétrica (1c).\n2. En $4x^4 + 9x^2 - 4 = 0$ se cumple $a = 4$ y $c = -4$, es antisimétrica (2a).\n3. En $x^4 + 5x^2 + 6 = 0$ la auxiliar $(t + 2)(t + 3) = 0$ da dos negativos ($t = -2, -3$), así que tiene cero soluciones reales (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bicuadrada tiene raíces en progresión aritmética y cumple $x^4 - 20x^2 + k = 0$. El valor de $k$ que hace posible dicha progresión es",
+      "opts": [
+        "20",
+        "18",
+        "72",
+        "36",
+        "9"
+      ],
+      "correct": 3,
+      "explicacion": "1. En progresión aritmética las raíces cumplen $9b^2 = 100ac$.\n2. Sustituimos $a = 1$, $b = -20$ y $c = k$: $9(-20)^2 = 100(1)(k)$.\n3. Operamos: $9(400) = 100k$, luego $3600 = 100k$ y $k = 36$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un terreno rectangular se modela con una ecuación bicuadrada $x^4 - 25x^2 + 144 = 0$, donde las soluciones positivas representan dos longitudes posibles en metros.",
+      "proposiciones": [
+        {
+          "texto": "La ecuación auxiliar tiene raíces $t_1 = 16$ y $t_2 = 9$.",
+          "correct": true
+        },
+        {
+          "texto": "Las dos longitudes positivas posibles son $4$ m y $3$ m.",
+          "correct": true
+        },
+        {
+          "texto": "El producto de las cuatro raíces de la ecuación vale $-144$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Con $t = x^2$ resulta $t^2 - 25t + 144 = 0 = (t - 16)(t - 9)$, dando $t_1 = 16$ y $t_2 = 9$ (verdadera).\n2. Extrayendo raíces cuadradas positivas: $\\sqrt{16} = 4$ y $\\sqrt{9} = 3$ (verdadera).\n3. El producto total es $\\frac{c}{a} = \\frac{144}{1} = 144$, positivo porque los signos negativos se cancelan en pareja (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un diseño simétrico tiene como soluciones reales positivas a $2$ y $5$ metros. Al reconstruir su ecuación bicuadrada mónica, el coeficiente $b$ resulta ___1___, el término independiente $c$ resulta ___2___ y las otras dos soluciones son ___3___.",
+      "opts": [
+        [
+          "-29",
+          "100",
+          "-2 y 5"
+        ],
+        [
+          "29",
+          "100",
+          "-2 y -5"
+        ],
+        [
+          "-7",
+          "10",
+          "-2 y -5"
+        ],
+        [
+          "-29",
+          "-100",
+          "-2 y -5"
+        ],
+        [
+          "-29",
+          "100",
+          "-2 y -5"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Con $m = 2$ y $n = 5$, calculamos $m^2 + n^2 = 4 + 25 = 29$, por lo que $b = -(m^2 + n^2) = -29$.\n2. El término independiente es $c = m^2n^2 = 4 \\times 25 = 100$.\n3. Por simetría dos a dos, las otras dos soluciones son $-2$ y $-5$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En el análisis de la ecuación $x^4 + bx^2 + c = 0$, relacione cada par de valores obtenidos en su auxiliar $t^2 + bt + c = 0$ con la cantidad de soluciones reales resultantes.",
+      "columnaA": [
+        "1. $t_1 = 9$ y $t_2 = 0$",
+        "2. $t_1 = 0$ y $t_2 = -4$",
+        "3. $t_1 = 9$ y $t_2 = -4$"
+      ],
+      "columnaB": [
+        "a) Dos raíces reales opuestas",
+        "b) Tres raíces reales distintas",
+        "c) Una sola raíz real"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Con $t_1 = 9$ y $t_2 = 0$ salen $-3, 0$ y $3$, es decir, tres raíces reales distintas (1b).\n2. Con $t_1 = 0$ y $t_2 = -4$ solo el cero es real, dando una sola raíz real (2c).\n3. Con $t_1 = 9$ y $t_2 = -4$ solo el positivo aporta soluciones reales ($\\pm 3$), dando dos raíces reales opuestas (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, las cuatro alturas de prueba (en metros) que satisfacen la ecuación $x^4 - 26x^2 + 25 = 0$ se filtran conservando solo las positivas. La diferencia entre la mayor y la menor altura positiva es",
+      "opts": [
+        "24",
+        "6",
+        "5",
+        "4",
+        "2"
+      ],
+      "correct": 3,
+      "explicacion": "1. Con $t = x^2$, la cuadrática $t^2 - 26t + 25 = 0$ se factoriza como $(t - 25)(t - 1) = 0$.\n2. Los valores auxiliares son $t_1 = 25$ y $t_2 = 1$.\n3. Las raíces positivas son $\\sqrt{25} = 5$ y $\\sqrt{1} = 1$.\n4. Su diferencia es $5 - 1 = 4$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un código de calibración usa la ecuación bicuadrada $x^4 - 10x^2 + 9 = 0$ para generar cuatro marcas numéricas en una regla.",
+      "proposiciones": [
+        {
+          "texto": "Las cuatro marcas ordenadas forman una progresión aritmética con $r = 1$.",
+          "correct": true
+        },
+        {
+          "texto": "La diferencia entre dos marcas consecutivas cualesquiera es $1$.",
+          "correct": false
+        },
+        {
+          "texto": "Los coeficientes cumplen $9b^2 = 100ac$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Resolviendo $t^2 - 10t + 9 = 0$ se obtienen $t = 9, 1$, así que las marcas son $-3, -1, 1$ y $3$, que coinciden con $-3r, -r, r, 3r$ para $r = 1$ (verdadera).\n2. La diferencia entre marcas consecutivas es $2r = 2$, no $1$ (falsa).\n3. Verificando coeficientes: $9(-10)^2 = 900$ y $100(1)(9) = 900$ (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al resolver $x^4 - 50x^2 + k = 0$ sabiendo que sus raíces están en progresión aritmética, primero se aplica la condición ___1___, de donde se despeja $k =$ ___2___, y el parámetro $r$ positivo de la progresión resulta ___3___.",
+      "opts": [
+        [
+          "$9b^2 = 100ac$",
+          "225",
+          "5"
+        ],
+        [
+          "$9b^2 = 100ac$",
+          "25",
+          "5"
+        ],
+        [
+          "$b^2 = 4ac$",
+          "225",
+          "5"
+        ],
+        [
+          "$9b^2 = 100ac$",
+          "50",
+          "5"
+        ],
+        [
+          "$9b^2 = 100ac$",
+          "225",
+          "$\\sqrt{5}$"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. La condición entre coeficientes para progresión aritmética es $9b^2 = 100ac$.\n2. Sustituyendo $a = 1$, $b = -50$ y $c = k$: $9(2500) = 100k$, dando $k = 225$.\n3. Comparando con $x^4 - 10r^2x^2 + 9r^4 = 0$, se tiene $10r^2 = 50$, luego $r^2 = 5$ y $r = \\sqrt{5}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada error cometido al resolver una ecuación bicuadrada con la consecuencia correcta que genera.",
+      "columnaA": [
+        "1. Omitir el signo menos al calcular $x$ desde $t = 9$",
+        "2. Usar $a = 0$ al despejar un parámetro",
+        "3. Tomar dos raíces opuestas para reconstruir"
+      ],
+      "columnaB": [
+        "a) No se pueden determinar los cuatro valores",
+        "b) La ecuación deja de ser de cuarto grado",
+        "c) Se pierden dos soluciones reales"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Al deshacer $x^2 = t$ deben extraerse raíces positivas y negativas; omitir el signo menos pierde soluciones reales (1c).\n2. En $ax^4 + bx^2 + c = 0$, si $a = 0$ desaparece el cuarto grado (2b).\n3. Para reconstruir se necesitan dos raíces no simétricas; dos opuestas no determinan el segundo par (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una ecuación bicuadrada $2x^4 - 10x^2 + 8 = 0$ de raíces $m, -m, n$ y $-n$, se calcula primero $A = m^2 + n^2$ y luego $B = m^2 \\times n^2$. El valor numérico de la expresión $A + B$ es",
+      "opts": [
+        "18",
+        "9",
+        "1",
+        "14",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. En la ecuación $2x^4 - 10x^2 + 8 = 0$ tenemos $a = 2$, $b = -10$ y $c = 8$.\n2. Calculamos $A = m^2 + n^2 = -\\frac{b}{a} = -\\frac{-10}{2} = 5$.\n3. Calculamos $B = m^2 \\times n^2 = \\frac{c}{a} = \\frac{8}{2} = 4$.\n4. Sumamos: $A + B = 5 + 4 = 9$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante resuelve la ecuación trinomia $x^6 - 9x^3 + 8 = 0$ comparándola con una bicuadrada.",
+      "proposiciones": [
+        {
+          "texto": "No es una ecuación bicuadrada porque su grado es seis.",
+          "correct": true
+        },
+        {
+          "texto": "El cambio $t = x^3$ la transforma en $t^2 - 9t + 8 = 0$.",
+          "correct": true
+        },
+        {
+          "texto": "Sus soluciones reales necesariamente vienen en pares simétricos opuestos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Una bicuadrada tiene exactamente cuarto grado y potencias pares, mientras que esta tiene grado seis y exponente impar $3$ (verdadera).\n2. Como $6 = 2 \\times 3$, sustituir $t = x^3$ da $t^2 - 9t + 8 = 0$ (verdadera).\n3. De $t = 8$ y $t = 1$ se obtienen $x = 2$ y $x = 1$, que no son pares opuestos porque el exponente $3$ es impar (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La ecuación $x^4 - 13x^2 + 36 = 0$ se factoriza como ___1___. Por ello, la suma de sus cuatro raíces es ___2___ y su producto total es ___3___.",
+      "opts": [
+        [
+          "$(x^2 - 9)(x^2 - 4) = 0$",
+          "13",
+          "36"
+        ],
+        [
+          "$(x^2 + 9)(x^2 + 4) = 0$",
+          "0",
+          "36"
+        ],
+        [
+          "$(x^2 - 9)(x^2 - 4) = 0$",
+          "0",
+          "36"
+        ],
+        [
+          "$(x^2 - 9)(x^2 - 4) = 0$",
+          "0",
+          "-36"
+        ],
+        [
+          "$(x^2 - 6)(x^2 - 6) = 0$",
+          "0",
+          "36"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Buscando dos números con suma $-13$ y producto $36$ hallamos $-9$ y $-4$, dando $(x^2 - 9)(x^2 - 4) = 0$.\n2. Por simetría dos a dos, la suma total de las cuatro raíces vale $0$.\n3. El producto total vale $\\frac{c}{a} = \\frac{36}{1} = 36$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada ecuación con el método o criterio que permite identificarla o resolverla correctamente.",
+      "columnaA": [
+        "1. $2x^4 - 5x^2 + 2 = 0$",
+        "2. $x^4 - 10x^2 + 9 = 0$",
+        "3. $x^4 + 2x^3 + 2x + 1 = 0$"
+      ],
+      "columnaB": [
+        "a) Raíces en progresión aritmética ($9b^2 = 100ac$)",
+        "b) Se descarta por ser recíproca con impares",
+        "c) Bicuadrada simétrica resoluble con $t = x^2$"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. En $2x^4 - 5x^2 + 2 = 0$ se cumple $a = c = 2$ y solo hay potencias pares (1c).\n2. En $x^4 - 10x^2 + 9 = 0$ se cumple $9(-10)^2 = 100(1)(9) = 900$, raíces en progresión aritmética (2a).\n3. En $x^4 + 2x^3 + 2x + 1 = 0$ aparecen $x^3$ y $x$, por lo que es recíproca y no bicuadrada (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ecuación bicuadrada mónica y simétrica tiene coeficiente principal $a = 1$ y término independiente $c = 9$. No cumple $9b^2 = 100ac$, pero si se ajusta $a = 9$ manteniendo $c = 9$ y $b < 0$ para que sus raíces estén en progresión aritmética, el valor absoluto de $b$ es",
+      "opts": [
+        "10",
+        "18",
+        "9",
+        "20",
+        "30"
+      ],
+      "correct": 4,
+      "explicacion": "1. Con $a = 9$ y $c = 9$ (simétrica), aplicamos $9b^2 = 100ac$.\n2. Sustituimos: $9b^2 = 100(9)(9)$, luego $b^2 = 100(9) = 900$.\n3. Extrayendo la raíz cuadrada se obtiene $|b| = \\sqrt{900} = 30$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se compara la ecuación $E_1$: $x^4 - 8x^2 + 16 = 0$ con la ecuación $E_2$: $x^4 - 4x^2 = 0$ mediante el cambio $t = x^2$.",
+      "proposiciones": [
+        {
+          "texto": "$E_1$ tiene una raíz doble $t = 4$ en su auxiliar y solo dos raíces reales distintas.",
+          "correct": true
+        },
+        {
+          "texto": "$E_2$ tiene $t_1 = 4$ y $t_2 = 0$ en su auxiliar y tres raíces reales distintas.",
+          "correct": true
+        },
+        {
+          "texto": "En ambas ecuaciones, la suma de los cuadrados $m^2 + n^2$ es igual.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En $E_1$, $(t - 4)^2 = 0$ da $t = 4$ doble, produciendo solo $x = \\pm 2$ (verdadera).\n2. En $E_2$, $t(t - 4) = 0$ da $t = 4$ y $t = 0$, produciendo $-2, 0$ y $2$ (verdadera).\n3. En $E_1$, $m^2 + n^2 = 8$; en $E_2$, $m^2 + n^2 = 4$ (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para la bicuadrada $x^4 + (k - 10)x^2 + 9 = 0$ cuyas raíces están en progresión aritmética con $b < 0$, el valor de $b$ es ___1___, por lo que $k$ resulta ___2___ y la mayor raíz positiva vale ___3___.",
+      "opts": [
+        [
+          "-10",
+          "0",
+          "3"
+        ],
+        [
+          "10",
+          "0",
+          "3"
+        ],
+        [
+          "-10",
+          "20",
+          "3"
+        ],
+        [
+          "-10",
+          "0",
+          "1"
+        ],
+        [
+          "-9",
+          "1",
+          "3"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Aplicando $9b^2 = 100ac$ con $a = 1$ y $c = 9$: $9b^2 = 900$, luego $b^2 = 100$. Como $b < 0$, $b = -10$.\n2. Igualando $k - 10 = -10$ se obtiene $k = 0$.\n3. La ecuación es $x^4 - 10x^2 + 9 = 0$, con raíces $-3, -1, 1$ y $3$, así que la mayor raíz positiva vale $3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $m = 1$ y $n = 3$ son dos raíces no simétricas de una bicuadrada mónica, se verifica si sus cuatro raíces forman progresión aritmética. Si se forma otra bicuadrada mónica con $m' = 2$ y $n' = 6$, la suma de los términos independientes $c + c'$ de ambas ecuaciones es",
+      "opts": [
+        "9",
+        "153",
+        "45",
+        "144",
+        "50"
+      ],
+      "correct": 1,
+      "explicacion": "1. Primera ecuación ($m = 1, n = 3$): $c = m^2n^2 = 1^2 \\times 3^2 = 9$.\n2. Segunda ecuación ($m' = 2, n' = 6$): $c' = (m')^2(n')^2 = 2^2 \\times 6^2 = 4 \\times 36 = 144$.\n3. Ambas están en progresión aritmética porque $n = 3m$ y $n' = 3m'$.\n4. La suma de los términos independientes es $c + c' = 9 + 144 = 153$."
+    }
+  ]
+}

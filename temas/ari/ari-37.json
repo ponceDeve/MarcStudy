@@ -1,0 +1,925 @@
+{
+  "curso": "Aritmética",
+  "tema": "Variaciones",
+  "glosario": {
+    "Variación simple": "Ordenación sin repetir de elementos elegidos.",
+    "Variación con repetición": "Grupo ordenado donde los elementos pueden repetirse.",
+    "Factorial": "Producto de enteros consecutivos desde uno hasta n.",
+    "Permutación": "Ordenación de todos los elementos disponibles.",
+    "Combinación": "Selección de elementos donde no importa el orden.",
+    "Restricción posicional": "Condición que limita elementos en un lugar.",
+    "Principio de multiplicación": "Regla que multiplica opciones de partes sucesivas."
+  },
+  "theory": [
+    {
+      "titulo": "Variaciones sin repetición",
+      "puntos": [
+        {
+          "texto": "La «variación simple» ordena k elementos distintos entre n disponibles.",
+          "explicacion": "Se usa cuando de un total de n elementos distintos solo se seleccionan k lugares y la ubicación de cada elemento sí altera el resultado. El símbolo n representa la cantidad total disponible y k la cantidad de posiciones elegidas en cada grupo."
+        },
+        {
+          "texto": "La fórmula de «variación simple» es $V(n,k) = \\frac{n!}{(n-k)!}$.",
+          "explicacion": "Aquí V indica variación simple y el signo ! representa el factorial, que multiplica enteros consecutivos hasta el número indicado. Con n = 5 y k = 2 se calcula $V(5,2) = \\frac{5!}{(5-2)!} = \\frac{5!}{3!} = \\frac{120}{6} = 20$ agrupaciones ordenadas posibles."
+        },
+        {
+          "texto": "El cálculo equivale a multiplicar k factores consecutivos decrecientes.",
+          "explicacion": "Al simplificar los factoriales, el cociente se reduce a iniciar en n y bajar de uno en uno hasta completar k factores. Para n = 5 y k = 2 se multiplican dos factores desde 5, obteniendo 5 × 4 = 20 sin desarrollar todo el factorial."
+        },
+        {
+          "texto": "La condición exige $0 \\le k \\le n$ sin repetir elementos.",
+          "explicacion": "No se pueden elegir más elementos distintos de los que existen en el conjunto ni repetir un mismo elemento en dos posiciones del mismo grupo. Si k fuera mayor que n, la diferencia n - k sería negativa y no se cumpliría la condición."
+        },
+        {
+          "texto": "Se aplica cuando el «orden» importa en el resultado.",
+          "explicacion": "Esta regla se reconoce en situaciones donde cada puesto cumple una función diferente, como asignar podios o cargos distintos entre varias personas. Si se intercambian las personas en esos puestos, cambia el resultado obtenido."
+        },
+        {
+          "texto": "Dos grupos difieren al cambiar un elemento o su «orden».",
+          "explicacion": "Incluso con los mismos k elementos elegidos, alterar su secuencia produce una nueva variación simple. Por eso un grupo se distingue tanto por quiénes lo integran como por el lugar exacto que ocupa cada uno."
+        },
+        {
+          "texto": "Cada elección reduce en uno las «opciones restantes».",
+          "explicacion": "Como no se permiten repeticiones, el elemento colocado en el primer lugar deja de estar disponible para el segundo y así sucesivamente. Ese descenso constante en las opciones disponibles explica por qué los factores bajan de uno en uno."
+        },
+        {
+          "texto": "Cuando k = n, la variación equivale a las «permutaciones».",
+          "explicacion": "Si se toman todos los elementos disponibles, la expresión n - k resulta cero y el cálculo se reduce al factorial del total, representado como n!. Con n = 3 y k = 3 se obtiene 3! = 6 ordenaciones completas."
+        }
+      ]
+    },
+    {
+      "titulo": "Variaciones con repetición",
+      "puntos": [
+        {
+          "texto": "La «variación con repetición» ordena k elementos que pueden repetirse.",
+          "explicacion": "Se emplea cuando el orden de las posiciones sigue siendo relevante, pero un mismo elemento del conjunto inicial de n opciones puede aparecer varias veces dentro del mismo grupo."
+        },
+        {
+          "texto": "La fórmula de «variación con repetición» es $VR(n,k) = n^k$.",
+          "explicacion": "Aquí VR designa la variación con repetición de n opciones disponibles colocadas en k posiciones. Con focos que tienen n = 2 estados (encendido o apagado) en k = 3 lugares se obtiene $VR(2,3) = 2^3 = 2 \\times 2 \\times 2 = 8$ configuraciones ordenadas."
+        },
+        {
+          "texto": "Cada elemento puede repetirse en las «k posiciones» sin límite.",
+          "explicacion": "Una misma opción está habilitada para volver a aparecer en cualquiera de los lugares siguientes, incluso en todos a la vez. Esto elimina la restricción de agotar elementos después de usarlos."
+        },
+        {
+          "texto": "En este tipo, «k» puede ser mayor que n.",
+          "explicacion": "Como los elementos se pueden reutilizar, la cantidad de posiciones k no depende de que haya al menos la misma cantidad de elementos distintos n. Es un rasgo clave que la diferencia de la variación simple."
+        },
+        {
+          "texto": "Se aplica en «contraseñas», códigos, cifras repetibles o estados posibles.",
+          "explicacion": "En estos contextos un mismo símbolo o estado puede figurar varias veces en posiciones distintas y cambiar el orden genera un resultado diferente. Esa combinación de orden y repetición define el modelo."
+        },
+        {
+          "texto": "Un ejemplo cotidiano son «focos» encendidos o apagados.",
+          "explicacion": "Cada foco representa una posición que admite únicamente dos estados posibles independientemente de los demás. Al poder repetirse ambos estados en varios focos, el conteo sigue la variación con repetición."
+        },
+        {
+          "texto": "Cada posición conserva siempre las «n opciones» disponibles.",
+          "explicacion": "La elección realizada en un lugar no disminuye las alternativas para el siguiente porque el elemento elegido sigue disponible. Por eso se multiplica el mismo valor n un total de k veces, dando origen a la potencia."
+        }
+      ]
+    },
+    {
+      "titulo": "Posiciones restringidas",
+      "puntos": [
+        {
+          "texto": "La «restricción posicional» limita qué elementos ocupan un lugar.",
+          "explicacion": "Ocurre cuando no todos los elementos del conjunto pueden situarse en cualquier posición del arreglo. Identificar esa limitación antes de contar evita incluir agrupaciones inválidas."
+        },
+        {
+          "texto": "Primero se fija la «posición restringida» y después las restantes.",
+          "explicacion": "Atender primero el lugar con condiciones determina con precisión cuántas opciones quedan libres para el resto del grupo. Invertir ese orden impediría aplicar correctamente la variación sobre las posiciones sin restricción."
+        },
+        {
+          "texto": "En números, el «cero» a la izquierda no es válido.",
+          "explicacion": "Un cero colocado al inicio no forma una cifra válida dentro de un número con una cantidad fija de cifras. Por ello la primera posición numérica siempre exige excluir al cero entre las opciones iniciales."
+        },
+        {
+          "texto": "Para cifras distintas, se excluye al «cero» al inicio.",
+          "explicacion": "Al no poder ocupar la primera posición, el conteo de esa cifra inicial solo considera los elementos distintos de cero. Esta separación inicial garantiza que solo se formen números válidos."
+        },
+        {
+          "texto": "Luego se incluye el «cero» al variar las cifras restantes.",
+          "explicacion": "Una vez elegida la primera cifra distinta de cero, el cero sí queda disponible para ocupar cualquiera de los lugares siguientes. Por eso se descuenta únicamente la cifra ya usada al inicio antes de calcular la variación restante."
+        },
+        {
+          "texto": "Ambas partes se enlazan con el «principio de multiplicación».",
+          "explicacion": "Cada alternativa válida para la posición restringida puede acompañarse de cualquiera de las variaciones posibles en las posiciones restantes. Multiplicar ambas cantidades entrega el total exacto de ordenaciones válidas."
+        }
+      ]
+    },
+    {
+      "titulo": "Conceptos vecinos",
+      "puntos": [
+        {
+          "texto": "La «variación simple» ordena sin repetir con $k \\le n$.",
+          "explicacion": "Se distingue de sus conceptos vecinos porque el orden sí altera el grupo, ningún elemento se repite y solo participan k elementos de los n disponibles."
+        },
+        {
+          "texto": "La «variación con repetición» permite repetir y acepta k > n.",
+          "explicacion": "Mantiene la importancia del orden igual que la variación simple, pero al admitir repeticiones supera la barrera de tamaño del conjunto inicial."
+        },
+        {
+          "texto": "La «permutación» ordena sin repetir todos los elementos disponibles.",
+          "explicacion": "A diferencia de la variación que toma solo k posiciones cuando k es menor que n, en la permutación intervienen siempre todos los elementos, por lo que k = n."
+        },
+        {
+          "texto": "La «combinación» selecciona $k \\le n$ elementos sin importar el orden.",
+          "explicacion": "Se diferencia de la variación porque cambiar la posición de los mismos elementos no produce un grupo nuevo. Solo importa qué elementos integran la selección, sin repeticiones."
+        },
+        {
+          "texto": "La relación entre variación y combinación es $V(n,k) = C(n,k) \\times k!$.",
+          "explicacion": "Aquí C representa la combinación simple. Cada selección sin orden de k elementos puede ordenarse de k! maneras distintas, por lo que con n = 4 y k = 2 se verifica que $C(4,2) \\times 2! = 6 \\times 2 = 12 = V(4,2)$."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una carrera participan 6 atletas y se entregan medallas distintas de oro y plata, sin empates. Considerando que cada atleta recibe como máximo una medalla, la cantidad de podios posibles es",
+      "opts": [
+        "12",
+        "15",
+        "30",
+        "36",
+        "60"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: n = 6 atletas y k = 2 puestos distintos (oro y plata) sin repetir. Se aplica variación simple: 6 × 5 = 30. Es válida porque importa el orden de las medallas y no se repite atleta. Distractores: 12 multiplica 6 × 2; 15 ignora el orden; 36 permite repetir al mismo atleta; 60 toma 3 puestos en lugar de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un grupo de 7 postulantes se seleccionan 3 para ocupar presidente, secretario y tesorero, sin que alguien repita cargo. La expresión que calcula correctamente el total de directivas distintas es",
+      "opts": [
+        "$7!$",
+        "$\\frac{7!}{3!}$",
+        "$\\frac{7!}{3! \\times 4!}$",
+        "$\\frac{7!}{5!}$",
+        "$\\frac{7!}{4!}$"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: n = 7 postulantes y k = 3 cargos distintos sin repetición. Se sustituye en $V(n,k) = \\frac{n!}{(n-k)!}$, obteniendo $V(7,3) = \\frac{7!}{(7-3)!} = \\frac{7!}{4!} = 210$. Distractores: dividir entre 3! omite restar n - k; dividir entre 3! × 4! ignora el orden; 5! usa k = 2; 7! ordena a todos los postulantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para asignar 3 premios diferentes entre 5 finalistas sin repetir ganador, un estudiante simplifica los factoriales multiplicando factores consecutivos decrecientes. La operación abreviada que obtiene el resultado correcto es",
+      "opts": [
+        "5 × 4 × 3",
+        "5 × 4 × 3 × 2",
+        "5 × 5 × 5",
+        "3 × 2 × 1",
+        "5 × 4"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: n = 5 finalistas y k = 3 premios distintos. La variación simple equivale a multiplicar k = 3 factores decrecientes desde n = 5: 5 × 4 × 3 = 60. Distractores: multiplicar hasta 2 usa 4 factores; 5 × 5 × 5 permite repetir ganador; 3 × 2 × 1 solo usa k!; 5 × 4 solo toma 2 factores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre las condiciones de validez de la variación simple $V(n,k)$, analice los siguientes enunciados:\nI. Se cumple cuando n = 5 y k = 5.\nII. Puede aplicarse si n = 4 y k = 6.\nIII. Admite k = 0 cuando no se elige ningún elemento.\nDe ellos, los correctos son",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: condición $0 \\le k \\le n$ sin repetir elementos. I es correcto porque k = n cumple la desigualdad. II es falso porque k = 6 supera a n = 4, haciendo negativa la diferencia n - k. III es correcto porque k = 0 está incluido en el límite inferior. Los distractores incluyen II o descartan I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una directiva estudiantil se eligen dos cargos distintos entre cinco candidatos, mientras en otro comité se eligen dos delegados iguales. La afirmación correcta sobre el primer caso es que",
+      "opts": [
+        "Los cargos son siempre idénticos",
+        "El orden altera cada resultado",
+        "Cada candidato repite ambos puestos",
+        "Se eligen todos los candidatos",
+        "El orden carece de importancia"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: dos cargos distintos entre cinco candidatos. Se aplica variación simple porque cada puesto cumple una función diferente, de modo que intercambiar a dos personas cambia el resultado. Distractores: cargos idénticos corresponde al segundo comité; repetir puestos invalida el modelo; elegir todos exige k = n; ignorar el orden corresponde a otro conteo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los dígitos 1, 2, 3 y 4 se forman códigos de dos cifras distintas. Considere los pares 12, 21 y 13; respecto a las variaciones simples que representan, se cumple que",
+      "opts": [
+        "Solo 12 y 13 son distintos",
+        "Solo 21 y 13 son iguales",
+        "Solo 12 y 21 son distintos",
+        "Los tres pares son iguales",
+        "Los tres pares son diferentes"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: pares 12, 21 y 13 formados sin repetir cifras. En variación simple, dos grupos difieren si cambia un elemento o su orden. Por ello 12 y 21 difieren en su orden, y 13 difiere en un elemento respecto a ambos; los tres son distintos. Los distractores ignoran el orden o el cambio de cifra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un organizador dispone de 5 banderas de distintos colores y coloca 2 de ellas en dos mástiles diferentes, uno junto al otro. Al ocupar el primer mástil, el número de opciones para el segundo es",
+      "opts": [
+        "5",
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: n = 5 banderas y k = 2 mástiles sin repetición. En cada elección las opciones restantes disminuyen en uno porque la bandera ya colocada no vuelve a usarse. Por ello el primer mástil tiene 5 opciones y el segundo tiene 4. Distractores: 5 asume repetición; 3 correspondería al tercer mástil; 2 y 1 no reflejan la reducción desde 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuatro estudiantes deben ubicarse en una fila de 4 asientos distintos para una fotografía. Al calcular las ordenaciones mediante variación simple $V(4,4)$, el resultado coincide con",
+      "opts": [
+        "4!",
+        "3!",
+        "4 × 4",
+        "4 × 3",
+        "2!"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: n = 4 y k = 4 sin repetir. Cuando k = n, la diferencia n - k es cero y la variación simple coincide con las permutaciones: $V(4,4) = 4! = 24$. Distractores: 4 × 4 repite posiciones; 3! solo ordena 3; 4 × 3 calcula $V(4,2)$; 2! solo ordena 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema genera claves de 2 símbolos usando las letras A, B y C, permitiendo repetir cualquiera de ellas en la clave. La cantidad total de claves diferentes que se obtienen es",
+      "opts": [
+        "3",
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: n = 3 letras disponibles y k = 2 posiciones con repetición permitida. Se aplica variación con repetición: $VR(3,2) = 3^2 = 9$ claves. Es válida porque el orden importa y las letras pueden repetirse. Distractores: 3 toma una posición; 6 omite la repetición ($V(3,2)$); 8 invierte base y exponente ($2^3$); 12 duplica indebidamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se diseña un código de 3 dígitos utilizando únicamente los números 1, 2, 3 y 4, donde cada dígito puede repetirse. La expresión que calcula correctamente el total de códigos posibles es",
+      "opts": [
+        "$3^4$",
+        "$4^3$",
+        "4 × 3 × 2",
+        "4 × 3",
+        "3!"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: n = 4 opciones y k = 3 posiciones con repetición. Se sustituye en $VR(n,k) = n^k$, dando $VR(4,3) = 4^3 = 64$. Distractores: $3^4$ intercambia n y k; 4 × 3 × 2 impide repetir dígitos; 4 × 3 usa k = 2 sin repetición; 3! ordena 3 elementos distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una cerradura tiene 4 casillas y cada una admite los dígitos 1, 2 o 3, pudiendo repetirse el mismo dígito incluso en las cuatro casillas. Respecto al conteo, se afirma correctamente que",
+      "opts": [
+        "Ningún dígito puede aparecer repetido",
+        "El conteo exige usar factoriales",
+        "Faltan dígitos para cada casilla",
+        "Solo se admiten dos repeticiones",
+        "Una opción puede ocupar todo"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: n = 3 dígitos en k = 4 casillas con repetición. En la variación con repetición, cada elemento puede repetirse en las k posiciones sin límite, por lo que una misma opción puede aparecer en las cuatro casillas (como 1111). Los distractores imponen límites inexistentes o confunden con la variación simple."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre las variaciones con repetición $VR(n,k)$, analice las siguientes afirmaciones:\nI. Es válida cuando n = 2 y k = 5.\nII. El resultado con n = 2 y k = 5 es 32.\nIII. Exige siempre que k sea menor que n.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "II y III",
+        "Solo I",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: n = 2 y k = 5 con repetición. I es correcta porque en variación con repetición k puede ser mayor que n. II es correcta porque $VR(2,5) = 2^5 = 32$. III es falsa porque esa restricción pertenece solo a la variación simple. Los distractores validan III o excluyen una afirmación correcta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico debe contar todas las contraseñas de 2 cifras formadas con los dígitos 5, 6, 7 y 8 cuando se permite repetir cifras. El modelo que corresponde y su total son",
+      "opts": [
+        "Con repetición y 12 claves",
+        "Sin repetición y 12 claves",
+        "Con repetición y 16 claves",
+        "Sin repetición y 16 claves",
+        "Permutación y 24 claves"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: contraseñas de k = 2 cifras con n = 4 dígitos repetibles. Como importa el orden y se permite repetir, corresponde a variación con repetición: $VR(4,2) = 4^2 = 16$. Distractores: 12 corresponde a variación simple ($4 \\times 3$); mezclar etiqueta y valor o usar 4! = 24 confunde los modelos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tablero eléctrico tiene 5 focos independientes y cada uno puede estar únicamente encendido o apagado. Considerando el orden de los focos, la cantidad de configuraciones posibles del tablero es",
+      "opts": [
+        "10",
+        "20",
+        "25",
+        "32",
+        "64"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: k = 5 focos (posiciones) y n = 2 estados (encendido o apagado) que pueden repetirse. Se calcula $VR(2,5) = 2^5 = 32$ configuraciones. Distractores: 10 multiplica 5 × 2; 20 corresponde a $V(5,2)$; 25 invierte base y exponente ($5^2$); 64 agrega un foco extra ($2^6$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al formar códigos de 3 letras usando el conjunto de 4 vocales distintas con repetición permitida, después de elegir la primera y la segunda letra, el número de opciones para la tercera es",
+      "opts": [
+        "1",
+        "4",
+        "3",
+        "2",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: n = 4 vocales y k = 3 posiciones con repetición. En la variación con repetición, cada posición conserva siempre las n opciones disponibles porque los elementos elegidos siguen habilitados. Por eso la tercera posición mantiene 4 opciones. Distractores: 2 y 3 restan opciones como si no hubiera repetición; 1 y 6 carecen de sustento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador forma placas de 2 caracteres con las letras A, B y C y los dígitos 1 y 2, exigiendo que la primera posición sea siempre una letra. Esa condición constituye una",
+      "opts": [
+        "Variación sin ningún límite",
+        "Repetición obligatoria de letras",
+        "Eliminación de todo orden",
+        "Permutación de cinco elementos",
+        "Restricción posicional en el inicio"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: solo las letras pueden ocupar el primer lugar. Cuando no todos los elementos del conjunto pueden ubicarse en cualquier posición, existe una restricción posicional. Distractores: negar el límite ignora la regla; eliminar el orden confunde el concepto; permutar 5 elementos usa todo sin condición; exigir repetición no está indicado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para formar números de 3 cifras distintas con los dígitos 0, 2, 4 y 6, un estudiante analiza cómo iniciar el conteo. El procedimiento correcto consiste en",
+      "opts": [
+        "Fijar primero la cifra inicial",
+        "Variar todo y no restringir",
+        "Elegir al final el inicio",
+        "Multiplicar tres veces por cuatro",
+        "Excluir siempre al dígito cero"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: números de 3 cifras distintas con el 0 incluido. Primero se fija la posición restringida (la inicial) y después se varían las posiciones restantes. Distractores: no restringir incluye números que empiezan en 0; fijarla al final impide saber cuántas opciones quedan; 4 × 4 × 4 permite repetir y 0 inicial; excluir siempre al 0 pierde números válidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los dígitos 0, 1, 2 y 3 se desean formar números de 3 cifras distintas. Respecto a las agrupaciones 012, 102 y 120, se concluye que",
+      "opts": [
+        "Las tres son números válidos",
+        "Solo 012 es número válido",
+        "Solo 102 y 120 valen",
+        "Ninguna es un número válido",
+        "Solo 102 es número válido"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: agrupaciones 012, 102 y 120 de 3 cifras distintas. En números, el cero a la izquierda no forma una cifra válida, por lo que 012 no es un número de 3 cifras. En cambio, 102 y 120 sí son válidos. Los distractores aceptan 012 o descartan posiciones válidas del cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se forman números de 3 cifras distintas utilizando los dígitos 0, 1, 2, 3 y 4. La cantidad de opciones válidas únicamente para la primera cifra de la izquierda es",
+      "opts": [
+        "2",
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: 5 dígitos disponibles (0, 1, 2, 3 y 4). Para cifras distintas al inicio, se excluye al cero por no ser válido a la izquierda, quedando 4 opciones (1, 2, 3 y 4). Distractores: 5 incluye al cero; 3 descuenta dos dígitos; 2 y 6 no coinciden con los dígitos disponibles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Continuando con los dígitos 0, 1, 2, 3 y 4 para formar números de 3 cifras distintas, una vez elegida la primera cifra válida, la variación para las dos cifras restantes es",
+      "opts": [
+        "$V(3,2) = 6$",
+        "$V(4,2) = 12$",
+        "$V(5,2) = 20$",
+        "$VR(4,2) = 16$",
+        "$VR(5,2) = 25$"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: 5 dígitos iniciales y 1 dígito distinto de cero ya usado. Luego se incluye nuevamente al cero entre las opciones restantes, quedando 4 dígitos disponibles para 2 posiciones sin repetir: $V(4,2) = 4 \\times 3 = 12$. Distractores: $V(3,2)$ deja fuera al cero; $V(5,2)$ no descuenta la cifra usada; las variaciones con repetición admiten cifras iguales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para formar números de 3 cifras distintas con los dígitos 0, 1, 2, 3 y 4, un estudiante halla 4 opciones para la primera cifra y 12 variaciones para las dos restantes. El total de números válidos es",
+      "opts": [
+        "16",
+        "24",
+        "100",
+        "60",
+        "48"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: 4 opciones para la cifra inicial y 12 variaciones para las dos cifras restantes. Ambas partes se enlazan con el principio de multiplicación: 4 × 12 = 48 números válidos. Distractores: 16 suma en vez de multiplicar (4 + 12); 24 calcula la mitad; 60 ignora la restricción del cero ($V(5,3)$); 100 permite repetir cifras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se eligen 2 representantes de un aula de 8 estudiantes para ocupar un puesto principal y un suplente distintos. Sobre las características del conteo, analice los enunciados:\nI. El orden influye en cada resultado.\nII. Se permite repetir al mismo estudiante.\nIII. Solo participan k ≤ n estudiantes.\nSon correctos",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: n = 8 y k = 2 puestos distintos sin repetir. Es variación simple porque el orden importa (I verdadero) y solo entran k ≤ n elementos (III verdadero). II es falso porque no se repite un mismo estudiante en ambos puestos. Los distractores validan II o descartan I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio registra secuencias ordenadas de 4 señales usando solo 2 colores disponibles, pudiendo repetir cada color. Respecto a las agrupaciones vecinas, este caso corresponde a",
+      "opts": [
+        "Permutación porque intervienen todos",
+        "Combinación porque no hay orden",
+        "Variación con repetición con k > n",
+        "Variación simple por ser ordenada",
+        "Restricción por cero a izquierda"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: secuencias ordenadas de k = 4 señales con n = 2 colores repetibles. Como importa el orden, se permite repetir y k > n (4 > 2), corresponde a variación con repetición. Distractores: permutación y variación simple no admiten repetición ni k > n; combinación ignora el orden; no hay dígitos ni cero inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una biblioteca se colocan en fila los 5 libros distintos que existen en una caja, sin dejar ninguno afuera. La condición que distingue este conteo de una variación con k < n es que",
+      "opts": [
+        "No importa el orden final",
+        "Cada libro aparece dos veces",
+        "Solo se elige un libro",
+        "Entran todos los elementos disponibles",
+        "Puede ser k mayor que n"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: n = 5 libros colocados todos en una fila sin repetir. La permutación se distingue de la variación con k < n porque en la permutación entran siempre todos los elementos (k = n). Los distractores describen combinaciones, repetición o casos imposibles sin repetir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De 6 personas se forma un equipo de 2 integrantes que cumplirán exactamente la misma tarea. La característica que separa este caso de una variación simple es que",
+      "opts": [
+        "Se permite repetir integrantes",
+        "No importa el orden elegido",
+        "Entran todas las seis personas",
+        "Puede elegirse siete integrantes",
+        "El cero limita el inicio"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: equipo de k = 2 integrantes iguales de n = 6 personas sin repetir. Es una combinación porque cambiar el orden de los dos integrantes no produce un grupo nuevo. Los distractores describen repetición, permutación, k > n o restricción numérica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con 6 deportistas se pueden formar 15 parejas distintas sin importar el orden ($C(6,2) = 15$). Si ahora a cada pareja se le asignan los puestos distintos de capitán y suplente, el total de asignaciones ordenadas es",
+      "opts": [
+        "15",
+        "17",
+        "45",
+        "36",
+        "30"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: $C(6,2) = 15$ y k = 2 puestos distintos. Aplicando $V(n,k) = C(n,k) \\times k!$, se obtiene $V(6,2) = 15 \\times 2! = 15 \\times 2 = 30$. Distractores: 15 ignora el orden; 17 suma 15 + 2; 36 equivale a $VR(6,2)$; 45 multiplica 15 × 3."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los dígitos 0, 1, 2 y 3 se forman dos listas de números de 3 cifras: una permitiendo repetir dígitos y otra con cifras distintas. Considerando la invalidez del cero a la izquierda en ambos casos, la diferencia entre la cantidad de números de la primera lista y de la segunda es",
+      "opts": [
+        "18",
+        "24",
+        "30",
+        "36",
+        "48"
+      ],
+      "correct": 2,
+      "explicacion": "1. Primera cifra restringida: en ambos casos el cero no es válido al inicio, así que hay 3 opciones (1, 2 y 3).\n2. Lista con repetición: las dos cifras restantes admiten los 4 dígitos con repetición, $VR(4,2) = 4^2 = 16$, dando 3 × 16 = 48 números.\n3. Lista sin repetición: descontada la cifra inicial, quedan 3 dígitos (incluido el 0) para 2 lugares, $V(3,2) = 3 \\times 2 = 6$, dando 3 × 6 = 18 números.\n4. Diferencia: 48 - 18 = 30."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Con los elementos {1, 2, 3, 4} se comparan agrupaciones ordenadas de tamaño k = 2 y k = 3, evaluando cuándo se permiten repeticiones y cómo se relacionan con las permutaciones.",
+      "proposiciones": [
+        {
+          "texto": "Con k = 2 sin repetición hay 12 agrupaciones.",
+          "correct": true
+        },
+        {
+          "texto": "Con k = 3 con repetición se usa $4^3 = 64$.",
+          "correct": true
+        },
+        {
+          "texto": "Con k = 4 sin repetición coincide con $VR(4,4)$.",
+          "correct": false
+        },
+        {
+          "texto": "Sin repetir se exige que $0 \\le k \\le 4$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $V(4,2) = 4 \\times 3 = 12$ es verdadero.\n2. $VR(4,3) = 4^3 = 64$ es verdadero porque cada posición mantiene las 4 opciones.\n3. Con k = 4 sin repetición equivale a $4! = 24$, distinto de $VR(4,4) = 256$; es falso.\n4. La condición $0 \\le k \\le n$ con n = 4 es verdadera."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular $V(5,3)$ se multiplican 3 factores decrecientes desde 5, obteniendo ___1___. Si en cambio los elementos se repiten, se calcula $VR(5,3)$, resultando ___2___. Como en la variación simple cada elección reduce las opciones en ___3___, siempre es menor que la variación con repetición.",
+      "opts": [
+        [
+          "60",
+          "125",
+          "5"
+        ],
+        [
+          "125",
+          "60",
+          "1"
+        ],
+        [
+          "20",
+          "125",
+          "1"
+        ],
+        [
+          "60",
+          "243",
+          "1"
+        ],
+        [
+          "60",
+          "125",
+          "1"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. $V(5,3) = 5 \\times 4 \\times 3 = 60$.\n2. $VR(5,3) = 5^3 = 125$.\n3. Al no repetir, cada elección reduce en 1 las opciones disponibles. El único combo que coincide en los tres blancos es 60, 125 y 1."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación con el total de agrupaciones que le corresponde según la teoría.",
+      "columnaA": [
+        "1. Podio (oro, plata) de 5 atletas",
+        "2. Clave de 2 dígitos de {1, 2, 3, 4} repetibles",
+        "3. Fila de 4 personas distintas"
+      ],
+      "columnaB": [
+        "a) 16",
+        "b) 24",
+        "c) 20"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Podio de 2 puestos entre 5 sin repetir: $V(5,2) = 5 \\times 4 = 20$ (1c).\n2. Clave de 2 dígitos repetibles con 4 opciones: $VR(4,2) = 4^2 = 16$ (2a).\n3. Fila con todos los elementos: $V(4,4) = 4! = 24$ (3b). Correspondencia: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con un conjunto de 6 elementos se comparan $V(6,2)$, $C(6,2)$ y $VR(6,2)$. Analice las siguientes afirmaciones:\nI. $V(6,2)$ supera a $C(6,2)$ en 15.\nII. $VR(6,2)$ equivale a $V(6,2)$ más 6.\nIII. $C(6,2) \\times 2!$ es igual a $VR(6,2)$.\nDe ellas, son correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Se calculan los tres valores: $V(6,2) = 6 \\times 5 = 30$, $VR(6,2) = 6^2 = 36$ y $C(6,2) = 30 \\div 2! = 15$.\n2. I: 30 - 15 = 15 (verdadero).\n3. II: 30 + 6 = 36 (verdadero).\n4. III: $C(6,2) \\times 2! = V(6,2) = 30$, que es diferente de 36 (falso). Son correctas I y II."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un taller hay 4 colores disponibles para pintar 3 franjas horizontales distintas de una bandera, y además un tablero con 3 focos independientes (encendido o apagado).",
+      "proposiciones": [
+        {
+          "texto": "Si las franjas no repiten color hay 24 banderas.",
+          "correct": true
+        },
+        {
+          "texto": "Si las franjas repiten color hay 64 banderas.",
+          "correct": true
+        },
+        {
+          "texto": "El tablero de focos admite 9 configuraciones.",
+          "correct": false
+        },
+        {
+          "texto": "Bandera sin repetir y tablero juntos dan 192.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Franjas sin repetir: $V(4,3) = 4 \\times 3 \\times 2 = 24$ (verdadero).\n2. Franjas con repetición: $VR(4,3) = 4^3 = 64$ (verdadero).\n3. Focos: $VR(2,3) = 2^3 = 8$, no 9 (falso).\n4. Por principio de multiplicación: 24 × 8 = 192 (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para formar números de 2 cifras distintas con {0, 1, 2, 3, 4}, se excluye al cero al inicio dejando ___1___ opciones. Luego se incluye al cero para la segunda cifra, quedando ___2___ opciones. Multiplicando ambas partes se obtienen ___3___ números válidos.",
+      "opts": [
+        [
+          "4",
+          "4",
+          "16"
+        ],
+        [
+          "4",
+          "3",
+          "12"
+        ],
+        [
+          "5",
+          "4",
+          "20"
+        ],
+        [
+          "4",
+          "5",
+          "20"
+        ],
+        [
+          "3",
+          "4",
+          "12"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Primera cifra sin el cero: {1, 2, 3, 4}, es decir, 4 opciones.\n2. Segunda cifra incluyendo el cero y excluyendo la ya usada: quedan 4 opciones.\n3. Por principio de multiplicación: 4 × 4 = 16 números válidos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una empresa asigna códigos usando los dígitos {0, 1, 2, 3} y premios con 4 empleados. Relacione cada caso con su fórmula correspondiente.",
+      "columnaA": [
+        "1. Número de 2 cifras distintas",
+        "2. Señal de 5 focos (2 estados)",
+        "3. Dos cargos distintos entre 4 empleados"
+      ],
+      "columnaB": [
+        "a) $VR(2,5)$",
+        "b) $3 \\times V(3,1)$",
+        "c) $C(4,2) \\times 2!$"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Primera cifra sin 0 (3 opciones) y segunda cifra de las 3 restantes ($V(3,1)$): $3 \\times V(3,1)$ (1b).\n2. 5 focos con 2 estados cada uno: $VR(2,5)$ (2a).\n3. 2 cargos distintos de 4 personas equivale a $V(4,2) = C(4,2) \\times 2!$ (3c). Correspondencia: 1b - 2a - 3c."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para habilitar una sala de control se debe configurar primero un panel de 4 focos independientes (encendido o apagado) y luego elegir entre 5 técnicos a un operador jefe y un asistente distinto. Si ambas decisiones se enlazan sucesivamente, el total de configuraciones completas es",
+      "opts": [
+        "36",
+        "160",
+        "240",
+        "400",
+        "320"
+      ],
+      "correct": 4,
+      "explicacion": "1. Panel de 4 focos con 2 estados repetibles: $VR(2,4) = 2^4 = 16$.\n2. Elección de 2 cargos distintos entre 5 técnicos sin repetir: $V(5,2) = 5 \\times 4 = 20$.\n3. Por principio de multiplicación: 16 × 20 = 320 configuraciones completas.\nVerificación: 16 × 2 = 32 y 32 × 10 = 320."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una competencia participan 5 corredores para 2 premios distintos (primero y segundo lugar). Se analizan los resultados cambiando el modelo o tomando a todos los corredores.",
+      "proposiciones": [
+        {
+          "texto": "Los podios de 2 lugares suman 20.",
+          "correct": true
+        },
+        {
+          "texto": "Si se premian los 5 puestos hay 120 ordenaciones.",
+          "correct": true
+        },
+        {
+          "texto": "Con 10 parejas sin orden se hallan 20 podios.",
+          "correct": true
+        },
+        {
+          "texto": "El total con repetición ($VR(5,2)$) es menor que 20.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $V(5,2) = 5 \\times 4 = 20$ (verdadero).\n2. $V(5,5) = 5! = 120$ (verdadero).\n3. $C(5,2) \\times 2! = 10 \\times 2 = 20$ (verdadero).\n4. $VR(5,2) = 5^2 = 25$, que es mayor que 20 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para hallar números de 3 cifras distintas con {0, 2, 5, 7}, primero se fija la cifra inicial sin el cero con ___1___ opciones. Luego se varía lo restante con $V(3,2)$ = ___2___, logrando 18 números. Si se permiten repetir cifras, la cantidad asciende a ___3___.",
+      "opts": [
+        [
+          "4",
+          "6",
+          "48"
+        ],
+        [
+          "3",
+          "6",
+          "48"
+        ],
+        [
+          "3",
+          "9",
+          "48"
+        ],
+        [
+          "3",
+          "6",
+          "64"
+        ],
+        [
+          "4",
+          "9",
+          "64"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Primera cifra excluyendo al cero de {0, 2, 5, 7}: 3 opciones.\n2. Dos cifras restantes sin repetir con los 3 dígitos libres (incluido el 0): $V(3,2) = 3 \\times 2 = 6$, dando 3 × 6 = 18.\n3. Con repetición y sin cero inicial: $3 \\times VR(4,2) = 3 \\times 16 = 48$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un estudiante intenta resolver tres problemas con el conjunto {0, 1, 2, 3, 4} pero comete un error en cada uno. Relacione cada cálculo erróneo con la corrección correcta.",
+      "columnaA": [
+        "1. Números de 3 cifras distintas: $V(5,3) = 60$",
+        "2. Clave de 3 cifras repetibles: $V(5,3) = 60$",
+        "3. Dos cargos iguales de 5: $V(5,2) = 20$"
+      ],
+      "columnaB": [
+        "a) Usar $VR(5,3) = 125$",
+        "b) Dividir entre 2! para hallar 10",
+        "c) Fijar inicio sin 0: $4 \\times V(4,2) = 48$"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. $V(5,3)$ incluye al 0 al inicio; se corrige con $4 \\times V(4,2) = 48$ (1c).\n2. Permitir repetición exige $VR(5,3) = 125$ (2a).\n3. Dos cargos iguales no dependen del orden, así que $C(5,2) = 20 \\div 2! = 10$ (3b). Correspondencia: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los dígitos {0, 2, 5, 7} se forman números de 3 cifras y se analizan procedimientos para contarlos. Considere las afirmaciones:\nI. Con cifras distintas, $4 \\times V(3,2) = 24$ cuenta números válidos.\nII. Con cifras distintas, fijar el inicio y multiplicar da 18.\nIII. Con cifras repetibles, $3 \\times VR(4,2) = 48$ excluye el cero inicial.\nIV. Si el cero se excluye de todas las cifras repetibles se obtiene 27.\nSon correctas",
+      "opts": [
+        "II, III y IV",
+        "I y IV",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. I es falsa porque al inicio solo hay 3 dígitos válidos (2, 5 y 7), no 4.\n2. II es verdadera: 3 × $V(3,2)$ = 3 × 6 = 18.\n3. III es verdadera: 3 × $VR(4,2)$ = 3 × 16 = 48.\n4. IV es verdadera: excluyendo al 0 quedan 3 dígitos, $VR(3,3) = 3^3 = 27$. Son correctas II, III y IV."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Con n = 4 elementos distintos se evalúan los efectos de cambiar k y permitir o impedir repeticiones en la fórmula correspondiente.",
+      "proposiciones": [
+        {
+          "texto": "Con k = 5 solo existe $VR(4,5)$, no $V(4,5)$.",
+          "correct": true
+        },
+        {
+          "texto": "Si k = 2, entonces $V(4,2)$ es igual a $C(4,2)$.",
+          "correct": false
+        },
+        {
+          "texto": "Al pasar de k = 3 a k = 4 sin repetir, ambos dan 24.",
+          "correct": true
+        },
+        {
+          "texto": "Para k = 4 sin repetir, el resultado equivale a 4!.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Con k = 5 > n = 4 solo se admite variación con repetición (verdadero).\n2. $V(4,2) = 12$ y $C(4,2) = 6$, no son iguales (falso).\n3. $V(4,3) = 4 \\times 3 \\times 2 = 24$ y $V(4,4) = 4! = 24$ (verdadero).\n4. Con k = n la variación simple coincide con las permutaciones, 4! = 24 (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si de un grupo se obtienen $C(5,2) = 10$ equipos sin orden, al asignarles dos cargos distintos se multiplica por ___1___ para obtener $V(5,2) = 20$. Si además se les permite repetir al mismo integrante en ambos cargos, el conteo sube a ___2___. La diferencia entre ambos resultados es ___3___.",
+      "opts": [
+        [
+          "3",
+          "25",
+          "5"
+        ],
+        [
+          "2!",
+          "20",
+          "0"
+        ],
+        [
+          "5",
+          "25",
+          "5"
+        ],
+        [
+          "2",
+          "24",
+          "4"
+        ],
+        [
+          "2",
+          "25",
+          "5"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Por $V(n,k) = C(n,k) \\times k!$, con k = 2 se multiplica 10 × 2! = 10 × 2 = 20.\n2. Con repetición: $VR(5,2) = 5^2 = 25$.\n3. Diferencia: 25 - 20 = 5. El combo correcto es 2, 25 y 5."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Con los dígitos {0, 1, 2, 3, 4}, relacione cada condición sobre una clave o número con la cantidad exacta de agrupaciones válidas.",
+      "columnaA": [
+        "1. Número de 2 cifras repetibles",
+        "2. Clave de 2 cifras repetibles (cero válido al inicio)",
+        "3. Número de 2 cifras distintas"
+      ],
+      "columnaB": [
+        "a) 16",
+        "b) 25",
+        "c) 20"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. Número de 2 cifras repetibles sin cero inicial: 4 × 5 = 20 (1c).\n2. Clave con cero válido al inicio y repetición: $VR(5,2) = 5^2 = 25$ (2b).\n3. Número de 2 cifras distintas sin cero inicial: 4 × 4 = 16 (3a). Correspondencia: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un usuario crea dos tipos de identificadores usando los dígitos {0, 1, 2, 3, 4}: primero un número de 3 cifras distintas (sin cero a la izquierda) y luego una clave de 2 cifras donde el cero sí puede iniciar y las cifras pueden repetirse. La suma total de identificadores distintos entre ambos tipos es",
+      "opts": [
+        "49",
+        "73",
+        "68",
+        "64",
+        "85"
+      ],
+      "correct": 1,
+      "explicacion": "1. Números de 3 cifras distintas: la primera cifra excluye al cero (4 opciones) y las dos restantes incluyen al cero menos la usada ($V(4,2) = 12$). Por principio de multiplicación: 4 × 12 = 48.\n2. Claves de 2 cifras repetibles permitiendo cero inicial: $VR(5,2) = 5^2 = 25$.\n3. Suma total: 48 + 25 = 73.\nVerificación: 48 + 20 = 68 y 68 + 5 = 73."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "A partir de un conjunto de n elementos y grupos de tamaño k, relacione cada condición observada con la inferencia válida sobre el modelo de conteo.",
+      "columnaA": [
+        "1. El orden importa y k > n",
+        "2. El orden importa y k = n sin repetir",
+        "3. El orden no importa y k < n sin repetir"
+      ],
+      "columnaB": [
+        "a) Equivale a $V(n,k) \\div k!$",
+        "b) Coincide con la permutación $n!$",
+        "c) Solo es posible en $VR(n,k)$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. Que k supere a n solo se permite cuando se repiten elementos en $VR(n,k)$ (1c).\n2. Ordenar todos los elementos sin repetir coincide con $V(n,n) = n!$ (2b).\n3. Cuando no importa el orden, de $V(n,k) = C(n,k) \\times k!$ se despeja $C(n,k) = V(n,k) \\div k!$ (3a). Correspondencia: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se compara un código de 3 letras con {A, B, C, D} sin repetir frente a una comisión de 3 personas elegidas de 4 y una señal de 3 focos (2 estados). Se verifican las siguientes conclusiones:",
+      "proposiciones": [
+        {
+          "texto": "Hay exactamente 6 códigos por cada comisión distinta.",
+          "correct": true
+        },
+        {
+          "texto": "Los códigos sin repetir triplican las señales de focos.",
+          "correct": true
+        },
+        {
+          "texto": "Si los códigos permitieran repetir serían 16 veces las comisiones.",
+          "correct": true
+        },
+        {
+          "texto": "Las comisiones posibles superan a las señales de focos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Códigos sin repetir: $V(4,3) = 24$; comisiones: $C(4,3) = 24 \\div 3! = 4$; razón = 24 ÷ 4 = 6 = 3! (verdadero).\n2. Señales de focos: $VR(2,3) = 8$; 24 ÷ 8 = 3 (verdadero).\n3. Códigos con repetición: $VR(4,3) = 64$; 64 ÷ 4 = 16 (verdadero).\n4. Comisiones (4) son menores que señales (8) (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere dos conjuntos: A con 4 elementos y B con 2 elementos. Al comparar agrupaciones ordenadas y no ordenadas construidas con A y B, analice:\nI. Con A y k = 4, $VR(4,4) - V(4,4) = 232$.\nII. Con B y k = 5 solo es válida la variación con repetición, dando 32.\nIII. Con A y k = 4, $C(4,4) \\times 4!$ es igual a $V(4,4)$.\nIV. Con A y k = 4, la variación con repetición coincide con la permutación.\nSon correctas",
+      "opts": [
+        "I, II y III",
+        "Solo II y III",
+        "Solo I, III y IV",
+        "Solo I y II",
+        "I, II, III y IV"
+      ],
+      "correct": 0,
+      "explicacion": "1. I: $VR(4,4) = 4^4 = 256$ y $V(4,4) = 4! = 24$; 256 - 24 = 232 (verdadero).\n2. II: como k = 5 > n = 2, solo aplica $VR(2,5) = 2^5 = 32$ (verdadero).\n3. III: $C(4,4) \\times 4! = 1 \\times 24 = 24 = V(4,4)$ (verdadero).\n4. IV: 256 no es igual a 24 (falso). Son correctas I, II y III."
+    }
+  ]
+}

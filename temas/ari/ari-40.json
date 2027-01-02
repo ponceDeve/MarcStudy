@@ -1,0 +1,1483 @@
+{
+  "curso": "Aritmética",
+  "tema": "Probabilidad y Espacio muestral",
+  "glosario": {
+    "azar": "Condición en que el resultado no se predice.",
+    "cardinalidad": "Cantidad total de elementos de un conjunto.",
+    "equiprobable": "Resultados elementales con la misma posibilidad de ocurrir.",
+    "disjuntos": "Conjuntos o sucesos sin ningún elemento común.",
+    "partición": "División de Ω en sucesos excluyentes y exhaustivos.",
+    "reemplazo": "Devolución del elemento extraído antes de repetir.",
+    "intersección": "Elementos que pertenecen simultáneamente a ambos sucesos.",
+    "unión": "Conjunto formado por los elementos de ambos sucesos."
+  },
+  "theory": [
+    {
+      "titulo": "Experimento aleatorio",
+      "puntos": [
+        {
+          "texto": "El experimento aleatorio produce un resultado dependiente del azar.",
+          "explicacion": "Esta falta de certeza previa es la razón por la que se requiere asignar una medida numérica de posibilidad a cada resultado."
+        },
+        {
+          "texto": "Se repite bajo condiciones iguales sin predecir el resultado.",
+          "explicacion": "Mantener constantes las condiciones permite comparar repeticiones y asegurar que la variación provenga solo de la aleatoriedad."
+        },
+        {
+          "texto": "La probabilidad estudia únicamente los fenómenos de tipo aleatorio.",
+          "explicacion": "Cuando un fenómeno no presenta variación azarosa, no se necesita calcular probabilidades sino aplicar reglas fijas de predicción."
+        }
+      ]
+    },
+    {
+      "titulo": "Experimento determinístico",
+      "puntos": [
+        {
+          "texto": "El experimento determinístico permite predecir su resultado antes de realizarse.",
+          "explicacion": "Funciona como contraste frente al aleatorio porque en él existe un único resultado posible bajo condiciones idénticas."
+        }
+      ]
+    },
+    {
+      "titulo": "Espacio muestral",
+      "puntos": [
+        {
+          "texto": "El espacio muestral (Ω) reúne todos los resultados posibles.",
+          "explicacion": "Delimitando Ω se fija el universo completo del experimento, necesario como referencia total para calcular cualquier probabilidad."
+        },
+        {
+          "texto": "El espacio muestral se escribe como conjunto entre llaves.",
+          "explicacion": "Esta representación conjuntista permite contar elementos y aplicar operaciones de conjunto al definir subconjuntos o sucesos."
+        },
+        {
+          "texto": "Un espacio muestral puede ser finito en sus resultados.",
+          "explicacion": "Ocurre cuando es posible enumerar todos los resultados posibles en una cantidad limitada de elementos."
+        },
+        {
+          "texto": "Un espacio muestral puede ser infinito en sus resultados.",
+          "explicacion": "En este caso los resultados posibles no se agotan en una lista cerrada, lo que impide aplicar conteo simple."
+        },
+        {
+          "texto": "Un espacio muestral puede ser discreto según sus elementos.",
+          "explicacion": "Se refiere a que sus resultados se identifican como valores separados que se pueden distinguir uno de otro."
+        },
+        {
+          "texto": "Un espacio muestral puede ser continuo según sus elementos.",
+          "explicacion": "En este caso los posibles resultados no se separan como elementos aislados sino que forman un rango ininterrumpido."
+        },
+        {
+          "texto": "El espacio de sucesos agrupa todos los subconjuntos de Ω.",
+          "explicacion": "Su estructura coincide con el conjunto potencia porque reúne cada combinación posible de resultados, desde el vacío hasta todo Ω."
+        },
+        {
+          "texto": "El espacio de sucesos tiene cardinalidad igual a $2^{n(\\Omega)}$.",
+          "explicacion": "Este valor proviene de que cada elemento de Ω puede incluirse o no en un subconjunto, multiplicando las opciones por 2."
+        }
+      ]
+    },
+    {
+      "titulo": "Suceso aleatorio",
+      "puntos": [
+        {
+          "texto": "Un suceso es cualquier subconjunto del espacio muestral.",
+          "explicacion": "Al definirse como subconjunto, agrupa únicamente los resultados que interesan estudiar dentro del total de posibilidades."
+        },
+        {
+          "texto": "Un evento equivale a un suceso del espacio muestral.",
+          "explicacion": "Ambos términos se usan de manera indistinta para referirse a una colección válida de resultados pertenecientes a Ω."
+        },
+        {
+          "texto": "La noción de suceso se apoya en teoría de conjuntos.",
+          "explicacion": "Por esa conexión, operaciones como unión, intersección y complemento permiten combinar o negar condiciones sobre los resultados."
+        }
+      ]
+    },
+    {
+      "titulo": "Suceso elemental",
+      "puntos": [
+        {
+          "texto": "El suceso elemental contiene un solo resultado posible.",
+          "explicacion": "Representa la unidad mínima observable dentro de Ω y sirve de base para construir agrupaciones más amplias."
+        }
+      ]
+    },
+    {
+      "titulo": "Suceso compuesto",
+      "puntos": [
+        {
+          "texto": "El suceso compuesto agrupa más de un resultado posible.",
+          "explicacion": "A diferencia del elemental, ocurre si se obtiene cualquiera de los varios resultados reunidos en ese subconjunto."
+        }
+      ]
+    },
+    {
+      "titulo": "Suceso seguro",
+      "puntos": [
+        {
+          "texto": "El suceso seguro coincide con todo el espacio muestral.",
+          "explicacion": "Al incluir la totalidad de los resultados posibles, resulta inevitable que alguno de ellos ocurra en cada realización."
+        },
+        {
+          "texto": "La probabilidad de un suceso seguro vale siempre 1.",
+          "explicacion": "Este valor representa certeza total porque los casos favorables igualan exactamente a todos los casos posibles."
+        }
+      ]
+    },
+    {
+      "titulo": "Suceso imposible",
+      "puntos": [
+        {
+          "texto": "El suceso imposible es el conjunto vacío sin resultados.",
+          "explicacion": "No contiene ningún elemento de Ω, por lo que no existe forma de que se cumpla al ejecutar el experimento."
+        },
+        {
+          "texto": "La probabilidad de un suceso imposible vale siempre 0.",
+          "explicacion": "Este valor indica ausencia total de posibilidad porque el número de casos favorables es nulo frente al total."
+        }
+      ]
+    },
+    {
+      "titulo": "Suceso contrario",
+      "puntos": [
+        {
+          "texto": "El suceso contrario ocurre cuando no sucede el suceso A.",
+          "explicacion": "Reúne exactamente los resultados de Ω que quedaron fuera de A, por lo que nunca coinciden en una misma observación."
+        },
+        {
+          "texto": "El suceso complementario se representa mediante la notación $A'$.",
+          "explicacion": "Esta notación identifica de forma directa al opuesto de A dentro del espacio muestral correspondiente."
+        }
+      ]
+    },
+    {
+      "titulo": "Probabilidad clásica",
+      "puntos": [
+        {
+          "texto": "La probabilidad clásica se calcula con $P(A) = n(A) \\div n(\\Omega)$.",
+          "explicacion": "Funciona como una razón entre la parte favorable y el todo posible, midiendo qué fracción de Ω pertenece al suceso."
+        },
+        {
+          "texto": "La expresión n(A) cuenta los casos favorables al suceso.",
+          "explicacion": "Representa el cardinal del subconjunto A dentro del experimento aleatorio planteado."
+        },
+        {
+          "texto": "La expresión n(Ω) cuenta los casos totales posibles.",
+          "explicacion": "Representa el cardinal del espacio muestral completo y actúa como divisor de referencia."
+        },
+        {
+          "texto": "La regla de Laplace exige un espacio muestral finito.",
+          "explicacion": "Sin un total finito de resultados, el denominador n(Ω) no podría expresarse como un número determinado para dividir."
+        },
+        {
+          "texto": "La regla de Laplace exige resultados elementales equiprobables.",
+          "explicacion": "Solo cuando cada resultado tiene la misma posibilidad resulta válido asignar igual peso al contar casos con n(A) y n(Ω)."
+        },
+        {
+          "texto": "Toda probabilidad cumple la desigualdad $0 \\le P(A) \\le 1$.",
+          "explicacion": "Los extremos corresponden a los casos límite imposible (0) y seguro (1), porque un subconjunto nunca tiene menos de 0 ni más elementos que Ω."
+        },
+        {
+          "texto": "Contar casos suele apoyarse en el análisis combinatorio.",
+          "explicacion": "Las técnicas de conteo permiten determinar n(A) y n(Ω) sin necesidad de listar manualmente cada resultado cuando Ω es grande."
+        }
+      ]
+    },
+    {
+      "titulo": "Probabilidad frecuentista",
+      "puntos": [
+        {
+          "texto": "La probabilidad frecuentista divide ocurrencias de A entre ensayos.",
+          "explicacion": "Sustituye el conteo teórico de casos por la proporción observada al repetir el experimento una cantidad total de veces."
+        },
+        {
+          "texto": "Este enfoque se aplica sin equiprobabilidad teórica conocida.",
+          "explicacion": "Permite estimar posibilidades cuando no se cumplen las condiciones ideales para emplear la regla clásica de Laplace."
+        }
+      ]
+    },
+    {
+      "titulo": "Axiomas de Kolmogorov",
+      "puntos": [
+        {
+          "texto": "El primer axioma establece que $P(A) \\ge 0$.",
+          "explicacion": "Impide valores negativos porque ninguna posibilidad de ocurrencia puede estar por debajo del suceso imposible."
+        },
+        {
+          "texto": "El segundo axioma establece que $P(\\Omega) = 1$.",
+          "explicacion": "Fija la escala total de certeza en la unidad, obligando a que todos los resultados posibles sumen exactamente 1."
+        },
+        {
+          "texto": "El tercer axioma suma probabilidades al unir sucesos disjuntos.",
+          "explicacion": "Cuando dos o más sucesos no comparten resultados, la posibilidad de su unión resulta de acumular directamente cada una."
+        },
+        {
+          "texto": "Estos axiomas funcionan incluso sin resultados equiprobables.",
+          "explicacion": "Su validez depende solo de las tres reglas básicas y no exige que los sucesos elementales tengan igual peso."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla de adición",
+      "puntos": [
+        {
+          "texto": "La regla general establece $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+          "explicacion": "Permite hallar la probabilidad de que ocurra al menos uno de los dos sucesos en una misma realización."
+        },
+        {
+          "texto": "Esta fórmula resta la intersección para evitar doble conteo.",
+          "explicacion": "Los elementos comunes pertenecen tanto a A como a B, de modo que al sumar ambas probabilidades quedan incluidos dos veces."
+        },
+        {
+          "texto": "La regla general aplica a cualquier par de sucesos.",
+          "explicacion": "Funciona tanto si comparten resultados como si no, pues en ausencia de elementos comunes el término restado se anula."
+        }
+      ]
+    },
+    {
+      "titulo": "Probabilidad del complemento",
+      "puntos": [
+        {
+          "texto": "La probabilidad del complemento es $P(A') = 1 - P(A)$.",
+          "explicacion": "Se obtiene despejando de la suma total igual a 1, evitando calcular directamente los elementos fuera de A."
+        },
+        {
+          "texto": "Los sucesos A y $A'$ cubren todo el espacio muestral.",
+          "explicacion": "Además no comparten ningún resultado, por lo que sus probabilidades deben sumar exactamente la certeza total."
+        },
+        {
+          "texto": "Conviene usarla cuando contar lo contrario es más directo.",
+          "explicacion": "Si A reúne demasiados casos y $A'$ muy pocos, restar desde 1 reduce el trabajo de conteo."
+        }
+      ]
+    },
+    {
+      "titulo": "Sucesos mutuamente excluyentes",
+      "puntos": [
+        {
+          "texto": "Los sucesos mutuamente excluyentes no ocurren al mismo tiempo.",
+          "explicacion": "Si uno de ellos se verifica en una observación del experimento, el otro queda automáticamente descartado en esa misma prueba."
+        },
+        {
+          "texto": "Los sucesos incompatibles equivalen a los mutuamente excluyentes.",
+          "explicacion": "Es un término sinónimo que resalta la imposibilidad de coexistencia simultánea en un solo resultado."
+        },
+        {
+          "texto": "Su intersección es siempre el conjunto vacío.",
+          "explicacion": "No existe ningún elemento dentro de Ω que pertenezca a ambos subconjuntos simultáneamente."
+        },
+        {
+          "texto": "Para sucesos excluyentes se cumple $P(A \\cap B) = 0$.",
+          "explicacion": "Al no compartir resultados, la ocurrencia conjunta equivale al suceso imposible y su probabilidad es nula."
+        },
+        {
+          "texto": "Su unión se simplifica a $P(A \\cup B) = P(A) + P(B)$.",
+          "explicacion": "Esta regla aplica únicamente sin resultados compartidos, porque al valer 0 la intersección desaparece el término que se resta."
+        }
+      ]
+    },
+    {
+      "titulo": "Sucesos colectivamente exhaustivos",
+      "puntos": [
+        {
+          "texto": "Los sucesos exhaustivos tienen por unión todo el espacio muestral.",
+          "explicacion": "Garantiza que no quede ningún resultado posible fuera de la colección de sucesos considerada."
+        },
+        {
+          "texto": "Sucesos excluyentes y exhaustivos forman una partición de Ω.",
+          "explicacion": "Dividen el espacio muestral en bloques que no se superponen y que juntos completan la totalidad de resultados."
+        }
+      ]
+    },
+    {
+      "titulo": "Sucesos independientes",
+      "puntos": [
+        {
+          "texto": "Los sucesos independientes no alteran la probabilidad del otro.",
+          "explicacion": "Que uno haya ocurrido no modifica la proporción de casos favorables ni el espacio muestral del siguiente."
+        },
+        {
+          "texto": "Los sucesos independientes cumplen $P(A \\cap B) = P(A) \\times P(B)$.",
+          "explicacion": "Esta relación de producto solo es válida cuando la ocurrencia de un suceso no afecta en nada la del otro."
+        },
+        {
+          "texto": "Extracciones con reemplazo producen sucesos de tipo independiente.",
+          "explicacion": "Al devolver cada elemento antes de repetir, la composición de la población permanece idéntica para la siguiente extracción."
+        },
+        {
+          "texto": "Lanzamientos separados también corresponden a sucesos independientes.",
+          "explicacion": "El resultado obtenido en una prueba no influye sobre las condiciones ni posibilidades de la otra."
+        },
+        {
+          "texto": "Excluyentes con probabilidad positiva nunca pueden ser independientes.",
+          "explicacion": "Si son excluyentes entonces $P(A \\cap B)$ vale 0, pero al ser ambos positivos el producto $P(A) \\times P(B)$ resulta mayor que 0."
+        }
+      ]
+    },
+    {
+      "titulo": "Sucesos dependientes",
+      "puntos": [
+        {
+          "texto": "Los sucesos dependientes ocurren cuando un resultado afecta al siguiente.",
+          "explicacion": "El primer resultado cambia la cantidad de elementos disponibles o favorables para la etapa posterior."
+        },
+        {
+          "texto": "Extracciones sin reemplazo generan sucesos de tipo dependiente.",
+          "explicacion": "Al no devolver el elemento retirado, la población queda reducida y se altera la probabilidad de la siguiente elección."
+        },
+        {
+          "texto": "Su análisis se conecta directamente con la probabilidad condicional.",
+          "explicacion": "Esta relación permite actualizar la probabilidad de un suceso sabiendo que el anterior ya ocurrió."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante registra el tiempo exacto que tarda una moneda en girar antes de mostrar cara o sello en cada lanzamiento. Respecto al resultado de esta prueba, se concluye que",
+      "opts": [
+        "depende del azar en cada intento",
+        "queda fijado desde el primer intento",
+        "se deduce con una ecuación exacta",
+        "no admite ninguna variación entre intentos",
+        "resulta igual si se repite igual"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: lanzamiento de moneda observando cara o sello. 2. Relación: experimento aleatorio. 3. Análisis: el desenlace cambia por azar en cada intento. 4. Validez: no existe certeza previa del resultado. 5. Distractores: los demás describen fenómenos determinísticos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller se extrae una ficha de una urna cerrada bajo las mismas condiciones, devolviéndola tras anotar su color. Al repetir el procedimiento varias veces, lo correcto es afirmar que",
+      "opts": [
+        "el mismo color saldrá siempre",
+        "no puede repetirse bajo iguales condiciones",
+        "el color observado varía sin certeza",
+        "el primer color determina el segundo",
+        "la urna pierde su carácter aleatorio"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: extracción repetida bajo idénticas condiciones. 2. Relación: repetibilidad del experimento aleatorio. 3. Análisis: aunque se mantengan las condiciones, el resultado puntual no se predice. 4. Validez: ese es el rasgo central. 5. Distractores: suponen certeza o imposibilidad de repetición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un investigador analiza cuatro registros: caída libre desde una altura fija, suma de dos dados lanzados, ebullición de agua pura y resultado de una ruleta. ¿En cuáles tiene sentido aplicar teoría de probabilidad?\nI. Suma de dos dados lanzados.\nII. Caída libre desde altura fija.\nIII. Resultado de una ruleta.\nIV. Ebullición de agua pura.",
+      "opts": [
+        "Solo I",
+        "I, III y IV",
+        "II y IV",
+        "I, II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: cuatro fenómenos físicos o de azar. 2. Relación: ámbito exclusivo de la probabilidad. 3. Análisis: I y III dependen del azar; II y IV tienen resultado predecible. 4. Validez: solo I y III son aleatorios. 5. Distractores: mezclan fenómenos determinísticos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba escolar se mezcla sal y agua midiendo su masa total antes y después, verificando que la suma no cambia al repetir el proceso. Este procedimiento representa un fenómeno",
+      "opts": [
+        "aleatorio por variar su masa",
+        "determinístico con resultado siempre predecible",
+        "dependiente por cambiar de recipiente",
+        "equiprobable por tener dos sustancias",
+        "incierto al repetirse varias veces"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: conservación de masa bajo condiciones controladas. 2. Relación: experimento determinístico. 3. Análisis: el resultado se conoce antes de ejecutar la mezcla. 4. Validez: no interviene el azar. 5. Distractores: atribuyen propiedades de fenómenos aleatorios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se lanza un dado común de seis caras y se anota si el puntaje es par o impar, pero un alumno incluye también el número 7 en su lista. El error del alumno consiste en",
+      "opts": [
+        "omitir resultados que sí ocurren",
+        "confundir un evento con el total",
+        "usar llaves para anotar elementos",
+        "incluir un resultado imposible en Ω",
+        "repetir resultados que ya aparecieron"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dado común del 1 al 6 y resultado 7 añadido. 2. Relación: definición de espacio muestral Ω. 3. Análisis: Ω solo reúne resultados posibles del experimento. 4. Validez: 7 no es posible en ese dado. 5. Distractores: describen fallos distintos al cometido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una estudiante debe registrar todos los resultados al lanzar una moneda una sola vez. La forma correcta de representar el espacio muestral Ω es",
+      "opts": [
+        "Ω = cara o sello",
+        "Ω = (cara + sello)",
+        "Ω = {cara, sello}",
+        "Ω = 2 resultados",
+        "Ω = cara × sello"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: lanzamiento único con dos resultados. 2. Relación: notación conjuntista del espacio muestral. 3. Análisis: Ω se escribe como conjunto listando elementos entre llaves. 4. Validez: {cara, sello} cumple la notación. 5. Distractores: omiten llaves o usan operaciones incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo registra el color de una bola extraída de una caja que contiene 4 bolas rojas, 3 verdes y 2 azules. El espacio muestral obtenido es finito porque",
+      "opts": [
+        "contiene una cantidad limitada de colores",
+        "solo admite resultados de tipo rojo",
+        "no puede enumerarse en una lista",
+        "tiene infinitos tonos intermedios posibles",
+        "varía continuamente según el tiempo medido"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: tres colores posibles en la caja. 2. Relación: espacio muestral finito. 3. Análisis: los resultados pueden enumerarse completamente en una lista cerrada. 4. Validez: la cantidad es limitada. 5. Distractores: confunden finito con infinito o continuo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se registra cuántas veces seguidas se debe lanzar una moneda hasta que salga cara por primera vez, pudiendo requerir 1, 2, 3 o cualquier entero positivo de intentos. Este espacio muestral es",
+      "opts": [
+        "vacío por no tener tope",
+        "finito con exactamente dos elementos",
+        "continuo por ser un conteo entero",
+        "infinito al no tener límite superior",
+        "imposible de repetir con monedas"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: cantidad de lanzamientos sin tope máximo. 2. Relación: espacio muestral infinito. 3. Análisis: no existe un último número natural en la lista de resultados posibles. 4. Validez: el conjunto es ilimitado. 5. Distractores: confunden infinito con vacío o continuo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una clínica se cuenta el número de pacientes atendidos durante una mañana en un consultorio. El espacio muestral asociado resulta discreto porque",
+      "opts": [
+        "el tiempo de espera cambia siempre",
+        "sus resultados son valores enteros separados",
+        "los valores posibles forman un intervalo",
+        "solo existe un único resultado posible",
+        "ningún paciente puede llegar sin aviso"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: conteo de pacientes atendidos. 2. Relación: espacio muestral discreto. 3. Análisis: 0, 1, 2, etc., son valores distinguibles y separados entre sí. 4. Validez: no hay valores fraccionarios intermedios. 5. Distractores: describen espacios continuos o sucesos elementales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio mide la temperatura exacta de una muestra metálica dentro del rango de 20 °C a 40 °C con un instrumento ideal de precisión ilimitada. El espacio muestral es continuo porque",
+      "opts": [
+        "solo acepta valores enteros exactos",
+        "carece de valores entre dos enteros",
+        "tiene exactamente veinte resultados posibles",
+        "permite listar cada lectura por separado",
+        "incluye un rango ininterrumpido de valores"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: medición en el intervalo de 20 °C a 40 °C. 2. Relación: espacio muestral continuo. 3. Análisis: entre dos lecturas siempre existen infinitas lecturas intermedias. 4. Validez: forma un rango sin saltos. 5. Distractores: describen espacios discretos o finitos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para un experimento con espacio muestral Ω = {a, b}, un estudiante enumera los subconjuntos ∅, {a}, {b} y {a, b}. La colección formada corresponde al",
+      "opts": [
+        "espacio de sucesos del experimento",
+        "conjunto de resultados imposibles solamente",
+        "espacio muestral reducido a pares",
+        "grupo de sucesos únicamente elementales",
+        "conjunto de experimentos determinísticos previos"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: todos los subconjuntos posibles de {a, b}. 2. Relación: definición de espacio de sucesos. 3. Análisis: reúne desde el vacío hasta el propio Ω. 4. Validez: corresponde al conjunto potencia de Ω. 5. Distractores: restringen indebidamente la colección."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al lanzar dos monedas distintas se identifican exactamente 4 resultados en el espacio muestral Ω. ¿Cuántos subconjuntos distintos conforman su espacio de sucesos?",
+      "opts": [
+        "4",
+        "8",
+        "16",
+        "12",
+        "32"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $n(\\Omega) = 4$. 2. Relación: cardinalidad del espacio de sucesos $2^{n(\\Omega)}$. 3. Operación: $2^4 = 16$. 4. Validez: cada resultado puede estar o no en cada subconjunto. 5. Distractores: 8 sale de $2 \\times 4$; 4 copia $n(\\Omega)$; 32 usa $2^5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el lanzamiento de un dado común se define Ω = {1, 2, 3, 4, 5, 6}. Analice las colecciones propuestas y señale cuáles representan sucesos válidos.\nI. {2, 4, 6}.\nII. {1, 7}.\nIII. {5}.\nIV. ∅.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "Todas",
+        "I, III y IV"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: Ω = {1, 2, 3, 4, 5, 6}. 2. Relación: un suceso es cualquier subconjunto de Ω. 3. Análisis: I, III y IV son subconjuntos de Ω; II contiene al 7, que no pertenece a Ω. 4. Validez: I, III y IV cumplen. 5. Distractores: incluyen a II por error."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un docente pide identificar el evento «obtener múltiplo de 3» al lanzar un dado numerado del 1 al 6, mientras otro lo llama suceso. Respecto a ambos términos se cumple que",
+      "opts": [
+        "solo evento incluye resultados imposibles",
+        "nombran el mismo subconjunto {3, 6}",
+        "suceso reúne todo el espacio muestral",
+        "evento siempre exige un único elemento",
+        "representan operaciones opuestas entre sí"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: {3, 6} llamado evento y suceso. 2. Relación: equivalencia entre evento y suceso. 3. Análisis: ambos términos designan cualquier subconjunto de Ω. 4. Validez: señalan exactamente {3, 6}. 5. Distractores: inventan diferencias inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para combinar las condiciones «número par» y «número mayor que 3» en un dado, un alumno debe elegir el marco que permite unir o intersectar ambos sucesos. El marco adecuado es la",
+      "opts": [
+        "regla de tres compuesta directa",
+        "descomposición en factores primos enteros",
+        "progresión aritmética de razón constante",
+        "teoría de conjuntos con sus operaciones",
+        "conversión entre sistemas de numeración"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: combinación de condiciones mediante unión o intersección. 2. Relación: base conjuntista de los sucesos. 3. Análisis: los sucesos son subconjuntos, por lo que operan con unión, intersección y complemento. 4. Validez: teoría de conjuntos. 5. Distractores: temas ajenos al cálculo de sucesos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al extraer una bola de una caja con bolas numeradas del 1 al 5, un estudiante define el suceso A = {obtener exactamente 4}. Este suceso se clasifica como elemental porque",
+      "opts": [
+        "reúne más de dos números pares",
+        "coincide con toda la caja completa",
+        "incluye un único resultado de Ω",
+        "no contiene ningún elemento de Ω",
+        "tiene probabilidad siempre igual a 1"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: A = {4}. 2. Relación: suceso elemental. 3. Análisis: está formado por un solo elemento del espacio muestral. 4. Validez: cumple la definición exacta. 5. Distractores: describen sucesos compuestos, seguro o imposible."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al lanzar un dado común se analiza el suceso B = {obtener puntaje mayor que 4}, es decir, {5, 6}. Este caso corresponde a un suceso compuesto porque",
+      "opts": [
+        "agrupa más de un resultado posible",
+        "incluye todos los números del dado",
+        "carece de elementos en común con Ω",
+        "se expresa con un solo número",
+        "ocurre siempre en cada lanzamiento realizado"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: B = {5, 6}, con dos resultados. 2. Relación: suceso compuesto. 3. Análisis: contiene más de un resultado del espacio muestral. 4. Validez: dos es mayor que uno. 5. Distractores: describen suceso elemental, imposible o seguro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una urna contiene únicamente 6 bolas negras. Si se extrae una bola al azar y se define el suceso C = {obtener bola negra}, entonces C coincide con",
+      "opts": [
+        "el conjunto vacío sin elementos",
+        "un suceso imposible de ocurrir",
+        "un subconjunto estrictamente menor que Ω",
+        "todo el espacio muestral del experimento",
+        "el complemento de la caja completa"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: todas las bolas de la urna son negras. 2. Relación: suceso seguro. 3. Análisis: todos los resultados posibles pertenecen a C, por lo que C = Ω. 4. Validez: coincide con Ω. 5. Distractores: niegan que cubra todo Ω."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al lanzar un dado equilibrado del 1 al 6 se evalúa el suceso D = {obtener un entero menor que 7}. La probabilidad asignada a D debe ser",
+      "opts": [
+        "0",
+        "1",
+        "1/2",
+        "5/6",
+        "1/6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: todos los puntajes de un dado (1 a 6) son menores que 7. 2. Relación: probabilidad del suceso seguro. 3. Análisis: D coincide con Ω, por lo que $P(D) = 1$. 4. Validez: certeza total. 5. Distractores: 5/6 omite el 6; 0 es imposible; 1/6 y 1/2 son parciales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una bolsa hay solo tarjetas azules y verdes. Se define el suceso E = {extraer tarjeta amarilla}. Esta condición representa el conjunto vacío porque",
+      "opts": [
+        "solo aparecen dos colores en total",
+        "la tarjeta amarilla tiene probabilidad 1",
+        "todas las tarjetas son de color azul",
+        "se extrae una tarjeta sin reemplazo",
+        "ningún resultado de Ω es amarillo"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: la bolsa solo contiene azul y verde. 2. Relación: suceso imposible. 3. Análisis: el color amarillo no pertenece a Ω, por lo que E = ∅. 4. Validez: no hay resultados favorables. 5. Distractores: confunden con certeza o falta de reemplazo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se lanza un dado común del 1 al 6 y se pregunta por el suceso F = {obtener un puntaje de 9}, la probabilidad correcta de F es",
+      "opts": [
+        "0",
+        "1/9",
+        "1/6",
+        "3/9",
+        "1"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: caras del 1 al 6; se pide obtener 9. 2. Relación: probabilidad del suceso imposible. 3. Análisis: no existe ninguna cara con valor 9, por lo que $P(F) = 0$. 4. Validez: imposibilidad total. 5. Distractores: 1/9 inventa denominador 9; 1/6 usa una cara válida; 1 es seguro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento con un dado común, el suceso A consiste en obtener puntaje par {2, 4, 6}. El suceso contrario a A queda conformado por",
+      "opts": [
+        "los puntajes pares mayores que 2",
+        "únicamente el puntaje 1 del dado",
+        "todos los puntajes impares {1, 3, 5}",
+        "ningún puntaje del espacio muestral Ω",
+        "el espacio muestral completo del dado"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: Ω = {1,2,3,4,5,6} y A = {2,4,6}. 2. Relación: suceso contrario. 3. Análisis: reúne exactamente los resultados de Ω que no están en A. 4. Validez: {1,3,5} son los resultados restantes. 5. Distractores: son subconjuntos incompletos, vacío o total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma las siguientes expresiones para denotar el suceso complementario del suceso A dentro de Ω. ¿Cuál usa la notación estudiada?\nI. $A'$.\nII. $A \\cup \\Omega$.\nIII. $A \\cap A$.",
+      "opts": [
+        "II y III",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "Solo I"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: notación del suceso complementario de A. 2. Relación: representación simbólica $A'$. 3. Análisis: I representa el complemento; II da todo Ω; III da el mismo suceso A. 4. Validez: solo I. 5. Distractores: incluyen operaciones conjuntistas incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una caja hay 3 bolas blancas y 5 negras, todas del mismo tamaño. Si se extrae una bola al azar, la probabilidad de que sea blanca es",
+      "opts": [
+        "3/5",
+        "3/8",
+        "5/8",
+        "1/3",
+        "1/8"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: 3 blancas, 5 negras, total 8. 2. Relación: $P(A) = n(A) \\div n(\\Omega)$. 3. Operación: $3 \\div 8 = 3/8$. 4. Validez: espacio finito y equiprobable. 5. Distractores: 3/5 divide entre no favorables; 5/8 calcula negras; 1/3 y 1/8 omiten conteo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se elige una carta al azar de un grupo de 10 tarjetas numeradas del 1 al 10, definiéndose el suceso A = {múltiplo de 3}. El valor de n(A) que debe colocarse en el numerador es",
+      "opts": [
+        "2",
+        "6",
+        "4",
+        "3",
+        "10"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tarjetas del 1 al 10; múltiplos de 3: {3, 6, 9}. 2. Relación: n(A) cuenta casos favorables. 3. Conteo: hay 3 elementos en A. 4. Validez: $n(A) = 3$. 5. Distractores: 10 es $n(\\Omega)$; 2 omite el 9; 4 agrega un valor; 6 confunde valor con cardinal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una urna hay 4 fichas rojas, 6 azules y 2 verdes. Al calcular la probabilidad clásica de sacar una ficha verde, el valor correcto de n(Ω) es",
+      "opts": [
+        "2",
+        "6",
+        "12",
+        "10",
+        "14"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 4 rojas, 6 azules y 2 verdes. 2. Relación: n(Ω) cuenta todos los casos posibles. 3. Operación: $4 + 6 + 2 = 12$. 4. Validez: incluye las 12 fichas. 5. Distractores: 10 omite verdes; 2 es n(verde); 6 solo azules; 14 suma de más."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista intenta aplicar directamente $P(A) = n(A) \\div n(\\Omega)$ cuando el espacio muestral es infinito. Este procedimiento falla porque la regla de Laplace exige",
+      "opts": [
+        "un espacio muestral estrictamente finito",
+        "resultados distintos sin posibilidad igual",
+        "solo dos posibles resultados en Ω",
+        "que el suceso sea siempre imposible",
+        "eliminar el análisis de casos favorables"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: intento de aplicar Laplace a Ω infinito. 2. Relación: requisito de finitud en probabilidad clásica. 3. Análisis: sin un total finito no existe un número n(Ω) para dividir. 4. Validez: exige espacio muestral finito. 5. Distractores: imponen condiciones incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dado está cargado de modo que el 6 sale mucho más seguido que el 1. Un alumno calcula la probabilidad de obtener 6 como 1/6. Su error radica en olvidar que la regla de Laplace requiere",
+      "opts": [
+        "restar siempre la probabilidad del complemento",
+        "lanzar al menos seis veces seguidas",
+        "que el espacio muestral sea vacío",
+        "resultados elementales que sean equiprobables",
+        "ordenar las caras de mayor a menor"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dado cargado con probabilidades desiguales. 2. Relación: requisito de equiprobabilidad. 3. Análisis: no se puede dar peso igual (1/6) cuando las caras no tienen la misma posibilidad. 4. Validez: exige resultados equiprobables. 5. Distractores: no corrigen el sesgo del dado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante obtuvo los siguientes resultados al calcular probabilidades de cuatro sucesos distintos: I. 0,45; II. 1,2; III. -0,1; IV. 1. ¿Cuáles son valores válidos?\nI. 0,45.\nII. 1,2.\nIII. -0,1.\nIV. 1.",
+      "opts": [
+        "Solo I",
+        "I y IV",
+        "I y II",
+        "II y III",
+        "I, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: valores 0,45; 1,2; -0,1 y 1. 2. Relación: $0 \\le P(A) \\le 1$. 3. Análisis: 0,45 y 1 cumplen el rango; 1,2 excede 1 y -0,1 es menor que 0. 4. Validez: solo I y IV. 5. Distractores: incluyen valores fuera de rango."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al formar grupos distintos de un salón numeroso para hallar n(A) y n(Ω), listar manualmente cada caso se vuelve poco práctico. Para determinar esos conteos conviene apoyarse en",
+      "opts": [
+        "la conversión a fracciones decimales",
+        "el cálculo de intereses comerciales",
+        "la división de números negativos",
+        "las tablas de verdad proposicionales",
+        "el análisis combinatorio del problema"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: espacio muestral grande difícil de listar. 2. Relación: vínculo entre probabilidad clásica y conteo. 3. Análisis: el análisis combinatorio calcula n(A) y n(Ω) sistemáticamente. 4. Validez: permite aplicar Laplace con precisión. 5. Distractores: áreas sin relación con el conteo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un control de calidad se probaron 200 focos y 18 resultaron defectuosos. La probabilidad frecuentista estimada de elegir un foco defectuoso en esas pruebas es",
+      "opts": [
+        "9/100",
+        "18/182",
+        "9/200",
+        "18/100",
+        "91/100"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 18 ocurrencias en 200 ensayos. 2. Relación: ocurrencias entre ensayos totales. 3. Operación: $18 \\div 200 = 9/100$. 4. Validez: simplificación exacta. 5. Distractores: 18/182 divide entre no defectuosos; 91/100 es el complemento; 9/200 divide de más."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un meteorólogo no puede asumir equiprobabilidad teórica entre lluvia y sol para un día específico, pero cuenta con registros de 50 días similares. La razón para usar el enfoque frecuentista es que",
+      "opts": [
+        "reemplaza la observación por teoría pura",
+        "siempre entrega exactamente 0 o 1",
+        "funciona sin equiprobabilidad teórica conocida",
+        "requiere únicamente un solo ensayo previo",
+        "solo sirve para dados y monedas"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: ausencia de equiprobabilidad teórica y existencia de ensayos registrados. 2. Relación: ámbito del enfoque frecuentista. 3. Análisis: usa frecuencias observadas cuando Laplace no aplica. 4. Validez: esa es su ventaja central. 5. Distractores: contradicen el enfoque empírico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al modelar un suceso A en una situación real, un alumno propone asignar $P(A) = -0,25$. La razón directa por la que esta asignación queda descartada es el",
+      "opts": [
+        "segundo axioma que fija $P(\\Omega) = 1$",
+        "principio de exclusión entre dos sucesos",
+        "enfoque frecuentista de ensayos repetidos",
+        "concepto de sucesos independientes entre sí",
+        "primer axioma que exige $P(A) \\ge 0$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: valor propuesto $P(A) = -0,25$. 2. Relación: primer axioma de Kolmogorov ($P(A) \\ge 0$). 3. Análisis: ningún suceso puede tener probabilidad negativa. 4. Validez: viola el primer axioma. 5. Distractores: citan otras propiedades no violadas aquí."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento solo existen tres resultados disjuntos posibles: x, y, z. Si se asigna $P(\\{x\\}) = 0,2$ y $P(\\{y\\}) = 0,5$, el segundo axioma obliga a que $P(\\{z\\})$ sea",
+      "opts": [
+        "0,2",
+        "0,3",
+        "0,5",
+        "0,7",
+        "1,0"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $P(\\{x\\}) = 0,2$ y $P(\\{y\\}) = 0,5$. 2. Relación: $P(\\Omega) = 1$ con suma de disjuntos. 3. Operación: $1 - (0,2 + 0,5) = 0,3$. 4. Validez: la suma da 1,0. 5. Distractores: 0,7 es la suma parcial; 0,2 y 0,5 repiten datos; 1,0 ignora x e y."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres sucesos disjuntos entre sí tienen probabilidades 0,15; 0,25 y 0,30. Aplicando el tercer axioma de Kolmogorov, la probabilidad de que ocurra alguno de los tres es",
+      "opts": [
+        "0,15",
+        "0,40",
+        "0,55",
+        "0,70",
+        "0,85"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tres sucesos disjuntos con 0,15; 0,25 y 0,30. 2. Relación: tercer axioma (aditividad de disjuntos). 3. Operación: $0,15 + 0,25 + 0,30 = 0,70$. 4. Validez: no comparten elementos. 5. Distractores: 0,40 y 0,55 omiten un sumando; 0,85 suma mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista debe trabajar con una ruleta cuyas regiones tienen áreas distintas y no equiprobables. ¿Puede emplear los axiomas de Kolmogorov en este modelo?",
+      "opts": [
+        "Solo si las áreas suman exactamente 0",
+        "No, porque exigen áreas exactamente iguales",
+        "Sí, porque no exigen resultados equiprobables",
+        "No, porque solo valen para monedas",
+        "Solo si no existen sucesos disjuntos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: regiones no equiprobables. 2. Relación: alcance de los axiomas de Kolmogorov. 3. Análisis: los axiomas solo piden no negatividad, total 1 y aditividad en disjuntos. 4. Validez: sí aplican. 5. Distractores: añaden requisitos ajenos a Kolmogorov."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un grupo de encuestados, la probabilidad de leer prensa es 0,6, la de escuchar radio es 0,5 y la de hacer ambas cosas es 0,2. La probabilidad de realizar al menos una es",
+      "opts": [
+        "0,9",
+        "0,7",
+        "0,8",
+        "0,3",
+        "1,1"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $P(A)=0,6$, $P(B)=0,5$, $P(A \\cap B)=0,2$. 2. Relación: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. 3. Operación: $0,6 + 0,5 - 0,2 = 0,9$. 4. Validez: $0 \\le 0,9 \\le 1$. 5. Distractores: 1,1 omite restar; 0,7 resta 0,4; 0,3 y 0,8 operan mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular $P(A \\cup B)$ para dos sucesos compatibles, un estudiante suma $P(A) + P(B)$ y obtiene 1,15. El motivo por el cual la regla general exige restar $P(A \\cap B)$ es",
+      "opts": [
+        "duplicar los elementos que no ocurren",
+        "hacer que el resultado sea negativo",
+        "convertir sucesos compatibles en independientes",
+        "evitar contar dos veces elementos comunes",
+        "eliminar por completo al suceso B"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: suma directa $P(A)+P(B) = 1,15 > 1$. 2. Relación: función de $-P(A \\cap B)$. 3. Análisis: la intersección pertenece tanto a A como a B y queda contada dos veces al sumar. 4. Validez: evita el doble conteo. 5. Distractores: describen efectos falsos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la regla $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, analice en qué situaciones es válida.\nI. Cuando A y B comparten elementos.\nII. Cuando A y B son disjuntos.\nIII. Solo cuando A y B son equiprobables.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "Todas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: alcance de la regla general de adición. 2. Relación: validez para cualquier par de sucesos de Ω. 3. Análisis: si comparten elementos resta la intersección; si son disjuntos la intersección vale 0. No exige equiprobabilidad. 4. Validez: I y II. 5. Distractores: restringen innecesariamente la regla."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La probabilidad de que una máquina funcione sin fallas durante un turno es 0,84. ¿Cuál es la probabilidad de que presente alguna falla en ese turno?",
+      "opts": [
+        "0,08",
+        "0,14",
+        "0,84",
+        "0,26",
+        "0,16"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $P(A) = 0,84$. 2. Relación: $P(A') = 1 - P(A)$. 3. Operación: $1 - 0,84 = 0,16$. 4. Validez: $0,84 + 0,16 = 1$. 5. Distractores: 0,14 resta mal decimales; 0,26 comete error de acarreo; 0,84 repite $P(A)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al estudiar un suceso A y su complemento $A'$, un estudiante afirma que pueden dejar fuera resultados de Ω. Esta afirmación es incorrecta porque A y $A'$",
+      "opts": [
+        "juntos cubren todo el espacio muestral",
+        "tienen ambos probabilidad igual a cero",
+        "comparten al menos un elemento común",
+        "son siempre dos sucesos elementales iguales",
+        "se calculan multiplicando sus probabilidades"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: relación entre A y $A'$. 2. Relación: partición binaria de Ω. 3. Análisis: todo resultado de Ω está en A o en $A'$, por lo que no queda ninguno fuera. 4. Validez: cubren todo Ω. 5. Distractores: atribuyen propiedades falsas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento se pide la probabilidad de obtener «al menos un éxito» entre muchos casos posibles, mientras que «ningún éxito» corresponde a un solo caso fácil de contar. La estrategia más directa consiste en",
+      "opts": [
+        "listar manualmente todos los casos favorables",
+        "dividir los éxitos entre los fracasos",
+        "calcular lo contrario y restarlo de 1",
+        "sumar la intersección dos veces seguidas",
+        "ignorar los casos donde no hay éxito"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: muchos casos favorables y un solo caso contrario. 2. Relación: uso estratégico de $P(A) = 1 - P(A')$. 3. Análisis: contar el único caso opuesto y restar de 1 ahorra tiempo y evita omisiones. 4. Validez: estrategia óptima. 5. Distractores: aumentan el error o son incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al extraer una sola carta de un mazo, se definen los sucesos A = {obtener carta roja} y B = {obtener carta negra}. Ambos sucesos son mutuamente excluyentes porque",
+      "opts": [
+        "tienen la misma cantidad de cartas",
+        "ocurren siempre en el mismo instante",
+        "su unión no cubre el mazo completo",
+        "multiplicar sus probabilidades da resultado 0",
+        "no pueden ocurrir al mismo tiempo"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: una sola carta extraída; roja o negra. 2. Relación: exclusión mutua. 3. Análisis: ninguna carta es roja y negra simultáneamente en una misma extracción. 4. Validez: no ocurren a la vez. 5. Distractores: describen otros conceptos o son falsos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un enunciado se indica que los sucesos M y N son «incompatibles» dentro de un mismo experimento. Esto significa exactamente que M y N son",
+      "opts": [
+        "sucesos independientes con producto positivo",
+        "sucesos de tipo mutuamente excluyentes",
+        "el mismo suceso seguro dentro de Ω",
+        "dos sucesos con intersección igual a Ω",
+        "dependientes por extracción sin reemplazo"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: término incompatibles aplicado a M y N. 2. Relación: sinonimia con mutuamente excluyentes. 3. Análisis: incompatible indica que no pueden verificarse simultáneamente. 4. Validez: equivale a excluyentes. 5. Distractores: confunden con independencia o certeza."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos sucesos excluyentes P = {par} y I = {impar} al lanzar un dado, la expresión correcta para su intersección $P \\cap I$ es",
+      "opts": [
+        "{2, 4, 6}",
+        "{1, 3, 5}",
+        "Ω",
+        "∅",
+        "{1, 2, 3, 4, 5, 6}"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: pares {2,4,6} e impares {1,3,5}. 2. Relación: intersección de sucesos excluyentes. 3. Análisis: no tienen ningún elemento común. 4. Validez: su intersección es el conjunto vacío ∅. 5. Distractores: son P, I o Ω."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un problema garantiza que A y B son mutuamente excluyentes dentro de un experimento aleatorio, el valor de $P(A \\cap B)$ es necesariamente",
+      "opts": [
+        "0,5",
+        "0,25",
+        "0",
+        "1",
+        "P(A) × P(B)"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: A y B mutuamente excluyentes. 2. Relación: $P(A \\cap B) = 0$. 3. Análisis: su intersección es vacía, por lo que equivale al suceso imposible. 4. Validez: probabilidad nula. 5. Distractores: confunden con independencia o con valores arbitrarios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una rifa, la probabilidad de ganar el primer premio es 0,05 y la de ganar el segundo es 0,10. Sabiendo que una persona no puede ganar ambos premios, la probabilidad de ganar alguno de los dos es",
+      "opts": [
+        "0,15",
+        "0,05",
+        "0,10",
+        "0,005",
+        "0,20"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $P(A)=0,05$, $P(B)=0,10$, excluyentes. 2. Relación: $P(A \\cup B) = P(A) + P(B)$. 3. Operación: $0,05 + 0,10 = 0,15$. 4. Validez: no hay intersección que restar. 5. Distractores: 0,005 multiplica; 0,05 y 0,10 toman uno; 0,20 suma mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al lanzar un dado común, se definen A = {1, 2, 3}, B = {3, 4, 5} y C = {6}. ¿Se puede afirmar que A, B y C son colectivamente exhaustivos?",
+      "opts": [
+        "No, pues comparten el resultado 3",
+        "Sí, porque ningún par comparte resultados",
+        "No, pues C solo tiene al 6",
+        "Sí, porque su unión forma todo Ω",
+        "No, porque C es un suceso imposible"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: A={1,2,3}, B={3,4,5}, C={6}. 2. Relación: colectivamente exhaustivos ($A \\cup B \\cup C = \\Omega$). 3. Análisis: la unión contiene {1,2,3,4,5,6} completo. 4. Validez: sí son exhaustivos, aunque no sean excluyentes. 5. Distractores: confunden exhaustividad con exclusión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere las agrupaciones de resultados de un dado común del 1 al 6. ¿Cuál forma una partición de Ω?\nI. {1, 2}, {3, 4}, {5, 6}.\nII. {1, 2, 3}, {3, 4, 5, 6}.\nIII. {1, 3, 5}, {2, 4}.",
+      "opts": [
+        "Solo II",
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: tres agrupaciones sobre {1,2,3,4,5,6}. 2. Relación: partición requiere sucesos excluyentes y exhaustivos. 3. Análisis: I cumple ambas; II comparte el 3 (no excluyente); III omite el 6 (no exhaustiva). 4. Validez: solo I. 5. Distractores: incluyen fallos de solapamiento u omisión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se lanza primero una moneda y luego un dado común. Si ya salió cara en la moneda, respecto a la probabilidad de obtener 5 en el dado se cumple que",
+      "opts": [
+        "disminuye a la mitad de su valor",
+        "aumenta al doble por salir cara",
+        "se iguala a uno por certeza total",
+        "se vuelve cero por incompatibilidad",
+        "se mantiene exactamente igual que antes"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: moneda y dado lanzados por separado. 2. Relación: independencia de sucesos. 3. Análisis: el resultado de la moneda no altera en nada la probabilidad del dado. 4. Validez: permanece igual (1/6). 5. Distractores: suponen influencia inexistente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si dos sucesos independientes A y B tienen probabilidades $P(A) = 0,4$ y $P(B) = 0,5$, la probabilidad de que ambos ocurran juntos es",
+      "opts": [
+        "0,20",
+        "0,10",
+        "0,45",
+        "0,70",
+        "0,90"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: A y B independientes, $P(A)=0,4$, $P(B)=0,5$. 2. Relación: $P(A \\cap B) = P(A) \\times P(B)$. 3. Operación: $0,4 \\times 0,5 = 0,20$. 4. Validez: cumple la regla del producto. 5. Distractores: 0,90 suma; 0,10 resta; 0,70 usa $P(A \\cup B)$; 0,45 promedia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De una urna con 5 bolas rojas y 5 azules se extrae una bola, se anota su color, se devuelve a la urna y se extrae una segunda bola. Este procedimiento produce sucesos",
+      "opts": [
+        "mutuamente excluyentes sin intersección",
+        "dependientes por cambiar la población",
+        "independientes por realizarse con reemplazo",
+        "imposibles en la segunda extracción",
+        "seguros por haber igual cantidad"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: extracción con devolución (reemplazo). 2. Relación: muestreo con reemplazo genera independencia. 3. Análisis: al devolver la bola, la urna mantiene las mismas 5 rojas y 5 azules. 4. Validez: sucesos independientes. 5. Distractores: confunden con extracción sin reemplazo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante lanza dos dados equilibrados en momentos distintos y afirma que el primer resultado altera al segundo. Su afirmación es falsa porque los lanzamientos separados",
+      "opts": [
+        "siempre entregan el mismo puntaje",
+        "forman una partición sin elementos comunes",
+        "se rigen por extracción sin reemplazo",
+        "convierten el experimento en determinístico",
+        "corresponden a sucesos de tipo independiente"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: lanzamientos separados de dados. 2. Relación: independencia en pruebas separadas. 3. Análisis: un lanzamiento no modifica el espacio muestral ni las probabilidades del otro. 4. Validez: son independientes. 5. Distractores: niegan la independencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos sucesos A y B tienen probabilidades $P(A) = 0,3$ y $P(B) = 0,4$ y además son mutuamente excluyentes. ¿Pueden ser también independientes?",
+      "opts": [
+        "Sí, pues suman menos que 1",
+        "No, pues $0 \\ne 0,3 \\times 0,4$",
+        "Sí, pues ambos superan a cero",
+        "No, pues su unión debe ser 0",
+        "Sí, pues su intersección es 0,12"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $P(A)=0,3>0$, $P(B)=0,4>0$, excluyentes. 2. Relación: excluyentes con probabilidad positiva nunca son independientes. 3. Análisis: exclusión implica $P(A \\cap B) = 0$, pero independencia exigiría $0,3 \\times 0,4 = 0,12$. 4. Validez: contradicción $0 \\ne 0,12$. 5. Distractores: afirman compatibilidad o yerran el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una caja hay 3 cartas premiadas y 5 en blanco. Tras retirar una carta premiada y dejarla afuera, la probabilidad de sacar otra premiada cambia. Esto ocurre porque son sucesos",
+      "opts": [
+        "independientes con igual proporción inicial",
+        "equiprobables en un espacio continuo",
+        "incompatibles con intersección igual a cero",
+        "dependientes pues el primero afecta al segundo",
+        "exhaustivos por cubrir toda la caja"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: retirar una carta premiada y no devolverla modifica las restantes. 2. Relación: sucesos dependientes. 3. Análisis: el primer desenlace altera los casos favorables y totales de la segunda extracción. 4. Validez: hay dependencia. 5. Distractores: describen independencia u otros conceptos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un comité elige dos representantes de un grupo de 10 personas sin permitir que una misma persona ocupe ambos cargos, las elecciones sucesivas son sucesos dependientes porque se trata de",
+      "opts": [
+        "sucesos con probabilidad siempre igual a 0",
+        "lanzamientos separados con reemplazo",
+        "extracciones realizadas sin reemplazo",
+        "dos experimentos completamente determinísticos",
+        "un espacio muestral de tipo infinito"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: no repetir a la persona elegida. 2. Relación: extracciones sin reemplazo generan dependencia. 3. Análisis: tras elegir a la primera persona solo quedan 9 opciones disponibles. 4. Validez: sin reemplazo implica dependencia. 5. Distractores: describen reemplazo o conceptos errados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando se necesita calcular la probabilidad de un segundo suceso sabiendo que el primero ya ocurrió en una extracción sin reemplazo, el estudio se enlaza directamente con la",
+      "opts": [
+        "probabilidad condicional entre ambos sucesos",
+        "regla de Laplace con espacio infinito",
+        "partición de sucesos siempre independientes",
+        "cardinalidad de un espacio continuo",
+        "fórmula del suceso imposible vacío"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: segundo suceso dado que el primero ya sucedió. 2. Relación: conexión de dependencia con probabilidad condicional. 3. Análisis: la probabilidad condicional actualiza la medida sabiendo la información previa. 4. Validez: vínculo directo. 5. Distractores: conceptos incompatibles con la condición previa."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se lanzan dos monedas equilibradas distintas. Si se toma la cardinalidad del espacio de sucesos correspondiente a este experimento y se divide entre la cantidad de resultados donde sale al menos una cara, el cociente obtenido es",
+      "opts": [
+        "16/3",
+        "8/3",
+        "4/3",
+        "16/4",
+        "8/4"
+      ],
+      "correct": 0,
+      "explicacion": "1. Espacio muestral: Ω = {(C,C), (C,S), (S,C), (S,S)}, entonces $n(\\Omega) = 4$.\n2. Cardinalidad del espacio de sucesos: $2^{n(\\Omega)} = 2^4 = 16$.\n3. Suceso «al menos una cara»: {(C,C), (C,S), (S,C)}, con 3 resultados.\n4. Cociente pedido: $16 \\div 3 = 16/3$.\n5. Distractores: 16/4 cuenta las 4 combinaciones; 8/3 usa $2 \\times 4$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una caja cerrada hay 5 fichas numeradas con los enteros del 1 al 5. Se extrae una ficha al azar y se observa su número. Respecto a las siguientes afirmaciones sobre este experimento:",
+      "proposiciones": [
+        {
+          "texto": "El espacio muestral Ω es finito, discreto y tiene 5 elementos.",
+          "correct": true
+        },
+        {
+          "texto": "El suceso «obtener un número par» es un suceso elemental.",
+          "correct": false
+        },
+        {
+          "texto": "El suceso «obtener un número menor que 6» es seguro y vale 1.",
+          "correct": true
+        },
+        {
+          "texto": "El suceso «obtener 0» corresponde al conjunto vacío con probabilidad 0.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Ω = {1, 2, 3, 4, 5}: finito, discreto y con 5 elementos (V).\n2. Pares = {2, 4}: tiene dos resultados, por lo que es compuesto, no elemental (F).\n3. Todos los valores del 1 al 5 son menores que 6, luego coincide con Ω y vale 1 (V).\n4. El 0 no está en Ω, por lo que es imposible (∅) y vale 0 (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una urna hay 4 bolas azules y 6 rojas del mismo tamaño. Al extraer una bola al azar, la probabilidad de que sea azul es ___1___ y, usando la regla del complemento, la probabilidad de que no sea azul resulta ___2___.",
+      "opts": [
+        [
+          "0,4",
+          "0,4"
+        ],
+        [
+          "0,6",
+          "0,4"
+        ],
+        [
+          "0,4",
+          "0,6"
+        ],
+        [
+          "2/3",
+          "1/3"
+        ],
+        [
+          "0,3",
+          "0,7"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Total de casos: $n(\\Omega) = 4 + 6 = 10$.\n2. Probabilidad de azul: $P(A) = 4 \\div 10 = 0,4$.\n3. Complemento (no azul): $P(A') = 1 - P(A) = 1 - 0,4 = 0,6$.\n4. Verificación: $0,4 + 0,6 = 1$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre un experimento aleatorio con su consecuencia matemática directa.",
+      "columnaA": [
+        "1. $A \\cap B = \\emptyset$ y $A \\cup B = \\Omega$",
+        "2. $P(A) = 0,3$, $P(B) = 0,5$ e independientes",
+        "3. $A \\cap B = \\emptyset$ con $P(A)=0,2$ y $P(B)=0,4$"
+      ],
+      "columnaB": [
+        "a) $P(A \\cap B) = 0,15$",
+        "b) $P(A \\cup B) = 0,6$",
+        "c) Forman una partición de Ω"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Excluyentes ($A \\cap B = \\emptyset$) y exhaustivos ($A \\cup B = \\Omega$) forman una partición de Ω (1c).\n2. Si son independientes, $P(A \\cap B) = 0,3 \\times 0,5 = 0,15$ (2a).\n3. Si son excluyentes, $P(A \\cup B) = P(A) + P(B) = 0,2 + 0,4 = 0,6$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos sucesos excluyentes A y B de un mismo espacio muestral Ω se conocen $P(A) = 0,25$ y $P(B) = 0,35$. Analice los siguientes enunciados y determine cuáles son correctos.\nI. $P(A \\cup B) = 0,60$.\nII. $P(A \\cap B) = 0,0875$.\nIII. $P((A \\cup B)') = 0,40$.",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "I y II",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Al ser excluyentes, $P(A \\cup B) = P(A) + P(B) = 0,25 + 0,35 = 0,60$ (I correcta).\n2. Por ser excluyentes, $P(A \\cap B) = 0$, no el producto $0,25 \\times 0,35 = 0,0875$ (II falsa).\n3. Por complemento: $P((A \\cup B)') = 1 - 0,60 = 0,40$ (III correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, la probabilidad de que un pedido requiera corte es 0,55, la de que requiera pintura es 0,40 y la de que requiera ambos procesos es 0,15. La probabilidad de que un pedido no requiera ninguno de los dos procesos es",
+      "opts": [
+        "0,05",
+        "0,15",
+        "0,35",
+        "0,20",
+        "0,80"
+      ],
+      "correct": 3,
+      "explicacion": "1. Aplicamos la regla general de adición para hallar la unión: $P(C \\cup P) = 0,55 + 0,40 - 0,15 = 0,80$.\n2. «Ninguno de los dos» es el complemento de la unión.\n3. Aplicamos $P((C \\cup P)') = 1 - 0,80 = 0,20$.\n4. Distractores: 0,80 es la unión; 0,05 omite la intersección."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una bolsa hay 3 fichas verdes y 2 amarillas. Se extraen dos fichas de manera sucesiva con reemplazo. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Los resultados de ambas extracciones son sucesos independientes.",
+          "correct": true
+        },
+        {
+          "texto": "La probabilidad de obtener dos fichas verdes seguidas es 0,36.",
+          "correct": true
+        },
+        {
+          "texto": "Obtener verde en la primera y amarilla en la segunda son excluyentes.",
+          "correct": false
+        },
+        {
+          "texto": "Al no haber reemplazo, la probabilidad de la segunda extracción cambiaría.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Con reemplazo la población no cambia, luego son independientes (V).\n2. $P(V_1) = 3/5 = 0,6$ y $P(V_2) = 0,6$; producto: $0,6 \\times 0,6 = 0,36$ (V).\n3. Pueden ocurrir en una misma prueba de dos extracciones, no son excluyentes (F).\n4. Sin reemplazo se generan sucesos dependientes (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una ruleta no equilibrada se registran 80 ensayos y el sector azul aparece 24 veces; por el enfoque frecuentista, su probabilidad estimada es ___1___. Como los tres sectores disjuntos cubren todo Ω, si el sector verde tiene probabilidad 0,45, el tercer sector vale ___2___.",
+      "opts": [
+        [
+          "0,30",
+          "0,55"
+        ],
+        [
+          "0,25",
+          "0,30"
+        ],
+        [
+          "0,30",
+          "0,25"
+        ],
+        [
+          "0,24",
+          "0,31"
+        ],
+        [
+          "0,30",
+          "0,75"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Enfoque frecuentista: $P(\\text{azul}) = 24 \\div 80 = 0,30$.\n2. Por axiomas de Kolmogorov, la suma de los tres sectores disjuntos es $P(\\Omega) = 1$.\n3. Tercer sector: $1 - (0,30 + 0,45) = 1 - 0,75 = 0,25$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocie cada situación planteada con el concepto o regla que corresponde aplicar para modelarla correctamente.",
+      "columnaA": [
+        "1. Calcular probabilidad en dado cargado usando 100 lanzamientos",
+        "2. Extraer dos bolas seguidas devolviendo la primera",
+        "3. Hallar probabilidad de obtener al menos una cara usando «ninguna»"
+      ],
+      "columnaB": [
+        "a) Probabilidad del complemento",
+        "b) Enfoque frecuentista",
+        "c) Sucesos independientes"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Un dado cargado carece de equiprobabilidad teórica; se estima con ensayos (enfoque frecuentista, 1b).\n2. Con devolución (reemplazo) la población no varía (sucesos independientes, 2c).\n3. Usar «ninguna» para restar de 1 aplica la regla del complemento (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tienda, dos clientes independientes eligen productos; la probabilidad de que el primero compre es 0,6 y la del segundo es 0,5. Analice los enunciados y señale cuáles son correctos.\nI. La probabilidad de que ambos compren es 0,30.\nII. La probabilidad de que al menos uno compre es 0,80.\nIII. La probabilidad de que ninguno compre es 0,20.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por independencia: $P(A \\cap B) = 0,6 \\times 0,5 = 0,30$ (I correcta).\n2. Regla general de adición: $P(A \\cup B) = 0,6 + 0,5 - 0,30 = 0,80$ (II correcta).\n3. Complemento de la unión: $1 - 0,80 = 0,20$ (III correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento, los sucesos A, B y C son tales que A y B pueden ocurrir juntos, pero C es excluyente con ambos y los tres cubren todo Ω. Si $P(A) = 0,40$, $P(B) = 0,35$ y $P(A \\cap B) = 0,15$, el valor de $P(C)$ es",
+      "opts": [
+        "0,10",
+        "0,40",
+        "0,25",
+        "0,60",
+        "0,75"
+      ],
+      "correct": 1,
+      "explicacion": "1. Unión de A y B: $P(A \\cup B) = 0,40 + 0,35 - 0,15 = 0,60$.\n2. Como C es excluyente con $A \\cup B$ y juntos cubren Ω, se cumple $P(A \\cup B) + P(C) = 1$.\n3. Despejamos: $P(C) = 1 - 0,60 = 0,40$.\n4. Distractores: 0,25 olvida sumar la intersección; 0,60 es $P(A \\cup B)$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un analista evalúa dos sucesos A y B de un espacio muestral Ω tales que $P(A) = 0,4$ y $P(B) = 0,5$. Determine el valor de verdad de las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Si A y B son independientes, entonces $P(A \\cup B)$ vale 0,7.",
+          "correct": true
+        },
+        {
+          "texto": "Si A y B son mutuamente excluyentes, entonces $P(A \\cup B)$ vale 0,9.",
+          "correct": true
+        },
+        {
+          "texto": "A y B pueden ser simultáneamente excluyentes e independientes.",
+          "correct": false
+        },
+        {
+          "texto": "En cualquier caso, la probabilidad de la unión supera a 1.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Independientes: $P(A \\cap B) = 0,4 \\times 0,5 = 0,2$, luego $P(A \\cup B) = 0,4 + 0,5 - 0,2 = 0,7$ (V).\n2. Excluyentes: $P(A \\cap B) = 0$, luego $P(A \\cup B) = 0,4 + 0,5 = 0,9$ (V).\n3. Ambos tienen probabilidad positiva; $0 \\ne 0,2$, no pueden ser ambos (F).\n4. Por axiomas, toda probabilidad es $\\le 1$ (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Se conocen $P(A) = 0,5$, $P(B) = 0,4$ y $P(A \\cup B) = 0,7$. Despejando de la regla general de adición, se obtiene $P(A \\cap B) =$ ___1___. Al comparar este valor con el producto $P(A) \\times P(B)$, se concluye que A y B son ___2___.",
+      "opts": [
+        [
+          "0,2",
+          "exhaustivos"
+        ],
+        [
+          "0,2",
+          "excluyentes"
+        ],
+        [
+          "0,1",
+          "independientes"
+        ],
+        [
+          "0,3",
+          "dependientes"
+        ],
+        [
+          "0,2",
+          "independientes"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. De $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$: $0,7 = 0,5 + 0,4 - P(A \\cap B)$, así $P(A \\cap B) = 0,2$.\n2. Calculamos el producto: $P(A) \\times P(B) = 0,5 \\times 0,4 = 0,2$.\n3. Como coinciden ($0,2 = 0,2$), los sucesos son independientes."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una estudiante cometió tres errores al resolver ejercicios de probabilidad. Relacione cada error con la corrección correcta según la teoría.",
+      "columnaA": [
+        "1. Sumó $P(A)+P(B)$ en sucesos compatibles y obtuvo 1,15",
+        "2. Usó $1/6$ para cada cara en un dado cargado",
+        "3. Calculó $2 \\times 4$ para el espacio de sucesos con $n(\\Omega)=4$"
+      ],
+      "columnaB": [
+        "a) Aplicar enfoque frecuentista con ensayos",
+        "b) Elevar 2 a la potencia 4 obteniendo 16",
+        "c) Restar $P(A \\cap B)$ para evitar doble conteo"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. En sucesos compatibles se debe restar $P(A \\cap B)$ (1c).\n2. Sin equiprobabilidad teórica no aplica Laplace; corresponde el enfoque frecuentista (2a).\n3. La cardinalidad del espacio de sucesos es $2^{n(\\Omega)} = 2^4 = 16$, no $2 \\times 4$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se lanza un dado equilibrado del 1 al 6 y se definen los sucesos $A = \\{1, 2\\}$, $B = \\{3, 4\\}$ y $C = \\{5, 6\\}$. Respecto a este modelo, señale qué enunciados son correctos.\nI. A, B y C forman una partición de Ω.\nII. $P(A \\cup B) = 2/3$.\nIII. $P(C') = 2/3$.\nIV. El espacio de sucesos de Ω tiene 64 elementos.",
+      "opts": [
+        "Solo I y II",
+        "Solo II y III",
+        "I, II, III y IV",
+        "II, III y IV",
+        "I, II y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. A, B y C no comparten elementos y su unión es Ω={1,2,3,4,5,6}, luego forman una partición (I correcta).\n2. $P(A \\cup B) = 2/6 + 2/6 = 4/6 = 2/3$ (II correcta).\n3. $P(C) = 2/6 = 1/3$, por lo que $P(C') = 1 - 1/3 = 2/3$ (III correcta).\n4. $2^{n(\\Omega)} = 2^6 = 64$ (IV correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema de seguridad tiene dos alarmas independientes A y B. La probabilidad de que A falle es 0,2 y la de que B falle es 0,3. La probabilidad de que al menos una alarma funcione correctamente es",
+      "opts": [
+        "0,06",
+        "0,50",
+        "0,56",
+        "0,86",
+        "0,94"
+      ],
+      "correct": 4,
+      "explicacion": "1. Que al menos una funcione es el complemento de que fallen ambas.\n2. Por independencia, probabilidad de que fallen ambas: $0,2 \\times 0,3 = 0,06$.\n3. Complemento: $1 - 0,06 = 0,94$.\n4. Distractores: 0,06 es que fallen ambas; 0,50 suma fallas; 0,56 es que ambas funcionen ($0,8 \\times 0,7$)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se conocen los sucesos A y B de un espacio muestral con $P(A) = 0,6$ y $P(B) = 0,7$. Evalúe las siguientes inferencias:",
+      "proposiciones": [
+        {
+          "texto": "Es imposible que A y B sean mutuamente excluyentes.",
+          "correct": true
+        },
+        {
+          "texto": "La probabilidad mínima posible de $A \\cap B$ es 0,3.",
+          "correct": true
+        },
+        {
+          "texto": "Si fueran independientes, $P(A \\cap B)$ sería 0,42.",
+          "correct": true
+        },
+        {
+          "texto": "La probabilidad de $A \\cup B$ podría ser 1,3 en algún caso.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Si fueran excluyentes, $P(A \\cup B) = 0,6 + 0,7 = 1,3 > 1$, lo cual viola los axiomas (V).\n2. Como $P(A \\cup B) \\le 1$, se cumple $0,6 + 0,7 - P(A \\cap B) \\le 1$, luego $P(A \\cap B) \\ge 0,3$ (V).\n3. Bajo independencia: $0,6 \\times 0,7 = 0,42$ (V).\n4. Ninguna probabilidad puede superar a 1 (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una caja hay 10 bolas numeradas del 1 al 10. Se forman tres sucesos: $A = \\{\\text{menores que } 4\\}$, $B = \\{4, 5, 6, 7\\}$ y $C = \\{\\text{mayores que } 7\\}$. Estos forman una partición con $P(A) =$ ___1___ y $P(B \\cup C) =$ ___2___.",
+      "opts": [
+        [
+          "0,4",
+          "0,6"
+        ],
+        [
+          "0,3",
+          "0,7"
+        ],
+        [
+          "0,3",
+          "0,4"
+        ],
+        [
+          "0,7",
+          "0,3"
+        ],
+        [
+          "0,3",
+          "0,3"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. A = {1,2,3} tiene 3 elementos, así $P(A) = 3/10 = 0,3$.\n2. B = {4,5,6,7} y C = {8,9,10}; al ser excluyentes y exhaustivos, $B \\cup C = A'$.\n3. Por complemento: $P(B \\cup C) = 1 - 0,3 = 0,7$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Evalúe cada caso de modelación y vincúlelo con el diagnóstico teórico que le corresponde.",
+      "columnaA": [
+        "1. $P(A)=0,4$, $P(B)=0,3$, $P(A \\cap B)=0,12$",
+        "2. Extraer dos cartas sin devolver la primera al mazo",
+        "3. Asignar $P(A)=0,5$, $P(B)=0,6$ a dos sucesos excluyentes"
+      ],
+      "columnaB": [
+        "a) Modelo inválido por superar $P(\\Omega)=1$",
+        "b) Sucesos dependientes",
+        "c) Sucesos independientes"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. $0,4 \\times 0,3 = 0,12 = P(A \\cap B)$, por lo que son independientes (1c).\n2. Al no devolver la carta, la segunda extracción se ve afectada: dependientes (2b).\n3. Si fueran excluyentes, $P(A \\cup B) = 0,5 + 0,6 = 1,1 > 1$, violando el segundo axioma (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se extraen dos bolas con reemplazo de una urna que contiene 2 bolas rojas y 3 verdes. La probabilidad de obtener al menos una bola verde se calcula restando de 1 la probabilidad de no obtener ninguna verde. El valor obtenido es",
+      "opts": [
+        "0,16",
+        "0,36",
+        "0,84",
+        "0,64",
+        "0,40"
+      ],
+      "correct": 2,
+      "explicacion": "1. Total de bolas: $2 + 3 = 5$. Probabilidad de roja: $P(R) = 2/5 = 0,4$.\n2. Con reemplazo son independientes: $P(\\text{ninguna verde}) = P(R_1 \\cap R_2) = 0,4 \\times 0,4 = 0,16$.\n3. Por complemento: $P(\\text{al menos una verde}) = 1 - 0,16 = 0,84$.\n4. Distractores: 0,16 es ninguna verde; 0,36 es dos verdes ($0,6 \\times 0,6$); 0,64 es al menos una roja."
+    }
+  ]
+}

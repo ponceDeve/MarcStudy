@@ -1,0 +1,856 @@
+{
+  "curso": "Aritmética",
+  "tema": "Mínimo Común Múltiplo",
+  "glosario": {
+    "Mínimo común múltiplo": "Menor entero positivo divisible exactamente entre todos.",
+    "Múltiplo común": "Entero que contiene exactamente a varios números.",
+    "Factor primo": "Número primo que divide exactamente a otro.",
+    "Descomposición canónica": "Producto de factores primos elevados a exponentes.",
+    "Descomposición simultánea": "Extracción conjunta de divisores hasta llegar a uno.",
+    "Máximo común divisor": "Mayor divisor común entre números enteros dados.",
+    "Primos entre sí": "Números sin divisores comunes salvo la unidad.",
+    "Cociente": "Resultado exacto obtenido al dividir dos números.",
+    "Residuo": "Cantidad que sobra tras una división inexacta.",
+    "Periodo": "Intervalo fijo entre repeticiones de un evento."
+  },
+  "theory": [
+    {
+      "titulo": "Definición de MCM",
+      "puntos": [
+        {
+          "texto": "El «mínimo común múltiplo (MCM)» es el menor entero positivo común.",
+          "explicacion": "Debe ser divisible exactamente entre cada número dado, lo que asegura que contenga una cantidad entera de veces a todos ellos."
+        },
+        {
+          "texto": "El MCM contiene exactamente a cada número dado.",
+          "explicacion": "Al dividirlo entre cualquiera de los números del conjunto, el resultado es siempre entero y no deja resto."
+        },
+        {
+          "texto": "La definición del MCM excluye siempre al «cero».",
+          "explicacion": "Se establece únicamente para enteros positivos; si se admitiera el cero, este sería siempre el menor múltiplo común y la definición perdería utilidad."
+        }
+      ]
+    },
+    {
+      "titulo": "Múltiplos comunes",
+      "puntos": [
+        {
+          "texto": "Todo «múltiplo común» de varios números es múltiplo del MCM.",
+          "explicacion": "El MCM actúa como la base mínima a partir de la cual se generan los demás múltiplos compartidos por el conjunto."
+        }
+      ]
+    },
+    {
+      "titulo": "Descomposición canónica",
+      "puntos": [
+        {
+          "texto": "El MCM multiplica los «factores primos» al mayor exponente.",
+          "explicacion": "Incluye tanto los factores comunes como los no comunes; tomar el mayor exponente garantiza que cada número original divida exactamente al resultado."
+        },
+        {
+          "texto": "Este método conviene con números grandes o ya factorizados.",
+          "explicacion": "Evita realizar divisiones sucesivas largas cuando la estructura en factores primos ya está disponible o es fácil de obtener."
+        }
+      ]
+    },
+    {
+      "titulo": "Descomposición simultánea",
+      "puntos": [
+        {
+          "texto": "En la «descomposición simultánea» todos los números llegan a uno.",
+          "explicacion": "Se extraen todos los divisores primos que afecten al menos a uno de los números hasta reducir por completo cada cantidad a la unidad."
+        },
+        {
+          "texto": "El producto de los «factores extraídos» iguala al MCM.",
+          "explicacion": "Este método se emplea con números pequeños o medianos porque reúne en un solo bloque todos los factores necesarios para el cálculo directo."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación con MCD",
+      "puntos": [
+        {
+          "texto": "El producto de «máximo común divisor (MCD)» por MCM iguala A × B.",
+          "explicacion": "Esta igualdad vale únicamente cuando intervienen dos enteros positivos, pues permite calcular uno de los valores conociendo el otro y el producto."
+        },
+        {
+          "texto": "Con MCD = d, sus cocientes son «primos entre sí (PESI)».",
+          "explicacion": "Al escribir cada número como $d \\times q_1$ y $d \\times q_2$, los factores $q_1$ y $q_2$ no comparten divisores comunes aparte de la unidad."
+        },
+        {
+          "texto": "Bajo esa forma, el MCM equivale a $d \\times q_1 \\times q_2$.",
+          "explicacion": "Funciona porque la estructura separa el factor común d de las partes propias $q_1$ y $q_2$, evitando contar dos veces los factores repetidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Casos especiales",
+      "puntos": [
+        {
+          "texto": "Si un número es «múltiplo de otro», el MCM es el mayor.",
+          "explicacion": "El número mayor ya contiene exactamente al menor y a sí mismo, por lo que cumple la condición de ser el menor múltiplo común."
+        },
+        {
+          "texto": "Si dos números son «PESI», su MCM es su producto.",
+          "explicacion": "Como carecen de factores primos comunes, la única forma de contener a ambos exactamente es multiplicar las dos cantidades."
+        },
+        {
+          "texto": "Dos «números consecutivos» tienen como MCM su propio producto.",
+          "explicacion": "Al ser consecutivos siempre resultan PESI, por lo que no requieren extracción de factores ni cálculos adicionales."
+        },
+        {
+          "texto": "Tres números cumplen MCM = A × B × C siendo «PESI dos a dos».",
+          "explicacion": "Se aplica cuando cada par posible carece de factores comunes entre sí, lo que evita realizar cálculos largos para hallar el múltiplo común."
+        }
+      ]
+    },
+    {
+      "titulo": "Factor común",
+      "puntos": [
+        {
+          "texto": "Al multiplicar todos por «k», el MCM se multiplica por k.",
+          "explicacion": "La propiedad se aplica siempre que k sea un mismo entero positivo, ya que escala de igual forma todos los múltiplos del conjunto."
+        },
+        {
+          "texto": "Al dividir todos entre «k», el MCM se divide entre k.",
+          "explicacion": "Requiere que la división entre el entero positivo k sea exacta en todos los números del grupo para conservar la relación proporcional."
+        }
+      ]
+    },
+    {
+      "titulo": "Cocientes resultantes",
+      "puntos": [
+        {
+          "texto": "Al dividir el MCM entre cada número, los «cocientes» son PESI.",
+          "explicacion": "Funciona porque retirar los factores propios de cada número elimina cualquier coincidencia común restante entre todos los cocientes obtenidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Coincidencias periódicas",
+      "puntos": [
+        {
+          "texto": "El tiempo entre encuentros equivale al «MCM de los periodos».",
+          "explicacion": "Se aplica cuando dos o más eventos se repiten con frecuencias distintas y se requiere saber cuándo volverán a ocurrir juntos."
+        },
+        {
+          "texto": "Coincidir exige un «múltiplo común» de cada intervalo dado.",
+          "explicacion": "Cada evento solo sucede en múltiplos exactos de su propio periodo, de modo que el primer reencuentro corresponde necesariamente al menor múltiplo compartido."
+        }
+      ]
+    },
+    {
+      "titulo": "Residuo común",
+      "puntos": [
+        {
+          "texto": "La cantidad buscada es «múltiplo del MCM» más el residuo.",
+          "explicacion": "Se aplica cuando agrupar una misma cantidad por distintos divisores deja siempre exactamente el mismo resto sin importar el divisor usado."
+        },
+        {
+          "texto": "La menor cantidad positiva suma el «residuo» al MCM exacto.",
+          "explicacion": "El MCM asegura divisibilidad simultánea por todos los divisores y añadir el residuo común reproduce el sobrante pedido en cada agrupación."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos depósitos de agua se llenan mediante tuberías que vierten exactamente 6 L y 8 L por ciclo, respectivamente. Para almacenar la misma cantidad positiva en ambos usando el mínimo volumen posible, el volumen requerido es",
+      "opts": [
+        "24 L",
+        "14 L",
+        "48 L",
+        "12 L",
+        "16 L"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: capacidades de 6 L y 8 L por ciclo. 2. Relación: el mínimo común múltiplo (MCM) es el menor entero positivo divisible entre ambos. 3. Operación: los múltiplos de 6 son 6, 12, 18, 24 y los de 8 son 8, 16, 24; el primero común es 24. 4. Validez: 24 L es positivo y el menor múltiplo común. 5. Errores: 14 L suma 6 y 8; 48 L multiplica ambos sin buscar el menor; 12 L no es divisible entre 8; 16 L no es divisible entre 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero corta listones de 4 cm y de 6 cm a partir de dos vigas idénticas sin que sobre madera en ninguna. Si el mínimo común múltiplo (MCM) de ambas longitudes es 12 cm, respecto al número de piezas obtenidas se deduce que",
+      "opts": [
+        "sobran 2 cm en cada viga",
+        "resultan exactamente 3 y 2 piezas",
+        "se obtienen cantidades decimales iguales",
+        "resultan exactamente 4 y 6 piezas",
+        "solo una viga queda sin sobrante"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: longitudes de 4 cm y 6 cm con MCM igual a 12 cm. 2. Relación: el MCM contiene una cantidad exacta de veces a cada número dado. 3. Operación: al dividir 12 entre 4 se obtiene 3 y al dividir 12 entre 6 se obtiene 2. 4. Validez: ambos cocientes son enteros sin resto. 5. Errores: pensar que sobran 2 cm confunde múltiplo con división inexacta; cantidades decimales niega la divisibilidad exacta; 4 y 6 invierte los divisores; solo una viga contradice que el múltiplo sea común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza por qué el cero no se considera como mínimo común múltiplo (MCM) de 5 y 10 y propone tres afirmaciones:\nI. El cero es divisible entre 5 y 10.\nII. El MCM solo admite enteros positivos.\nIII. Incluir al cero haría inútil la definición.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: tres afirmaciones sobre la exclusión del cero en el MCM. 2. Relación: la definición de MCM se restringe a enteros positivos para evitar que el cero sea siempre el menor múltiplo común. 3. Análisis: I plantea una condición de divisibilidad general pero no explica el criterio definitorio restringido; II es correcta porque exige enteros positivos; III es correcta porque admitir al cero anularía la utilidad del menor múltiplo común. 4. Validez: II y III recogen exactamente el fundamento de excluir al cero. 5. Errores: las combinaciones con I confunden divisibilidad del cero con la definición positiva del MCM."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una biblioteca, las revistas científicas llegan cada 12 días y los boletines cada 18 días. Si ambos coincidieron hoy y su MCM es 36 días, los días futuros entre el día 100 y el día 150 en los que volverán a coincidir son",
+      "opts": [
+        "108 y 126 días",
+        "120 y 144 días",
+        "112 y 148 días",
+        "108 y 144 días",
+        "102 y 138 días"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: MCM = 36 días y rango entre 100 y 150 días. 2. Relación: todo múltiplo común de 12 y 18 es múltiplo de su MCM. 3. Operación: los múltiplos de 36 son 36, 72, 108, 144, 180; los comprendidos entre 100 y 150 son 108 y 144. 4. Validez: 108 = 3 × 36 y 144 = 4 × 36 cumplen ambos intervalos. 5. Errores: 126 no es múltiplo de 36; 120 falla al dividirse entre 18; 112 y 148 no son múltiplos de 36; 102 y 138 suman 36 pero desde un valor erróneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para configurar dos engranajes industriales se tienen sus cantidades de dientes ya descompuestas como $A = 2^3 \\times 3^2 \\times 5$ y $B = 2^2 \\times 3^3 \\times 7$. El menor número de dientes comunes para sincronizarlos en una vuelta exacta es",
+      "opts": [
+        "2520",
+        "1080",
+        "3780",
+        "1512",
+        "7560"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $A = 2^3 \\times 3^2 \\times 5$ y $B = 2^2 \\times 3^3 \\times 7$. 2. Relación: en descomposición canónica, el MCM multiplica factores primos comunes y no comunes elevados al mayor exponente. 3. Operación: mayores exponentes son $2^3$, $3^3$, $5^1$ y $7^1$; su producto es $8 \\times 27 \\times 5 \\times 7 = 7560$. 4. Validez: ambos números dividen exactamente a 7560. 5. Errores: 2520 usa $3^2$ en vez de $3^3$; 1080 omite el factor 7; 3780 usa $2^2$ en vez de $2^3$; 1512 omite el factor 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico debe hallar el MCM de tres cantidades muy grandes que ya vienen expresadas como productos de potencias de números primos. La decisión más conveniente para calcularlo con eficiencia es",
+      "opts": [
+        "aplicar directamente la descomposición canónica",
+        "listar uno por uno los múltiplos",
+        "efectuar divisiones largas desde cero",
+        "multiplicar todas las cantidades entre sí",
+        "ignorar los factores no comunes"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: cantidades grandes ya factorizadas en primos. 2. Relación: la descomposición canónica conviene precisamente con números grandes o ya factorizados porque evita divisiones largas. 3. Operación: solo se comparan los exponentes de cada primo presente. 4. Validez: aprovecha la estructura factorizada dada. 5. Errores: listar múltiplos es inviable con números grandes; dividir desde cero repite trabajo ya hecho; multiplicar todo puede inflar exponentes; ignorar no comunes incumple la definición de MCM."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la descomposición simultánea a los números 8, 12 y 18 para hallar su MCM, se evalúan los siguientes enunciados:\nI. El proceso termina cuando los tres quedan en 1.\nII. Se extraen factores que dividan al menos a uno.\nIII. El proceso se detiene al no haber factor común.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: procedimiento de descomposición simultánea para 8, 12 y 18. 2. Relación: en este método se extraen todos los divisores primos que afecten al menos a un número hasta reducir todos a la unidad. 3. Análisis: I y II describen correctamente la condición de avance y término; III es falsa porque detenerse al faltar un factor común corresponde a otro criterio y deja el proceso incompleto para el MCM. 4. Validez: solo I y II aseguran obtener el MCM. 5. Errores: las opciones con III aceptan una parada prematura."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras completar la descomposición simultánea de tres cantidades hasta reducirlas todas a la unidad, los factores primos extraídos en la columna derecha fueron 2, 2, 3, 3 y 5. El MCM de las tres cantidades originales es",
+      "opts": [
+        "90",
+        "60",
+        "180",
+        "120",
+        "360"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: factores primos extraídos 2, 2, 3, 3 y 5. 2. Relación: el producto de todos los factores primos extraídos en la descomposición simultánea iguala al MCM. 3. Operación: $2 \\times 2 \\times 3 \\times 3 \\times 5 = 4 \\times 9 \\times 5 = 180$. 4. Validez: reúne todos los factores necesarios para el cálculo directo. 5. Errores: 90 omite un factor 2; 60 omite un factor 3; 120 reemplaza un 3 por un 2; 360 duplica un factor 2 extra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos lotes rectangulares cuyas longitudes de lado en metros son enteros positivos A y B, se cumple que su máximo común divisor (MCD) es 6 m y su MCM es 180 m. Si el lado A mide 30 m, la medida del lado B es",
+      "opts": [
+        "24 m",
+        "32 m",
+        "42 m",
+        "36 m",
+        "48 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: MCD = 6 m, MCM = 180 m y A = 30 m. 2. Relación: para dos enteros positivos, $MCD \\times MCM = A \\times B$. 3. Operación: $6 \\times 180 = 30 \\times B \\Rightarrow 1080 = 30 \\times B \\Rightarrow B = 1080 \\div 30 = 36$. 4. Validez: al verificar, MCD(30, 36) = 6 y MCM(30, 36) = 180. 5. Errores: 24 m, 32 m, 42 m y 48 m no satisfacen el producto 1080 al multiplicarse por 30."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el MCD de dos enteros positivos A = 24 y B = 40 es d = 8, sus cocientes son $q_1$ y $q_2$. Respecto a estos cocientes se afirma:\nI. Sus valores son 3 y 5.\nII. Son primos entre sí (PESI).\nIII. Su único divisor común es 8.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: A = 24, B = 40 y d = 8. 2. Relación: al dividir dos enteros entre su MCD, los cocientes resultantes son PESI, es decir, no comparten divisores comunes salvo la unidad. 3. Análisis: I es correcta porque $24 \\div 8 = 3$ y $40 \\div 8 = 5$; II es correcta porque 3 y 5 solo comparten al 1; III es falsa porque el divisor común de 3 y 5 es 1, no 8. 4. Validez: solo I y II se cumplen. 5. Errores: incluir III confunde el MCD original con el divisor común de los cocientes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos números enteros positivos tienen MCD igual a d = 5 y al expresarse como $d \\times q_1$ y $d \\times q_2$, sus cocientes PESI son $q_1 = 4$ y $q_2 = 7$. El MCM de ambos números es",
+      "opts": [
+        "140",
+        "28",
+        "35",
+        "70",
+        "700"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: d = 5, $q_1 = 4$ y $q_2 = 7$. 2. Relación: bajo esta representación, el MCM equivale a $d \\times q_1 \\times q_2$. 3. Operación: $5 \\times 4 \\times 7 = 140$. 4. Validez: los números son 20 y 35, cuyo MCM es efectivamente 140. 5. Errores: 28 omite el factor d = 5; 35 calcula solo $5 \\times 7$; 70 divide el resultado entre 2; 700 multiplica por $d^2$ repitiendo el factor común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller de costura se comparan cintas de 15 cm y 45 cm de largo. Si se sabe que 45 es múltiplo exacto de 15, el menor largo común que puede formarse repitiendo cualquiera de las dos cintas sin cortes es",
+      "opts": [
+        "15 cm",
+        "45 cm",
+        "60 cm",
+        "90 cm",
+        "675 cm"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: 15 cm y 45 cm, donde 45 es múltiplo de 15. 2. Relación: si un número es múltiplo de otro, el MCM es siempre el mayor. 3. Operación: no requiere descomposición; el mayor de ambos es 45. 4. Validez: 45 contiene una vez a 45 y tres veces a 15. 5. Errores: 15 cm es el menor (no contiene a 45); 60 cm suma ambos; 90 cm no es el menor múltiplo común; 675 cm multiplica innecesariamente ambos números."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos ruedas dentadas tienen 9 y 14 dientes respectivamente. Como ambos números no comparten divisores comunes salvo la unidad, el mínimo número de dientes que deben pasar por un punto de contacto para volver a la posición inicial es",
+      "opts": [
+        "23",
+        "63",
+        "126",
+        "42",
+        "252"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 9 y 14 dientes, números primos entre sí (PESI). 2. Relación: cuando dos números son PESI, su MCM equivale directamente a su producto. 3. Operación: $9 \\times 14 = 126$. 4. Validez: al no haber factores primos comunes, 126 es el menor múltiplo compartido. 5. Errores: 23 suma los datos; 63 divide entre 2 innecesariamente; 42 no es divisible entre 9; 252 duplica el MCM."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un jardinero coloca estacas con separaciones de 11 dm y 12 dm en dos hileras paralelas que parten del mismo origen. La menor distancia en decímetros a la que volverán a coincidir dos estacas frente a frente es",
+      "opts": [
+        "23 dm",
+        "66 dm",
+        "121 dm",
+        "132 dm",
+        "144 dm"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: 11 dm y 12 dm, dos números consecutivos. 2. Relación: dos números consecutivos son siempre PESI y su MCM es su propio producto. 3. Operación: $11 \\times 12 = 132$ dm. 4. Validez: 132 es divisible exactamente entre 11 y 12. 5. Errores: 23 dm suma las medidas; 66 dm divide entre 2 erróneamente; 121 dm es $11^2$; 144 dm es $12^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres alarmas suenan cada 4, 9 y 25 minutos. Sobre la afirmación de que su MCM es $4 \\times 9 \\times 25 = 900$ minutos, se plantean:\nI. Es válida porque 4, 9 y 25 son PESI dos a dos.\nII. Cada par posible carece de factores comunes.\nIII. Bastaba con que el MCD de los tres sea 1.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: tres números (4, 9 y 25) con MCM igual a su producto. 2. Relación: para tres números, MCM = A × B × C se cumple únicamente cuando son PESI dos a dos. 3. Análisis: I es correcta por enunciar la condición exacta; II es correcta porque define qué significa PESI dos a dos; III es falsa porque no basta el MCD conjunto igual a 1 si dos de ellos comparten un factor. 4. Validez: I y II justifican el producto 900. 5. Errores: incluir III relaja incorrectamente la condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El MCM de dos cantidades enteras positivas A y B es 30. Si por un ajuste de escala ambas cantidades se cuadruplican pasando a ser 4A y 4B, el nuevo valor del MCM es",
+      "opts": [
+        "120",
+        "30",
+        "34",
+        "480",
+        "75"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: MCM(A, B) = 30 y factor entero positivo k = 4. 2. Relación: al multiplicar todos los números por un mismo entero positivo k, el MCM queda multiplicado por k. 3. Operación: $30 \\times 4 = 120$. 4. Validez: el escalamiento multiplica una sola vez al MCM. 5. Errores: 30 ignora el factor; 34 suma 4 en lugar de multiplicar; 480 multiplica por $4^2 = 16$; 75 usa otro factor incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que el MCM de dos enteros positivos M y N es 120. Si ambos números son exactamente divisibles entre 6 y se reemplazan por sus sextas partes, el nuevo MCM resulta",
+      "opts": [
+        "12",
+        "20",
+        "24",
+        "114",
+        "720"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: MCM(M, N) = 120 y divisor común exacto k = 6. 2. Relación: al dividir todos los números exactamente entre un mismo entero positivo k, el MCM se divide entre k. 3. Operación: $120 \\div 6 = 20$. 4. Validez: al conservarse la relación proporcional, el nuevo MCM es 20. 5. Errores: 12 divide entre 10; 24 divide entre 5; 114 resta 6 en lugar de dividir; 720 multiplica por 6 en vez de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El MCM de 12, 18 y 30 es 180. Al dividir 180 entre cada uno de estos tres números se obtienen tres cocientes sobre los cuales se afirma:\nI. Los cocientes son 15, 10 y 6.\nII. Los tres cocientes son PESI entre sí.\nIII. Los cocientes deben ser números primos.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: números 12, 18 y 30 con MCM = 180. 2. Relación: al dividir el MCM entre cada número del grupo, los cocientes resultantes son PESI. 3. Análisis: I es correcta ($180 \\div 12 = 15$, $180 \\div 18 = 10$, $180 \\div 30 = 6$); II es correcta porque 15, 10 y 6 no tienen divisor común mayor que 1; III es falsa porque ninguno de los tres es primo y la propiedad no lo exige. 4. Validez: I y II cumplen la propiedad. 5. Errores: marcar III confunde PESI con números primos individuales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos semáforos en una avenida cambian a verde cada 15 segundos y cada 20 segundos. Si ambos se pusieron en verde simultáneamente a las 8:00:00, el tiempo mínimo que debe transcurrir para que vuelvan a coincidir en verde es",
+      "opts": [
+        "35 s",
+        "5 s",
+        "300 s",
+        "60 s",
+        "120 s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: periodos de 15 s y 20 s. 2. Relación: el tiempo mínimo entre encuentros periódicos equivale al MCM de los periodos dados. 3. Operación: $15 = 3 \\times 5$ y $20 = 2^2 \\times 5$, luego $MCM = 2^2 \\times 3 \\times 5 = 60$ s. 4. Validez: 60 s es el menor intervalo divisible entre ambos periodos. 5. Errores: 35 s suma los periodos; 5 s halla el MCD; 300 s multiplica ambos sin eliminar el factor 5; 120 s es el segundo encuentro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres luces intermitentes se encienden cada 8 min, 12 min y 18 min. Si arrancan encendidas al mismo instante, la cantidad de minutos que deben pasar hasta su segundo reencuentro simultáneo después del inicio es",
+      "opts": [
+        "38 min",
+        "72 min",
+        "108 min",
+        "216 min",
+        "144 min"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: intervalos de 8 min, 12 min y 18 min. 2. Relación: coincidir exige un múltiplo común de cada intervalo dado. 3. Operación: el primer reencuentro ocurre al MCM(8, 12, 18) = $2^3 \\times 3^2 = 72$ min; el segundo reencuentro ocurre al siguiente múltiplo común: $2 \\times 72 = 144$ min. 4. Validez: 144 es múltiplo de los tres intervalos. 5. Errores: 38 min suma los tiempos; 72 min es solo el primer reencuentro; 108 min no es múltiplo de 8; 216 min es el tercer reencuentro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén guarda más de 50 cajas. Si se agrupan de 6 en 6, de 8 en 8 o de 12 en 12 siempre sobran 3 cajas. La menor cantidad de cajas que cumple la condición del almacén es",
+      "opts": [
+        "51",
+        "27",
+        "48",
+        "54",
+        "75"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: divisores 6, 8 y 12; residuo común 3; cantidad mayor que 50. 2. Relación: la cantidad es un múltiplo del MCM de los divisores más el residuo común. 3. Operación: MCM(6, 8, 12) = 24; la forma es $24k + 3$. Para k = 1 se tiene 27 (no supera 50); para k = 2 se obtiene $24(2) + 3 = 51$. 4. Validez: 51 supera 50 y deja resto 3 con los tres divisores. 5. Errores: 27 no cumple ser mayor que 50; 48 es múltiplo exacto sin resto; 54 no deja resto 3; 75 corresponde a k = 3 y no es la menor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al repartir un conjunto de lápices en paquetes de 5, de 6 o de 9 unidades siempre quedan 2 lápices sueltos. Si se desea la menor cantidad positiva de lápices posible, el total existente es",
+      "opts": [
+        "90",
+        "92",
+        "88",
+        "182",
+        "272"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: divisores 5, 6 y 9; residuo común 2; menor cantidad positiva. 2. Relación: la menor cantidad positiva suma el residuo común al MCM exacto de los divisores. 3. Operación: MCM(5, 6, 9) = $2 \\times 3^2 \\times 5 = 90$; al sumar el residuo se obtiene $90 + 2 = 92$. 4. Validez: 92 dividido entre 5, 6 y 9 deja resto 2. 5. Errores: 90 omite sumar el residuo; 88 resta el residuo en lugar de sumarlo; 182 y 272 corresponden a múltiplos mayores del MCM."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen dos enteros positivos A = 12 y B = 15. Si ambos números se duplican formando un nuevo par y se busca la menor cantidad positiva que, al agruparse según esos dos nuevos valores, deje siempre un residuo de 4, el valor obtenido es",
+      "opts": [
+        "124",
+        "64",
+        "120",
+        "116",
+        "244"
+      ],
+      "correct": 0,
+      "explicacion": "1. Hallamos MCM(12, 15) mediante descomposición canónica: $12 = 2^2 \\times 3$ y $15 = 3 \\times 5$, entonces $MCM = 2^2 \\times 3 \\times 5 = 60$. 2. Como los números se duplican (k = 2), por la propiedad del factor común el nuevo MCM es $60 \\times 2 = 120$. 3. Para la menor cantidad positiva con residuo común 4, sumamos el residuo al MCM exacto: $120 + 4 = 124$. 4. Verificación: 124 entre 24 da 5 y sobra 4; 124 entre 30 da 4 y sobra 4."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para dos enteros positivos consecutivos m y m + 1 se analiza su MCM junto con su relación con el máximo común divisor (MCD).",
+      "proposiciones": [
+        {
+          "texto": "Como son consecutivos, su MCM equivale al producto m × (m + 1).",
+          "correct": true
+        },
+        {
+          "texto": "El MCD de ambos números debe ser necesariamente 2.",
+          "correct": false
+        },
+        {
+          "texto": "Al dividir su MCM entre cada uno se obtienen cocientes PESI.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Dos números consecutivos siempre son PESI, por lo que su MCM es su propio producto $m \\times (m + 1)$ (primera proposición verdadera). 2. Al ser PESI, no comparten divisores comunes salvo la unidad; su MCD es 1 y no 2 (segunda proposición falsa). 3. Al dividir el MCM entre cada número se obtienen $m + 1$ y m, que son precisamente PESI (tercera proposición verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos eventos se repiten cada 12 min y cada 18 min. Por descomposición simultánea su MCM es ___1___ min, y como ambos coinciden en múltiplos comunes del MCM, su segundo reencuentro ocurre a los ___2___ min.",
+      "opts": [
+        [
+          "72",
+          "36"
+        ],
+        [
+          "36",
+          "72"
+        ],
+        [
+          "36",
+          "108"
+        ],
+        [
+          "18",
+          "36"
+        ],
+        [
+          "72",
+          "144"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Aplicamos descomposición simultánea a 12 y 18: se extraen los factores primos 2, 2, 3 y 3 hasta reducir ambos a 1. 2. El producto es $2 \\times 2 \\times 3 \\times 3 = 36$ min, que es el primer reencuentro. 3. Todo múltiplo común es múltiplo del MCM, así que el segundo reencuentro corresponde al doble del MCM: $2 \\times 36 = 72$ min."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación numérica con el resultado que le corresponde al aplicar las propiedades del MCM:",
+      "columnaA": [
+        "1. Par consecutivo (7 y 8)",
+        "2. Un número es múltiplo de otro (8 y 24)",
+        "3. MCM(A, B) = 12 al multiplicar por 3"
+      ],
+      "columnaB": [
+        "a) MCM igual a 24",
+        "b) MCM igual a 36",
+        "c) MCM igual a 56"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En el caso 1, 7 y 8 son consecutivos y por ello PESI, así que su MCM es $7 \\times 8 = 56$ (1c). 2. En el caso 2, 24 es múltiplo de 8, de modo que el MCM es el mayor: 24 (2a). 3. En el caso 3, multiplicar por k = 3 multiplica al MCM por 3: $12 \\times 3 = 36$ (3b). La combinación correcta es 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cantidades enteras positivas A y B tienen MCD igual a 7. Si al dividirlas entre 7 se obtienen los cocientes PESI $q_1 = 3$ y $q_2 = 5$, el valor de la suma A + B + MCM(A, B) es",
+      "opts": [
+        "105",
+        "56",
+        "140",
+        "161",
+        "112"
+      ],
+      "correct": 3,
+      "explicacion": "1. Con d = 7, $q_1 = 3$ y $q_2 = 5$, obtenemos $A = 7 \\times 3 = 21$ y $B = 7 \\times 5 = 35$. 2. Aplicamos la relación $MCM = d \\times q_1 \\times q_2 = 7 \\times 3 \\times 5 = 105$. 3. Sumamos los tres valores pedidos: $21 + 35 + 105 = 161$. 4. Verificación: $MCD(21, 35) \\times MCM(21, 35) = 7 \\times 105 = 735$ y $21 \\times 35 = 735$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una planta envasadora, las etiquetas se revisan cada 10 cajas, los sellos cada 15 cajas y las tapas cada 30 cajas. Además se analizan los múltiplos comunes del sistema.",
+      "proposiciones": [
+        {
+          "texto": "Los tres controles coinciden por primera vez en la caja 30.",
+          "correct": true
+        },
+        {
+          "texto": "Como 30 es múltiplo de 10 y de 15, el MCM coincide con el mayor.",
+          "correct": true
+        },
+        {
+          "texto": "Una coincidencia futura ocurre en la caja 75.",
+          "correct": false
+        },
+        {
+          "texto": "Al dividir el MCM entre 10, 15 y 30 se obtienen cocientes PESI.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como 30 es múltiplo exacto de 10 y de 15, el MCM de los tres periodos es 30 (primera y segunda proposiciones verdaderas). 2. Toda coincidencia futura debe ser múltiplo de 30; 75 no es divisible entre 30 (tercera proposición falsa). 3. Los cocientes $30 \\div 10 = 3$, $30 \\div 15 = 2$ y $30 \\div 30 = 1$ no comparten divisor común mayor que 1, por lo que son PESI (cuarta proposición verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un panadero agrupa panes de 6 en 6 o de 10 en 10 y siempre le sobran 4. El MCM de los divisores es ___1___, por lo que la menor cantidad positiva posible es ___2___ panes y la siguiente que cumple la misma condición es ___3___ panes.",
+      "opts": [
+        [
+          "30",
+          "30",
+          "64"
+        ],
+        [
+          "60",
+          "64",
+          "124"
+        ],
+        [
+          "30",
+          "34",
+          "60"
+        ],
+        [
+          "30",
+          "64",
+          "94"
+        ],
+        [
+          "30",
+          "34",
+          "64"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Calculamos MCM(6, 10): $6 = 2 \\times 3$ y $10 = 2 \\times 5$, entonces $MCM = 2 \\times 3 \\times 5 = 30$. 2. La menor cantidad positiva suma el residuo común al MCM: $30 + 4 = 34$. 3. Como la forma general es un múltiplo del MCM más el residuo, el siguiente valor es $2 \\times 30 + 4 = 64$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En una fábrica se analizan tres lotes cuyo MCM es M = 60. Relaciona cada operación aplicada a todos los lotes con su efecto sobre el MCM:",
+      "columnaA": [
+        "1. Dividir todos exactamente entre 5",
+        "2. Multiplicar todos por 2 y luego sumar residuo común 3",
+        "3. Dividir el MCM entre cada número del lote"
+      ],
+      "columnaB": [
+        "a) Cocientes PESI entre sí",
+        "b) Nuevo MCM igual a 12",
+        "c) Menor cantidad positiva igual a 123"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dividir todos entre k = 5 divide el MCM entre 5: $60 \\div 5 = 12$ (1b). 2. Multiplicar por k = 2 da un nuevo MCM de $60 \\times 2 = 120$, y añadir el residuo común 3 produce $120 + 3 = 123$ (2c). 3. Dividir el MCM entre cada número genera siempre cocientes PESI entre sí (3a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un docente propone los números 6, 10 y 15 para evaluar si su producto iguala al MCM.\nI. Su MCM real es 30 y no 900.\nII. No son PESI dos a dos porque 6 y 10 comparten al 2.\nIII. La descomposición canónica da $2 \\times 3 \\times 5$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Descomposición canónica: $6 = 2 \\times 3$, $10 = 2 \\times 5$ y $15 = 3 \\times 5$. 2. Los factores primos comunes y no comunes al mayor exponente son $2 \\times 3 \\times 5 = 30$, no $6 \\times 10 \\times 15 = 900$ (I y III verdaderas). 3. El producto no iguala al MCM porque no son PESI dos a dos: 6 y 10 comparten factor 2 (II verdadera). Por tanto, las tres afirmaciones son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres buses salen de una estación cada 12, 16 y 24 minutos. Si los tres parten juntos al iniciar el servicio, la cantidad de minutos transcurridos hasta su segundo reencuentro simultáneo después de la partida inicial es",
+      "opts": [
+        "48",
+        "72",
+        "96",
+        "144",
+        "120"
+      ],
+      "correct": 2,
+      "explicacion": "1. Descomponemos canónicamente los periodos: $12 = 2^2 \\times 3$, $16 = 2^4$ y $24 = 2^3 \\times 3$. 2. El primer reencuentro ocurre en el MCM: $2^4 \\times 3 = 48$ min. 3. Como los encuentros se repiten en múltiplos comunes del MCM, el segundo reencuentro ocurre a los $2 \\times 48 = 96$ min. 4. Verificación: 96 es divisible entre 12 (8), 16 (6) y 24 (4)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante resuelve un caso con dos números $A = 2^3 \\times 3$ y $B = 2 \\times 3^2 \\times 5$, buscando analizar el procedimiento para hallar el MCM y relacionarlo con el MCD.",
+      "proposiciones": [
+        {
+          "texto": "Al tomar los menores exponentes comunes se obtiene el MCM.",
+          "correct": false
+        },
+        {
+          "texto": "El MCM obtenido por descomposición canónica es $2^3 \\times 3^2 \\times 5 = 360$.",
+          "correct": true
+        },
+        {
+          "texto": "Si ambos números se multiplican por 2, el nuevo MCM será 720.",
+          "correct": true
+        },
+        {
+          "texto": "Para verificar, el producto A × B iguala a 360 multiplicado por 6.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El MCM toma factores comunes y no comunes al mayor exponente, no al menor (primera falsa). 2. Con mayores exponentes: $2^3 \\times 3^2 \\times 5 = 8 \\times 9 \\times 5 = 360$ (segunda verdadera). 3. Al multiplicar por k = 2, el MCM se multiplica por 2: $360 \\times 2 = 720$ (tercera verdadera). 4. $A = 24$, $B = 90$, $A \\times B = 2160$ y $360 \\times 6 = 2160$ (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos enteros positivos tienen MCD = 4 y MCM = 48. Por la relación fundamental, su producto A × B es ___1___; si se expresan como $4q_1$ y $4q_2$, el producto de los cocientes PESI $q_1 \\times q_2$ es ___2___.",
+      "opts": [
+        [
+          "96",
+          "12"
+        ],
+        [
+          "192",
+          "24"
+        ],
+        [
+          "48",
+          "12"
+        ],
+        [
+          "192",
+          "12"
+        ],
+        [
+          "192",
+          "4"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Para dos enteros positivos, $MCD \\times MCM = A \\times B$, de modo que $4 \\times 48 = 192$. 2. En la forma $MCM = d \\times q_1 \\times q_2$, sustituimos $48 = 4 \\times q_1 \\times q_2$ y despejamos $q_1 \\times q_2 = 48 \\div 4 = 12$. 3. Verificación: con pares PESI como 3 y 4, $A = 12$ y $B = 16$, cuyo producto es 192."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Durante un ejercicio sobre el MCM de tres enteros positivos se detectan distintos errores en el procedimiento. Relaciona cada procedimiento erróneo con la propiedad que incumple:",
+      "columnaA": [
+        "1. Detener la descomposición simultánea antes de llegar a 1",
+        "2. Tomar el cero como menor múltiplo común",
+        "3. Dividir el MCM entre cada número y afirmar que tienen factor 2 común"
+      ],
+      "columnaB": [
+        "a) Los cocientes del MCM entre cada número son PESI",
+        "b) El MCM se define únicamente para enteros positivos",
+        "c) Todos los números deben reducirse a la unidad"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Detener la descomposición simultánea antes de llegar a 1 incumple la regla de reducir todos los números a la unidad (1c). 2. Tomar al cero contradice que el MCM excluye al cero por definirse en enteros positivos (2b). 3. Afirmar que los cocientes comparten el factor 2 contradice que dichos cocientes son PESI (3a). Resultado: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno calcula el MCM de $A = 3k$, $B = 4k$ y $C = 5k$ (k entero positivo) y obtiene 180.\nI. Como 3, 4 y 5 son PESI dos a dos, MCM(3, 4, 5) = 60.\nII. Por factor común, 60k = 180 implica k = 3.\nIII. Los números originales son 9, 12 y 15.\nSon correctas",
+      "opts": [
+        "I, II y III",
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Los pares (3, 4), (3, 5) y (4, 5) no comparten factores comunes salvo 1, así que son PESI dos a dos y su MCM es $3 \\times 4 \\times 5 = 60$ (I verdadera). 2. Al multiplicar todos por k, el MCM queda multiplicado por k: $60k = 180 \\Rightarrow k = 3$ (II verdadera). 3. Sustituyendo k = 3 resultan $3(3) = 9$, $4(3) = 12$ y $5(3) = 15$ (III verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para los números 9, 12 y 15 cuyo MCM es 180, un estudiante divide dicho MCM entre cada uno de los tres números para verificar que los cocientes resultantes sean PESI. La suma de los tres cocientes obtenidos es",
+      "opts": [
+        "36",
+        "47",
+        "42",
+        "51",
+        "35"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos los tres cocientes dividiendo 180 entre cada número: $180 \\div 9 = 20$, $180 \\div 12 = 15$ y $180 \\div 15 = 12$. 2. Verificamos que 20, 15 y 12 sean PESI entre sí: no existe divisor común mayor que 1 que divida a los tres simultáneamente. 3. Sumamos los cocientes: $20 + 15 + 12 = 47$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se diseña un sistema de tres engranes de 8, 12 y 20 dientes, y se analiza tanto el MCM como su comportamiento al dividir todas las cantidades exactamente entre 4.",
+      "proposiciones": [
+        {
+          "texto": "El MCM original de 8, 12 y 20 es 120 dientes.",
+          "correct": true
+        },
+        {
+          "texto": "Al dividir los tres entre 4, el nuevo MCM resulta 30.",
+          "correct": true
+        },
+        {
+          "texto": "Si se duplica la cantidad de dientes de cada engrane original, el MCM pasa a 124.",
+          "correct": false
+        },
+        {
+          "texto": "En el grupo original, los cocientes de 120 entre cada número no tienen divisor común mayor que 1.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $8 = 2^3$, $12 = 2^2 \\times 3$, $20 = 2^2 \\times 5 \\Rightarrow MCM = 2^3 \\times 3 \\times 5 = 120$ (primera verdadera). 2. Al dividir exactamente entre k = 4, el MCM se divide entre 4: $120 \\div 4 = 30$ (segunda verdadera). 3. Duplicar los números multiplica el MCM por 2 ($120 \\times 2 = 240$), no le suma 4 (tercera falsa). 4. Los cocientes son 15, 10 y 6, que son PESI entre sí (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una cantidad positiva de libros dividida entre 4, 6 y 9 deja siempre residuo 3. Su MCM es ___1___; si se sabe que el total está entre 70 y 100, hay exactamente ___2___ libros, y si se cuadruplicaran los divisores, el nuevo MCM sería ___3___.",
+      "opts": [
+        [
+          "36",
+          "72",
+          "144"
+        ],
+        [
+          "18",
+          "75",
+          "72"
+        ],
+        [
+          "36",
+          "75",
+          "144"
+        ],
+        [
+          "36",
+          "39",
+          "144"
+        ],
+        [
+          "36",
+          "75",
+          "72"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. $MCM(4, 6, 9) = 2^2 \\times 3^2 = 36$. 2. Los números que dejan residuo 3 son $36k + 3$: 39, 75, 111; el único entre 70 y 100 es 75. 3. Al multiplicar los tres divisores por k = 4, por la propiedad del factor común el nuevo MCM es $36 \\times 4 = 144$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Compara tres afirmaciones sobre pares de enteros positivos A y B junto con las condiciones necesarias para que sean verdaderas:",
+      "columnaA": [
+        "1. MCM(A, B) = A × B",
+        "2. MCD(A, B) × MCM(A, B) = A × B",
+        "3. MCM(A, B) = B siendo B > A"
+      ],
+      "columnaB": [
+        "a) B es múltiplo exacto de A",
+        "b) A y B son únicamente dos enteros positivos",
+        "c) A y B son primos entre sí (PESI)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. El MCM iguala al producto cuando A y B son PESI (1c). 2. La igualdad MCD × MCM = A × B vale únicamente cuando intervienen dos enteros positivos (2b). 3. El MCM es el mayor número B cuando B es múltiplo exacto de A (3a). Resultado: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conocen dos enteros positivos cuyo MCD es 6 y cuyo MCM es 180. Se analizan las siguientes inferencias:\nI. El producto de ambos números es 1080.\nII. El producto de sus cocientes PESI $q_1 \\times q_2$ es 30.\nIII. Un par posible es 30 y 36.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por relación con MCD, $A \\times B = MCD \\times MCM = 6 \\times 180 = 1080$ (I verdadera). 2. Por forma $MCM = d \\times q_1 \\times q_2$, tenemos $180 = 6 \\times q_1 \\times q_2 \\Rightarrow q_1 \\times q_2 = 30$ (II verdadera). 3. Tomando los cocientes PESI $q_1 = 5$ y $q_2 = 6$, resulta $A = 6 \\times 5 = 30$ y $B = 6 \\times 6 = 36$, con producto 1080 (III verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos enteros positivos tienen MCD igual a 6 y MCM igual a 180. Al expresarlos como $6q_1$ y $6q_2$ con $q_1$ y $q_2$ PESI, existen varios pares que cumplen la condición. El menor valor posible de la suma A + B de los dos números es",
+      "opts": [
+        "102",
+        "78",
+        "66",
+        "186",
+        "72"
+      ],
+      "correct": 2,
+      "explicacion": "1. Con d = 6 y MCM = 180, hallamos $q_1 \\times q_2 = 180 \\div 6 = 30$. 2. Los pares de enteros positivos PESI cuyo producto es 30 son (1, 30), (2, 15), (3, 10) y (5, 6). 3. Calculamos la suma $A + B = 6(q_1 + q_2)$ para cada par: 186, 102, 78 y 66. 4. El menor valor posible corresponde al par (5, 6): $A = 30$, $B = 36$ y $30 + 36 = 66$."
+    }
+  ]
+}

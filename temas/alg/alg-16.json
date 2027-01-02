@@ -1,0 +1,1170 @@
+{
+  "curso": "Álgebra",
+  "tema": "División de polinomios, Método de Ruffini y Método de Horner",
+  "glosario": {
+    "dividendo": "Polinomio que se divide en la operación.",
+    "divisor": "Polinomio no nulo que divide al dividendo.",
+    "cociente": "Polinomio resultado obtenido al efectuar la división.",
+    "resto": "Polinomio sobrante tras completar la división algebraica.",
+    "grado": "Mayor exponente que presenta la variable del polinomio.",
+    "término independiente": "Coeficiente sin variable al evaluar en cero.",
+    "divisibilidad": "Condición donde una división produce resto cero.",
+    "polinomio completo": "Polinomio con todos los exponentes consecutivos presentes.",
+    "coeficiente principal": "Coeficiente que acompaña al término de mayor grado.",
+    "cociente falso": "Resultado provisional antes de dividir entre a."
+  },
+  "theory": [
+    {
+      "titulo": "Algoritmo de división",
+      "puntos": [
+        {
+          "texto": "La «identidad fundamental» cumple D(x) = d(x) × q(x) + R(x).",
+          "explicacion": "Esta igualdad vincula el dividendo D(x), el divisor d(x), el cociente q(x) y el resto R(x). Permite verificar cualquier resultado multiplicando el divisor por el cociente y sumando el sobrante para reconstruir el dividendo original."
+        },
+        {
+          "texto": "La división requiere que el divisor no sea cero.",
+          "explicacion": "Si d(x) fuera el polinomio nulo, la identidad perdería sentido porque todo producto por cero se anula. Por esa restricción, el algoritmo solo opera cuando el divisor es distinto del polinomio cero."
+        },
+        {
+          "texto": "Cada división produce un cociente y un resto únicos.",
+          "explicacion": "Una vez fijados el dividendo y el divisor no nulo bajo las condiciones de grado, no existen dos pares distintos de q(x) y R(x) que satisfagan la identidad fundamental simultáneamente."
+        },
+        {
+          "texto": "El «término independiente» cumple D(0) = d(0) × q(0) + R(0).",
+          "explicacion": "Al evaluar la identidad fundamental en x = 0 desaparecen todos los términos con variable. Así se relacionan directamente los términos independientes de los cuatro polinomios sin ejecutar la división completa."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades de grado",
+      "puntos": [
+        {
+          "texto": "El «grado del cociente» resta los grados del dividendo y divisor.",
+          "explicacion": "Al multiplicar d(x) por q(x) se suman sus grados para alcanzar el grado de D(x). Por eso, conocer ambos grados permite anticipar cuántos términos tendrá el cociente antes de operar."
+        },
+        {
+          "texto": "El «grado del resto» es menor que el grado del divisor.",
+          "explicacion": "La división continúa mientras sea posible cancelar términos del dividendo usando el divisor. Cuando el sobrante cae por debajo del grado de d(x), ya no admite nuevas reducciones y queda fijado como resto."
+        },
+        {
+          "texto": "El «grado máximo del resto» es el grado del divisor menos uno.",
+          "explicacion": "Como el grado del resto debe ser estrictamente menor que el de d(x) y los grados son enteros, el mayor valor posible ocurre una unidad por debajo del grado del divisor."
+        },
+        {
+          "texto": "Si el dividendo tiene menor grado, el cociente es cero.",
+          "explicacion": "Cuando el grado de D(x) es inferior al de d(x), ningún polinomio q(x) no nulo puede igualar ese grado al multiplicarse por d(x). En ese caso límite, q(x) = 0 y el resto coincide con el dividendo completo."
+        }
+      ]
+    },
+    {
+      "titulo": "Transformaciones del divisor",
+      "puntos": [
+        {
+          "texto": "Al dividir dividendo y divisor por un factor, el cociente persiste.",
+          "explicacion": "Dividir ambos términos entre un mismo polinomio no nulo cancela el factor común en la fracción D(x) ÷ d(x). Al mantener esa proporción, el polinomio q(x) no sufre ninguna alteración."
+        },
+        {
+          "texto": "Al dividir por un factor, el resto también queda dividido.",
+          "explicacion": "Según la identidad fundamental, al dividir ambos lados entre ese factor no nulo también se divide el sumando R(x). Por eso, el resto resultante es el resto original dividido entre dicho factor."
+        },
+        {
+          "texto": "Al multiplicar dividendo y divisor por un factor, el cociente persiste.",
+          "explicacion": "Introducir el mismo factor en D(x) y d(x) conserva intacta la relación entre el dividendo y el divisor. Como consecuencia, la parte entera polinómica q(x) permanece idéntica a la de la división inicial."
+        },
+        {
+          "texto": "Al multiplicar por un factor, el resto también queda multiplicado.",
+          "explicacion": "Al multiplicar toda la identidad fundamental por un polinomio o constante no nula, el término R(x) queda multiplicado por ese mismo factor. Si se busca el resto original, debe revertirse esa multiplicación al final."
+        }
+      ]
+    },
+    {
+      "titulo": "División exacta",
+      "puntos": [
+        {
+          "texto": "La «división exacta» ocurre cuando el resto R(x) es cero.",
+          "explicacion": "Cuando no queda sobrante, la identidad fundamental se reduce a D(x) = d(x) × q(x). Esto significa que el dividendo queda expresado como producto de dos polinomios, conectando directamente con la factorización."
+        },
+        {
+          "texto": "La «división inexacta» ocurre cuando el resto R(x) no es cero.",
+          "explicacion": "En este caso el divisor no divide de forma exacta al dividendo y permanece un sobrante no nulo. Dicho resto conserva siempre un grado estrictamente menor que el grado del divisor."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad polinómica",
+      "puntos": [
+        {
+          "texto": "La divisibilidad por factores separados equivale a divisibilidad por su producto.",
+          "explicacion": "Si un polinomio produce resto cero al dividirse entre cada factor por separado, contiene a todos ellos simultáneamente. Por ello también produce resto cero al dividirse entre el producto de esos factores."
+        },
+        {
+          "texto": "La divisibilidad por un producto implica divisibilidad por cada factor.",
+          "explicacion": "Esta propiedad opera también en sentido inverso porque cada factor individual forma parte de la descomposición de d(x). Anular el resto frente al producto obliga a que el resto sea cero frente a cada factor."
+        },
+        {
+          "texto": "Un «resto común» ante factores separados persiste ante su producto.",
+          "explicacion": "Si al dividir P(x) entre varios factores por separado se obtiene siempre el mismo resto R, entonces P(x) − R es divisible por cada uno. Al aplicar la propiedad de divisibilidad al producto, el resto vuelve a ser R."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema del factor",
+      "puntos": [
+        {
+          "texto": "El «teorema del factor» indica P(a) = 0 si x − a divide.",
+          "explicacion": "Se aplica cuando se desea comprobar si un binomio de la forma x − a es divisor exacto de P(x). Funciona porque evaluar el polinomio en a produce exactamente el residuo de esa división."
+        },
+        {
+          "texto": "La condición P(a) = 0 conecta con las raíces polinómicas.",
+          "explicacion": "Que el resto sea nulo al dividir entre x − a significa que el valor a anula al polinomio P(x). De este modo, encontrar factores lineales exactos equivale a identificar raíces de un polinomio."
+        }
+      ]
+    },
+    {
+      "titulo": "Método de Horner",
+      "puntos": [
+        {
+          "texto": "El «método de Horner» usa coeficientes separados para dividir polinomios.",
+          "explicacion": "Funciona como una variación abreviada de la división larga que evita reescribir la variable en cada operación. Organiza los coeficientes en un esquema compacto para obtener tanto el cociente como el resto."
+        },
+        {
+          "texto": "El método de Horner aplica para divisores de cualquier grado.",
+          "explicacion": "Resulta especialmente útil cuando el divisor tiene grado mayor o igual a dos, donde los métodos exclusivos para grado uno no aplican directamente."
+        },
+        {
+          "texto": "Dividendo y divisor deben estar completos y ordenados descendentemente.",
+          "explicacion": "El esquema depende de que cada columna represente una potencia exacta en orden decreciente. Si falta algún término, se coloca un cero en su posición para evitar desalinear las operaciones."
+        },
+        {
+          "texto": "El «coeficiente principal» del divisor conserva su signo original.",
+          "explicacion": "Dentro del esquema este valor actúa como divisor numérico principal para hallar cada coeficiente del cociente. Por esa función directa, se ubica sin invertir su signo."
+        },
+        {
+          "texto": "Los demás coeficientes del divisor cambian su signo.",
+          "explicacion": "En la división larga se resta el producto del divisor por cada término del cociente. Invertir el signo al inicio permite sumar directamente dentro del esquema en lugar de restar en cada paso."
+        },
+        {
+          "texto": "Las columnas del resto igualan al grado del divisor.",
+          "explicacion": "Como el resto tiene como grado máximo el grado del divisor menos uno, requiere esa misma cantidad de coeficientes contando el término independiente. Por ello esa cantidad de columnas finales corresponde al residuo."
+        },
+        {
+          "texto": "Los coeficientes resultantes salen completos y ordenados descendentemente.",
+          "explicacion": "Al respetar la alineación descendente de entrada, las salidas conservan el mismo orden posicional. Esto permite reconstruir inmediatamente q(x) y R(x) asignando las potencias en orden decreciente."
+        }
+      ]
+    },
+    {
+      "titulo": "Método de Ruffini",
+      "puntos": [
+        {
+          "texto": "El «método de Ruffini» abrevia la división entre divisores lineales.",
+          "explicacion": "Se aplica únicamente cuando el divisor tiene forma x − a o ax + b. Funciona como un caso particular del método de Horner adaptado exclusivamente para divisores de grado uno."
+        },
+        {
+          "texto": "El dividendo debe estar completo y ordenado descendentemente.",
+          "explicacion": "Igual que en Horner, cada columna del esquema corresponde a una potencia consecutiva. Cualquier término ausente debe representarse con un cero para mantener la correspondencia exacta de grados."
+        },
+        {
+          "texto": "El valor del divisor se obtiene igualándolo a cero.",
+          "explicacion": "Despejar la variable en el binomio divisor entrega el número que opera dentro del esquema. Ese reemplazo resume la inversión de signo propia de los divisores lineales."
+        },
+        {
+          "texto": "El resto en Ruffini siempre es constante o cero.",
+          "explicacion": "Como el divisor tiene grado uno y el resto debe ser de grado estrictamente menor, el sobrante solo puede ser grado cero o nulo. Por eso ocupa únicamente la última columna del esquema."
+        },
+        {
+          "texto": "Un «cociente falso» surge cuando a es distinto de uno.",
+          "explicacion": "Al dividir entre ax + b con a distinto de uno, el esquema entrega coeficientes multiplicados por a. Por esa razón no corresponden todavía al cociente verdadero de la división planteada."
+        },
+        {
+          "texto": "El cociente verdadero divide el cociente falso entre a.",
+          "explicacion": "Dividir cada coeficiente provisional entre el coeficiente principal a compensa el factor introducido al despejar ax + b = 0. Así se recuperan los coeficientes reales de q(x)."
+        },
+        {
+          "texto": "El resto obtenido con ax + b no se divide.",
+          "explicacion": "Aunque el cociente provisional se corrige dividiendo entre a, el residuo no queda afectado por ese ajuste. Por eso el número en la última columna ya es el resto definitivo."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema del resto",
+      "puntos": [
+        {
+          "texto": "El «teorema del resto» calcula el residuo sin dividir.",
+          "explicacion": "Se aplica cuando solo interesa conocer R(x) y no el cociente. Funciona con divisores de la forma ax + b o con expresiones transformables a un binomio."
+        },
+        {
+          "texto": "Anular el divisor elimina el término d(x) × q(x).",
+          "explicacion": "En la identidad fundamental D(x) = d(x) × q(x) + R(x), sustituir la condición d(x) = 0 hace desaparecer el producto. De ese modo solo sobrevive el valor del resto buscado."
+        },
+        {
+          "texto": "Para el divisor ax − b, el resto es P(b ÷ a).",
+          "explicacion": "Al igualar ax − b = 0 y despejar la variable se obtiene x = b ÷ a. Reemplazar esa fracción directamente en el dividendo P(x) entrega el residuo numérico."
+        },
+        {
+          "texto": "Ante un divisor no lineal, se iguala sin despejar x.",
+          "explicacion": "En lugar de despejar x de forma aislada, se conserva la equivalencia algebraica del divisor igualado a cero. Luego esa expresión se sustituye en el dividendo previamente reescrito en función de ella."
+        },
+        {
+          "texto": "Multiplicar dividendo y divisor también multiplica al resto.",
+          "explicacion": "Cuando se transforma el divisor multiplicando ambos términos por un factor para facilitar el cálculo, el residuo obtenido queda escalado por ese mismo factor. El resto real se recupera dividiendo entre dicho factor."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al repartir una producción polinómica en lotes de divisor d(x) = x + 2, se obtiene cociente q(x) = 3x − 1 y resto R(x) = 5. Si se evalúa la producción total D(x) cuando x = 1, el valor obtenido es",
+      "opts": [
+        "11",
+        "9",
+        "13",
+        "6",
+        "1"
+      ],
+      "correct": 0,
+      "explicacion": "Datos relevantes: d(x) = x + 2, q(x) = 3x − 1 y R(x) = 5. Se aplica la identidad fundamental D(x) = d(x) × q(x) + R(x). Al evaluar en x = 1: D(1) = (1 + 2)(3 − 1) + 5 = 3 × 2 + 5 = 11. Distractores: 6 omite sumar el resto; 1 resta el resto; 9 y 13 surgen de errores al evaluar d(1) o q(1)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico intenta plantear la división algebraica de un polinomio P(x) entre una expresión d(x) que puede tomar el valor del polinomio cero. Respecto a la validez de esa operación, la conclusión correcta es",
+      "opts": [
+        "El cociente resulta siempre cero",
+        "La operación no está permitida",
+        "El resto coincide con P(x)",
+        "Resulta una división exacta siempre",
+        "Se requiere grado mayor en d(x)"
+      ],
+      "correct": 1,
+      "explicacion": "Dato relevante: d(x) puede ser el polinomio cero. La identidad fundamental exige que el divisor no sea el polinomio nulo porque todo producto por cero se anula y pierde sentido la división. Por ello la operación no es válida. Los distractores confunden la prohibición de dividir entre cero con el caso de menor grado o división exacta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos estudiantes dividen el mismo polinomio D(x) entre un mismo divisor no nulo d(x), cumpliendo todas las condiciones de grado.\nI. Ambos deben obtener el mismo cociente q(x).\nII. Es posible que sus restos R(x) sean distintos.\nIII. Sus pares (q(x), R(x)) son únicos.\nLos enunciados correctos son",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Datos relevantes: igual dividendo D(x) y divisor no nulo d(x). Por unicidad de la división polinómica, ambos deben obtener exactamente el mismo cociente q(x) y el mismo resto R(x). I y III son verdaderos; II es falso porque no existen dos restos distintos bajo las mismas condiciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división polinómica se sabe que el término independiente del divisor es 4, el del cociente es −3 y el del resto es 7. Considerando la identidad fundamental evaluada en x = 0, el término independiente del dividendo es",
+      "opts": [
+        "5",
+        "-19",
+        "19",
+        "-5",
+        "12"
+      ],
+      "correct": 3,
+      "explicacion": "Datos relevantes: d(0) = 4, q(0) = −3 y R(0) = 7. Se aplica D(0) = d(0) × q(0) + R(0). Operando: D(0) = 4 × (−3) + 7 = −12 + 7 = −5. Distractores: −19 resta el resto; 19 ignora el signo de q(0); 5 invierte el signo final; 12 omite el resto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un polinomio D(x) de grado 7 se divide exactamente entre un polinomio d(x) de grado 3, el grado que presentará el cociente q(x) es",
+      "opts": [
+        "10",
+        "2",
+        "6",
+        "3",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "Datos relevantes: grado de D(x) = 7 y grado de d(x) = 3. El grado del cociente se obtiene restando ambos grados: 7 − 3 = 4. Distractores: 10 suma los grados; 2 resta uno adicional; 3 confunde con el divisor; 6 resta solo uno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al efectuar una división inexacta entre un dividendo de grado 6 y un divisor de grado 4, se analizan posibles grados del resto.\nI. El resto puede ser de grado 4.\nII. El resto puede ser de grado 2.\nIII. El resto debe tener grado menor que 4.\nSon correctos",
+      "opts": [
+        "II y III",
+        "Solo II",
+        "I y III",
+        "Solo I",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Datos relevantes: grado de d(x) = 4 y división inexacta. La propiedad establece que el grado del resto es estrictamente menor que el grado del divisor. Por ello II y III son verdaderos, mientras I es falso porque un resto de grado 4 aún admitiría división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división polinómica el divisor tiene grado 5. Si el resto alcanza su mayor complejidad posible en grado, el grado máximo de dicho resto es",
+      "opts": [
+        "5",
+        "4",
+        "6",
+        "3",
+        "1"
+      ],
+      "correct": 1,
+      "explicacion": "Dato relevante: grado de d(x) = 5. El grado máximo del resto equivale al grado del divisor menos uno: 5 − 1 = 4. Distractores: 5 iguala al divisor; 6 suma uno en vez de restar; 3 resta dos; 1 confunde con divisor lineal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante divide un polinomio D(x) de grado 2 entre un polinomio d(x) de grado 4. El par correcto formado por el cociente q(x) y el resto R(x) es",
+      "opts": [
+        "Cociente D(x) y resto cero",
+        "Cociente uno y resto d(x)",
+        "Cociente cero y resto D(x)",
+        "Cociente cero y resto d(x)",
+        "Cociente nulo y resto cero"
+      ],
+      "correct": 2,
+      "explicacion": "Datos relevantes: grado de D(x) = 2 < grado de d(x) = 4. Cuando el dividendo tiene menor grado que el divisor, el cociente es cero y el resto coincide con el dividendo completo D(x). Los distractores intercambian D(x) y d(x) o anulan incorrectamente el resto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división polinómica se obtiene cociente q(x) y resto R(x). Si dividimos tanto el dividendo como el divisor entre el polinomio no nulo (x + 1), el nuevo cociente será",
+      "opts": [
+        "q(x) dividido entre x + 1",
+        "q(x) multiplicado por x + 1",
+        "q(x) más el resto R(x)",
+        "Igual al cociente original q(x)",
+        "Igual al polinomio cero"
+      ],
+      "correct": 3,
+      "explicacion": "Dato relevante: dividendo y divisor se dividen entre el mismo factor no nulo (x + 1). Al cancelar el factor común en la fracción D(x) ÷ d(x), la proporción se mantiene y el cociente q(x) permanece invariable. Los distractores alteran indebidamente al cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una división algebraica deja un resto constante igual a 12. Si tanto el dividendo como el divisor se dividen entre 3, el nuevo resto obtenido es",
+      "opts": [
+        "36",
+        "12",
+        "3",
+        "9",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "Datos relevantes: resto original = 12, factor de división = 3. Según la identidad fundamental, al dividir ambos términos entre 3 el resto también queda dividido entre 3: 12 ÷ 3 = 4. Distractores: 36 multiplica por 3; 12 deja el resto intacto; 9 resta 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en una división algebraica multiplicamos tanto el dividendo como el divisor por la constante 4,\nI. El cociente se multiplica por 4.\nII. El cociente permanece igual.\nIII. La relación D(x) ÷ d(x) no cambia.\nSon correctos",
+      "opts": [
+        "II y III",
+        "Solo II",
+        "I y III",
+        "Solo I",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Dato relevante: D(x) y d(x) se multiplican por 4. Introducir el mismo factor en ambos conserva intacta la relación D(x) ÷ d(x), por lo que q(x) permanece idéntico. II y III son correctos; I es falso porque confunde el comportamiento del resto con el del cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una división polinómica el resto original es igual a 5. Si el dividendo y el divisor se multiplican simultáneamente por 4, el valor del nuevo resto es",
+      "opts": [
+        "5",
+        "20",
+        "1",
+        "9",
+        "15"
+      ],
+      "correct": 1,
+      "explicacion": "Datos relevantes: resto original = 5 y factor multiplicador = 4. Al multiplicar toda la identidad fundamental por 4, el término del resto también queda multiplicado: 5 × 4 = 20. Distractores: 5 no actualiza el resto; 9 suma 4; 1 resta 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir D(x) entre d(x) se comprueba que D(x) = d(x) × q(x) sin ningún término sobrante. Respecto a esta división se concluye que",
+      "opts": [
+        "Es una división inexacta",
+        "El cociente debe ser cero",
+        "Es una división exacta",
+        "El resto equivale a d(x)",
+        "No admite factorización posible"
+      ],
+      "correct": 2,
+      "explicacion": "Dato relevante: D(x) = d(x) × q(x) implica R(x) = 0. Cuando el resto es el polinomio cero, la división es exacta y permite expresar el dividendo como producto de factores. Los distractores contradicen la nulidad del resto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una operación algebraica se obtiene un resto R(x) = 2x − 1 al dividir entre un polinomio cuadrático. Por lo tanto, dicha operación corresponde a",
+      "opts": [
+        "Una división exacta",
+        "Un resto no permitido",
+        "Un cociente nulo obligatorio",
+        "Una división inexacta",
+        "Una identidad sin solución"
+      ],
+      "correct": 3,
+      "explicacion": "Dato relevante: R(x) = 2x − 1 es distinto de cero y tiene grado 1 < 2. Como el resto no es el polinomio cero, la división es inexacta. Distractores: exacta exige resto cero; no permitido ignora que grado 1 es menor que grado 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comprueba que un polinomio P(x) deja resto cero al dividirse por (x − 2) y también al dividirse por (x + 5). Entonces se garantiza que P(x) es divisible entre",
+      "opts": [
+        "Solo la suma de ambos",
+        "Cualquier polinomio de grado dos",
+        "La diferencia de los binomios",
+        "Únicamente el factor de mayor grado",
+        "El producto (x − 2)(x + 5)"
+      ],
+      "correct": 4,
+      "explicacion": "Datos relevantes: P(x) es divisible por (x − 2) y por (x + 5) por separado. La propiedad de divisibilidad establece que entonces también es divisible por el producto de ambos factores: (x − 2)(x + 5). Los distractores sustituyen el producto por suma, resta o expresiones generales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio P(x) es exactamente divisible entre el producto (x − 1)(x + 4).\nI. P(x) es divisible entre (x − 1).\nII. P(x) es divisible entre (x + 4).\nIII. Dividir P(x) entre (x − 1) deja resto 4.\nSon correctos",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Dato relevante: P(x) es divisible entre (x − 1)(x + 4). La propiedad inversa indica que la divisibilidad entre un producto implica divisibilidad entre cada factor por separado. I y II son correctos; III es falso porque la división entre (x − 1) debe dejar resto cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio P(x) deja resto 7 al dividirse entre (x − 2) y también deja resto 7 al dividirse entre (x + 3). El resto al dividir P(x) entre (x − 2)(x + 3) es",
+      "opts": [
+        "0",
+        "7",
+        "14",
+        "-7",
+        "21"
+      ],
+      "correct": 1,
+      "explicacion": "Datos relevantes: resto común = 7 frente a (x − 2) y frente a (x + 3). Como P(x) − 7 es divisible por ambos factores, también es divisible por su producto; por tanto el resto vuelve a ser 7. Distractores: 14 suma restos; 21 multiplica; 0 olvida el resto común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El polinomio P(x) = x³ − 2x² + kx − 6 es exactamente divisible entre el binomio (x − 3). Aplicando el teorema del factor, el valor de k es",
+      "opts": [
+        "-5",
+        "1",
+        "-1",
+        "3",
+        "2"
+      ],
+      "correct": 2,
+      "explicacion": "Datos relevantes: P(x) divisible entre (x − 3) implica P(3) = 0. Sustituyendo: 3³ − 2(3²) + k(3) − 6 = 27 − 18 + 3k − 6 = 3 + 3k = 0. Despejando se obtiene k = −1. Distractores: 1 cambia el signo al despejar; −5 y 3 provienen de errores en las potencias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al verificar que P(4) = 0 para un polinomio P(x), se interpreta la consecuencia algebraica directa de ese resultado. La afirmación verdadera es",
+      "opts": [
+        "El cociente siempre vale cero",
+        "Resto entre x − 4 es 4",
+        "x + 4 divide exactamente a P(x)",
+        "El valor 4 es raíz polinómica",
+        "P(x) carece de término independiente"
+      ],
+      "correct": 3,
+      "explicacion": "Dato relevante: P(4) = 0. Por el teorema del factor, esto significa que (x − 4) divide exactamente a P(x) y que 4 es una raíz del polinomio porque lo anula. Distractores: cambian el signo a x + 4 o confunden el resto cero con 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al preparar una división algebraica mediante el esquema de Horner en una hoja de cálculo, la ventaja estructural principal que ofrece este método es",
+      "opts": [
+        "Generar solo el valor del resto",
+        "Evitar calcular el grado del divisor",
+        "Aplicarse exclusivamente a binomios lineales",
+        "Omitir el signo de los términos",
+        "Operar únicamente con los coeficientes separados"
+      ],
+      "correct": 4,
+      "explicacion": "El método de Horner funciona como una versión abreviada de la división larga que trabaja únicamente con coeficientes separados en una tabla, evitando reescribir las variables. Permite hallar cociente y resto simultáneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se necesita obtener tanto el cociente como el resto al dividir un polinomio de grado 6 entre un divisor cuadrático de grado 2. La elección de método adecuada es",
+      "opts": [
+        "Usar el método de Horner",
+        "Aplicar exclusivamente Ruffini directo",
+        "Aplicar únicamente teorema del resto",
+        "Dividir coeficientes sin esquema alguno",
+        "Evaluar solo en x igual cero"
+      ],
+      "correct": 0,
+      "explicacion": "Dato relevante: divisor de grado 2 y se requiere cociente y resto. Horner aplica para divisores de cualquier grado, especialmente mayor o igual a dos, mientras que Ruffini se limita a grado uno y el teorema del resto no entrega cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Antes de ubicar el dividendo D(x) = 3x⁴ − 5x + 2 en la parte superior del esquema de Horner, la preparación correcta exige",
+      "opts": [
+        "Ordenarlo de menor a mayor grado",
+        "Completar x³ y x² con ceros",
+        "Eliminar el término independiente dos",
+        "Cambiar signo a todos sus coeficientes",
+        "Agrupar términos sin importar el orden"
+      ],
+      "correct": 1,
+      "explicacion": "Dato relevante: a D(x) le faltan los términos x³ y x². En Horner tanto dividendo como divisor deben estar completos y ordenados descendentemente, colocando ceros en los términos ausentes para mantener la alineación de columnas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dividir un polinomio entre d(x) = 4x² − 3x + 5 usando Horner, el coeficiente que se coloca en la esquina superior izquierda conservando su signo original es",
+      "opts": [
+        "3",
+        "-3",
+        "4",
+        "-4",
+        "-5"
+      ],
+      "correct": 2,
+      "explicacion": "Dato relevante: d(x) = 4x² − 3x + 5. El coeficiente principal del divisor es 4 y conserva su signo original porque actúa como divisor numérico principal en el esquema. Los demás coeficientes (−3 y 5) sí cambian de signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ingresar el divisor d(x) = 2x³ + 0x² − 5x + 7 en la columna vertical izquierda de Horner,\nI. El 2 conserva su signo positivo.\nII. El −5 ingresa como +5.\nIII. El +7 ingresa como −7.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I, II y III",
+        "I y III"
+      ],
+      "correct": 3,
+      "explicacion": "Dato relevante: d(x) = 2x³ + 0x² − 5x + 7. En Horner el coeficiente principal (2) conserva su signo y todos los demás coeficientes cambian su signo (−5 pasa a +5 y +7 pasa a −7) para poder sumar directamente en cada columna. Los tres enunciados son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se traza la línea punteada vertical que separa los coeficientes del cociente y del resto en un esquema de Horner cuyo divisor tiene grado 4. El número de columnas a la derecha de esa línea debe ser",
+      "opts": [
+        "3",
+        "5",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "Dato relevante: grado del divisor = 4. Como el resto tiene grado máximo 3 (incluyendo el término independiente), requiere exactamente 4 columnas finales. Por regla, las columnas del resto igualan al grado del divisor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras completar el esquema de Horner en una división donde el cociente tiene 3 coeficientes resultantes (2, 0, −5), la forma correcta de reconstruir q(x) es",
+      "opts": [
+        "2x² − 5",
+        "2 − 5x²",
+        "2x³ − 5x",
+        "-5x² + 2",
+        "2x − 5"
+      ],
+      "correct": 0,
+      "explicacion": "Datos relevantes: coeficientes de salida (2, 0, −5). En Horner los coeficientes resultantes salen completos y ordenados descendentemente, por lo que corresponden a 2x² + 0x − 5 = 2x² − 5. Distractores invierten el orden o asignan grado incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa necesita obtener el cociente y el resto de una función polinómica dividida entre el binomio (x − 6). El método abreviado específico para este tipo de divisor es",
+      "opts": [
+        "Método de Horner extendido",
+        "Método de Ruffini",
+        "Teorema del factor inverso",
+        "Teorema del resto solamente",
+        "Identidad en x igual cero"
+      ],
+      "correct": 1,
+      "explicacion": "Dato relevante: el divisor es lineal (x − 6) y se requieren cociente y resto. El método de Ruffini es un esquema abreviado diseñado específicamente para divisores lineales de grado uno como x − a o ax + b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar Ruffini con el dividendo D(x) = 5x³ − 2x + 9, la fila superior de coeficientes que se debe escribir en el esquema es",
+      "opts": [
+        "5, −2, 9",
+        "9, −2, 0, 5",
+        "5, 0, −2, 9",
+        "5, −2, 0, 9",
+        "0, 5, −2, 9"
+      ],
+      "correct": 2,
+      "explicacion": "Dato relevante: D(x) = 5x³ − 2x + 9 carece del término x². Ruffini exige el dividendo completo y ordenado descendentemente con ceros en ausencias, resultando 5, 0, −2, 9. Distractores omiten el cero o alteran el orden."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para efectuar una división por Ruffini cuyo divisor es (3x + 6), el valor numérico que se ubica a la izquierda del esquema se obtiene",
+      "opts": [
+        "Usando el coeficiente principal 3",
+        "Tomando directamente el término 6",
+        "Cambiando solo el signo a −6",
+        "Igualando 3x + 6 = 0 y despejando x = −2",
+        "Dividiendo 3 entre 6 sin signo"
+      ],
+      "correct": 3,
+      "explicacion": "Dato relevante: divisor d(x) = 3x + 6. En Ruffini el valor operativo se obtiene igualando el divisor a cero: 3x + 6 = 0 produce x = −2. Los distractores omiten despejar o usan coeficientes sin igualar a cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando se divide cualquier polinomio de grado 5 mediante el método de Ruffini, respecto a la naturaleza del resto obtenido en la última columna se cumple que",
+      "opts": [
+        "Tiene grado cuatro obligatoriamente",
+        "Es mayor que el divisor",
+        "Posee dos términos como mínimo",
+        "Debe contener la variable x",
+        "Siempre es constante o cero"
+      ],
+      "correct": 4,
+      "explicacion": "Dato relevante: Ruffini opera con divisores lineales (grado 1). Al ser el grado del resto estrictamente menor que 1, el sobrante solo puede ser una constante numérica (grado 0) o cero, ocupando la última columna."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir D(x) = 4x² + 2x + 3 entre (2x − 1) por Ruffini, el esquema arroja la fila inferior (4, 4 | 5). Respecto a los dos primeros números se afirma que",
+      "opts": [
+        "Constituyen un cociente falso provisional",
+        "Forman el cociente verdadero directamente",
+        "Deben sumarse antes de dividir",
+        "Representan el resto de la división",
+        "Se multiplican por dos para corregir"
+      ],
+      "correct": 0,
+      "explicacion": "Dato relevante: divisor 2x − 1 tiene coeficiente principal a = 2 (distinto de uno). Por esa razón, los números 4 y 4 forman un cociente falso provisional que todavía debe dividirse entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la división anterior de D(x) = 4x² + 2x + 3 entre (2x − 1), cuyo cociente falso fue (4x + 4), el cociente verdadero obtenido tras corregir por a = 2 es",
+      "opts": [
+        "4x + 4",
+        "2x + 2",
+        "8x + 8",
+        "2x + 4",
+        "4x + 2"
+      ],
+      "correct": 1,
+      "explicacion": "Datos relevantes: cociente falso 4x + 4 y coeficiente principal a = 2. El cociente verdadero se halla dividiendo cada coeficiente del cociente falso entre a: (4 ÷ 2)x + (4 ÷ 2) = 2x + 2. Comprobación: (2x − 1)(2x + 2) + 5 = 4x² + 2x + 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar Ruffini con el divisor (2x − 1) sobre D(x) = 4x² + 2x + 3,\nI. El cociente falso se divide entre 2.\nII. El resto 5 también se divide entre 2.\nIII. El resto definitivo sigue siendo 5.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Datos relevantes: divisor 2x − 1 (a = 2), cociente falso (4, 4) y resto 5. Solo los coeficientes del cociente falso se dividen entre 2; el resto obtenido en la última columna no se divide y mantiene su valor final 5. I y III son verdaderos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en un problema únicamente se requiere conocer el residuo de dividir un polinomio de grado alto entre un binomio lineal, la estrategia más directa que permite hallarlo sin efectuar la división es",
+      "opts": [
+        "Hallar primero todo el cociente",
+        "Construir toda la tabla Horner",
+        "Desarrollar la división larga completa",
+        "Aplicar el teorema del resto",
+        "Evaluar siempre el polinomio en cero"
+      ],
+      "correct": 3,
+      "explicacion": "El teorema del resto permite calcular directamente el residuo evaluando el dividendo cuando el divisor es lineal o transformable a binomio, evitando ejecutar la división completa cuando no se solicita el cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El motivo por el cual evaluar la identidad D(x) = d(x) × q(x) + R(x) en un valor que anula al divisor permite obtener el residuo directamente es que",
+      "opts": [
+        "Convierte al dividendo en cero siempre",
+        "Transforma la división en exacta",
+        "Iguala el cociente al residuo",
+        "Duplica el valor del resto",
+        "Elimina el término d(x) × q(x)"
+      ],
+      "correct": 4,
+      "explicacion": "En D(x) = d(x) × q(x) + R(x), al imponer d(x) = 0 el producto d(x) × q(x) se hace cero y desaparece. De ese modo solo sobrevive el término R(x) en la igualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Aplicando el teorema del resto para dividir P(x) = 4x² − 6x + 5 entre el binomio (2x − 1), el residuo numérico obtenido es",
+      "opts": [
+        "3",
+        "5",
+        "1",
+        "11",
+        "-1"
+      ],
+      "correct": 0,
+      "explicacion": "Datos relevantes: P(x) = 4x² − 6x + 5 y divisor 2x − 1. Igualando 2x − 1 = 0 se obtiene x = 1 ÷ 2. Sustituyendo: P(1 ÷ 2) = 4(1 ÷ 4) − 6(1 ÷ 2) + 5 = 1 − 3 + 5 = 3. Distractores: 5 omite los términos con x; 11 usa x = −1 ÷ 2; 1 y −1 surgen de errores de signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el residuo de dividir P(x) = x⁴ + 3x² − 5 entre el divisor no lineal (x² − 2) usando el teorema del resto, se iguala x² − 2 = 0 sin despejar x. El resto obtenido al sustituir x² = 2 es",
+      "opts": [
+        "1",
+        "5",
+        "7",
+        "9",
+        "-1"
+      ],
+      "correct": 1,
+      "explicacion": "Datos relevantes: P(x) = (x²)² + 3(x²) − 5 y equivalencia x² = 2. Sustituyendo sin despejar x: R = 2² + 3(2) − 5 = 4 + 6 − 5 = 5. Distractores: 1 resta 2² en lugar de sumar; 7 no eleva el primer 2 al cuadrado; 9 suma 5 en vez de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para facilitar el cálculo del resto de P(x) entre d(x), se multiplican tanto el dividendo como el divisor por (x + 1), obteniéndose un resto transformado igual a 2x + 2. El resto real de la división original es",
+      "opts": [
+        "2x + 2",
+        "x + 1",
+        "2",
+        "1",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "Datos relevantes: factor multiplicador (x + 1) y resto transformado 2x + 2. Al multiplicar ambos términos por (x + 1), el resto también queda multiplicado. El resto real se recupera dividiendo: (2x + 2) ÷ (x + 1) = 2."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "El polinomio P(x) = 2x³ + kx² − 5x + 6 es divisible exactamente entre (x − 2). Luego de determinar el valor de k mediante el teorema del factor, se pide calcular el resto R de dividir P(x) entre (x + 1). El valor numérico de k + R es",
+      "opts": [
+        "3",
+        "9",
+        "-3",
+        "6",
+        "0"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por teorema del factor, si (x − 2) divide a P(x) entonces P(2) = 0.\n2. Sustituimos x = 2: 2(8) + 4k − 5(2) + 6 = 16 + 4k − 10 + 6 = 12 + 4k = 0, de donde k = −3.\n3. Por teorema del resto, al dividir entre (x + 1) evaluamos P(−1): 2(−1) + (−3)(1) − 5(−1) + 6 = −2 − 3 + 5 + 6 = 6.\n4. Calculamos k + R = −3 + 6 = 3.\n5. Verificación: P(2) = 16 − 12 − 10 + 6 = 0."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se efectúa la división de un polinomio D(x) de grado 6 entre un polinomio d(x) de grado 2 obteniendo resto nulo.",
+      "proposiciones": [
+        {
+          "texto": "El cociente q(x) tiene grado 4 porque resta los grados de dividendo y divisor.",
+          "correct": true
+        },
+        {
+          "texto": "El polinomio D(x) es divisible entre cada factor lineal de d(x) por separado.",
+          "correct": true
+        },
+        {
+          "texto": "El grado máximo que podría haber tenido el resto antes de ser cero era 2.",
+          "correct": false
+        },
+        {
+          "texto": "La división cumple D(x) = d(x) × q(x) y representa una división exacta.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Grado de q(x) = 6 − 2 = 4 (verdadero).\n2. Por divisibilidad polinómica, ser divisible por un producto implica serlo por cada factor (verdadero).\n3. El grado máximo del resto es grado de d(x) menos uno: 2 − 1 = 1, no 2 (falso).\n4. Resto nulo implica división exacta con D(x) = d(x) × q(x) (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al dividir D(x) de grado 5 entre d(x) = x² + 3x − 1 mediante el método de ___1___, el cociente tiene grado ___2___ y se separan ___3___ columnas para el resto.",
+      "opts": [
+        [
+          "Ruffini",
+          "3",
+          "2"
+        ],
+        [
+          "Horner",
+          "3",
+          "2"
+        ],
+        [
+          "Horner",
+          "2",
+          "3"
+        ],
+        [
+          "Horner",
+          "4",
+          "2"
+        ],
+        [
+          "Ruffini",
+          "2",
+          "3"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Como el divisor tiene grado 2 (mayor o igual a dos), corresponde el método de Horner y no Ruffini.\n2. El grado del cociente es 5 − 2 = 3.\n3. La cantidad de columnas del resto iguala al grado del divisor, que es 2."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación aplicada sobre una división polinómica con su consecuencia directa según la teoría.",
+      "columnaA": [
+        "1. Multiplicar D(x) y d(x) por 3",
+        "2. Dividir D(x) y d(x) entre (x + 2)",
+        "3. Dividir D(x) entre un d(x) de mayor grado"
+      ],
+      "columnaB": [
+        "a) El cociente es cero y el resto es D(x)",
+        "b) El cociente persiste y el resto se triplica",
+        "c) El cociente persiste y el resto se divide entre (x + 2)"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Multiplicar ambos términos por 3 deja intacto al cociente y multiplica al resto por 3 (1b).\n2. Dividir ambos entre (x + 2) conserva el cociente y divide el resto entre (x + 2) (2c).\n3. Si D(x) tiene menor grado que d(x), el cociente es cero y el resto iguala a D(x) (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dividir D(x) = 6x⁴ + 5x³ − 4x + 7 entre d(x) = 2x² + x − 1 usando Horner (completando x² con cero), se obtiene cociente q(x) y resto R(x). La suma de los coeficientes de q(x) más el término independiente de R(x) es",
+      "opts": [
+        "17",
+        "5",
+        "8",
+        "13",
+        "9"
+      ],
+      "correct": 3,
+      "explicacion": "1. Coeficientes de D(x): 6, 5, 0, −4, 7. Divisor: 2 conserva signo; −1 y +1 cambian signo.\n2. Columna 1: 6 ÷ 2 = 3; se multiplica por (−1, 1) obteniendo (−3, 3).\n3. Columna 2: (5 − 3) ÷ 2 = 1; se multiplica por (−1, 1) obteniendo (−1, 1).\n4. Columna 3: (0 + 3 − 1) ÷ 2 = 1; se multiplica por (−1, 1) obteniendo (−1, 1).\n5. Resto (2 columnas): −4 + 1 − 1 = −4 y 7 + 1 = 8, dando R(x) = −4x + 8.\n6. q(x) = 3x² + x + 1, cuya suma de coeficientes es 3 + 1 + 1 = 5. Sumando R(0) = 8 se obtiene 13."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El ingreso de una tienda se modela como P(x) y deja el mismo resto 9 al dividirse entre (x − 2) y entre (x + 3). Además, al evaluar P(2) se verifica el comportamiento del resto.",
+      "proposiciones": [
+        {
+          "texto": "Dividir P(x) entre el producto (x − 2)(x + 3) también deja resto 9.",
+          "correct": true
+        },
+        {
+          "texto": "El valor 2 es una raíz exacta del polinomio P(x).",
+          "correct": false
+        },
+        {
+          "texto": "El polinomio P(x) − 9 es exactamente divisible entre (x − 2) y entre (x + 3).",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Un resto común ante factores separados persiste ante su producto (verdadero).\n2. Como P(2) = 9 y no cero, 2 no es raíz de P(x) (falso).\n3. Al restar el residuo común 9, el resto pasa a ser cero para ambos factores (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el esquema de Horner para un divisor d(x) = 3x² − 4x + 2, el coeficiente principal ___1___ conserva su signo, mientras −4 ingresa como ___2___ y +2 ingresa como ___3___.",
+      "opts": [
+        [
+          "-3",
+          "-4",
+          "2"
+        ],
+        [
+          "-3",
+          "4",
+          "-2"
+        ],
+        [
+          "3",
+          "-4",
+          "2"
+        ],
+        [
+          "3",
+          "-4",
+          "-2"
+        ],
+        [
+          "3",
+          "4",
+          "-2"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. En Horner el coeficiente principal del divisor (3) conserva su signo original.\n2. Los demás coeficientes invierten su signo: −4 pasa a +4 y +2 pasa a −2 para sumar directamente en cada columna."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En la planificación de empaques se analizan tres divisiones de P(x) entre binomios. Relacione cada condición con su resultado correspondiente.",
+      "columnaA": [
+        "1. P(x) entre (x − 3) con resto 0",
+        "2. P(x) entre (2x − 1) por Ruffini",
+        "3. P(x) entre (x − 3)(x + 1) con resto 0"
+      ],
+      "columnaB": [
+        "a) Se divide el cociente falso entre 2",
+        "b) 3 es raíz del polinomio P(x)",
+        "c) (x + 1) también divide exactamente a P(x)"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. Resto cero con (x − 3) implica P(3) = 0, es decir, 3 es raíz (1b).\n2. Divisor 2x − 1 tiene a = 2 distinto de uno, requiriendo dividir el cociente falso entre 2 (2a).\n3. Divisibilidad por el producto implica divisibilidad por cada factor, incluyendo (x + 1) (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El área de un terreno rectangular es D(x) = 4x³ + 2x² − 2x + 15 metros cuadrados y se subdivide en parcelas de ancho d(x) = 2x − 1 metros. Mediante Ruffini se hallan el largo q(x) y el área sobrante R. El valor numérico de q(2) + R es",
+      "opts": [
+        "39",
+        "27",
+        "21",
+        "15",
+        "30"
+      ],
+      "correct": 1,
+      "explicacion": "1. Completamos D(x): coeficientes 4, 2, −2, 15. Igualamos 2x − 1 = 0 y despejamos x = 1 ÷ 2.\n2. Ruffini: baja 4; 4 × (1 ÷ 2) = 2; 2 + 2 = 4; 4 × (1 ÷ 2) = 2; −2 + 2 = 0; 0 × (1 ÷ 2) = 0; 15 + 0 = 15.\n3. El cociente falso es 4x² + 4x. Al dividir entre a = 2 obtenemos el largo verdadero q(x) = 2x² + 2x. El resto R = 15 no se divide.\n4. Evaluamos q(2) = 2(4) + 2(2) = 12.\n5. Sumamos q(2) + R = 12 + 15 = 27."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un almacén modela su inventario con un polinomio D(x) y decide evaluar su término independiente usando la identidad fundamental al dividir entre d(x).",
+      "proposiciones": [
+        {
+          "texto": "Evaluar en x = 0 permite comprobar D(0) = d(0) × q(0) + R(0).",
+          "correct": true
+        },
+        {
+          "texto": "Si la división es inexacta, el cociente y el resto dejan de ser únicos.",
+          "correct": false
+        },
+        {
+          "texto": "Si d(0) = 0, el término independiente de D(x) coincide directamente con R(0).",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al sustituir x = 0 en la identidad fundamental se obtiene D(0) = d(0) × q(0) + R(0) (verdadero).\n2. Cociente y resto son siempre únicos para cualquier división válida, sea exacta o inexacta (falso).\n3. Si d(0) = 0, el producto d(0) × q(0) se anula y queda D(0) = R(0) (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al aplicar el teorema del resto a P(x) con el divisor ax − b, se iguala a cero obteniendo x = ___1___; al sustituir se anula el término ___2___ y sobrevive únicamente ___3___.",
+      "opts": [
+        [
+          "a ÷ b",
+          "d(x) × q(x)",
+          "R(x)"
+        ],
+        [
+          "b ÷ a",
+          "R(x)",
+          "q(x)"
+        ],
+        [
+          "b ÷ a",
+          "d(x) × q(x)",
+          "R(x)"
+        ],
+        [
+          "-b ÷ a",
+          "d(x) × q(x)",
+          "R(x)"
+        ],
+        [
+          "b ÷ a",
+          "D(x)",
+          "q(x)"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Al despejar ax − b = 0 se obtiene x = b ÷ a.\n2. En D(x) = d(x) × q(x) + R(x), anular d(x) elimina el producto d(x) × q(x).\n3. De ese modo solo queda el residuo R(x)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Analice los tres procedimientos siguientes con sus posibles ajustes necesarios para obtener resultados verdaderos.",
+      "columnaA": [
+        "1. Ruffini con divisor (3x + 2)",
+        "2. Teorema del resto con divisor (x² − 5)",
+        "3. Horner con dividendo sin término x²"
+      ],
+      "columnaB": [
+        "a) Se coloca un cero en la columna de x²",
+        "b) Se sustituye x² = 5 sin despejar x",
+        "c) Se divide el cociente falso entre 3, sin dividir el resto"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. Divisor 3x + 2 implica a = 3: solo el cociente falso se divide entre 3 (1c).\n2. Divisor no lineal x² − 5 se iguala a cero y se reemplaza x² = 5 sin despejar x (2b).\n3. Todo término faltante en Horner se completa con cero para no desalinear las columnas (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se calcula el resto R1 de dividir P(x) = x⁶ − 2x⁴ + 5x² + 4 entre (x² − 3) aplicando el teorema del resto sin despejar x. Luego, si tanto P(x) como (x² − 3) se dividen entre 4, el nuevo resto obtenido R2 es",
+      "opts": [
+        "4",
+        "28",
+        "14",
+        "112",
+        "7"
+      ],
+      "correct": 4,
+      "explicacion": "1. Igualamos el divisor no lineal x² − 3 = 0, obteniendo la equivalencia x² = 3.\n2. Reescribimos P(x) = (x²)³ − 2(x²)² + 5(x²) + 4.\n3. Sustituimos x² = 3: R1 = 3³ − 2(3²) + 5(3) + 4 = 27 − 18 + 15 + 4 = 28.\n4. Al dividir tanto el dividendo como el divisor entre 4, el resto también queda dividido entre 4: R2 = 28 ÷ 4 = 7."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una práctica de laboratorio, un estudiante divide un polinomio de grado 4 entre (2x − 4) mediante Ruffini y luego intenta contrastar su resultado con Horner.",
+      "proposiciones": [
+        {
+          "texto": "En Ruffini debe despejar 2x − 4 = 0, usando x = 2 en la esquina izquierda.",
+          "correct": true
+        },
+        {
+          "texto": "El cociente provisional obtenido en Ruffini coincide ya con el cociente de Horner.",
+          "correct": false
+        },
+        {
+          "texto": "Tanto en Ruffini como en Horner el resto final obtenido debe ser exactamente igual.",
+          "correct": true
+        },
+        {
+          "texto": "Si hubiera dividido entre 2 al resto de Ruffini, habría coincidido con Horner.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. De 2x − 4 = 0 se obtiene x = 2 (verdadero).\n2. Como a = 2 distinto de uno, Ruffini da un cociente falso que debe dividirse entre 2 para coincidir con Horner (falso).\n3. Por unicidad del resto, ambos métodos entregan el mismo residuo (verdadero).\n4. El resto en Ruffini nunca se divide entre a (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si al dividir D(x) entre d(x) por un artificio se multiplican ambos por (x − 1) obteniendo un resto ___1___, el cociente ___2___ y el resto real se recupera ___3___ entre (x − 1).",
+      "opts": [
+        [
+          "multiplicado",
+          "persiste",
+          "dividiendo"
+        ],
+        [
+          "multiplicado",
+          "cambia",
+          "dividiendo"
+        ],
+        [
+          "dividido",
+          "persiste",
+          "multiplicando"
+        ],
+        [
+          "igual",
+          "persiste",
+          "dividiendo"
+        ],
+        [
+          "multiplicado",
+          "persiste",
+          "restando"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Multiplicar dividendo y divisor por un factor también multiplica al resto.\n2. El cociente persiste porque se conserva la proporción D(x) ÷ d(x).\n3. Para recuperar el resto real debe revertirse el factor dividiendo entre (x − 1)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Compare el comportamiento de los resultados al verificar tres situaciones distintas de división polinómica.",
+      "columnaA": [
+        "1. Grado de D(x) es 3 y grado de d(x) es 5",
+        "2. P(a) = 0 y división de P(x) entre x − a",
+        "3. Divisor de grado 3 con salida completa en Horner"
+      ],
+      "columnaB": [
+        "a) Se separan 3 columnas finales para el resto",
+        "b) Cociente nulo y resto igual a D(x)",
+        "c) División exacta y a es raíz de P(x)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1. Cuando D(x) tiene menor grado que d(x), q(x) = 0 y R(x) = D(x) (1b).\n2. P(a) = 0 garantiza división exacta por (x − a) y confirma que a es raíz (2c).\n3. Un divisor de grado 3 requiere exactamente 3 columnas para el resto en Horner (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio P(x) de grado 2 y coeficiente principal 2 deja un resto común igual a 5 al dividirse por (x − 1) y por (x + 3). A partir de la divisibilidad por el producto y la evaluación del término independiente, el valor numérico de P(2) − P(0) es",
+      "opts": [
+        "14",
+        "10",
+        "16",
+        "20",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Al dejar resto común 5 ante (x − 1) y (x + 3), P(x) − 5 es divisible por el producto (x − 1)(x + 3).\n2. Como P(x) tiene grado 2 y coeficiente principal 2, escribimos P(x) = 2(x − 1)(x + 3) + 5.\n3. Calculamos P(2) = 2(2 − 1)(2 + 3) + 5 = 2(1)(5) + 5 = 15.\n4. Calculamos el término independiente P(0) = 2(−1)(3) + 5 = −6 + 5 = −1.\n5. Por tanto P(2) − P(0) = 15 − (−1) = 16."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al analizar una división algebraica cualquiera entre D(x) de grado 5 y d(x) de grado 3, se comparan el alcance y las restricciones de Horner, Ruffini y el teorema del resto.",
+      "proposiciones": [
+        {
+          "texto": "El método de Horner permite hallar el cociente de grado 2 y el resto de grado máximo 2.",
+          "correct": true
+        },
+        {
+          "texto": "El método de Ruffini puede aplicarse directamente sobre d(x) porque tiene coeficientes enteros.",
+          "correct": false
+        },
+        {
+          "texto": "Por unicidad, cualquier método válido debe producir el mismo cociente q(x) y resto R(x).",
+          "correct": true
+        },
+        {
+          "texto": "Al multiplicar D(x) y d(x) por un mismo polinomio no nulo, el resto original no varía.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Grado de q(x) = 5 − 3 = 2 y grado máximo del resto = 3 − 1 = 2; Horner aplica a grado 3 (verdadero).\n2. Ruffini exige divisores lineales de grado uno, sin importar si los coeficientes son enteros (falso).\n3. La identidad fundamental garantiza cociente y resto únicos (verdadero).\n4. Multiplicar ambos por igual factor también multiplica al resto (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un polinomio P(x) divisible por (x − a) cumple que P(a) = ___1___; ello implica que la división es ___2___ y que el número a funciona como una ___3___ de P(x).",
+      "opts": [
+        [
+          "1",
+          "exacta",
+          "raíz"
+        ],
+        [
+          "0",
+          "inexacta",
+          "raíz"
+        ],
+        [
+          "a",
+          "exacta",
+          "constante"
+        ],
+        [
+          "0",
+          "exacta",
+          "raíz"
+        ],
+        [
+          "0",
+          "exacta",
+          "constante"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Según el teorema del factor, si (x − a) divide a P(x), entonces P(a) = 0.\n2. Al ser el resto igual a cero, la división es exacta.\n3. Anular al polinomio significa que a es una raíz de P(x)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada afirmación con la propiedad o condición teórica que permite validarla o corregirla.",
+      "columnaA": [
+        "1. En Ruffini se usó divisor (4x − 1) y salió q(x) falso",
+        "2. Se dividió D(x) entre (x − 2)(x + 5) con resto 0",
+        "3. Se evaluó D(0) = d(0) × q(0) + R(0)"
+      ],
+      "columnaB": [
+        "a) Se cumple la identidad fundamental en x = 0",
+        "b) Se debe dividir el cociente falso entre 4",
+        "c) Tanto P(2) = 0 como P(−5) = 0 son verdaderos"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Divisor 4x − 1 tiene a = 4, por lo que el cociente falso debe dividirse entre 4 (1b).\n2. Divisibilidad por el producto implica divisibilidad por ambos factores, dando P(2) = 0 y P(−5) = 0 (2c).\n3. Relacionar los términos independientes surge de evaluar la identidad fundamental en x = 0 (3a)."
+    }
+  ]
+}

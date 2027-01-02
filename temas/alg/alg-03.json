@@ -1,0 +1,1145 @@
+{
+  "curso": "Álgebra",
+  "tema": "Ecuaciones de segundo grado",
+  "glosario": {
+    "Ecuación cuadrática": "Igualdad polinómica de grado dos.",
+    "Coeficiente": "Número que multiplica a una potencia.",
+    "Discriminante": "Valor que determina la naturaleza de raíces.",
+    "Raíz doble": "Solución real repetida de multiplicidad dos.",
+    "Raíces simétricas": "Soluciones opuestas cuya suma es cero.",
+    "Raíces recíprocas": "Soluciones inversas cuyo producto es uno.",
+    "Raíz nula": "Solución de una ecuación igual a cero.",
+    "Par conjugado": "Pareja de números con signo opuesto intermedio.",
+    "Unidad imaginaria": "Número cuya potencia cuadrada es menos uno.",
+    "Ecuaciones equivalentes": "Ecuaciones que comparten exactamente las mismas raíces.",
+    "Aspa simple": "Método que factoriza trinomios en factores lineales.",
+    "Identidad de Legendre": "Relación algebraica entre suma, diferencia y producto."
+  },
+  "theory": [
+    {
+      "titulo": "Forma general",
+      "puntos": [
+        {
+          "texto": "La «ecuación cuadrática» tiene la forma $ax^2 + bx + c = 0$.",
+          "explicacion": "Expresa un polinomio de grado dos igualado a cero. Por ejemplo, en $2x^2 - 5x + 2 = 0$, se identifican $a = 2$, $b = -5$ y $c = 2$; al sustituir $x = 2$ resulta $2(4) - 5(2) + 2 = 8 - 10 + 2 = 0$."
+        },
+        {
+          "texto": "Los coeficientes son reales con $a$ distinto de cero.",
+          "explicacion": "Si $a$ fuera igual a cero, el término de segundo grado desaparecería y dejaría de ser una ecuación cuadrática."
+        },
+        {
+          "texto": "Si $a = 0$, la ecuación se reduce a primer grado.",
+          "explicacion": "Al anularse $ax^2$, solo permanecen $bx + c = 0$, que corresponde al estudio de ecuaciones lineales y admite como máximo una solución real."
+        },
+        {
+          "texto": "El término $ax^2$ es el «término cuadrático».",
+          "explicacion": "Define el grado de la ecuación mediante el exponente dos de la incógnita y determina que existan dos raíces en el conjunto complejo."
+        },
+        {
+          "texto": "El término $bx$ es el «término lineal».",
+          "explicacion": "Contiene la incógnita elevada al exponente uno; su coeficiente $b$ influye en la suma de las raíces y en si las soluciones son simétricas."
+        },
+        {
+          "texto": "El término $c$ es el «término independiente».",
+          "explicacion": "No acompaña a ninguna potencia de $x$; su valor interviene directamente en el producto de las raíces y decide si existe una raíz nula."
+        }
+      ]
+    },
+    {
+      "titulo": "Clasificación",
+      "puntos": [
+        {
+          "texto": "La «ecuación completa» tiene $b$ y $c$ distintos de cero.",
+          "explicacion": "Conserva los tres términos de la forma general, por lo que suele resolverse mediante aspa simple o con la fórmula general."
+        },
+        {
+          "texto": "La «ecuación incompleta» tiene $b = 0$ o $c = 0$.",
+          "explicacion": "Al faltar el término lineal o el independiente, la resolución se simplifica y no requiere aplicar la fórmula general completa."
+        },
+        {
+          "texto": "Con $c = 0$, $ax^2 + bx = 0$ se factoriza por $x$.",
+          "explicacion": "Extraer el factor común $x$ produce $x(ax + b) = 0$, donde siempre aparece una raíz nula. En $3x^2 - 6x = 0$, se obtiene $3x(x - 2) = 0$, con raíces $x = 0$ y $x = 2$."
+        },
+        {
+          "texto": "Con $b = 0$, $ax^2 + c = 0$ exige $-c/a > 0$.",
+          "explicacion": "Esta condición asegura raíces reales porque al despejar $x^2 = -c/a$ se necesita un radicando positivo. En $x^2 - 9 = 0$, $-c/a = 9 > 0$ da las raíces $x = 3$ y $x = -3$; si fuera negativo, no habría solución real."
+        }
+      ]
+    },
+    {
+      "titulo": "Métodos de resolución",
+      "puntos": [
+        {
+          "texto": "La «factorización» descompone la ecuación usando aspa simple.",
+          "explicacion": "Se aplica cuando el discriminante es un cuadrado perfecto porque los factores resultan racionales. En $x^2 - 5x + 6 = 0$, su discriminante es $(-5)^2 - 4(1)(6) = 1$, y se factoriza como $(x - 2)(x - 3) = 0$."
+        },
+        {
+          "texto": "La factorización funciona porque un producto nulo anula algún factor.",
+          "explicacion": "Cuando dos expresiones lineales multiplicadas dan cero, al menos una debe valer cero; así se transforma una ecuación cuadrática en dos igualdades de primer grado."
+        },
+        {
+          "texto": "La «fórmula general» es $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
+          "explicacion": "Se aplica cuando la factorización no es inmediata. En $x^2 - 2x - 2 = 0$, con $a = 1$, $b = -2$ y $c = -2$, se sustituye: $x = \\frac{2 \\pm \\sqrt{4 - 4(1)(-2)}}{2(1)} = \\frac{2 \\pm \\sqrt{12}}{2} = 1 \\pm \\sqrt{3}$."
+        },
+        {
+          "texto": "La fórmula general proviene de completar cuadrados en la ecuación.",
+          "explicacion": "Transforma el trinomio cuadrático en un cuadrado perfecto para poder despejar la incógnita mediante extracción de raíz cuadrada, lo que la hace válida para toda ecuación de segundo grado."
+        }
+      ]
+    },
+    {
+      "titulo": "Discriminante",
+      "puntos": [
+        {
+          "texto": "El «discriminante» se define como $\\Delta = b^2 - 4ac$.",
+          "explicacion": "Es el radicando dentro de la fórmula general y decide el tipo de raíces antes de despejar. En $2x^2 - 7x + 3 = 0$, resulta $\\Delta = (-7)^2 - 4(2)(3) = 49 - 24 = 25$."
+        },
+        {
+          "texto": "El discriminante revela el tipo de raíces sin resolver todo.",
+          "explicacion": "Evaluar únicamente $b^2 - 4ac$ evita aplicar toda la fórmula cuando solo interesa conocer cuántas soluciones reales existen o si son iguales."
+        },
+        {
+          "texto": "Un $\\Delta$ cuadrado perfecto produce raíces racionales.",
+          "explicacion": "Esto se cumple únicamente cuando los coeficientes son racionales, porque la raíz cuadrada $\\sqrt{\\Delta}$ resulta exacta y desaparece cualquier radical irracional."
+        }
+      ]
+    },
+    {
+      "titulo": "Naturaleza de raíces",
+      "puntos": [
+        {
+          "texto": "Si $\\Delta > 0$, existen dos raíces reales y distintas.",
+          "explicacion": "Al ser positivo el radicando, la fórmula general suma y resta dos valores reales diferentes. En $x^2 - 5x + 6 = 0$, $\\Delta = 1 > 0$ y la parábola corta al eje $x$ en dos puntos."
+        },
+        {
+          "texto": "Si $\\Delta = 0$, existe una «raíz doble» igual a $-b/(2a)$.",
+          "explicacion": "Al anularse la raíz cuadrada, ambos signos producen el mismo número real. En $x^2 - 6x + 9 = 0$, $\\Delta = 0$, se obtiene $x_1 = x_2 = \\frac{6}{2} = 3$ y la parábola toca al eje $x$ en un solo punto."
+        },
+        {
+          "texto": "Si $\\Delta < 0$, las raíces son complejas conjugadas.",
+          "explicacion": "No existe raíz cuadrada real de un número negativo, por lo que aparecen soluciones con unidad imaginaria $i$. En $x^2 + 2x + 5 = 0$, $\\Delta = 4 - 20 = -16 < 0$ y la parábola no corta al eje $x$."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema de Cardano-Vieta",
+      "puntos": [
+        {
+          "texto": "La «suma de raíces» cumple $x_1 + x_2 = -b/a$.",
+          "explicacion": "Permite hallar la suma sin calcular cada raíz por separado. En $2x^2 - 7x + 3 = 0$, con $a = 2$ y $b = -7$, resulta $x_1 + x_2 = -\\frac{-7}{2} = \\frac{7}{2}$, igual a $3 + \\frac{1}{2}$."
+        },
+        {
+          "texto": "El «producto de raíces» cumple $x_1 \\times x_2 = c/a$.",
+          "explicacion": "Determina el producto directamente desde los coeficientes. En $2x^2 - 7x + 3 = 0$, con $a = 2$ y $c = 3$, se obtiene $x_1 \\times x_2 = \\frac{3}{2}$, que coincide con $3 \\times \\frac{1}{2}$."
+        },
+        {
+          "texto": "La «diferencia de raíces» es $|x_1 - x_2| = \\frac{\\sqrt{\\Delta}}{|a|}$.",
+          "explicacion": "Se usa valor absoluto cuando no se sabe qué raíz es mayor. En $2x^2 - 7x + 3 = 0$, con $\\Delta = 25$ y $a = 2$, resulta $|x_1 - x_2| = \\frac{\\sqrt{25}}{|2|} = \\frac{5}{2}$."
+        },
+        {
+          "texto": "La «suma de inversas» cumple $\\frac{1}{x_1} + \\frac{1}{x_2} = -\\frac{b}{c}$.",
+          "explicacion": "Se deduce al dividir la suma de raíces entre su producto, exigiendo $c$ distinto de cero. En $2x^2 - 7x + 3 = 0$, resulta $\\frac{1}{x_1} + \\frac{1}{x_2} = -\\frac{-7}{3} = \\frac{7}{3}$."
+        },
+        {
+          "texto": "La «identidad de Legendre» une suma, diferencia y producto.",
+          "explicacion": "Su expresión es $(x_1 + x_2)^2 - (x_1 - x_2)^2 = 4x_1 x_2$. Se aplica para calcular una de esas tres cantidades conociendo las otras dos; con $x_1 = 3$ y $x_2 = \\frac{1}{2}$, $(3.5)^2 - (2.5)^2 = 12.25 - 6.25 = 6 = 4(1.5)$."
+        }
+      ]
+    },
+    {
+      "titulo": "Reconstrucción cuadrática",
+      "puntos": [
+        {
+          "texto": "La ecuación reconstruida tiene la forma $x^2 - Sx + P = 0$.",
+          "explicacion": "Invierte las relaciones de Cardano-Vieta usando $S$ como suma y $P$ como producto. Si las raíces son $4$ y $-1$, entonces $S = 3$ y $P = -4$, resultando $x^2 - 3x - 4 = 0$."
+        },
+        {
+          "texto": "Las variables $S$ y $P$ representan suma y producto.",
+          "explicacion": "En la forma reconstruida, $S = x_1 + x_2$ lleva signo negativo delante y $P = x_1 \\times x_2$ conserva su signo como término independiente."
+        },
+        {
+          "texto": "La forma factorizada es $a(x - x_1)(x - x_2) = 0$.",
+          "explicacion": "Se emplea cuando se conocen ambas raíces y el coeficiente principal $a$, pues el factor $a$ escala los coeficientes sin alterar las soluciones."
+        }
+      ]
+    },
+    {
+      "titulo": "Raíces particulares",
+      "puntos": [
+        {
+          "texto": "Las «raíces simétricas» cumplen $x_1 + x_2 = 0$, luego $b = 0$.",
+          "explicacion": "Como la suma es $-b/a$, anularla obliga a que el coeficiente lineal valga cero. En $x^2 - 4 = 0$, $b = 0$ y las raíces son $2$ y $-2$, que suman cero."
+        },
+        {
+          "texto": "Las «raíces recíprocas» cumplen $x_1 \\times x_2 = 1$, luego $a = c$.",
+          "explicacion": "Como el producto es $c/a$, igualarlo a uno exige que $a$ y $c$ coincidan. En $2x^2 - 5x + 2 = 0$, $a = c = 2$ y las raíces son $2$ y $\\frac{1}{2}$."
+        },
+        {
+          "texto": "Una «raíz nula» vale cero y exige $c = 0$.",
+          "explicacion": "Al sustituir $x = 0$ en la forma general, se anulan $ax^2$ y $bx$, quedando únicamente $c = 0$. En $3x^2 + 6x = 0$, $c = 0$ y una raíz es $x = 0$."
+        }
+      ]
+    },
+    {
+      "titulo": "Paridad de raíces",
+      "puntos": [
+        {
+          "texto": "Con coeficientes reales, las raíces complejas van en pares conjugados.",
+          "explicacion": "Si una raíz es $p + qi$, la otra necesariamente es $p - qi$, donde $i$ es la unidad imaginaria. Así su suma $2p$ y su producto $p^2 + q^2$ siguen siendo números reales."
+        },
+        {
+          "texto": "La paridad compleja falla si algún coeficiente no es real.",
+          "explicacion": "Cuando intervienen coeficientes complejos, la suma y el producto no están obligados a ser reales, por lo que una raíz compleja no fuerza la presencia de su conjugada."
+        },
+        {
+          "texto": "Con coeficientes racionales, las raíces irracionales van en pares conjugados.",
+          "explicacion": "Si una raíz es $p + \\sqrt{q}$ irracional, la otra es $p - \\sqrt{q}$. Esta propiedad se rompe si algún coeficiente de la ecuación deja de ser racional."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuaciones equivalentes",
+      "puntos": [
+        {
+          "texto": "Las «ecuaciones equivalentes» comparten exactamente las mismas raíces.",
+          "explicacion": "Representan al mismo polinomio cuadrático multiplicado por una constante no nula, por lo que sus soluciones coinciden por completo."
+        },
+        {
+          "texto": "Su condición es $\\frac{a}{m} = \\frac{b}{n} = \\frac{c}{p}$ con denominadores no nulos.",
+          "explicacion": "Las ecuaciones $ax^2 + bx + c = 0$ y $mx^2 + nx + p = 0$ son equivalentes si sus coeficientes son proporcionales. En $x^2 - 3x + 2 = 0$ y $2x^2 - 6x + 4 = 0$, se cumple $\\frac{1}{2} = \\frac{-3}{-6} = \\frac{2}{4}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Raíz común",
+      "puntos": [
+        {
+          "texto": "Dos ecuaciones cuadráticas con «raíz común» comparten una solución.",
+          "explicacion": "Difieren en la otra raíz, de modo que sus coeficientes no guardan proporcionalidad total, pero sí satisfacen una identidad entre ellos."
+        },
+        {
+          "texto": "Su condición es $(an - mb)(bp - nc) = (ap - mc)^2$.",
+          "explicacion": "Se aplica entre $ax^2 + bx + c = 0$ y $mx^2 + nx + p = 0$ para hallar parámetros sin resolverlas. Con $x^2 - 3x + 2 = 0$ y $x^2 - 5x + 6 = 0$, resulta $(-2)(-8) = (4)^2$, pues $16 = 16$."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela el área de una placa mediante la expresión $x(2x - 3) = 5$. Al ordenarla en la forma general $ax^2 + bx + c = 0$ con $a > 0$, la terna de valores $(a; b; c)$ que obtiene es",
+      "opts": [
+        "$(2; -3; -5)$",
+        "$(2; -3; 5)$",
+        "$(2; 3; -5)$",
+        "$(1; -3; -5)$",
+        "$(-2; 3; -5)$"
+      ],
+      "correct": 0,
+      "explicacion": "Se parte de $x(2x - 3) = 5$. Al desarrollar el producto resulta $2x^2 - 3x = 5$. Al transponer el $5$ al primer miembro se obtiene $2x^2 - 3x - 5 = 0$, de modo que $a = 2$, $b = -3$ y $c = -5$. Los distractores provienen de no cambiar el signo de $5$, alterar el signo de $3x$, olvidar el factor $2$ en $x^2$ o mantener $a < 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que la expresión $(k - 3)x^2 + 4x - 1 = 0$ represente una ecuación cuadrática con coeficientes reales, la restricción indispensable sobre el parámetro real $k$ es",
+      "opts": [
+        "$k$ mayor que $3$",
+        "$k$ distinto de $3$",
+        "$k$ igual a $3$",
+        "$k$ distinto de $0$",
+        "$k$ menor que $3$"
+      ],
+      "correct": 1,
+      "explicacion": "En la forma general $ax^2 + bx + c = 0$, el coeficiente principal es $a = k - 3$ y debe ser distinto de cero. Por tanto, $k - 3 \\neq 0$, lo que implica $k$ distinto de $3$. Los demás distractores confunden la condición con una desigualdad o anulan el valor de $k$ en lugar de $k - 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $(m - 2)x^2 + 3x - 12 = 0$, se busca el valor de $m$ para que se reduzca a una ecuación de primer grado y se halla su única solución $x$. La suma $m + x$ resulta",
+      "opts": [
+        "$4$",
+        "$2$",
+        "$6$",
+        "$-2$",
+        "$5$"
+      ],
+      "correct": 2,
+      "explicacion": "Para reducirla a primer grado se anula el coeficiente cuadrático: $m - 2 = 0$, así $m = 2$. Queda $3x - 12 = 0$, cuya solución es $x = 4$. Luego $m + x = 2 + 4 = 6$. Los distractores resultan de devolver solo $x = 4$, tomar $m = -2$, restar $x - m$ o errar al despejar $x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras simplificar $3x^2 + 4x - 1 = x^2 - 2x + 7$ igualándola a cero, el término cuadrático que queda en la ecuación reducida es",
+      "opts": [
+        "$4x^2$",
+        "$-8$",
+        "$6x$",
+        "$2x^2$",
+        "$3x^2$"
+      ],
+      "correct": 3,
+      "explicacion": "Al pasar los términos del segundo miembro al primero resulta $(3x^2 - x^2) + (4x + 2x) + (-1 - 7) = 0$, es decir $2x^2 + 6x - 8 = 0$. El término cuadrático es $2x^2$. Los distractores suman en vez de restar los términos con $x^2$, toman el término lineal o el independiente, o dejan el término original $3x^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $5x^2 - 3x + 2 = 2x^2 + 4x - 5$, una vez agrupada en la forma general $ax^2 + bx + c = 0$ con $a > 0$, el coeficiente del término lineal es",
+      "opts": [
+        "$1$",
+        "$-1$",
+        "$7$",
+        "$-3$",
+        "$-7$"
+      ],
+      "correct": 4,
+      "explicacion": "Al transponer todos los términos al primer miembro se obtiene $3x^2 - 7x + 7 = 0$. El término lineal es $-7x$, cuyo coeficiente es $-7$. Los distractores resultan de sumar $-3 + 4 = 1$, cambiar el signo de $-7$, omitir la transposición de $4x$ o conservar el coeficiente inicial $-3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice la ecuación $(x - 2)(x + 5) = 2x - 4$ tras llevarla a su forma general $ax^2 + bx + c = 0$.\nI. Su término independiente es $-6$.\nII. Su término independiente es $-14$.\nIII. El valor de $c$ no depende de $x$.\nSon correctos:",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "Solo I",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 0,
+      "explicacion": "Al desarrollar resulta $x^2 + 3x - 10 = 2x - 4$. Al transponer se obtiene $x^2 + x - 6 = 0$, por lo que $c = -6$ (I es verdadero y II es falso, pues nace de hacer $-10 - 4$). Además, el término independiente no contiene la incógnita $x$ (III es verdadero). Por ello, la respuesta es I y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De la ecuación $(p - 1)x^2 + (p - 4)x + (p + 2) = 0$ se sabe que es cuadrática completa. Un valor de $p$ que impide que la ecuación sea completa es",
+      "opts": [
+        "$2$",
+        "$4$",
+        "$3$",
+        "$5$",
+        "$0$"
+      ],
+      "correct": 1,
+      "explicacion": "Una ecuación cuadrática completa exige $a \\neq 0$, $b \\neq 0$ y $c \\neq 0$. Aquí $b = p - 4$ se anula cuando $p = 4$, convirtiéndola en incompleta. Los demás valores ($2, 3, 5, 0$) mantienen simultáneamente los tres coeficientes distintos de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere las siguientes ecuaciones cuadráticas ya ordenadas:\nI. $4x^2 - 9 = 0$\nII. $x^2 + 5x = 0$\nIII. $2x^2 - 3x + 1 = 0$\nIV. $7x^2 = 0$\nSon ecuaciones cuadráticas incompletas:",
+      "opts": [
+        "Solo I y II",
+        "Solo I y IV",
+        "I, II y IV",
+        "II, III y IV",
+        "Todas"
+      ],
+      "correct": 2,
+      "explicacion": "Una ecuación cuadrática es incompleta si $b = 0$ o $c = 0$. En I falta el término lineal ($b = 0$), en II falta el independiente ($c = 0$) y en IV faltan ambos ($b = 0$ y $c = 0$). En III todos son no nulos, por lo que es completa. Así, cumplen I, II y IV."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El ingreso adicional de un pequeño taller se modela con $3x^2 - 12x = 0$, donde $x$ representa cientos de unidades. Si se factoriza por $x$ y se elige la solución positiva, el valor de $x$ es",
+      "opts": [
+        "$3$",
+        "$12$",
+        "$6$",
+        "$4$",
+        "$2$"
+      ],
+      "correct": 3,
+      "explicacion": "Al extraer factor común $x$ se obtiene $x(3x - 12) = 0$. Las raíces son $x = 0$ y $3x - 12 = 0$, de donde $x = 4$. Como se pide la solución positiva, corresponde $x = 4$. Los distractores provienen de leer el coeficiente $3$, no dividir $12$ entre $3$, dividir entre $2$ o equivocarse en la factorización."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide determinar si la ecuación $2x^2 + k = 0$ admite dos soluciones reales distintas. La condición que debe cumplir el número real $k$ es",
+      "opts": [
+        "$k$ mayor que $0$",
+        "$k$ distinto de $0$",
+        "$k$ igual a $0$",
+        "$k$ mayor que $-2$",
+        "$k$ menor que $0$"
+      ],
+      "correct": 4,
+      "explicacion": "En la incompleta $ax^2 + c = 0$ con $a = 2$ y $c = k$, se exige $-c/a > 0$, es decir $-k/2 > 0$. Multiplicando por $-2$ e invirtiendo la desigualdad resulta $k < 0$. Los distractores invierten el sentido de la desigualdad o permiten $k = 0$, caso en el que la solución sería única."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La longitud $x$ de un jardín rectangular satisface $x^2 - 7x + 10 = 0$. Al resolverla por aspa simple, la suma del doble de la raíz mayor más la raíz menor es",
+      "opts": [
+        "$12$",
+        "$9$",
+        "$14$",
+        "$10$",
+        "$7$"
+      ],
+      "correct": 0,
+      "explicacion": "Factorizando por aspa simple se tiene $(x - 5)(x - 2) = 0$, pues $(-5) + (-2) = -7$ y $(-5)(-2) = 10$. Las raíces son $5$ y $2$. La expresión pedida es $2(5) + 2 = 12$. Los distractores surgen de duplicar la raíz menor ($9$), sumar los extremos equivocadamente ($14$) o devolver solo $10$ o $7$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $(x - 4)(2x + 6) = 0$, un estudiante obtiene dos valores para $x$ igualando cada factor a cero. El producto de ambas soluciones es",
+      "opts": [
+        "$12$",
+        "$-12$",
+        "$-24$",
+        "$24$",
+        "$1$"
+      ],
+      "correct": 1,
+      "explicacion": "Como el producto es nulo, al menos un factor es cero: $x - 4 = 0$ da $x = 4$, y $2x + 6 = 0$ da $x = -3$. El producto es $4 \\times (-3) = -12$. Los distractores omiten el signo negativo ($12$), olvidan dividir $6$ entre $2$ ($-24$ o $24$) o suman las raíces ($1$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la fórmula general a $x^2 - 4x + 1 = 0$, se obtiene una solución mayor y una menor. La solución mayor resulta",
+      "opts": [
+        "$2 - \\sqrt{3}$",
+        "$4 + \\sqrt{12}$",
+        "$2 + \\sqrt{3}$",
+        "$-2 + \\sqrt{3}$",
+        "$2 + \\sqrt{5}$"
+      ],
+      "correct": 2,
+      "explicacion": "Con $a = 1$, $b = -4$ y $c = 1$, la fórmula da $x = \\frac{4 \\pm \\sqrt{(-4)^2 - 4(1)(1)}}{2(1)} = \\frac{4 \\pm \\sqrt{12}}{2} = \\frac{4 \\pm 2\\sqrt{3}}{2} = 2 \\pm \\sqrt{3}$. La raíz mayor es $2 + \\sqrt{3}$. Los distractores olvidan dividir entre $2$, eligen la menor, erran el signo de $-b$ o suman $16 + 4$ en lugar de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se resuelve $x^2 + 6x + 5 = 0$ completando cuadrados, la expresión equivalente en forma de cuadrado perfecto igualado a una constante es",
+      "opts": [
+        "$(x + 6)^2 = 31$",
+        "$(x + 3)^2 = 14$",
+        "$(x - 3)^2 = 4$",
+        "$(x + 3)^2 = 4$",
+        "$(x + 3)^2 = 9$"
+      ],
+      "correct": 3,
+      "explicacion": "De $x^2 + 6x = -5$, se suma $(6/2)^2 = 9$ a ambos lados para completar el cuadrado: $x^2 + 6x + 9 = -5 + 9$, es decir $(x + 3)^2 = 4$. Los distractores suman $5 + 9 = 14$, cambian el signo del binomio, no dividen $6$ entre $2$ u olvidan restar $5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la ecuación $3x^2 - 5x - 2 = 0$, el valor numérico de su discriminante $\\Delta$ es",
+      "opts": [
+        "$1$",
+        "$19$",
+        "$-49$",
+        "$25$",
+        "$49$"
+      ],
+      "correct": 4,
+      "explicacion": "Con $a = 3$, $b = -5$ y $c = -2$, se calcula $\\Delta = (-5)^2 - 4(3)(-2) = 25 + 24 = 49$. Los distractores restan en vez de sumar ($25 - 24 = 1$), olvidan que $(-5)^2$ es positivo, omiten el término $-4ac$ ($25$) o erran al multiplicar $4 \\times 3 \\times 2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista necesita saber únicamente si $x^2 + 4x + 7 = 0$ tiene soluciones reales, sin calcularlas. Con solo evaluar su discriminante, concluye correctamente que",
+      "opts": [
+        "no posee raíces reales",
+        "posee una raíz real doble",
+        "posee dos raíces reales distintas",
+        "sus raíces son racionales",
+        "una raíz vale cero"
+      ],
+      "correct": 0,
+      "explicacion": "Se evalúa $\\Delta = 4^2 - 4(1)(7) = 16 - 28 = -12$. Como $\\Delta < 0$, no existen soluciones reales y la ecuación tiene dos raíces complejas conjugadas, sin necesidad de hallar sus valores. Los distractores corresponden a los casos $\\Delta > 0$, $\\Delta = 0$ o $c = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Observe las siguientes ecuaciones con coeficientes racionales:\nI. $x^2 - 3x + 2 = 0$\nII. $x^2 - 4x + 1 = 0$\nIII. $2x^2 - 5x - 3 = 0$\nTienen necesariamente raíces racionales:",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "Solo III",
+        "Solo II",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Calculamos el discriminante de cada una: en I, $\\Delta = 9 - 8 = 1 = 1^2$ (cuadrado perfecto); en II, $\\Delta = 16 - 4 = 12$ (no es cuadrado perfecto); en III, $\\Delta = 25 - 4(2)(-3) = 49 = 7^2$ (cuadrado perfecto). Como los coeficientes son racionales, solo I y III tienen raíces racionales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La ecuación $x^2 - 6x + m = 0$ presenta dos raíces reales y distintas. El mayor valor entero que puede tomar el parámetro $m$ es",
+      "opts": [
+        "$9$",
+        "$10$",
+        "$8$",
+        "$7$",
+        "$6$"
+      ],
+      "correct": 2,
+      "explicacion": "Para dos raíces reales distintas se exige $\\Delta > 0$: $(-6)^2 - 4(1)(m) > 0$, es decir $36 - 4m > 0$, luego $m < 9$. El mayor entero estrictamente menor que $9$ es $8$. Los distractores incluyen $9$ (donde habría raíz doble), $10$ (raíces complejas) o valores menores no máximos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la ecuación $x^2 + kx + 9 = 0$ tiene una raíz real doble y $k > 0$, el valor de dicha raíz doble es",
+      "opts": [
+        "$3$",
+        "$-6$",
+        "$6$",
+        "$-3$",
+        "$9$"
+      ],
+      "correct": 3,
+      "explicacion": "Por tener raíz doble, $\\Delta = 0$: $k^2 - 4(1)(9) = 0$, luego $k^2 = 36$. Como $k > 0$, resulta $k = 6$. La raíz doble es $x = -\\frac{b}{2a} = -\\frac{6}{2(1)} = -3$. Los distractores olvidan el signo negativo ($3$), devuelven el valor de $k$ ($6$ o $-6$) o el término independiente ($9$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $x^2 - 2x + c = 0$, se requiere que sus raíces sean complejas conjugadas. El menor valor entero que debe tomar $c$ es",
+      "opts": [
+        "$1$",
+        "$-1$",
+        "$0$",
+        "$3$",
+        "$2$"
+      ],
+      "correct": 4,
+      "explicacion": "Las raíces son complejas conjugadas cuando $\\Delta < 0$. Así $(-2)^2 - 4(1)(c) < 0$, luego $4 - 4c < 0$, por lo que $c > 1$. El menor entero mayor que $1$ es $2$. Los distractores incluyen el borde $1$ (raíz doble), valores que dan raíces reales o $3$ que no es el mínimo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sin resolver la ecuación $3x^2 - 11x + 4 = 0$, si sus raíces son $x_1$ y $x_2$, el valor de $3(x_1 + x_2)$ es",
+      "opts": [
+        "$11$",
+        "$-11$",
+        "$4$",
+        "$33$",
+        "$7$"
+      ],
+      "correct": 0,
+      "explicacion": "Por el teorema de Cardano-Vieta, $x_1 + x_2 = -\\frac{b}{a} = -\\frac{-11}{3} = \\frac{11}{3}$. Multiplicando por $3$ se obtiene $3(x_1 + x_2) = 11$. Los distractores omiten el signo negativo de la fórmula ($-11$), usan $c/a$ ($4$), multiplican erróneamente por $3$ ($33$) o restan $11 - 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la ecuación $2x^2 + 5x + k = 0$, el producto de sus raíces es $3$. El valor que corresponde al parámetro $k$ es",
+      "opts": [
+        "$-6$",
+        "$6$",
+        "$3$",
+        "$10$",
+        "$1.5$"
+      ],
+      "correct": 1,
+      "explicacion": "Por Cardano-Vieta, el producto es $x_1 \\times x_2 = \\frac{c}{a} = \\frac{k}{2}$. Igualando a $3$ resulta $\\frac{k}{2} = 3$, de donde $k = 6$. Los distractores ponen signo negativo ($-6$), olvidan multiplicar por $2$ ($3$ o $1.5$) o confunden $k$ con el producto con $b$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las dimensiones de un panel rectangular corresponden a las raíces de $2x^2 - 9x + 4 = 0$. La diferencia positiva entre el largo y el ancho es",
+      "opts": [
+        "$4.5$",
+        "$7$",
+        "$3.5$",
+        "$2$",
+        "$2.5$"
+      ],
+      "correct": 2,
+      "explicacion": "Calculamos $\\Delta = (-9)^2 - 4(2)(4) = 81 - 32 = 49$. La diferencia positiva es $|x_1 - x_2| = \\frac{\\sqrt{\\Delta}}{|a|} = \\frac{\\sqrt{49}}{|2|} = \\frac{7}{2} = 3.5$. Los distractores olvidan dividir entre $|a|$ ($7$), dan la suma ($4.5$), dan el producto ($2$) o restan mal el discriminante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $x_1$ y $x_2$ son raíces de $5x^2 - 8x + 4 = 0$, la suma de sus inversas $\\frac{1}{x_1} + \\frac{1}{x_2}$ resulta",
+      "opts": [
+        "$0.5$",
+        "$-2$",
+        "$1.6$",
+        "$2$",
+        "$0.8$"
+      ],
+      "correct": 3,
+      "explicacion": "Como $c = 4 \\neq 0$, se aplica $\\frac{1}{x_1} + \\frac{1}{x_2} = -\\frac{b}{c} = -\\frac{-8}{4} = 2$. Los distractores omiten el signo negativo ($-2$), dividen entre $a$ en lugar de $c$ ($8/5 = 1.6$), invierten la fracción ($4/8 = 0.5$) o calculan $c/a$ ($0.8$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una ecuación cuadrática se conoce que la suma de sus raíces es $7$ y su producto es $10$. Aplicando la identidad de Legendre, la diferencia positiva de sus raíces es",
+      "opts": [
+        "$1$",
+        "$9$",
+        "$\\sqrt{29}$",
+        "$\\sqrt{89}$",
+        "$3$"
+      ],
+      "correct": 4,
+      "explicacion": "La identidad de Legendre indica $(x_1 + x_2)^2 - (x_1 - x_2)^2 = 4x_1 x_2$. Sustituyendo: $7^2 - (x_1 - x_2)^2 = 4(10)$, es decir $49 - (x_1 - x_2)^2 = 40$, por lo que $(x_1 - x_2)^2 = 9$ y $|x_1 - x_2| = 3$. Los distractores omiten la raíz cuadrada ($9$), usan $2x_1 x_2$ ($\\sqrt{29}$) o suman en lugar de restar ($\\sqrt{89}$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador requiere una ecuación cuadrática mónica cuyas raíces sean $x_1 = 5$ y $x_2 = -2$. La ecuación reconstruida es",
+      "opts": [
+        "$x^2 - 3x - 10 = 0$",
+        "$x^2 + 3x - 10 = 0$",
+        "$x^2 - 3x + 10 = 0$",
+        "$x^2 - 7x - 10 = 0$",
+        "$x^2 + 7x + 10 = 0$"
+      ],
+      "correct": 0,
+      "explicacion": "Hallamos $S = 5 + (-2) = 3$ y $P = 5(-2) = -10$. Reemplazando en $x^2 - Sx + P = 0$ se obtiene $x^2 - 3x - 10 = 0$. Los distractores cambian el signo de $S$, cambian el signo de $P$ o suman los valores absolutos para obtener $7$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reconstruye una ecuación cuadrática a partir de $x^2 - 8x + 15 = 0$. Respecto a $S$ y $P$, evalúe:\nI. $S = 8$ y $P = 15$.\nII. $S = -8$ y $P = 15$.\nIII. El valor de $S + P$ es $23$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "Solo II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "Comparando $x^2 - 8x + 15 = 0$ con $x^2 - Sx + P = 0$, se deduce directamente $S = 8$ y $P = 15$ (I verdadero, II falso por error de signo). Luego $S + P = 8 + 15 = 23$ (III verdadero). Por lo tanto, cumplen I y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ecuación cuadrática con coeficiente principal $a = 2$ tiene por raíces $x_1 = 3$ y $x_2 = -1$. Al expresarla desde su forma factorizada, su término independiente resulta",
+      "opts": [
+        "$6$",
+        "$-3$",
+        "$-6$",
+        "$3$",
+        "$-2$"
+      ],
+      "correct": 2,
+      "explicacion": "De $a(x - x_1)(x - x_2) = 0$ se sustituye $2(x - 3)(x + 1) = 0$. Al desarrollar resulta $2(x^2 - 2x - 3) = 2x^2 - 4x - 6 = 0$, cuyo término independiente es $-6$. Los distractores olvidan multiplicar por $a = 2$ ($-3$), yerran el signo ($6$ o $3$) o devuelven $a$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $2x^2 + (m - 5)x - 8 = 0$, las raíces son simétricas. El valor del parámetro $m$ y la raíz positiva de la ecuación suman",
+      "opts": [
+        "$3$",
+        "$5$",
+        "$2$",
+        "$7$",
+        "$-3$"
+      ],
+      "correct": 3,
+      "explicacion": "Por raíces simétricas, $b = 0$, así $m - 5 = 0$ y $m = 5$. La ecuación queda $2x^2 - 8 = 0$, es decir $x^2 = 4$, con raíz positiva $x = 2$. La suma pedida es $5 + 2 = 7$. Los distractores devuelven solo $m = 5$, solo $x = 2$ o restan ambos valores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la ecuación $(k + 1)x^2 - 5x + (2k - 3) = 0$ posee raíces recíprocas, el valor de $k$ que cumple dicha condición es",
+      "opts": [
+        "$3$",
+        "$2$",
+        "$-4$",
+        "$1$",
+        "$4$"
+      ],
+      "correct": 4,
+      "explicacion": "Las raíces recíprocas exigen $a = c$: $k + 1 = 2k - 3$. Despejando se obtiene $1 + 3 = 2k - k$, por lo tanto $k = 4$. Verificando, $a = 5$ y $c = 5$ (no nulos). Los distractores provienen de sumar $2k + k$ o cometer errores de signo al transponer."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la ecuación $x^2 - 6x + (2n - 8) = 0$ con una raíz nula, el producto $n$ por la raíz no nula de la ecuación es",
+      "opts": [
+        "$24$",
+        "$12$",
+        "$4$",
+        "$6$",
+        "$-24$"
+      ],
+      "correct": 0,
+      "explicacion": "Por tener raíz nula, $c = 0$: $2n - 8 = 0$, de donde $n = 4$. La ecuación se reduce a $x^2 - 6x = 0$, es decir $x(x - 6) = 0$, cuya raíz no nula es $6$. El producto pedido es $4 \\times 6 = 24$. Los distractores erran al despejar $n$, omiten la multiplicación o cambian el signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ecuación cuadrática mónica de coeficientes reales tiene como una de sus raíces a $3 + 2i$. El término independiente de dicha ecuación es",
+      "opts": [
+        "$5$",
+        "$13$",
+        "$6$",
+        "$-13$",
+        "$9$"
+      ],
+      "correct": 1,
+      "explicacion": "Por paridad compleja en coeficientes reales, la otra raíz es el conjugado $3 - 2i$. El término independiente de la mónica es el producto de raíces: $(3 + 2i)(3 - 2i) = 9 - 4i^2 = 9 + 4 = 13$. Los distractores restan en lugar de sumar ($5$), multiplican $3 \\times 2$ ($6$) o erran el signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la afirmación: «Toda ecuación cuadrática con una raíz $1 + i$ necesariamente tiene como segunda raíz a $1 - i$», la evaluación correcta es",
+      "opts": [
+        "verdadera para toda ecuación cuadrática",
+        "verdadera solo si $c = 0$",
+        "falsa si algún coeficiente es complejo",
+        "falsa si todos son reales",
+        "verdadera si es ecuación incompleta"
+      ],
+      "correct": 2,
+      "explicacion": "La paridad de raíces complejas conjugadas exige estrictamente que todos los coeficientes sean reales. Si algún coeficiente no es real, la suma o producto no necesita ser real y la otra raíz no tiene por qué ser $1 - i$. Los distractores invierten la condición o la restringen a casos ajenos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se construye una ecuación cuadrática mónica de coeficientes racionales con una raíz $2 + \\sqrt{3}$.\nI. Su otra raíz es $2 - \\sqrt{3}$.\nII. La suma de raíces es $4$.\nIII. El producto de raíces es $7$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "Todas"
+      ],
+      "correct": 3,
+      "explicacion": "Al ser los coeficientes racionales y la raíz irracional, su conjugada es $2 - \\sqrt{3}$ (I verdadero). La suma es $(2 + \\sqrt{3}) + (2 - \\sqrt{3}) = 4$ (II verdadero). El producto es $(2)^2 - (\\sqrt{3})^2 = 4 - 3 = 1$, no $7$ (III falso). Solo I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una ecuación cuadrática es equivalente a $x^2 - 5x + 6 = 0$, entonces respecto a sus soluciones se cumple necesariamente que",
+      "opts": [
+        "son ambas iguales a cero",
+        "su discriminante es negativo",
+        "son el doble de $2$ y $3$",
+        "poseen signo opuesto a $2$ y $3$",
+        "coinciden exactamente con $2$ y $3$"
+      ],
+      "correct": 4,
+      "explicacion": "Por definición, dos ecuaciones equivalentes comparten exactamente las mismas raíces. Factorizando $x^2 - 5x + 6 = (x - 2)(x - 3) = 0$, sus raíces son $2$ y $3$; por tanto, toda ecuación equivalente tendrá exactamente esas mismas soluciones. Los distractores confunden equivalencia con multiplicar o negar las raíces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las ecuaciones $(a - 1)x^2 + 6x + 8 = 0$ y $2x^2 + 3x + b = 0$ son equivalentes. El valor de $a + b$ es",
+      "opts": [
+        "$9$",
+        "$7$",
+        "$5$",
+        "$11$",
+        "$6$"
+      ],
+      "correct": 0,
+      "explicacion": "Por la condición de equivalencia: $\\frac{a - 1}{2} = \\frac{6}{3} = \\frac{8}{b}$. Como $\\frac{6}{3} = 2$, se obtiene $a - 1 = 4$ (luego $a = 5$) y $\\frac{8}{b} = 2$ (luego $b = 4$). Así $a + b = 5 + 4 = 9$. Los distractores olvidan sumar $1$ a $a$ ($8$), restan $a - b$ o confunden la razón de proporcionalidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las ecuaciones $x^2 - 5x + 6 = 0$ y $x^2 - 7x + 12 = 0$ poseen exactamente una raíz común. El producto de dicha raíz común por la otra raíz de la segunda ecuación es",
+      "opts": [
+        "$6$",
+        "$12$",
+        "$8$",
+        "$24$",
+        "$9$"
+      ],
+      "correct": 1,
+      "explicacion": "La primera se factoriza $(x - 2)(x - 3) = 0$ (raíces $2$ y $3$). La segunda es $(x - 3)(x - 4) = 0$ (raíces $3$ y $4$). La raíz común es $3$ y la otra raíz de la segunda es $4$; su producto es $3 \\times 4 = 12$. Los distractores usan la raíz no común de la primera o suman en lugar de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere $x^2 - 3x + k = 0$ y $x^2 - 5x + 6 = 0$, que admiten exactamente una raíz común. Si $k = 2$, al evaluar la condición $(an - mb)(bp - nc) = (ap - mc)^2$, el valor que aparece en cada miembro de la igualdad es",
+      "opts": [
+        "$8$",
+        "$4$",
+        "$16$",
+        "$32$",
+        "$12$"
+      ],
+      "correct": 2,
+      "explicacion": "Con $a=1, b=-3, c=2$ y $m=1, n=-5, p=6$: $an - mb = -5 - (-3) = -2$, $bp - nc = -18 - (-10) = -8$, y $ap - mc = 6 - 2 = 4$. Luego $(-2)(-8) = 16$ y $(4)^2 = 16$. Los distractores olvidan elevar al cuadrado ($4$), omiten un signo o multiplican mal los factores."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "La ecuación $x^2 + (m - 3)x - (m + 6) = 0$ presenta raíces simétricas. Combinando la condición de simetría con la resolución de la ecuación incompleta resultante, el valor de $m$ sumado con la raíz positiva de la ecuación es",
+      "opts": [
+        "$9$",
+        "$3$",
+        "$6$",
+        "$0$",
+        "$12$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Por raíces simétricas, el coeficiente lineal vale cero: $m - 3 = 0$, entonces $m = 3$.\n2. Sustituyendo $m = 3$ en la ecuación se obtiene la incompleta $x^2 - 9 = 0$.\n3. Como $-c/a = 9 > 0$, las raíces reales son $x = 3$ y $x = -3$, siendo la positiva $3$.\n4. Sumando $m$ más la raíz positiva resulta $3 + 3 = 6$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dada la ecuación $x^2 - 6x + k = 0$ con una raíz real doble, se aplican el discriminante y las relaciones de Cardano-Vieta para analizar sus características:",
+      "proposiciones": [
+        {
+          "texto": "El valor del parámetro es $k = 9$.",
+          "correct": true
+        },
+        {
+          "texto": "La raíz doble de la ecuación es $-3$.",
+          "correct": false
+        },
+        {
+          "texto": "La suma de raíces coincide con el doble de la raíz doble.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de inversas de las raíces vale $\\frac{2}{3}$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Por raíz doble, $\\Delta = (-6)^2 - 4(1)(k) = 0$, luego $k = 9$ (primera verdadera).\n2. La raíz doble es $-b/(2a) = 6/2 = 3$, no $-3$ (segunda falsa).\n3. Por Cardano-Vieta, $S = 6 = 2(3)$ (tercera verdadera).\n4. La suma de inversas es $-b/c = 6/9 = \\frac{2}{3}$ (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para reconstruir una ecuación cuadrática mónica con raíces $4$ y $1$, primero se obtiene la suma $S = $ ___1___ y el producto $P = $ ___2___, formando $x^2 - 5x + 4 = 0$, cuyo discriminante vale ___3___.",
+      "opts": [
+        [
+          "$-5$",
+          "$4$",
+          "$9$"
+        ],
+        [
+          "$4$",
+          "$5$",
+          "$9$"
+        ],
+        [
+          "$5$",
+          "$4$",
+          "$41$"
+        ],
+        [
+          "$5$",
+          "$4$",
+          "$9$"
+        ],
+        [
+          "$5$",
+          "$-4$",
+          "$41$"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. La suma de las raíces es $S = 4 + 1 = 5$.\n2. El producto es $P = 4 \\times 1 = 4$, lo que reconstruye $x^2 - 5x + 4 = 0$.\n3. El discriminante es $\\Delta = (-5)^2 - 4(1)(4) = 25 - 16 = 9$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada ecuación cuadrática con la característica correcta que resulta de evaluar sus coeficientes y su discriminante:",
+      "columnaA": [
+        "1. $2x^2 - 5x + 2 = 0$",
+        "2. $x^2 - 8 = 0$",
+        "3. $x^2 + 2x + 5 = 0$"
+      ],
+      "columnaB": [
+        "a) Raíces complejas conjugadas por $\\Delta < 0$",
+        "b) Raíces simétricas con $-c/a > 0$",
+        "c) Raíces recíprocas y racionales"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. En $2x^2 - 5x + 2 = 0$, $a = c = 2$ (raíces recíprocas) y $\\Delta = 25 - 16 = 9$ cuadrado perfecto (racionales): 1c.\n2. En $x^2 - 8 = 0$, $b = 0$ (simétricas) y $-c/a = 8 > 0$ (reales): 2b.\n3. En $x^2 + 2x + 5 = 0$, $\\Delta = 4 - 20 = -16 < 0$ (complejas conjugadas): 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la ecuación $2x^2 - 5x + 2 = 0$ mediante el discriminante y las propiedades de las raíces:\nI. Sus raíces son recíprocas.\nII. Su discriminante es un cuadrado perfecto.\nIII. La diferencia positiva de sus raíces es $3$.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo II",
+        "Solo I",
+        "II y III",
+        "Todas"
+      ],
+      "correct": 0,
+      "explicacion": "1. Como $a = c = 2$, el producto es $2/2 = 1$, luego son recíprocas (I verdadero).\n2. El discriminante es $\\Delta = (-5)^2 - 4(2)(2) = 25 - 16 = 9 = 3^2$ (II verdadero).\n3. La diferencia positiva es $|x_1 - x_2| = \\frac{\\sqrt{9}}{|2|} = \\frac{3}{2} = 1.5$, no $3$ (III falso).\n4. Por ello, son correctos I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El perímetro de un terreno rectangular es $20$ m y su área es $21$ m². Si el largo y el ancho son las raíces de una ecuación cuadrática mónica, aplicando Cardano-Vieta e identidad de Legendre, la diferencia en metros entre el largo y el ancho es",
+      "opts": [
+        "$16$",
+        "$4$",
+        "$2$",
+        "$5$",
+        "$6$"
+      ],
+      "correct": 1,
+      "explicacion": "1. El semiperímetro es la suma de raíces: $x_1 + x_2 = 10$.\n2. El área es el producto de raíces: $x_1 \\times x_2 = 21$.\n3. Por la identidad de Legendre: $(x_1 + x_2)^2 - (x_1 - x_2)^2 = 4x_1 x_2$.\n4. Sustituyendo: $10^2 - (x_1 - x_2)^2 = 4(21)$, es decir $100 - (x_1 - x_2)^2 = 84$, luego $(x_1 - x_2)^2 = 16$ y la diferencia es $4$ m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El modelo de ganancia $2x^2 - 9x + (k + 1) = 0$ tiene raíces recíprocas. Evaluando el parámetro y el comportamiento de sus raíces:",
+      "proposiciones": [
+        {
+          "texto": "El valor del parámetro $k$ es $1$.",
+          "correct": true
+        },
+        {
+          "texto": "El discriminante de la ecuación es $65$.",
+          "correct": true
+        },
+        {
+          "texto": "Sus raíces son racionales.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Por raíces recíprocas, $a = c$: $k + 1 = 2$, entonces $k = 1$ (primera verdadera).\n2. La ecuación queda $2x^2 - 9x + 2 = 0$, con $\\Delta = (-9)^2 - 4(2)(2) = 81 - 16 = 65$ (segunda verdadera).\n3. Como $65$ no es cuadrado perfecto, sus raíces no son racionales sino irracionales (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una piscina rectangular tiene $12$ m de semiperímetro y $35$ m² de área. La ecuación mónica que modela sus lados es $x^2 - $ ___1___ $x + $ ___2___ $= 0$, y al factorizarla por aspa simple su lado mayor mide ___3___ m.",
+      "opts": [
+        [
+          "$-12$",
+          "$35$",
+          "$5$"
+        ],
+        [
+          "$35$",
+          "$12$",
+          "$7$"
+        ],
+        [
+          "$12$",
+          "$35$",
+          "$7$"
+        ],
+        [
+          "$12$",
+          "$35$",
+          "$5$"
+        ],
+        [
+          "$24$",
+          "$35$",
+          "$7$"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. La suma de lados es $S = 12$ y el producto es $P = 35$.\n2. Reconstruyendo $x^2 - Sx + P = 0$ resulta $x^2 - 12x + 35 = 0$.\n3. Factorizando por aspa simple: $(x - 7)(x - 5) = 0$, con raíces $7$ y $5$; el lado mayor es $7$ m."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación modelada por una ecuación cuadrática con la condición que debe aplicarse para resolver el caso:",
+      "columnaA": [
+        "1. Un precio y su recíproco son raíces de $ax^2 + bx + c = 0$",
+        "2. Una longitud nula es solución de $ax^2 + bx + c = 0$",
+        "3. Dos diseños arrojan exactamente las mismas raíces"
+      ],
+      "columnaB": [
+        "a) Exigir $c = 0$ y factorizar por $x$",
+        "b) Verificar proporcionalidad $\\frac{a}{m} = \\frac{b}{n} = \\frac{c}{p}$",
+        "c) Igualar $a = c$ asegurando $a \\neq 0$"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 3,
+      "explicacion": "1. Raíces recíprocas implican $x_1 \\times x_2 = 1$, luego $a = c$ con $a \\neq 0$: 1c.\n2. Una raíz nula ($x = 0$) exige $c = 0$, reduciéndose a $ax^2 + bx = 0$: 2a.\n3. Dos ecuaciones que comparten ambas raíces son equivalentes y cumplen $\\frac{a}{m} = \\frac{b}{n} = \\frac{c}{p}$: 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un registro de producción sigue $2x^2 - 6x + c = 0$, cuya una raíz es nula. Si la ecuación equivalente tiene la forma $4x^2 - mx + n = 0$, el valor de $m$ sumado con la raíz no nula de la ecuación es",
+      "opts": [
+        "$6$",
+        "$12$",
+        "$9$",
+        "$18$",
+        "$15$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por tener raíz nula, $c = 0$, quedando $2x^2 - 6x = 0$.\n2. Factorizando por $x$: $2x(x - 3) = 0$, así la raíz no nula es $3$.\n3. Por equivalencia con $4x^2 - mx + n = 0$: $\\frac{2}{4} = \\frac{-6}{-m} = \\frac{0}{n}$, de donde $m = 12$ y $n = 0$.\n4. Finalmente, $m + 3 = 12 + 3 = 15$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reconstruye una ecuación cuadrática mónica de coeficientes racionales con una raíz $2 + \\sqrt{3}$. Analice las consecuencias:\nI. Su forma general es $x^2 - 4x + 1 = 0$.\nII. Su discriminante vale $12$.\nIII. La suma de inversas de sus raíces es $4$.\nSon correctos:",
+      "opts": [
+        "Todas",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por paridad irracional en coeficientes racionales, la otra raíz es $2 - \\sqrt{3}$.\n2. Hallamos $S = 4$ y $P = 4 - 3 = 1$, por lo que la ecuación es $x^2 - 4x + 1 = 0$ (I verdadero).\n3. El discriminante es $\\Delta = (-4)^2 - 4(1)(1) = 12$ (II verdadero).\n4. La suma de inversas es $-b/c = 4/1 = 4$ (III verdadero). Todas son correctas."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En el análisis del procedimiento para $(m - 2)x^2 + (m - 5)x + 3 = 0$, con $m$ real, evalúe cada afirmación:",
+      "proposiciones": [
+        {
+          "texto": "Con $m = 2$, la ecuación se reduce a primer grado.",
+          "correct": true
+        },
+        {
+          "texto": "Con $m = 5$, sus raíces son simétricas y reales.",
+          "correct": false
+        },
+        {
+          "texto": "Si $m = 5$, el discriminante resulta negativo.",
+          "correct": true
+        },
+        {
+          "texto": "Para ser completa, basta exigir $m$ distinto de $2$ y $5$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Si $m = 2$, se anula el término cuadrático y queda $-3x + 3 = 0$, de primer grado (primera verdadera).\n2. Si $m = 5$, queda $3x^2 + 3 = 0$, donde $-c/a = -1 < 0$; son simétricas pero no reales (segunda falsa).\n3. Con $m = 5$, $\\Delta = 0^2 - 4(3)(3) = -36 < 0$ (tercera verdadera).\n4. Como $c = 3 \\neq 0$, para ser completa se exige $a \\neq 0$ y $b \\neq 0$, es decir $m \\neq 2$ y $m \\neq 5$ (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para analizar $2x^2 - 7x + 3 = 0$ sin hallar cada raíz, se calcula primero su discriminante $\\Delta = $ ___1___; luego la diferencia positiva $|x_1 - x_2| = $ ___2___ y la suma de inversas resulta ___3___.",
+      "opts": [
+        [
+          "$25$",
+          "$\\frac{7}{3}$",
+          "$\\frac{5}{2}$"
+        ],
+        [
+          "$25$",
+          "$\\frac{5}{2}$",
+          "$\\frac{7}{3}$"
+        ],
+        [
+          "$73$",
+          "$\\frac{5}{2}$",
+          "$\\frac{7}{3}$"
+        ],
+        [
+          "$25$",
+          "$5$",
+          "$\\frac{7}{2}$"
+        ],
+        [
+          "$25$",
+          "$\\frac{5}{2}$",
+          "$-\\frac{7}{3}$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. El discriminante es $\\Delta = (-7)^2 - 4(2)(3) = 49 - 24 = 25$.\n2. La diferencia positiva es $|x_1 - x_2| = \\frac{\\sqrt{25}}{|2|} = \\frac{5}{2}$.\n3. La suma de inversas es $\\frac{1}{x_1} + \\frac{1}{x_2} = -\\frac{b}{c} = -\\frac{-7}{3} = \\frac{7}{3}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación de transformación sobre $x^2 - 5x + 6 = 0$ con su consecuencia matemática exacta:",
+      "columnaA": [
+        "1. Multiplicar toda la ecuación por $3$",
+        "2. Cambiar el signo del término independiente a $-6$",
+        "3. Igualar el término lineal a $0$"
+      ],
+      "columnaB": [
+        "a) Resultan raíces simétricas complejas conjugadas",
+        "b) Resulta una ecuación equivalente con raíces $2$ y $3$",
+        "c) El discriminante aumenta de $1$ a $49$"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Multiplicar por una constante no nula ($3$) genera una ecuación equivalente con las mismas raíces $2$ y $3$: 1b.\n2. Al cambiar $+6$ por $-6$, el discriminante pasa de $25 - 24 = 1$ a $25 - 4(1)(-6) = 49$: 2c.\n3. Con $b = 0$, queda $x^2 + 6 = 0$, donde $-c/a = -6 < 0$, resultando raíces simétricas complejas conjugadas: 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las ecuaciones $x^2 - 5x + k = 0$ y $x^2 - 6x + 8 = 0$ comparten exactamente una raíz común. Evaluando las raíces de la segunda ecuación y aplicando la condición de raíz común, la suma de todos los valores posibles de $k$ es",
+      "opts": [
+        "$12$",
+        "$6$",
+        "$4$",
+        "$10$",
+        "$8$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Factorizamos la segunda ecuación por aspa simple: $(x - 2)(x - 4) = 0$, con raíces $2$ y $4$.\n2. Si la raíz común es $2$, al sustituir en la primera: $4 - 10 + k = 0$, luego $k = 6$.\n3. Si la raíz común es $4$, al sustituir en la primera: $16 - 20 + k = 0$, luego $k = 4$.\n4. Verificando ambos en $(an - mb)(bp - nc) = (ap - mc)^2$: para $k = 6$ da $4 = 4$, y para $k = 4$ da $16 = 16$.\n5. La suma de los valores posibles es $6 + 4 = 10$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ecuación cuadrática mónica de coeficientes reales posee la raíz $1 + 2i$. Tras aplicar la paridad compleja, reconstruir la ecuación y calcular la suma $S$ y el producto $P$ de sus raíces, el valor de $S^2 + P$ es",
+      "opts": [
+        "$11$",
+        "$7$",
+        "$5$",
+        "$13$",
+        "$9$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por paridad compleja en coeficientes reales, la otra raíz es $1 - 2i$.\n2. La suma de raíces es $S = (1 + 2i) + (1 - 2i) = 2$.\n3. El producto de raíces es $P = (1 + 2i)(1 - 2i) = 1 - 4i^2 = 1 + 4 = 5$.\n4. Reconstruida como $x^2 - 2x + 5 = 0$, se cumple $\\Delta = -16 < 0$ (verificando raíces complejas).\n5. Finalmente, $S^2 + P = 2^2 + 5 = 9$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se compara $3x^2 - 12x + k = 0$ (con raíz real doble) frente a la ecuación $x^2 - 4x + 4 = 0$. Evalúe las siguientes inferencias:",
+      "proposiciones": [
+        {
+          "texto": "El valor del parámetro $k$ es $12$.",
+          "correct": true
+        },
+        {
+          "texto": "Ambas ecuaciones son equivalentes.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de inversas de las raíces de la primera vale $2$.",
+          "correct": false
+        },
+        {
+          "texto": "Ambas poseen discriminante nulo y raíz doble $x = 2$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Por raíz doble en $3x^2 - 12x + k = 0$: $\\Delta = (-12)^2 - 4(3)(k) = 0$, luego $144 = 12k$ y $k = 12$ (primera verdadera).\n2. Comparando $3x^2 - 12x + 12 = 0$ con $x^2 - 4x + 4 = 0$: $\\frac{3}{1} = \\frac{-12}{-4} = \\frac{12}{4} = 3$, son equivalentes (segunda verdadera).\n3. La suma de inversas es $-b/c = 12/12 = 1$, no $2$ (tercera falsa).\n4. En ambas, la raíz doble es $-b/(2a) = 2$ (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Las ecuaciones $(a - 1)x^2 + 4x + 6 = 0$ y $2x^2 + bx + 3 = 0$ son equivalentes. Por proporcionalidad la razón vale ___1___, por lo que $a = $ ___2___ y el discriminante de la segunda ecuación es ___3___.",
+      "opts": [
+        [
+          "$2$",
+          "$5$",
+          "$-20$"
+        ],
+        [
+          "$2$",
+          "$4$",
+          "$-20$"
+        ],
+        [
+          "$2$",
+          "$5$",
+          "$28$"
+        ],
+        [
+          "$0.5$",
+          "$5$",
+          "$-20$"
+        ],
+        [
+          "$2$",
+          "$5$",
+          "$-12$"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por equivalencia: $\\frac{a - 1}{2} = \\frac{4}{b} = \\frac{6}{3} = 2$, así la razón vale $2$.\n2. De $\\frac{a - 1}{2} = 2$ resulta $a - 1 = 4$, luego $a = 5$; además $\\frac{4}{b} = 2$ da $b = 2$.\n3. En $2x^2 + 2x + 3 = 0$, el discriminante es $\\Delta = 2^2 - 4(2)(3) = 4 - 24 = -20$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre una ecuación cuadrática $ax^2 + bx + c = 0$ con coeficientes reales con la inferencia válida:",
+      "columnaA": [
+        "1. $b = 0$ y $a, c$ de igual signo",
+        "2. $a = c$ y $\\Delta = 0$",
+        "3. $c = 0$ y $b \\neq 0$"
+      ],
+      "columnaB": [
+        "a) Posee una raíz nula y otra real no nula",
+        "b) Posee raíces simétricas complejas conjugadas",
+        "c) Posee raíces recíprocas e iguales ($1$ o $-1$)"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Con $b = 0$ y $a, c$ de igual signo, $-c/a < 0$, luego son simétricas y complejas conjugadas: 1b.\n2. Con $a = c$ (producto $1$) y $\\Delta = 0$ (raíces iguales), ambas valen $1$ o ambas valen $-1$: 2c.\n3. Con $c = 0$ y $b \\neq 0$, factorizando $x(ax + b) = 0$ resultan $x = 0$ y $x = -b/a \\neq 0$: 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $x^2 - 6x + c = 0$ con raíces $x_1$ y $x_2$ cuya diferencia positiva es $2$, se aplican Legendre y Cardano-Vieta.\nI. El producto de sus raíces vale $8$.\nII. La ecuación equivale a $2x^2 - 12x + 16 = 0$.\nIII. La suma de inversas de sus raíces es $\\frac{3}{4}$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Todas",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Por Cardano-Vieta, $S = 6$. Con $|x_1 - x_2| = 2$ en Legendre: $6^2 - 2^2 = 4P$, luego $32 = 4P$ y $P = 8$ (I verdadero).\n2. Como $a = 1$, $c = P = 8$, resultando $x^2 - 6x + 8 = 0$; multiplicando por $2$ se obtiene su equivalente $2x^2 - 12x + 16 = 0$ (II verdadero).\n3. La suma de inversas es $-b/c = 6/8 = \\frac{3}{4}$ (III verdadero). Todas son correctas."
+    }
+  ]
+}

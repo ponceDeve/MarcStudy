@@ -1,0 +1,1307 @@
+{
+  "curso": "Álgebra",
+  "tema": "Factorización",
+  "glosario": {
+    "Factorización": "Transformación de un polinomio en producto de primos.",
+    "Factor algebraico": "Polinomio no constante que divide exactamente.",
+    "Polinomio primo": "Polinomio que no admite más factores constantes.",
+    "Polinomio irreductible": "Sinónimo de polinomio primo en un campo.",
+    "Campo numérico": "Conjunto numérico donde se evalúa la factorización.",
+    "Discriminante": "Expresión algebraica que determina la irreductibilidad cuadrática.",
+    "Factores primos": "Bases distintas con variable en forma factorizada.",
+    "Factores totales": "Cantidad completa de divisores del polinomio factorizado.",
+    "Factores algebraicos": "Divisores totales excluyendo la constante uno.",
+    "Factores compuestos": "Factores algebraicos que no son primos.",
+    "Factor común": "Parte repetida en todos los términos.",
+    "Agrupación": "Reunión de términos para extraer factor común.",
+    "Productos notables": "Identidades algebraicas usadas en sentido inverso.",
+    "Identidad de Argand": "Descomposición especial para trinomios de exponente cuádruple.",
+    "Aspa simple": "Criterio cruzado para factorizar trinomios compatibles.",
+    "Aspa doble": "Criterio para polinomios de seis términos ordenados.",
+    "Aspa doble especial": "Criterio para polinomios completos de cuatro grados.",
+    "Divisores binómicos": "Búsqueda de factores lineales mediante ceros racionales.",
+    "Teorema del factor": "Establece que un cero genera un factor lineal.",
+    "Ceros racionales": "Posibles raíces fraccionarias obtenidas de divisores.",
+    "Cambio de variable": "Sustitución de un bloque repetido por una letra.",
+    "Quita y pon": "Suma y resta de una misma expresión.",
+    "Polinomio recíproco": "Polinomio con coeficientes equidistantes de igual valor."
+  },
+  "theory": [
+    {
+      "titulo": "Definición general",
+      "puntos": [
+        {
+          "texto": "La «factorización» transforma un polinomio en producto de factores primos.",
+          "explicacion": "Esta transformación actúa como el proceso inverso de la multiplicación algebraica. En lugar de expandir paréntesis, descompone la expresión original en bloques más simples cuya multiplicación la reconstruye exactamente."
+        },
+        {
+          "texto": "Un «factor algebraico» divide exactamente a un polinomio y no es constante.",
+          "explicacion": "La división debe ser exacta para que el divisor forme parte de la factorización. Se exige que no sea constante porque un número fijo no reduce el grado ni descompone la estructura algebraica del polinomio."
+        },
+        {
+          "texto": "Un «polinomio primo» no admite más factores no constantes.",
+          "explicacion": "También se le denomina «polinomio irreductible» porque ya alcanzó su forma más simple dentro del conjunto permitido. Cualquier intento de separarlo en dos polinomios no constantes falla en ese campo numérico."
+        },
+        {
+          "texto": "La factorización prepara el cálculo de otros temas algebraicos.",
+          "explicacion": "Una vez expresado el polinomio como producto de factores primos, resulta directo hallar después las raíces de un polinomio, el Máximo común divisor (MCD) y el Mínimo común múltiplo (MCM)."
+        }
+      ]
+    },
+    {
+      "titulo": "Campo numérico",
+      "puntos": [
+        {
+          "texto": "La irreductibilidad depende del «campo numérico» indicado para factorizar.",
+          "explicacion": "Un mismo polinomio puede detener su descomposición en un conjunto y continuar factorizándose en otro más amplio. Por eso siempre se evalúa en los Números racionales (Q), los Números reales (R) o los Números complejos (C)."
+        },
+        {
+          "texto": "En Q, un cuadrático es irreductible si Δ no es cuadrado perfecto.",
+          "explicacion": "El Discriminante (Δ) determina si las raíces pueden escribirse como fracciones exactas. Cuando no es cuadrado perfecto, aparecen raíces irracionales que impiden descomponer el trinomio dentro de Q."
+        },
+        {
+          "texto": "En R, un cuadrático es irreductible si Δ es menor que cero.",
+          "explicacion": "Un Discriminante (Δ) negativo indica que no existen raíces reales para anular el polinomio. En consecuencia, el factor cuadrático ya no puede dividirse en dos factores lineales reales."
+        },
+        {
+          "texto": "Todo polinomio se descompone en factores lineales en Números complejos (C).",
+          "explicacion": "El campo C es el más amplio de los tres considerados y no deja cuadráticos irreductibles. Cada término polinómico termina expresado únicamente como producto de factores de primer grado."
+        }
+      ]
+    },
+    {
+      "titulo": "Conteo de factores",
+      "puntos": [
+        {
+          "texto": "La forma factorizada es $P = a^{\\alpha} \\times b^{\\beta} \\times c^{\\gamma}$ con bases primas.",
+          "explicacion": "Para aplicar las fórmulas de conteo, todas las bases deben ser irreductibles y primas entre sí. Si alguna base todavía admite factorización, el conteo obtenido antes de terminar resultaría incorrecto."
+        },
+        {
+          "texto": "Los «factores primos» cuentan solo las bases distintas con variable.",
+          "explicacion": "Se ignora cuántas veces se repite cada base en los exponentes porque el factor primo sigue siendo la misma expresión. Las constantes numéricas externas tampoco se suman al conteo por carecer de variable."
+        },
+        {
+          "texto": "Los «factores totales» valen $(\\alpha + 1)(\\beta + 1)(\\gamma + 1)$.",
+          "explicacion": "Cada exponente se incrementa en uno para incluir la posibilidad de elegir la base desde exponente cero hasta su máximo valor. Multiplicar esas opciones entrega todas las combinaciones posibles de divisores."
+        },
+        {
+          "texto": "Los «factores algebraicos» restan uno al total de factores.",
+          "explicacion": "Esa resta descarta el valor constante uno, que aparece cuando todos los exponentes se eligen iguales a cero. Como todo factor algebraico requiere no ser constante, el uno queda excluido."
+        },
+        {
+          "texto": "Los «factores compuestos» restan los factores primos a los algebraicos.",
+          "explicacion": "Los factores algebraicos reúnen únicamente a los primos y a los compuestos. Al quitar las bases irreductibles individuales, quedan exactamente aquellos divisores que nacen del producto de dos o más factores."
+        }
+      ]
+    },
+    {
+      "titulo": "Factor común",
+      "puntos": [
+        {
+          "texto": "El «factor común» extrae la parte repetida en todos los términos.",
+          "explicacion": "Este método se aplica como primer paso cuando todos los sumandos comparten un mismo monomio o polinomio. Funciona gracias a la propiedad distributiva de la multiplicación respecto de la suma en sentido inverso."
+        },
+        {
+          "texto": "En las variables se extrae la base con menor exponente.",
+          "explicacion": "El menor exponente garantiza que cada término original pueda dividirse exactamente sin producir exponentes negativos. Extraer un exponente mayor rompería la estructura polinómica del factor restante."
+        },
+        {
+          "texto": "En los coeficientes se extrae el mayor divisor común.",
+          "explicacion": "Dividir todos los coeficientes entre su Máximo común divisor (MCD) asegura que no quede ningún factor numérico compartido adentro. De ese modo la descomposición es máxima desde el inicio."
+        }
+      ]
+    },
+    {
+      "titulo": "Agrupación de términos",
+      "puntos": [
+        {
+          "texto": "La «agrupación de términos» forma bloques para hallar un factor común.",
+          "explicacion": "Se utiliza cuando no existe una parte repetida en toda la expresión a la vez. Al reunir términos por parejas o cuartetos, surgen factores parciales idénticos que luego permiten extraer un factor común polinomio."
+        },
+        {
+          "texto": "La cantidad de términos orienta cuántas expresiones se agrupan.",
+          "explicacion": "Agrupar cantidades iguales facilita que los paréntesis resultantes coincidan en estructura y signo. Si los grupos no producen el mismo bloque común, se reorganiza la pareja elegida."
+        }
+      ]
+    },
+    {
+      "titulo": "Identidades algebraicas",
+      "puntos": [
+        {
+          "texto": "El método de identidades aplica los «productos notables» en sentido inverso.",
+          "explicacion": "Se emplea cuando el polinomio exhibe potencias pares, cubos o patrones exactos reconocibles a simple vista. Aprovechar una identidad conocida evita aplicar pruebas más largas como aspas o divisiones."
+        },
+        {
+          "texto": "La «diferencia de cuadrados» es $a^2 - b^2 = (a + b)(a - b)$.",
+          "explicacion": "Se aplica únicamente ante la resta de dos términos con raíz cuadrada exacta. Funciona porque los productos cruzados internos se anulan entre sí al multiplicar la suma por la diferencia."
+        },
+        {
+          "texto": "El «trinomio cuadrado perfecto» es $a^2 \\pm 2ab + b^2 = (a \\pm b)^2$.",
+          "explicacion": "Requiere dos cuadrados positivos y un término restante igual al doble del producto de sus raíces. El signo de ese término central determina si el binomio al cuadrado lleva suma o resta."
+        },
+        {
+          "texto": "La «suma de cubos» es $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$.",
+          "explicacion": "Se usa cuando dos expresiones con raíz cúbica exacta están sumadas. El factor binomio conserva el signo positivo original y el trinomio lleva signo negativo únicamente en el término central."
+        },
+        {
+          "texto": "La «diferencia de cubos» es $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$.",
+          "explicacion": "Opera sobre la resta de dos términos con raíz cúbica exacta. El factor binomio mantiene el signo negativo y todos los términos del factor trinomio resultan positivos."
+        },
+        {
+          "texto": "La «identidad de Argand» es $x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)$.",
+          "explicacion": "Descompone un trinomio de potencias pares que no admite aspa simple ordinaria. Su forma general es $x^{4m} + x^{2m}y^{2n} + y^{4n}$ y se reconoce por la simetría entre los exponentes."
+        }
+      ]
+    },
+    {
+      "titulo": "Aspa simple",
+      "puntos": [
+        {
+          "texto": "El «aspa simple» factoriza trinomios tipo $Ax^{2m} + Bx^my^n + Cy^{2n}$.",
+          "explicacion": "También cubre trinomios de una sola variable tipo $Ax^{2n} + Bx^n + C$. Se aplica cuando los tres coeficientes A, B y C son distintos de cero y el exponente mayor duplica al central."
+        },
+        {
+          "texto": "La suma de productos cruzados debe igualar al término central.",
+          "explicacion": "Los extremos se descomponen en pares de factores y se multiplican en cruz para verificar el término del medio con su signo. Esto funciona porque reconstruye el desarrollo exacto de dos binomios compatibles."
+        },
+        {
+          "texto": "Los factores del aspa simple se leen en sentido horizontal.",
+          "explicacion": "Una vez comprobado el término central, cada fila horizontal forma un factor con sus respectivos signos. Leerlos en diagonal rompería la equivalencia algebraica con el polinomio original."
+        }
+      ]
+    },
+    {
+      "titulo": "Aspa doble",
+      "puntos": [
+        {
+          "texto": "El «aspa doble» factoriza polinomios de seis términos ordenados.",
+          "explicacion": "Su estructura es $Ax^{2n} + Bx^ny^m + Cy^{2m} + Dx^n + Ey^m + F$. Se aplica cuando coexisten términos cuadráticos, un término mixto, dos términos lineales y un término independiente."
+        },
+        {
+          "texto": "Si falta algún término se completa con cero antes de operar.",
+          "explicacion": "Completar con cero preserva la posición exacta de cada columna y evita desajustes al cruzar las aspas. Sin esa alineación no es posible comprobar correctamente los términos lineales o mixto."
+        },
+        {
+          "texto": "Primero el aspa en los tres términos iniciales comprueba $Bx^ny^m$.",
+          "explicacion": "Esa primera verificación fija las descomposiciones de los extremos cuadráticos. Después, al descomponer el término independiente F, otras dos aspas deben comprobar simultáneamente $Dx^n$ y $Ey^m$."
+        },
+        {
+          "texto": "Los factores finales del aspa doble se toman horizontalmente.",
+          "explicacion": "Solo cuando las tres verificaciones coinciden exactamente se reúnen los términos de cada fila como un factor completo. Si falla alguna comprobación, se reajusta el orden o los signos elegidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Aspa doble especial",
+      "puntos": [
+        {
+          "texto": "El «aspa doble especial» factoriza polinomios tipo $Ax^{4n} + Bx^{3n} + Cx^{2n} + Dx^n + E$.",
+          "explicacion": "Se emplea en polinomios de una variable cuando no aparecen factores lineales evidentes para otros criterios. Si falta algún término en la secuencia de grados, se completa con cero."
+        },
+        {
+          "texto": "Primero se descomponen extremos y se compara con el término central.",
+          "explicacion": "La suma de productos cruzados entre los extremos suele diferir del término central $Cx^{2n}$. La cantidad faltante o sobrante es precisamente la expresión que se descompone debajo del centro."
+        },
+        {
+          "texto": "Las aspas laterales comprueban después los términos $Bx^{3n}$ y $Dx^n$.",
+          "explicacion": "La expresión ubicada bajo el centro se cruza hacia la izquierda con $Ax^{4n}$ y hacia la derecha con E. Cuando ambas verificaciones coinciden con su signo, los factores se leen en horizontal."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisores binómicos",
+      "puntos": [
+        {
+          "texto": "Los «divisores binómicos» buscan factores lineales en polinomios de una variable.",
+          "explicacion": "Este criterio sirve para cualquier grado siempre que exista al menos un factor de primer grado. Si el polinomio carece de factores lineales, el método no logra descomponerlo."
+        },
+        {
+          "texto": "El «teorema del factor» afirma que si $P(a) = 0$ existe $(x - a)$.",
+          "explicacion": "Evaluar el polinomio en a equivale a obtener el residuo de dividirlo entre $(x - a)$. Por eso un resto nulo garantiza que la división es exacta y que $(x - a)$ es factor."
+        },
+        {
+          "texto": "Los «posibles ceros racionales» dividen divisores del independiente y principal.",
+          "explicacion": "Se toman con signo más y menos los divisores del término independiente entre los divisores del coeficiente principal. Esta lista acota los valores que conviene probar en el polinomio."
+        },
+        {
+          "texto": "El cociente restante se obtiene aplicando el método de Ruffini.",
+          "explicacion": "Una vez identificado un valor que anula al polinomio, el método de Ruffini reduce el grado rápidamente. Después se sigue factorizando el cociente con cualquier otro criterio disponible."
+        }
+      ]
+    },
+    {
+      "titulo": "Cambio de variable",
+      "puntos": [
+        {
+          "texto": "El «cambio de variable» sustituye un bloque repetido por una letra.",
+          "explicacion": "Se aplica cuando una misma expresión aparece varias veces y oculta la forma de un aspa o de una identidad. Al simplificar la apariencia, el polinomio se vuelve más fácil de descomponer."
+        },
+        {
+          "texto": "Al terminar la factorización se repone siempre la variable original.",
+          "explicacion": "La letra auxiliar cumple únicamente un papel temporal durante la manipulación algebraica. Reponer la expresión original devuelve los factores reales en términos de las variables iniciales."
+        }
+      ]
+    },
+    {
+      "titulo": "Quita y pon",
+      "puntos": [
+        {
+          "texto": "El artificio «quita y pon» suma y resta una misma expresión.",
+          "explicacion": "Sumar y restar lo mismo no altera el valor del polinomio porque agrega un cero algebraico. Se usa estratégicamente para completar un trinomio cuadrado perfecto que estaba incompleto."
+        },
+        {
+          "texto": "El quita y pon suele reducir a diferencia de cuadrados o cubos.",
+          "explicacion": "Al agrupar el término sumado se forma un cuadrado perfecto, y el término restado queda junto al sobrante. Esta reconfiguración permite aplicar identidades exactas que antes permanecían ocultas."
+        }
+      ]
+    },
+    {
+      "titulo": "Polinomios recíprocos",
+      "puntos": [
+        {
+          "texto": "Un «polinomio recíproco» iguala el valor absoluto de coeficientes equidistantes.",
+          "explicacion": "Esta simetría entre los extremos permite predecir raíces y reducir el grado con facilidad. Según si el grado es impar o par, se sigue una estrategia distinta para extraer factores."
+        },
+        {
+          "texto": "Un recíproco de grado impar se anula en $x = 1$ o $x = -1$.",
+          "explicacion": "Evaluar en uno o menos uno revela de inmediato un factor lineal garantizado. Al extraer ese factor mediante división, el cociente restante se convierte siempre en un polinomio recíproco de grado par."
+        },
+        {
+          "texto": "Un recíproco de grado par extrae la parte literal central.",
+          "explicacion": "En este caso los coeficientes equidistantes son iguales y el último término es positivo. Extraer la parte literal del medio agrupa términos simétricos y permite cerrar con un cambio de variable."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reescribir $x^2 - 9$ como $(x + 3)(x - 3)$ dentro de los reales, el cambio realizado corresponde a una",
+      "opts": [
+        "factorización completa",
+        "expansión de binomio",
+        "división inexacta",
+        "reducción de términos",
+        "suma algebraica"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: el polinomio $x^2 - 9$ y el producto $(x + 3)(x - 3)$. 2. Relación: la factorización transforma un polinomio en producto de factores primos. 3. Operaciones: al multiplicar $(x + 3)(x - 3)$ se recupera $x^2 - 9$. 4. Validez: ambos factores son lineales e irreductibles en R. 5. Distractores: expansión es el proceso inverso; división inexacta deja residuo; reducción agrupa semejantes; suma algebraica no expresa un producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado $P(x) = 5(x - 2)(x + 4)$, evalúe los siguientes enunciados:\nI. El número 5 es factor algebraico.\nII. $(x - 2)$ divide exactamente a $P(x)$.\nIII. $(x + 4)$ no es factor algebraico.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $P(x) = 5(x - 2)(x + 4)$. 2. Relación: un factor algebraico divide exactamente y no es constante. 3. Análisis: I es falso porque 5 es constante; II es verdadero porque divide exactamente y tiene variable; III es falso porque $(x + 4)$ sí tiene variable. 4. Validez: solo II cumple ambas condiciones. 5. Distractores: incluyen a la constante 5 o niegan un factor con variable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el campo de los racionales Q, un estudiante obtiene $x^2 + 1$ al descomponer $x^4 - 1$. Respecto a $x^2 + 1$ en Q, se concluye que",
+      "opts": [
+        "tiene dos factores lineales",
+        "es una constante nula",
+        "es un polinomio primo",
+        "admite raíz entera cero",
+        "tiene residuo al dividirse"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: factor $x^2 + 1$ evaluado en Q. 2. Relación: un polinomio primo no admite factores no constantes en el campo dado. 3. Análisis: $x^2 + 1$ no tiene raíces racionales ni descomposición en dos factores lineales de Q. 4. Validez: por ello es primo o irreductible en Q. 5. Distractores: confunden irreductibilidad con tener factores lineales, ser constante o anularse en cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se requiere calcular el MCD y el MCM de dos polinomios de grado tres, el paso previo indispensable consiste en",
+      "opts": [
+        "sumar ambos polinomios",
+        "ordenar en forma creciente",
+        "evaluar en cero ambos",
+        "factorizar cada polinomio",
+        "cambiar de variable"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: dos polinomios cúbicos para hallar MCD y MCM. 2. Relación: la factorización prepara el cálculo posterior de raíces, MCD y MCM. 3. Análisis: sin expresar cada polinomio como producto de factores primos no se pueden identificar factores comunes. 4. Validez: factorizar es la base directa. 5. Distractores: sumar, evaluar en cero o solo ordenar no revela los factores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al factorizar $x^2 - 2$ primero en Q y luego en R, la cantidad de factores primos obtenidos en cada campo es respectivamente",
+      "opts": [
+        "0 y 2",
+        "2 y 1",
+        "1 y 1",
+        "2 y 2",
+        "1 y 2"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: polinomio $x^2 - 2$ en Q y R. 2. Relación: la irreductibilidad depende del campo numérico indicado. 3. Operaciones: en Q no se descompone porque $\\sqrt{2}$ no es racional (1 factor primo); en R es $(x + \\sqrt{2})(x - \\sqrt{2})$ (2 factores primos). 4. Validez: el conteo correcto es 1 y 2. 5. Distractores: invierten el orden o asumen que el número de factores no cambia al ampliar el campo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el trinomio $x^2 + 3x + 1$ en Q, al calcular su discriminante $\\Delta = b^2 - 4ac$ se obtiene 5, por lo que en Q el trinomio",
+      "opts": [
+        "admite dos factores lineales",
+        "es un cuadrado perfecto",
+        "es irreductible en Q",
+        "posee factor común",
+        "se reduce a binomio"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $a = 1$, $b = 3$, $c = 1$, $\\Delta = 3^2 - 4(1)(1) = 5$. 2. Relación: en Q un cuadrático es irreductible si $\\Delta$ no es cuadrado perfecto. 3. Operaciones: 5 no tiene raíz cuadrada exacta racional. 4. Validez: por tanto no se factoriza en Q. 5. Distractores: confunden $\\Delta > 0$ con factorizable en Q, lo cual solo vale en R."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza $x^2 + 2x + 5$ en R y obtiene $\\Delta = -16$. A partir de ese resultado debe concluir que en R el trinomio",
+      "opts": [
+        "tiene dos factores iguales",
+        "tiene cero racional entero",
+        "admite dos factores distintos",
+        "se factoriza por aspa",
+        "es irreductible en R"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $a = 1$, $b = 2$, $c = 5$, $\\Delta = 4 - 20 = -16 < 0$. 2. Relación: en R un cuadrático es irreductible si $\\Delta < 0$. 3. Análisis: no existen números reales que anulen el trinomio. 4. Validez: es irreductible en R. 5. Distractores: ignoran el signo negativo del discriminante o confunden con $\\Delta = 0$ o $\\Delta > 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere el polinomio $P(x) = x^2 + 2x + 5$ analizado ahora en el campo de los Números complejos (C). La cantidad de factores lineales en que se descompone es",
+      "opts": [
+        "0",
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: polinomio de grado 2 en el campo C. 2. Relación: en C todo polinomio se descompone completamente en factores lineales. 3. Análisis: como es de grado 2, el producto contiene exactamente 2 factores de primer grado. 4. Validez: respuesta 2. 5. Distractores: 0 aplica la regla de R (donde es irreductible); 1, 3 y 4 no coinciden con el grado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aplicar correctamente las fórmulas de conteo sobre $P(x) = (x^2 - 1)^2 (x + 2)^3$, primero se debe verificar que las bases",
+      "opts": [
+        "tengan igual exponente",
+        "sean números enteros",
+        "posean signo negativo",
+        "sean primas entre sí",
+        "sean siempre lineales"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $P(x) = (x^2 - 1)^2 (x + 2)^3$. 2. Relación: las fórmulas de conteo requieren $P = a^\\alpha \\times b^\\beta \\times c^\\gamma$ con bases primas entre sí. 3. Análisis: $(x^2 - 1)$ aún se descompone en $(x + 1)(x - 1)$. 4. Validez: primero se asegura la irreductibilidad de las bases. 5. Distractores: no es obligatorio que las bases sean lineales ni de igual exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $P(x, y) = 12 x^4 (x + y)^2 (x - y)^5$, la cantidad de factores primos distintos es",
+      "opts": [
+        "3",
+        "2",
+        "4",
+        "11",
+        "12"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $P(x, y) = 12 x^4 (x + y)^2 (x - y)^5$. 2. Relación: los factores primos cuentan solo las bases distintas con variable. 3. Operaciones: las bases con variable son $x$, $(x + y)$ y $(x - y)$, es decir 3. El 12 es constante externa. 4. Validez: respuesta 3. 5. Distractores: 4 cuenta erróneamente al 12; 11 suma exponentes; 2 omite a $x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un polinomio ya factorizado en bases primas es $P(x) = 7(x + 1)^2(x - 2)^3(x^2 + 1)^1$, la cantidad de factores totales es",
+      "opts": [
+        "6",
+        "12",
+        "23",
+        "48",
+        "24"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: exponentes de las bases primas son $\\alpha = 2$, $\\beta = 3$, $\\gamma = 1$. 2. Relación: factores totales $= (\\alpha + 1)(\\beta + 1)(\\gamma + 1)$. 3. Operaciones: $(2 + 1)(3 + 1)(1 + 1) = 3 \\times 4 \\times 2 = 24$. 4. Validez: se obtiene 24. 5. Distractores: 6 multiplica $2 \\times 3 \\times 1$; 12 omite el factor $(1 + 1)$; 23 resta uno (algebraicos); 48 duplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un polinomio factorizado en bases primas tiene 24 factores totales. El número de factores algebraicos de dicho polinomio es",
+      "opts": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: factores totales igual a 24. 2. Relación: factores algebraicos igual a factores totales menos uno. 3. Operaciones: $24 - 1 = 23$. 4. Validez: se descarta únicamente la constante 1 por no ser factor algebraico. 5. Distractores: 24 no resta el uno; 25 lo suma; 21 y 22 restan de más."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un polinomio posee 23 factores algebraicos y 3 factores primos, entonces su cantidad de factores compuestos es",
+      "opts": [
+        "20",
+        "19",
+        "21",
+        "23",
+        "26"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: factores algebraicos = 23, factores primos = 3. 2. Relación: factores compuestos = factores algebraicos menos factores primos. 3. Operaciones: $23 - 3 = 20$. 4. Validez: los algebraicos se dividen exactamente en primos y compuestos. 5. Distractores: 26 los suma; 23 no resta los primos; 19 resta uno adicional (el 1 ya fue quitado)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un arquitecto representa el área de un terreno como $6x^3 + 9x^2 - 3x$. Al aplicar factor común para expresar sus dimensiones, la expresión resultante es",
+      "opts": [
+        "$3x(2x^2 + 3x)$",
+        "$3x(2x^2 + 3x - 1)$",
+        "$x(6x^2 + 9x - 3)$",
+        "$3(2x^3 + 3x^2 - x)$",
+        "$3x^2(2x + 3 - x)$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $6x^3 + 9x^2 - 3x$. 2. Relación: factor común extrae lo repetido en todos los términos por distributividad inversa. 3. Operaciones: MCD(6, 9, 3) = 3 y menor exponente de $x$ es 1; al dividir cada término se obtiene $3x(2x^2 + 3x - 1)$. 4. Validez: al multiplicar se recupera la expresión inicial. 5. Distractores: omiten el $-1$, no extraen el 3 o dejan exponente incompleto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el polinomio $x^5y^3 + x^2y^6 - x^4y^2$, la parte literal del factor común monomio que se debe extraer es",
+      "opts": [
+        "$x^5y^6$",
+        "$x^4y^2$",
+        "$x^2y^3$",
+        "$x^2y^2$",
+        "$x^3y^2$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: exponentes de $x$ son 5, 2, 4; exponentes de $y$ son 3, 6, 2. 2. Relación: en variables se extrae la base con menor exponente. 3. Operaciones: $\\min(5,2,4) = 2$ para $x$ y $\\min(3,6,2) = 2$ para $y$, resultando $x^2y^2$. 4. Validez: divide exactamente a todos los términos. 5. Distractores: eligen máximos exponentes o valores intermedios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al extraer el mayor factor numérico común de $18a^2 + 24ab - 12b^2$, el coeficiente que queda fuera del paréntesis es",
+      "opts": [
+        "2",
+        "6",
+        "4",
+        "3",
+        "12"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: coeficientes 18, 24 y 12. 2. Relación: en coeficientes se extrae el mayor divisor común. 3. Operaciones: divisores comunes de 18, 24 y 12 tienen como máximo a 6. 4. Validez: $18 = 6(3)$, $24 = 6(4)$ y $12 = 6(2)$ ya no comparten divisor mayor a 1. 5. Distractores: 2 y 3 son divisores pero no el mayor; 4 y 12 no dividen a 18."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al factorizar $ax + ay + bx + by$ formando bloques, el resultado final expresado como producto es",
+      "opts": [
+        "$(a + x)(b + y)$",
+        "$(a + y)(b + x)$",
+        "$(a - b)(x + y)$",
+        "$(a + b)(x + y)$",
+        "$ab(x + y)$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: cuatro términos sin factor común global. 2. Relación: agrupación forma bloques para generar un factor común polinomio. 3. Operaciones: $a(x + y) + b(x + y) = (a + b)(x + y)$. 4. Validez: al expandir se obtienen los cuatro términos originales. 5. Distractores: mezclan letras que no comparten bloque o alteran el signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene un polinomio de 6 términos sin factor común total ni patrón de aspa doble. Según la regla de agrupación, conviene intentar reunirlos en",
+      "opts": [
+        "un solo bloque",
+        "seis grupos",
+        "grupos de 4",
+        "grupos de 5",
+        "grupos de 2 o 3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: 6 términos. 2. Relación: la cantidad de términos orienta cuántas expresiones se agrupan para lograr bloques iguales. 3. Operaciones: 6 es divisible entre 2 y 3, permitiendo 3 grupos de 2 o 2 grupos de 3. 4. Validez: mantiene simetría entre los paréntesis. 5. Distractores: 4 o 5 dejan términos sueltos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita factorizar con rapidez una expresión formada exactamente por un patrón de producto notable. La estrategia adecuada consiste en",
+      "opts": [
+        "aplicar la identidad inversa",
+        "evaluar divisores racionales",
+        "usar aspa doble especial",
+        "extraer parte literal central",
+        "sumar y restar cero"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: expresión con patrón de producto notable. 2. Relación: el método de identidades aplica los productos notables en sentido inverso. 3. Análisis: permite escribir directamente el producto sin pruebas largas. 4. Validez: aprovecha la estructura exacta reconocida. 5. Distractores: proponen métodos pensados para otros tipos de polinomios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero corta un cuadrado de lado $b$ dentro de una tabla cuadrada de lado $a$. El área sobrante factorizada corresponde a",
+      "opts": [
+        "$(a - b)^2$",
+        "$(a + b)^2$",
+        "$(a + b)(a - b)$",
+        "$a^2 + b^2$",
+        "$(a - b)(a^2 + b^2)$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: área original $a^2$, área recortada $b^2$, área sobrante $a^2 - b^2$. 2. Relación: diferencia de cuadrados $a^2 - b^2 = (a + b)(a - b)$. 3. Operaciones: las raíces exactas son $a$ y $b$. 4. Validez: los términos cruzados se anulan al multiplicar. 5. Distractores: $(a - b)^2$ omite el doble producto; suma de cuadrados no se factoriza así."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe los enunciados respecto a $9x^2 - 12x + 4$:\nI. Dos términos son cuadrados exactos positivos.\nII. El término central es el doble producto de las raíces.\nIII. Su factorización es $(3x + 2)^2$.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $9x^2 - 12x + 4$. 2. Relación: trinomio cuadrado perfecto $a^2 \\pm 2ab + b^2 = (a \\pm b)^2$. 3. Operaciones: raíces $3x$ y $2$; doble producto $2(3x)(2) = 12x$; signo central negativo da $(3x - 2)^2$. 4. Validez: I y II son verdaderos, III falla en el signo. 5. Distractores: aceptan el signo positivo erróneo o descartan la condición de los cuadrados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al factorizar la expresión $8x^3 + 27$ mediante suma de cubos, uno de los factores primos que se obtiene es",
+      "opts": [
+        "$4x^2 - 6x + 9$",
+        "$4x^2 + 6x + 9$",
+        "$2x - 3$",
+        "$4x^2 - 12x + 9$",
+        "$2x + 9$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $8x^3 + 27 = (2x)^3 + 3^3$. 2. Relación: $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$. 3. Operaciones: $a = 2x$, $b = 3$; resulta $(2x + 3)(4x^2 - 6x + 9)$. 4. Validez: el trinomio lleva signo negativo solo en el centro. 5. Distractores: $2x - 3$ y $4x^2 + 6x + 9$ pertenecen a diferencia de cubos; $12x$ duplica por error el producto $ab$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante factoriza $27x^3 - 8$ como $(3x - 2)(9x^2 - 6x + 4)$. El error cometido en el factor trinomio consiste en que",
+      "opts": [
+        "el coeficiente 9 es erróneo",
+        "el signo de $6x$ debe ser más",
+        "el 4 debe ser negativo",
+        "el binomio debe llevar suma",
+        "el término $6x$ debe ser $12x$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $27x^3 - 8 = (3x)^3 - 2^3$. 2. Relación: $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$. 3. Operaciones: con $a = 3x$ y $b = 2$, el trinomio correcto es $9x^2 + 6x + 4$. 4. Validez: todos los signos del trinomio son positivos. 5. Distractores: proponen cambios que arruinarían la identidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la identidad de Argand a $x^4 + x^2 + 1$, la suma de los dos factores cuadráticos obtenidos es",
+      "opts": [
+        "$2x^2$",
+        "$2x$",
+        "$2x^2 + 2x + 2$",
+        "$x^2 + 1$",
+        "$2x^2 + 2$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $x^4 + x^2 + 1$. 2. Relación: identidad de Argand $x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)$. 3. Operaciones: sumamos $(x^2 + x + 1) + (x^2 - x + 1) = 2x^2 + 2$. 4. Validez: $+x$ y $-x$ se cancelan. 5. Distractores: olvidan sumar el $1 + 1$, o suman incorrectamente las $x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De las siguientes expresiones, aquella que tiene la estructura exacta para aplicar aspa simple directamente es",
+      "opts": [
+        "$x^4 + x^3 + x^2 + x + 1$",
+        "$2x^3 + 5x^2 + 3x + 1$",
+        "$3x^4 + 5x^2y + 2y^2$",
+        "$x^2 + y^2 + z^2$",
+        "$2x^2 + 3xy + y^2 + 4x + 1$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: cinco expresiones algebraicas. 2. Relación: aspa simple factoriza trinomios tipo $Ax^{2m} + Bx^my^n + Cy^{2n}$. 3. Análisis: en $3x^4 + 5x^2y + 2y^2$, $m = 2$ y $n = 1$, cumpliendo el patrón exacto. 4. Validez: tiene tres términos compatibles. 5. Distractores: tienen 4 o 5 términos o carecen de término mixto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el aspa simple de $2x^2 + 7x + 3$, si se descompone $2x^2$ en $2x$ y $x$, y el $3$ en $1$ y $3$ respectivamente, la suma cruzada obtenida es",
+      "opts": [
+        "$7x$",
+        "$6x$",
+        "$5x$",
+        "$8x$",
+        "$9x$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: parejas $(2x, 1)$ y $(x, 3)$. 2. Relación: la suma de productos cruzados debe igualar al término central. 3. Operaciones: $2x(3) + x(1) = 6x + x = 7x$. 4. Validez: coincide exactamente con $+7x$. 5. Distractores: $5x$ resulta de intercambiar el 1 y el 3; $6x$ y $8x$ omiten o duplican un producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el aspa simple ya verificada de $2x^2 + 7x + 3$ con filas $(2x, +1)$ y $(x, +3)$, los factores correctos son",
+      "opts": [
+        "$(2x + 3)(x + 1)$",
+        "$(2x - 1)(x - 3)$",
+        "$(2x + 1)(x + 3)$",
+        "$(2x + 3)(x - 1)$",
+        "$(x + 1)(x + 3)$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: filas $(2x, +1)$ y $(x, +3)$. 2. Relación: los factores del aspa simple se leen en sentido horizontal. 3. Operaciones: fila 1 es $(2x + 1)$ y fila 2 es $(x + 3)$. 4. Validez: $(2x + 1)(x + 3) = 2x^2 + 7x + 3$. 5. Distractores: $(2x + 3)(x + 1)$ lee en cruz en vez de horizontal; los demás cambian signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Identifique la expresión que posee la forma general adecuada para aplicar el criterio del aspa doble:",
+      "opts": [
+        "$x^2 + 5xy + 6y^2$",
+        "$x^4 + 2x^3 + 3x^2 + 2x + 1$",
+        "$a^3 + b^3 + c^3$",
+        "$x^3 - 6x^2 + 11x - 6$",
+        "$2x^2 + 5xy + 2y^2 + 7x + 8y + 6$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: cinco expresiones. 2. Relación: aspa doble factoriza polinomios de seis términos ordenados $Ax^{2n} + Bx^ny^m + Cy^{2m} + Dx^n + Ey^m + F$. 3. Análisis: solo la tercera expresión contiene términos cuadráticos, mixto, lineales e independiente. 4. Validez: cumple la estructura completa. 5. Distractores: corresponden a aspa simple, aspa doble especial, divisores binómicos o suma de cubos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante desea aplicar aspa doble a $6x^2 - 8xy + x + 12y - 15$. Antes de iniciar las aspas, debe",
+      "opts": [
+        "eliminar el término independiente",
+        "ordenar de menor a mayor",
+        "extraer el factor común $x$",
+        "completar $0y^2$ en el tercer lugar",
+        "duplicar el coeficiente $-8$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: faltante del término en $y^2$. 2. Relación: si falta algún término en aspa doble, se completa con cero antes de operar. 3. Análisis: agregar $+0y^2$ mantiene la alineación de columnas para las tres aspas. 4. Validez: permite factorizar sin desajustes. 5. Distractores: eliminar el independiente o alterar coeficientes modifica el polinomio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el aspa doble de $2x^2 + 5xy + 2y^2 + 7x + 8y + 6$, el primer paso de verificación consiste en comprobar el término",
+      "opts": [
+        "$6$",
+        "$5xy$",
+        "$8y$",
+        "$7x$",
+        "$2y^2$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: polinomio ordenado de seis términos. 2. Relación: primero el aspa en los tres términos iniciales comprueba $Bx^ny^m$. 3. Operaciones: aquí $Bx^ny^m = 5xy$. 4. Validez: esta comprobación fija las descomposiciones de $2x^2$ y $2y^2$ antes de pasar al término 6. 5. Distractores: $7x$ y $8y$ se comprueban después junto con $F = 6$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Ya verificadas las tres aspas de $2x^2 + 5xy + 2y^2 + 7x + 8y + 6$ con filas $(2x, y, 3)$ y $(x, 2y, 2)$, los factores resultantes son",
+      "opts": [
+        "$(2x + 2y + 2)(x + y + 3)$",
+        "$(2x - y + 3)(x - 2y + 2)$",
+        "$(2x + y + 2)(x + 2y + 3)$",
+        "$(2x + 2y + 3)(x + y + 2)$",
+        "$(2x + y + 3)(x + 2y + 2)$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: filas verificadas $(2x, y, 3)$ y $(x, 2y, 2)$. 2. Relación: los factores finales del aspa doble se toman horizontalmente. 3. Operaciones: fila 1 es $(2x + y + 3)$ y fila 2 es $(x + 2y + 2)$. 4. Validez: al expandir coinciden los seis términos. 5. Distractores: mezclan columnas o cambian signos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El criterio del aspa doble especial está diseñado específicamente para polinomios de una variable con la forma",
+      "opts": [
+        "$Ax^{2n} + Bx^n + C$",
+        "$Ax^{4n} + Bx^{3n} + Cx^{2n} + Dx^n + E$",
+        "$Ax^{3n} + Bx^{2n} + Cx^n + D$",
+        "$Ax^2 + Bxy + Cy^2 + Dx + Ey + F$",
+        "$a^3 \\pm b^3$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: estructura de los cinco criterios. 2. Relación: el aspa doble especial factoriza polinomios de cinco términos con grados en progresión $4n, 3n, 2n, n, 0$. 3. Análisis: solo la primera opción respeta esa forma. 4. Validez: suele ser de cuarto grado completo. 5. Distractores: corresponden a aspa simple, cúbico, aspa doble e identidad de cubos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el aspa doble especial de $x^4 + 3x^3 + 7x^2 + 7x + 6$, si se descomponen los extremos en $(x^2, 2)$ y $(x^2, 3)$, la expresión que debe ubicarse bajo $7x^2$ es",
+      "opts": [
+        "$x^2$",
+        "$5x^2$",
+        "$3x^2$",
+        "$2x^2$",
+        "$12x^2$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: extremos $(x^2, 2)$ y $(x^2, 3)$, centro $7x^2$. 2. Relación: se compara la suma cruzada de extremos con el término central. 3. Operaciones: suma cruzada $3x^2 + 2x^2 = 5x^2$; falta $7x^2 - 5x^2 = 2x^2$. 4. Validez: $2x^2$ se descompone bajo el centro. 5. Distractores: $5x^2$ es la suma sin restar; $12x^2$ suma en lugar de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al descomponer el $2x^2$ central en $x$ y $2x$ dentro de $x^4 + 3x^3 + 7x^2 + 7x + 6$ con filas $(x^2, x, 2)$ y $(x^2, 2x, 3)$, las aspas laterales comprueban",
+      "opts": [
+        "$x^4$ y $6$",
+        "$7x^2$ y $6$",
+        "$3x^3$ y $7x$",
+        "$x^4$ y $7x^2$",
+        "$3x^3$ y $7x^2$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: filas $(x^2, x, 2)$ y $(x^2, 2x, 3)$. 2. Relación: las aspas laterales comprueban $Bx^{3n}$ y $Dx^n$. 3. Operaciones: izquierda $x^2(2x) + x^2(x) = 3x^3$; derecha $x(3) + 2x(2) = 7x$. 4. Validez: ambas coinciden con el polinomio original. 5. Distractores: incluyen extremos o el centro que se usaron en el paso previo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El método de divisores binómicos solo logra iniciar la descomposición de un polinomio de una variable si este",
+      "opts": [
+        "posee al menos un factor lineal",
+        "es de grado par",
+        "tiene solo dos términos",
+        "es siempre recíproco",
+        "carece de término independiente"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: alcance del método de divisores binómicos. 2. Relación: busca factores lineales $(x - a)$ en polinomios de una variable. 3. Análisis: si no admite factores de primer grado, ningún cero anula al polinomio. 4. Validez: tener al menos un factor lineal es condición esencial. 5. Distractores: el método aplica a grados pares o impares y a cualquier número de términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar $P(x) = x^3 - 6x^2 + 11x - 6$ en $x = 2$, se obtiene $P(2) = 0$. Por el teorema del factor se asegura que",
+      "opts": [
+        "$(x + 2)$ es factor",
+        "$2x$ es factor primo",
+        "$(x - 2)$ es factor",
+        "$P(x)$ no tiene factores",
+        "$P(0) = 2$ siempre"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: $P(2) = 8 - 24 + 22 - 6 = 0$. 2. Relación: teorema del factor: si $P(a) = 0$, entonces $(x - a)$ es factor. 3. Operaciones: con $a = 2$, el factor lineal es $(x - 2)$. 4. Validez: la división entre $(x - 2)$ deja resto cero. 5. Distractores: $(x + 2)$ invierte el signo del cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el polinomio $P(x) = 2x^3 - 3x^2 - 8x + 12$, ¿cuál de los siguientes valores NO pertenece a la lista de posibles ceros racionales?",
+      "opts": [
+        "$1/2$",
+        "$3/2$",
+        "$3$",
+        "$4$",
+        "$2/3$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: término independiente 12 y coeficiente principal 2. 2. Relación: posibles ceros racionales son $\\pm(\\text{divisores de } 12 \\div \\text{divisores de } 2)$. 3. Operaciones: divisores de 12 son 1, 2, 3, 4, 6, 12; de 2 son 1, 2. Así $1/2, 3/2, 3$ y $4$ sí están, pero $2/3$ no porque 3 no divide a 2. 4. Validez: respuesta $2/3$. 5. Distractores: todos los demás sí cumplen la razón entre divisores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras hallar que $(x - 1)$ es factor de $P(x) = x^3 - 6x^2 + 11x - 6$, el método más directo para obtener el cociente cuadrático restante es",
+      "opts": [
+        "método de Ruffini",
+        "aspa doble",
+        "quita y pon",
+        "identidad de Argand",
+        "agrupación de dos"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: divisor lineal $(x - 1)$ de un polinomio cúbico. 2. Relación: después de hallar el factor lineal, el cociente se obtiene aplicando el método de Ruffini. 3. Operaciones: baja el grado de 3 a 2 rápidamente dejando $x^2 - 5x + 6$. 4. Validez: Ruffini es exacto para divisores de la forma $(x - a)$. 5. Distractores: no corresponden a la obtención de un cociente por divisor lineal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al observar la expresión $(x^2 + 3x)^2 - 5(x^2 + 3x) + 6$, el recurso más conveniente para ver rápidamente un aspa simple es",
+      "opts": [
+        "desarrollar el cuadrado primero",
+        "sustituir $x^2 + 3x$ por $a$",
+        "aplicar divisores binómicos",
+        "extraer parte literal central",
+        "usar identidad de Argand"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: bloque repetido $(x^2 + 3x)$. 2. Relación: el cambio de variable sustituye un bloque repetido por una letra auxiliar. 3. Operaciones: con $a = x^2 + 3x$ queda $a^2 - 5a + 6 = (a - 2)(a - 3)$. 4. Validez: simplifica la estructura y evita expandir a grado cuatro. 5. Distractores: desarrollar alarga innecesariamente el problema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Después de factorizar en la variable auxiliar $a$ y obtener $(a - 2)(a - 3)$, el paso obligatorio para entregar la respuesta final es",
+      "opts": [
+        "contar los exponentes de $a$",
+        "igualar ambos factores a cero",
+        "dividir entre la letra $a$",
+        "reponer la expresión original",
+        "sumar los términos independientes"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: factorización temporal $(a - 2)(a - 3)$. 2. Relación: al terminar de factorizar se repone siempre la variable original. 3. Análisis: la letra $a$ solo fue un puente temporal; los factores deben quedar en términos de la variable inicial. 4. Validez: garantiza equivalencia con el polinomio dado. 5. Distractores: dejar en $a$ deja el ejercicio incompleto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para factorizar $x^4 + 4$ en Q, se aplica quita y pon agregando una expresión que no altere el polinomio. Esa expresión es",
+      "opts": [
+        "$+4x^2$ solamente",
+        "$+4x^2 - 4x^2$",
+        "$-4x^2$ solamente",
+        "$+2x^2 + 2x^2$",
+        "$+4 - 4$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $x^4 + 4$. 2. Relación: quita y pon suma y resta la misma expresión para formar un trinomio cuadrado perfecto sin alterar el valor. 3. Operaciones: el doble producto de las raíces $x^2$ y $2$ es $4x^2$; se suma y resta $4x^2$. 4. Validez: $4x^2 - 4x^2 = 0$. 5. Distractores: sumar o restar solo una vez altera el polinomio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reordenar $x^4 + 4x^2 + 4 - 4x^2$ como $(x^2 + 2)^2 - (2x)^2$, el artificio ha logrado reducir la expresión a una",
+      "opts": [
+        "suma de cubos",
+        "identidad de Argand",
+        "agrupación de tres",
+        "diferencia de cuadrados",
+        "polinomio recíproco"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $(x^2 + 2)^2 - (2x)^2$. 2. Relación: el quita y pon suele reducir a una diferencia de cuadrados o cubos. 3. Operaciones: ahora se aplica $a^2 - b^2 = (a + b)(a - b)$ obteniendo $(x^2 + 2x + 2)(x^2 - 2x + 2)$. 4. Validez: es una resta de dos cuadrados exactos. 5. Distractores: no hay cubos ni simetría recíproca."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe los siguientes polinomios:\nI. $x^4 + 3x^3 + 4x^2 + 3x + 1$\nII. $x^3 + 2x^2 + 2x + 1$\nIII. $x^3 + 3x^2 + 2x + 1$\n¿Cuáles son polinomios recíprocos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: coeficientes de I (1,3,4,3,1), II (1,2,2,1), III (1,3,2,1). 2. Relación: un polinomio recíproco iguala el valor absoluto de coeficientes equidistantes. 3. Análisis: I y II cumplen la simetría; III tiene $3 \\neq 2$. 4. Validez: solo I y II son recíprocos. 5. Distractores: incluyen a III por descuido en los coeficientes interiores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el polinomio recíproco de grado impar $P(x) = x^3 + 2x^2 + 2x + 1$, el valor que con seguridad lo anula es",
+      "opts": [
+        "$x = -1$",
+        "$x = 1$",
+        "$x = 0$",
+        "$x = 2$",
+        "$x = -2$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $P(x) = x^3 + 2x^2 + 2x + 1$. 2. Relación: todo recíproco de grado impar se anula en $x = 1$ o $x = -1$. 3. Operaciones: $P(1) = 6$; $P(-1) = -1 + 2 - 2 + 1 = 0$. 4. Validez: $(x + 1)$ es factor garantizado. 5. Distractores: $x = 1$ da 6; los demás no se garantizan en recíprocos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para factorizar el recíproco de grado par $x^4 + 3x^3 + 4x^2 + 3x + 1$, el procedimiento inicial consiste en extraer",
+      "opts": [
+        "el término independiente 1",
+        "la raíz cuadrada de 4",
+        "un factor $(x - 1)$",
+        "el doble del último término",
+        "la parte literal central $x^2$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: grado par 4, término central $4x^2$. 2. Relación: un recíproco de grado par extrae la parte literal central. 3. Operaciones: al extraer $x^2$ queda $x^2(x^2 + 3x + 4 + 3/x + 1/x^2)$, permitiendo agrupar $(x + 1/x)$ y usar cambio de variable. 4. Validez: reduce el problema a un trinomio cuadrático. 5. Distractores: no se anula necesariamente en 1 ni se extrae la constante 1."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al factorizar completamente en Q el polinomio $P(x) = x^4 - 16$, la cantidad total de factores algebraicos que posee es",
+      "opts": [
+        "7",
+        "6",
+        "3",
+        "8",
+        "15"
+      ],
+      "correct": 0,
+      "explicacion": "1. Factorizamos por diferencia de cuadrados: $x^4 - 16 = (x^2 + 4)(x^2 - 4) = (x^2 + 4)(x + 2)(x - 2)$. 2. Verificamos irreductibilidad en Q: $x^2 + 4$ tiene $\\Delta = -16 < 0$, así que los 3 factores son primos en Q con exponente 1. 3. Calculamos factores totales: $(1+1)(1+1)(1+1) = 8$. 4. Restamos 1 para obtener factores algebraicos: $8 - 1 = 7$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante factoriza $P(x) = (x^2 - 3)(x^2 + 1)$ en distintos campos numéricos. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En Q, el polinomio $P(x)$ tiene exactamente 2 factores primos.",
+          "correct": true
+        },
+        {
+          "texto": "En R, el factor $(x^2 - 3)$ es irreductible.",
+          "correct": false
+        },
+        {
+          "texto": "En C, el polinomio se descompone en 4 factores lineales.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En Q, $(x^2 - 3)$ tiene $\\Delta = 12$ (no cuadrado perfecto) y $(x^2 + 1)$ tiene $\\Delta = -4 < 0$, ambos son primos (2 factores). 2. En R, $(x^2 - 3) = (x + \\sqrt{3})(x - \\sqrt{3})$, por lo que sí es reducible. 3. En C, todo polinomio de grado 4 se expresa como producto de 4 factores lineales."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para factorizar $3x^3 - 12x$, primero extraemos el factor común ___1___ y luego aplicamos ___2___ para obtener $3x(x + 2)(x - 2)$.",
+      "opts": [
+        [
+          "3x",
+          "suma de cubos"
+        ],
+        [
+          "3x",
+          "diferencia de cuadrados"
+        ],
+        [
+          "x",
+          "diferencia de cuadrados"
+        ],
+        [
+          "3",
+          "trinomio cuadrado perfecto"
+        ],
+        [
+          "12x",
+          "diferencia de cuadrados"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Los coeficientes 3 y 12 tienen MCD = 3 y el menor exponente de $x$ es 1; se extrae $3x$, quedando $3x(x^2 - 4)$. 2. El bloque $x^2 - 4$ es una diferencia de cuadrados que se descompone en $(x + 2)(x - 2)$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada expresión con el criterio o conclusión directa que le corresponde en Q:",
+      "columnaA": [
+        "1. $x^2 + 4$",
+        "2. $x^4 + x^2 + 1$",
+        "3. $2x^2 + 7x + 3$"
+      ],
+      "columnaB": [
+        "a) Irreductible por $\\Delta < 0$",
+        "b) Identidad de Argand",
+        "c) Aspa simple"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $x^2 + 4$, $\\Delta = -16 < 0$, luego es irreductible en Q y R (1a). 2. $x^4 + x^2 + 1$ corresponde directamente a la identidad de Argand (2b). 3. $2x^2 + 7x + 3$ se descompone mediante aspa simple en $(2x+1)(x+3)$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras factorizar $x^4 + x^2 + 1$ en Q y evaluar sus discriminantes, la suma de los factores primos más los factores compuestos es",
+      "opts": [
+        "2",
+        "5",
+        "4",
+        "3",
+        "6"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por Argand: $x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)$. 2. Ambos cuadráticos tienen $\\Delta = 1^2 - 4(1)(1) = -3 < 0$, por lo que son primos en Q. 3. Factores totales: $(1+1)(1+1) = 4$. Factores algebraicos: $4 - 1 = 3$. 4. Factores primos + compuestos = factores algebraicos = 3."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un terreno rectangular tiene área $x^3 + 2x^2 - x - 2$. Al factorizar por agrupación se obtiene $(x + 2)(x^2 - 1)$. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La factorización ya está terminada en Q.",
+          "correct": false
+        },
+        {
+          "texto": "El bloque $(x^2 - 1)$ admite diferencia de cuadrados.",
+          "correct": true
+        },
+        {
+          "texto": "En total hay 3 factores primos en Q.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Agrupando: $x^2(x + 2) - 1(x + 2) = (x + 2)(x^2 - 1)$. 2. Aún falta descomponer $x^2 - 1 = (x + 1)(x - 1)$ por diferencia de cuadrados. 3. La forma final es $(x + 2)(x + 1)(x - 1)$, con 3 factores primos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El costo de producción de $x$ artículos se modela con $P(x) = 2x^2 + 7x + 3$. Al factorizarlo en Q, la suma de los términos independientes de sus factores primos es",
+      "opts": [
+        "3",
+        "7",
+        "5",
+        "6",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "1. Aplicamos aspa simple: $2x^2 + 7x + 3 = (2x + 1)(x + 3)$. 2. Comprobamos suma cruzada: $2x(3) + x(1) = 7x$. 3. Los términos independientes de los factores primos son 1 y 3. 4. Su suma es $1 + 3 = 4$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para descomponer $x^4 + 4$, se suma y resta ___1___ para formar $(x^2 + 2)^2 - (2x)^2$, que por ___2___ da $(x^2 + 2x + 2)(x^2 - 2x + 2)$ con ___3___ factores primos en Q.",
+      "opts": [
+        [
+          "4x²",
+          "suma de cubos",
+          "4"
+        ],
+        [
+          "2x²",
+          "diferencia de cuadrados",
+          "2"
+        ],
+        [
+          "4x²",
+          "diferencia de cuadrados",
+          "2"
+        ],
+        [
+          "4x²",
+          "diferencia de cuadrados",
+          "4"
+        ],
+        [
+          "2x²",
+          "trinomio cuadrado perfecto",
+          "3"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Se suma y resta $4x^2$ (quita y pon) para completar $(x^2 + 2)^2$. 2. Queda $(x^2 + 2)^2 - (2x)^2$, que se reduce por diferencia de cuadrados. 3. Los dos factores resultantes tienen $\\Delta = 4 - 8 = -4 < 0$, luego son 2 factores primos en Q."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada paso de un problema de factorización con el resultado intermedio correcto:",
+      "columnaA": [
+        "1. Completar falta en aspa doble",
+        "2. Evaluar $P(-1)$ en $x^3+2x^2+2x+1$",
+        "3. Diferencia central en $x^4+3x^3+7x^2+7x+6$"
+      ],
+      "columnaB": [
+        "a) Resto nulo, factor $(x+1)$",
+        "b) Agregar término $0y^2$",
+        "c) Descomponer $2x^2$"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 4,
+      "explicacion": "1. Cuando falta un término cuadrático en aspa doble se completa con cero ($0y^2$) (1b). 2. Al evaluar $P(-1) = -1+2-2+1 = 0$ se halla $(x+1)$ (2a). 3. Con extremos $(x^2, 2)$ y $(x^2, 3)$, la suma cruzada es $5x^2$ y falta $7x^2 - 5x^2 = 2x^2$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El volumen de una caja rectangular es $V(x) = x^3 - 6x^2 + 11x - 6$. Al hallar sus tres dimensiones lineales por divisores binómicos, el valor numérico de la mayor dimensión cuando $x = 5$ es",
+      "opts": [
+        "4",
+        "3",
+        "2",
+        "5",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Probamos cero racional $x = 1$: $V(1) = 1 - 6 + 11 - 6 = 0$, así $(x - 1)$ es factor. 2. Por Ruffini obtenemos $x^2 - 5x + 6$, que por aspa simple es $(x - 2)(x - 3)$. 3. Dimensiones: $(x - 1)$, $(x - 2)$ y $(x - 3)$. 4. En $x = 5$, valen 4, 3 y 2; la mayor es 4."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al aplicar aspa doble a $P(x,y) = 2x^2 + 5xy + 2y^2 + 7x + 8y + 6$, se obtienen las filas $(2x, y, 3)$ y $(x, 2y, 2)$. Analice:",
+      "proposiciones": [
+        {
+          "texto": "El aspa en los tres términos iniciales comprueba $5xy$.",
+          "correct": true
+        },
+        {
+          "texto": "El término $7x$ se comprueba con $2x(2) + x(3)$.",
+          "correct": true
+        },
+        {
+          "texto": "El polinomio posee 3 factores primos en Q.",
+          "correct": false
+        },
+        {
+          "texto": "Los factores finales son $(2x + y + 3)(x + 2y + 2)$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $2x(2y) + x(y) = 5xy$ (V). 2. $2x(2) + x(3) = 7x$ y $y(2) + 2y(3) = 8y$ (V). 3. Se obtienen exactamente 2 factores lineales en dos variables, no 3 (F). 4. Se leen en forma horizontal: $(2x+y+3)(x+2y+2)$ (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $(x^2 + 3x)^2 - 5(x^2 + 3x) + 6$, al sustituir $a = x^2 + 3x$ se factoriza por ___1___ en $(a - 2)(a - 3)$. Luego, al ___2___ se obtienen los factores en $x$, con suma de términos independientes igual a ___3___.",
+      "opts": [
+        [
+          "aspa doble",
+          "reponer x² + 3x",
+          "-5"
+        ],
+        [
+          "aspa simple",
+          "reponer x² + 3x",
+          "-5"
+        ],
+        [
+          "aspa simple",
+          "evaluar en cero",
+          "6"
+        ],
+        [
+          "divisores binómicos",
+          "reponer x² + 3x",
+          "5"
+        ],
+        [
+          "aspa simple",
+          "extraer factor común",
+          "-6"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Con $a = x^2 + 3x$ queda $a^2 - 5a + 6$, que se factoriza por aspa simple. 2. Después se repone $x^2 + 3x$ en cada factor: $(x^2 + 3x - 2)(x^2 + 3x - 3)$. 3. Sus términos independientes son $-2$ y $-3$, cuya suma es $-5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al factorizar $P(x) = x^4 + 3x^3 + 7x^2 + 7x + 6$ por aspa doble especial en Q, la suma de los factores algebraicos y primos es",
+      "opts": [
+        "3",
+        "4",
+        "6",
+        "5",
+        "7"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por aspa doble especial: $(x^2 + x + 2)(x^2 + 2x + 3)$. 2. Revisamos discriminantes: $x^2+x+2$ tiene $\\Delta = 1 - 8 = -7 < 0$; $x^2+2x+3$ tiene $\\Delta = 4 - 12 = -8 < 0$. Ambos son primos en Q. 3. Factores primos = 2. Factores totales = $(1+1)(1+1) = 4$. Factores algebraicos = $4 - 1 = 3$. 4. Suma = $3 + 2 = 5$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada polinomio con la propiedad correcta tras su análisis inicial:",
+      "columnaA": [
+        "1. $x^3 + 2x^2 + 2x + 1$",
+        "2. $x^4 + 3x^3 + 4x^2 + 3x + 1$",
+        "3. $x^3 - 6x^2 + 11x - 6$"
+      ],
+      "columnaB": [
+        "a) Extrae parte literal $x^2$",
+        "b) Se anula en $x = 1, 2, 3$",
+        "c) Recíproco impar con raíz $-1$"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. $x^3+2x^2+2x+1$ es recíproco de grado impar y se anula en $x = -1$ (1c). 2. $x^4+3x^3+4x^2+3x+1$ es recíproco de grado par y extrae $x^2$ (2a). 3. $x^3-6x^2+11x-6 = (x-1)(x-2)(x-3)$ (3b)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analiza el polinomio $P(x) = x^3 + 2x^2 + 2x + 1$ en el campo de los racionales Q. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Es un polinomio recíproco de grado impar.",
+          "correct": true
+        },
+        {
+          "texto": "Al dividir entre $(x + 1)$ resulta $x^2 + x + 1$.",
+          "correct": true
+        },
+        {
+          "texto": "El cociente $x^2 + x + 1$ se factoriza en R.",
+          "correct": false
+        },
+        {
+          "texto": "En Q, el polinomio tiene 3 factores algebraicos.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Coeficientes simétricos (1,2,2,1) y grado 3 (V). 2. $P(-1)=0$ y por Ruffini el cociente es $x^2+x+1$ (V). 3. $\\Delta = 1 - 4 = -3 < 0$, luego es irreductible en R (F). 4. Forma factorizada $(x+1)(x^2+x+1)$ tiene $(1+1)(1+1)-1 = 3$ factores algebraicos (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al factorizar $8x^3 + 27$ como $(2x + 3)(4x^2 - 6x + 9)$, el trinomio tiene discriminante ___1___, por lo que es ___2___ en R y $P(x)$ tiene ___3___ factores totales en Q.",
+      "opts": [
+        [
+          "-36",
+          "irreductible",
+          "3"
+        ],
+        [
+          "108",
+          "reducible",
+          "6"
+        ],
+        [
+          "-108",
+          "reducible",
+          "4"
+        ],
+        [
+          "-108",
+          "irreductible",
+          "4"
+        ],
+        [
+          "0",
+          "cuadrado perfecto",
+          "2"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Calculamos $\\Delta = (-6)^2 - 4(4)(9) = 36 - 144 = -108$. 2. Como $\\Delta < 0$, es irreductible en R (y también en Q). 3. Con 2 factores primos de exponente 1, factores totales $= (1+1)(1+1) = 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al factorizar completamente en Q el polinomio $P(x) = x^6 - 1$ aplicando diferencia de cuadrados y luego suma y diferencia de cubos, la cantidad de factores compuestos en Q es",
+      "opts": [
+        "4",
+        "8",
+        "15",
+        "12",
+        "11"
+      ],
+      "correct": 4,
+      "explicacion": "1. $x^6 - 1 = (x^3 + 1)(x^3 - 1) = (x+1)(x^2-x+1)(x-1)(x^2+x+1)$. 2. Los dos cuadráticos tienen $\\Delta = -3 < 0$, así que hay 4 factores primos en Q con exponente 1. 3. Factores totales = $2^4 = 16$. Factores algebraicos = $16 - 1 = 15$. 4. Factores compuestos = $15 - 4 = 11$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Compare el comportamiento del polinomio $P(x) = (x^2 - 2)(x^2 + 3)$ en cada campo numérico:",
+      "columnaA": [
+        "1. En Q",
+        "2. En R",
+        "3. En C"
+      ],
+      "columnaB": [
+        "a) 4 factores primos lineales",
+        "b) 2 factores primos cuadráticos",
+        "c) 3 factores primos (2 lineales y 1 cuadrático)"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En Q, $\\Delta_1 = 8$ (no cuadrado perfecto) y $\\Delta_2 = -12 < 0$, resultan 2 cuadráticos primos (1b). 2. En R, $(x^2 - 2)$ se descompone en 2 lineales, pero $(x^2+3)$ sigue primo: total 3 factores primos (2c). 3. En C, se obtienen 4 factores lineales (3a)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al analizar el polinomio recíproco $P(x) = x^4 + 3x^3 + 4x^2 + 3x + 1$, cuya factorización es $(x + 1)^2(x^2 + x + 1)$, evalúe:",
+      "proposiciones": [
+        {
+          "texto": "En Q posee exactamente 2 factores primos distintos.",
+          "correct": true
+        },
+        {
+          "texto": "Sus factores totales valen $(2 + 1)(1 + 1) = 6$.",
+          "correct": true
+        },
+        {
+          "texto": "Sus factores compuestos son 5.",
+          "correct": false
+        },
+        {
+          "texto": "En R, $(x^2 + x + 1)$ sigue siendo irreductible.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Bases primas: $(x+1)$ y $(x^2+x+1)$, son 2 (V). 2. Exponentes 2 y 1 dan $(2+1)(1+1) = 6$ factores totales (V). 3. Algebraicos = $6 - 1 = 5$; compuestos = $5 - 2 = 3$, no 5 (F). 4. $\\Delta = 1 - 4 = -3 < 0$, irreductible en R (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un trinomio $x^2 + 5x + 6$ tiene $\\Delta = 1$ (cuadrado perfecto), por lo que en Q se factoriza en ___1___ factores lineales; así posee ___2___ factores algebraicos y ___3___ factor compuesto.",
+      "opts": [
+        [
+          "2",
+          "3",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "0"
+        ],
+        [
+          "2",
+          "4",
+          "2"
+        ],
+        [
+          "2",
+          "3",
+          "2"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. $x^2 + 5x + 6 = (x + 2)(x + 3)$ en Q (2 factores lineales primos). 2. Factores totales = $(1+1)(1+1) = 4$; factores algebraicos = $4 - 1 = 3$. 3. Factores compuestos = $3 - 2 = 1$."
+    }
+  ]
+}

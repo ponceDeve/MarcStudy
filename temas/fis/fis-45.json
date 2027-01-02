@@ -1,0 +1,1409 @@
+{
+  "curso": "Física",
+  "tema": "Flujo magnético, Inducción electromagnética, Ley de Lenz y Ley de Faraday",
+  "glosario": {
+    "Flujo magnético": "Cantidad de campo magnético que atraviesa una superficie.",
+    "Magnitud escalar": "Cantidad física definida únicamente por valor y signo.",
+    "Weber": "Unidad de flujo magnético del Sistema Internacional.",
+    "Tesla": "Unidad de campo magnético del Sistema Internacional.",
+    "Superficie cerrada": "Superficie que encierra completamente una región espacial.",
+    "Monopolo magnético": "Polo magnético aislado sin su polo opuesto.",
+    "Inducción electromagnética": "Generación de fem al variar el flujo magnético.",
+    "Fuerza electromotriz": "Tensión eléctrica generada en un circuito.",
+    "Corriente inducida": "Corriente eléctrica producida por una fem inducida.",
+    "Espira": "Bucle o vuelta cerrada de material conductor.",
+    "Bobina": "Conjunto de varias espiras o vueltas conductoras.",
+    "Voltio": "Unidad de fuerza electromotriz del Sistema Internacional.",
+    "Fem de movimiento": "Fuerza electromotriz generada por un conductor móvil.",
+    "Ohmio": "Unidad de resistencia eléctrica del Sistema Internacional."
+  },
+  "theory": [
+    {
+      "titulo": "Flujo magnético",
+      "puntos": [
+        {
+          "texto": "El «flujo magnético» mide las líneas que atraviesan una superficie.",
+          "explicacion": "Esta medida cuantifica qué tanta porción del campo magnético cruza realmente una superficie determinada. Cuantas más líneas de campo atraviesen dicha área, mayor será el flujo magnético resultante."
+        },
+        {
+          "texto": "El flujo magnético es una «magnitud escalar» con signo.",
+          "explicacion": "No posee dirección ni sentido propios en el espacio como ocurre con un vector. El signo positivo o negativo depende únicamente de cómo se elija el vector normal respecto al sentido en que cruzan las líneas de campo."
+        },
+        {
+          "texto": "Para un campo uniforme la fórmula es $\\Phi = B \\times A \\times \\cos \\theta$.",
+          "explicacion": "Esta ecuación se aplica cuando el campo magnético mantiene el mismo valor y dirección en toda el área plana. Por ejemplo, si el campo vale 2 T, el área es 0,5 m² y el ángulo entre el campo y la normal es 60°, se sustituye $\\Phi = 2 \\times 0,5 \\times \\cos 60^\\circ$. Como $\\cos 60^\\circ = 0,5$, primero se multiplica $2 \\times 0,5 = 1$ y luego $1 \\times 0,5 = 0,5$. El resultado es 0,5 Wb, lo que indica la cantidad de campo que cruza efectivamente la superficie."
+        },
+        {
+          "texto": "Despeje de $B$: $B = \\frac{\\Phi}{A \\times \\cos \\theta}$",
+          "explicacion": "Se parte de la fórmula $\\Phi = B \\times A \\times \\cos \\theta$ para encontrar el campo magnético $B$. Datos: flujo magnético $\\Phi = 1,5$ Wb, área $A = 0,5$ m² y ángulo $\\theta = 0^\\circ$. Para aislar $B$, se dividen ambos lados entre $(A \\times \\cos \\theta)$ porque esos factores están multiplicando a $B$, obteniendo $B = \\frac{\\Phi}{A \\times \\cos \\theta}$. Al sustituir valores se tiene $B = \\frac{1,5}{0,5 \\times \\cos 0^\\circ}$. Como $\\cos 0^\\circ = 1$, el denominador es $0,5 \\times 1 = 0,5$ y la división resulta $B = 3$ T, que es la intensidad del campo uniforme sobre la superficie."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{\\Phi}{B \\times \\cos \\theta}$",
+          "explicacion": "Se parte de la fórmula $\\Phi = B \\times A \\times \\cos \\theta$ para encontrar el área superficial $A$. Datos: flujo magnético $\\Phi = 0,6$ Wb, campo magnético $B = 2$ T y ángulo $\\theta = 60^\\circ$. Para aislar $A$, se dividen ambos lados entre $(B \\times \\cos \\theta)$ porque multiplican a $A$, resultando $A = \\frac{\\Phi}{B \\times \\cos \\theta}$. Sustituyendo valores queda $A = \\frac{0,6}{2 \\times \\cos 60^\\circ}$. Como $\\cos 60^\\circ = 0,5$, el denominador es $2 \\times 0,5 = 1$ y al dividir se obtiene $A = 0,6$ m², que representa la extensión superficial atravesada por el campo."
+        },
+        {
+          "texto": "Despeje de $\\cos \\theta$: $\\cos \\theta = \\frac{\\Phi}{B \\times A}$",
+          "explicacion": "Se parte de la fórmula $\\Phi = B \\times A \\times \\cos \\theta$ para encontrar el coseno del ángulo $\\theta$ entre el campo y la normal. Datos: flujo magnético $\\Phi = 0,4$ Wb, campo magnético $B = 2$ T y área $A = 0,4$ m². Para aislar $\\cos \\theta$, se dividen ambos lados entre $(B \\times A)$ porque multiplican a $\\cos \\theta$, obteniendo $\\cos \\theta = \\frac{\\Phi}{B \\times A}$. Al sustituir se calcula $\\cos \\theta = \\frac{0,4}{2 \\times 0,4}$. El denominador es $2 \\times 0,4 = 0,8$, y la división da $\\cos \\theta = 0,5$, lo que corresponde a un ángulo de 60° entre el campo y la normal."
+        },
+        {
+          "texto": "La variable $B$ representa el «campo magnético» en tesla.",
+          "explicacion": "En la ecuación del flujo, el valor de $B$ expresa la intensidad del campo magnético que incide sobre la superficie. Utilizar su unidad en el Sistema Internacional, el tesla (T), garantiza que el resultado del flujo quede expresado directamente en weber."
+        },
+        {
+          "texto": "La variable $A$ representa el «área superficial» en metros cuadrados.",
+          "explicacion": "Corresponde al tamaño de la región plana delimitada por el contorno o la espira que el campo atraviesa. Para mantener coherencia con el Sistema Internacional, esta área debe expresarse siempre en metros cuadrados (m²)."
+        },
+        {
+          "texto": "El ángulo $\\theta$ separa el campo y el «vector normal».",
+          "explicacion": "El vector normal es una dirección perpendicular a la superficie analizada. Medir $\\theta$ respecto a la normal permite aplicar la función coseno para proyectar únicamente la componente del campo magnético que cruza perpendicularmente el área."
+        },
+        {
+          "texto": "La unidad de flujo magnético es el «weber» (Wb).",
+          "explicacion": "El weber (Wb) es la unidad establecida en el Sistema Internacional para medir el flujo magnético. Permite expresar en una sola cifra el efecto combinado de la intensidad del campo y el área atravesada."
+        },
+        {
+          "texto": "Un weber equivale a «$1$ T $\\times$ m²».",
+          "explicacion": "Esta equivalencia surge directamente al multiplicar la unidad de campo magnético (tesla) por la unidad de área (metro cuadrado) en la fórmula del flujo, dado que el coseno del ángulo es adimensional."
+        },
+        {
+          "texto": "El flujo es máximo cuando el campo es «perpendicular».",
+          "explicacion": "Cuando las líneas de campo inciden perpendicularmente a la superficie, quedan paralelas al vector normal y el ángulo es $\\theta = 0^\\circ$. Dado que $\\cos 0^\\circ = 1$, todo el producto $B \\times A$ contribuye al flujo sin reducción por inclinación."
+        },
+        {
+          "texto": "El flujo es nulo cuando el campo es «paralelo».",
+          "explicacion": "Si las líneas de campo son paralelas a la superficie, forman un ángulo $\\theta = 90^\\circ$ con el vector normal. Como $\\cos 90^\\circ = 0$, ninguna línea cruza a través del área y el flujo magnético se vuelve cero."
+        },
+        {
+          "texto": "El flujo neto en una «superficie cerrada» es cero.",
+          "explicacion": "En cualquier superficie que encierre completamente un volumen, la cantidad de líneas de campo magnético que entran coincide exactamente con la cantidad que salen, por lo que sus aportes opuestos se cancelan al sumarse."
+        },
+        {
+          "texto": "El flujo neto se anula sin «monopolos magnéticos».",
+          "explicacion": "Como no existen polos magnéticos aislados donde puedan iniciar o terminar las líneas de campo, toda línea que ingresa a una superficie cerrada debe salir de ella, impidiendo que quede un flujo neto distinto de cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Inducción electromagnética",
+      "puntos": [
+        {
+          "texto": "La «inducción electromagnética» genera fem al variar el flujo.",
+          "explicacion": "La fuerza electromotriz (fem) surge únicamente cuando cambia en el tiempo la cantidad de líneas de campo magnético que atraviesan la región analizada. El flujo actúa así como el vínculo físico entre el magnetismo y la aparición de una tensión eléctrica."
+        },
+        {
+          "texto": "La fem produce «corriente inducida» en un circuito cerrado.",
+          "explicacion": "Cuando la región afectada por el cambio de flujo está delimitada por un camino conductor cerrado, la fuerza electromotriz generada impulsa el movimiento de cargas eléctricas y establece una corriente en dicho circuito."
+        },
+        {
+          "texto": "Con flujo magnético constante no existe «corriente inducida».",
+          "explicacion": "Aunque el campo magnético sea muy intenso, si el flujo que atraviesa el circuito no cambia con el tiempo no aparece ninguna fuerza electromotriz. Por eso es el cambio, y no el valor estático del flujo, lo que origina el fenómeno."
+        },
+        {
+          "texto": "El flujo varía si cambia el «campo magnético».",
+          "explicacion": "Al aumentar o disminuir la intensidad de $B$ sobre una superficie fija, cambia la cantidad de líneas que la cruzan. Esa variación temporal del campo modifica el flujo y genera inducción electromagnética."
+        },
+        {
+          "texto": "El flujo varía si cambia el «área» atravesada.",
+          "explicacion": "Si la superficie expuesta al campo se agranda o se reduce en el tiempo mientras $B$ permanece fijo, también cambia el número de líneas que la atraviesan y se produce la inducción."
+        },
+        {
+          "texto": "El flujo varía si cambia el «ángulo» de incidencia.",
+          "explicacion": "Al modificar la inclinación entre la superficie y las líneas de campo, varía el valor de $\\cos \\theta$. Aunque el campo y el área permanezcan constantes, ese giro altera el flujo magnético."
+        },
+        {
+          "texto": "Acercar o alejar un «imán» induce corriente en una espira.",
+          "explicacion": "El movimiento relativo entre el imán y la espira hace que cambie la intensidad del campo magnético que cruza el área de la espira. Al variar el flujo en el tiempo, se induce una fuerza electromotriz y una corriente mientras dura el movimiento."
+        },
+        {
+          "texto": "Girar una espira en campo uniforme produce «inducción».",
+          "explicacion": "Al rotar la espira dentro de un campo constante cambia continuamente el ángulo $\\theta$ entre el campo y el vector normal. Esa variación angular modifica el flujo de forma continua y genera una fuerza electromotriz inducida."
+        },
+        {
+          "texto": "La «carga inalámbrica» funciona por inducción electromagnética.",
+          "explicacion": "Un flujo magnético cambiante permite inducir una fuerza electromotriz en el circuito receptor sin necesidad de contacto directo por cables entre ambos elementos."
+        },
+        {
+          "texto": "Los «sensores inductivos» aprovechan la inducción electromagnética.",
+          "explicacion": "Estos dispositivos detectan variaciones en el flujo magnético que atraviesa su circuito, convirtiendo ese cambio en una señal eléctrica inducida."
+        },
+        {
+          "texto": "Los «transformadores» aplican el principio de inducción electromagnética.",
+          "explicacion": "La variación temporal del flujo magnético es el mecanismo físico base que permite transferir energía eléctrica entre circuitos cercanos sin conexión conductora directa."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Faraday",
+      "puntos": [
+        {
+          "texto": "La «ley de Faraday» vincula fem con cambio de flujo.",
+          "explicacion": "Establece que la fuerza electromotriz inducida en un circuito es proporcional a la rapidez con la que varía el flujo magnético que lo atraviesa en cada instante."
+        },
+        {
+          "texto": "La fem depende de la «tasa de variación» temporal.",
+          "explicacion": "No importa únicamente cuánto cambió el flujo magnético total, sino en cuánto tiempo ocurrió ese cambio. El cociente entre ambas magnitudes determina el valor de la fuerza electromotriz."
+        },
+        {
+          "texto": "Para una bobina la fórmula es $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$.",
+          "explicacion": "Cada vuelta de la bobina recibe el mismo cambio de flujo y aporta su propia fem, por lo que se multiplica por $N$. Por ejemplo, si una bobina de 50 espiras sufre una variación de flujo $\\Delta \\Phi = 0,2$ Wb en $\\Delta t = 0,5$ s, se sustituye $\\varepsilon = -50 \\times \\frac{0,2}{0,5}$. Primero se divide $0,2 \\div 0,5 = 0,4$ Wb/s y luego se multiplica $-50 \\times 0,4 = -20$ V. El resultado es una fem inducida de $-20$ V, cuya magnitud es 20 V y cuyo signo indica oposición al aumento del flujo."
+        },
+        {
+          "texto": "Despeje de $N$: $N = -\\frac{\\varepsilon \\times \\Delta t}{\\Delta \\Phi}$",
+          "explicacion": "Se parte de la fórmula $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$ para hallar el número de espiras $N$. Datos: $\\varepsilon = -12$ V, $\\Delta t = 0,5$ s y $\\Delta \\Phi = 0,3$ Wb. Para aislar $N$, primero se multiplican ambos lados por $\\Delta t$ para eliminar el denominador, luego se dividen ambos lados entre $\\Delta \\Phi$ y se multiplica por $-1$, obteniendo $N = -\\frac{\\varepsilon \\times \\Delta t}{\\Delta \\Phi}$. Sustituyendo valores queda $N = -\\frac{(-12) \\times 0,5}{0,3}$. En el numerador $(-12) \\times 0,5 = -6$; con el signo exterior resulta $+6$, y al dividir $6 \\div 0,3$ se obtiene $N = 20$ espiras en la bobina."
+        },
+        {
+          "texto": "Despeje de $\\Delta \\Phi$: $\\Delta \\Phi = -\\frac{\\varepsilon \\times \\Delta t}{N}$",
+          "explicacion": "Se parte de la fórmula $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$ para calcular la variación de flujo $\\Delta \\Phi$. Datos: $\\varepsilon = -15$ V, $\\Delta t = 0,4$ s y $N = 30$ espiras. Para aislar $\\Delta \\Phi$, se multiplican ambos lados por $\\Delta t$, se dividen entre $N$ y se cambia el signo en ambos lados, obteniendo $\\Delta \\Phi = -\\frac{\\varepsilon \\times \\Delta t}{N}$. Al sustituir valores se tiene $\\Delta \\Phi = -\\frac{(-15) \\times 0,4}{30}$. Primero $(-15) \\times 0,4 = -6$; con el signo exterior queda $+6$, y al dividir $6 \\div 30$ resulta $\\Delta \\Phi = 0,2$ Wb, que es el aumento de flujo experimentado."
+        },
+        {
+          "texto": "Despeje de $\\Delta t$: $\\Delta t = -\\frac{N \\times \\Delta \\Phi}{\\varepsilon}$",
+          "explicacion": "Se parte de la fórmula $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$ para encontrar el intervalo de tiempo $\\Delta t$. Datos: $N = 40$ espiras, $\\Delta \\Phi = 0,1$ Wb y $\\varepsilon = -8$ V. Para aislar $\\Delta t$, primero se multiplican ambos lados por $\\Delta t$ para sacarlo del denominador y después se dividen ambos lados entre $\\varepsilon$, obteniendo $\\Delta t = -\\frac{N \\times \\Delta \\Phi}{\\varepsilon}$. Sustituyendo valores queda $\\Delta t = -\\frac{40 \\times 0,1}{-8}$. En el numerador $40 \\times 0,1 = 4$; luego $-(4 \\div -8) = 0,5$, dando $\\Delta t = 0,5$ s, que es el tiempo transcurrido durante el cambio."
+        },
+        {
+          "texto": "La variable $\\varepsilon$ es la «fuerza electromotriz inducida» en voltios.",
+          "explicacion": "En el Sistema Internacional la fuerza electromotriz inducida se mide en voltios (V), equivalente a la tensión eléctrica que impulsa las cargas alrededor del circuito."
+        },
+        {
+          "texto": "La variable $N$ indica el número de «espiras».",
+          "explicacion": "Representa cuántas vueltas conforman la bobina. Al ser un conteo de vueltas, carece de unidades físicas y amplifica proporcionalmente la fuerza electromotriz generada por cada espira individual."
+        },
+        {
+          "texto": "La variable $\\Delta \\Phi$ es la «variación del flujo magnético».",
+          "explicacion": "Mide la diferencia entre el flujo magnético final y el flujo magnético inicial en el intervalo estudiado. Se expresa en weber (Wb) y puede ser positiva si el flujo aumenta o negativa si disminuye."
+        },
+        {
+          "texto": "La variable $\\Delta t$ es el «intervalo de tiempo» en segundos.",
+          "explicacion": "Indica la duración durante la cual ocurre la variación del flujo magnético. Al expresarse en segundos (s) en el Sistema Internacional, el cociente $\\Delta \\Phi \\div \\Delta t$ da la rapidez de cambio en weber por segundo."
+        },
+        {
+          "texto": "Un cambio más rápido produce una «fem inducida» mayor.",
+          "explicacion": "Al estar $\\Delta t$ en el denominador de la ley de Faraday, reducir el tiempo en que ocurre la misma variación de flujo aumenta el cociente y genera un voltaje inducido más elevado."
+        },
+        {
+          "texto": "El signo negativo proviene de la «ley de Lenz».",
+          "explicacion": "Este signo no significa que la fem sea necesariamente negativa en todo caso, sino que la fuerza electromotriz inducida actúa oponiéndose a la variación del flujo magnético que la origina."
+        },
+        {
+          "texto": "La corriente inducida cumple la ley de Ohm: $I = \\frac{\\varepsilon}{R}$.",
+          "explicacion": "Una vez conocida la fem inducida, la corriente que circula por un circuito de resistencia $R$ se obtiene dividiendo dicha fem entre la resistencia. Por ejemplo, si $\\varepsilon = 12$ V y la resistencia es $R = 4$ $\\Omega$, se sustituye $I = \\frac{12}{4}$. Al efectuar la división se obtiene $I = 3$ A, que es la intensidad de corriente inducida en el circuito."
+        },
+        {
+          "texto": "Despeje de $\\varepsilon$: $\\varepsilon = I \\times R$",
+          "explicacion": "Se parte de la ley de Ohm $I = \\frac{\\varepsilon}{R}$ para calcular la fuerza electromotriz inducida $\\varepsilon$. Datos: corriente inducida $I = 2$ A y resistencia $R = 6$ $\\Omega$. Para aislar $\\varepsilon$, se multiplican ambos lados por $R$ porque está dividiendo a $\\varepsilon$, obteniendo $\\varepsilon = I \\times R$. Sustituyendo valores queda $\\varepsilon = 2 \\times 6$. Al multiplicar se obtiene $\\varepsilon = 12$ V, que es la fem necesaria para sostener esa corriente en la resistencia."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{\\varepsilon}{I}$",
+          "explicacion": "Se parte de la ley de Ohm $I = \\frac{\\varepsilon}{R}$ para hallar la resistencia eléctrica $R$ del circuito. Datos: fem inducida $\\varepsilon = 15$ V y corriente inducida $I = 3$ A. Para aislar $R$, primero se multiplican ambos lados por $R$ y luego se dividen ambos lados entre $I$, obteniendo $R = \\frac{\\varepsilon}{I}$. Sustituyendo valores resulta $R = \\frac{15}{3}$. La división da $R = 5$ $\\Omega$, que corresponde a la resistencia total que se opone al paso de la corriente inducida."
+        }
+      ]
+    },
+    {
+      "titulo": "Fem de movimiento",
+      "puntos": [
+        {
+          "texto": "Una varilla conductora móvil genera una «fem de movimiento».",
+          "explicacion": "Cuando una varilla conductora se desplaza a través de un campo magnético, las líneas de campo barridas por su movimiento inducen una fuerza electromotriz entre sus extremos."
+        },
+        {
+          "texto": "Su fórmula de cálculo es $\\varepsilon = B \\times L \\times v$.",
+          "explicacion": "Esta expresión se aplica cuando la velocidad de desplazamiento de la varilla es perpendicular al campo magnético y a su propia longitud. Por ejemplo, si $B = 0,5$ T, la varilla mide $L = 2$ m y se mueve a $v = 4$ m/s, se sustituye $\\varepsilon = 0,5 \\times 2 \\times 4$. Primero se multiplica $0,5 \\times 2 = 1$ y luego $1 \\times 4 = 4$. El resultado es $\\varepsilon = 4$ V, que es la tensión inducida entre los extremos de la varilla."
+        },
+        {
+          "texto": "Despeje de $B$: $B = \\frac{\\varepsilon}{L \\times v}$",
+          "explicacion": "Se parte de la fórmula $\\varepsilon = B \\times L \\times v$ para determinar el campo magnético $B$. Datos: fem inducida $\\varepsilon = 6$ V, longitud $L = 0,5$ m y rapidez $v = 4$ m/s. Para aislar $B$, se dividen ambos lados entre $(L \\times v)$ porque multiplican a $B$, obteniendo $B = \\frac{\\varepsilon}{L \\times v}$. Sustituyendo valores se tiene $B = \\frac{6}{0,5 \\times 4}$. En el denominador $0,5 \\times 4 = 2$, y al dividir $6 \\div 2$ resulta $B = 3$ T, que es la magnitud del campo magnético uniforme."
+        },
+        {
+          "texto": "Despeje de $L$: $L = \\frac{\\varepsilon}{B \\times v}$",
+          "explicacion": "Se parte de la fórmula $\\varepsilon = B \\times L \\times v$ para encontrar la longitud $L$ de la varilla. Datos: fem inducida $\\varepsilon = 5$ V, campo magnético $B = 2$ T y rapidez $v = 5$ m/s. Para aislar $L$, se dividen ambos lados entre $(B \\times v)$ porque multiplican a $L$, resultando $L = \\frac{\\varepsilon}{B \\times v}$. Al sustituir valores queda $L = \\frac{5}{2 \\times 5}$. El denominador es $2 \\times 5 = 10$, y la división $5 \\div 10$ da $L = 0,5$ m, que es la longitud de la varilla expuesta al campo."
+        },
+        {
+          "texto": "Despeje de $v$: $v = \\frac{\\varepsilon}{B \\times L}$",
+          "explicacion": "Se parte de la fórmula $\\varepsilon = B \\times L \\times v$ para calcular la rapidez $v$ de la varilla. Datos: fem inducida $\\varepsilon = 9$ V, campo magnético $B = 1,5$ T y longitud $L = 2$ m. Para aislar $v$, se dividen ambos lados entre $(B \\times L)$ porque multiplican a $v$, obteniendo $v = \\frac{\\varepsilon}{B \\times L}$. Sustituyendo valores se tiene $v = \\frac{9}{1,5 \\times 2}$. En el denominador $1,5 \\times 2 = 3$, y al dividir $9 \\div 3$ resulta $v = 3$ m/s, que es la rapidez perpendicular al campo magnético."
+        },
+        {
+          "texto": "La variable $L$ es la «longitud» y $v$ la «rapidez».",
+          "explicacion": "En la ecuación de fem de movimiento, $L$ corresponde al largo del conductor medido en metros (m) y $v$ es su rapidez perpendicular al campo en metros por segundo (m/s)."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Lenz",
+      "puntos": [
+        {
+          "texto": "La «ley de Lenz» se opone al cambio de flujo originario.",
+          "explicacion": "La corriente inducida que aparece en el circuito genera su propio campo magnético orientado de tal modo que contrarresta la variación temporal del flujo que la causó."
+        },
+        {
+          "texto": "La ley determina el sentido de la «corriente inducida».",
+          "explicacion": "Mientras la ley de Faraday permite calcular la magnitud de la fuerza electromotriz inducida, la ley de Lenz establece hacia qué lado circula realmente la corriente alrededor de la espira o bobina."
+        },
+        {
+          "texto": "Es consecuencia de la «conservación de la energía».",
+          "explicacion": "Si el campo inducido reforzara el cambio de flujo en lugar de oponerse a él, el efecto crecería indefinidamente sin realizar trabajo externo, violando el principio de conservación de la energía."
+        },
+        {
+          "texto": "Si el flujo aumenta, el campo inducido es «opuesto».",
+          "explicacion": "Cuando las líneas de campo que cruzan la espira aumentan en el tiempo, la corriente inducida produce un campo magnético en sentido contrario al original para tratar de reducir ese incremento."
+        },
+        {
+          "texto": "Si el flujo disminuye, el campo inducido es «igual».",
+          "explicacion": "Cuando las líneas de campo que atraviesan la espira disminuyen, la corriente inducida genera un campo magnético en el mismo sentido que el original para compensar la pérdida de flujo."
+        },
+        {
+          "texto": "Al acercar un polo norte, la espira forma «polo norte».",
+          "explicacion": "El acercamiento del imán incrementa el flujo magnético a través de la espira. Para oponerse a ese aumento, la cara de la espira enfrentada al imán se comporta como un polo norte."
+        },
+        {
+          "texto": "Los polos iguales se «repelen» para frenar el acercamiento.",
+          "explicacion": "Al enfrentarse el polo norte del imán con el polo norte generado en la espira, aparece una fuerza de repulsión magnética que se opone al movimiento de entrada del imán."
+        },
+        {
+          "texto": "Al alejar un polo norte, la espira forma «polo sur».",
+          "explicacion": "Al retirarse el imán disminuye el flujo magnético que atraviesa la espira. Para contrarrestar esa disminución, la cara de la espira enfrentada al imán actúa como un polo sur."
+        },
+        {
+          "texto": "Los polos opuestos se «atraen» para frenar el alejamiento.",
+          "explicacion": "La atracción entre el polo norte del imán y el polo sur inducido en la espira genera una fuerza que intenta retener el imán y oponerse a su salida."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico coloca una placa plana frente a un imán y luego acerca una segunda placa idéntica a una zona donde pasan el doble de líneas de campo magnético. Respecto al flujo magnético que atraviesa cada placa, se concluye que:",
+      "opts": [
+        "La segunda recibe el doble de flujo",
+        "Ambas placas tienen el mismo flujo",
+        "La segunda pierde líneas de campo",
+        "El flujo no depende de líneas",
+        "La primera tiene mayor flujo neto"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia clave es que ambas placas son idénticas, pero la segunda es atravesada por el doble de líneas de campo. El flujo magnético mide precisamente la cantidad de líneas que cruzan una superficie. Por ello, duplicar las líneas duplica el flujo. Las demás opciones fallan porque ignoran la proporcionalidad directa con el número de líneas o invierten el resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el flujo magnético sobre dos caras de una lámina, un estudiante obtiene +0,4 Wb en una orientación de la normal y −0,4 Wb al invertir la normal. Esto ocurre porque el flujo magnético:",
+      "opts": [
+        "Posee dirección y sentido propios",
+        "No admite valores con signo negativo",
+        "Cambia la intensidad del campo externo",
+        "Es escalar cuyo signo depende normal",
+        "Se transforma en una magnitud vectorial"
+      ],
+      "correct": 3,
+      "explicacion": "La evidencia es que solo al invertir el vector normal el resultado cambia de signo sin variar su valor numérico. El flujo magnético es una magnitud escalar con signo, determinado por la elección de la normal respecto al sentido del campo. Las demás opciones son incorrectas porque le atribuyen carácter vectorial, niegan el signo o alteran el campo externo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira plana de 0,4 m² se ubica dentro de un campo magnético uniforme de 2,5 T. Si el ángulo entre las líneas del campo y el vector normal a la espira es 60°, el flujo magnético que la atraviesa vale:",
+      "opts": [
+        "0,2 Wb",
+        "0,5 Wb",
+        "1,0 Wb",
+        "2,0 Wb",
+        "0,8 Wb"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica la fórmula $\\Phi = B \\times A \\times \\cos \\theta$, donde $B = 2,5$ T, $A = 0,4$ m² y $\\theta = 60^\\circ$. Sustituyendo: $\\Phi = 2,5 \\times 0,4 \\times \\cos 60^\\circ$. Primero $2,5 \\times 0,4 = 1,0$; luego $1,0 \\times 0,5 = 0,5$ Wb. El resultado 1,0 Wb omite el coseno, 0,2 Wb y 0,8 Wb cometen errores aritméticos, y 2,0 Wb duplica el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un flujo magnético de 1,8 Wb atraviesa una superficie plana de 0,6 m² inmersa en un campo magnético uniforme. Si el campo forma un ángulo de 0° con el vector normal, la magnitud del campo magnético es:",
+      "opts": [
+        "1,08 T",
+        "2,0 T",
+        "3,0 T",
+        "0,33 T",
+        "6,0 T"
+      ],
+      "correct": 2,
+      "explicacion": "De $\\Phi = B \\times A \\times \\cos \\theta$ se despeja $B = \\frac{\\Phi}{A \\times \\cos \\theta}$. Con $\\Phi = 1,8$ Wb, $A = 0,6$ m² y $\\cos 0^\\circ = 1$, se sustituye $B = \\frac{1,8}{0,6 \\times 1} = 3,0$ T. Los distractores provienen de multiplicar en vez de dividir (1,08 T), invertir la razón (0,33 T) o usar un valor erróneo de coseno o área."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámina cuadrada inclinada 60° respecto a su normal frente a un campo uniforme de 4 T es atravesada por un flujo de 0,8 Wb. El área superficial de la lámina es:",
+      "opts": [
+        "0,1 m²",
+        "0,2 m²",
+        "0,8 m²",
+        "1,6 m²",
+        "0,4 m²"
+      ],
+      "correct": 4,
+      "explicacion": "Se despeja $A = \\frac{\\Phi}{B \\times \\cos \\theta}$ de $\\Phi = B \\times A \\times \\cos \\theta$. Sustituyendo $\\Phi = 0,8$ Wb, $B = 4$ T y $\\cos 60^\\circ = 0,5$: el denominador es $4 \\times 0,5 = 2$, y $A = \\frac{0,8}{2} = 0,4$ m². El valor 0,2 m² ignora $\\cos 60^\\circ$, mientras 0,1 m² y 0,8 m² resultan de multiplicar mal por 0,5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira de 0,5 m² se encuentra en un campo magnético uniforme de 3 T y registra un flujo magnético de 0,75 Wb. El valor del coseno del ángulo entre el campo y el vector normal es:",
+      "opts": [
+        "0,50",
+        "0,25",
+        "0,75",
+        "1,00",
+        "0,15"
+      ],
+      "correct": 0,
+      "explicacion": "A partir de $\\Phi = B \\times A \\times \\cos \\theta$ se aísla $\\cos \\theta = \\frac{\\Phi}{B \\times A}$. Sustituyendo $\\Phi = 0,75$ Wb, $B = 3$ T y $A = 0,5$ m²: el denominador es $3 \\times 0,5 = 1,5$, y $\\cos \\theta = \\frac{0,75}{1,5} = 0,50$. Los demás valores surgen de no multiplicar $B$ y $A$ correctamente o tomar directamente el flujo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el registro de un laboratorio se anota $\\Phi = 2,4$ Wb y $A = 0,8$ m² para una superficie perpendicular al campo. Si se reemplazan esos datos en la fórmula del flujo para hallar $B$, la magnitud obtenida se expresa correctamente en:",
+      "opts": [
+        "weber",
+        "voltios",
+        "tesla",
+        "metros cuadrados",
+        "segundos"
+      ],
+      "correct": 2,
+      "explicacion": "En la ecuación del flujo magnético, $B$ representa el campo magnético y su unidad en el Sistema Internacional es el tesla (T). Las otras unidades corresponden al flujo (weber), a la fem (voltios), al área (metros cuadrados) y al tiempo (segundos)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita calcular el flujo magnético de una bobina plana en el Sistema Internacional. Ya conoce el campo $B$ en tesla y el ángulo respecto a la normal, pero le falta medir la extensión plana de la espira. Esa variable se mide en:",
+      "opts": [
+        "metros",
+        "tesla",
+        "weber",
+        "metros cuadrados",
+        "ohmios"
+      ],
+      "correct": 3,
+      "explicacion": "La extensión plana delimitada por la espira es el área superficial $A$, cuya unidad en el Sistema Internacional es el metro cuadrado (m²). Usar metros lineales, tesla, weber u ohmios rompería la consistencia dimensional de la fórmula del flujo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo de estudiantes mide 30° entre las líneas del campo magnético y la superficie plana de una espira, e introduce 30° en la fórmula $\\Phi = B \\times A \\times \\cos \\theta$. Respecto a ese procedimiento, es correcto afirmar que:",
+      "opts": [
+        "Deben usar 60° con la normal",
+        "Es válido porque la normal coincide",
+        "Deben usar 30° sin ninguna corrección",
+        "El ángulo correcto siempre es 90°",
+        "La normal es paralela al plano"
+      ],
+      "correct": 0,
+      "explicacion": "En la fórmula del flujo magnético, $\\theta$ es el ángulo entre el campo y el vector normal (perpendicular a la superficie). Si el campo forma 30° con el plano, forma $90^\\circ - 30^\\circ = 60^\\circ$ con la normal. Las demás opciones confunden el plano con la normal o asignan ángulos erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una práctica de medición de flujo magnético en el Sistema Internacional se evalúan tres afirmaciones:\nI. El flujo magnético debe reportarse en weber (Wb).\nII. La unidad de flujo magnético es el voltio (V).\nIII. El weber resume el efecto conjunto de campo y área.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "El enunciado I es verdadero porque el weber (Wb) es la unidad del flujo magnético en el Sistema Internacional. El III es verdadero porque expresa el efecto combinado de $B$ y $A$. El II es falso porque el voltio mide la fuerza electromotriz, no el flujo magnético."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un campo magnético uniforme de 1 T atraviesa perpendicularmente una placa plana de 1 m². Si el estudiante debe expresar el flujo obtenido en una unidad equivalente al producto de las unidades usadas, la equivalencia correcta es:",
+      "opts": [
+        "1 Wb equivale a 1 T/m²",
+        "1 Wb equivale a 1 T × m²",
+        "1 Wb equivale a 1 V/m²",
+        "1 Wb equivale a 1 T × s",
+        "1 Wb equivale a 1 m²/T"
+      ],
+      "correct": 1,
+      "explicacion": "En $\\Phi = B \\times A \\times \\cos \\theta$, el coseno no tiene unidades y se multiplican tesla (T) por metros cuadrados (m²). Por tanto, $1$ Wb $= 1$ T $\\times$ m². Las demás opciones dividen unidades o mezclan voltios y segundos de forma incorrecta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira rectangular puede girarse libremente dentro de un campo magnético uniforme de magnitud fija. Para lograr que la espira capte el mayor flujo magnético posible en su interior, el plano de la espira debe orientarse de modo que:",
+      "opts": [
+        "El campo sea paralelo a la superficie",
+        "El ángulo con la normal sea 90°",
+        "El ángulo con la normal sea 60°",
+        "El área quede fuera del campo",
+        "El campo sea perpendicular a la superficie"
+      ],
+      "correct": 4,
+      "explicacion": "Cuando el campo incide perpendicularmente a la superficie, queda paralelo al vector normal ($\\theta = 0^\\circ$) y $\\cos 0^\\circ = 1$. Así todo el producto $B \\times A$ contribuye al flujo, alcanzando su valor máximo. Las demás posiciones reducen o anulan el coseno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámina delgada se coloca dentro de un campo magnético uniforme de 5 T de manera que las líneas rozan la lámina sin cruzarla, siendo paralelas a ella. En esta situación, el flujo magnético a través de la lámina es:",
+      "opts": [
+        "0,0 Wb",
+        "5,0 Wb",
+        "2,5 Wb",
+        "1,0 Wb",
+        "10,0 Wb"
+      ],
+      "correct": 0,
+      "explicacion": "Si las líneas son paralelas a la superficie, forman $90^\\circ$ con el vector normal. Como $\\cos 90^\\circ = 0$, la fórmula $\\Phi = B \\times A \\times \\cos 90^\\circ$ da $0,0$ Wb sin importar cuán intenso sea el campo magnético de 5 T."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera imaginaria encierra completamente la mitad de un imán de barra dentro de una región con campo magnético. Si 120 unidades de flujo ingresan por la zona inferior de la esfera, el flujo magnético neto a través de toda la esfera es:",
+      "opts": [
+        "+120 unidades",
+        "−120 unidades",
+        "0 unidades",
+        "+60 unidades",
+        "+240 unidades"
+      ],
+      "correct": 2,
+      "explicacion": "En cualquier superficie cerrada, todas las líneas de campo magnético que ingresan deben salir también, cancelando sus aportes opuestos. Por eso el flujo neto siempre es 0 unidades, independientemente de cuánto entre por una parte de la esfera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al flujo neto nulo en una superficie cerrada que envuelve una región con campo magnético, analice las proposiciones:\nI. Toda línea que entra a la superficie cerrada también sale.\nII. Existen polos magnéticos aislados que retienen líneas dentro.\nIII. La ausencia de monopolos magnéticos explica que el flujo neto sea cero.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "I y III son correctas porque al no existir monopolos magnéticos donde nazcan o terminen las líneas, toda línea entrante debe salir, anulando el flujo neto. II es falsa porque contradice directamente la inexistencia de monopolos magnéticos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un investigador coloca una espira frente a un electroimán y registra en un voltímetro una fuerza electromotriz que solo aparece cuando enciende o apaga el equipo. A partir de esta observación se deduce que la inducción electromagnética requiere:",
+      "opts": [
+        "Un flujo magnético constante y elevado",
+        "Una variación temporal del flujo magnético",
+        "Ausencia total de campo magnético externo",
+        "Una espira desconectada de todo campo",
+        "Un área nula dentro del circuito"
+      ],
+      "correct": 1,
+      "explicacion": "La fem solo surge al encender o apagar el electroimán, momento en que el flujo magnético cambia en el tiempo. La inducción electromagnética genera fuerza electromotriz únicamente al variar el flujo magnético. Un flujo constante, incluso muy alto, no produce inducción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos anillos idénticos atraviesan la misma región donde el flujo magnético varía rápidamente: el anillo A es continuo y el anillo B tiene un pequeño corte abierto. Respecto a la corriente inducida, ocurrirá que:",
+      "opts": [
+        "Ambos anillos muestran igual corriente",
+        "Solo el anillo abierto conduce cargas",
+        "Ninguno presenta fuerza electromotriz",
+        "El corte duplica la corriente inducida",
+        "Solo el anillo cerrado tiene corriente"
+      ],
+      "correct": 4,
+      "explicacion": "La fem inducida impulsa el movimiento de cargas y produce corriente inducida únicamente en un circuito cerrado. Como el anillo B está abierto, no permite la circulación continua de corriente, a diferencia del anillo A."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira cerrada de cobre permanece completamente inmóvil dentro de un campo magnético uniforme sumamente intenso de 10 T durante un minuto. La corriente inducida que circula por la espira durante ese intervalo es:",
+      "opts": [
+        "Nula por falta de cambio de flujo",
+        "Máxima debido al campo muy intenso",
+        "Constante y proporcional a 10 T",
+        "Creciente durante todo el minuto",
+        "Alterna por efecto del cobre quieto"
+      ],
+      "correct": 0,
+      "explicacion": "Aunque el campo sea muy intenso (10 T), al permanecer la espira inmóvil en un campo uniforme el flujo magnético no varía en el tiempo. Sin variación de flujo, no aparece corriente inducida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira rígida permanece fija sobre una mesa y orientada siempre perpendicularmente al campo magnético generado por una bobina cercana. Si el operador aumenta gradualmente la intensidad de ese campo $B$, en la espira se observará que:",
+      "opts": [
+        "El flujo no sufre ninguna modificación",
+        "El ángulo $\\theta$ aumenta automáticamente",
+        "El flujo varía por cambio en $B$",
+        "El área de la espira disminuye",
+        "La corriente inducida es siempre nula"
+      ],
+      "correct": 2,
+      "explicacion": "Al mantenerse fijos el área y el ángulo, el cambio en el campo magnético $B$ modifica la cantidad de líneas que atraviesan la espira, haciendo variar el flujo y generando inducción electromagnética."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aro conductor flexible se coloca perpendicularmente dentro de un campo magnético uniforme que nunca cambia de intensidad. Si una persona estira lateralmente el aro reduciendo su área interna, entonces:",
+      "opts": [
+        "No hay inducción porque $B$ es fijo",
+        "Varía el flujo al cambiar el área",
+        "Se mantiene constante el número de líneas",
+        "El campo externo desaparece por completo",
+        "Se necesita un imán móvil adicional"
+      ],
+      "correct": 1,
+      "explicacion": "Aunque $B$ sea constante, reducir el área expuesta disminuye la cantidad de líneas que cruzan el aro. Esta variación del área altera el flujo magnético y genera inducción electromagnética."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa conductora cuadrada de área constante se mantiene en el mismo punto de un campo magnético uniforme, pero se inclina poco a poco desde 0° hasta 60° respecto a su normal. El flujo magnético cambia porque:",
+      "opts": [
+        "El campo pierde intensidad al girar",
+        "El área de la placa se encoge",
+        "La placa sale fuera del campo",
+        "Varía el ángulo y su coseno",
+        "Desaparece la normal de la placa"
+      ],
+      "correct": 3,
+      "explicacion": "Al cambiar la inclinación entre la placa y las líneas de campo, varía el ángulo $\\theta$ y con ello el valor de $\\cos \\theta$. Incluso con $B$ y $A$ constantes, ese cambio angular modifica el flujo magnético."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se acerca un imán recto hacia una espira cerrada y luego se detiene justo en el centro durante varios segundos. Evalúe las afirmaciones:\nI. Mientras el imán se acerca, circula corriente inducida.\nII. Mientras el imán permanece detenido, la corriente se mantiene máxima.\nIII. Si luego se aleja el imán, vuelve a aparecer corriente inducida.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "I y III son correctas porque acercar o alejar el imán varía la intensidad del campo que cruza la espira, induciendo corriente mientras dura el movimiento. II es falsa porque al detenerse el imán el flujo deja de cambiar y la corriente cesa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira de alambre gira continuamente sobre su eje dentro de una región donde el campo magnético es completamente uniforme. La razón por la cual surge una fuerza electromotriz en la espira es que:",
+      "opts": [
+        "El giro altera continuamente el ángulo $\\theta$",
+        "El campo uniforme aumenta sin límite",
+        "La espira cambia su número de vueltas",
+        "El giro elimina el vector normal",
+        "La velocidad angular anula el área"
+      ],
+      "correct": 0,
+      "explicacion": "Al rotar la espira dentro de un campo uniforme cambia continuamente el ángulo $\\theta$ entre el campo y el vector normal. Esa variación angular continua modifica el flujo magnético y genera una fuerza electromotriz inducida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un teléfono móvil apoyado sobre una base recarga su batería sin cables metálicos que los unan. Dentro del mecanismo de esta transferencia de energía, el principio físico que permite inducir tensión en la bobina receptora es:",
+      "opts": [
+        "Un flujo magnético estático e invariable",
+        "Un campo paralelo al plano receptor",
+        "La inducción por flujo magnético cambiante",
+        "La presencia de monopolos magnéticos libres",
+        "El corte eléctrico del circuito receptor"
+      ],
+      "correct": 2,
+      "explicacion": "La carga inalámbrica funciona por inducción electromagnética: un flujo magnético cambiante induce una fuerza electromotriz en el circuito receptor sin contacto directo por cables. Un flujo estático o paralelo no produciría inducción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una línea de producción, un sensor inductivo emite una señal eléctrica cada vez que una pieza metálica altera el flujo magnético cercano. Este funcionamiento se explica porque el dispositivo:",
+      "opts": [
+        "Anula toda variación de flujo cercana",
+        "Convierte cambios de flujo en señal",
+        "Funciona únicamente con flujo nulo",
+        "Requiere contacto metálico directo permanente",
+        "Mide solo campos paralelos al plano"
+      ],
+      "correct": 1,
+      "explicacion": "Los sensores inductivos aprovechan la inducción electromagnética detectando variaciones del flujo magnético que atraviesa su circuito y convirtiendo ese cambio en una señal eléctrica inducida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador logra transferir energía eléctrica entre dos bobinas cercanas que no comparten cables de conexión directa. Según la teoría estudiada, el principio físico base que hace posible esa transferencia es:",
+      "opts": [
+        "La existencia de un flujo constante",
+        "La ausencia de campo magnético externo",
+        "La variación del ángulo de reposo",
+        "La inducción electromagnética entre circuitos",
+        "La eliminación del área de las bobinas"
+      ],
+      "correct": 3,
+      "explicacion": "Los transformadores aplican la inducción electromagnética: la variación temporal del flujo magnético es el mecanismo físico base que permite transferir energía eléctrica entre circuitos cercanos sin conexión conductora directa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa que mientras el flujo en una bobina pasa de 0,1 Wb a 0,5 Wb, el voltímetro marca tensión, pero al estabilizarse en 0,5 Wb vuelve a cero. La ley que vincula directamente la fem generada con ese cambio es:",
+      "opts": [
+        "La ley de Faraday",
+        "La ley de conservación de masa",
+        "La ausencia de monopolos magnéticos",
+        "La equivalencia del metro cuadrado",
+        "La definición de flujo estático"
+      ],
+      "correct": 0,
+      "explicacion": "La ley de Faraday vincula la fuerza electromotriz inducida en un circuito con la rapidez con que varía el flujo magnético que lo atraviesa. Las otras opciones no relacionan fem inducida con variación temporal del flujo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el experimento A el flujo en una espira cambia en 0,4 Wb durante 2 s; en el experimento B cambia en 0,4 Wb durante 0,5 s. Respecto a la fem inducida obtenida en ambos casos, se cumple que:",
+      "opts": [
+        "Es igual porque ambos cambian 0,4 Wb",
+        "Es mayor en A por mayor tiempo",
+        "Es mayor en B por mayor rapidez",
+        "Es nula en ambos experimentos",
+        "No depende del tiempo transcurrido"
+      ],
+      "correct": 2,
+      "explicacion": "La fem depende de la tasa de variación temporal ($\\Delta \\Phi \\div \\Delta t$). Aunque ambos experimentos tienen igual cambio de flujo (0,4 Wb), en B ocurre en cuatro veces menos tiempo, generando una fem mayor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina de 40 espiras experimenta una variación de flujo magnético de 0,3 Wb en un intervalo de 0,6 s. De acuerdo con la ley de Faraday, la fuerza electromotriz inducida en la bobina es:",
+      "opts": [
+        "−10 V",
+        "−20 V",
+        "−40 V",
+        "−80 V",
+        "−15 V"
+      ],
+      "correct": 1,
+      "explicacion": "Se usa $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$ con $N = 40$, $\\Delta \\Phi = 0,3$ Wb y $\\Delta t = 0,6$ s. Primero $\\frac{0,3}{0,6} = 0,5$ Wb/s; luego $-40 \\times 0,5 = -20$ V. Los demás valores provienen de multiplicar mal el cociente o el número de espiras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una bobina se induce una fem de −18 V cuando el flujo magnético varía en 0,4 Wb durante 0,8 s. El número de espiras que conforman dicha bobina es:",
+      "opts": [
+        "9 espiras",
+        "18 espiras",
+        "24 espiras",
+        "36 espiras",
+        "72 espiras"
+      ],
+      "correct": 3,
+      "explicacion": "Se despeja $N = -\\frac{\\varepsilon \\times \\Delta t}{\\Delta \\Phi}$. Sustituyendo $\\varepsilon = -18$ V, $\\Delta t = 0,8$ s y $\\Delta \\Phi = 0,4$ Wb: el numerador es $-(-18 \\times 0,8) = 14,4$, y $\\frac{14,4}{0,4} = 36$ espiras. Los distractores provienen de invertir $\\Delta t$ y $\\Delta \\Phi$ o errar el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina compacta de 25 espiras registra una fem inducida de −15 V durante un intervalo de 0,5 s. La variación de flujo magnético que atravesó cada espira en ese tiempo fue:",
+      "opts": [
+        "0,15 Wb",
+        "0,30 Wb",
+        "0,60 Wb",
+        "1,20 Wb",
+        "0,75 Wb"
+      ],
+      "correct": 1,
+      "explicacion": "Se despeja $\\Delta \\Phi = -\\frac{\\varepsilon \\times \\Delta t}{N}$. Con $\\varepsilon = -15$ V, $\\Delta t = 0,5$ s y $N = 25$: numerador $-(-15 \\times 0,5) = 7,5$; luego $\\frac{7,5}{25} = 0,30$ Wb. El distractor 0,60 Wb duplica el valor y 0,75 Wb omite dividir entre 25."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina de 60 espiras sufre un cambio de flujo magnético de 0,2 Wb y genera una fem inducida de −24 V. El intervalo de tiempo durante el cual ocurrió dicho cambio fue:",
+      "opts": [
+        "0,25 s",
+        "1,0 s",
+        "2,0 s",
+        "1,5 s",
+        "0,5 s"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$ se despeja $\\Delta t = -\\frac{N \\times \\Delta \\Phi}{\\varepsilon}$. Con $N = 60$, $\\Delta \\Phi = 0,2$ Wb y $\\varepsilon = -24$ V: numerador $-(60 \\times 0,2) = -12$; luego $\\frac{-12}{-24} = 0,5$ s. Los distractores resultan de invertir la fracción o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la rapidez de cambio de flujo magnético multiplicada por el número de espiras en una bobina, la magnitud $\\varepsilon$ calculada en el Sistema Internacional queda expresada en:",
+      "opts": [
+        "weber",
+        "tesla",
+        "voltios",
+        "amperios",
+        "ohmios"
+      ],
+      "correct": 2,
+      "explicacion": "La variable $\\varepsilon$ representa la fuerza electromotriz inducida, cuya unidad en el Sistema Internacional es el voltio (V), equivalente a la tensión eléctrica que impulsa las cargas. Las otras unidades pertenecen al flujo, campo, corriente y resistencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina se modifica para duplicar sus vueltas sin alterar el cambio de flujo ni el tiempo. Analice los enunciados:\nI. La variable $N$ representa el conteo de espiras de la bobina.\nII. La variable $N$ carece de unidades físicas.\nIII. Duplicar $N$ reduce a la mitad la fem inducida.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 0,
+      "explicacion": "I y II son correctos porque $N$ es un conteo adimensional de espiras. III es falso porque en $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$, duplicar $N$ duplica la magnitud de la fem inducida en lugar de reducirla."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un experimento, el flujo magnético que atraviesa una espira pasa de un valor inicial de 0,6 Wb a un valor final de 0,2 Wb. El valor que debe sustituirse como $\\Delta \\Phi$ en la ley de Faraday es:",
+      "opts": [
+        "+0,8 Wb",
+        "+0,4 Wb",
+        "+0,2 Wb",
+        "−0,4 Wb",
+        "−0,8 Wb"
+      ],
+      "correct": 3,
+      "explicacion": "La variación de flujo magnético $\\Delta \\Phi$ es la diferencia entre el flujo final y el flujo inicial: $0,2 - 0,6 = -0,4$ Wb. El signo negativo indica que el flujo disminuyó. Sumar ambos valores (+0,8 Wb) o invertir la resta (+0,4 Wb) es incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para obtener correctamente la fuerza electromotriz en voltios con la ley de Faraday cuando el flujo está en weber, el tiempo transcurrido $\\Delta t$ de 2 minutos que reporta un cronómetro debe expresarse previamente en:",
+      "opts": [
+        "horas",
+        "minutos",
+        "segundos",
+        "weber por segundo",
+        "metros por segundo"
+      ],
+      "correct": 2,
+      "explicacion": "En el Sistema Internacional el intervalo de tiempo $\\Delta t$ debe expresarse en segundos (s) para que $\\Delta \\Phi \\div \\Delta t$ quede en weber por segundo y entregue la fem en voltios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico introduce un imán en una misma bobina dos veces: primero de forma lenta y luego de forma muy rápida hasta llegar exactamente a la misma posición. En la segunda inserción la fem inducida será:",
+      "opts": [
+        "Igual porque la posición final coincide",
+        "Menor porque actúa menos tiempo",
+        "Nula porque el movimiento es rápido",
+        "Inversa sin cambiar la magnitud",
+        "Mayor por menor intervalo $\\Delta t$"
+      ],
+      "correct": 4,
+      "explicacion": "Al llegar a la misma posición, la variación de flujo $\\Delta \\Phi$ es idéntica. Como $\\Delta t$ está en el denominador de la ley de Faraday, reducir el tiempo aumenta la rapidez de cambio y genera una fem inducida mayor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al escribir la ley de Faraday como $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$, un estudiante pregunta qué significado físico tiene el signo menos delante de la expresión. La interpretación correcta es que indica:",
+      "opts": [
+        "La fem siempre toma valores negativos",
+        "Oposición al cambio de flujo originario",
+        "Ausencia de corriente en la bobina",
+        "Pérdida total de campo magnético externo",
+        "Un error en la elección del área"
+      ],
+      "correct": 1,
+      "explicacion": "El signo negativo proviene de la ley de Lenz e indica que la fuerza electromotriz inducida actúa oponiéndose a la variación de flujo magnético que la produce, no que el valor numérico sea siempre negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una espira cerrada cuya resistencia total es de 5 Ω se induce una fuerza electromotriz de 20 V al variar el flujo magnético. La intensidad de corriente inducida que circula por la espira es:",
+      "opts": [
+        "4,0 A",
+        "0,25 A",
+        "15,0 A",
+        "100,0 A",
+        "25,0 A"
+      ],
+      "correct": 0,
+      "explicacion": "Aplicando la ley de Ohm $I = \\frac{\\varepsilon}{R}$ con $\\varepsilon = 20$ V y $R = 5$ Ω se obtiene $I = \\frac{20}{5} = 4,0$ A. Los demás valores provienen de multiplicar (100 A), invertir la división (0,25 A), restar (15 A) o sumar (25 A)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito cerrado de 8 Ω de resistencia conduce una corriente inducida de 1,5 A mientras un imán se mueve frente a él. La magnitud de la fuerza electromotriz inducida en el circuito es:",
+      "opts": [
+        "5,3 V",
+        "9,5 V",
+        "12,0 V",
+        "6,5 V",
+        "24,0 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $I = \\frac{\\varepsilon}{R}$ se despeja $\\varepsilon = I \\times R$. Sustituyendo $I = 1,5$ A y $R = 8$ Ω se calcula $\\varepsilon = 1,5 \\times 8 = 12,0$ V. Los distractores provienen de dividir, sumar, restar o duplicar incorrectamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fem inducida de 18 V logra establecer una corriente inducida de 3 A en un lazo conductor cerrado. La resistencia eléctrica total de dicho lazo es:",
+      "opts": [
+        "54 Ω",
+        "21 Ω",
+        "15 Ω",
+        "0,17 Ω",
+        "6 Ω"
+      ],
+      "correct": 4,
+      "explicacion": "A partir de $I = \\frac{\\varepsilon}{R}$ se despeja $R = \\frac{\\varepsilon}{I}$. Sustituyendo $\\varepsilon = 18$ V e $I = 3$ A se obtiene $R = \\frac{18}{3} = 6$ Ω. Las demás opciones multiplican (54 Ω), suman (21 Ω), restan (15 Ω) o invierten la división (0,17 Ω)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero desliza una varilla metálica recta a través de un campo magnético uniforme y detecta una diferencia de potencial entre sus extremos. Este fenómeno corresponde a:",
+      "opts": [
+        "Una fem de movimiento",
+        "Un flujo neto en superficie cerrada",
+        "Una ausencia total de inducción",
+        "Una resistencia eléctrica nula",
+        "Un monopolo magnético móvil"
+      ],
+      "correct": 0,
+      "explicacion": "Al desplazarse una varilla conductora a través de un campo magnético, las líneas de campo barridas por su movimiento inducen una fuerza electromotriz entre sus extremos, denominada fem de movimiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una varilla conductora de 1,5 m de longitud se desplaza perpendicularmente a un campo magnético uniforme de 0,4 T con una rapidez constante de 6 m/s. La fem inducida entre los extremos de la varilla es:",
+      "opts": [
+        "1,8 V",
+        "3,6 V",
+        "7,2 V",
+        "4,0 V",
+        "0,6 V"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica $\\varepsilon = B \\times L \\times v$ con $B = 0,4$ T, $L = 1,5$ m y $v = 6$ m/s. Primero $0,4 \\times 1,5 = 0,6$; luego $0,6 \\times 6 = 3,6$ V. Los demás valores omiten un factor o aplican mal el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una varilla de 0,8 m se mueve a 5 m/s en forma perpendicular a un campo magnético uniforme y genera una fem inducida de 12 V. La intensidad de dicho campo magnético es:",
+      "opts": [
+        "1,5 T",
+        "2,0 T",
+        "3,0 T",
+        "4,0 T",
+        "6,0 T"
+      ],
+      "correct": 2,
+      "explicacion": "Se despeja $B = \\frac{\\varepsilon}{L \\times v}$. Con $\\varepsilon = 12$ V, $L = 0,8$ m y $v = 5$ m/s: el denominador es $0,8 \\times 5 = 4$; luego $B = \\frac{12}{4} = 3,0$ T. Los demás valores surgen de dividir erróneamente por un solo factor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor recto se desplaza a 4 m/s perpendicularmente a un campo uniforme de 2,5 T y genera una fem de movimiento de 6 V. La longitud del conductor expuesta al campo es:",
+      "opts": [
+        "0,3 m",
+        "0,4 m",
+        "1,2 m",
+        "2,4 m",
+        "0,6 m"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\varepsilon = B \\times L \\times v$ se despeja $L = \\frac{\\varepsilon}{B \\times v}$. Sustituyendo $\\varepsilon = 6$ V, $B = 2,5$ T y $v = 4$ m/s: el denominador es $2,5 \\times 4 = 10$; luego $L = \\frac{6}{10} = 0,6$ m. Los distractores provienen de multiplicar mal $B$ y $v$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una varilla conductora de 2 m se desplaza perpendicularmente en un campo uniforme de 0,5 T produciendo una fem inducida de 5 V. La rapidez con la que se mueve la varilla es:",
+      "opts": [
+        "5,0 m/s",
+        "2,5 m/s",
+        "10,0 m/s",
+        "1,0 m/s",
+        "4,0 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "Se despeja $v = \\frac{\\varepsilon}{B \\times L}$. Con $\\varepsilon = 5$ V, $B = 0,5$ T y $L = 2$ m: el denominador es $0,5 \\times 2 = 1$; luego $v = \\frac{5}{1} = 5,0$ m/s. Los demás resultados surgen de dividir solo entre 2 o entre 0,5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a las variables de la fórmula de fem de movimiento $\\varepsilon = B \\times L \\times v$, evalúe las proposiciones:\nI. $L$ representa el largo del conductor medido en metros.\nII. $v$ es la rapidez perpendicular al campo en m/s.\nIII. $L$ debe medirse en metros cuadrados.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 2,
+      "explicacion": "I y II son correctas según la definición de fem de movimiento. III es falsa porque $L$ es longitud lineal en metros (m), no área superficial en metros cuadrados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa que una espira conductora siempre reacciona frenando la variación de flujo magnético que provoca su corriente inducida. Esta conducta física responde directamente a:",
+      "opts": [
+        "La ausencia de resistencia eléctrica",
+        "La ley de Lenz",
+        "La nulidad del flujo en esferas",
+        "La equivalencia del weber",
+        "La independencia respecto al tiempo"
+      ],
+      "correct": 1,
+      "explicacion": "La ley de Lenz establece que la corriente inducida genera su propio campo magnético orientado para oponerse al cambio de flujo que la originó. Las demás opciones no explican la oposición a la variación de flujo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio ya calculó que la fem en una bobina vale 12 V mediante la ley de Faraday, pero necesita saber hacia qué lado circula realmente la corriente en la espira. Para resolver esto debe aplicar:",
+      "opts": [
+        "La ley de Lenz",
+        "La fórmula del flujo uniforme",
+        "La unidad weber del sistema",
+        "La ecuación de fem de movimiento",
+        "La definición de área superficial"
+      ],
+      "correct": 0,
+      "explicacion": "Mientras la ley de Faraday determina la magnitud de la fem inducida, la ley de Lenz permite determinar el sentido en que circula la corriente inducida alrededor del circuito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes afirmaciones sobre el fundamento físico de la ley de Lenz:\nI. Es consecuencia del principio de conservación de la energía.\nII. Si el campo inducido reforzara el cambio, crecería sin trabajo externo.\nIII. Contradice la conservación de la energía al frenar imanes.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I y III"
+      ],
+      "correct": 3,
+      "explicacion": "I y II son verdaderas: si el campo inducido reforzara el cambio de flujo, el efecto crecería indefinidamente sin trabajo externo, violando la conservación de la energía. III es falsa porque precisamente por oponerse se cumple dicho principio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El flujo magnético que entra verticalmente por una espira horizontal aumenta rápidamente de 0,2 Wb a 0,9 Wb. Según la ley de Lenz, el campo magnético generado por la corriente inducida apuntará:",
+      "opts": [
+        "En igual sentido al campo original",
+        "En sentido opuesto al campo original",
+        "Paralelo al plano de la espira",
+        "Con valor estrictamente igual a cero",
+        "Alternando sin depender del cambio"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando el flujo magnético aumenta en el tiempo, la corriente inducida genera un campo magnético en sentido opuesto al original para tratar de reducir ese incremento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las líneas de campo magnético que atraviesan una bobina hacia la derecha comienzan a debilitarse progresivamente. Para contrarrestar esta pérdida de flujo, el campo magnético inducido en la bobina apuntará:",
+      "opts": [
+        "Hacia la izquierda oponiéndose al original",
+        "Perpendicularmente al eje de la bobina",
+        "En igual sentido al campo original",
+        "Con intensidad nula mientras disminuye",
+        "Solo hacia fuera de la espira"
+      ],
+      "correct": 2,
+      "explicacion": "Cuando el flujo magnético disminuye, la corriente inducida genera un campo en el mismo sentido que el original (hacia la derecha en este caso) para compensar la pérdida de flujo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante empuja el polo norte de un imán de barra hacia la cara frontal de una espira conductora cerrada. De acuerdo con la ley de Lenz, la cara frontal de la espira se comportará magnéticamente como:",
+      "opts": [
+        "Un polo sur magnético",
+        "Una región magnéticamente neutra",
+        "Un monopolo sin polaridad definida",
+        "Un polo norte magnético",
+        "Un aislante sin corriente inducida"
+      ],
+      "correct": 3,
+      "explicacion": "Al acercar el polo norte del imán aumenta el flujo a través de la espira. Para oponerse a ese aumento, la cara enfrentada al imán genera un polo norte."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al acercar el polo norte de un imán a una espira cerrada, la cara enfrentada de esta forma un polo norte. La consecuencia mecánica inmediata sobre el imán que avanza es que:",
+      "opts": [
+        "Es repelido y se frena",
+        "Es atraído hacia la espira",
+        "Acelera sin oponer resistencia alguna",
+        "Se detiene por gravedad nula",
+        "Gira hasta quedar paralelo"
+      ],
+      "correct": 0,
+      "explicacion": "Al enfrentarse el polo norte del imán con el polo norte generado en la espira, ambos polos iguales se repelen y producen una fuerza que frena el acercamiento del imán."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un imán recto cuyo polo norte está frente a una espira cerrada es retirado rápidamente lejos de ella. Según la ley de Lenz, la cara de la espira que mira al imán actuará como:",
+      "opts": [
+        "Un polo norte magnético",
+        "Un polo sur magnético",
+        "Una zona sin polaridad inducida",
+        "Un imán sin variación de flujo",
+        "Un extremo de flujo constante"
+      ],
+      "correct": 1,
+      "explicacion": "Al alejarse el imán disminuye el flujo magnético que atraviesa la espira. Para contrarrestar esa disminución, la cara de la espira enfrentada al imán se comporta como un polo sur."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un imán se aleja con su polo norte mirando hacia una espira cerrada. Evalúe las proposiciones sobre este fenómeno:\nI. La cara enfrentada de la espira se comporta como polo sur.\nII. Los polos opuestos se atraen entre sí.\nIII. La fuerza magnética acelera la salida del imán.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "I y II son verdaderas: al alejar el polo norte, la espira induce un polo sur y ambos polos opuestos se atraen. III es falsa porque esa atracción busca retener el imán y frenar su alejamiento, no acelerarlo."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira plana de 0,5 m² está en un campo magnético uniforme perpendicular a su plano. Si el campo varía de 0,2 T a 1,0 T en un intervalo de 0,4 s, la magnitud de la fem inducida en la espira es:",
+      "opts": [
+        "0,5 V",
+        "1,0 V",
+        "2,0 V",
+        "0,4 V",
+        "1,2 V"
+      ],
+      "correct": 1,
+      "explicacion": "1. Flujo inicial: $\\Phi_i = B_i \\times A \\times \\cos 0^\\circ = 0,2 \\times 0,5 \\times 1 = 0,1$ Wb.\n2. Flujo final: $\\Phi_f = 1,0 \\times 0,5 \\times 1 = 0,5$ Wb.\n3. Variación de flujo: $\\Delta \\Phi = 0,5 - 0,1 = 0,4$ Wb.\n4. Ley de Faraday ($N = 1$): $|\\varepsilon| = 1 \\times \\frac{0,4}{0,4} = 1,0$ V."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se mantiene una espira cerrada frente a un electroimán cuya corriente aumenta primero, luego queda constante y finalmente disminuye.",
+      "proposiciones": [
+        {
+          "texto": "Mientras el flujo aumenta, el campo inducido es opuesto al original.",
+          "correct": true
+        },
+        {
+          "texto": "Cuando el flujo permanece constante, la corriente inducida alcanza su máximo.",
+          "correct": false
+        },
+        {
+          "texto": "Al disminuir el flujo, el campo inducido coincide con el original.",
+          "correct": true
+        }
+      ],
+      "explicacion": "La ley de Lenz establece oposición al cambio de flujo: campo opuesto si aumenta (verdadero) y campo igual si disminuye (verdadero). Cuando el flujo permanece constante no existe corriente inducida (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una espira gira dentro de un campo uniforme de modo que pasa de ser perpendicular a quedar paralela a las líneas; su flujo pasa de ser ___1___ a ser ___2___ y esa variación del ángulo genera una ___3___.",
+      "opts": [
+        [
+          "máximo",
+          "nulo",
+          "fem inducida"
+        ],
+        [
+          "nulo",
+          "máximo",
+          "fem inducida"
+        ],
+        [
+          "máximo",
+          "constante",
+          "superficie cerrada"
+        ],
+        [
+          "escalar",
+          "negativo",
+          "resistencia fija"
+        ],
+        [
+          "mínimo",
+          "nulo",
+          "ausencia de fem"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Cuando el campo es perpendicular a la superficie ($\\theta = 0^\\circ$) el flujo es máximo; cuando es paralelo ($\\theta = 90^\\circ$) el flujo es nulo. Al cambiar el ángulo cambia el flujo y se produce una fem inducida."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación realizada en un circuito con varilla móvil ($B = 1$ T, $L = 1$ m, $R = 2$ Ω) con la consecuencia física correcta:",
+      "columnaA": [
+        "1. Mover la varilla a 4 m/s perpendicular al campo",
+        "2. Mantener la varilla completamente en reposo",
+        "3. Duplicar la rapidez de la varilla a 8 m/s"
+      ],
+      "columnaB": [
+        "a) Fem nula y corriente inducida cero",
+        "b) Fem de 4 V y corriente de 2 A",
+        "c) Fem de 8 V y corriente de 4 A"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. $\\varepsilon = 1 \\times 1 \\times 4 = 4$ V e $I = 4 \\div 2 = 2$ A (1b).\n2. Si $v = 0$, $\\varepsilon = 0$ e $I = 0$ (2a).\n3. Si $v = 8$ m/s, $\\varepsilon = 8$ V e $I = 8 \\div 2 = 4$ A (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina de 20 espiras y resistencia total 8 Ω sufre una variación de flujo magnético de 0,4 Wb durante 0,5 s. La magnitud de la corriente inducida que circula por la bobina es:",
+      "opts": [
+        "1,0 A",
+        "4,0 A",
+        "2,0 A",
+        "0,5 A",
+        "8,0 A"
+      ],
+      "correct": 2,
+      "explicacion": "1. Ley de Faraday: $|\\varepsilon| = N \\times \\frac{\\Delta \\Phi}{\\Delta t} = 20 \\times \\frac{0,4}{0,5} = 20 \\times 0,8 = 16$ V.\n2. Ley de Ohm: $I = \\frac{\\varepsilon}{R} = \\frac{16}{8} = 2,0$ A."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina de 10 espiras, área 0,2 m² y resistencia 4 Ω se orienta con su normal paralela a un campo que pasa de 0,5 T a 2,5 T en 0,5 s. La corriente inducida en la bobina es:",
+      "opts": [
+        "0,5 A",
+        "1,0 A",
+        "4,0 A",
+        "2,0 A",
+        "8,0 A"
+      ],
+      "correct": 3,
+      "explicacion": "1. $\\Delta B = 2,5 - 0,5 = 2,0$ T.\n2. $\\Delta \\Phi = \\Delta B \\times A \\times \\cos 0^\\circ = 2,0 \\times 0,2 \\times 1 = 0,4$ Wb.\n3. $|\\varepsilon| = 10 \\times \\frac{0,4}{0,5} = 8$ V.\n4. $I = \\frac{8}{4} = 2,0$ A."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un imán recto se acerca con su polo norte hacia una espira conductora cerrada de 5 Ω de resistencia primero lentamente y luego muy rápido.",
+      "proposiciones": [
+        {
+          "texto": "En el acercamiento rápido la magnitud de la fem inducida es mayor.",
+          "correct": true
+        },
+        {
+          "texto": "La cara de la espira enfrentada al imán actúa como polo sur.",
+          "correct": false
+        },
+        {
+          "texto": "La fuerza magnética frena el avance del imán hacia la espira.",
+          "correct": true
+        },
+        {
+          "texto": "Si el imán queda inmóvil dentro de la espira persiste la corriente.",
+          "correct": false
+        }
+      ],
+      "explicacion": "A menor tiempo $\\Delta t$, mayor fem inducida (verdadero). Al acercar un polo norte se induce un polo norte (falso que sea sur) que lo repele y frena (verdadero). Si queda quieto, no hay cambio de flujo ni corriente (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una espira de área fija perpendicular al campo, al reducir a la mitad el intervalo de tiempo de un mismo cambio de campo, la fem inducida ___1___ y, si la resistencia no cambia, la corriente inducida también ___2___.",
+      "opts": [
+        [
+          "se reduce a la mitad",
+          "se duplica"
+        ],
+        [
+          "se duplica",
+          "se duplica"
+        ],
+        [
+          "permanece constante",
+          "se anula"
+        ],
+        [
+          "se duplica",
+          "se reduce a la mitad"
+        ],
+        [
+          "se anula",
+          "permanece constante"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "Por ley de Faraday, reducir $\\Delta t$ a la mitad duplica el cociente $\\Delta \\Phi \\div \\Delta t$, duplicando la fem. Por ley de Ohm ($I = \\varepsilon \\div R$), con resistencia constante la corriente también se duplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una varilla conductora de 0,5 m se desliza a 6 m/s perpendicularmente a un campo uniforme de 2 T cerrando un circuito de 3 Ω. Si luego se quiere obtener la misma corriente duplicando la resistencia a 6 Ω sin cambiar $B$ ni $L$, la rapidez deberá ser:",
+      "opts": [
+        "3 m/s",
+        "6 m/s",
+        "9 m/s",
+        "12 m/s",
+        "18 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Fem inicial: $\\varepsilon_1 = 2 \\times 0,5 \\times 6 = 6$ V.\n2. Corriente inicial: $I = \\frac{6}{3} = 2$ A.\n3. Nueva fem requerida ($R = 6$ Ω): $\\varepsilon_2 = I \\times R = 2 \\times 6 = 12$ V.\n4. Nueva rapidez: $v = \\frac{12}{2 \\times 0,5} = 12$ m/s."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación con la espira cerrada frente a un campo magnético con el efecto físico correcto:",
+      "columnaA": [
+        "1. Flujo perpendicular que aumenta de 0,2 a 0,8 Wb",
+        "2. Polo norte del imán alejándose de la espira",
+        "3. Espira paralela al campo que permanece inmóvil"
+      ],
+      "columnaB": [
+        "a) Flujo nulo sin corriente inducida",
+        "b) Campo inducido opuesto al campo original",
+        "c) Espira presenta polo sur y atrae al imán"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Si el flujo aumenta, el campo inducido es opuesto (1b).\n2. Al alejar un polo norte, se forma polo sur y atrae al imán (2c).\n3. Si es paralela e inmóvil, el flujo es nulo y no hay corriente (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira de 0,4 m² está dentro de un campo de 3 T inclinado 60° respecto a su normal. En 0,2 s el campo cae uniformemente hasta 0 T. Evalúe:\nI. El flujo magnético inicial es 0,6 Wb.\nII. La variación de flujo es −0,6 Wb.\nIII. La fem inducida vale 3,0 V.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. $\\Phi_i = 3 \\times 0,4 \\times \\cos 60^\\circ = 1,2 \\times 0,5 = 0,6$ Wb (I correcta).\n2. $\\Delta \\Phi = 0 - 0,6 = -0,6$ Wb (II correcta).\n3. $\\varepsilon = -1 \\times \\frac{-0,6}{0,2} = 3,0$ V (III correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una práctica, un grupo expresa el flujo en T×m², el tiempo en segundos y calcula la fem en una bobina de 30 vueltas.",
+      "proposiciones": [
+        {
+          "texto": "La unidad T × m² equivale exactamente al weber (Wb).",
+          "correct": true
+        },
+        {
+          "texto": "Si la variación de flujo es nula, la fem vale 30 V.",
+          "correct": false
+        },
+        {
+          "texto": "El signo negativo de Faraday expresa la oposición descrita por Lenz.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1 Wb = 1 T × m² (verdadero). Si $\\Delta \\Phi = 0$, la fem es 0 V sin importar las 30 vueltas (falso). El signo menos proviene de la ley de Lenz (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una varilla conductora de 1,2 m forma parte de un circuito cerrado de 6 Ω dentro de un campo magnético uniforme perpendicular de 0,5 T. Para sostener una corriente inducida constante de 0,5 A, la rapidez de la varilla debe ser:",
+      "opts": [
+        "2,5 m/s",
+        "3,0 m/s",
+        "5,0 m/s",
+        "6,0 m/s",
+        "10,0 m/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Ley de Ohm despejada: $\\varepsilon = I \\times R = 0,5 \\times 6 = 3,0$ V.\n2. Despeje de rapidez: $v = \\frac{\\varepsilon}{B \\times L} = \\frac{3,0}{0,5 \\times 1,2} = \\frac{3,0}{0,6} = 5,0$ m/s."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El signo negativo de la ley de Faraday proviene de la ley de ___1___, la cual es consecuencia de la ___2___ de la energía y establece que al alejar un polo norte la espira induce un ___3___.",
+      "opts": [
+        [
+          "Faraday",
+          "generación",
+          "polo norte"
+        ],
+        [
+          "Ohm",
+          "conservación",
+          "polo sur"
+        ],
+        [
+          "Lenz",
+          "conservación",
+          "polo sur"
+        ],
+        [
+          "Lenz",
+          "pérdida",
+          "polo norte"
+        ],
+        [
+          "Faraday",
+          "conservación",
+          "campo opuesto"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "El signo negativo proviene de la ley de Lenz, basada en la conservación de la energía. Al alejar un polo norte, el flujo disminuye y la espira forma un polo sur para oponerse al alejamiento."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada afirmación teórica con su justificación física correspondiente:",
+      "columnaA": [
+        "1. El flujo neto en una superficie cerrada es siempre cero",
+        "2. En una espira quieta dentro de campo fijo no hay corriente",
+        "3. El flujo a través de una lámina paralela al campo se anula"
+      ],
+      "columnaB": [
+        "a) El ángulo con la normal es 90° y cos 90° = 0",
+        "b) No existen monopolos magnéticos aislados",
+        "c) La variación temporal del flujo magnético es cero"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Sin monopolos magnéticos, toda línea que entra a una superficie cerrada sale (1b).\n2. Si $\\Delta \\Phi = 0$, la ley de Faraday da fem nula (2c).\n3. Campo paralelo al plano implica $\\theta = 90^\\circ$ y $\\cos 90^\\circ = 0$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos bobinas idénticas de 50 espiras y 10 Ω se someten a un cambio de flujo en 0,5 s: en la bobina X el flujo pasa de 0 a 0,4 Wb y en la Y pasa de 0,6 a 0,2 Wb. Evalúe:\nI. Ambas bobinas generan fem de igual magnitud (40 V).\nII. La corriente inducida en cada bobina es de 4 A.\nIII. Los campos inducidos en X e Y tienen igual sentido.\nSon correctas:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. $|\\Delta \\Phi_X| = 0,4$ Wb y $|\\Delta \\Phi_Y| = 0,4$ Wb, así $|\\varepsilon| = 50 \\times \\frac{0,4}{0,5} = 40$ V (I correcta).\n2. $I = \\frac{40}{10} = 4$ A (II correcta).\n3. En X el flujo aumenta (campo inducido opuesto) y en Y disminuye (campo inducido igual), así que III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una espira flexible de resistencia 5 Ω permanece perpendicular a un campo uniforme de 2 T. Durante 0,4 s su área se reduce uniformemente de 0,8 m² a 0,3 m². La corriente inducida en la espira durante esa contracción es:",
+      "opts": [
+        "0,25 A",
+        "0,50 A",
+        "1,00 A",
+        "2,50 A",
+        "5,00 A"
+      ],
+      "correct": 1,
+      "explicacion": "1. $\\Delta A = 0,3 - 0,8 = -0,5$ m².\n2. $\\Delta \\Phi = B \\times \\Delta A \\times \\cos 0^\\circ = 2 \\times (-0,5) \\times 1 = -1,0$ Wb.\n3. $\\varepsilon = -1 \\times \\frac{-1,0}{0,4} = 2,5$ V.\n4. $I = \\frac{2,5}{5} = 0,50$ A."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante afirma que al dejar caer un imán con el polo norte hacia abajo a través de una espira cerrada de cobre, el campo inducido lo impulsará hacia abajo para aumentar la corriente.",
+      "proposiciones": [
+        {
+          "texto": "Al acercarse el imán, la cara superior de la espira es un polo norte.",
+          "correct": true
+        },
+        {
+          "texto": "La repulsión entre polos iguales frena la caída del imán.",
+          "correct": true
+        },
+        {
+          "texto": "Si el campo inducido acelerara el imán, se violaría la conservación de la energía.",
+          "correct": true
+        },
+        {
+          "texto": "Una vez que el imán se aleja por debajo, la espira lo sigue repeliendo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Al acercar el norte se induce un polo norte arriba que repele y frena el imán (1 y 2 verdaderas). Reforzar el cambio violaría la conservación de la energía (3 verdadera). Al alejarse disminuye el flujo y se forma un polo opuesto que lo atrae (4 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si una varilla conductora de longitud $L$ cruza un campo $B$ con rapidez $v$ dentro de un circuito de resistencia $R$, al duplicar $B$ y reducir $v$ a la mitad la fem inducida ___1___ y, si además se duplica $R$, la corriente inducida ___2___.",
+      "opts": [
+        [
+          "se duplica",
+          "se duplica"
+        ],
+        [
+          "se reduce a la mitad",
+          "permanece igual"
+        ],
+        [
+          "permanece igual",
+          "se reduce a la mitad"
+        ],
+        [
+          "permanece igual",
+          "se duplica"
+        ],
+        [
+          "se duplica",
+          "permanece igual"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. $\\varepsilon' = (2B) \\times L \\times (v/2) = B \\times L \\times v = \\varepsilon$, por lo que la fem permanece igual.\n2. $I' = \\frac{\\varepsilon}{2R} = \\frac{I}{2}$, de modo que la corriente se reduce a la mitad."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada escenario físico con la ley o expresión que permite resolverlo directamente:",
+      "columnaA": [
+        "1. Varilla de 1 m que cruza perpendicular un campo a 3 m/s",
+        "2. Determinar el sentido de giro de la corriente en una espira",
+        "3. Bobina fija de 100 vueltas sometida a un campo cambiante"
+      ],
+      "columnaB": [
+        "a) Ley de Faraday: $\\varepsilon = -N \\times \\frac{\\Delta \\Phi}{\\Delta t}$",
+        "b) Fem de movimiento: $\\varepsilon = B \\times L \\times v$",
+        "c) Ley de Lenz por oposición al cambio de flujo"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Una varilla móvil perpendicular a $B$ usa la fem de movimiento $\\varepsilon = B \\times L \\times v$ (1b).\n2. El sentido de la corriente se halla con la ley de Lenz (2c).\n3. Una bobina de $N$ vueltas con flujo variable usa la ley de Faraday (3a)."
+    }
+  ]
+}

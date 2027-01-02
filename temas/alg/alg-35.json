@@ -1,0 +1,943 @@
+{
+  "curso": "Álgebra",
+  "tema": "Ecuaciones logarítmicas",
+  "glosario": {
+    "argumento": "Expresión dentro del logaritmo que recibe la operación.",
+    "base": "Número que se eleva para obtener el argumento.",
+    "logaritmo": "Exponente que genera el argumento desde la base.",
+    "inyectividad": "Asignación de valores distintos a argumentos positivos distintos.",
+    "raíz extraña": "Solución algebraica que invalida algún logaritmo inicial.",
+    "variable auxiliar": "Símbolo temporal que sustituye una expresión repetida.",
+    "constante": "Valor numérico fijo sin incógnita."
+  },
+  "theory": [
+    {
+      "titulo": "Definición",
+      "puntos": [
+        {
+          "texto": "Una «ecuación logarítmica» contiene la incógnita en el argumento.",
+          "explicacion": "La incógnita aparece dentro de la expresión a la cual se aplica el logaritmo, lo que obliga a respetar el dominio real de esa operación antes de despejar."
+        },
+        {
+          "texto": "Una «ecuación logarítmica» también puede llevar incógnita en la base.",
+          "explicacion": "Cuando la incógnita ocupa la posición de la base, además de resolver la igualdad algebraica se deben imponer las restricciones propias de toda base logarítmica válida."
+        },
+        {
+          "texto": "El «resultado real» de un logaritmo puede ser cualquier número real.",
+          "explicacion": "La positividad se exige únicamente al argumento y a la base; el valor obtenido puede ser positivo, negativo o cero porque representa un exponente."
+        },
+        {
+          "texto": "La notación «log» representa un logaritmo en base 10.",
+          "explicacion": "Cuando no se escribe una base explícita junto a log, se sobreentiende que la base utilizada en toda la ecuación es 10."
+        },
+        {
+          "texto": "La notación «ln» representa un logaritmo en base e.",
+          "explicacion": "Esta abreviatura señala que la base fija del logaritmo es el número e, manteniendo las mismas condiciones de existencia y propiedades que cualquier otra base válida."
+        }
+      ]
+    },
+    {
+      "titulo": "Condiciones de existencia",
+      "puntos": [
+        {
+          "texto": "La «base válida» de todo logaritmo es positiva y distinta de 1.",
+          "explicacion": "Esta restricción garantiza que la operación logarítmica esté definida en los números reales y que cada argumento positivo corresponda a un exponente único."
+        },
+        {
+          "texto": "El «argumento válido» de todo logaritmo es estrictamente positivo.",
+          "explicacion": "Ningún valor de la incógnita que vuelva cero o negativo el argumento permite calcular el logaritmo dentro de los números reales."
+        },
+        {
+          "texto": "El «conjunto de valores admisibles» intersecta todas las restricciones originales.",
+          "explicacion": "Se establece antes de aplicar cualquier simplificación o propiedad, porque agrupar términos puede ocultar valores prohibidos y favorecer la aparición de soluciones extrañas."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuación por definición",
+      "puntos": [
+        {
+          "texto": "La igualdad $\\log_a(x) = c$ equivale a la potencia $a^c = x$.",
+          "explicacion": "Esta forma elemental se aplica cuando existe un solo logaritmo igualado a una constante. Funciona porque el logaritmo aísla el exponente que genera el argumento desde la base."
+        },
+        {
+          "texto": "La ecuación $\\log_x(a) = c$ exige una base positiva distinta de 1.",
+          "explicacion": "Cuando la incógnita está en la base, el paso a potencia puede entregar raíces algebraicas negativas o iguales a 1 que deben descartarse por incumplir la definición."
+        }
+      ]
+    },
+    {
+      "titulo": "Principio de inyectividad",
+      "puntos": [
+        {
+          "texto": "Si $\\log_a(f) = \\log_a(g)$, los argumentos $f$ y $g$ coinciden.",
+          "explicacion": "Se aplica cuando ambos miembros se reducen a un único logaritmo de igual base. Funciona porque la función logarítmica asigna valores distintos a argumentos positivos diferentes."
+        },
+        {
+          "texto": "Toda «constante» $c$ equivale al logaritmo $\\log_a(a^c)$.",
+          "explicacion": "Esta reescritura permite convertir términos independientes en logaritmos con la misma base que el resto de la ecuación, habilitando después la igualación de argumentos."
+        },
+        {
+          "texto": "Los argumentos «$f$ y $g$» deben ser positivos al inicio.",
+          "explicacion": "La igualación solo conserva validez dentro del dominio de la ecuación original; si un valor hallado hace nulo o negativo alguno de los dos argumentos, queda descartado."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades operativas",
+      "puntos": [
+        {
+          "texto": "El «logaritmo del producto» convierte una suma en un solo logaritmo.",
+          "explicacion": "Cuando varios logaritmos comparten la misma base y se suman, se agrupan multiplicando sus argumentos para reducir ambos miembros a una sola expresión logarítmica."
+        },
+        {
+          "texto": "El «logaritmo del cociente» convierte una resta en un solo logaritmo.",
+          "explicacion": "Cuando dos logaritmos de igual base se restan, se unifican dividiendo sus argumentos en el mismo orden, facilitando el despeje posterior."
+        },
+        {
+          "texto": "En el «logaritmo de potencia» el exponente baja multiplicando.",
+          "explicacion": "Esta propiedad mueve el exponente del argumento hacia afuera como factor multiplicativo, permitiendo simplificar términos o agrupar coeficientes antes de igualar logaritmos."
+        },
+        {
+          "texto": "La expresión $\\log_a(x + y)$ no equivale a sumar logaritmos.",
+          "explicacion": "La suma dentro del argumento no se separa en logaritmos individuales; la conversión a suma ocurre únicamente cuando los argumentos se multiplican entre sí."
+        },
+        {
+          "texto": "Cada «argumento original» debe ser positivo por separado.",
+          "explicacion": "No basta con que el producto o cociente combinado sea positivo después de agrupar. Exigir positividad en cada término inicial evita aceptar raíces extrañas al pasar a ecuaciones polinómicas."
+        }
+      ]
+    },
+    {
+      "titulo": "Bases distintas",
+      "puntos": [
+        {
+          "texto": "El «cambio de base» divide $\\log_c(x)$ entre $\\log_c(a)$.",
+          "explicacion": "Se aplica cuando la ecuación mezcla logaritmos con bases diferentes. Permite reescribir todos los términos bajo una misma base válida para luego operar o igualar argumentos."
+        },
+        {
+          "texto": "La «base auxiliar» $c$ debe ser positiva y distinta de 1.",
+          "explicacion": "Cualquier nueva base elegida en el cambio de base debe respetar las mismas condiciones de existencia que todo logaritmo real."
+        },
+        {
+          "texto": "El «exponente de la base» divide al logaritmo resultante.",
+          "explicacion": "Cuando una base puede expresarse como potencia de otra, extraer ese exponente como divisor simplifica la unificación de bases sin requerir operaciones adicionales."
+        }
+      ]
+    },
+    {
+      "titulo": "Cambio de variable",
+      "puntos": [
+        {
+          "texto": "El «cambio de variable» sustituye un logaritmo repetido por un símbolo.",
+          "explicacion": "Se utiliza cuando el mismo logaritmo aparece repetido en varios términos, transformando la ecuación logarítmica en una ecuación algebraica más simple, que suele ser de segundo grado."
+        },
+        {
+          "texto": "El «retorno» a la variable original permite verificar las raíces.",
+          "explicacion": "Después de resolver la ecuación auxiliar, se deshace la sustitución para despejar la incógnita original y comprobar que cada valor cumpla el dominio inicial."
+        }
+      ]
+    },
+    {
+      "titulo": "Verificación de soluciones",
+      "puntos": [
+        {
+          "texto": "Una «raíz extraña» vuelve nulo o negativo algún logaritmo inicial.",
+          "explicacion": "Estas soluciones surgen al transformar la ecuación en expresiones algebraicas o polinómicas que amplían el dominio respecto de la igualdad original."
+        },
+        {
+          "texto": "La «comprobación obligatoria» valida cada raíz en las restricciones iniciales.",
+          "explicacion": "Solo forman parte del conjunto solución aquellos valores que mantienen estrictamente positivos todos los argumentos y válidas todas las bases de la ecuación de partida."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos vecinos",
+      "puntos": [
+        {
+          "texto": "La «ecuación exponencial» ubica la incógnita únicamente en el exponente.",
+          "explicacion": "Es un tipo de ecuación distinto pero estrechamente ligado, porque aplicar logaritmos en ambos miembros permite bajar la incógnita desde el exponente para despejarla."
+        },
+        {
+          "texto": "La «inecuación logarítmica» cambia de sentido con bases entre 0 y 1.",
+          "explicacion": "A diferencia de la ecuación logarítmica que mantiene una igualdad exacta, la desigualdad requiere vigilar si la base es menor que 1 antes de comparar argumentos."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante clasifica cuatro igualdades escritas en su cuaderno:\nI. $\\log_2(x + 3) = 5$\nII. $x\\log_2(8) = 9$\nIII. $\\log_5(2x - 1) = \\log_5(7)$\nSegún la ubicación de la incógnita en el argumento, son ecuaciones logarítmicas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "En I la incógnita $x$ está dentro de $(x + 3)$ y en III dentro de $(2x - 1)$, por lo que ambas son ecuaciones logarítmicas. En II la incógnita $x$ solo multiplica al número $\\log_2(8) = 3$, siendo una ecuación lineal común. El distractor Solo I omite III; I y II, II y III, y I, II y III confunden un factor externo con un argumento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la igualdad $\\log_x(16) = 4$ para clasificarla correctamente, la decisión matemática adecuada es considerarla",
+      "opts": [
+        "Ecuación logarítmica con incógnita en base",
+        "Igualdad lineal con coeficiente fraccionario",
+        "Expresión exponencial de exponente fijo",
+        "Ecuación cuadrática sin restricción real",
+        "Logaritmo común de base decimal"
+      ],
+      "correct": 0,
+      "explicacion": "La variable $x$ ocupa la posición de la base del logaritmo, lo que define una ecuación logarítmica con incógnita en la base y exige restricciones de base válida. Las demás opciones ignoran la posición de la incógnita o confunden el tipo de ecuación y su base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela una escala con $\\log_2(x) = -3$ y duda si existe solución real. Respecto de ese resultado negativo, la afirmación correcta es que",
+      "opts": [
+        "Resulta imposible porque todo logaritmo crece",
+        "Es válido pues el resultado es libre",
+        "Solo sirve si la base vale diez",
+        "Obliga a cambiar el argumento a negativo",
+        "Anula el conjunto de valores admisibles"
+      ],
+      "correct": 1,
+      "explicacion": "La positividad se exige al argumento y a la base, mientras que el resultado representa un exponente y puede ser negativo, cero o positivo. En $\\log_2(x) = -3$ se obtiene $x = 2^{-3} = 1/8$, que sí es positivo. Los distractores confunden el signo del resultado con la restricción del argumento o la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una medición se obtiene $\\log(x - 5) = 2$ sin base escrita. Para hallar el valor de $x$ que cumple la igualdad, este equivale a",
+      "opts": [
+        "95",
+        "15",
+        "25",
+        "105",
+        "100"
+      ],
+      "correct": 3,
+      "explicacion": "Al no mostrarse base junto a log, la base es 10. Por definición, $x - 5 = 10^2 = 100$, de modo que $x = 105$. El valor 95 resta 5 en vez de sumar; 25 confunde la base con 5 y calcula $5^2$; 15 usa $10+5$; 100 olvida despejar el $-5$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fórmula presenta la ecuación $\\ln(3x - 2) = 0$. Al identificar la base implícita de la notación y despejar la incógnita, el valor de $x$ es",
+      "opts": [
+        "0",
+        "2/3",
+        "2",
+        "e",
+        "1"
+      ],
+      "correct": 4,
+      "explicacion": "La notación ln indica base $e$, y cualquier base positiva elevada a 0 resulta 1. Por ello, $3x - 2 = e^0 = 1$, de donde $3x = 3$ y $x = 1$. El distractor 0 sale de igualar $3x - 2$ a $-2$; 2/3 iguala el argumento a 0; $e$ confunde $e^0$ con $e$; 2 surge de sumar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $\\log_{x-2}(9) = 2$, se requiere determinar qué valores de $x$ permiten que la base sea válida en los reales; la condición correcta es",
+      "opts": [
+        "Solo x mayor que cero",
+        "x mayor que dos sin tres",
+        "x mayor o igual que dos",
+        "Todo x distinto de tres",
+        "x mayor que tres siempre"
+      ],
+      "correct": 1,
+      "explicacion": "Una base válida debe ser positiva y distinta de 1, por lo que $x - 2 > 0$ y $x - 2 \\neq 1$. De allí resulta $x > 2$ y $x \\neq 3$, es decir, mayor que dos sin incluir tres. Los distractores olvidan restar el 2, omiten excluir el 3, permiten base cero o descartan valores entre 2 y 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista evalúa la expresión $\\log_3(8 - 2x)$ dentro de una ecuación. El mayor número entero que mantiene el argumento estrictamente positivo es",
+      "opts": [
+        "2",
+        "4",
+        "3",
+        "5",
+        "1"
+      ],
+      "correct": 2,
+      "explicacion": "El argumento debe cumplir $8 - 2x > 0$, es decir, $8 > 2x$ y $x < 4$. Como la desigualdad es estricta, 4 anula el argumento; el mayor entero válido es 3. Elegir 4 incluye el cero prohibido; 5 vuelve negativo el argumento; 2 y 1 no son el mayor entero posible."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la ecuación $\\log_2(x - 1) + \\log_2(5 - x) = 3$, el estudiante fija el conjunto de valores admisibles antes de simplificar; dicho conjunto está formado por",
+      "opts": [
+        "Valores entre uno y cinco abiertos",
+        "Todos los reales menores que cinco",
+        "Todos los reales mayores que uno",
+        "Valores entre uno y cinco cerrados",
+        "Unión de menores que cinco y uno"
+      ],
+      "correct": 0,
+      "explicacion": "El conjunto de valores admisibles intersecta las restricciones originales: $x - 1 > 0$ da $x > 1$ y $5 - x > 0$ da $x < 5$. Su intersección es el intervalo abierto entre 1 y 5. Las otras opciones consideran solo una restricción, incluyen extremos donde el argumento es cero o usan unión en lugar de intersección."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al transformar la ecuación $\\log_3(2x + 1) = 2$ mediante la definición elemental de logaritmo, el valor de $x$ que verifica la igualdad es",
+      "opts": [
+        "3",
+        "9",
+        "5",
+        "8",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "Aplicando $\\log_a(x) = c$ equivalente a $a^c = x$, se obtiene $2x + 1 = 3^2 = 9$. Al despejar, $2x = 8$ y $x = 4$. El distractor 3 resulta de usar $3 \\times 2 + 1$; 5 suma 1 en vez de restar; 8 olvida dividir entre 2; 9 omite todo el despeje posterior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $\\log_x(16) = 2$ aparecen dos raíces algebraicas al pasar a la forma potencial $x^2 = 16$. Respecto de esas raíces, se cumple que",
+      "opts": [
+        "Ambas son soluciones válidas en reales",
+        "Ninguna verifica la ecuación potencial",
+        "Solo menos cuatro resulta aceptable",
+        "Solo cuatro cumple la base válida",
+        "La ecuación exige añadir base diez"
+      ],
+      "correct": 3,
+      "explicacion": "De $x^2 = 16$ resultan $x = 4$ y $x = -4$. Como $x$ es la base del logaritmo, debe ser positiva y distinta de 1; por ello se descarta $-4$ y solo $4$ es solución válida. Los distractores aceptan una base negativa, rechazan la solución correcta o añaden requisitos ajenos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $\\log_5(3x - 2) = \\log_5(x + 6)$, ambos miembros tienen igual base. Al aplicar el principio de inyectividad, el valor de $x$ obtenido es",
+      "opts": [
+        "1",
+        "4",
+        "3",
+        "2",
+        "8"
+      ],
+      "correct": 1,
+      "explicacion": "Por inyectividad en base 5, se igualan los argumentos: $3x - 2 = x + 6$. Restando $x$ y sumando 2 resulta $2x = 8$, por lo que $x = 4$. Además, ambos argumentos valen 10, que es positivo. Los otros valores nacen de errores de signo al transponer términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para igualar bases en la ecuación $\\log_2(x) = 3$, el número 3 debe reescribirse como logaritmo en base 2. La expresión equivalente correcta es",
+      "opts": [
+        "$\\log_2(8)$",
+        "$\\log_2(6)$",
+        "$\\log_2(9)$",
+        "$\\log_2(3)$",
+        "$\\log_2(12)$"
+      ],
+      "correct": 0,
+      "explicacion": "Toda constante $c$ equivale a $\\log_a(a^c)$. Con base $a = 2$ y $c = 3$, se obtiene $\\log_2(2^3) = \\log_2(8)$. El distractor $\\log_2(6)$ multiplica $2 \\times 3$; $\\log_2(9)$ calcula $3^2$; $\\log_2(3)$ conserva la constante sin elevarla; $\\log_2(12)$ combina erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al igualar los argumentos en $\\log_4(x - 5) = \\log_4(5 - x)$ se halla $x = 5$. Evaluando si los argumentos iniciales son positivos, se concluye que",
+      "opts": [
+        "Cinco es solución única y válida",
+        "Cualquier número mayor que cinco sirve",
+        "No existe solución real admisible",
+        "La base cuatro invalida el despeje",
+        "Debe cambiarse ambos miembros a base diez"
+      ],
+      "correct": 2,
+      "explicacion": "Al sustituir $x = 5$ en los argumentos iniciales, tanto $x - 5$ como $5 - x$ valen 0. Como los argumentos deben ser estrictamente positivos, $x = 5$ no pertenece al dominio y la ecuación no tiene solución real. Los distractores aceptan el argumento cero o atribuyen el fallo a la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una estudiante reduce la suma $\\log_2(x) + \\log_2(x - 2) = 3$ usando la propiedad del producto. La ecuación algebraica que resulta al agrupar y aplicar definición es",
+      "opts": [
+        "$2x - 2 = 8$",
+        "$x(x - 2) = 9$",
+        "$x(x - 2) = 6$",
+        "$x + (x - 2) = 8$",
+        "$x(x - 2) = 8$"
+      ],
+      "correct": 4,
+      "explicacion": "La suma de logaritmos en base 2 se convierte en $\\log_2(x(x - 2)) = 3$. Al aplicar la definición con $2^3 = 8$, resulta $x(x - 2) = 8$. Las opciones con $2x - 2$ o $x + (x - 2)$ suman argumentos en lugar de multiplicarlos; 6 y 9 provienen de calcular mal $2^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se presenta la ecuación $\\log_3(x + 6) - \\log_3(x) = 1$. Al aplicar correctamente el logaritmo del cociente y luego la definición, el valor de $x$ es",
+      "opts": [
+        "2",
+        "6",
+        "4",
+        "3",
+        "1"
+      ],
+      "correct": 3,
+      "explicacion": "La resta en base 3 equivale a $\\log_3((x + 6)/x) = 1$. Por definición, $(x + 6)/x = 3^1 = 3$, de donde $x + 6 = 3x$, luego $2x = 6$ y $x = 3$. Ambos argumentos son positivos ($9$ y $3$). Los demás valores surgen de invertir la división o errar el despeje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expresión $2\\log_5(x) = \\log_5(25)$, un alumno analiza tres pasos:\nI. Subir el factor 2 como exponente da $\\log_5(x^2) = \\log_5(25)$.\nII. Bajar el exponente en $\\log_5(25) = \\log_5(5^2)$ da $2\\log_5(5)$.\nIII. Tras igualar $\\log_5(x) = \\log_5(5)$, la raíz $x = 5$ cumple el dominio.\nSon correctos los enunciados",
+      "opts": [
+        "I, II y III",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "Los tres enunciados aplican bien la propiedad de potencia y la restricción de dominio. En I el coeficiente entra como exponente; en II se extrae el exponente 2 de $5^2$; en III se simplifica $\\log_5(x) = \\log_5(5)$ y $x = 5 > 0$ verifica el argumento original."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al intentar resolver $\\log_2(x + 4) = 3$, un compañero escribe $\\log_2(x) + \\log_2(4) = 3$. El error cometido en esa transformación consiste en que",
+      "opts": [
+        "Solo puede separarse una resta interna",
+        "La suma interna no se separa",
+        "El exponente tres debe dividirse primero",
+        "La base dos exige multiplicar resultados",
+        "El término cuatro requiere signo negativo"
+      ],
+      "correct": 1,
+      "explicacion": "La propiedad operativa relaciona un producto de argumentos con la suma de logaritmos; $\\log_a(x + y)$ nunca equivale a $\\log_a(x) + \\log_a(y)$. De hecho, $x + 4 = 8$ da $x = 4$, mientras el error llevaría a $4x = 8$ y $x = 2$. Los distractores proponen reglas inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al agrupar $\\log_2(x) + \\log_2(x - 2) = 3$ se obtienen las raíces algebraicas $x = 4$ y $x = -2$. Aunque $(-2)(-4) = 8 > 0$, la raíz $x = -2$ se descarta porque",
+      "opts": [
+        "El producto agrupado resulta menor que ocho",
+        "La base dos prohíbe raíces pares",
+        "Cada argumento inicial debe ser positivo",
+        "Toda ecuación cuadrática admite una raíz",
+        "El cambio de signo altera la constante"
+      ],
+      "correct": 2,
+      "explicacion": "No basta que el producto combinado sea positivo: en la ecuación inicial, $x = -2$ vuelve negativos tanto $x$ como $x - 2$ por separado. Por ello se rechaza como raíz extraña y solo queda $x = 4$. Los distractores inventan condiciones sobre paridad o número de raíces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para unificar la ecuación $\\log_4(x) + \\log_2(x) = 3$ hacia base 2, se aplica la fórmula de cambio de base a $\\log_4(x)$. La fracción equivalente obtenida es",
+      "opts": [
+        "$\\log_2(4)/\\log_2(x)$",
+        "$\\log_2(x)/4$",
+        "$\\log_2(x) - \\log_2(4)$",
+        "$\\log_2(4x)$",
+        "$\\log_2(x)/\\log_2(4)$"
+      ],
+      "correct": 4,
+      "explicacion": "Según el cambio de base, $\\log_a(x) = \\log_c(x)/\\log_c(a)$. Con $a = 4$ y nueva base $c = 2$, resulta $\\log_2(x)/\\log_2(4)$. Invertir numerador y denominador genera el primer distractor; restar, multiplicar o dividir entre 4 directamente confunde propiedades distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante quiere transformar $\\log_3(x)$ mediante cambio de base y analiza cuatro posibles bases auxiliares:\nI. $c = 10$\nII. $c = 1$\nIII. $c = 2$\nIV. $c = -3$\nSolo son válidas como base auxiliar",
+      "opts": [
+        "I y II",
+        "III y IV",
+        "II y IV",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La base auxiliar $c$ debe ser positiva y distinta de 1. Por eso $c = 10$ (I) y $c = 2$ (III) sí son válidas, mientras $c = 1$ (II) y $c = -3$ (IV) violan las condiciones de existencia. Las combinaciones restantes incluyen al menos una base inválida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $\\log_9(x) = 1$, sabiendo que $9 = 3^2$, al extraer el exponente de la base se obtiene una expresión equivalente en base 3 igual a",
+      "opts": [
+        "$\\log_3(x)/2 = 1$",
+        "$2\\log_3(x) = 1$",
+        "$\\log_3(x) - 2 = 1$",
+        "$\\log_3(x/2) = 1$",
+        "$\\log_3(x) = 1/2$"
+      ],
+      "correct": 0,
+      "explicacion": "El exponente de la base divide al logaritmo resultante: como $9 = 3^2$, $\\log_9(x)$ equivale a $\\log_3(x)/2$. Igualando a 1 se tiene $\\log_3(x)/2 = 1$ (que da $x = 9$). Multiplicar por 2 confunde exponente del argumento con exponente de la base; los demás alteran la operación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Ante la ecuación $(\\log_2(x))^2 - 3\\log_2(x) + 2 = 0$, se define $t = \\log_2(x)$. La ecuación algebraica más simple que permite continuar es",
+      "opts": [
+        "$2t - 3t + 2 = 0$",
+        "$t^2 - 3t^2 + 2 = 0$",
+        "$t^2 - 3t + 2 = 0$",
+        "$t - 3t + 2 = 0$",
+        "$2^t - 3t + 2 = 0$"
+      ],
+      "correct": 2,
+      "explicacion": "Al sustituir cada aparición de $\\log_2(x)$ por $t$, el cuadrado del logaritmo se vuelve $t^2$ y el segundo término $-3t$, obteniendo $t^2 - 3t + 2 = 0$. El distractor $2t$ confunde potencia con factor; los demás aplican mal la sustitución."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al usar $t = \\log_3(x)$ en una ecuación se obtuvieron los valores auxiliares $t = 1$ y $t = 2$. Después de efectuar el retorno a la variable original, el producto de las raíces $x$ es",
+      "opts": [
+        "3",
+        "27",
+        "9",
+        "6",
+        "81"
+      ],
+      "correct": 1,
+      "explicacion": "Al retornar a $t = \\log_3(x)$, para $t = 1$ resulta $x = 3^1 = 3$ y para $t = 2$ resulta $x = 3^2 = 9$. Ambas son positivas y su producto es $3 \\times 9 = 27$. El distractor 6 multiplica $3 \\times 2$; 9 es solo una raíz; 81 eleva mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Después de transformar una ecuación logarítmica en una ecuación cuadrática se obtienen tres candidatos:\nI. Un valor que vuelve cero un argumento inicial.\nII. Un valor que deja negativos dos argumentos.\nIII. Un valor que vuelve todos los argumentos positivos.\nCalifican como raíces extrañas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "Toda raíz extraña anula o vuelve negativo algún logaritmo de la ecuación de partida. Por ello I y II describen raíces extrañas, mientras III sí satisface el dominio real de los logaritmos. Los distractores excluyen el caso nulo o incluyen erróneamente el caso válido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante resuelve una ecuación con $\\log_2(x - 3)$ y obtiene $x = 7$ y $x = 1$. Antes de entregar su conjunto solución, el paso obligatorio es",
+      "opts": [
+        "Promediar ambas raíces para obtener una",
+        "Evaluar las raíces en la cuadrática",
+        "Aceptar ambas por venir de igualación",
+        "Verificar cada raíz en restricciones iniciales",
+        "Cambiar el signo del valor menor"
+      ],
+      "correct": 3,
+      "explicacion": "La comprobación obligatoria consiste en evaluar cada raíz en todas las restricciones iniciales: $x = 7$ da argumento $4 > 0$ (válida), mientras $x = 1$ da $-2 < 0$ (descartada). Probar en la ecuación cuadrática ya transformada no detecta raíces extrañas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio observa la igualdad $2^{x + 1} = 10$ y nota que la incógnita solo está en el exponente. La estrategia que vincula este tipo vecino con los logaritmos consiste en",
+      "opts": [
+        "Aplicar logaritmos para bajar la incógnita",
+        "Dividir ambos miembros entre el exponente",
+        "Igualar el exponente directo a diez",
+        "Elevar ambos miembros a base cero",
+        "Eliminar la base dos sin compensar"
+      ],
+      "correct": 0,
+      "explicacion": "En una ecuación exponencial la incógnita ocupa el exponente. Aplicar logaritmos en ambos miembros permite usar la propiedad de potencia para bajar la incógnita y despejarla de forma algebraica. Las demás opciones alteran la igualdad sin fundamento válido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan tres afirmaciones sobre una inecuación logarítmica con base $1/2$:\nI. La base se ubica entre 0 y 1.\nII. Al comparar argumentos se invierte la desigualdad.\nIII. Se mantiene el mismo sentido que en base 2.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "La base $1/2$ cumple $0 < 1/2 < 1$, lo que corresponde al caso donde una inecuación logarítmica cambia el sentido de la desigualdad al pasar a comparar argumentos. Por ello I y II son correctas, mientras III contradice ese comportamiento."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver la ecuación $\\log_2(x) + \\log_2(x - 2) = 3$, primero se agrupa mediante el logaritmo del producto, luego se aplica la definición y finalmente se filtran las raíces con las restricciones iniciales. El valor único de $x$ que forma el conjunto solución es",
+      "opts": [
+        "2",
+        "3",
+        "6",
+        "4",
+        "8"
+      ],
+      "correct": 3,
+      "explicacion": "1. Restricciones iniciales: $x > 0$ y $x - 2 > 0$, por lo que $x > 2$.\n2. Agrupando por producto: $\\log_2(x(x - 2)) = 3$.\n3. Por definición: $x(x - 2) = 2^3 = 8$, entonces $x^2 - 2x - 8 = 0$, es decir $(x - 4)(x + 2) = 0$.\n4. Las raíces son $4$ y $-2$.\n5. Verificando $x > 2$: se descarta $-2$ y queda únicamente $x = 4$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza la igualdad $\\log(x - 1) = -1$ junto con la condición de base válida. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La base implícita del logaritmo es igual a 10.",
+          "correct": true
+        },
+        {
+          "texto": "No existe solución porque el resultado es negativo.",
+          "correct": false
+        },
+        {
+          "texto": "El valor de x que verifica la igualdad es 1,1.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. La notación log sin subíndice indica base 10.\n2. El resultado $-1$ es válido porque representa un exponente real.\n3. Por definición: $x - 1 = 10^{-1} = 0,1$, entonces $x = 1,1$, cuyo argumento $0,1$ es positivo."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $\\log_3(x - 1) = 2$, el número 2 se reescribe como $\\log_3($___1___$)$. Por inyectividad, $x - 1$ iguala a ___2___, por lo que $x$ vale ___3___.",
+      "opts": [
+        [
+          "9",
+          "9",
+          "10"
+        ],
+        [
+          "6",
+          "6",
+          "7"
+        ],
+        [
+          "8",
+          "8",
+          "9"
+        ],
+        [
+          "9",
+          "6",
+          "7"
+        ],
+        [
+          "6",
+          "9",
+          "10"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Reescribimos la constante $2$ en base 3: $2 = \\log_3(3^2) = \\log_3(9)$.\n2. Por inyectividad: $x - 1 = 9$.\n3. Despejamos: $x = 10$, que mantiene el argumento $10 - 1 = 9 > 0$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada ecuación con el valor de $x$ obtenido al aplicar la propiedad correspondiente:",
+      "columnaA": [
+        "1. $\\log_4(x) = 2$",
+        "2. $\\log_2(x^2) = 4$",
+        "3. $\\log_9(x) = 1/2$"
+      ],
+      "columnaB": [
+        "a) $x = 3$",
+        "b) $x = 16$",
+        "c) $x = 4$ (tomando $x > 0$)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. De $\\log_4(x) = 2$, por definición $x = 4^2 = 16$ (1b).\n2. De $\\log_2(x^2) = 4$, bajando el exponente $2\\log_2(x) = 4$, luego $\\log_2(x) = 2$ y $x = 4$ para $x > 0$ (2c).\n3. De $\\log_9(x) = 1/2$, con $9 = 3^2$, $\\log_3(x)/2 = 1/2$, entonces $\\log_3(x) = 1$ y $x = 3$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para la ecuación $\\log_5(2x + 5) - \\log_5(x - 1) = 1$, se agrupa con la propiedad del cociente y se resuelve verificando los argumentos iniciales. El valor de $x$ obtenido es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "10/3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Restricciones: $2x + 5 > 0$ y $x - 1 > 0$, por lo que $x > 1$.\n2. Por cociente: $\\log_5((2x + 5)/(x - 1)) = 1$.\n3. Por definición: $(2x + 5)/(x - 1) = 5^1 = 5$.\n4. Operando: $2x + 5 = 5x - 5$, luego $10 = 3x$ y $x = 10/3 \\approx 3,33$.\n5. Verificación: $10/3 > 1$, cumple ambas restricciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor mide un factor positivo $x$ que cumple $\\log(x + 18) - \\log(x) = 1$ en escala decimal. Aplicando la propiedad del cociente y verificando el dominio, el valor de $x$ registrado es",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "6",
+        "9"
+      ],
+      "correct": 1,
+      "explicacion": "1. Restricciones: $x > 0$ y $x + 18 > 0$, por lo que $x > 0$.\n2. Notación decimal significa base 10; por cociente: $\\log((x + 18)/x) = 1$.\n3. Por definición: $(x + 18)/x = 10^1 = 10$.\n4. Despejando: $x + 18 = 10x$, luego $18 = 9x$ y $x = 2$.\n5. Verificación: $2 > 0$, válido."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El tiempo $t$ (en horas, con $t > 2$) de enfriamiento de una pieza cumple $\\ln(t - 2) + \\ln(t) = \\ln(8)$. Evalúe las proposiciones sobre esta situación:",
+      "proposiciones": [
+        {
+          "texto": "La base implícita en toda la ecuación es el número e.",
+          "correct": true
+        },
+        {
+          "texto": "Al agrupar los logaritmos se obtiene t(t - 2) = 8.",
+          "correct": true
+        },
+        {
+          "texto": "El tiempo t = -2 es válido porque (-2)(-4) = 8.",
+          "correct": false
+        },
+        {
+          "texto": "La única solución física válida es t = 4 horas.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. ln indica base $e$.\n2. Por producto e inyectividad: $t(t - 2) = 8$, dando $t^2 - 2t - 8 = 0$ con raíces $4$ y $-2$.\n3. Aunque $(-2)(-4) = 8$, $t = -2$ incumple la positividad de cada argumento original.\n4. Solo $t = 4$ cumple $t > 2$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El número de muestras $x$ cumple $(\\log_2(x))^2 - 5\\log_2(x) + 6 = 0$. Con $t = \\log_2(x)$, se obtiene $t^2 - 5t + 6 = 0$, cuyas raíces son $t =$ ___1___ y $t =$ ___2___. Al retornar, la mayor cantidad de muestras es $x =$ ___3___.",
+      "opts": [
+        [
+          "2",
+          "3",
+          "8"
+        ],
+        [
+          "1",
+          "4",
+          "16"
+        ],
+        [
+          "2",
+          "3",
+          "6"
+        ],
+        [
+          "3",
+          "2",
+          "4"
+        ],
+        [
+          "1",
+          "6",
+          "64"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Factorizando $t^2 - 5t + 6 = (t - 2)(t - 3) = 0$, obtenemos $t = 2$ y $t = 3$.\n2. Al retornar a $\\log_2(x) = t$: para $t = 2$, $x = 2^2 = 4$; para $t = 3$, $x = 2^3 = 8$.\n3. La mayor cantidad de muestras es $x = 8$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En distintos módulos de un laboratorio aparecen tres modelos. Relacione cada modelo con el valor que resuelve la incógnita:",
+      "columnaA": [
+        "1. Presión: $\\log_4(p) + \\log_2(p) = 3$",
+        "2. Volumen: $\\log_9(v) = 1$",
+        "3. Altura: $2^h = 16$"
+      ],
+      "columnaB": [
+        "a) $v = 9$",
+        "b) $p = 4$",
+        "c) $h = 4$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Con $4 = 2^2$, $\\log_2(p)/2 + \\log_2(p) = 3$, entonces $(3/2)\\log_2(p) = 3$, luego $\\log_2(p) = 2$ y $p = 4$ (1b).\n2. De $\\log_9(v) = 1$, por definición $v = 9^1 = 9$ (2a).\n3. Aplicando $\\log_2$ en $2^h = 16$, $h = \\log_2(16) = 4$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La tasa entera $x$ de un índice financiero cumple $\\log_{x-1}(25) = 2$. Después de resolver y descartar valores que no sean base válida, el valor de $x$ que corresponde al índice es",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct": 2,
+      "explicacion": "1. Condición de base válida: $x - 1 > 0$ y $x - 1 \\neq 1$, entonces $x > 1$ y $x \\neq 2$.\n2. Por definición: $(x - 1)^2 = 25$.\n3. Extrayendo raíz: $x - 1 = 5$ o $x - 1 = -5$, dando $x = 6$ o $x = -4$.\n4. Se descarta $-4$ porque no cumple $x > 1$; queda $x = 6$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante resuelve $\\log_3(x) + \\log_3(x + 6) = 3$ convirtiendo el 3 en $\\log_3(27)$, igualando argumentos por inyectividad y filtrando con el dominio. La única solución real de la ecuación es",
+      "opts": [
+        "2",
+        "12",
+        "6",
+        "9",
+        "3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Restricciones iniciales: $x > 0$ y $x + 6 > 0$, por lo tanto $x > 0$.\n2. Por producto y reescritura de constante: $\\log_3(x(x + 6)) = \\log_3(27)$.\n3. Por inyectividad: $x^2 + 6x - 27 = 0$, luego $(x + 9)(x - 3) = 0$.\n4. Las raíces son $3$ y $-9$.\n5. Verificando $x > 0$: se descarta $-9$ y queda $x = 3$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para resolver $\\log_2(x - 1) = \\log_2(5) - \\log_2(x - 5)$, un alumno transforma a $(x - 1)(x - 5) = 5$ y halla $x = 6$ y $x = 0$. Analice el procedimiento:",
+      "proposiciones": [
+        {
+          "texto": "El conjunto de valores admisibles es x mayor que 5.",
+          "correct": true
+        },
+        {
+          "texto": "Reescribir la resta como cociente y multiplicar cruzado da (x - 1)(x - 5) = 5.",
+          "correct": true
+        },
+        {
+          "texto": "La raíz x = 0 es válida porque el producto da 5.",
+          "correct": false
+        },
+        {
+          "texto": "La ecuación tiene una sola solución real: x = 6.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Restricciones: $x - 1 > 0$ y $x - 5 > 0$, cuya intersección es $x > 5$.\n2. Por cociente e inyectividad: $x - 1 = 5/(x - 5)$, que equivale a $(x - 1)(x - 5) = 5$ para $x \\neq 5$.\n3. Desarrollando: $x^2 - 6x + 5 = 5$, luego $x(x - 6) = 0$ con raíces $0$ y $6$.\n4. Verificando $x > 5$: se descarta $0$ por raíz extraña y queda solo $x = 6$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $\\log_4(x) + \\log_2(x) = 6$, como $4 = 2^2$, el exponente de la base divide al logaritmo dando $\\log_2(x)/$___1___$+ \\log_2(x) = 6$. Al sumar términos se obtiene $\\log_2(x) =$ ___2___, por lo que $x =$ ___3___.",
+      "opts": [
+        [
+          "2",
+          "3",
+          "8"
+        ],
+        [
+          "2",
+          "4",
+          "16"
+        ],
+        [
+          "4",
+          "4",
+          "16"
+        ],
+        [
+          "2",
+          "4",
+          "8"
+        ],
+        [
+          "4",
+          "3",
+          "16"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. El exponente $2$ de la base $4 = 2^2$ divide al logaritmo: $\\log_4(x) = \\log_2(x)/2$.\n2. Sumando: $(1/2 + 1)\\log_2(x) = (3/2)\\log_2(x) = 6$, entonces $\\log_2(x) = 4$.\n3. Por definición: $x = 2^4 = 16$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada paso erróneo cometido al resolver ecuaciones logarítmicas con la regla que corrige dicho fallo:",
+      "columnaA": [
+        "1. Separar $\\log_2(x + 3)$ en $\\log_2(x) + \\log_2(3)$",
+        "2. Usar base auxiliar $c = 1$ en cambio de base",
+        "3. Aceptar $x = -3$ en $\\log_3(x^2) = 2$ sin mirar $\\log_3(x)$"
+      ],
+      "columnaB": [
+        "a) Cada argumento original debe ser positivo por separado",
+        "b) La suma dentro del argumento no se separa",
+        "c) La base auxiliar debe ser distinta de 1"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. $\\log_a(x + y)$ nunca equivale a sumar logaritmos (1b).\n2. Toda base auxiliar en cambio de base debe ser positiva y distinta de 1 (2c).\n3. El dominio exige revisar cada argumento inicial por separado antes de aceptar raíces (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la ecuación $2\\log_5(x) = \\log_5(x + 6)$, se aplica la propiedad de potencia, luego inyectividad y finalmente la comprobación de dominio. El valor de $x$ que cumple la ecuación es",
+      "opts": [
+        "3",
+        "2",
+        "1",
+        "4",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Restricciones iniciales: $x > 0$ y $x + 6 > 0$, entonces $x > 0$.\n2. Por potencia: $\\log_5(x^2) = \\log_5(x + 6)$.\n3. Por inyectividad: $x^2 - x - 6 = 0$, es decir $(x - 3)(x + 2) = 0$.\n4. Raíces: $3$ y $-2$.\n5. Verificando $x > 0$: se descarta $-2$ y queda únicamente $x = 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la ecuación $(\\log_2(x))^2 - 2\\log_4(x) = 2$, primero se unifica $\\log_4(x)$ a base 2, luego se aplica $t = \\log_2(x)$ y finalmente se retorna verificando el dominio. El producto de las soluciones reales válidas de $x$ es",
+      "opts": [
+        "1",
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "correct": 2,
+      "explicacion": "1. Restricción: $x > 0$.\n2. Como $4 = 2^2$, $\\log_4(x) = \\log_2(x)/2$, entonces $2\\log_4(x) = \\log_2(x)$.\n3. Con $t = \\log_2(x)$: $t^2 - t - 2 = 0$, es decir $(t - 2)(t + 1) = 0$, dando $t = 2$ y $t = -1$.\n4. Al retornar: $x = 2^2 = 4$ y $x = 2^{-1} = 1/2$, ambas positivas.\n5. Producto: $4 \\times (1/2) = 2$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan tres expresiones con la misma base $1/2$: la ecuación $\\log_{1/2}(x) = -2$, la ecuación exponencial $(1/2)^x = 4$ y la inecuación $\\log_{1/2}(x) > -2$. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La ecuación logarítmica tiene como solución x = 4.",
+          "correct": true
+        },
+        {
+          "texto": "La ecuación exponencial se resuelve aplicando logaritmos y da x = -2.",
+          "correct": true
+        },
+        {
+          "texto": "La inecuación conserva el sentido al escribir x > 4.",
+          "correct": false
+        },
+        {
+          "texto": "La inecuación exige además la restricción x > 0.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En $\\log_{1/2}(x) = -2$, $x = (1/2)^{-2} = 4$.\n2. En $(1/2)^x = 4$, tomando $\\log_{1/2}$ da $x = \\log_{1/2}(4) = -2$.\n3. Por estar la base entre 0 y 1, la inecuación cambia de sentido: $x < 4$.\n4. Además el argumento debe ser positivo, por lo que $0 < x < 4$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para $\\log_2(x - 1) + \\log_2(x + 1) = 3$, el conjunto de valores admisibles es $x >$ ___1___. Al agrupar por producto y pasar a potencia se obtiene $x^2 =$ ___2___. Después de descartar la raíz extraña, la única solución es $x =$ ___3___.",
+      "opts": [
+        [
+          "-1",
+          "9",
+          "3"
+        ],
+        [
+          "1",
+          "9",
+          "-3"
+        ],
+        [
+          "1",
+          "8",
+          "3"
+        ],
+        [
+          "0",
+          "9",
+          "-3"
+        ],
+        [
+          "1",
+          "9",
+          "3"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Restricciones: $x - 1 > 0$ ($x > 1$) y $x + 1 > 0$ ($x > -1$); su intersección es $x > 1$.\n2. Agrupando: $\\log_2((x - 1)(x + 1)) = 3$, luego $x^2 - 1 = 8$, entonces $x^2 = 9$.\n3. Raíces: $3$ y $-3$. Verificando $x > 1$, se descarta $-3$ y queda $x = 3$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Analice las restricciones de dominio y base de cada ecuación. Relacione cada caso con el número de soluciones reales que admite:",
+      "columnaA": [
+        "1. $\\log_x(16) = 2$",
+        "2. $\\log_3(x - 4) = \\log_3(4 - x)$",
+        "3. $\\log_2(x^2) = 4$"
+      ],
+      "columnaB": [
+        "a) Dos soluciones reales distintas",
+        "b) Ninguna solución real",
+        "c) Una sola solución real"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. En $\\log_x(16) = 2$, $x^2 = 16$ da $4$ y $-4$, pero por ser base solo vale $4$ (una solución: 1c).\n2. En $\\log_3(x - 4) = \\log_3(4 - x)$, igualar argumentos da $x = 4$, que vuelve cero ambos argumentos (ninguna solución: 2b).\n3. En $\\log_2(x^2) = 4$, $x^2 = 16$ da $4$ y $-4$; ambos hacen $x^2 = 16 > 0$ (dos soluciones: 3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ecuación $\\log_2(x) + \\log_4(x) + \\log_2(2) = 4$, se unifican todos los términos a base 2, se convierte el valor conocido y se resuelve verificando la condición $x > 0$. El valor de $x$ que verifica la igualdad es",
+      "opts": [
+        "2",
+        "16",
+        "8",
+        "4",
+        "32"
+      ],
+      "correct": 3,
+      "explicacion": "1. Restricción: $x > 0$.\n2. Como $4 = 2^2$, $\\log_4(x) = \\log_2(x)/2$; además $\\log_2(2) = 1$.\n3. Sustituyendo: $\\log_2(x) + \\log_2(x)/2 + 1 = 4$.\n4. Operando: $(3/2)\\log_2(x) = 3$, entonces $\\log_2(x) = 2$.\n5. Por definición: $x = 2^2 = 4$, que cumple $x > 0$."
+    }
+  ]
+}

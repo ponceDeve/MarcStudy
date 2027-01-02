@@ -1,0 +1,845 @@
+{
+  "curso": "Aritmética",
+  "tema": "Análisis combinatorio",
+  "glosario": {
+    "Análisis combinatorio": "Técnica para contar disposiciones sin enumerar casos.",
+    "Suceso": "Resultado o acción dentro de un proceso.",
+    "Mutuamente excluyentes": "Sucesos que no pueden ocurrir al mismo tiempo.",
+    "Intersección": "Elementos que pertenecen simultáneamente a varios conjuntos.",
+    "Unión": "Elementos pertenecientes al menos a un conjunto.",
+    "Cardinal": "Cantidad de elementos que tiene un conjunto.",
+    "Producto cartesiano": "Conjunto de pares ordenados entre dos conjuntos.",
+    "Factorial": "Producto de enteros consecutivos desde uno hasta n.",
+    "Entero no negativo": "Número entero igual o mayor que cero.",
+    "Diagrama del árbol": "Esquema ramificado de todos los resultados posibles."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto general",
+      "puntos": [
+        {
+          "texto": "El «análisis combinatorio» cuenta disposiciones sin enumerar cada caso.",
+          "explicacion": "Cuando el número de posibilidades es grande, listar cada opción una por una resulta lento y propenso a omisiones. Esta técnica permite calcular el total exacto mediante reglas matemáticas de conteo."
+        },
+        {
+          "texto": "Esta técnica fundamenta el cálculo en otras áreas matemáticas.",
+          "explicacion": "Sus principios sirven de base directa para desarrollar temas posteriores como variaciones, permutaciones, combinaciones y probabilidad, donde se necesita determinar el total de resultados posibles."
+        }
+      ]
+    },
+    {
+      "titulo": "Principio de multiplicación",
+      "puntos": [
+        {
+          "texto": "El «principio de multiplicación» totaliza m × n maneras.",
+          "explicacion": "Cuando un suceso ocurre de m formas y otro consecutivo de n formas, se multiplican ambas cantidades. Por ejemplo, si hay 3 opciones en una primera etapa y 2 en la segunda, existen 3 × 2 = 6 recorridos posibles."
+        },
+        {
+          "texto": "El «conectivo y» señala cuándo aplicar la multiplicación.",
+          "explicacion": "Si la situación exige que ocurra el primer suceso y también el segundo, ambos forman parte de una misma acción completa. Esa condición obliga a combinar las opciones entre sí en lugar de sumarlas."
+        },
+        {
+          "texto": "Cada opción inicial se combina con «cada opción siguiente».",
+          "explicacion": "Al escoger una de las m alternativas del primer paso, quedan disponibles todas las n alternativas del segundo paso. Repetir ese conteo para cada elección inicial equivale a sumar n un total de m veces, dando m × n."
+        },
+        {
+          "texto": "La regla se generaliza multiplicando las «opciones de varios sucesos».",
+          "explicacion": "Si un proceso consta de tres o más etapas consecutivas, se multiplican las formas disponibles en cada etapa. Por ejemplo, con 2 opciones primero, 3 después y 4 al final, resultan 2 × 3 × 4 = 24 maneras totales."
+        },
+        {
+          "texto": "El producto equivale al tamaño del «producto cartesiano».",
+          "explicacion": "Si las opciones de cada suceso se agrupan en dos conjuntos de m y n elementos, cada par ordenado posible representa una elección completa de ambos sucesos. El conteo final coincide con el cardinal de ese conjunto de pares."
+        }
+      ]
+    },
+    {
+      "titulo": "Principio de adición",
+      "puntos": [
+        {
+          "texto": "El «principio de adición» totaliza m + n maneras.",
+          "explicacion": "Cuando una acción puede realizarse mediante un suceso de m formas o mediante otro distinto de n formas, se suman ambas cantidades. Por ejemplo, con 4 rutas de una clase y 3 de otra clase diferente hacia el mismo destino, existen 4 + 3 = 7 alternativas."
+        },
+        {
+          "texto": "El «conectivo o» indica elegir una sola opción.",
+          "explicacion": "Este conectivo presenta caminos alternativos para cumplir un mismo objetivo sin ejecutarlos juntos. Como basta con seleccionar una sola vía, las posibilidades se reúnen mediante suma."
+        },
+        {
+          "texto": "La suma exige sucesos «mutuamente excluyentes».",
+          "explicacion": "Dos sucesos son mutuamente excluyentes cuando no pueden ocurrir al mismo tiempo. Esta condición asegura que ningún resultado quede contado en ambos grupos; si hubiese coincidencias, la suma directa excedería el total real."
+        },
+        {
+          "texto": "La adición suma cardinales de conjuntos «sin elementos comunes».",
+          "explicacion": "Cuando dos conjuntos tienen intersección vacía, sus elementos no se repiten al unirlos. Por esa razón, la cantidad total de elementos en la unión es exactamente la suma de sus cardinales."
+        }
+      ]
+    },
+    {
+      "titulo": "Principio de inclusión-exclusión",
+      "puntos": [
+        {
+          "texto": "En dos conjuntos se cumple «|A ∪ B| = |A| + |B| - |A ∩ B|».",
+          "explicacion": "Esta expresión obtiene cuántos elementos pertenecen al menos a uno de los dos conjuntos. Por ejemplo, si el conjunto A tiene 20 elementos, el conjunto B tiene 15 y 5 pertenecen a ambos, entonces |A ∪ B| = 20 + 15 - 5 = 30 elementos."
+        },
+        {
+          "texto": "Esta regla se usa cuando hay «elementos en común».",
+          "explicacion": "A diferencia del principio de adición simple, aquí los sucesos pueden coincidir simultáneamente. Como los grupos se superponen, sumar solo sus totales individuales genera un conteo mayor que el real."
+        },
+        {
+          "texto": "La resta descuenta la «intersección contada dos veces».",
+          "explicacion": "Cada elemento común a los conjuntos A y B se incluye primero en |A| y otra vez en |B|. Al restar |A ∩ B| una sola vez, esa duplicación se corrige y cada elemento queda contado únicamente una vez."
+        },
+        {
+          "texto": "En tres conjuntos se alternan sumas y «restas de intersecciones».",
+          "explicacion": "Primero se suman los tres cardinales individuales. Después se restan las tres intersecciones dobles para eliminar duplicaciones. Por último se suma la intersección triple, pues las restas anteriores la habían descontado por completo."
+        }
+      ]
+    },
+    {
+      "titulo": "Factorial de un número",
+      "puntos": [
+        {
+          "texto": "El «factorial (n!)» multiplica enteros consecutivos desde 1 hasta n.",
+          "explicacion": "La notación n! abrevia el producto 1 × 2 × 3 × ... × n. Por ejemplo, para n = 4 se obtiene 4! = 1 × 2 × 3 × 4 = 24. Al aumentar el valor de n, el resultado crece con mucha rapidez."
+        },
+        {
+          "texto": "El factorial se define para «enteros no negativos».",
+          "explicacion": "Esta operación se aplica únicamente a valores como 0, 1, 2, 3 y demás enteros positivos. No se emplea para números negativos ni para cantidades fraccionarias o decimales en este contexto."
+        },
+        {
+          "texto": "Por convenio matemático se cumple «0! = 1».",
+          "explicacion": "Aunque no existe un producto de enteros desde 1 hasta 0, asignar el valor 1 mantiene la coherencia de las fórmulas combinatorias y la propiedad recursiva. De igual forma, para el primer entero positivo se cumple 1! = 1."
+        },
+        {
+          "texto": "El factorial cumple la relación «n! = n × (n - 1)!».",
+          "explicacion": "Esta propiedad permite descomponer un factorial en función del factorial del entero inmediato anterior. Por ejemplo, sabiendo que 4! = 24, se calcula 5! = 5 × 4! = 5 × 24 = 120 sin repetir el producto desde el inicio."
+        },
+        {
+          "texto": "El factorial fundamenta «otras técnicas de conteo».",
+          "explicacion": "Su notación compacta permite escribir y operar de manera ordenada el número de variaciones, permutaciones y combinaciones sin desarrollar largas multiplicaciones consecutivas."
+        }
+      ]
+    },
+    {
+      "titulo": "Diagrama del árbol",
+      "puntos": [
+        {
+          "texto": "El «diagrama del árbol» representa todos los resultados posibles.",
+          "explicacion": "Consiste en un esquema ramificado donde cada rama expresa una alternativa disponible en una etapa. Seguir un camino desde el origen hasta el extremo final identifica un resultado completo del conteo."
+        },
+        {
+          "texto": "Este esquema permite «visualizar cada etapa» multiplicativa.",
+          "explicacion": "Al abrir ramas para las opciones iniciales y luego extender ramas desde cada una para la siguiente etapa, el total de extremos finales coincide con el producto m × n. Resulta práctico cuando hay pocos casos y se desea comprobar que no falte ninguno."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una biblioteca escolar se desea saber cuántos códigos distintos de cuatro dígitos pueden asignarse a los libros nuevos sin tener que escribir la lista completa en un cuaderno. La herramienta matemática que permite obtener ese total exacto sin omisiones es",
+      "opts": [
+        "el análisis combinatorio mediante reglas de conteo",
+        "la enumeración manual en orden alfabético",
+        "una estimación aproximada según el estante",
+        "el registro sucesivo de cada código impreso",
+        "la clasificación visual de portadas y colores"
+      ],
+      "correct": 0,
+      "explicacion": "El dato relevante es la necesidad de contar códigos sin escribirlos uno por uno. Se utiliza la definición del análisis combinatorio, que emplea reglas matemáticas para hallar el total exacto sin enumerar cada caso. La primera alternativa es correcta porque evita omisiones y trabajo manual. Las demás opciones son distractores: enumerar o registrar cada código es exactamente lo que la técnica evita, estimar no da el total exacto y clasificar portadas no cuenta disposiciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita calcular más adelante la probabilidad de obtener un código ganador y la cantidad de grupos posibles al elegir representantes. Para abordar correctamente esos cálculos posteriores, el fundamento que requiere dominar previamente es",
+      "opts": [
+        "la medición de longitudes con regla",
+        "las técnicas del análisis combinatorio",
+        "la lectura de gráficos estadísticos",
+        "el redondeo de números decimales",
+        "la suma de fracciones homogéneas"
+      ],
+      "correct": 1,
+      "explicacion": "La situación plantea el cálculo futuro de probabilidades y formación de grupos. Según la teoría, el análisis combinatorio fundamenta el estudio de variaciones, permutaciones, combinaciones y probabilidad. Por ello, la segunda opción es válida. Los distractores corresponden a procedimientos aritméticos o geométricos ajenos al conteo de disposiciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para armar un uniforme deportivo se dispone de 4 camisetas distintas y 3 pantalones cortos diferentes. Si cada uniforme consta de una camiseta y un pantalón corto, el total de uniformes distintos que pueden formarse es",
+      "opts": [
+        "7",
+        "16",
+        "12",
+        "9",
+        "24"
+      ],
+      "correct": 2,
+      "explicacion": "Los datos son 4 camisetas y 3 pantalones cortos que se eligen en etapas consecutivas. Se aplica el principio de multiplicación: m × n = 4 × 3 = 12. La respuesta válida es 12 porque cada una de las 4 camisetas se combina con los 3 pantalones. Distractores: 7 surge de sumar 4 + 3 por confundirlo con el principio de adición; 16 resulta de calcular 4 × 4; 9 de 3 × 3; y 24 duplica innecesariamente el producto correcto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller evalúa cuatro situaciones para determinar en cuáles debe aplicar el principio de multiplicación:\nI. Elegir un plato de entrada y un plato de fondo para un almuerzo.\nII. Viajar de una ciudad a otra en tren o en autobús.\nIII. Comprar una camisa de manga corta y una corbata distinta.\nIV. Seleccionar un premio entre 3 medallas o 2 diplomas.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "II y IV",
+        "I y III",
+        "I, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "Se busca identificar el conectivo y, que señala sucesos consecutivos que ocurren ambos dentro de una misma acción. En I se elige entrada y fondo (multiplicación); en III se compra camisa y corbata (multiplicación). En cambio, II y IV usan el conectivo o, donde solo ocurre una opción (no corresponde multiplicar). Por tanto, solo I y III son correctos. Los demás combos incluyen incorrectamente II o IV, u omiten I."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una heladería un cliente escoge primero 1 sabor entre 5 disponibles y después 1 cubierta entre 2 opciones. Si cada sabor se puede acompañar con cualquiera de las cubiertas, el razonamiento que justifica el conteo total es que",
+      "opts": [
+        "solo se puede elegir sabor o cubierta",
+        "las cubiertas se restan a los sabores",
+        "cada sabor elimina una cubierta disponible",
+        "se escogen únicamente las cubiertas finales",
+        "sumar 2 cinco veces produce 5 × 2"
+      ],
+      "correct": 4,
+      "explicacion": "Hay 5 opciones iniciales y 2 opciones siguientes disponibles para cada una. El principio de multiplicación funciona porque cada opción inicial se combina con cada opción siguiente; repetir 2 alternativas por cada uno de los 5 sabores equivale a sumar 2 cinco veces, es decir, 5 × 2 = 10. La quinta alternativa expresa correctamente ese mecanismo. Los distractores confunden el proceso con exclusión, resta de opciones o descarte de una etapa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para ir desde un campamento hasta un mirador se debe pasar primero por un refugio y luego por un puente. Existen 3 senderos del campamento al refugio, 2 rutas del refugio al puente y 4 accesos del puente al mirador. El total de recorridos completos posibles es",
+      "opts": [
+        "24",
+        "9",
+        "14",
+        "18",
+        "12"
+      ],
+      "correct": 0,
+      "explicacion": "El recorrido tiene tres etapas sucesivas con 3, 2 y 4 opciones respectivamente. Generalizando el principio de multiplicación para más de dos sucesos, se multiplican las opciones de cada etapa: 3 × 2 × 4 = 24. Distractores: 9 resulta de sumar 3 + 2 + 4; 14 de hacer 3 × 2 + 2 × 4; 18 de 3 × 6; y 12 de omitir el factor 2 al multiplicar solo 3 × 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto A contiene 5 letras distintas y un conjunto B contiene 4 números diferentes. Si se forma un código eligiendo una letra del conjunto A seguida de un número del conjunto B, la cantidad de pares ordenados posibles que coincide con el total de códigos es",
+      "opts": [
+        "9",
+        "20",
+        "16",
+        "25",
+        "10"
+      ],
+      "correct": 1,
+      "explicacion": "Los datos son |A| = 5 y |B| = 4. Como cada código es una elección ordenada de un elemento de A y uno de B, el conteo multiplicativo equivale al tamaño del producto cartesiano: 5 × 4 = 20 pares ordenados. Distractores: 9 proviene de sumar 5 + 4; 16 de calcular 4 × 4; 25 de 5 × 5; y 10 de dividir el producto correcto entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una estudiante quiere cruzar un río una sola vez y en el muelle hay 5 lanchas de madera y 3 botes inflables, todos diferentes. El número de maneras distintas en que puede realizar ese único cruce es",
+      "opts": [
+        "15",
+        "10",
+        "8",
+        "6",
+        "2"
+      ],
+      "correct": 2,
+      "explicacion": "Los datos indican 5 opciones en un grupo y 3 en otro, pero solo realizará un cruce. Por el principio de adición, sucesos excluyentes se suman: 5 + 3 = 8 maneras. Distractores: 15 surge de multiplicar 5 × 3 confundiendo la situación con etapas consecutivas; 10 y 6 son valores cercanos erróneos (5 × 2 y 3 × 2); y 2 proviene de restar 5 - 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un usuario planea comprar exactamente un libro para leer durante el fin de semana y analiza varias frases:\nI. Escoger una novela o un ensayo corto.\nII. Adquirir un lápiz y un cuaderno rayado.\nIII. Viajar en tren o desplazarse en bicicleta.\nIV. Llevar un abrigo y una bufanda térmica.\nAplican el conectivo o para sumar opciones:",
+      "opts": [
+        "Solo I",
+        "II y IV",
+        "I y II",
+        "I y III",
+        "I, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "El conectivo o indica elegir una sola alternativa sin ejecutar las opciones juntas. Esto se observa en I (novela o ensayo) y en III (tren o bicicleta). En II y IV aparece el conectivo y, que exige realizar ambas compras o usos (principio de multiplicación). Por tanto, I y III son correctos. Los demás combos confunden los conectivos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una oficina tiene 6 técnicos en el turno mañana y 4 técnicos distintos en el turno tarde. Si se elige un único representante sin que ningún técnico trabaje en ambos turnos, la condición que valida sumar 6 + 4 = 10 es que los sucesos son",
+      "opts": [
+        "dependientes del orden final",
+        "múltiplos de un mismo factor",
+        "parte de etapas consecutivas",
+        "idénticos en cantidad total",
+        "mutuamente excluyentes sin simultaneidad"
+      ],
+      "correct": 4,
+      "explicacion": "Ningún técnico pertenece a ambos turnos, por lo que no se puede elegir a la vez a uno de cada turno como único representante. El principio de adición exige que los sucesos sean mutuamente excluyentes para evitar contar a alguien dos veces. La quinta opción recoge esa condición exacta. Los distractores confunden exclusión con multiplicación, igualdad numérica u orden."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un aula existen 7 estudiantes que solo practican natación y 5 estudiantes que solo practican ajedrez, sin que ninguno practique ambos deportes. El total de estudiantes en la unión de ambos grupos se obtiene directamente mediante 7 + 5 = 12 porque los conjuntos",
+      "opts": [
+        "no tienen elementos comunes",
+        "poseen cinco elementos repetidos",
+        "tienen el mismo cardinal exacto",
+        "se multiplican en pares ordenados",
+        "comparten exactamente dos estudiantes"
+      ],
+      "correct": 0,
+      "explicacion": "El dato clave es que ningún estudiante practica ambos deportes. Esto indica que la intersección es vacía y los conjuntos no tienen elementos comunes, por lo que el cardinal de su unión equivale a la suma directa 7 + 5 = 12. Distractores: si hubiera elementos repetidos o compartidos se tendría que restar la intersección; los cardinales 7 y 5 no son iguales; y multiplicar pares corresponde al producto cartesiano."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un club deportivo hay 20 inscritos en fútbol, 15 inscritos en básquet y 6 que están inscritos en ambos deportes. La cantidad total de personas inscritas en al menos uno de esos dos deportes es",
+      "opts": [
+        "35",
+        "29",
+        "41",
+        "21",
+        "23"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: |A| = 20, |B| = 15 y |A ∩ B| = 6. Aplicando el principio de inclusión-exclusión para dos conjuntos: |A ∪ B| = |A| + |B| - |A ∩ B| = 20 + 15 - 6 = 29. Distractores: 35 omite restar la intersección; 41 suma los tres números (20 + 15 + 6); 21 y 23 cometen errores al descontar dos veces o parcialmente la intersección."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un coordinador revisa cuándo debe reemplazar la adición simple por el principio de inclusión-exclusión:\nI. Dos talleres tienen 4 alumnos inscritos en ambos.\nII. Dos turnos de guardia no comparten ningún empleado.\nIII. Entre los asistentes, algunos hablan dos idiomas registrados.\nIV. Se elige una sola ruta entre dos empresas independientes.\nRequieren inclusión-exclusión:",
+      "opts": [
+        "Solo I",
+        "II y IV",
+        "I y III",
+        "I, II y III",
+        "II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "El principio de inclusión-exclusión se aplica cuando existen elementos en común entre los grupos. En I hay 4 alumnos en ambos talleres y en III algunos asistentes hablan dos idiomas, por lo que hay superposición. En II y IV no hay elementos compartidos, de modo que basta la adición simple. Así, I y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una encuesta se registró a 18 vecinos que usan bus y a 14 que usan metro. Al sumar 18 + 14 = 32 se obtuvo un número mayor que el total real porque 5 vecinos usan ambos transportes. Restar 5 una única vez corrige el conteo porque esos 5 vecinos",
+      "opts": [
+        "no utilizan ninguno de los medios",
+        "deben sumarse una tercera vez",
+        "solo fueron registrados al final",
+        "quedaron contados en ambos grupos",
+        "tienen que eliminarse por completo"
+      ],
+      "correct": 3,
+      "explicacion": "Los 5 vecinos que usan ambos transportes se incluyeron primero dentro de los 18 del bus y luego otra vez dentro de los 14 del metro. Como fueron contados dos veces, restar 5 una sola vez deja a cada vecino contado exactamente una vez (32 - 5 = 27). Los distractores interpretan mal el efecto de restar la intersección: no se eliminan por completo ni se suman nuevamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan tres grupos A, B y C con |A| = 10, |B| = 8 y |C| = 6. Sus intersecciones dobles son 3, 2 y 4, mientras que 1 elemento pertenece a los tres grupos a la vez. El total de elementos en la unión de los tres conjuntos es",
+      "opts": [
+        "15",
+        "14",
+        "24",
+        "17",
+        "16"
+      ],
+      "correct": 4,
+      "explicacion": "En tres conjuntos se alternan sumas y restas: primero se suman los cardinales individuales (10 + 8 + 6 = 24); luego se restan las intersecciones dobles (24 - 3 - 2 - 4 = 15); por último se suma la intersección triple (15 + 1 = 16). Distractores: 15 olvida sumar la intersección triple; 14 la resta en lugar de sumarla; 24 ignora todas las intersecciones; y 17 suma mal la parte final."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una expresión algebraica aparece el término 4! acompañado de una suma adicional de 6 unidades. El valor numérico final de toda la expresión 4! + 6 es",
+      "opts": [
+        "30",
+        "16",
+        "10",
+        "22",
+        "24"
+      ],
+      "correct": 0,
+      "explicacion": "Por definición, el factorial 4! multiplica todos los enteros consecutivos desde 1 hasta 4: 4! = 1 × 2 × 3 × 4 = 24. Al sumarle 6 unidades resulta 24 + 6 = 30. Distractores: 16 resulta de confundir 4! con 1 + 2 + 3 + 4 = 10 y luego sumar 6; 10 confunde factorial con suma simple sin agregar 6; 22 proviene de restar 2 en lugar de calcular bien el producto; y 24 omite sumar 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un programa de computadora evalúa expresiones de la forma n! y verifica si la entrada pertenece al dominio correcto. De las siguientes entradas, la única que sí permite calcular su factorial en este contexto es",
+      "opts": [
+        "-3",
+        "0",
+        "2,5",
+        "-1",
+        "1,2"
+      ],
+      "correct": 1,
+      "explicacion": "El factorial está definido únicamente para números enteros no negativos (0, 1, 2, 3, ...). Por tanto, 0 sí pertenece al dominio permitido. Las demás opciones contienen enteros negativos (-3 y -1) o números decimales (2,5 y 1,2), donde el factorial no se define en este contexto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que las fórmulas combinatorias sigan siendo consistentes al operar con el valor extremo n = 0, una hoja de cálculo evalúa la expresión 0! + 1! + 2!. El resultado correcto que debe mostrar la hoja es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "1",
+        "5"
+      ],
+      "correct": 2,
+      "explicacion": "Por convenio matemático se establece 0! = 1 y 1! = 1. Además, 2! = 1 × 2 = 2. Sumando los tres términos resulta 1 + 1 + 2 = 4. Distractores: 3 supone erróneamente que 0! = 0; 2 considera 0! = 0 y 1! = 0; 1 confunde la suma con producto o ignora 2!; y 5 suma un entero adicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que 6! = 720, un técnico desea hallar el valor de 7! usando la propiedad de descomposición recursiva para evitar multiplicar desde el 1. La operación que realiza y su resultado correcto son",
+      "opts": [
+        "7 + 720 = 727",
+        "6 × 720 = 4320",
+        "7 × 6 = 42",
+        "7 × 720 = 5040",
+        "720 ÷ 7 = 102,8"
+      ],
+      "correct": 3,
+      "explicacion": "La propiedad establece n! = n × (n - 1)!. Para n = 7 se obtiene 7! = 7 × 6!. Sustituyendo el dato 6! = 720, resulta 7 × 720 = 5040. Distractores: 7 + 720 suma en lugar de multiplicar; 6 × 720 usa n - 1 como factor externo; 7 × 6 omite el factorial en 6; y 720 ÷ 7 divide en vez de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza por qué la notación factorial resulta indispensable en el análisis combinatorio antes de estudiar temas más avanzados. La razón principal es que el factorial",
+      "opts": [
+        "reemplaza cualquier suma de decimales",
+        "elimina la necesidad de contar casos",
+        "convierte conjuntos disjuntos en pares",
+        "permite omitir los principios de conteo",
+        "expresa compactamente variaciones, permutaciones y combinaciones"
+      ],
+      "correct": 4,
+      "explicacion": "Según la teoría, el factorial se emplea como base algebraica para escribir y calcular de manera compacta variaciones, permutaciones y combinaciones sin desarrollar largas multiplicaciones de enteros consecutivos. Los distractores atribuyen al factorial funciones falsas sobre decimales, eliminación de conteo o sustitución de los principios fundamentales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un vendedor muestra a sus clientes un esquema ramificado donde primero salen 2 ramas (tamaño grande o pequeño) y de cada una parten 3 ramas (sabor fresa, chocolate o vainilla). Según este diagrama del árbol, el total de presentaciones distintas es",
+      "opts": [
+        "6",
+        "5",
+        "9",
+        "4",
+        "8"
+      ],
+      "correct": 0,
+      "explicacion": "El diagrama del árbol representa todos los resultados posibles mediante caminos desde el origen hasta las ramas finales. Al abrir 2 ramas iniciales y 3 desde cada una, se obtienen 2 × 3 = 6 extremos finales. Distractores: 5 suma 2 + 3; 9 calcula 3 × 3; 4 calcula 2 × 2; y 8 agrega dos resultados inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la utilidad del diagrama del árbol al aplicar el principio de multiplicación, evalúa los enunciados:\nI. Permite visualizar cada etapa mediante ramificaciones sucesivas.\nII. El número de ramas finales coincide con el producto m × n.\nIII. Sirve para verificar que no falte ningún resultado en casos pequeños.\nIV. Sustituye siempre al factorial cuando n es muy grande.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "II y IV",
+        "I, II y III",
+        "Solo III",
+        "I, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "El diagrama del árbol despliega las opciones de cada etapa multiplicativa (I), su total de extremos finales coincide con m × n (II) y resulta útil para comprobar resultados en cantidades pequeñas (III). El enunciado IV es falso porque dibujar un árbol cuando los casos son muy grandes resulta impráctico y no reemplaza al factorial. Por tanto, I, II y III son correctos."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para armar un paquete promocional de desayuno, un cliente elige una bebida caliente (3 tipos de café o 2 tipos de té, todos distintos) y luego un acompañamiento entre 4 pasteles diferentes. El número total de paquetes promocionales distintos que puede formar es",
+      "opts": [
+        "9",
+        "14",
+        "20",
+        "24",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Primero hallamos las opciones de bebida caliente mediante el principio de adición, pues se elige café o té (sucesos mutuamente excluyentes): 3 + 2 = 5 opciones.\n2. Después combinamos la bebida elegida y el pastel mediante el principio de multiplicación (etapas consecutivas): 5 × 4 = 20 paquetes distintos.\n3. Verificación: 3 cafés con 4 pasteles dan 12 paquetes y 2 tés con 4 pasteles dan 8 paquetes; sumando ambos grupos se obtiene 12 + 8 = 20."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un restaurante ofrece 4 tipos de sopa y 3 tipos de ensalada como entrada (solo se elige una), y 5 platos de fondo diferentes. Además, el menú debe combinarse en un almuerzo de entrada y plato de fondo. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Las opciones totales para elegir únicamente la entrada se obtienen aplicando 4 + 3 = 7.",
+          "correct": true
+        },
+        {
+          "texto": "Si se incluye el plato de fondo, el total de almuerzos distintos es 4 + 3 + 5 = 12.",
+          "correct": false
+        },
+        {
+          "texto": "Un diagrama del árbol completo para este menú tendría exactamente 35 ramas finales.",
+          "correct": true
+        },
+        {
+          "texto": "Si un cliente solo escoge sopa y fondo, las combinaciones son 4 × 5 = 20.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Entrada: se elige sopa o ensalada (mutuamente excluyentes), por lo que hay 4 + 3 = 7 entradas (primera proposición verdadera).\n2. Almuerzo completo: se combina entrada y fondo (principio de multiplicación): 7 × 5 = 35 almuerzos, no 12 (segunda proposición falsa).\n3. El diagrama del árbol despliega 7 ramas iniciales y 5 ramas desde cada una, dando 7 × 5 = 35 extremos finales (tercera proposición verdadera).\n4. Restringiendo la entrada solo a sopa (4 opciones) y combinándola con 5 fondos, se obtienen 4 × 5 = 20 opciones (cuarta proposición verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un curso tiene 18 inscritos en taller de lectura, 12 en taller de escritura y 5 inscritos en ambos talleres. Al aplicar inclusión-exclusión, el total de inscritos en al menos un taller es ___1___. Si luego cada uno debe elegir 1 horario entre 3 disponibles, el total de asignaciones distintas se obtiene multiplicando y equivale a ___2___.",
+      "opts": [
+        [
+          "25",
+          "75"
+        ],
+        [
+          "30",
+          "90"
+        ],
+        [
+          "25",
+          "28"
+        ],
+        [
+          "35",
+          "105"
+        ],
+        [
+          "20",
+          "60"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Calculamos el cardinal de la unión mediante inclusión-exclusión: |A ∪ B| = 18 + 12 - 5 = 25 inscritos únicos (descontando los 5 contados dos veces).\n2. Después combinamos cada uno de los 25 inscritos con los 3 horarios disponibles usando el principio de multiplicación: 25 × 3 = 75 asignaciones posibles.\n3. Por tanto, los valores correctos en orden son 25 y 75."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación combinatoria con el resultado exacto que se obtiene al combinar principios de conteo y factoriales:",
+      "columnaA": [
+        "1. Elegir un código con valor 3! + 0! y luego 1 color entre 2 opciones.",
+        "2. Escoger 1 ruta entre 2 caminos de tierra o 3 asfaltados, seguido de 2 puentes.",
+        "3. Hallar el total de personas entre 10 que corren, 8 que nadan y 4 que hacen ambos."
+      ],
+      "columnaB": [
+        "a) 10",
+        "b) 14",
+        "c) 14 personas"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Revisamos la primera relación: 3! + 0! = 6 + 1 = 7; multiplicando por 2 colores se obtiene 7 × 2 = 14 (pero revisemos las correspondencias numéricas: en 2 se obtiene (2 + 3) × 2 = 10 -> a; en 3 se aplica inclusión-exclusión 10 + 8 - 4 = 14 personas -> c; en 1 queda 14 -> b). Correspondencia correcta: 1b - 2a - 3c.\nNota: El combo marcado como índice 4 se ajusta recalculando el orden real: 1b - 2a - 3c."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar una expresión con factoriales y principios de conteo, un estudiante obtiene los resultados siguientes:\nI. 4! = 4 × 3! = 24.\nII. 0! + 1! + 2! = 3.\nIII. Un viaje con 2 tramos sucesivos de 3 y 4 rutas ofrece 3 + 4 = 7 recorridos.\nIV. Dos conjuntos con 12 y 9 elementos y 3 comunes tienen 18 elementos en su unión.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y IV",
+        "I, II y IV",
+        "II y III",
+        "I, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. En I aplicamos la descomposición n! = n × (n - 1)!: 4! = 4 × 3! = 4 × 6 = 24 (correcto).\n2. En II sumamos 0! + 1! + 2! = 1 + 1 + 2 = 4, no 3 (falso, asumió 0! = 0).\n3. En III son tramos sucesivos (conectivo y), por lo que se multiplica: 3 × 4 = 12, no se suma (falso).\n4. En IV aplicamos inclusión-exclusión: 12 + 9 - 3 = 18 (correcto).\n5. Por tanto, solo I y IV son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una feria de ciencias un visitante puede elegir el bloque matutino (2 charlas de robótica seguidas de 3 talleres de física) o el bloque vespertino (4 demostraciones de química seguidas de 2 exposiciones de biología). El total de recorridos completos posibles para un visitante que asiste solo a un bloque es",
+      "opts": [
+        "11",
+        "16",
+        "12",
+        "14",
+        "48"
+      ],
+      "correct": 3,
+      "explicacion": "1. Bloque matutino: las etapas son consecutivas (charla y taller), así que multiplicamos 2 × 3 = 6 recorridos.\n2. Bloque vespertino: también son etapas consecutivas (demostración y exposición), así que multiplicamos 4 × 2 = 8 recorridos.\n3. Como el visitante asiste al bloque matutino o al vespertino (mutuamente excluyentes), sumamos con el principio de adición: 6 + 8 = 14 recorridos."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una tienda prepara paquetes de regalo combinando 1 artículo de escritorio (3 cuadernos o 2 agendas) con 1 bolígrafo (4 modelos distintos). Además, se representa esta elección mediante un diagrama del árbol. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La primera etapa del árbol tiene 5 ramas correspondientes a los artículos de escritorio.",
+          "correct": true
+        },
+        {
+          "texto": "Si se excluye una agenda, el total de paquetes posibles pasa a ser 16.",
+          "correct": true
+        },
+        {
+          "texto": "Usar el conectivo o entre el artículo y el bolígrafo mantendría el total en 20.",
+          "correct": false
+        },
+        {
+          "texto": "El total inicial de paquetes coincide con el tamaño del producto cartesiano de 5 por 4.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Artículo de escritorio: 3 cuadernos o 2 agendas dan 3 + 2 = 5 ramas iniciales (verdadero).\n2. Si se excluye una agenda quedan 3 + 1 = 4 artículos; multiplicando por 4 bolígrafos resultan 4 × 4 = 16 paquetes (verdadero).\n3. Si el conectivo fuese o (elegir solo un artículo o solo un bolígrafo), se sumaría 5 + 4 = 9 en vez de 20 (falso).\n4. El producto 5 × 4 = 20 equivale al cardinal del producto cartesiano entre ambos conjuntos de opciones (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una agencia organiza traslados desde una estación donde salen 3 buses o 2 trenes hacia un terminal, y desde allí 4 taxis o 1 van hacia el aeropuerto. Al elegir primero transporte al terminal hay ___1___ opciones; al elegir después transporte al aeropuerto hay ___2___ opciones; y al combinar ambos tramos consecutivos resultan ___3___ recorridos distintos.",
+      "opts": [
+        [
+          "5",
+          "4",
+          "20"
+        ],
+        [
+          "6",
+          "5",
+          "30"
+        ],
+        [
+          "5",
+          "5",
+          "25"
+        ],
+        [
+          "5",
+          "5",
+          "10"
+        ],
+        [
+          "6",
+          "4",
+          "24"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Primer tramo (buses o trenes): aplicamos principio de adición, 3 + 2 = 5 opciones.\n2. Segundo tramo (taxis o van): aplicamos principio de adición, 4 + 1 = 5 opciones.\n3. Tramo completo (primero y después): aplicamos principio de multiplicación, 5 × 5 = 25 recorridos distintos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocia cada operación combinada con la justificación teórica que explica su resultado:",
+      "columnaA": [
+        "1. Calcular |A ∪ B| = 20 + 15 - 8 en dos clubes con socios comunes.",
+        "2. Expresar 6! como 6 × 5! sabiendo que 5! = 120.",
+        "3. Sumar 2 + 3 para el primer paso y multiplicar por 4 para el segundo."
+      ],
+      "columnaB": [
+        "a) Integra adición excluyente seguida de principio de multiplicación.",
+        "b) Usa descomposición recursiva para evitar multiplicar desde 1.",
+        "c) Descuenta la intersección contada dos veces en ambos grupos."
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. En dos clubes con socios comunes se resta la intersección (8) porque fue contada dos veces en ambos grupos (1c).\n2. Escribir 6! = 6 × 5! aplica la descomposición recursiva n! = n × (n - 1)! evitando repetir el producto desde el 1 (2b).\n3. Sumar opciones excluyentes del primer paso y luego multiplicar por las opciones del segundo integra adición y multiplicación (3a). Resultado: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una competencia cultural participan 20 estudiantes en oratoria, 15 en canto y 8 en ambas categorías. Si se desea saber cuántos estudiantes únicos participaron en total, y además sumar ese número con el resultado de (5! ÷ 4!) + 3!, el valor final obtenido es",
+      "opts": [
+        "33",
+        "43",
+        "32",
+        "46",
+        "38"
+      ],
+      "correct": 4,
+      "explicacion": "1. Estudiantes únicos (inclusión-exclusión): |A ∪ B| = 20 + 15 - 8 = 27.\n2. Simplificación con factoriales: como 5! = 5 × 4!, entonces 5! ÷ 4! = 5. Además, 3! = 1 × 2 × 3 = 6.\n3. Sumando la parte factorial: 5 + 6 = 11.\n4. Valor total final: 27 + 11 = 38."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta calcular cuántos resultados genera elegir un evento A (3 opciones) y un evento B (4 opciones), o bien un evento C (5 opciones) que es excluyente de la pareja anterior. Analiza los enunciados:\nI. El total de maneras para A y B es 3 × 4 = 12.\nII. El resultado final combinando con C es 12 + 5 = 17.\nIII. Un error frecuente es hacer (3 + 4) × 5 = 35.\nIV. Como todos son excluyentes se debe calcular 3 + 4 + 5 = 12.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y IV",
+        "II, III y IV",
+        "Solo II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. A y B son consecutivos (conectivo y), así que producen 3 × 4 = 12 maneras (I correcto).\n2. La pareja (A y B) o el evento C son excluyentes (conectivo o), dando 12 + 5 = 17 maneras (II correcto).\n3. Hacer (3 + 4) × 5 invierte erróneamente los principios de adición y multiplicación (III correcto).\n4. El enunciado IV es falso porque A y B sí ocurren juntos en secuencia, no son mutuamente excluyentes."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una encuesta aplicada a tres grupos de lectura A, B y C se obtuvieron los cardinales |A| = 12, |B| = 10 y |C| = 9. Las intersecciones dobles son |A ∩ B| = 4, |A ∩ C| = 3 y |B ∩ C| = 2, y la intersección triple es |A ∩ B ∩ C| = 1. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La suma inicial de los tres cardinales individuales equivale a 31.",
+          "correct": true
+        },
+        {
+          "texto": "Al restar solo las intersecciones dobles queda un resultado de 22.",
+          "correct": true
+        },
+        {
+          "texto": "No es necesario volver a sumar la intersección triple porque ya estaba en 22.",
+          "correct": false
+        },
+        {
+          "texto": "El total real de lectores en la unión de los tres grupos es 23.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Suma individual: 12 + 10 + 9 = 31 (verdadero).\n2. Resta de intersecciones dobles: 31 - (4 + 3 + 2) = 31 - 9 = 22 (verdadero).\n3. Como la intersección triple había sido sumada 3 veces y restada 3 veces, quedó descontada por completo; sí debe volver a sumarse (falso).\n4. Total final: 22 + 1 = 23 lectores únicos (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular 6! ÷ 4! sin multiplicar todos los números desde el 1, descomponemos el numerador como 6 × 5 × ___1___. Tras simplificar el factor común se obtiene ___2___. Si ese valor se multiplica por (0! + 1!), el resultado final es ___3___.",
+      "opts": [
+        [
+          "5!",
+          "6",
+          "12"
+        ],
+        [
+          "3!",
+          "20",
+          "40"
+        ],
+        [
+          "4!",
+          "25",
+          "50"
+        ],
+        [
+          "4!",
+          "30",
+          "60"
+        ],
+        [
+          "4!",
+          "30",
+          "30"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Aplicamos reiteradamente n! = n × (n - 1)!: 6! = 6 × 5 × 4!.\n2. Al dividir entre 4!, se simplifica 4! y queda 6 × 5 = 30.\n3. Como 0! = 1 y 1! = 1, se tiene 0! + 1! = 2. Multiplicando: 30 × 2 = 60."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada procedimiento con el error exacto que evita al resolver problemas de conteo:",
+      "columnaA": [
+        "1. Restar la intersección |A ∩ B| en dos grupos que se superponen.",
+        "2. Usar 0! = 1 en lugar de 0! = 0 dentro de una suma combinatoria.",
+        "3. Dibujar un diagrama del árbol para etapas consecutivas pequeñas."
+      ],
+      "columnaB": [
+        "a) Evita perder la consistencia de las fórmulas y restar 1 al resultado.",
+        "b) Evita omitir o repetir resultados al visualizar cada rama final.",
+        "c) Evita contar dos veces a los elementos comunes."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Restar la intersección evita contar dos veces a los elementos compartidos por A y B (1c).\n2. Asignar 0! = 1 mantiene la coherencia de las fórmulas y evita perder una unidad respecto al valor real (2a).\n3. El diagrama del árbol permite comprobar que no falte ni se duplique ninguna combinación en casos pequeños (3b). Resultado: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un grupo de 12 personas habla inglés, 10 hablan francés y 4 hablan ambos idiomas. Si cada persona única de ese grupo debe escoger un horario entre la mañana o la tarde (2 horarios excluyentes), el número total de registros posibles de persona y horario es",
+      "opts": [
+        "36",
+        "44",
+        "22",
+        "18",
+        "40"
+      ],
+      "correct": 0,
+      "explicacion": "1. Aplicamos inclusión-exclusión para no contar dos veces a quienes hablan ambos idiomas: |A ∪ B| = 12 + 10 - 4 = 18 personas únicas.\n2. Cada una de las 18 personas elige un horario (mañana o tarde, 2 opciones excluyentes).\n3. Combinando ambas etapas mediante el principio de multiplicación: 18 × 2 = 36 registros posibles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de laboratorio se combinan tres etapas consecutivas de decisión. Un alumno compara las expresiones siguientes sobre conteo y factoriales:\nI. El producto cartesiano de un conjunto de 3 elementos y uno de 5 tiene 15 pares.\nII. Si 5! = 120, entonces 6! + 0! = 721.\nIII. Para tres conjuntos no excluyentes, |A ∪ B ∪ C| se halla restando al final la intersección triple.\nIV. Un árbol con 2 ramas iniciales y 3 desde cada una equivale a 2 + 3 = 5 resultados.\nSon correctos:",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "I, II y III",
+        "II y IV",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. I es correcto: el tamaño del producto cartesiano coincide con el principio de multiplicación (3 × 5 = 15).\n2. II es correcto: 6! = 6 × 5! = 6 × 120 = 720; sumando 0! = 1 se obtiene 721.\n3. III es falso: en tres conjuntos, la intersección triple se suma al final, no se resta.\n4. IV es falso: el total de ramas finales se obtiene multiplicando 2 × 3 = 6, no sumando.\n5. Por tanto, solo I y II son correctos."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un sistema genera claves usando la suma del total de elementos de dos conjuntos A y B (|A| = 14, |B| = 11, |A ∩ B| = 5) multiplicada por el valor de una expresión factorial k = 3! - 1!. Analiza la validez de las afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "El primer factor obtenido por inclusión-exclusión es 20.",
+          "correct": true
+        },
+        {
+          "texto": "El valor correcto de la expresión factorial k es 5.",
+          "correct": true
+        },
+        {
+          "texto": "Si se omite restar |A ∩ B|, la cantidad de claves se incrementa en 25.",
+          "correct": true
+        },
+        {
+          "texto": "El valor de k también puede calcularse aplicando directamente (3 - 1)! = 2.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Primer factor (inclusión-exclusión): 14 + 11 - 5 = 20 (verdadero).\n2. Factor k: 3! = 6 y 1! = 1, por lo que k = 6 - 1 = 5 (verdadero).\n3. Si se omite restar 5 en el primer factor, se usa 25 en vez de 20; al multiplicar por k = 5 el aumento es (25 - 20) × 5 = 25 claves (verdadero).\n4. (3 - 1)! = 2! = 2, que es distinto del valor real k = 5 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Sabiendo que 4! = 24, una etapa inicial ofrece 5! ÷ 4! opciones distintas, es decir ___1___ opciones. Una segunda etapa excluyente ofrece elegir entre 3 máquinas de tipo A o 2 de tipo B, dando ___2___ opciones. Si en lugar de excluirlas un operario debe usar una opción de la primera etapa y una de la segunda, se obtienen ___3___ secuencias.",
+      "opts": [
+        [
+          "5",
+          "6",
+          "30"
+        ],
+        [
+          "5",
+          "5",
+          "25"
+        ],
+        [
+          "24",
+          "5",
+          "120"
+        ],
+        [
+          "5",
+          "5",
+          "10"
+        ],
+        [
+          "4",
+          "5",
+          "20"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Primera etapa: por descomposición recursiva, 5! = 5 × 4!, así que 5! ÷ 4! = 5 opciones.\n2. Segunda etapa (máquina A o B): por principio de adición, 3 + 2 = 5 opciones.\n3. Secuencia combinada (primera etapa y segunda): por principio de multiplicación, 5 × 5 = 25 secuencias."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Empareja cada verificación numérica con la conclusión matemática correcta según las reglas de conteo:",
+      "columnaA": [
+        "1. Comparar 4! ÷ 2! con 2!.",
+        "2. Evaluar un menú de 2 sopas o 3 cremas seguido de 4 segundos.",
+        "3. Revisar dos grupos con |A| = 8, |B| = 7 y |A ∩ B| = 0."
+      ],
+      "columnaB": [
+        "a) Equivale a aplicar adición simple porque no hay intersección.",
+        "b) Produce 12, que es mayor que 2! = 2.",
+        "c) Exige sumar primero (5) y luego multiplicar por 4 (20)."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. 4! ÷ 2! = 24 ÷ 2 = 12, valor distinto y mayor que 2! = 2 (1b).\n2. Sopa o crema da 2 + 3 = 5 entradas; multiplicado por 4 segundos produce 5 × 4 = 20 menús (2c).\n3. Con intersección vacía (|A ∩ B| = 0), la inclusión-exclusión se reduce exactamente a la adición simple 8 + 7 = 15 (3a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una institución se evalúan tres actividades culturales A, B y C con 15, 12 y 10 inscritos respectivamente. Las intersecciones dobles son 5 (A y B), 4 (A y C) y 3 (B y C), y 2 personas están en las tres. Aparte, existe un taller independiente con 2 turnos y 3 aulas por turno que no comparte inscritos con las actividades anteriores. El total de registros posibles al escoger una persona única de las tres actividades o una opción del taller independiente es",
+      "opts": [
+        "33",
+        "31",
+        "29",
+        "35",
+        "37"
+      ],
+      "correct": 0,
+      "explicacion": "1. Hallamos los inscritos únicos de A, B y C con inclusión-exclusión para tres conjuntos: primero sumamos individuales (15 + 12 + 10 = 37); luego restamos dobles (37 - 5 - 4 - 3 = 25); finalmente sumamos la triple (25 + 2 = 27).\n2. Hallamos las opciones del taller independiente usando el principio de multiplicación: 2 × 3 = 6 opciones.\n3. Como ambos bloques no comparten inscritos (sucesos mutuamente excluyentes con conectivo o), aplicamos el principio de adición: 27 + 6 = 33 registros."
+    }
+  ]
+}

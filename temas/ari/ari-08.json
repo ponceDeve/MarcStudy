@@ -1,0 +1,821 @@
+{
+  "curso": "Aritmética",
+  "tema": "Complemento aritmético",
+  "glosario": {
+    "complemento aritmético": "Cantidad que falta hasta la unidad superior.",
+    "cifra significativa": "Dígito distinto de cero en un numeral.",
+    "base": "Cantidad de unidades que forman orden superior.",
+    "minuendo": "Número del que se resta otra cantidad.",
+    "sustraendo": "Número que se resta en una sustracción.",
+    "idempotencia": "Propiedad de recuperar el valor al repetir.",
+    "capicúa": "Numeral que se lee igual al revés."
+  },
+  "theory": [
+    {
+      "titulo": "Definición base diez",
+      "puntos": [
+        {
+          "texto": "El «complemento aritmético (CA)» completa un número hasta la potencia superior.",
+          "explicacion": "Representa la cantidad que le falta a un número natural para alcanzar la unidad del orden inmediato superior en el sistema decimal. Permite medir directamente la distancia hasta el siguiente escalón de valor posicional."
+        },
+        {
+          "texto": "La fórmula decimal es CA(N) = $10^k - N$.",
+          "explicacion": "La variable k indica la cantidad de cifras de N y la potencia de diez fija la unidad de orden inmediato superior. Esta relación se aplica a todo número natural en base diez."
+        },
+        {
+          "texto": "El resultado tiene como máximo las mismas cifras de N.",
+          "explicacion": "Como el complemento mide lo que falta para llegar a la potencia inmediata superior, la diferencia nunca alcanza ni supera esa potencia. Por ello, el resultado jamás añade una cifra adicional respecto de N."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla práctica decimal",
+      "puntos": [
+        {
+          "texto": "La «regla práctica» evita restar directamente de la potencia superior.",
+          "explicacion": "Resulta útil cuando se trabaja con las cifras individuales del número y no conviene efectuar la sustracción desde $10^k$. Funciona porque descomponer la potencia superior equivale a asignar nueves a las cifras previas y diez al cierre."
+        },
+        {
+          "texto": "Cada cifra previa se resta de 9 desde la izquierda.",
+          "explicacion": "Esta operación se aplica a todas las posiciones que preceden a la última cifra significativa del numeral. Al operar cifra por cifra se eliminan los préstamos entre órdenes posicionales."
+        },
+        {
+          "texto": "La última «cifra significativa» se resta de 10.",
+          "explicacion": "Se realiza únicamente sobre el dígito distinto de cero ubicado más a la derecha cuando el número no termina en ceros consecutivos. Este último dígito concentra el ajuste de la unidad de orden superior."
+        },
+        {
+          "texto": "Para abc sin ceros finales queda $(9-a)(9-b)(10-c)$.",
+          "explicacion": "La expresión aplica la regla práctica a un numeral de tres cifras en base diez cuya cifra final es distinta de cero. Cada paréntesis produce directamente la cifra correspondiente del complemento."
+        }
+      ]
+    },
+    {
+      "titulo": "Caso ceros finales",
+      "puntos": [
+        {
+          "texto": "Los «ceros finales» se conservan en el complemento aritmético.",
+          "explicacion": "Se aplica cuando el número termina en uno o más ceros en sus órdenes inferiores. Esos ceros no alteran el orden al efectuar la sustracción desde la potencia superior."
+        },
+        {
+          "texto": "La última cifra distinta de cero se resta de 10.",
+          "explicacion": "Las cifras anteriores a esa posición se restan de 9 igual que en la regla práctica. Una vez obtenidas las diferencias, los ceros finales se copian intactos a la derecha."
+        }
+      ]
+    },
+    {
+      "titulo": "Complemento otra base",
+      "puntos": [
+        {
+          "texto": "En «base b» la fórmula es $10^m_{(b)} - N_{(b)}$.",
+          "explicacion": "La variable m representa la cantidad de cifras de N escritas en dicho sistema de numeración posicional. Esta expresión extiende la misma idea de distancia a la unidad superior fuera del sistema decimal."
+        },
+        {
+          "texto": "Cada cifra anterior se resta de $b - 1$.",
+          "explicacion": "El valor $b - 1$ corresponde a la cifra máxima permitida en esa base. Por esa razón cumple exactamente el mismo papel que el nueve en el sistema decimal."
+        },
+        {
+          "texto": "La última cifra significativa se resta de la base b.",
+          "explicacion": "El cierre usa la propia base porque esta define la unidad de orden inmediato superior en el sistema dado. Esta regla se aplica en cualquier sistema de numeración posicional."
+        }
+      ]
+    },
+    {
+      "titulo": "Aplicación en sustracción",
+      "puntos": [
+        {
+          "texto": "La «sustracción con complemento» transforma una resta en suma.",
+          "explicacion": "Se aplica para simplificar sustracciones largas usando únicamente adiciones. Sustituye la resta directa del sustraendo por la suma con su distancia a la potencia superior."
+        },
+        {
+          "texto": "La igualdad es $N - P = N + \\text{CA}(P) - 10^n$.",
+          "explicacion": "En esta relación n indica la cantidad de cifras del sustraendo P. Primero se suma el minuendo N con el complemento de P y luego se resta la unidad de orden superior incorporada."
+        }
+      ]
+    },
+    {
+      "titulo": "Idempotencia del complemento",
+      "puntos": [
+        {
+          "texto": "La «idempotencia» devuelve el número original al repetir el complemento.",
+          "explicacion": "Se cumple CA(CA(N)) = N siempre que el numeral no comience con la cifra máxima de su base. Al mantenerse la misma cantidad de cifras, la segunda operación revierte la primera."
+        },
+        {
+          "texto": "Si empieza con cifra máxima, el primer complemento pierde cifras.",
+          "explicacion": "Al restar la cifra máxima de sí misma en la posición inicial se obtiene cero y ese orden desaparece. Como consecuencia, el segundo complemento se calcula con una potencia menor y no devuelve N."
+        }
+      ]
+    },
+    {
+      "titulo": "Complemento capicúa",
+      "puntos": [
+        {
+          "texto": "El «complemento capicúa» produce un numeral igual leído al revés.",
+          "explicacion": "Esta propiedad ocurre cuando el resultado mantiene simetría en sus cifras. Depende de la relación entre los extremos y las posiciones internas del número original."
+        },
+        {
+          "texto": "En base diez la última cifra supera en 1 a la primera.",
+          "explicacion": "Esa diferencia compensa que la primera cifra se resta de 9 mientras la última se resta de 10. Así ambas cifras extremas del complemento coinciden."
+        },
+        {
+          "texto": "Las cifras simétricas internas deben ser iguales entre sí.",
+          "explicacion": "Como todas las posiciones internas se restan del mismo valor 9, solo generan dígitos simétricos cuando ya eran iguales en el número original."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén necesita completar un lote de 347 cajas hasta alcanzar el siguiente millar exacto. Considerando el concepto de complemento aritmético en base diez, la cantidad de cajas que faltan representa",
+      "opts": [
+        "la diferencia respecto de cien",
+        "el complemento aritmético de 347",
+        "la suma con la unidad superior",
+        "el doble del número registrado",
+        "el exceso sobre mil cajas"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: 347 cajas y la meta de llegar a 1000.\n2. Relación: el complemento aritmético (CA) completa un número hasta la potencia de diez inmediata superior.\n3. Operación: $1000 - 347 = 653$ cajas faltantes.\n4. Validez: 653 es exactamente la distancia de 347 hasta el siguiente escalón posicional ($10^3$).\n5. Distractores: referir a cien usa una potencia menor; sumar la unidad superior invierte el sentido; el doble duplica el lote sin medir la falta; exceso sobre mil confunde 347 como mayor que 1000."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un contador registra un código numérico de cuatro cifras N = 2580 en base diez y debe calcular cuánto le falta para llegar a la potencia de diez superior. El valor obtenido mediante la fórmula decimal es",
+      "opts": [
+        "6420",
+        "7320",
+        "7520",
+        "7420",
+        "8420"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: $N = 2580$ tiene $k = 4$ cifras.\n2. Fórmula: $\\text{CA}(N) = 10^k - N = 10^4 - 2580$.\n3. Operación: $10000 - 2580 = 7420$.\n4. Validez: al sumar $2580 + 7420$ se obtiene exactamente 10000.\n5. Distractores: 6420 comete error al restar el millar; 7320 resta mal la centena; 7520 olvida el préstamo de la decena; 8420 suma en lugar de prestar en el millar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan tres afirmaciones sobre el complemento aritmético en base diez de un número natural N de tres cifras:\nI. Su resultado puede tener cuatro cifras.\nII. Su resultado puede tener una sola cifra.\nIII. Su resultado siempre tiene exactamente tres cifras.\nDe las proposiciones anteriores, son correctas",
+      "opts": [
+        "Solo II",
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: N es un número natural de 3 cifras ($100 \\le N \\le 999$).\n2. Relación: el complemento aritmético de un número tiene como máximo la misma cantidad de cifras de N.\n3. Análisis: I es falsa porque $1000 - N \\le 900$, nunca llega a 4 cifras. II es verdadera porque si $N = 994$, $\\text{CA}(994) = 6$ (1 cifra). III es falsa porque puede perder cifras.\n4. Validez: solo II es correcta.\n5. Distractores: las demás opciones incluyen I o III, que contradicen la cota máxima de cifras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para ahorrar tiempo al restar de una potencia de diez un número de cinco cifras sin ceros, un estudiante aplica la regla práctica cifra por cifra. Esta estrategia funciona correctamente porque",
+      "opts": [
+        "todas las cifras se restan de diez",
+        "se omiten los órdenes de unidades",
+        "descompone la potencia en nueves y diez",
+        "duplica la última cifra del número",
+        "agrega una cifra a la izquierda"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: sustracción desde $10^k$ sin ceros finales.\n2. Relación: la regla práctica descompone $10^k$ en una sucesión de nueves seguida de un diez en la última posición.\n3. Operación conceptual: por ejemplo, 1000 equivale a 990 + 10.\n4. Validez: al repartir nueves en las cifras previas y diez al cierre se evitan préstamos directos.\n5. Distractores: restar todas de diez excede el valor; omitir unidades altera el resultado; duplicar o agregar cifras no corresponde al método."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el complemento aritmético de 4623 mediante la regla práctica, un aprendiz resta correctamente el 3 final, pero comete un error con las cifras previas 4, 6 y 2 al obtener el bloque inicial 548. El resultado correcto de esas tres primeras cifras es",
+      "opts": [
+        "547",
+        "637",
+        "538",
+        "638",
+        "537"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: cifras previas a la última cifra significativa: 4, 6 y 2.\n2. Regla: cada cifra previa se resta de 9 desde la izquierda.\n3. Operación: $9 - 4 = 5$, $9 - 6 = 3$ y $9 - 2 = 7$, formando 537.\n4. Validez: junto con $10 - 3 = 7$ da 5377, y $4623 + 5377 = 10000$.\n5. Distractores: 547 y 538 restan mal 6 o 2; 637 y 638 restan la primera cifra de 10 en lugar de 9."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número de cuatro cifras tiene sus tres primeros dígitos iguales a 3, 5 y 1, y su última cifra significativa es 7. Al aplicar la regla práctica en la posición final, la última cifra del complemento aritmético resulta",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "7",
+        "9"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: última cifra significativa igual a 7.\n2. Regla: la última cifra significativa se resta de 10.\n3. Operación: $10 - 7 = 3$.\n4. Validez: es la cifra que concentra el ajuste de la unidad de orden superior ($7 + 3 = 10$).\n5. Distractores: 2 proviene de restar de 9 en vez de 10; 4 de restar mal $10 - 7$; 7 repite la cifra; 9 confunde la base de resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller se codifica cada pieza de tres cifras abc (con c distinto de cero) usando su complemento aritmético. Si el complemento obtenido es 247, el código original abc corresponde a",
+      "opts": [
+        "753",
+        "752",
+        "853",
+        "763",
+        "653"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: $\\text{CA}(abc) = 247$ con $c \\ne 0$.\n2. Relación: $(9 - a)(9 - b)(10 - c) = 247$.\n3. Operación: $9 - a = 2$ da $a = 7$; $9 - b = 4$ da $b = 5$; $10 - c = 7$ da $c = 3$. Así $abc = 753$.\n4. Validez: $753 + 247 = 1000$.\n5. Distractores: 752 resta 7 de 9 en las unidades; 853 resta 2 de 10 en las centenas; 763 y 653 tienen errores de resta en decena o centena."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al hallar el complemento aritmético de 5400, un estudiante afirma que los dos ceros finales se deben reemplazar por dos nueves porque son cifras del numeral. La evaluación correcta indica que los ceros finales",
+      "opts": [
+        "se convierten en diez cada uno",
+        "se eliminan antes de operar",
+        "se restan de nueve ambos",
+        "se conservan iguales al final",
+        "se restan solo el primero"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: el número 5400 termina en dos ceros.\n2. Relación: los ceros finales se conservan en el complemento aritmético.\n3. Operación: $10000 - 5400 = 4600$, manteniendo ambos ceros.\n4. Validez: esos ceros no alteran el orden al efectuar la sustracción desde la potencia superior.\n5. Distractores: convertirlos en diez, restarlos de nueve o eliminarlos produce valores que no suman 10000 con 5400."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al cálculo del complemento aritmético de 37200 en base diez, evalúe las siguientes proposiciones:\nI. El 2 se resta de 10.\nII. El 7 y el 3 se restan de 9.\nIII. El resultado termina en dos ceros.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: número 37200 con dos ceros finales.\n2. Regla: la última cifra distinta de cero (2) se resta de 10, las anteriores (3 y 7) de 9, y los ceros finales se copian intactos.\n3. Operación: $(9-3)(9-7)(10-2)00 = 62800$.\n4. Validez: $37200 + 62800 = 100000$, confirmando I, II y III.\n5. Distractores: las demás alternativas excluyen al menos una regla verdadera del caso con ceros finales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un sistema de numeración de base 5 se registra el número $231_{(5)}$. Al aplicar la definición de complemento aritmético en esa base, el resultado escrito en base 5 es",
+      "opts": [
+        "$213_{(5)}$",
+        "$224_{(5)}$",
+        "$314_{(5)}$",
+        "$215_{(5)}$",
+        "$214_{(5)}$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: $N = 231_{(5)}$ tiene $m = 3$ cifras en base $b = 5$.\n2. Fórmula: $\\text{CA}(N) = 10^3_{(5)} - 231_{(5)} = 1000_{(5)} - 231_{(5)}$.\n3. Operación: en cada orden, $4 - 2 = 2$, $4 - 3 = 1$, $5 - 1 = 4$, obteniendo $214_{(5)}$.\n4. Validez: en decimal, $125 - 66 = 59$ y $2(25) + 1(5) + 4 = 59$.\n5. Distractores: $213_{(5)}$ resta la última de 4; $224_{(5)}$ resta mal la cifra central; $314_{(5)}$ resta la primera de 5; $215_{(5)}$ usa una cifra inválida en base 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea obtener el complemento aritmético de $534_{(7)}$ en base 7 usando el método práctico. Para las dos primeras cifras (5 y 3), la diferencia que corresponde aplicar es restarlas de",
+      "opts": [
+        "7 porque es la base",
+        "6 porque es la cifra máxima",
+        "9 como en base diez",
+        "5 por la primera cifra",
+        "8 para ajustar el orden"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: numeral de base $b = 7$ y cifras previas 5 y 3.\n2. Relación: en base $b$, cada cifra anterior a la última significativa se resta de $b - 1$.\n3. Operación: $7 - 1 = 6$, dando $6 - 5 = 1$ y $6 - 3 = 3$.\n4. Validez: 6 cumple en base 7 el mismo papel que el nueve en el sistema decimal.\n5. Distractores: restar de 7 se reserva solo para la última cifra significativa; 9 aplica solo a base diez; 5 y 8 no corresponden a la base 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En base 6 se calcula el complemento aritmético de $420_{(6)}$. Considerando la cifra final significativa del numeral, la última operación distinta de copiar el cero consiste en calcular",
+      "opts": [
+        "10 - 2",
+        "5 - 2",
+        "6 - 0",
+        "6 - 2",
+        "5 - 4"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: $420_{(6)}$ en base $b = 6$, con un cero final.\n2. Relación: el cero final se conserva y la última cifra significativa (2) se resta de la base $b$.\n3. Operación: $6 - 2 = 4$, y la primera cifra es $5 - 4 = 1$, dando $140_{(6)}$.\n4. Validez: $420_{(6)} + 140_{(6)} = 1000_{(6)}$.\n5. Distractores: $10 - 2$ usa base diez; $5 - 2$ usa $b - 1$ en el cierre; $6 - 0$ opera sobre el cero final; $5 - 4$ corresponde a la primera cifra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja registradora antigua solo dispone del mecanismo de suma para efectuar restas largas. Al sustituir la resta del sustraendo por la suma con su complemento aritmético, la ventaja principal del procedimiento es que",
+      "opts": [
+        "convierte la resta en una suma",
+        "elimina el uso del minuendo",
+        "duplica el valor del sustraendo",
+        "aumenta la cantidad de cifras",
+        "evita quitar la potencia superior"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: necesidad de efectuar restas largas usando adiciones.\n2. Relación: la sustracción con complemento transforma una resta en suma al reemplazar el sustraendo por su distancia a la potencia superior.\n3. Operación conceptual: $N - P$ pasa a calcularse mediante $N + \\text{CA}(P) - 10^n$.\n4. Validez: permite resolver sustracciones mediante adiciones.\n5. Distractores: el minuendo sigue usándose; no se duplica el sustraendo; no busca aumentar cifras ni omite restar la potencia superior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para calcular la diferencia $842 - 367$ mediante el complemento aritmético, un estudiante halla $\\text{CA}(367) = 633$ y lo suma con 842 obteniendo 1475. El paso que completa correctamente la igualdad es",
+      "opts": [
+        "restar 100 al total obtenido",
+        "sumar 1000 al total obtenido",
+        "restar 1000 al total obtenido",
+        "dividir 1475 entre diez",
+        "restar 367 al total obtenido"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: minuendo $N = 842$, sustraendo $P = 367$ ($n = 3$ cifras), $N + \\text{CA}(P) = 1475$.\n2. Fórmula: $N - P = N + \\text{CA}(P) - 10^n = 1475 - 10^3$.\n3. Operación: $1475 - 1000 = 475$.\n4. Validez: al verificar, $842 - 367 = 475$.\n5. Distractores: restar 100 usa $n = 2$; sumar 1000 invierte el signo; dividir entre diez cambia el orden; restar 367 vuelve a restar el sustraendo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene el número natural 425 y se le aplica dos veces consecutivas el complemento aritmético en base diez. El resultado final obtenido es",
+      "opts": [
+        "575",
+        "475",
+        "525",
+        "424",
+        "425"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: $N = 425$ no comienza con la cifra máxima 9.\n2. Relación: por idempotencia, $\\text{CA}(\\text{CA}(N)) = N$ cuando no inicia con cifra máxima.\n3. Operación: $\\text{CA}(425) = 1000 - 425 = 575$, y $\\text{CA}(575) = 1000 - 575 = 425$.\n4. Validez: al conservar las 3 cifras, la segunda resta deshace la primera.\n5. Distractores: 575 es solo la primera aplicación; 475 y 525 provienen de errores de resta; 424 resta uno sin motivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante calcula $\\text{CA}(\\text{CA}(942))$ esperando recuperar 942. Analice las proposiciones:\nI. $\\text{CA}(942)$ pierde la cifra de las centenas.\nII. El segundo complemento usa $10^2$ en vez de $10^3$.\nIII. El resultado final es 42.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato relevante: $N = 942$ empieza con la cifra máxima 9.\n2. Relación: cuando empieza con cifra máxima, el primer complemento pierde cifras y la segunda aplicación usa una potencia menor.\n3. Operación: $\\text{CA}(942) = 1000 - 942 = 58$ (2 cifras). Luego $\\text{CA}(58) = 100 - 58 = 42$.\n4. Validez: I, II y III son verdaderas.\n5. Distractores: las demás opciones omiten alguna consecuencia directa de iniciar con cifra máxima."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una serie de códigos de tres cifras en base diez, se busca identificar cuál de ellos genera un complemento aritmético capicúa. El código que cumple dicha condición es",
+      "opts": [
+        "382",
+        "416",
+        "524",
+        "384",
+        "271"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato relevante: cinco códigos de tres cifras en base diez.\n2. Relación: el complemento capicúa produce un numeral que se lee igual al revés.\n3. Operación: $\\text{CA}(384) = 1000 - 384 = 616$, que es igual leído al revés.\n4. Validez: sus cifras extremas coinciden (6 y 6).\n5. Distractores: $\\text{CA}(382) = 618$, $\\text{CA}(416) = 584$, $\\text{CA}(524) = 476$ y $\\text{CA}(271) = 729$; ninguno se lee igual al revés."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si un numeral de tres cifras $a7c$ en base diez debe generar un complemento aritmético capicúa y se sabe que $a = 2$, el valor de $c$ debe ser",
+      "opts": [
+        "3",
+        "1",
+        "2",
+        "4",
+        "7"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato relevante: $a7c$ con $a = 2$ en base diez.\n2. Relación: para que el complemento sea capicúa, la última cifra supera en 1 a la primera.\n3. Operación: $c = a + 1 = 2 + 1 = 3$. Verificación: $\\text{CA}(273) = 727$.\n4. Validez: la diferencia compensa restar la primera de 9 y la última de 10.\n5. Distractores: 1 resta uno en vez de sumar; 2 iguala ambas cifras; 4 suma dos; 7 copia la cifra central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un numeral de cinco cifras en base diez de la forma $3x8y4$ tiene un complemento aritmético capicúa. Sabiendo que la primera y la última cifra ya cumplen la condición de los extremos, la relación obligatoria entre las cifras internas es",
+      "opts": [
+        "x supera en uno a y",
+        "y supera en uno a x",
+        "x debe ser igual a y",
+        "x más y suma diez",
+        "x más y suma nueve"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: numeral $3x8y4$ de 5 cifras en base diez ($4 - 3 = 1$).\n2. Relación: las cifras simétricas internas deben ser iguales entre sí.\n3. Operación conceptual: ambas se restan de 9, por lo que $9 - x = 9 - y$ exige $x = y$.\n4. Validez: solo si $x = y$ las posiciones simétricas del complemento coinciden.\n5. Distractores: superar en uno solo aplica a los extremos; sumar nueve o diez no garantiza simetría entre ambas cifras."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número de tres cifras $abc$ sin ceros finales tiene un complemento aritmético igual a 263. Si luego se calcula la suma de las cifras del número original $abc$, el resultado obtenido es",
+      "opts": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "correct": 2,
+      "explicacion": "1. Aplicamos la definición y la regla práctica en base diez: $(9-a)(9-b)(10-c) = 263$.\n2. Igualamos cada orden: $9 - a = 2$ entonces $a = 7$; $9 - b = 6$ entonces $b = 3$; $10 - c = 3$ entonces $c = 7$.\n3. Verificamos con la fórmula: $1000 - 737 = 263$.\n4. Sumamos las cifras de $abc$: $7 + 3 + 7 = 17$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico trabaja con el número $N = 9400$ en base diez y analiza su complemento aritmético junto con una segunda aplicación. Evalúe cada proposición.",
+      "proposiciones": [
+        {
+          "texto": "Al hallar $\\text{CA}(9400)$, los dos ceros finales se conservan y se obtiene 600.",
+          "correct": true
+        },
+        {
+          "texto": "El número 9400 mantiene sus cuatro cifras tras el primer complemento.",
+          "correct": false
+        },
+        {
+          "texto": "Al aplicar $\\text{CA}(\\text{CA}(9400))$ se recupera exactamente el valor 9400.",
+          "correct": false
+        },
+        {
+          "texto": "La cifra significativa 4 se resta de 10 al aplicar la regla práctica.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En $N = 9400$, la última cifra significativa es 4 y los dos ceros finales se conservan.\n2. Por regla práctica: $9 - 9 = 0$, $10 - 4 = 6$ y copiamos 00, dando $\\text{CA}(9400) = 600$.\n3. Como 9400 inicia con la cifra máxima 9, el primer complemento pierde una cifra (pasa de 4 a 3).\n4. Al repetir: $\\text{CA}(600) = 1000 - 600 = 400$, distinto de 9400."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para hallar el complemento aritmético de $312_{(4)}$ en base 4, la fórmula usa la potencia ___1___. Al aplicar la regla práctica, el 3 y el 1 se restan de ___2___ y el 2 se resta de ___3___, obteniendo el numeral ___4___.",
+      "opts": [
+        [
+          "$10^3_{(4)}$",
+          "3",
+          "4",
+          "$022_{(4)}$"
+        ],
+        [
+          "$10^3_{(4)}$",
+          "4",
+          "3",
+          "$22_{(4)}$"
+        ],
+        [
+          "$10^2_{(4)}$",
+          "3",
+          "4",
+          "$22_{(4)}$"
+        ],
+        [
+          "$10^3_{(4)}$",
+          "3",
+          "4",
+          "$22_{(4)}$"
+        ],
+        [
+          "$10^4_{(4)}$",
+          "3",
+          "4",
+          "$22_{(4)}$"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Como $312_{(4)}$ tiene 3 cifras en base $b = 4$, la potencia superior es $10^3_{(4)}$.\n2. En base 4, las cifras previas se restan de $b - 1 = 3$: $3 - 3 = 0$ y $3 - 1 = 2$.\n3. La última cifra significativa (2) se resta de la base $b = 4$: $4 - 2 = 2$.\n4. El resultado sin cero a la izquierda es $22_{(4)}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación basada en el complemento aritmético en base diez con su resultado correcto.",
+      "columnaA": [
+        "1. $750 - 320$ usando $750 + \\text{CA}(320) - 10^3$",
+        "2. $\\text{CA}(\\text{CA}(560))$",
+        "3. $\\text{CA}(4700)$"
+      ],
+      "columnaB": [
+        "a) 5300",
+        "b) 430",
+        "c) 560"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Para $750 - 320$: $\\text{CA}(320) = 680$; luego $750 + 680 - 1000 = 1430 - 1000 = 430$ (1b).\n2. Para $\\text{CA}(\\text{CA}(560))$: como 560 no empieza con 9, por idempotencia devuelve 560 (2c).\n3. Para $\\text{CA}(4700)$: $(9-4)(10-7)00 = 5300$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se considera el número de tres cifras $N = 283$ en base diez. Analice las siguientes afirmaciones:\nI. Su complemento aritmético es capicúa.\nII. La última cifra de $N$ supera en 1 a la primera.\nIII. La cifra central de su complemento aritmético es 2.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. En $N = 283$, la última cifra (3) supera en 1 a la primera (2), por lo que II es correcta.\n2. Calculamos con la regla práctica: $(9-2)(9-8)(10-3) = 717$.\n3. Como 717 se lee igual al revés, I es correcta.\n4. La cifra central es 1 y no 2, por lo que III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja inicia con 1000 soles. Primero se retira un monto de 384 soles, quedando un saldo igual a $\\text{CA}(384)$. Después se retira otro monto equivalente a $\\text{CA}(475)$. El saldo final en soles que permanece en la caja es",
+      "opts": [
+        "81",
+        "91",
+        "101",
+        "111",
+        "71"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallamos el primer saldo con la regla práctica: $\\text{CA}(384) = (9-3)(9-8)(10-4) = 616$ soles.\n2. Calculamos el segundo retiro: $\\text{CA}(475) = (9-4)(9-7)(10-5) = 525$ soles.\n3. Restamos usando la diferencia: $616 - 525 = 91$ soles.\n4. Verificamos: $384 + 525 + 91 = 1000$ soles."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un sistema electrónico almacena cantidades en base 4 y registra el código $1320_{(4)}$. Sobre su complemento aritmético en base 4, evalúe cada proposición.",
+      "proposiciones": [
+        {
+          "texto": "El cero final se conserva en el resultado.",
+          "correct": true
+        },
+        {
+          "texto": "El resultado obtenido en base 4 es $220_{(4)}$.",
+          "correct": false
+        },
+        {
+          "texto": "El valor equivalente en base diez del complemento es 136.",
+          "correct": true
+        },
+        {
+          "texto": "Las cifras 1 y 3 se restan de 3.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En $1320_{(4)}$ ($b = 4$), el cero final se conserva.\n2. La última cifra significativa (2) se resta de 4: $4 - 2 = 2$.\n3. Las cifras previas (1 y 3) se restan de $b - 1 = 3$: $3 - 1 = 2$ y $3 - 3 = 0$, dando $2020_{(4)}$ (no $220_{(4)}$).\n4. En decimal, $2(64) + 0(16) + 2(4) + 0 = 136$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un almacén tiene 920 cajas y despacha 465. Para hallar el saldo mediante complemento aritmético, primero calcula $\\text{CA}(465) =$ ___1___. Luego suma $920 +$ ___1___ para obtener ___2___. Finalmente resta ___3___ y obtiene ___4___ cajas.",
+      "opts": [
+        [
+          "534",
+          "1454",
+          "1000",
+          "454"
+        ],
+        [
+          "535",
+          "1455",
+          "100",
+          "1355"
+        ],
+        [
+          "545",
+          "1465",
+          "1000",
+          "465"
+        ],
+        [
+          "535",
+          "1355",
+          "1000",
+          "355"
+        ],
+        [
+          "535",
+          "1455",
+          "1000",
+          "455"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Por regla práctica: $\\text{CA}(465) = (9-4)(9-6)(10-5) = 535$.\n2. Sumamos el minuendo con el complemento del sustraendo: $920 + 535 = 1455$.\n3. Como el sustraendo 465 tiene $n = 3$ cifras, restamos $10^3 = 1000$.\n4. El saldo final es $1455 - 1000 = 455$ cajas."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una empresa codifica lotes con números de tres cifras en base diez. Relacione cada lote con la propiedad que verifica su complemento aritmético.",
+      "columnaA": [
+        "1. Lote 354",
+        "2. Lote 928",
+        "3. Lote 412"
+      ],
+      "columnaB": [
+        "a) No se recupera con doble complemento",
+        "b) Genera un complemento capicúa",
+        "c) Conserva tres cifras al aplicar complemento"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. Lote 354: la última cifra (4) supera en 1 a la primera (3); $\\text{CA}(354) = 646$, que es capicúa (1b).\n2. Lote 928: empieza con la cifra máxima 9; $\\text{CA}(928) = 72$ pierde una cifra y $\\text{CA}(72) = 28$ no recupera 928 (2a).\n3. Lote 412: no inicia con 9 y su complemento es 588, de tres cifras (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una etiqueta de inventario es un número de cuatro cifras $a33c$ en base diez cuyo complemento aritmético es capicúa. Si la cifra de las unidades $c$ es 6, la suma de las cuatro cifras de $\\text{CA}(a33c)$ es",
+      "opts": [
+        "22",
+        "20",
+        "24",
+        "26",
+        "28"
+      ],
+      "correct": 1,
+      "explicacion": "1. Como $\\text{CA}(a33c)$ es capicúa en base diez, $c - a = 1$.\n2. Dado $c = 6$, obtenemos $a = 5$. El numeral es 5336.\n3. Aplicamos la regla práctica: $(9-5)(9-3)(9-3)(10-6) = 4664$ (capicúa).\n4. Sumamos sus cifras: $4 + 6 + 6 + 4 = 20$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En base 6 se tienen los números $243_{(6)}$ y $134_{(6)}$. Un estudiante halla sus complementos aritméticos en base 6 y luego suma ambos resultados en base diez. El valor decimal de dicha suma es",
+      "opts": [
+        "271",
+        "273",
+        "275",
+        "277",
+        "279"
+      ],
+      "correct": 2,
+      "explicacion": "1. En base 6, $\\text{CA}(243_{(6)}) = (5-2)(5-4)(6-3)_{(6)} = 313_{(6)}$.\n2. En base diez: $3(36) + 1(6) + 3 = 117$.\n3. En base 6, $\\text{CA}(134_{(6)}) = (5-1)(5-3)(6-4)_{(6)} = 422_{(6)}$.\n4. En base diez: $4(36) + 2(6) + 2 = 158$.\n5. Sumamos ambos resultados: $117 + 158 = 275$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante resuelve $1500 - 970$ aplicando el complemento aritmético y concluye que $\\text{CA}(970) = 30$, por lo que $1500 + 30 - 100 = 1430$. Analice el procedimiento.",
+      "proposiciones": [
+        {
+          "texto": "El cálculo $\\text{CA}(970) = 30$ es correcto.",
+          "correct": true
+        },
+        {
+          "texto": "Debió restar $10^3 = 1000$ en vez de 100 porque 970 tiene tres cifras.",
+          "correct": true
+        },
+        {
+          "texto": "El resultado correcto de la resta es 530.",
+          "correct": true
+        },
+        {
+          "texto": "El valor $\\text{CA}(\\text{CA}(970))$ devuelve 970.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En 970, el cero final se conserva, $10 - 7 = 3$ y $9 - 9 = 0$, dando $\\text{CA}(970) = 30$.\n2. Como el sustraendo 970 tiene $n = 3$ cifras, se debe restar $10^3 = 1000$, no 100.\n3. Operación correcta: $1500 + 30 - 1000 = 530$.\n4. Como 970 inicia con cifra máxima 9, $\\text{CA}(30) = 100 - 30 = 70$, distinto de 970."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular $\\text{CA}(5430)$ con la regla práctica, primero se identifica la última cifra significativa que es ___1___. Esta se resta de ___2___, las cifras 5 y 4 se restan de ___3___ y el resultado final con el cero conservado es ___4___.",
+      "opts": [
+        [
+          "3",
+          "10",
+          "9",
+          "457"
+        ],
+        [
+          "0",
+          "10",
+          "9",
+          "4570"
+        ],
+        [
+          "3",
+          "9",
+          "10",
+          "4560"
+        ],
+        [
+          "3",
+          "10",
+          "9",
+          "4570"
+        ],
+        [
+          "3",
+          "10",
+          "9",
+          "5570"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. En 5430, el último dígito distinto de cero es 3.\n2. Por regla práctica, el 3 se resta de 10 ($10 - 3 = 7$).\n3. Las cifras anteriores (5 y 4) se restan de 9 ($9 - 5 = 4$ y $9 - 4 = 5$).\n4. Conservando el cero final, el resultado es 4570."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación numérica con el diagnóstico correcto según las reglas del complemento aritmético.",
+      "columnaA": [
+        "1. Calcular $\\text{CA}(423_{(5)})$ restando 4 y 2 de 5 y el 3 de 6",
+        "2. Afirmar que $\\text{CA}(\\text{CA}(899)) = 899$",
+        "3. Afirmar que $\\text{CA}(243)$ es capicúa"
+      ],
+      "columnaB": [
+        "a) Correcto, no inicia con cifra máxima",
+        "b) Correcto, los extremos difieren en 1",
+        "c) Incorrecto, debe restarse de 4 y 5"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. En base $b = 5$, las cifras previas se restan de $b - 1 = 4$ y la última de $b = 5$, no de 5 y 6 (1c).\n2. Como 899 no inicia con 9, por idempotencia $\\text{CA}(\\text{CA}(899)) = 899$ (2a).\n3. En 243, $3 - 2 = 1$ y $\\text{CA}(243) = 757$, que es capicúa (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el número $P = 374$ en base diez, se desea calcular $950 - P$ usando su complemento aritmético. Analice las proposiciones:\nI. $\\text{CA}(P) = 626$ es un número capicúa.\nII. $950 - P = 950 + 626 - 1000$.\nIII. La diferencia final es 576.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Como $4 - 3 = 1$, $\\text{CA}(374) = (9-3)(9-7)(10-4) = 626$, que es capicúa (I verdadera).\n2. Como $P$ tiene 3 cifras, $950 - 374 = 950 + 626 - 10^3$ (II verdadera).\n3. Operando: $1576 - 1000 = 576$ (III verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número de cuatro cifras $a55c$ en base diez genera un complemento aritmético capicúa. Si se sabe que $a = 3$, primero se obtiene el valor de $c$ y luego se calcula la diferencia $8500 - \\text{CA}(a55c)$ aplicando las reglas correspondientes. El resultado final es",
+      "opts": [
+        "2044",
+        "2054",
+        "2064",
+        "2154",
+        "1954"
+      ],
+      "correct": 1,
+      "explicacion": "1. Para que $\\text{CA}(a55c)$ sea capicúa, las cifras internas coinciden (5 y 5) y la última supera en 1 a la primera: $c = 3 + 1 = 4$.\n2. El numeral es 3554.\n3. Calculamos $\\text{CA}(3554) = (9-3)(9-5)(9-5)(10-4) = 6446$.\n4. Hallamos la diferencia: $8500 - 6446 = 2054$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En base diez, el complemento aritmético de $M = 918$ y el de $K = 273$ se comparan según sus propiedades. Evalúe cada proposición.",
+      "proposiciones": [
+        {
+          "texto": "$\\text{CA}(M) = 82$ tiene menos cifras que $M$ porque inicia con cifra máxima.",
+          "correct": true
+        },
+        {
+          "texto": "$\\text{CA}(K) = 727$ es capicúa porque la última cifra de $K$ supera en 1 a la primera.",
+          "correct": true
+        },
+        {
+          "texto": "Al aplicar doble complemento, $K$ recupera su valor original y $M$ no.",
+          "correct": true
+        },
+        {
+          "texto": "La diferencia $\\text{CA}(K) - \\text{CA}(M)$ es igual a 655.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. $M = 918$ inicia con 9, así que $\\text{CA}(918) = 82$ pierde una cifra y $\\text{CA}(82) = 18 \\ne 918$.\n2. $K = 273$ cumple $3 - 2 = 1$, así que $\\text{CA}(273) = 727$ es capicúa.\n3. Como $K$ no inicia con 9, $\\text{CA}(\\text{CA}(273)) = 273$.\n4. Calculamos la diferencia: $727 - 82 = 645$ (no 655)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al restar $1200 - 480$, si se aplica la fórmula con complemento aritmético, $\\text{CA}(480) =$ ___1___. Al sumar con 1200 se obtiene ___2___. Como el sustraendo tiene ___3___ cifras, se resta $10^3$ y se verifica que la diferencia es ___4___.",
+      "opts": [
+        [
+          "52",
+          "1252",
+          "3",
+          "252"
+        ],
+        [
+          "520",
+          "1720",
+          "2",
+          "1620"
+        ],
+        [
+          "520",
+          "1720",
+          "3",
+          "720"
+        ],
+        [
+          "530",
+          "1730",
+          "3",
+          "730"
+        ],
+        [
+          "510",
+          "1710",
+          "3",
+          "710"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Conservando el cero final, $\\text{CA}(480) = (9-4)(10-8)0 = 520$.\n2. Sumamos minuendo y complemento: $1200 + 520 = 1720$.\n3. El sustraendo 480 tiene 3 cifras, así que restamos $10^3 = 1000$.\n4. Obtenemos $1720 - 1000 = 720$, lo cual coincide con $1200 - 480$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Compare los siguientes numerales en base diez y relacione cada uno con la cantidad de cifras y la propiedad de su complemento aritmético.",
+      "columnaA": [
+        "1. $N = 995$",
+        "2. $N = 465$",
+        "3. $N = 9900$"
+      ],
+      "columnaB": [
+        "a) Tiene 3 cifras y conserva dos ceros finales",
+        "b) Tiene 1 cifra y no cumple idempotencia",
+        "c) Tiene 3 cifras y resulta capicúa"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. $\\text{CA}(995) = 1000 - 995 = 5$ (1 cifra), y $\\text{CA}(5) = 5 \\ne 995$ (1b).\n2. $\\text{CA}(465) = 1000 - 465 = 535$ (3 cifras) y es capicúa pues $5 - 4 = 1$ (2c).\n3. $\\text{CA}(9900) = 10000 - 9900 = 100$ (3 cifras) y conserva los dos ceros finales (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tiene el numeral $N = 430_{(5)}$ en base 5. Analice las siguientes afirmaciones:\nI. Su complemento aritmético en base 5 es $20_{(5)}$.\nII. $N$ inicia con la cifra máxima de su base, por lo que su complemento pierde una cifra.\nIII. Al aplicar una segunda vez el complemento en base 5 se obtiene $30_{(5)}$.\nIV. En base diez, $N$ equivale a 115.\nSon correctas",
+      "opts": [
+        "I, II, III y IV",
+        "I, II y III",
+        "I, II y IV",
+        "II, III y IV",
+        "Solo I y II"
+      ],
+      "correct": 0,
+      "explicacion": "1. En base 5 ($b = 5$), conservando el cero: $4 - 4 = 0$ y $5 - 3 = 2$, dando $20_{(5)}$ (I verdadera).\n2. Como 4 es la cifra máxima en base 5, el complemento pasa de 3 a 2 cifras (II verdadera).\n3. Segundo complemento: $\\text{CA}(20_{(5)}) = (5-2)0_{(5)} = 30_{(5)}$ (III verdadera).\n4. Conversión: $4(25) + 3(5) + 0 = 115$ (IV verdadera)."
+    }
+  ]
+}

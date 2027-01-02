@@ -1,0 +1,1632 @@
+{
+  "curso": "Física",
+  "tema": "Viscosidad",
+  "glosario": {
+    "Viscosidad": "Resistencia interna de un fluido a fluir.",
+    "Fluido": "Sustancia que fluye, comprende líquidos y gases.",
+    "Esfuerzo cortante": "Fuerza tangencial aplicada por unidad de área.",
+    "Gradiente de velocidad": "Variación de velocidad respecto a la distancia.",
+    "Fluido newtoniano": "Fluido de viscosidad constante ante esfuerzo cortante.",
+    "Fluido no newtoniano": "Fluido cuya viscosidad cambia con el esfuerzo.",
+    "Flujo laminar": "Desplazamiento del fluido en capas paralelas ordenadas.",
+    "Flujo turbulento": "Movimiento del fluido con mezcla y remolinos.",
+    "Número de Reynolds": "Indicador adimensional del tipo de régimen laminar.",
+    "Caudal": "Volumen de fluido que circula por segundo.",
+    "Velocidad terminal": "Velocidad constante al igualarse gravedad y arrastre.",
+    "Poise": "Unidad cegesimal de viscosidad dinámica equivalente a 0,1 Pa·s.",
+    "Stoke": "Unidad cegesimal de viscosidad cinemática equivalente a 0,0001 m²/s.",
+    "Fuerzas de cohesión": "Atracción intermolecular interna en un líquido.",
+    "Resistencia al flujo": "Oposición de un conducto al paso del fluido."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto",
+      "puntos": [
+        {
+          "texto": "La «viscosidad» es la resistencia de un fluido a fluir.",
+          "explicacion": "Cuando un fluido se desplaza, sus distintas capas no avanzan al mismo ritmo; la viscosidad mide cuán fuerte se opone el fluido a ese deslizamiento relativo."
+        },
+        {
+          "texto": "La viscosidad surge por fricción interna entre capas adyacentes.",
+          "explicacion": "Al moverse una capa más rápido que la vecina, las interacciones moleculares frenan a la más veloz y arrastran a la más lenta, generando oposición al movimiento."
+        },
+        {
+          "texto": "Solo los líquidos y los gases presentan viscosidad.",
+          "explicacion": "Ambos son fluidos capaces de deformarse continuamente bajo esfuerzos externos; por ello la viscosidad es una propiedad exclusiva de estos estados."
+        },
+        {
+          "texto": "Los gases tienen viscosidad mucho menor que los líquidos.",
+          "explicacion": "Las moléculas de un gas están más separadas que las de un líquido, de modo que su resistencia interna al movimiento resulta mucho menor en condiciones ordinarias."
+        },
+        {
+          "texto": "Un «fluido ideal» carece de viscosidad.",
+          "explicacion": "El modelo de fluido ideal ignora la fricción interna para simplificar el estudio del movimiento; en cambio, todo fluido real posee viscosidad distinta de cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Viscosidad dinámica",
+      "puntos": [
+        {
+          "texto": "La «viscosidad dinámica» mide la resistencia interna al esfuerzo cortante.",
+          "explicacion": "Se representa con las letras griegas $\\mu$ o $\\eta$ y cuantifica cuánta oposición ofrece un fluido cuando se aplica una fuerza tangencial entre sus capas."
+        },
+        {
+          "texto": "Su unidad del Sistema Internacional (SI) es el pascal-segundo.",
+          "explicacion": "Se escribe Pa·s y equivale a N·s/m², porque proviene de dividir una presión o esfuerzo (N/m²) entre un gradiente de velocidad (s⁻¹)."
+        },
+        {
+          "texto": "En el Sistema Cegesimal (CGS) se mide en «poise» (P).",
+          "explicacion": "El poise relaciona dina, segundo y centímetro cuadrado; su conversión al Sistema Internacional (SI) es 1 P = 0,1 Pa·s."
+        },
+        {
+          "texto": "Un centipoise (cP) equivale exactamente a 1 mPa·s.",
+          "explicacion": "Como 1 poise son 100 centipoise y 0,1 Pa·s equivalen a 100 mPa·s, ambas unidades tienen exactamente el mismo valor numérico y facilitan el trabajo con líquidos comunes."
+        }
+      ]
+    },
+    {
+      "titulo": "Viscosidad cinemática",
+      "puntos": [
+        {
+          "texto": "La «viscosidad cinemática» es $\\nu = \\frac{\\mu}{\\rho}$.",
+          "explicacion": "Fórmula inicial: $\\nu = \\frac{\\mu}{\\rho}$. Relaciona la viscosidad dinámica ($\\mu$) con la densidad del fluido ($\\rho$). Ejemplo numérico: si un líquido tiene $\\mu = 0,085$ Pa·s y $\\rho = 850$ kg/m³, entonces $\\nu = \\frac{0,085}{850} = 0,0001$ m²/s. Esto indica cuán rápido se difunde la cantidad de movimiento respecto a su inercia."
+        },
+        {
+          "texto": "Despeje de $\\mu$: $\\mu = \\nu \\times \\rho$.",
+          "explicacion": "Fórmula inicial: $\\nu = \\frac{\\mu}{\\rho}$. Variable a encontrar: viscosidad dinámica ($\\mu$). Datos ilustrativos: $\\nu = 0,0002$ m²/s y $\\rho = 900$ kg/m³. Se multiplica ambos lados por $\\rho$ para aislar $\\mu$: $\\mu = \\nu \\times \\rho$. Sustitución: $\\mu = 0,0002 \\times 900$. Operación: $0,0002 \\times 900 = 0,18$. Resultado: $0,18$ Pa·s, que representa la resistencia interna al esfuerzo cortante."
+        },
+        {
+          "texto": "Despeje de $\\rho$: $\\rho = \\frac{\\mu}{\\nu}$.",
+          "explicacion": "Fórmula inicial: $\\nu = \\frac{\\mu}{\\rho}$. Variable a encontrar: densidad ($\\rho$). Datos ilustrativos: $\\mu = 0,1$ Pa·s y $\\nu = 0,000125$ m²/s. Primero se multiplica ambos lados por $\\rho$ y luego se divide por $\\nu$ para despejar $\\rho$: $\\rho = \\frac{\\mu}{\\nu}$. Sustitución: $\\rho = \\frac{0,1}{0,000125}$. Operación: $0,1 \\div 0,000125 = 800$. Resultado: $800$ kg/m³, la densidad del fluido."
+        },
+        {
+          "texto": "Su unidad del Sistema Internacional (SI) es m²/s.",
+          "explicacion": "Resulta de dividir la unidad de viscosidad dinámica (kg/(m·s)) entre la unidad de densidad (kg/m³), cancelando los kilogramos y dejando m²/s."
+        },
+        {
+          "texto": "En el Sistema Cegesimal (CGS) se mide en «stoke» (St).",
+          "explicacion": "El stoke equivale a 0,0001 m²/s en el Sistema Internacional (SI), y su submúltiplo práctico es el centistoke (cSt), que equivale exactamente a 1 mm²/s."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Newton",
+      "puntos": [
+        {
+          "texto": "Esta ley relaciona esfuerzo cortante con gradiente de velocidad.",
+          "explicacion": "Establece que cuanto mayor sea la rapidez con la que una capa del fluido se desliza respecto a la vecina, mayor será la fuerza tangencial necesaria por unidad de área."
+        },
+        {
+          "texto": "Su expresión diferencial es $\\tau = \\frac{F}{A} = \\mu \\frac{dv}{dy}$.",
+          "explicacion": "Aquí $\\tau$ es el esfuerzo cortante ($F$ sobre $A$), $\\mu$ es la viscosidad dinámica y $\\frac{dv}{dy}$ es la razón de cambio de la velocidad respecto a la distancia perpendicular entre capas. Ejemplo: si $\\mu = 0,5$ Pa·s y $\\frac{dv}{dy} = 10$ s⁻¹, entonces $\\tau = 0,5 \\times 10 = 5$ Pa, que mide el esfuerzo tangencial sobre el fluido."
+        },
+        {
+          "texto": "Entre placas paralelas cumple $F = \\mu \\times A \\times \\frac{v}{y}$.",
+          "explicacion": "Fórmula para perfil lineal: $F = \\mu \\times A \\times \\frac{v}{y}$, con $F$ en N, $A$ en m², $v$ en m/s, $y$ en m y $\\mu$ en Pa·s. Ejemplo: con $\\mu = 0,2$ Pa·s, placa de $A = 0,5$ m², velocidad $v = 4$ m/s y separación $y = 0,02$ m, se sustituye $F = 0,2 \\times 0,5 \\times \\frac{4}{0,02}$. Operaciones: $0,2 \\times 0,5 = 0,1$ y $4 \\div 0,02 = 200$; luego $0,1 \\times 200 = 20$. Resultado: $F = 20$ N requeridos para sostener el movimiento."
+        },
+        {
+          "texto": "Despeje de $\\mu$: $\\mu = \\frac{F \\times y}{A \\times v}$.",
+          "explicacion": "Fórmula inicial: $F = \\mu \\times A \\times \\frac{v}{y}$. Variable a encontrar: viscosidad dinámica ($\\mu$). Datos ilustrativos: $F = 10$ N, $y = 0,01$ m, $A = 0,2$ m² y $v = 2$ m/s. Se multiplica ambos lados por $y$ y se divide por $A \\times v$ para aislar $\\mu$: $\\mu = \\frac{F \\times y}{A \\times v}$. Sustitución: $\\mu = \\frac{10 \\times 0,01}{0,2 \\times 2}$. Operaciones: numerador $0,1$ y denominador $0,4$; luego $0,1 \\div 0,4 = 0,25$. Resultado: $0,25$ Pa·s."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{F \\times y}{\\mu \\times v}$.",
+          "explicacion": "Fórmula inicial: $F = \\mu \\times A \\times \\frac{v}{y}$. Variable a encontrar: área ($A$). Datos ilustrativos: $F = 15$ N, $y = 0,02$ m, $\\mu = 0,3$ Pa·s y $v = 2$ m/s. Se multiplica ambos lados por $y$ y se divide por $\\mu \\times v$ para aislar $A$: $A = \\frac{F \\times y}{\\mu \\times v}$. Sustitución: $A = \\frac{15 \\times 0,02}{0,3 \\times 2}$. Operaciones: numerador $0,3$ y denominador $0,6$; luego $0,3 \\div 0,6 = 0,5$. Resultado: $0,5$ m² de contacto."
+        },
+        {
+          "texto": "Despeje de $v$: $v = \\frac{F \\times y}{\\mu \\times A}$.",
+          "explicacion": "Fórmula inicial: $F = \\mu \\times A \\times \\frac{v}{y}$. Variable a encontrar: velocidad ($v$). Datos ilustrativos: $F = 12$ N, $y = 0,01$ m, $\\mu = 0,4$ Pa·s y $A = 0,1$ m². Se multiplica ambos lados por $y$ y se divide por $\\mu \\times A$ para aislar $v$: $v = \\frac{F \\times y}{\\mu \\times A}$. Sustitución: $v = \\frac{12 \\times 0,01}{0,4 \\times 0,1}$. Operaciones: numerador $0,12$ y denominador $0,04$; luego $0,12 \\div 0,04 = 3$. Resultado: $3$ m/s."
+        },
+        {
+          "texto": "Despeje de $y$: $y = \\frac{\\mu \\times A \\times v}{F}$.",
+          "explicacion": "Fórmula inicial: $F = \\mu \\times A \\times \\frac{v}{y}$. Variable a encontrar: separación ($y$). Datos ilustrativos: $\\mu = 0,5$ Pa·s, $A = 0,4$ m², $v = 2$ m/s y $F = 20$ N. Se multiplica ambos lados por $y$ y se divide por $F$ para aislar $y$: $y = \\frac{\\mu \\times A \\times v}{F}$. Sustitución: $y = \\frac{0,5 \\times 0,4 \\times 2}{20}$. Operaciones: numerador $0,4$; luego $0,4 \\div 20 = 0,02$. Resultado: $0,02$ m entre placas."
+        },
+        {
+          "texto": "Esta ley vale solo en fluidos newtonianos y régimen laminar.",
+          "explicacion": "Si la viscosidad cambia con el esfuerzo o si aparecen remolinos turbulentos, deja de existir la proporcionalidad lineal entre esfuerzo cortante y gradiente de velocidad."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de fluidos",
+      "puntos": [
+        {
+          "texto": "Los fluidos se clasifican según su respuesta al esfuerzo cortante.",
+          "explicacion": "El criterio es si la viscosidad permanece constante o cambia cuando varía la intensidad de la fuerza tangencial aplicada sobre el fluido."
+        },
+        {
+          "texto": "Un «fluido newtoniano» mantiene viscosidad constante ante esfuerzos cortantes.",
+          "explicacion": "En estos fluidos, la viscosidad no cambia aunque se agite o mueva más rápido; únicamente varía si cambian la temperatura o la presión."
+        },
+        {
+          "texto": "El agua es un fluido newtoniano.",
+          "explicacion": "Su viscosidad permanece fija a una temperatura y presión dadas, sin importar el esfuerzo cortante aplicado. También presentan este comportamiento el aceite mineral, la gasolina y el alcohol."
+        },
+        {
+          "texto": "Un «fluido no newtoniano» varía su viscosidad con el esfuerzo.",
+          "explicacion": "La relación entre el esfuerzo cortante y el gradiente de velocidad deja de ser lineal, por lo que su resistencia a fluir cambia al deformarlo más rápido o más lento."
+        },
+        {
+          "texto": "La sangre humana es un fluido no newtoniano.",
+          "explicacion": "Por su composición heterogénea, su viscosidad cambia según las condiciones del flujo. Otros ejemplos de fluidos no newtonianos son las pinturas, las mermeladas y el pegamento."
+        }
+      ]
+    },
+    {
+      "titulo": "Temperatura y presión",
+      "puntos": [
+        {
+          "texto": "La viscosidad varía con las condiciones térmicas y barométricas.",
+          "explicacion": "Un mismo fluido presenta distinta resistencia a fluir según esté frío o caliente, y según el estado de agregación en que se encuentre."
+        },
+        {
+          "texto": "En líquidos, la viscosidad disminuye al aumentar la temperatura.",
+          "explicacion": "Al calentarse, un líquido fluye con mayor facilidad porque ofrece menos resistencia interna al desplazamiento entre sus capas."
+        },
+        {
+          "texto": "El calor debilita las fuerzas de cohesión en los líquidos.",
+          "explicacion": "La mayor agitación térmica reduce la atracción intermolecular entre las moléculas cercanas del líquido, facilitando que se deslicen unas sobre otras."
+        },
+        {
+          "texto": "En gases, la viscosidad aumenta al aumentar la temperatura.",
+          "explicacion": "A diferencia de los líquidos, un gas caliente se vuelve más viscoso y opone mayor resistencia interna al movimiento entre capas."
+        },
+        {
+          "texto": "El calor aumenta las colisiones moleculares en los gases.",
+          "explicacion": "Al subir la temperatura, las moléculas gaseosas se mueven más rápido, chocan con mayor frecuencia e intercambian más cantidad de movimiento entre capas vecinas."
+        },
+        {
+          "texto": "En líquidos, la presión aumenta ligeramente la viscosidad.",
+          "explicacion": "Aunque la viscosidad dinámica crece con la presión, el cambio resulta despreciable para presiones cercanas a 1 bar, por lo que suele ignorarse a presión atmosférica."
+        },
+        {
+          "texto": "En gases, la viscosidad no depende de la presión.",
+          "explicacion": "A una temperatura fija, la resistencia interna de un gas permanece independiente de su densidad y de la presión ejercida sobre él."
+        }
+      ]
+    },
+    {
+      "titulo": "Régimen de flujo",
+      "puntos": [
+        {
+          "texto": "La viscosidad determina el comportamiento ordenado o caótico del flujo.",
+          "explicacion": "Según el equilibrio entre las fuerzas de fricción interna y la velocidad del fluido, este puede desplazarse suavemente en láminas o con remolinos."
+        },
+        {
+          "texto": "El «flujo laminar» avanza en capas paralelas sin mezclarse.",
+          "explicacion": "Las partículas se desplazan sin remolinos siguiendo láminas concéntricas; esto produce un perfil parabólico donde la velocidad es máxima en el eje central del tubo."
+        },
+        {
+          "texto": "El «flujo turbulento» mezcla capas y forma remolinos.",
+          "explicacion": "Al superarse cierta velocidad crítica, el movimiento se vuelve desordenado, aumentan las colisiones internas y se producen mayores pérdidas de presión."
+        },
+        {
+          "texto": "El «número de Reynolds» es $N_R = \\frac{2 \\times \\rho \\times v \\times r}{\\eta}$.",
+          "explicacion": "Es una cantidad adimensional con $\\rho$ densidad (kg/m³), $v$ velocidad (m/s), $r$ radio del tubo (m) y $\\eta$ viscosidad (Pa·s). Ejemplo: si $\\rho = 1000$ kg/m³, $v = 0,1$ m/s, $r = 0,01$ m y $\\eta = 0,001$ Pa·s, entonces $N_R = \\frac{2 \\times 1000 \\times 0,1 \\times 0,01}{0,001} = \\frac{2}{0,001} = 2000$. Este valor se ubica en el límite superior del régimen laminar."
+        },
+        {
+          "texto": "Despeje de $v$: $v = \\frac{N_R \\times \\eta}{2 \\times \\rho \\times r}$.",
+          "explicacion": "Fórmula inicial: $N_R = \\frac{2 \\times \\rho \\times v \\times r}{\\eta}$. Variable a encontrar: velocidad ($v$). Datos ilustrativos: $N_R = 1500$, $\\eta = 0,001$ Pa·s, $\\rho = 1000$ kg/m³ y $r = 0,005$ m. Se multiplica ambos lados por $\\eta$ y se divide por $2 \\times \\rho \\times r$ para aislar $v$. Sustitución: $v = \\frac{1500 \\times 0,001}{2 \\times 1000 \\times 0,005}$. Operaciones: numerador $1,5$ y denominador $10$; luego $1,5 \\div 10 = 0,15$. Resultado: $0,15$ m/s."
+        },
+        {
+          "texto": "Despeje de $\\eta$: $\\eta = \\frac{2 \\times \\rho \\times v \\times r}{N_R}$.",
+          "explicacion": "Fórmula inicial: $N_R = \\frac{2 \\times \\rho \\times v \\times r}{\\eta}$. Variable a encontrar: viscosidad ($\\eta$). Datos ilustrativos: $\\rho = 800$ kg/m³, $v = 0,25$ m/s, $r = 0,01$ m y $N_R = 1000$. Se multiplica ambos lados por $\\eta$ y se divide por $N_R$ para aislar $\\eta$. Sustitución: $\\eta = \\frac{2 \\times 800 \\times 0,25 \\times 0,01}{1000}$. Operaciones: numerador $4$; luego $4 \\div 1000 = 0,004$. Resultado: $0,004$ Pa·s."
+        },
+        {
+          "texto": "Despeje de $\\rho$: $\\rho = \\frac{N_R \\times \\eta}{2 \\times v \\times r}$.",
+          "explicacion": "Fórmula inicial: $N_R = \\frac{2 \\times \\rho \\times v \\times r}{\\eta}$. Variable a encontrar: densidad ($\\rho$). Datos ilustrativos: $N_R = 1800$, $\\eta = 0,002$ Pa·s, $v = 0,2$ m/s y $r = 0,01$ m. Se multiplica ambos lados por $\\eta$ y se divide por $2 \\times v \\times r$ para aislar $\\rho$. Sustitución: $\\rho = \\frac{1800 \\times 0,002}{2 \\times 0,2 \\times 0,01}$. Operaciones: numerador $3,6$ y denominador $0,004$; luego $3,6 \\div 0,004 = 900$. Resultado: $900$ kg/m³."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{N_R \\times \\eta}{2 \\times \\rho \\times v}$.",
+          "explicacion": "Fórmula inicial: $N_R = \\frac{2 \\times \\rho \\times v \\times r}{\\eta}$. Variable a encontrar: radio ($r$). Datos ilustrativos: $N_R = 1600$, $\\eta = 0,001$ Pa·s, $\\rho = 1000$ kg/m³ y $v = 0,08$ m/s. Se multiplica ambos lados por $\\eta$ y se divide por $2 \\times \\rho \\times v$ para aislar $r$. Sustitución: $r = \\frac{1600 \\times 0,001}{2 \\times 1000 \\times 0,08}$. Operaciones: numerador $1,6$ y denominador $160$; luego $1,6 \\div 160 = 0,01$. Resultado: $0,01$ m de radio."
+        },
+        {
+          "texto": "Por debajo de 2000 el flujo es laminar.",
+          "explicacion": "Cuando el número de Reynolds es inferior a 2000, predominan los efectos viscosos que ordenan el fluido en capas; por encima de 3000 el flujo se vuelve turbulento."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Poiseuille",
+      "puntos": [
+        {
+          "texto": "Esta ley calcula el caudal viscoso en un tubo circular.",
+          "explicacion": "Determina cuánto volumen de fluido real atraviesa una tubería cilíndrica por segundo cuando existe una diferencia de presión entre sus extremos."
+        },
+        {
+          "texto": "El caudal cumple $Q = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times L}$.",
+          "explicacion": "Variables SI: $Q$ en m³/s, $\\Delta p$ en Pa, $r$ y $L$ en m, $\\eta$ en Pa·s. Ejemplo: con $\\Delta p = 800$ Pa, $r = 0,01$ m, $\\eta = 0,001$ Pa·s y $L = 1$ m, se calcula $r^4 = 10^{-8}$ m⁴; numerador $\\pi \\times 800 \\times 10^{-8} \\approx 2,513 \\times 10^{-5}$; denominador $8 \\times 0,001 \\times 1 = 0,008$. Resultado: $Q \\approx 3,14 \\times 10^{-3}$ m³/s."
+        },
+        {
+          "texto": "Despeje de $\\Delta p$: $\\Delta p = \\frac{8 \\times \\eta \\times L \\times Q}{\\pi \\times r^4}$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times L}$. Variable a encontrar: diferencia de presión ($\\Delta p$). Datos ilustrativos: $\\eta = 0,002$ Pa·s, $L = 2$ m, $Q = 10^{-4}$ m³/s y $r = 0,01$ m. Se multiplica por $8 \\times \\eta \\times L$ y se divide por $\\pi \\times r^4$. Sustitución: numerador $8 \\times 0,002 \\times 2 \\times 10^{-4} = 3,2 \\times 10^{-6}$; denominador $\\pi \\times 10^{-8} \\approx 3,1416 \\times 10^{-8}$. Resultado: $\\Delta p \\approx 101,86$ Pa."
+        },
+        {
+          "texto": "Despeje de $\\eta$: $\\eta = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times Q \\times L}$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times L}$. Variable a encontrar: viscosidad ($\\eta$). Datos ilustrativos: $\\Delta p = 1600$ Pa, $r = 0,01$ m, $Q = 2 \\times 10^{-4}$ m³/s y $L = 1$ m. Se multiplica por $\\eta$ y se divide por $Q$ para aislar $\\eta$. Sustitución: numerador $\\pi \\times 1600 \\times 10^{-8} \\approx 5,0265 \\times 10^{-5}$; denominador $8 \\times 2 \\times 10^{-4} \\times 1 = 1,6 \\times 10^{-3}$. Resultado: $\\eta \\approx 0,0314$ Pa·s."
+        },
+        {
+          "texto": "Despeje de $L$: $L = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times Q}$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times L}$. Variable a encontrar: longitud ($L$). Datos ilustrativos: $\\Delta p = 800$ Pa, $r = 0,01$ m, $\\eta = 0,001$ Pa·s y $Q = 10^{-4}$ m³/s. Se multiplica por $L$ y se divide por $Q$ para aislar $L$. Sustitución: numerador $\\pi \\times 800 \\times 10^{-8} \\approx 2,5133 \\times 10^{-5}$; denominador $8 \\times 0,001 \\times 10^{-4} = 8 \\times 10^{-7}$. Resultado: $L \\approx 31,42$ m."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\sqrt[4]{\\frac{8 \\times \\eta \\times L \\times Q}{\\pi \\times \\Delta p}}$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times L}$. Variable a encontrar: radio ($r$). Datos ilustrativos: $\\eta = 0,001$ Pa·s, $L = 1$ m, $Q = 4 \\times 10^{-5}$ m³/s y $\\Delta p = 400$ Pa. Se despeja $r^4 = \\frac{8 \\times \\eta \\times L \\times Q}{\\pi \\times \\Delta p}$ y se extrae raíz cuarta (se toma el valor positivo por ser una longitud física). Sustitución: numerador $3,2 \\times 10^{-7}$; denominador $1256,64$; cociente $2,546 \\times 10^{-10}$ m⁴. Resultado: $r \\approx 0,00399$ m."
+        },
+        {
+          "texto": "La «resistencia al flujo» es $R = \\frac{8 \\times \\eta \\times L}{\\pi \\times r^4}$.",
+          "explicacion": "Agrupa todos los factores que se oponen al avance salvo la presión. Ejemplo: con $\\eta = 0,001$ Pa·s, $L = 1$ m y $r = 0,01$ m, el numerador es $0,008$ y el denominador $\\pi \\times 10^{-8} \\approx 3,1416 \\times 10^{-8}$. Resultado: $R \\approx 2,55 \\times 10^5$ Pa·s/m³."
+        },
+        {
+          "texto": "El caudal y la resistencia cumplen $Q = \\frac{\\Delta p}{R}$.",
+          "explicacion": "Indica que a mayor diferencia de presión aumenta el caudal, mientras que a mayor resistencia disminuye. Ejemplo: con $\\Delta p = 2000$ Pa y $R = 10^6$ Pa·s/m³, se obtiene $Q = \\frac{2000}{10^6} = 0,002$ m³/s."
+        },
+        {
+          "texto": "Despeje de $\\Delta p$: $\\Delta p = Q \\times R$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{\\Delta p}{R}$. Variable a encontrar: caída de presión ($\\Delta p$). Datos ilustrativos: $Q = 0,0005$ m³/s y $R = 4 \\times 10^6$ Pa·s/m³. Se multiplica ambos lados por $R$ para aislar $\\Delta p$. Sustitución: $\\Delta p = 0,0005 \\times 4 \\times 10^6$. Resultado: $\\Delta p = 2000$ Pa."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{\\Delta p}{Q}$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{\\Delta p}{R}$. Variable a encontrar: resistencia ($R$). Datos ilustrativos: $\\Delta p = 1600$ Pa y $Q = 0,0004$ m³/s. Se multiplica por $R$ y se divide por $Q$ para aislar $R$. Sustitución: $R = \\frac{1600}{0,0004}$. Resultado: $R = 4 \\times 10^6$ Pa·s/m³."
+        },
+        {
+          "texto": "Esta ley exige fluido newtoniano, incompresible y flujo laminar.",
+          "explicacion": "Además requiere que el conducto sea circular, de radio uniforme y horizontal; si hay turbulencia o compresibilidad, la ecuación deja de ser exacta."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Stokes",
+      "puntos": [
+        {
+          "texto": "Esta ley calcula el arrastre viscoso sobre una esfera.",
+          "explicacion": "Cuando una esfera se mueve lentamente dentro de un fluido, la fricción interna ejerce una fuerza opuesta a su desplazamiento."
+        },
+        {
+          "texto": "La fuerza de arrastre es $F_d = 6 \\times \\pi \\times R \\times \\mu \\times v$.",
+          "explicacion": "Variables SI: $F_d$ en N, radio $R$ en m, viscosidad $\\mu$ en Pa·s y velocidad $v$ en m/s. Ejemplo: para $R = 0,01$ m, $\\mu = 0,5$ Pa·s y $v = 0,2$ m/s, se sustituye $F_d = 6 \\times \\pi \\times 0,01 \\times 0,5 \\times 0,2$. Operaciones: $6 \\times 0,01 \\times 0,5 \\times 0,2 = 0,006$; multiplicando por $\\pi$ se obtiene $F_d \\approx 0,0188$ N."
+        },
+        {
+          "texto": "Despeje de $\\mu$: $\\mu = \\frac{F_d}{6 \\times \\pi \\times R \\times v}$.",
+          "explicacion": "Fórmula inicial: $F_d = 6 \\times \\pi \\times R \\times \\mu \\times v$. Variable a encontrar: viscosidad ($\\mu$). Datos ilustrativos: $F_d = 0,09425$ N, $R = 0,02$ m y $v = 0,5$ m/s. Se divide ambos lados por $6 \\times \\pi \\times R \\times v$. Sustitución: denominador $6 \\times \\pi \\times 0,02 \\times 0,5 = 0,06\\pi \\approx 0,1885$. Operación: $0,09425 \\div 0,1885 = 0,5$. Resultado: $\\mu \\approx 0,5$ Pa·s."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{F_d}{6 \\times \\pi \\times \\mu \\times v}$.",
+          "explicacion": "Fórmula inicial: $F_d = 6 \\times \\pi \\times R \\times \\mu \\times v$. Variable a encontrar: radio ($R$). Datos ilustrativos: $F_d = 0,0377$ N, $\\mu = 0,4$ Pa·s y $v = 0,5$ m/s. Se divide ambos lados por $6 \\times \\pi \\times \\mu \\times v$. Sustitución: denominador $6 \\times \\pi \\times 0,4 \\times 0,5 = 1,2\\pi \\approx 3,7699$. Operación: $0,0377 \\div 3,7699 = 0,01$. Resultado: $R \\approx 0,01$ m."
+        },
+        {
+          "texto": "Despeje de $v$: $v = \\frac{F_d}{6 \\times \\pi \\times R \\times \\mu}$.",
+          "explicacion": "Fórmula inicial: $F_d = 6 \\times \\pi \\times R \\times \\mu \\times v$. Variable a encontrar: velocidad ($v$). Datos ilustrativos: $F_d = 0,05655$ N, $R = 0,01$ m y $\\mu = 0,3$ Pa·s. Se divide ambos lados por $6 \\times \\pi \\times R \\times \\mu$. Sustitución: denominador $6 \\times \\pi \\times 0,01 \\times 0,3 = 0,018\\pi \\approx 0,05655$. Operación: $0,05655 \\div 0,05655 = 1$. Resultado: $v \\approx 1$ m/s."
+        },
+        {
+          "texto": "Esta ley exige cuerpo esférico y flujo laminar.",
+          "explicacion": "El régimen debe tener un número de Reynolds muy bajo; si el cuerpo no es esférico o genera turbulencia, la resistencia ya no responde a este factor geométrico."
+        }
+      ]
+    },
+    {
+      "titulo": "Velocidad terminal",
+      "puntos": [
+        {
+          "texto": "La «velocidad terminal» ocurre al equilibrarse gravedad y arrastre.",
+          "explicacion": "Mientras una esfera cae en un fluido, la fuerza de arrastre crece con su rapidez hasta igualar el efecto neto gravitatorio; desde ese instante la aceleración es nula y la velocidad permanece constante."
+        },
+        {
+          "texto": "Su fórmula es $v = \\frac{2 \\times (\\rho_p - \\rho_f) \\times g \\times r^2}{9 \\times \\mu}$.",
+          "explicacion": "Aquí $\\rho_p$ es la densidad de la partícula, $\\rho_f$ la del fluido, $g$ la aceleración de la gravedad, $r$ el radio y $\\mu$ la viscosidad. Ejemplo: con $\\rho_p = 2500$ kg/m³, $\\rho_f = 1000$ kg/m³, $g = 10$ m/s², $r = 0,001$ m y $\\mu = 0,5$ Pa·s, el numerador es $2 \\times 1500 \\times 10 \\times 10^{-6} = 0,03$ y el denominador $9 \\times 0,5 = 4,5$. Resultado: $v \\approx 0,0067$ m/s."
+        },
+        {
+          "texto": "Despeje de $\\mu$: $\\mu = \\frac{2 \\times (\\rho_p - \\rho_f) \\times g \\times r^2}{9 \\times v}$.",
+          "explicacion": "Fórmula inicial: $v = \\frac{2 \\times (\\rho_p - \\rho_f) \\times g \\times r^2}{9 \\times \\mu}$. Variable a encontrar: viscosidad ($\\mu$). Datos ilustrativos: $\\rho_p = 2200$ kg/m³, $\\rho_f = 1000$ kg/m³, $g = 10$ m/s², $r = 0,001$ m y $v = 0,02$ m/s. Se multiplica por $\\mu$ y se divide por $v$. Sustitución: numerador $2 \\times 1200 \\times 10 \\times 10^{-6} = 0,024$; denominador $9 \\times 0,02 = 0,18$. Resultado: $\\mu \\approx 0,133$ Pa·s."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\sqrt{\\frac{9 \\times \\mu \\times v}{2 \\times (\\rho_p - \\rho_f) \\times g}}$.",
+          "explicacion": "Fórmula inicial: $v = \\frac{2 \\times (\\rho_p - \\rho_f) \\times g \\times r^2}{9 \\times \\mu}$. Variable a encontrar: radio ($r$). Datos ilustrativos: $\\mu = 0,4$ Pa·s, $v = 0,01$ m/s, $\\rho_p = 2000$ kg/m³, $\\rho_f = 1000$ kg/m³ y $g = 10$ m/s². Se despeja $r^2$ y se extrae raíz cuadrada (se conserva el valor positivo porque el radio es una magnitud física positiva). Sustitución: numerador $9 \\times 0,4 \\times 0,01 = 0,036$; denominador $2 \\times 1000 \\times 10 = 20000$; cociente $1,8 \\times 10^{-6}$ m². Resultado: $r \\approx 0,00134$ m."
+        }
+      ]
+    },
+    {
+      "titulo": "Aplicaciones concretas",
+      "puntos": [
+        {
+          "texto": "La viscosidad gobierna el flujo sanguíneo en los vasos.",
+          "explicacion": "Al ser la sangre un fluido no newtoniano, su viscosidad disminuye cuando aumenta su velocidad dentro de los conductos vasculares."
+        },
+        {
+          "texto": "La placa arterial aumenta la resistencia y reduce el flujo.",
+          "explicacion": "El estrechamiento disminuye el radio del vaso; como la resistencia crece inversamente con la cuarta potencia del radio, el caudal sanguíneo cae drásticamente."
+        },
+        {
+          "texto": "El flujo sanguíneo turbulento genera ruidos audibles con estetoscopio.",
+          "explicacion": "Mientras el flujo laminar resulta silencioso, la aparición de remolinos por obstrucciones o bifurcaciones produce vibraciones detectables externamente."
+        },
+        {
+          "texto": "Los lubricantes y aceites requieren viscosidad adecuada según temperatura.",
+          "explicacion": "En sistemas mecánicos, deben conservar una película protectora efectiva a la temperatura de funcionamiento para evitar daños en las piezas."
+        },
+        {
+          "texto": "Viscosidad excesiva o muy baja perjudica a los sistemas hidráulicos.",
+          "explicacion": "Si es demasiado alta, frena el flujo y exige más esfuerzo de bombeo; si es demasiado baja, adelgaza la película lubricante y aumenta las fugas internas."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al inclinar dos frascos idénticos, la miel tarda más en salir que el agua. A partir de esta observación, se concluye que la miel",
+      "opts": [
+        "presenta mayor viscosidad que el agua.",
+        "tiene menor masa que el agua.",
+        "carece de fricción interna al fluir.",
+        "se comporta como fluido ideal puro.",
+        "no sufre oposición al desplazarse."
+      ],
+      "correct": 0,
+      "explicacion": "La mayor demora evidencia mayor resistencia a fluir, que define una mayor viscosidad. Las otras opciones niegan la fricción interna o confunden fluidez con masa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aceite se desplaza entre dos láminas sólidas: la lámina superior avanza rápido y la inferior permanece quieta. Respecto al origen de la viscosidad, se deduce que",
+      "opts": [
+        "las capas rápidas pierden presión estática.",
+        "existe fricción interna entre capas adyacentes.",
+        "el aceite disminuye su densidad relativa.",
+        "las partículas avanzan sin interacción mutua.",
+        "la capa inferior acelera a la superior."
+      ],
+      "correct": 1,
+      "explicacion": "Al deslizarse una capa sobre otra con distinta velocidad, las interacciones moleculares frenan a la más veloz y arrastran a la más lenta. Eso genera la fricción interna."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara tres muestras a temperatura ambiente: hierro sólido, agua y aire. Según los estados que presentan viscosidad, se afirma que",
+      "opts": [
+        "solo el agua presenta viscosidad.",
+        "solo el aire presenta viscosidad.",
+        "agua y aire presentan viscosidad.",
+        "hierro y agua presentan viscosidad.",
+        "las tres muestras presentan viscosidad."
+      ],
+      "correct": 2,
+      "explicacion": "Solo los fluidos (líquidos y gases) poseen viscosidad porque pueden deformarse continuamente. El hierro sólido queda excluido; agua y aire sí cumplen esta condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante compara la circulación del aire y del aceite por dos tubos idénticos bajo la misma condición. En relación con sus viscosidades, es correcto afirmar que",
+      "opts": [
+        "el aire supera ampliamente al aceite.",
+        "ambos presentan exactamente igual viscosidad.",
+        "el aceite carece de resistencia interna.",
+        "el aire es mucho menos viscoso.",
+        "la viscosidad gaseosa supera la líquida."
+      ],
+      "correct": 3,
+      "explicacion": "En condiciones ordinarias, los gases tienen viscosidad mucho menor que los líquidos debido a la mayor separación entre sus moléculas. Por eso el aire es mucho menos viscoso."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un problema teórico se modela agua circulando sin ninguna pérdida por fricción interna entre sus capas. Este modelo corresponde a un",
+      "opts": [
+        "fluido no newtoniano altamente denso.",
+        "líquido en régimen puramente turbulento.",
+        "gas con alta compresión térmica.",
+        "fluido viscoso de flujo laminar.",
+        "fluido ideal carente de viscosidad."
+      ],
+      "correct": 4,
+      "explicacion": "El fluido ideal es un modelo que ignora la fricción interna y por tanto carece de viscosidad. Todos los fluidos reales presentan viscosidad distinta de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos aceites reciben el mismo esfuerzo cortante entre placas iguales, pero uno se deforma más lentamente que el otro. Sobre su viscosidad dinámica, se deduce que",
+      "opts": [
+        "el más lento posee mayor μ.",
+        "ambos poseen idéntico valor de μ.",
+        "el más lento carece de μ.",
+        "el más rápido posee mayor μ.",
+        "no depende del esfuerzo cortante."
+      ],
+      "correct": 0,
+      "explicacion": "La viscosidad dinámica mide la resistencia interna al esfuerzo cortante. Ante un mismo esfuerzo, el fluido que ofrece mayor oposición se deforma más lentamente y tiene mayor μ."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un informe técnico se reporta una viscosidad dinámica igual a 0,4 N·s/m². Expresada en la unidad propia del Sistema Internacional, esta lectura equivale a",
+      "opts": [
+        "0,4 N/m²",
+        "0,4 Pa·s",
+        "0,4 m²/s",
+        "4 Pa·s",
+        "0,04 Pa·s"
+      ],
+      "correct": 1,
+      "explicacion": "En el Sistema Internacional (SI), la unidad de viscosidad dinámica es el pascal-segundo (Pa·s), que equivale directamente a N·s/m². Por ello 0,4 N·s/m² = 0,4 Pa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio antiguo registra la viscosidad de una glicerina como 5 P en el Sistema Cegesimal. Para convertir este dato al Sistema Internacional, el valor correcto es",
+      "opts": [
+        "50 Pa·s",
+        "5 Pa·s",
+        "0,5 Pa·s",
+        "0,05 Pa·s",
+        "0,005 Pa·s"
+      ],
+      "correct": 2,
+      "explicacion": "Un poise (P) equivale a 0,1 Pa·s. Multiplicando 5 × 0,1 se obtiene 0,5 Pa·s. Los demás valores provienen de errores en la potencia de diez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la ficha de un líquido aparece indicada una viscosidad de 12 cP a temperatura constante. Su equivalencia directa en milipascal-segundo es",
+      "opts": [
+        "0,012 mPa·s",
+        "0,12 mPa·s",
+        "1,2 mPa·s",
+        "12 mPa·s",
+        "120 mPa·s"
+      ],
+      "correct": 3,
+      "explicacion": "Como 1 poise son 100 cP y 0,1 Pa·s son 100 mPa·s, 1 cP equivale exactamente a 1 mPa·s. Por tanto 12 cP son 12 mPa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un lubricante industrial posee una viscosidad dinámica de 0,12 Pa·s y una densidad de 800 kg/m³. Su viscosidad cinemática vale",
+      "opts": [
+        "1,5 × 10⁻⁵ m²/s",
+        "9,6 × 10¹ m²/s",
+        "6,7 × 10⁻⁴ m²/s",
+        "1,5 × 10⁻³ m²/s",
+        "1,5 × 10⁻⁴ m²/s"
+      ],
+      "correct": 4,
+      "explicacion": "Se usa ν = μ ÷ ρ. Sustituyendo μ = 0,12 Pa·s y ρ = 800 kg/m³, resulta ν = 0,12 ÷ 800 = 0,00015 = 1,5 × 10⁻⁴ m²/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido hidráulico registra una viscosidad cinemática de 0,00025 m²/s y densidad de 880 kg/m³. El valor de su viscosidad dinámica es",
+      "opts": [
+        "0,22 Pa·s",
+        "2,2 Pa·s",
+        "0,022 Pa·s",
+        "0,35 Pa·s",
+        "3,52 Pa·s"
+      ],
+      "correct": 0,
+      "explicacion": "De ν = μ ÷ ρ se despeja μ = ν × ρ. Sustituyendo: μ = 0,00025 × 880 = 0,22 Pa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conoce que cierto aceite tiene viscosidad dinámica de 0,18 Pa·s y viscosidad cinemática de 0,0002 m²/s. La densidad de este aceite es",
+      "opts": [
+        "90 kg/m³",
+        "900 kg/m³",
+        "1111 kg/m³",
+        "360 kg/m³",
+        "9000 kg/m³"
+      ],
+      "correct": 1,
+      "explicacion": "De ν = μ ÷ ρ se despeja ρ = μ ÷ ν. Sustituyendo: ρ = 0,18 ÷ 0,0002 = 900 kg/m³."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante debe consignar la viscosidad cinemática de un combustible en el Sistema Internacional. La unidad que debe utilizar es",
+      "opts": [
+        "Pa·s",
+        "kg/(m·s)",
+        "m²/s",
+        "N/m²",
+        "m³/s"
+      ],
+      "correct": 2,
+      "explicacion": "Al dividir viscosidad dinámica (kg/(m·s)) entre densidad (kg/m³), se cancelan los kilogramos y resulta m²/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el catálogo de un aceite se indica 200 cSt en unidades cegesimales. Expresada en mm²/s, dicha viscosidad cinemática corresponde a",
+      "opts": [
+        "2 mm²/s",
+        "20 mm²/s",
+        "0,2 mm²/s",
+        "200 mm²/s",
+        "2000 mm²/s"
+      ],
+      "correct": 3,
+      "explicacion": "Un stoke equivale a 0,0001 m²/s y su submúltiplo centistoke (cSt) equivale exactamente a 1 mm²/s. Por ello 200 cSt = 200 mm²/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un ensayo laminar con fluido newtoniano se duplica la rapidez relativa entre dos placas sin cambiar su separación. Según la ley de Newton, el esfuerzo cortante",
+      "opts": [
+        "se reduce a la mitad.",
+        "permanece igual sin cambiar.",
+        "se reduce a la cuarta parte.",
+        "se cuadruplica respecto al inicial.",
+        "se duplica respecto al inicial."
+      ],
+      "correct": 4,
+      "explicacion": "La ley de viscosidad de Newton establece proporcionalidad directa entre esfuerzo cortante y gradiente de velocidad. Si la rapidez se duplica con igual separación, el esfuerzo se duplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido newtoniano de viscosidad $\\mu = 0,4$ Pa·s presenta un gradiente de velocidad $\\frac{dv}{dy} = 5$ s⁻¹. El esfuerzo cortante generado en el fluido es",
+      "opts": [
+        "2 Pa",
+        "0,08 Pa",
+        "12,5 Pa",
+        "20 Pa",
+        "0,2 Pa"
+      ],
+      "correct": 0,
+      "explicacion": "Aplicando τ = μ × (dv ÷ dy) se tiene τ = 0,4 × 5 = 2 Pa. Dividir o multiplicar mal las cifras lleva a los distractores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa de $0,4$ m² se desliza a $2$ m/s sobre una película de $0,02$ m de fluido con $\\mu = 0,3$ Pa·s. La fuerza tangencial requerida es",
+      "opts": [
+        "1,2 N",
+        "12 N",
+        "24 N",
+        "6 N",
+        "0,12 N"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica F = μ × A × (v ÷ y). Sustituyendo: F = 0,3 × 0,4 × (2 ÷ 0,02) = 0,12 × 100 = 12 N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para mover una placa de $0,3$ m² a $3$ m/s sobre una capa líquida de $0,01$ m se requieren $18$ N. La viscosidad dinámica del líquido es",
+      "opts": [
+        "0,02 Pa·s",
+        "2 Pa·s",
+        "0,2 Pa·s",
+        "0,5 Pa·s",
+        "5 Pa·s"
+      ],
+      "correct": 2,
+      "explicacion": "Despejando μ = (F × y) ÷ (A × v): μ = (18 × 0,01) ÷ (0,3 × 3) = 0,18 ÷ 0,9 = 0,2 Pa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se ejerce $16$ N para arrastrar una placa plana a $2$ m/s sobre un aceite de $\\mu = 0,4$ Pa·s y espesor $0,02$ m. El área de contacto de la placa es",
+      "opts": [
+        "0,04 m²",
+        "2,5 m²",
+        "0,2 m²",
+        "0,4 m²",
+        "4 m²"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando A = (F × y) ÷ (μ × v): A = (16 × 0,02) ÷ (0,4 × 2) = 0,32 ÷ 0,8 = 0,4 m²."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámina de $0,2$ m² recibe $15$ N sobre una película de $0,02$ m con $\\mu = 0,5$ Pa·s. La rapidez que alcanza la lámina es",
+      "opts": [
+        "0,3 m/s",
+        "1,5 m/s",
+        "6 m/s",
+        "0,6 m/s",
+        "3 m/s"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando v = (F × y) ÷ (μ × A): v = (15 × 0,02) ÷ (0,5 × 0,2) = 0,3 ÷ 0,1 = 3 m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa de $0,5$ m² avanza a $2$ m/s sobre un fluido de $\\mu = 0,4$ Pa·s con una fuerza de $25$ N. El espesor de la capa fluida es",
+      "opts": [
+        "0,016 m",
+        "0,16 m",
+        "0,008 m",
+        "0,032 m",
+        "1,6 m"
+      ],
+      "correct": 0,
+      "explicacion": "Despejando y = (μ × A × v) ÷ F: y = (0,4 × 0,5 × 2) ÷ 25 = 0,4 ÷ 25 = 0,016 m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza estas afirmaciones sobre la validez de la ley de Newton:\nI. Se aplica en fluidos newtonianos.\nII. Requiere un régimen de flujo laminar.\nIII. Se mantiene exacta ante remolinos turbulentos.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "La ley de Newton exige fluidos newtonianos y régimen laminar. Cuando aparecen remolinos turbulentos (III), desaparece la relación lineal entre esfuerzo y gradiente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un laboratorio se aplica distintos esfuerzos cortantes a dos muestras a igual temperatura para clasificarlas. El criterio determinante utilizado consiste en observar si",
+      "opts": [
+        "cambia la masa total contenida.",
+        "varía la temperatura de ebullición.",
+        "la viscosidad permanece constante o varía.",
+        "el recipiente soporta mayor peso.",
+        "desaparece la densidad del líquido."
+      ],
+      "correct": 2,
+      "explicacion": "La clasificación entre fluidos newtonianos y no newtonianos depende de si la viscosidad permanece constante o varía ante cambios en el esfuerzo cortante aplicado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al agitar vigorosamente un líquido a temperatura y presión constantes, su viscosidad medida no cambia. Dicho líquido se clasifica como",
+      "opts": [
+        "fluido no newtoniano variable.",
+        "fluido ideal sin fricción.",
+        "líquido en régimen turbulento.",
+        "fluido newtoniano.",
+        "mezcla heterogénea variable."
+      ],
+      "correct": 3,
+      "explicacion": "Un fluido newtoniano mantiene su viscosidad constante ante cualquier cambio en el esfuerzo cortante, siempre que temperatura y presión permanezcan fijas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento se evalúan estas sustancias a temperatura fija:\nI. Agua\nII. Alcohol\nIII. Gasolina\nIV. Pintura\nSe comportan como fluidos newtonianos",
+      "opts": [
+        "Solo I y II",
+        "I y IV",
+        "II y IV",
+        "III y IV",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Agua, alcohol y gasolina son ejemplos de fluidos newtonianos de viscosidad constante a temperatura fija. La pintura es un fluido no newtoniano."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sustancia se vuelve más fluida cuando aumenta la rapidez de agitación a temperatura constante. Respecto a su clasificación, se deduce que",
+      "opts": [
+        "es un fluido no newtoniano.",
+        "es un fluido newtoniano ideal.",
+        "no posee esfuerzo cortante interno.",
+        "mantiene relación lineal constante.",
+        "carece de fricción entre capas."
+      ],
+      "correct": 0,
+      "explicacion": "Si la viscosidad cambia al variar el esfuerzo cortante aplicado, deja de ser lineal y corresponde a un fluido no newtoniano."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza las siguientes sustancias respecto a su comportamiento reológico:\nI. Sangre humana\nII. Mermelada\nIII. Pegamento\nIV. Aceite mineral\nSon fluidos no newtonianos",
+      "opts": [
+        "I y IV",
+        "I, II y III",
+        "II y IV",
+        "Solo III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "Sangre humana, mermelada y pegamento son ejemplos de fluidos no newtonianos. El aceite mineral es un fluido newtoniano."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara la viscosidad de una muestra en dos ensayos: primero en ambiente frío y luego a alta temperatura. Para que la comparación sea válida, debe considerar que",
+      "opts": [
+        "la viscosidad nunca varía térmicamente.",
+        "solo la masa determina el resultado.",
+        "la viscosidad depende de temperatura y presión.",
+        "todo fluido responde idéntico al calor.",
+        "el tiempo anula el efecto térmico."
+      ],
+      "correct": 2,
+      "explicacion": "Un mismo fluido presenta distinta resistencia a fluir según sus condiciones térmicas y barométricas, y responde distinto si es líquido o gas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un recipiente con aceite espeso se guarda en un lugar frío y luego se calienta suavemente. Al comparar el escurrimiento en ambos momentos, se observa que al calentar el aceite",
+      "opts": [
+        "su viscosidad aumenta notablemente.",
+        "su resistencia interna permanece invariable.",
+        "deja de comportarse como líquido.",
+        "su viscosidad disminuye y fluye mejor.",
+        "sus capas se frenan mutuamente."
+      ],
+      "correct": 3,
+      "explicacion": "En los líquidos, el aumento de temperatura reduce la viscosidad, disminuyendo la resistencia interna al flujo y haciendo que el aceite sea más fluido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al elevar la temperatura de un líquido, este fluye con mayor facilidad que cuando estaba frío. La causa molecular de este fenómeno radica en que el calor",
+      "opts": [
+        "elimina toda interacción entre moléculas.",
+        "incrementa las colisiones de tipo gaseoso.",
+        "duplica la atracción intermolecular líquida.",
+        "vuelve incompresible la superficie líquida.",
+        "debilita las fuerzas de cohesión molecular."
+      ],
+      "correct": 4,
+      "explicacion": "La mayor agitación térmica debilita las fuerzas de cohesión entre las moléculas cercanas del líquido, facilitando el deslizamiento relativo entre capas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un gas confinado se somete a un aumento considerable de temperatura sin cambiar su composición. Respecto a su viscosidad, ocurre que",
+      "opts": [
+        "aumenta al subir la temperatura.",
+        "disminuye igual que en líquidos.",
+        "se anula por completo.",
+        "permanece fija en cualquier calor.",
+        "desciende por menor cohesión."
+      ],
+      "correct": 0,
+      "explicacion": "A diferencia de los líquidos, en los gases la viscosidad aumenta al elevar la temperatura, generando mayor resistencia interna al movimiento entre capas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento con aire caliente se mide mayor resistencia interna entre capas que en aire frío. Esto se explica porque al calentarse el gas",
+      "opts": [
+        "aumentan sus fuerzas de cohesión.",
+        "aumentan colisiones y transferencia de momento.",
+        "disminuye la rapidez de sus moléculas.",
+        "se vuelve un líquido muy denso.",
+        "pierde su carácter de fluido."
+      ],
+      "correct": 1,
+      "explicacion": "En los gases, el calor aumenta la rapidez molecular, provocando colisiones más frecuentes y mayor transferencia de cantidad de movimiento entre capas vecinas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aceite lubricante opera cerca de la presión atmosférica y luego es sometido a una presión muy elevada. Respecto al efecto de la presión sobre un líquido, es cierto que",
+      "opts": [
+        "su viscosidad baja exponencialmente.",
+        "no cambia ni a grandes presiones.",
+        "aumenta, siendo despreciable cerca de 1 bar.",
+        "se vuelve cero a alta presión.",
+        "depende solo del área superficial."
+      ],
+      "correct": 2,
+      "explicacion": "En los líquidos, la viscosidad dinámica aumenta con la presión, pero la variación resulta despreciable para presiones cercanas a 1 bar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un gas idealizado mantiene su temperatura constante mientras se duplica la presión dentro del cilindro. Sobre la viscosidad de este gas, se afirma que",
+      "opts": [
+        "se duplica con la presión.",
+        "se cuadruplica con la densidad.",
+        "se reduce a la mitad.",
+        "permanece independiente de la presión.",
+        "cambia al igual que líquidos."
+      ],
+      "correct": 3,
+      "explicacion": "En los gases, a una temperatura fija, la viscosidad es independiente de la densidad y de la presión ejercida sobre ellos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un mismo fluido circula por un conducto primero muy lentamente y luego a gran velocidad. La propiedad interna que ayuda a controlar si el flujo permanece ordenado o caótico es",
+      "opts": [
+        "su masa total absoluta.",
+        "el color de la sustancia.",
+        "su peso específico aparente.",
+        "la longitud externa del tubo.",
+        "su viscosidad."
+      ],
+      "correct": 4,
+      "explicacion": "La viscosidad determina el equilibrio frente a la velocidad del fluido, definiendo si se mantiene en capas ordenadas (laminar) o pasa a un movimiento caótico (turbulento)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de una tubería circular, un fluido avanza suavemente sin remolinos y con velocidad máxima en el centro. Este patrón corresponde a",
+      "opts": [
+        "flujo laminar con perfil parabólico.",
+        "flujo turbulento con alta mezcla.",
+        "flujo ideal sin fricción alguna.",
+        "flujo caótico de alta pérdida.",
+        "flujo constante en todas capas."
+      ],
+      "correct": 0,
+      "explicacion": "En el flujo laminar las láminas avanzan paralelas sin mezclarse y forman un perfil parabólico cuya velocidad es máxima en el eje central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza las consecuencias de superar la velocidad crítica en una tubería:\nI. Las capas del fluido se mezclan con remolinos.\nII. Aumentan las colisiones internas.\nIII. Se incrementan las pérdidas de presión.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y II",
+        "Solo II y III",
+        "I y III"
+      ],
+      "correct": 1,
+      "explicacion": "En el flujo turbulento las capas se mezclan formando remolinos, aumentan las colisiones internas y crecen notablemente las pérdidas de presión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de $\\rho = 900$ kg/m³ y $\\eta = 0,001$ Pa·s circula a $0,1$ m/s por un tubo de radio $0,01$ m. El número de Reynolds calculado es",
+      "opts": [
+        "900",
+        "3600",
+        "1800",
+        "180",
+        "90"
+      ],
+      "correct": 2,
+      "explicacion": "Se usa $N_R = \\frac{2 \\times \\rho \\times v \\times r}{\\eta}$. Sustituyendo: $\\frac{2 \\times 900 \\times 0,1 \\times 0,01}{0,001} = \\frac{1,8}{0,001} = 1800$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de $\\rho = 800$ kg/m³ y $\\eta = 0,002$ Pa·s circula por un tubo de radio $0,01$ m con $N_R = 1200$. La velocidad media del fluido es",
+      "opts": [
+        "0,015 m/s",
+        "1,5 m/s",
+        "0,3 m/s",
+        "0,15 m/s",
+        "0,75 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando $v = \\frac{N_R \\times \\eta}{2 \\times \\rho \\times r}$: $v = \\frac{1200 \\times 0,002}{2 \\times 800 \\times 0,01} = \\frac{2,4}{16} = 0,15$ m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de $\\rho = 1000$ kg/m³ fluye a $0,2$ m/s por un tubo de radio $0,005$ m logrando $N_R = 1000$. La viscosidad del líquido es",
+      "opts": [
+        "0,02 Pa·s",
+        "0,001 Pa·s",
+        "0,004 Pa·s",
+        "0,2 Pa·s",
+        "0,002 Pa·s"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando $\\eta = \\frac{2 \\times \\rho \\times v \\times r}{N_R}$: $\\eta = \\frac{2 \\times 1000 \\times 0,2 \\times 0,005}{1000} = \\frac{2}{1000} = 0,002$ Pa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de $\\eta = 0,002$ Pa·s avanza a $0,15$ m/s en un tubo de radio $0,01$ m con $N_R = 1500$. La densidad del fluido es",
+      "opts": [
+        "1000 kg/m³",
+        "500 kg/m³",
+        "100 kg/m³",
+        "2000 kg/m³",
+        "1500 kg/m³"
+      ],
+      "correct": 0,
+      "explicacion": "Despejando $\\rho = \\frac{N_R \\times \\eta}{2 \\times v \\times r}$: $\\rho = \\frac{1500 \\times 0,002}{2 \\times 0,15 \\times 0,01} = \\frac{3}{0,003} = 1000$ kg/m³."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aceite de $\\rho = 800$ kg/m³ y $\\eta = 0,001$ Pa·s viaja a $0,2$ m/s obteniendo $N_R = 1600$. El radio del tubo es",
+      "opts": [
+        "0,05 m",
+        "0,005 m",
+        "0,01 m",
+        "0,002 m",
+        "0,02 m"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando $r = \\frac{N_R \\times \\eta}{2 \\times \\rho \\times v}$: $r = \\frac{1600 \\times 0,001}{2 \\times 800 \\times 0,2} = \\frac{1,6}{320} = 0,005$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres tuberías registran números de Reynolds de 1400, 1900 y 3400 respectivamente. De acuerdo con los valores críticos, se afirma que",
+      "opts": [
+        "las tres muestran flujo turbulento.",
+        "solo la primera es laminar.",
+        "primera y segunda son laminares.",
+        "segunda y tercera son laminares.",
+        "las tres muestran flujo laminar."
+      ],
+      "correct": 2,
+      "explicacion": "Por debajo de 2000 el flujo es laminar (1400 y 1900); por encima de 3000 el flujo es turbulento (3400)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero necesita calcular el volumen por segundo de un fluido viscoso que atraviesa una tubería horizontal debido a una caída de presión. La ley adecuada es",
+      "opts": [
+        "ley de Stokes.",
+        "ecuación de velocidad terminal.",
+        "ley de viscosidad cinemática.",
+        "ley de Poiseuille.",
+        "criterio de fluido ideal."
+      ],
+      "correct": 3,
+      "explicacion": "La ley de Poiseuille describe el caudal de un fluido viscoso en un tubo circular horizontal en función de la diferencia de presión, radio, longitud y viscosidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de $\\eta = 0,002$ Pa·s fluye por un tubo de $L = 1$ m y radio $0,01$ m con $\\Delta p = 1600$ Pa. El caudal aproximado es",
+      "opts": [
+        "1,57 × 10⁻³ m³/s",
+        "6,28 × 10⁻³ m³/s",
+        "3,14 × 10⁻⁴ m³/s",
+        "3,14 × 10⁻² m³/s",
+        "3,14 × 10⁻³ m³/s"
+      ],
+      "correct": 4,
+      "explicacion": "Usando $Q = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times L}$: numerador $\\pi \\times 1600 \\times 10^{-8} = 5,0265 \\times 10^{-5}$; denominador $8 \\times 0,002 \\times 1 = 0,016$. Resultado: $3,14 \\times 10^{-3}$ m³/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de $\\eta = 0,001$ Pa·s circula con $Q = 10^{-4}$ m³/s por un tubo de $L = 2$ m y radio $0,01$ m. La diferencia de presión aproximada es",
+      "opts": [
+        "50,93 Pa",
+        "25,46 Pa",
+        "101,86 Pa",
+        "5,09 Pa",
+        "509,3 Pa"
+      ],
+      "correct": 0,
+      "explicacion": "Despejando $\\Delta p = \\frac{8 \\times \\eta \\times L \\times Q}{\\pi \\times r^4}$: numerador $8 \\times 0,001 \\times 2 \\times 10^{-4} = 1,6 \\times 10^{-6}$; denominador $\\pi \\times 10^{-8} \\approx 3,1416 \\times 10^{-8}$. Resultado: $\\approx 50,93$ Pa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con $\\Delta p = 800$ Pa, un líquido logra $Q = 10^{-4}$ m³/s en un tubo de $L = 1$ m y radio $0,01$ m. Su viscosidad aproximada es",
+      "opts": [
+        "0,00314 Pa·s",
+        "0,0314 Pa·s",
+        "0,314 Pa·s",
+        "0,0628 Pa·s",
+        "0,0157 Pa·s"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando $\\eta = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times Q \\times L}$: numerador $\\pi \\times 800 \\times 10^{-8} \\approx 2,5133 \\times 10^{-5}$; denominador $8 \\times 10^{-4}$. Resultado: $\\approx 0,0314$ Pa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de $\\eta = 0,002$ Pa·s con $\\Delta p = 1600$ Pa alcanza $Q = 2 \\times 10^{-4}$ m³/s en un tubo de radio $0,01$ m. La longitud aproximada del tubo es",
+      "opts": [
+        "31,42 m",
+        "7,85 m",
+        "15,71 m",
+        "1,57 m",
+        "157,1 m"
+      ],
+      "correct": 2,
+      "explicacion": "Despejando $L = \\frac{\\pi \\times \\Delta p \\times r^4}{8 \\times \\eta \\times Q}$: numerador $\\pi \\times 1600 \\times 10^{-8} \\approx 5,0265 \\times 10^{-5}$; denominador $8 \\times 0,002 \\times 2 \\times 10^{-4} = 3,2 \\times 10^{-6}$. Resultado: $\\approx 15,71$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de $\\eta = 0,001$ Pa·s pasa con $Q = 2 \\times 10^{-5}$ m³/s por un tubo de $L = 1$ m bajo $\\Delta p = 400$ Pa. El radio aproximado es",
+      "opts": [
+        "0,0067 m",
+        "0,0113 m",
+        "0,0017 m",
+        "0,0034 m",
+        "0,034 m"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando $r = \\sqrt[4]{\\frac{8 \\times \\eta \\times L \\times Q}{\\pi \\times \\Delta p}}$: $r^4 = \\frac{1,6 \\times 10^{-7}}{1256,64} \\approx 1,273 \\times 10^{-10}$ m⁴; raíz cuarta positiva: $\\approx 0,00336$ m ($0,0034$ m)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tubo de $L = 1$ m y radio $0,01$ m conduce un líquido de $\\eta = 0,002$ Pa·s en flujo laminar. La resistencia al flujo aproximada vale",
+      "opts": [
+        "2,55 × 10⁵ Pa·s/m³",
+        "1,02 × 10⁶ Pa·s/m³",
+        "5,09 × 10⁴ Pa·s/m³",
+        "5,09 × 10⁶ Pa·s/m³",
+        "5,09 × 10⁵ Pa·s/m³"
+      ],
+      "correct": 4,
+      "explicacion": "Se usa $R = \\frac{8 \\times \\eta \\times L}{\\pi \\times r^4}$: numerador $0,016$; denominador $\\pi \\times 10^{-8} \\approx 3,1416 \\times 10^{-8}$. Resultado: $\\approx 5,09 \\times 10^5$ Pa·s/m³."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conducto ofrece una resistencia al flujo de $8 \\times 10^5$ Pa·s/m³ bajo una caída de presión de $2400$ Pa. El caudal que circula es",
+      "opts": [
+        "0,003 m³/s",
+        "0,03 m³/s",
+        "0,0003 m³/s",
+        "3 m³/s",
+        "0,33 m³/s"
+      ],
+      "correct": 0,
+      "explicacion": "Aplicando $Q = \\frac{\\Delta p}{R} = \\frac{2400}{8 \\times 10^5} = 0,003$ m³/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para mantener un caudal de $0,0006$ m³/s en una tubería cuya resistencia es $5 \\times 10^6$ Pa·s/m³, la diferencia de presión necesaria es",
+      "opts": [
+        "300 Pa",
+        "3000 Pa",
+        "30 Pa",
+        "30000 Pa",
+        "833 Pa"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando $\\Delta p = Q \\times R = 0,0006 \\times 5 \\times 10^6 = 3000$ Pa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido circula a $0,0003$ m³/s cuando la caída de presión aplicada es $1800$ Pa. La resistencia al flujo del conducto vale",
+      "opts": [
+        "6 × 10⁵ Pa·s/m³",
+        "0,54 Pa·s/m³",
+        "6 × 10⁶ Pa·s/m³",
+        "6 × 10⁷ Pa·s/m³",
+        "1,67 × 10⁻⁷ Pa·s/m³"
+      ],
+      "correct": 2,
+      "explicacion": "Despejando $R = \\frac{\\Delta p}{Q} = \\frac{1800}{0,0003} = 6 \\times 10^6$ Pa·s/m³."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza las condiciones exigidas para aplicar la ley de Poiseuille:\nI. Fluido newtoniano e incompresible.\nII. Flujo laminar.\nIII. Tubo circular uniforme y horizontal.\nIV. Alta turbulencia interna.\nSon correctas",
+      "opts": [
+        "I y IV",
+        "II y IV",
+        "Solo I y II",
+        "I, II y III",
+        "I, II, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "Poiseuille exige fluido newtoniano, incompresible, flujo laminar y tubo circular horizontal uniforme. La turbulencia invalida la relación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pequeña bolita esférica desciende muy lentamente dentro de un frasco lleno de miel. La relación física que permite calcular la fuerza de arrastre viscoso sobre ella es",
+      "opts": [
+        "ecuación de resistencia vascular.",
+        "número de Reynolds crítico.",
+        "viscosidad cinemática relativa.",
+        "ley de Poiseuille.",
+        "ley de Stokes."
+      ],
+      "correct": 4,
+      "explicacion": "La ley de Stokes calcula la fuerza de arrastre viscoso ejercida sobre un cuerpo esférico en movimiento dentro de un fluido en flujo laminar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de radio $0,02$ m avanza lentamente a $0,1$ m/s en un fluido de $\\mu = 0,5$ Pa·s. La fuerza de arrastre aproximada es",
+      "opts": [
+        "0,0188 N",
+        "0,188 N",
+        "0,0019 N",
+        "0,006 N",
+        "0,0377 N"
+      ],
+      "correct": 0,
+      "explicacion": "Usando $F_d = 6 \\times \\pi \\times R \\times \\mu \\times v$: $6 \\times 0,02 \\times 0,5 \\times 0,1 = 0,006$; multiplicando por $\\pi$ se obtiene $\\approx 0,01885$ N."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de radio $0,02$ m viaja a $0,4$ m/s sufriendo un arrastre de $0,0754$ N en régimen laminar. La viscosidad dinámica aproximada del fluido es",
+      "opts": [
+        "0,05 Pa·s",
+        "0,5 Pa·s",
+        "5 Pa·s",
+        "0,25 Pa·s",
+        "1,5 Pa·s"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando $\\mu = \\frac{F_d}{6 \\times \\pi \\times R \\times v}$: denominador $6 \\times \\pi \\times 0,02 \\times 0,4 \\approx 0,1508$. Cociente: $0,0754 \\div 0,1508 = 0,5$ Pa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un fluido de $\\mu = 0,3$ Pa·s, una esfera avanza a $0,5$ m/s bajo un arrastre de $0,05655$ N. El radio aproximado de la esfera es",
+      "opts": [
+        "0,002 m",
+        "0,2 m",
+        "0,02 m",
+        "0,01 m",
+        "0,04 m"
+      ],
+      "correct": 2,
+      "explicacion": "Despejando $R = \\frac{F_d}{6 \\times \\pi \\times \\mu \\times v}$: denominador $6 \\times \\pi \\times 0,3 \\times 0,5 \\approx 2,8274$. Cociente: $0,05655 \\div 2,8274 = 0,02$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bolita de radio $0,01$ m en un aceite de $\\mu = 0,4$ Pa·s soporta un arrastre de $0,0377$ N. Su rapidez aproximada es",
+      "opts": [
+        "0,05 m/s",
+        "5 m/s",
+        "1 m/s",
+        "0,5 m/s",
+        "0,25 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando $v = \\frac{F_d}{6 \\times \\pi \\times R \\times \\mu}$: denominador $6 \\times \\pi \\times 0,01 \\times 0,4 \\approx 0,0754$. Cociente: $0,0377 \\div 0,0754 = 0,5$ m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza en cuál de estos casos se cumple la validez de la ley de Stokes:\nI. Esfera en flujo laminar.\nII. Cubo plano a alta velocidad.\nIII. Esfera con bajo número de Reynolds.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "Stokes exige cuerpo esférico y flujo laminar (bajo número de Reynolds). Un cubo a alta velocidad incumple ambas condiciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al soltar una esfera pequeña en glicerina, primero acelera y luego desciende con rapidez constante. En ese instante de rapidez constante se cumple que",
+      "opts": [
+        "la fuerza gravitatoria iguala al arrastre.",
+        "la viscosidad del fluido se anula.",
+        "la aceleración aumenta proporcionalmente.",
+        "el arrastre desaparece por completo.",
+        "la gravedad supera al arrastre."
+      ],
+      "correct": 0,
+      "explicacion": "Cuando el efecto neto gravitatorio se equilibra con la fuerza de arrastre viscoso, la aceleración se vuelve nula y la esfera alcanza su velocidad terminal constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de $r = 0,001$ m y $\\rho_p = 2600$ kg/m³ cae en un fluido de $\\rho_f = 1000$ kg/m³ y $\\mu = 0,4$ Pa·s ($g = 10$ m/s²). Su velocidad terminal es",
+      "opts": [
+        "0,089 m/s",
+        "0,0089 m/s",
+        "0,0044 m/s",
+        "0,0178 m/s",
+        "0,00089 m/s"
+      ],
+      "correct": 1,
+      "explicacion": "Usando $v = \\frac{2 \\times (\\rho_p - \\rho_f) \\times g \\times r^2}{9 \\times \\mu}$: numerador $2 \\times 1600 \\times 10 \\times 10^{-6} = 0,032$; denominador $9 \\times 0,4 = 3,6$. Resultado: $\\approx 0,0089$ m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de $r = 0,001$ m y $\\rho_p = 2400$ kg/m³ alcanza velocidad terminal de $0,01$ m/s en un líquido de $\\rho_f = 1000$ kg/m³ ($g = 10$ m/s²). La viscosidad del líquido es",
+      "opts": [
+        "0,031 Pa·s",
+        "3,11 Pa·s",
+        "0,311 Pa·s",
+        "0,622 Pa·s",
+        "0,155 Pa·s"
+      ],
+      "correct": 2,
+      "explicacion": "Despejando $\\mu = \\frac{2 \\times (\\rho_p - \\rho_f) \\times g \\times r^2}{9 \\times v}$: numerador $2 \\times 1400 \\times 10 \\times 10^{-6} = 0,028$; denominador $9 \\times 0,01 = 0,09$. Resultado: $\\approx 0,311$ Pa·s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una partícula de $\\rho_p = 2500$ kg/m³ desciende a $0,02$ m/s constante en un fluido de $\\rho_f = 1000$ kg/m³ y $\\mu = 0,5$ Pa·s ($g = 10$ m/s²). Su radio aproximado es",
+      "opts": [
+        "0,0173 m",
+        "0,0035 m",
+        "0,00087 m",
+        "0,00173 m",
+        "0,003 m"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando $r = \\sqrt{\\frac{9 \\times \\mu \\times v}{2 \\times (\\rho_p - \\rho_f) \\times g}}$: numerador $0,09$; denominador $30000$; cociente $3 \\times 10^{-6}$ m². Raíz positiva: $\\approx 0,00173$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el sistema circulatorio, la sangre se acelera al pasar por un segmento vascular determinado. Por tratarse de un fluido no newtoniano, su viscosidad",
+      "opts": [
+        "aumenta proporcionalmente a la rapidez.",
+        "permanece idéntica en todo instante.",
+        "se vuelve nula en la arteria.",
+        "no responde al esfuerzo cortante.",
+        "disminuye al aumentar su velocidad."
+      ],
+      "correct": 4,
+      "explicacion": "La sangre es un fluido no newtoniano cuya viscosidad disminuye cuando aumenta su velocidad dentro de los vasos sanguíneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una arteria acumula placa interna reduciendo su radio efectivo sin cambiar la presión de bombeo. De acuerdo con la ley de Poiseuille, ocurre que",
+      "opts": [
+        "aumenta la resistencia y cae el flujo.",
+        "disminuye la resistencia y sube el flujo.",
+        "el caudal permanece constante siempre.",
+        "el radio no influye en la resistencia.",
+        "la viscosidad se anula totalmente."
+      ],
+      "correct": 0,
+      "explicacion": "La resistencia crece inversamente con la cuarta potencia del radio. Al estrecharse la arteria, la resistencia aumenta bruscamente y el caudal sanguíneo cae."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un médico escucha ruidos anómalos con el estetoscopio sobre una bifurcación arterial estrechada. Esta evidencia sugiere la presencia de",
+      "opts": [
+        "flujo laminar completamente silencioso.",
+        "flujo turbulento con remolinos locales.",
+        "ausencia total de viscosidad sanguínea.",
+        "reposo absoluto de los glóbulos.",
+        "líquido ideal sin pérdida alguna."
+      ],
+      "correct": 1,
+      "explicacion": "El flujo laminar es silencioso, mientras que el flujo turbulento genera remolinos y vibraciones que producen ruidos audibles a través del estetoscopio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al seleccionar el aceite para un motor que opera en caliente, un ingeniero verifica la viscosidad a la temperatura de trabajo. Esto es indispensable porque",
+      "opts": [
+        "el aceite nunca cambia al calentarse.",
+        "los líquidos se espesan con calor.",
+        "la película protectora depende de temperatura.",
+        "la presión anula el efecto térmico.",
+        "el color define la lubricación."
+      ],
+      "correct": 2,
+      "explicacion": "La viscosidad del aceite varía con la temperatura; seleccionar el valor adecuado asegura mantener una película protectora efectiva en las condiciones reales de operación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza estas fallas en un sistema hidráulico:\nI. Viscosidad excesiva frena el flujo.\nII. Viscosidad muy baja aumenta fugas internas.\nIII. Viscosidad muy baja exige menos película lubricante.\nSon consecuencias reales de elegir mal la viscosidad",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Una viscosidad demasiado alta frena el flujo y exige mayor bombeo (I); una muy baja adelgaza la película lubricante y aumenta las fugas internas (II)."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aceite de densidad $800$ kg/m³ y viscosidad cinemática $0,0001$ m²/s llena un espacio de $0,02$ m entre placas. Si la placa superior de $0,5$ m² avanza a $5$ m/s en flujo laminar, la fuerza tangencial necesaria es",
+      "opts": [
+        "1 N",
+        "10 N",
+        "5 N",
+        "20 N",
+        "0,8 N"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallar viscosidad dinámica: $\\mu = \\nu \\times \\rho = 0,0001 \\times 800 = 0,08$ Pa·s.\n2. Aplicar ley de Newton: $F = \\mu \\times A \\times \\frac{v}{y} = 0,08 \\times 0,5 \\times \\frac{5}{0,02} = 0,04 \\times 250 = 10$ N."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se calienta simultáneamente un recipiente con aceite líquido y un cilindro cerrado con aire, sin alterar su composición. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La viscosidad del aceite disminuye al debilitarse sus fuerzas de cohesión.",
+          "correct": true
+        },
+        {
+          "texto": "La viscosidad del aire disminuye igual que la del aceite.",
+          "correct": false
+        },
+        {
+          "texto": "Las colisiones moleculares en el aire aumentan elevando su viscosidad.",
+          "correct": true
+        }
+      ],
+      "explicacion": "En líquidos el calor debilita las fuerzas de cohesión y baja la viscosidad; en gases incrementa las colisiones y transferencia de momento, aumentando la viscosidad."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un líquido de $\\rho = 900$ kg/m³ y $\\eta = 0,002$ Pa·s circula a $0,2$ m/s por un tubo de radio $0,01$ m. Su número de Reynolds vale ___1___, indicando flujo ___2___, por lo que ___3___ aplicar la ley de Poiseuille.",
+      "opts": [
+        [
+          "1800",
+          "laminar",
+          "sí se puede"
+        ],
+        [
+          "900",
+          "turbulento",
+          "no se puede"
+        ],
+        [
+          "1800",
+          "turbulento",
+          "no se puede"
+        ],
+        [
+          "3600",
+          "laminar",
+          "sí se puede"
+        ],
+        [
+          "3600",
+          "turbulento",
+          "no se puede"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. $N_R = \\frac{2 \\times 900 \\times 0,2 \\times 0,01}{0,002} = \\frac{3,6}{0,002} = 1800$.\n2. Como $1800 < 2000$, el flujo es laminar.\n3. Al cumplir régimen laminar, sí es válido aplicar Poiseuille."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición física con su consecuencia directa según la teoría:",
+      "columnaA": [
+        "1. Disminuir el radio de una arteria",
+        "2. Calentar un fluido gaseoso",
+        "3. Superar $N_R = 3000$ en un tubo"
+      ],
+      "columnaB": [
+        "a) Aparición de remolinos y pérdida de presión",
+        "b) Aumento rápido de la resistencia al flujo",
+        "c) Incremento de colisiones y mayor viscosidad"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "Reducir el radio dispara la resistencia (1b); calentar un gas incrementa las colisiones y viscosidad (2c); superar 3000 genera turbulencia con remolinos (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un laboratorio se evalúa el agua y la sangre humana a temperatura constante.\nI. El agua cumple la ley lineal de Newton.\nII. La sangre mantiene viscosidad fija al acelerarse.\nIII. La viscosidad de la sangre baja al subir su velocidad.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "El agua es newtoniana y cumple la ley de Newton (I). La sangre es no newtoniana y su viscosidad disminuye al aumentar su velocidad (III)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido con $\\mu = 0,1$ Pa·s y $\\nu = 0,000125$ m²/s circula a $0,2$ m/s por un tubo de radio $0,01$ m. El número de Reynolds resultante es",
+      "opts": [
+        "16",
+        "64",
+        "320",
+        "3,2",
+        "32"
+      ],
+      "correct": 4,
+      "explicacion": "1. Hallar densidad: $\\rho = \\frac{\\mu}{\\nu} = \\frac{0,1}{0,000125} = 800$ kg/m³.\n2. Calcular Reynolds: $N_R = \\frac{2 \\times 800 \\times 0,2 \\times 0,01}{0,1} = \\frac{3,2}{0,1} = 32$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una ficha técnica indica una viscosidad dinámica de $20$ cP y una cinemática de $25$ cSt. Evalúa estas afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "La viscosidad dinámica equivale a $20$ mPa·s.",
+          "correct": true
+        },
+        {
+          "texto": "La viscosidad cinemática equivale a $25$ m²/s.",
+          "correct": false
+        },
+        {
+          "texto": "El fluido presenta menor viscosidad que $1$ P.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1 cP = 1 mPa·s (verdadero) y 20 cP = 0,2 P < 1 P (verdadero). En cambio, 25 cSt equivalen a 25 mm²/s, no a 25 m²/s."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La placa en una arteria reduce su radio, lo cual ___1___ la resistencia al flujo porque depende de $r^4$ en el ___2___, provocando que el caudal sanguíneo ___3___.",
+      "opts": [
+        [
+          "aumenta",
+          "numerador",
+          "disminuya"
+        ],
+        [
+          "aumenta",
+          "denominador",
+          "disminuya"
+        ],
+        [
+          "disminuye",
+          "denominador",
+          "aumente"
+        ],
+        [
+          "disminuye",
+          "numerador",
+          "disminuya"
+        ],
+        [
+          "mantiene",
+          "denominador",
+          "aumente"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "En $R = \\frac{8 \\eta L}{\\pi r^4}$, $r^4$ está en el denominador: reducir el radio aumenta drásticamente $R$ y hace disminuir el caudal $Q = \\frac{\\Delta p}{R}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de $400$ cP fluye de modo laminar. Una esfera de radio $0,01$ m avanza en él a $0,5$ m/s. La fuerza de arrastre aproximada sobre la esfera es",
+      "opts": [
+        "0,0377 N",
+        "0,377 N",
+        "3,77 N",
+        "0,0188 N",
+        "0,0754 N"
+      ],
+      "correct": 0,
+      "explicacion": "1. Convertir viscosidad: $400$ cP $= 400$ mPa·s $= 0,4$ Pa·s.\n2. Ley de Stokes: $F_d = 6 \\times \\pi \\times 0,01 \\times 0,4 \\times 0,5 = 0,012\\pi \\approx 0,0377$ N."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación física con la ley o relación más adecuada para analizarla:",
+      "columnaA": [
+        "1. Placa plana deslizando sobre película líquida",
+        "2. Esfera sedimentando con rapidez constante",
+        "3. Caudal laminar por una manguera horizontal"
+      ],
+      "columnaB": [
+        "a) Ley de Poiseuille",
+        "b) Ley de viscosidad de Newton",
+        "c) Velocidad terminal"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "Placas paralelas se estudian con la ley de Newton (1b), esfera a rapidez constante con velocidad terminal (2c) y caudal por tubo circular con Poiseuille (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al elevar la presión y luego la temperatura de dos recipientes (uno con agua líquida y otro con aire):\nI. Cerca de 1 bar, la presión afecta poco al agua.\nII. La viscosidad del aire no depende de la presión a temperatura fija.\nIII. Al calentar ambos, la viscosidad del agua y del aire disminuye.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "En líquidos el efecto de la presión cerca de 1 bar es despreciable (I) y en gases no depende de la presión a temperatura fija (II). III es falsa porque en gases la viscosidad aumenta al calentarse."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una esfera metálica pequeña cae dentro de un tubo alto con glicerina hasta lograr rapidez constante. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La rapidez constante ocurre cuando gravedad y arrastre se igualan.",
+          "correct": true
+        },
+        {
+          "texto": "Un fluido de mayor viscosidad aumentaría la velocidad terminal.",
+          "correct": false
+        },
+        {
+          "texto": "La ley de Stokes exige flujo laminar con bajo Reynolds.",
+          "correct": true
+        }
+      ],
+      "explicacion": "La velocidad terminal requiere equilibrio entre gravedad y arrastre (V) y flujo laminar (V). Como $\\mu$ está en el denominador de $v$, mayor viscosidad reduce la velocidad terminal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tubería horizontal con flujo laminar y caída de presión constante, el radio se reduce exactamente a la mitad sin cambiar longitud ni viscosidad. El nuevo caudal respecto al inicial $Q_0$ será",
+      "opts": [
+        "$Q_0/2$",
+        "$Q_0/4$",
+        "$Q_0/8$",
+        "$16 Q_0$",
+        "$Q_0/16$"
+      ],
+      "correct": 4,
+      "explicacion": "1. $Q$ es proporcional a $r^4$.\n2. Al reemplazar $r$ por $r/2$, $(r/2)^4 = r^4 / 16$.\n3. Por tanto el caudal cae a $Q_0 / 16$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de $r = 0,01$ m avanza a $0,5$ m/s en un aceite de $\\nu = 0,0002$ m²/s y $\\rho = 1000$ kg/m³ en régimen laminar. La fuerza de arrastre aproximada es",
+      "opts": [
+        "0,0188 N",
+        "0,188 N",
+        "0,0019 N",
+        "0,0377 N",
+        "0,0094 N"
+      ],
+      "correct": 0,
+      "explicacion": "1. Viscosidad dinámica: $\\mu = \\nu \\times \\rho = 0,0002 \\times 1000 = 0,2$ Pa·s.\n2. Ley de Stokes: $F_d = 6 \\times \\pi \\times 0,01 \\times 0,2 \\times 0,5 = 0,006\\pi \\approx 0,01885$ N."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al estrecharse una bifurcación arterial aparecen remolinos que vuelven el flujo ___1___, generando ruidos audibles con ___2___ y mayores pérdidas de ___3___.",
+      "opts": [
+        [
+          "laminar",
+          "estetoscopio",
+          "densidad"
+        ],
+        [
+          "turbulento",
+          "estetoscopio",
+          "presión"
+        ],
+        [
+          "turbulento",
+          "viscosímetro",
+          "presión"
+        ],
+        [
+          "laminar",
+          "viscosímetro",
+          "presión"
+        ],
+        [
+          "turbulento",
+          "estetoscopio",
+          "masa"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "Los remolinos caracterizan el flujo turbulento, audible mediante estetoscopio, que ocasiona mayores pérdidas de presión."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación en sistemas hidráulicos con su consecuencia física:",
+      "columnaA": [
+        "1. Aceite con viscosidad excesivamente alta",
+        "2. Aceite con viscosidad demasiado baja",
+        "3. Fluido ideal hipotético sin viscosidad"
+      ],
+      "columnaB": [
+        "a) Fricción interna nula al circular",
+        "b) Mayor esfuerzo de bombeo y menor flujo",
+        "c) Película delgada y aumento de fugas internas"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "Viscosidad alta frena el flujo (1b), muy baja adelgaza la película y genera fugas (2c), y la ausencia total de viscosidad corresponde al fluido ideal (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido de $2$ cP fluye de modo laminar por un tubo horizontal de $L = 2$ m y radio $0,01$ m bajo $\\Delta p = 1600$ Pa. El caudal aproximado obtenido es",
+      "opts": [
+        "3,14 × 10⁻³ m³/s",
+        "1,57 × 10⁻² m³/s",
+        "6,28 × 10⁻³ m³/s",
+        "1,57 × 10⁻³ m³/s",
+        "7,85 × 10⁻⁴ m³/s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Convertir: $2$ cP $= 2$ mPa·s $= 0,002$ Pa·s.\n2. Poiseuille: $Q = \\frac{\\pi \\times 1600 \\times 10^{-8}}{8 \\times 0,002 \\times 2} = \\frac{5,0265 \\times 10^{-5}}{0,032} \\approx 1,57 \\times 10^{-3}$ m³/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera de $r = 0,001$ m y $\\rho_p = 2800$ kg/m³ cae en aceite de $\\rho_f = 1000$ kg/m³ y $\\mu = 0,4$ Pa·s ($g = 10$ m/s²). Al alcanzar su velocidad terminal, la fuerza de arrastre aproximada vale",
+      "opts": [
+        "7,54 × 10⁻⁴ N",
+        "3,77 × 10⁻⁵ N",
+        "1,51 × 10⁻⁴ N",
+        "7,54 × 10⁻⁶ N",
+        "7,54 × 10⁻⁵ N"
+      ],
+      "correct": 4,
+      "explicacion": "1. Velocidad terminal: $v = \\frac{2 \\times (2800-1000) \\times 10 \\times 10^{-6}}{9 \\times 0,4} = \\frac{0,036}{3,6} = 0,01$ m/s.\n2. Arrastre (Stokes): $F_d = 6 \\times \\pi \\times 0,001 \\times 0,4 \\times 0,01 \\approx 7,54 \\times 10^{-5}$ N."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un analista compara el modelo de fluido ideal con el comportamiento real del aceite y la sangre en conductos circulares. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En un fluido ideal no existen pérdidas de presión por viscosidad.",
+          "correct": true
+        },
+        {
+          "texto": "Al calentar el aceite en frío, su viscosidad aumenta dificultando el bombeo.",
+          "correct": false
+        },
+        {
+          "texto": "El perfil parabólico aparece en el flujo laminar dentro de tubos.",
+          "correct": true
+        }
+      ],
+      "explicacion": "El fluido ideal carece de viscosidad (V) y el flujo laminar tiene perfil parabólico (V). En líquidos como el aceite, calentar disminuye la viscosidad (F)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considera una esfera cayendo en un líquido y un flujo por tubería circular:\nI. Reducir el radio del tubo a la mitad multiplica la resistencia por 16.\nII. Calentar el líquido reduce su viscosidad y aumenta la velocidad terminal.\nIII. La ley de Newton vale en líquidos no newtonianos con turbulencia.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "En $R \\propto 1/r^4$, reducir $r$ a la mitad multiplica $R$ por $16$ (I). Calentar un líquido baja $\\mu$, aumentando $v$ en la velocidad terminal (II). III es falsa."
+    }
+  ]
+}

@@ -1,0 +1,888 @@
+{
+  "curso": "Aritmética",
+  "tema": "Probabilidad condicional",
+  "glosario": {
+    "probabilidad condicional": "Probabilidad de un evento dado otro ocurrido.",
+    "espacio muestral": "Conjunto de todos los resultados posibles.",
+    "equiprobable": "Que todos los casos tienen igual probabilidad.",
+    "evento independiente": "Suceso cuya probabilidad no cambia por otro.",
+    "evento dependiente": "Suceso cuya probabilidad cambia por otro.",
+    "eventos mutuamente excluyentes": "Sucesos que no pueden ocurrir juntos.",
+    "complemento": "Suceso formado por la no ocurrencia.",
+    "tabla de contingencia": "Cuadro que cruza dos características mediante datos.",
+    "diagrama de árbol": "Esquema de ramas con probabilidades sucesivas.",
+    "sin reposición": "Extracción donde no se devuelve el elemento.",
+    "con reposición": "Extracción donde se devuelve cada elemento."
+  },
+  "theory": [
+    {
+      "titulo": "Probabilidad condicional",
+      "puntos": [
+        {
+          "texto": "La «probabilidad condicional» se calcula como P(A | B) = P(A ∩ B) ÷ P(B).",
+          "explicacion": "Aquí P indica probabilidad, A y B representan eventos, la barra vertical significa dado que y el símbolo de intersección indica que ocurren ambos a la vez. Se divide la probabilidad conjunta entre la probabilidad del evento conocido porque B pasa a ser el nuevo total de referencia. Si P(A ∩ B) = 0,2 y P(B) = 0,5, entonces P(A | B) = 0,2 ÷ 0,5 = 0,4."
+        },
+        {
+          "texto": "La fórmula exige que P(B) sea mayor que cero.",
+          "explicacion": "El denominador P(B) no puede valer cero porque no existe la división entre cero. Además, solo tiene sentido condicionar a un evento B que realmente tenga posibilidad de ocurrir dentro del experimento."
+        }
+      ]
+    },
+    {
+      "titulo": "Espacio muestral reducido",
+      "puntos": [
+        {
+          "texto": "El evento B se convierte en el nuevo espacio muestral.",
+          "explicacion": "Cuando ya se sabe que ocurrió B, se descartan todos los resultados fuera de B. Por eso la probabilidad de A se evalúa únicamente sobre la porción de casos que permanecen dentro de B."
+        },
+        {
+          "texto": "En casos equiprobables se dividen casos en A ∩ B entre casos en B.",
+          "explicacion": "Cuando cada resultado tiene la misma posibilidad de salir, el cociente de probabilidades se simplifica a un conteo directo entre los elementos de la intersección y los del evento condicionante. Si B tiene 3 casos posibles y A ∩ B tiene 1 caso favorable, entonces P(A | B) = $\\frac{1}{3}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades de la definición",
+      "puntos": [
+        {
+          "texto": "La probabilidad condicional no es «simétrica» entre sus eventos.",
+          "explicacion": "En general, P(A | B) difiere de P(B | A) porque cambia el evento condicionante que ocupa el denominador. Con P(A ∩ B) = 0,2, P(B) = 0,5 y P(A) = 0,4, se obtiene P(A | B) = 0,2 ÷ 0,5 = 0,4, mientras que P(B | A) = 0,2 ÷ 0,4 = 0,5."
+        },
+        {
+          "texto": "La relación entre A y B no exige causalidad ni orden temporal.",
+          "explicacion": "La probabilidad condicional solo mide cómo la información sobre la ocurrencia de B modifica el cálculo para A. No requiere que B haya causado a A ni que B suceda antes en el tiempo."
+        },
+        {
+          "texto": "La notación «A | B» no representa una fracción numérica.",
+          "explicacion": "La barra vertical se lee dado que y vincula dos eventos dentro del símbolo de probabilidad. No indica una división entre A y B ni una operación aritmética directa."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla del producto",
+      "puntos": [
+        {
+          "texto": "La «regla del producto» calcula P(A ∩ B) = P(A | B) × P(B).",
+          "explicacion": "Se obtiene despejando directamente la intersección desde la definición de probabilidad condicional y se aplica para hallar la probabilidad de que ambos eventos ocurran juntos. Si P(B) = 0,6 y P(A | B) = 0,5, entonces P(A ∩ B) = 0,5 × 0,6 = 0,3."
+        },
+        {
+          "texto": "El evento condicionante debe tener probabilidad mayor que cero.",
+          "explicacion": "Como la regla del producto proviene de despejar la definición de probabilidad condicional, mantiene la misma restricción sobre el evento que condiciona: no se aplica si P(B) vale cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla de la cadena",
+      "puntos": [
+        {
+          "texto": "La «regla de la cadena» encadena tres o más eventos sucesivos.",
+          "explicacion": "Extiende la regla del producto mediante P(A ∩ B ∩ C) = P(A) × P(B | A) × P(C | A ∩ B), donde C representa un tercer evento. Si P(A) = 0,5, P(B | A) = 0,4 y P(C | A ∩ B) = 0,25, entonces 0,5 × 0,4 × 0,25 = 0,05."
+        },
+        {
+          "texto": "Las extracciones «sin reposición» generan eventos dependientes.",
+          "explicacion": "Al no devolver el elemento elegido, disminuye la población restante y cambian las probabilidades de la siguiente extracción. Con 3 fichas rojas y 2 azules, sacar dos rojas seguidas da $\\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} = 0,3$."
+        }
+      ]
+    },
+    {
+      "titulo": "Eventos independientes",
+      "puntos": [
+        {
+          "texto": "Dos «eventos independientes» cumplen P(A | B) = P(A) y P(B | A) = P(B).",
+          "explicacion": "Esto ocurre cuando saber que uno de los eventos sucedió no altera la probabilidad de que ocurra el otro. Por eso la condición deja de modificar el cálculo inicial."
+        },
+        {
+          "texto": "En independencia la intersección equivale a P(A) × P(B).",
+          "explicacion": "Al reemplazar P(A | B) por P(A) en la regla del producto se obtiene esta forma equivalente para comprobar independencia. Si P(A) = 0,5 y P(B) = 0,2, entonces P(A ∩ B) = 0,5 × 0,2 = 0,1."
+        },
+        {
+          "texto": "Las extracciones «con reposición» producen eventos independientes.",
+          "explicacion": "Cuando se devuelve cada elemento antes de la siguiente elección, la población y la proporción de casos permanecen iguales. Con 3 fichas rojas y 2 azules, sacar dos rojas con reposición da $\\frac{3}{5} \\times \\frac{3}{5} = \\frac{9}{25} = 0,36$."
+        }
+      ]
+    },
+    {
+      "titulo": "Eventos dependientes",
+      "puntos": [
+        {
+          "texto": "Los «eventos dependientes» cumplen que P(A | B) difiere de P(A).",
+          "explicacion": "Saber que ocurrió el evento B modifica la probabilidad del evento A respecto de su valor sin condición. Por ejemplo, si P(A) = 0,4 y al conocer B pasa a P(A | B) = 0,6, ambos eventos son dependientes."
+        }
+      ]
+    },
+    {
+      "titulo": "Complemento condicional",
+      "puntos": [
+        {
+          "texto": "El «complemento condicional» cumple P(A | B) + P(A' | B) = 1.",
+          "explicacion": "Aquí A' representa el complemento de A, es decir, que A no ocurra. Con P(B) > 0, dentro del espacio muestral reducido por B las posibilidades de A y no A suman la unidad. Si P(A | B) = 0,35, entonces P(A' | B) = 1 - 0,35 = 0,65."
+        }
+      ]
+    },
+    {
+      "titulo": "Eventos mutuamente excluyentes",
+      "puntos": [
+        {
+          "texto": "Dos «eventos mutuamente excluyentes» cumplen P(A ∩ B) = 0.",
+          "explicacion": "Estos eventos no pueden ocurrir de manera simultánea en un mismo experimento. Al carecer de resultados en común, su probabilidad conjunta resulta nula."
+        },
+        {
+          "texto": "Si dos eventos excluyentes cumplen P(B) > 0, entonces P(A | B) = 0.",
+          "explicacion": "Al sustituir P(A ∩ B) = 0 en la fórmula de probabilidad condicional se obtiene 0 ÷ P(B) = 0. Esto confirma que, si ya sucedió B, es imposible que también suceda A; por ejemplo, si P(B) = 0,4, entonces 0 ÷ 0,4 = 0."
+        },
+        {
+          "texto": "Los eventos excluyentes no deben confundirse con los eventos independientes.",
+          "explicacion": "Los excluyentes se impiden mutuamente porque no comparten resultados, mientras que los independientes sí pueden coincidir sin alterar sus probabilidades individuales."
+        }
+      ]
+    },
+    {
+      "titulo": "Tabla de contingencia",
+      "puntos": [
+        {
+          "texto": "La «tabla de contingencia» cruza dos características con frecuencias o probabilidades.",
+          "explicacion": "Organiza los datos en filas y columnas para leer de forma ordenada las combinaciones entre dos eventos y sus totales marginales."
+        },
+        {
+          "texto": "La tabla permite dividir la celda conjunta entre el total condicionado.",
+          "explicacion": "Para hallar P(A | B) se toma el valor donde coinciden A y B y se divide entre el total correspondiente a la condición B. Si el total en B es 40 y la intersección es 12, entonces P(A | B) = 12 ÷ 40 = 0,3."
+        }
+      ]
+    },
+    {
+      "titulo": "Diagrama de árbol",
+      "puntos": [
+        {
+          "texto": "El «diagrama de árbol» ubica probabilidades condicionales en ramas sucesivas.",
+          "explicacion": "Las primeras ramas muestran las probabilidades iniciales de cada evento, y las ramas siguientes registran la probabilidad condicionada a lo que ocurrió en el nivel anterior."
+        },
+        {
+          "texto": "Multiplicar ramas conectadas obtiene la probabilidad de su intersección.",
+          "explicacion": "Cada ruta completa del árbol aplica la regla del producto al enlazar una probabilidad inicial con su probabilidad condicional. Si una rama vale 0,6 y la siguiente vale 0,5, la intersección es 0,6 × 0,5 = 0,3."
+        },
+        {
+          "texto": "Sumar ramas finales se vincula con la probabilidad total.",
+          "explicacion": "Cuando un mismo resultado aparece en distintas rutas del árbol, sumar las probabilidades de esas intersecciones permite enlazar con la idea de probabilidad total, sin desarrollarla aquí."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, la probabilidad de que una pieza tenga falla eléctrica es 0,40 y la probabilidad de que presente falla eléctrica y térmica a la vez es 0,18. Si se selecciona una pieza con falla eléctrica, la probabilidad de que también tenga falla térmica es",
+      "opts": [
+        "0,18",
+        "0,22",
+        "0,45",
+        "0,58",
+        "0,72"
+      ],
+      "correct": 2,
+      "explicacion": "Los datos son P(B) = 0,40 y P(A ∩ B) = 0,18. Se aplica P(A | B) = P(A ∩ B) ÷ P(B) = 0,18 ÷ 0,40 = 0,45. El distractor 0,18 toma solo la intersección; 0,22 resta 0,40 − 0,18; 0,58 suma ambos valores; y 0,72 multiplica 0,18 × 4 por error de decimal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta calcular P(A | B) sabiendo que P(A) = 0,50, P(B) = 0 y P(A ∩ B) = 0. La conclusión correcta sobre este cálculo es",
+      "opts": [
+        "El resultado equivale exactamente a cero",
+        "El valor final siempre es uno",
+        "La probabilidad resulta igual a 0,50",
+        "La respuesta se obtiene invirtiendo términos",
+        "El cociente no está definido"
+      ],
+      "correct": 4,
+      "explicacion": "El dato crítico es P(B) = 0. Como la fórmula exige P(B) > 0, no existe división entre cero y el cociente no está definido. Los otros enunciados ignoran la restricción del denominador, devuelven P(A) sin justificación o confunden la indeterminación con certeza."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una caja con 50 etiquetas, 30 son azules y 12 de esas azules están numeradas con par. Cuando se informa que la etiqueta elegida es azul, el nuevo total de casos posibles para evaluar si es par corresponde a",
+      "opts": [
+        "12",
+        "18",
+        "20",
+        "30",
+        "50"
+      ],
+      "correct": 3,
+      "explicacion": "Al saberse que ocurrió el evento azul (B), el espacio muestral se reduce a las 30 etiquetas azules. El valor 12 es la intersección; 18 son las azules impares; 20 son las no azules; y 50 ignora la información dada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se extrae al azar una tarjeta de un grupo equiprobable de 20 tarjetas numeradas del 1 al 20. Sabiendo que salió un número múltiplo de 4, la probabilidad de que también sea mayor que 10 es",
+      "opts": [
+        "1/10",
+        "3/5",
+        "2/5",
+        "1/2",
+        "3/10"
+      ],
+      "correct": 1,
+      "explicacion": "Los múltiplos de 4 del 1 al 20 son 4, 8, 12, 16 y 20 (5 casos en B). De ellos, los mayores que 10 son 12, 16 y 20 (3 casos en A ∩ B). Dividiendo casos favorables entre casos en B se obtiene 3/5. El distractor 1/10 divide 2/20; 2/5 usa solo dos casos; 1/2 asume la mitad; y 3/10 divide entre 10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conocen P(A) = 0,40, P(B) = 0,50 y P(A ∩ B) = 0,20. Analice los enunciados:\nI. P(A | B) = 0,40 y P(B | A) = 0,50.\nII. P(A | B) siempre coincide con P(B | A).\nIII. P(A | B) y P(B | A) comparten numerador.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "Solo III",
+        "Solo I",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Calculamos P(A | B) = 0,20 ÷ 0,50 = 0,40 y P(B | A) = 0,20 ÷ 0,40 = 0,50, así que I es verdadero. II es falso porque no son iguales en general. III es verdadero pues ambos usan P(A ∩ B) = 0,20 en el numerador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un estudio médico se registra si una persona tiene gripe y si presenta fiebre el mismo día. Para calcular la probabilidad de gripe dado que hay fiebre, la condición sobre causalidad o tiempo establece que",
+      "opts": [
+        "Obliga a invertir ambos eventos siempre",
+        "Requiere que la fiebre cause gripe",
+        "Exige que la fiebre ocurra antes",
+        "Solo sirve para eventos simultáneos",
+        "No exige causalidad ni orden temporal"
+      ],
+      "correct": 4,
+      "explicacion": "La probabilidad condicional solo mide cómo la información sobre B modifica el cálculo para A; no exige relación causal ni orden temporal. Las demás opciones añaden requisitos inexistentes que contradicen la definición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa la expresión P(A | B) = 0,60 y afirma que puede dividirse el conjunto A entre el conjunto B. La interpretación correcta de la notación A | B es que",
+      "opts": [
+        "Representa una división entre dos números",
+        "Equivale a la razón de conjuntos",
+        "Indica la resta entre ambos eventos",
+        "Señala la ocurrencia de A dado B",
+        "Expresa el producto de sus cardinales"
+      ],
+      "correct": 3,
+      "explicacion": "La notación A | B no representa una fracción ni una operación aritmética entre eventos; la barra vertical significa dado que y vincula el evento evaluado con el evento conocido. Las otras alternativas confunden la barra con división, resta o producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una línea de empaque, la probabilidad de seleccionar una caja grande es 0,60 y la probabilidad de que tenga sello azul sabiendo que es grande es 0,45. La probabilidad de elegir una caja grande con sello azul es",
+      "opts": [
+        "0,15",
+        "0,27",
+        "0,45",
+        "0,75",
+        "1,05"
+      ],
+      "correct": 1,
+      "explicacion": "Los datos son P(B) = 0,60 y P(A | B) = 0,45. Por la regla del producto, P(A ∩ B) = 0,45 × 0,60 = 0,27. El distractor 0,15 resta 0,60 − 0,45; 0,45 ignora P(B); 0,75 divide 0,45 ÷ 0,60; y 1,05 suma ambos datos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar P(A ∩ B) usando P(A | B) × P(B), un alumno verifica las condiciones previas. El requisito indispensable para que esta escritura tenga sentido es que",
+      "opts": [
+        "P(A) sea igual que P(B)",
+        "P(B) sea menor que uno",
+        "P(A ∩ B) resulte mayor que P(B)",
+        "P(A) más P(B) sumen uno",
+        "P(B) sea mayor que cero"
+      ],
+      "correct": 4,
+      "explicacion": "La regla del producto se despeja de P(A | B) = P(A ∩ B) ÷ P(B), por lo que conserva la condición P(B) > 0. Las demás opciones imponen igualdades o desigualdades que la regla no exige."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un control de tres etapas consecutivas, las probabilidades son P(A) = 0,50, P(B | A) = 0,60 y P(C | A ∩ B) = 0,40. La probabilidad de que ocurran las tres etapas es",
+      "opts": [
+        "0,12",
+        "0,20",
+        "0,24",
+        "0,30",
+        "1,50"
+      ],
+      "correct": 0,
+      "explicacion": "Por la regla de la cadena, P(A ∩ B ∩ C) = 0,50 × 0,60 × 0,40 = 0,12. El distractor 0,20 multiplica 0,50 × 0,40; 0,24 multiplica 0,60 × 0,40; 0,30 multiplica 0,50 × 0,60; y 1,50 suma las tres probabilidades."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bolsa contiene 3 fichas rojas y 2 azules. Se extraen dos fichas una tras otra sin reposición. Analice los enunciados:\nI. El total pasa de 5 a 4 fichas.\nII. La segunda extracción depende de la primera.\nIII. La probabilidad de dos rojas es 9/25.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Sin reposición, al sacar una ficha quedan 4 en la bolsa (I verdadero) y eso altera la probabilidad de la segunda extracción (II verdadero). Para dos rojas resulta (3/5) × (2/4) = 6/20 = 3/10, no 9/25 (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si A y B son dos eventos independientes con P(A) = 0,35 y P(B) = 0,60, entonces el valor de P(A | B) corresponde a",
+      "opts": [
+        "0,21",
+        "0,35",
+        "0,25",
+        "0,60",
+        "0,95"
+      ],
+      "correct": 1,
+      "explicacion": "Por definición de independencia, P(A | B) = P(A) = 0,35 porque la ocurrencia de B no altera la probabilidad de A. El distractor 0,21 es el producto P(A) × P(B); 0,25 es la resta; 0,60 es P(B); y 0,95 es la suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos eventos A y B son independientes, con P(A) = 0,40 y P(B) = 0,55. La probabilidad de que ocurran ambos eventos simultáneamente es",
+      "opts": [
+        "0,15",
+        "0,95",
+        "0,40",
+        "0,55",
+        "0,22"
+      ],
+      "correct": 4,
+      "explicacion": "En eventos independientes, P(A ∩ B) = P(A) × P(B) = 0,40 × 0,55 = 0,22. El distractor 0,15 resta; 0,40 y 0,55 repiten probabilidades individuales; y 0,95 suma los datos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De una urna con 3 bolas rojas y 2 azules se realizan dos extracciones consecutivas con reposición. La probabilidad de obtener bola roja en ambas extracciones es",
+      "opts": [
+        "0,24",
+        "0,30",
+        "0,36",
+        "0,60",
+        "1,20"
+      ],
+      "correct": 2,
+      "explicacion": "Con reposición la población permanece constante y los eventos son independientes. En cada extracción la probabilidad de roja es 3/5 = 0,60, por lo que P(R ∩ R) = 0,60 × 0,60 = 0,36. El valor 0,30 supone sin reposición; 0,24 multiplica roja por azul; 0,60 es una sola extracción; y 1,20 suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos eventos A y B se verifica que P(A) = 0,40, P(B) = 0,50 y P(A ∩ B) = 0,30. Analice los enunciados:\nI. P(A | B) = 0,60.\nII. A y B son eventos dependientes.\nIII. P(A ∩ B) coincide con P(A) × P(B).\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "P(A | B) = 0,30 ÷ 0,50 = 0,60 (I verdadero). Como 0,60 difiere de P(A) = 0,40, son dependientes (II verdadero). Además, P(A) × P(B) = 0,40 × 0,50 = 0,20, distinto de 0,30 (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado que un equipo encendió el motor (evento B con P(B) > 0), la probabilidad de que supere la prueba técnica (evento A) es 0,32. La probabilidad de que no supere la prueba dado que encendió es",
+      "opts": [
+        "0,18",
+        "0,32",
+        "0,50",
+        "0,82",
+        "0,68"
+      ],
+      "correct": 4,
+      "explicacion": "Por complemento condicional, P(A' | B) = 1 − P(A | B) = 1 − 0,32 = 0,68. Los distractores 0,18 y 0,82 provienen de errores de resta; 0,32 repite el dato sin complementar; y 0,50 asume equiprobabilidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una sola tirada de un dado, el evento A consiste en obtener 2 y el evento B consiste en obtener un número impar. El valor de P(A ∩ B) es",
+      "opts": [
+        "0",
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "correct": 0,
+      "explicacion": "No es posible obtener 2 y un número impar en la misma tirada; son eventos mutuamente excluyentes, por lo que P(A ∩ B) = 0. El valor 1/6 corresponde a P(A); 1/2 a P(B); 1/3 y 2/3 resultan de contar o sumar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos eventos A y B son mutuamente excluyentes y se sabe que P(B) = 0,40. El valor de la probabilidad condicional P(A | B) es",
+      "opts": [
+        "0,20",
+        "0",
+        "0,40",
+        "0,60",
+        "1"
+      ],
+      "correct": 1,
+      "explicacion": "Por ser mutuamente excluyentes, P(A ∩ B) = 0. Como P(B) = 0,40 > 0, resulta P(A | B) = 0 ÷ 0,40 = 0. Los distractores 0,40 y 0,60 usan P(B) o su complemento; 0,20 divide erróneamente; y 1 confunde imposibilidad con certeza."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante asegura que dos eventos con P(A) = 0,30 y P(B) = 0,40 que no pueden ocurrir juntos son independientes. La afirmación correcta que corrige ese error es",
+      "opts": [
+        "Son independientes porque sus probabilidades son positivas",
+        "Son independientes porque suman menos que uno",
+        "Son excluyentes porque su intersección vale cero",
+        "Son complementarios por ser menores que uno",
+        "Son excluyentes porque siempre coinciden al ocurrir"
+      ],
+      "correct": 2,
+      "explicacion": "Al no poder ocurrir juntos, P(A ∩ B) = 0 y son mutuamente excluyentes; no se confunden con independientes, pues en independencia se cumpliría P(A ∩ B) = 0,30 × 0,40 = 0,12, distinto de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un coordinador necesita organizar a 80 inscritos según dos características: si trabajan o no y si eligieron turno mañana o tarde, usando sus frecuencias. La representación adecuada de la teoría para cruzar ambos datos es",
+      "opts": [
+        "Una regla de cadena lineal",
+        "Un conjunto vacío sin intersección",
+        "Un complemento condicional simple",
+        "Una tabla de contingencia",
+        "Una extracción con reposición directa"
+      ],
+      "correct": 3,
+      "explicacion": "La tabla de contingencia cruza dos características mediante frecuencias o probabilidades en filas y columnas. Las demás opciones corresponden a operaciones o tipos de extracción distintos que no organizan el cruce bidimensional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla de contingencia registra 100 estudiantes: 40 practican natación (B) y 12 practican natación y ajedrez (A ∩ B). Analice los enunciados:\nI. El total condicionado es 40.\nII. P(A | B) = 12 ÷ 40 = 0,30.\nIII. P(A | B) = 12 ÷ 100 = 0,12.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "La condición B (natación) tiene total 40 (I verdadero). Dividiendo la celda conjunta 12 entre el total condicionado 40 se obtiene 0,30 (II verdadero). El valor 12 ÷ 100 = 0,12 es la probabilidad conjunta, no condicional (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un diagrama de árbol de dos niveles, las ramas del primer nivel registran si un paquete es urgente (0,30) o normal (0,70). Las ramas del segundo nivel que salen desde urgente registran",
+      "opts": [
+        "La suma de ambas probabilidades iniciales",
+        "Probabilidades condicionales dado que es urgente",
+        "El complemento total del primer nivel",
+        "Frecuencias independientes del primer nivel",
+        "El producto dividido entre la intersección"
+      ],
+      "correct": 1,
+      "explicacion": "El diagrama de árbol ubica probabilidades condicionales en las ramas sucesivas a partir del segundo nivel, condicionadas al evento de la rama anterior. Las demás opciones no describen la función del segundo nivel."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un diagrama de árbol, la rama inicial hacia turno mañana tiene probabilidad 0,60 y la rama siguiente hacia entrega puntual dado turno mañana tiene probabilidad 0,80. La probabilidad de turno mañana y entrega puntual es",
+      "opts": [
+        "0,20",
+        "0,60",
+        "0,48",
+        "0,75",
+        "1,40"
+      ],
+      "correct": 2,
+      "explicacion": "Multiplicando las ramas conectadas se obtiene la intersección: 0,60 × 0,80 = 0,48. El distractor 0,20 resta; 0,60 repite la rama inicial; 0,75 divide 0,60 ÷ 0,80; y 1,40 suma las dos ramas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un árbol de decisión, un envío llega tarde por dos rutas excluyentes con probabilidades finales 0,14 y 0,22. La operación de sumar estas ramas finales permite vincular el árbol con",
+      "opts": [
+        "La exclusión del evento inicial",
+        "La independencia entre ambas ramas",
+        "El complemento de la primera rama",
+        "La probabilidad total del evento",
+        "La simetría de la condición"
+      ],
+      "correct": 3,
+      "explicacion": "Al sumar las probabilidades de las ramas finales que corresponden a un mismo resultado se obtiene 0,14 + 0,22 = 0,36, lo cual se vincula con la probabilidad total. Las demás opciones confunden el sentido de la suma."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un lote de sensores, la probabilidad de que una unidad sea de tipo B es 0,50 y la probabilidad de que sea tipo B y apruebe (A) es 0,18. Si se escoge al azar una unidad de tipo B, la probabilidad de que no apruebe es",
+      "opts": [
+        "0,18",
+        "0,32",
+        "0,36",
+        "0,64",
+        "0,82"
+      ],
+      "correct": 3,
+      "explicacion": "1. Calculamos la probabilidad condicional de aprobar dado B: P(A | B) = P(A ∩ B) ÷ P(B) = 0,18 ÷ 0,50 = 0,36.\n2. Aplicamos complemento condicional: P(A' | B) = 1 − 0,36 = 0,64.\n3. Verificación: 0,36 + 0,64 = 1."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sean A y B dos eventos independientes con P(A) = 0,40 y P(B) = 0,50. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "P(A ∩ B) = 0,20.",
+          "correct": true
+        },
+        {
+          "texto": "P(A | B) = 0,50.",
+          "correct": false
+        },
+        {
+          "texto": "P(B | A) = 0,50.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Por independencia, P(A ∩ B) = P(A) × P(B) = 0,40 × 0,50 = 0,20 (verdadera).\n2. Por independencia, P(A | B) = P(A) = 0,40, no 0,50 (falsa).\n3. De igual forma, P(B | A) = P(B) = 0,50 (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si dos eventos A y B son mutuamente excluyentes con P(B) = 0,40, entonces P(A ∩ B) = ___1___ y, como P(B) > ___2___, resulta P(A | B) = ___3___.",
+      "opts": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0,40",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0,40"
+        ],
+        [
+          "0",
+          "0",
+          "0,40"
+        ],
+        [
+          "0,40",
+          "1",
+          "0"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por ser mutuamente excluyentes, P(A ∩ B) = 0.\n2. La condición de validez de la fórmula es P(B) > 0.\n3. Sustituyendo en la definición: P(A | B) = 0 ÷ 0,40 = 0."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación con la relación de probabilidad que la representa:",
+      "columnaA": [
+        "1. Extracción con reposición",
+        "2. Extracción sin reposición",
+        "3. Eventos mutuamente excluyentes"
+      ],
+      "columnaB": [
+        "a) P(A ∩ B) = 0",
+        "b) P(A | B) = P(A)",
+        "c) P(A | B) difiere de P(A)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Con reposición los eventos son independientes: P(A | B) = P(A) (1b).\n2. Sin reposición los eventos son dependientes: P(A | B) difiere de P(A) (2c).\n3. Los mutuamente excluyentes no ocurren juntos: P(A ∩ B) = 0 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La probabilidad de elegir una máquina del turno noche (B) es 0,45. Si se elige una máquina de ese turno, la probabilidad de que falle (A) es 0,40. La probabilidad de elegir una máquina del turno noche que no falle es",
+      "opts": [
+        "0,18",
+        "0,22",
+        "0,60",
+        "0,55",
+        "0,27"
+      ],
+      "correct": 4,
+      "explicacion": "1. Por complemento condicional, P(A' | B) = 1 − P(A | B) = 1 − 0,40 = 0,60.\n2. Por regla del producto, P(A' ∩ B) = P(A' | B) × P(B) = 0,60 × 0,45 = 0,27.\n3. Verificación: P(A ∩ B) = 0,40 × 0,45 = 0,18 y 0,18 + 0,27 = 0,45."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un grupo de 100 socios, 60 eligen tenis (B), 45 eligen piscina (A) y 18 eligen ambos deportes. Analice los enunciados:\nI. P(A | B) = 0,30.\nII. P(B | A) = 0,40.\nIII. P(A | B) es igual a P(B | A).\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dividiendo la celda conjunta 18 entre el total de B (60): P(A | B) = 18 ÷ 60 = 0,30 (I verdadero).\n2. Dividiendo 18 entre el total de A (45): P(B | A) = 18 ÷ 45 = 0,40 (II verdadero).\n3. Como 0,30 difiere de 0,40, no es simétrica (III falso)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una caja hay 4 lápices negros y 6 azules. Se extraen 2 lápices seguidos. Evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Sin reposición, la probabilidad de dos negros es 2/15.",
+          "correct": true
+        },
+        {
+          "texto": "Con reposición, la probabilidad de dos negros es 0,16.",
+          "correct": true
+        },
+        {
+          "texto": "Sin reposición, ambas extracciones son independientes.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Sin reposición: (4/10) × (3/9) = 12/90 = 2/15 (verdadera).\n2. Con reposición: (4/10) × (4/10) = 16/100 = 0,16 (verdadera).\n3. Al no devolver el primer lápiz cambia la población, así que son dependientes (falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una planta usa la máquina 1 en el 40 % de la producción y la máquina 2 en el 60 %. La probabilidad de pieza perfecta es 0,70 en la máquina 1 y 0,20 en la máquina 2. Al elegir una pieza al azar, la probabilidad de que sea perfecta es",
+      "opts": [
+        "0,40",
+        "0,28",
+        "0,12",
+        "0,45",
+        "0,90"
+      ],
+      "correct": 0,
+      "explicacion": "1. Rama máquina 1 y perfecta: 0,40 × 0,70 = 0,28.\n2. Rama máquina 2 y perfecta: 0,60 × 0,20 = 0,12.\n3. Sumando ambas ramas finales: 0,28 + 0,12 = 0,40."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos eventos A y B son independientes con P(A) = 0,30 y P(B) = 0,50. Entonces P(A ∩ B) = ___1___, P(A | B) = ___2___ y P(A' | B) = ___3___.",
+      "opts": [
+        [
+          "0,15",
+          "0,50",
+          "0,70"
+        ],
+        [
+          "0,30",
+          "0,15",
+          "0,70"
+        ],
+        [
+          "0,15",
+          "0,30",
+          "0,50"
+        ],
+        [
+          "0,15",
+          "0,30",
+          "0,70"
+        ],
+        [
+          "0,30",
+          "0,50",
+          "0,50"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Por independencia, P(A ∩ B) = 0,30 × 0,50 = 0,15.\n2. Por independencia, P(A | B) = P(A) = 0,30.\n3. Por complemento condicional, P(A' | B) = 1 − 0,30 = 0,70."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada recurso o situación con el cálculo directo que le corresponde:",
+      "columnaA": [
+        "1. Tabla de contingencia",
+        "2. Rutas sucesivas del árbol",
+        "3. Ramas finales equivalentes"
+      ],
+      "columnaB": [
+        "a) Sumar intersecciones finales",
+        "b) Dividir celda conjunta entre total condicionado",
+        "c) Multiplicar probabilidades conectadas"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. En la tabla de contingencia se divide la intersección entre el total de la condición (1b).\n2. En el árbol se multiplican ramas conectadas para hallar la intersección (2c).\n3. Sumar ramas finales enlaza con la probabilidad total (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De 80 clientes de una cafetería, 60 piden café (B), 30 piden postre (A) y 24 piden café y postre. Si se selecciona al azar un cliente que pidió café, la probabilidad de que no haya pedido postre es",
+      "opts": [
+        "0,30",
+        "0,40",
+        "0,80",
+        "0,70",
+        "0,60"
+      ],
+      "correct": 4,
+      "explicacion": "1. Casos en el espacio muestral reducido B: 60.\n2. P(A | B) = 24 ÷ 60 = 0,40.\n3. Por complemento condicional: P(A' | B) = 1 − 0,40 = 0,60.\n4. Verificación directa: 60 − 24 = 36 clientes piden café sin postre y 36 ÷ 60 = 0,60."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen P(A) = 0,50, P(B) = 0,40 y P(A ∩ B) = 0,25. Analice los enunciados:\nI. P(A | B) = 0,625.\nII. A y B son dependientes.\nIII. P(B | A) = 0,50.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I, II y III",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. P(A | B) = 0,25 ÷ 0,40 = 0,625 (I verdadero).\n2. Como 0,625 difiere de P(A) = 0,50, son dependientes (II verdadero).\n3. P(B | A) = 0,25 ÷ 0,50 = 0,50 (III verdadero)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se conocen dos eventos A y B con P(A) = 0,30 y P(B) = 0,50. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Si son mutuamente excluyentes, P(A | B) = 0.",
+          "correct": true
+        },
+        {
+          "texto": "Si son independientes, P(A ∩ B) = 0,15.",
+          "correct": true
+        },
+        {
+          "texto": "Si son excluyentes, también son independientes.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Excluyentes implica P(A ∩ B) = 0, y con P(B) > 0 da P(A | B) = 0 (verdadera).\n2. Independencia implica P(A ∩ B) = 0,30 × 0,50 = 0,15 (verdadera).\n3. Como 0 difiere de 0,15, excluyentes con probabilidades positivas no son independientes (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una urna con 6 fichas verdes y 4 amarillas se sacan dos sin reposición. La primera verde tiene probabilidad ___1___, la segunda verde dado la primera es ___2___ y ambas verdes equivalen a ___3___.",
+      "opts": [
+        [
+          "6/10",
+          "5/9",
+          "1/3"
+        ],
+        [
+          "6/10",
+          "6/9",
+          "1/3"
+        ],
+        [
+          "5/9",
+          "6/10",
+          "2/5"
+        ],
+        [
+          "6/10",
+          "5/9",
+          "2/5"
+        ],
+        [
+          "5/9",
+          "6/9",
+          "1/3"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Al inicio hay 6 verdes de 10 fichas: 6/10.\n2. Sin reposición quedan 5 verdes de 9 fichas: 5/9.\n3. Por regla del producto: (6/10) × (5/9) = 30/90 = 1/3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una evaluación, el 70 % de los alumnos estudia (B) y el resto no estudia (B'). De quienes estudian aprueba el 30 % y de quienes no estudian aprueba el 50 %. La probabilidad total de aprobar es",
+      "opts": [
+        "0,15",
+        "0,21",
+        "0,40",
+        "0,36",
+        "0,80"
+      ],
+      "correct": 3,
+      "explicacion": "1. Rama B y aprueba: 0,70 × 0,30 = 0,21.\n2. Complemento: P(B') = 1 − 0,70 = 0,30.\n3. Rama B' y aprueba: 0,30 × 0,50 = 0,15.\n4. Suma de ramas finales: 0,21 + 0,15 = 0,36."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De 50 técnicos, 30 usan casco (B), 25 usan guantes (A) y 15 usan ambos. Analice los enunciados:\nI. P(A | B) = P(A) = 0,50.\nII. A y B son independientes.\nIII. P(A' | B) = 0,50.\nIV. P(B | A) = 0,50.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "II y IV",
+        "I y II",
+        "I, II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. P(A) = 25 ÷ 50 = 0,50 y P(A | B) = 15 ÷ 30 = 0,50 (I verdadero).\n2. Como P(A | B) = P(A), son independientes (II verdadero).\n3. P(A' | B) = 1 − 0,50 = 0,50 (III verdadero).\n4. P(B | A) = 15 ÷ 25 = 0,60, no 0,50 (IV falso)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada afirmación con la conclusión matemática que le corresponde:",
+      "columnaA": [
+        "1. Usar P(A | B) cuando P(B) = 0",
+        "2. Confundir P(A | B) con P(B | A)",
+        "3. Tomar P(A ∩ B) = 0 con P(B) > 0"
+      ],
+      "columnaB": [
+        "a) Resulta P(A | B) = 0",
+        "b) Viola la condición del denominador",
+        "c) Ignora la falta de simetría"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Con P(B) = 0 no existe división entre cero (1b).\n2. En general P(A | B) difiere de P(B | A) (2c).\n3. Cuando P(A ∩ B) = 0 y P(B) > 0, el cociente es 0 (3a)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un taller, el 60 % de piezas proviene de la línea 1 (L1) y el 40 % de la línea 2 (L2). El 80 % de L1 y el 50 % de L2 pasan control (A). Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "P(L1 ∩ A) = 0,48.",
+          "correct": true
+        },
+        {
+          "texto": "P(L2 ∩ A) = 0,20.",
+          "correct": true
+        },
+        {
+          "texto": "La probabilidad total de pasar control es 0,68.",
+          "correct": true
+        },
+        {
+          "texto": "P(L1 | A) = 0,48.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. P(L1 ∩ A) = 0,60 × 0,80 = 0,48 (verdadera).\n2. P(L2 ∩ A) = 0,40 × 0,50 = 0,20 (verdadera).\n3. Sumando ambas ramas: P(A) = 0,48 + 0,20 = 0,68 (verdadera).\n4. P(L1 | A) = 0,48 ÷ 0,68 = 12/17, distinto de 0,48 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una caja tiene 4 piezas buenas y 6 defectuosas. Al extraer 3 piezas seguidas sin reposición, P(1ra buena) = ___1___, P(2da buena | 1ra buena) = ___2___ y P(3ra buena | dos buenas) = ___3___.",
+      "opts": [
+        [
+          "3/9",
+          "4/10",
+          "2/8"
+        ],
+        [
+          "4/10",
+          "4/9",
+          "2/8"
+        ],
+        [
+          "4/10",
+          "3/9",
+          "2/8"
+        ],
+        [
+          "4/10",
+          "3/9",
+          "3/8"
+        ],
+        [
+          "4/10",
+          "3/8",
+          "2/9"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Inicialmente hay 4 buenas de 10: 4/10.\n2. Sin reposición quedan 3 buenas de 9: 3/9.\n3. Luego quedan 2 buenas de 8: 2/8. El producto por regla de la cadena es 24/720 = 1/30."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un grupo de envíos, la probabilidad de que sea exprés (B) es 0,25 y la de ser exprés y llegar a tiempo (A) es 0,20. Entre los envíos no exprés (B'), el 40 % llega a tiempo. La probabilidad total de que un envío llegue a tiempo es",
+      "opts": [
+        "0,30",
+        "0,40",
+        "0,80",
+        "0,60",
+        "0,50"
+      ],
+      "correct": 4,
+      "explicacion": "1. Complemento del evento inicial: P(B') = 1 − 0,25 = 0,75.\n2. Rama no exprés y a tiempo: P(A ∩ B') = 0,75 × 0,40 = 0,30.\n3. Sumamos las dos ramas finales: P(A) = P(A ∩ B) + P(A ∩ B') = 0,20 + 0,30 = 0,50.\n4. Verificación: además, P(A | B) = 0,20 ÷ 0,25 = 0,80."
+    }
+  ]
+}

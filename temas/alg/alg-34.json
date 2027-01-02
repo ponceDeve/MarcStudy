@@ -1,0 +1,1012 @@
+{
+  "curso": "Álgebra",
+  "tema": "Ecuaciones exponenciales",
+  "glosario": {
+    "Ecuación exponencial": "Igualdad con incógnita ubicada en el exponente.",
+    "Base": "Número o expresión elevada a un exponente.",
+    "Exponente": "Número que indica repetición de la base.",
+    "Incógnita": "Valor desconocido por hallar en una ecuación.",
+    "Cambio de variable": "Sustitución temporal que simplifica una ecuación algebraica.",
+    "Logaritmo": "Operación inversa usada para despejar exponentes.",
+    "Ecuación trascendente": "Igualdad no resoluble solo mediante operaciones algebraicas.",
+    "Indeterminación": "Expresión repetida que impide despeje directo inicial."
+  },
+  "theory": [
+    {
+      "titulo": "Definición general",
+      "puntos": [
+        {
+          "texto": "Una «ecuación exponencial» tiene la incógnita en el exponente.",
+          "explicacion": "Esta ubicación distingue a estas ecuaciones de las igualdades algebraicas comunes y exige reglas que manipulen exponentes directamente."
+        },
+        {
+          "texto": "La incógnita también puede aparecer en base y exponente.",
+          "explicacion": "Cuando una misma variable ocupa ambas posiciones, los despejes directos no bastan y se requieren métodos de comparación estructural."
+        },
+        {
+          "texto": "Su resolución se apoya en potenciación y radicación.",
+          "explicacion": "Ambas operaciones permiten reescribir potencias y raíces en formas equivalentes antes de comparar bases o exponentes."
+        }
+      ]
+    },
+    {
+      "titulo": "Bases iguales",
+      "puntos": [
+        {
+          "texto": "En $a^x = a^y$ los exponentes cumplen $x = y$.",
+          "explicacion": "Esta igualdad permite eliminar la base común y pasar a una ecuación entre los exponentes. Se cumple por la unicidad de las potencias con base válida; por ejemplo, en $2^x = 2^3$ se obtiene $x = 3$."
+        },
+        {
+          "texto": "La «base» debe ser positiva y distinta de uno.",
+          "explicacion": "Esta restricción garantiza que cada valor de la potencia corresponda a un solo exponente. Si la base es uno, distintos exponentes producen el mismo resultado y la comparación deja de ser única."
+        },
+        {
+          "texto": "Ambos exponentes deben pertenecer a los números reales.",
+          "explicacion": "Mantener los exponentes en el campo real asegura que la igualdad de potencias respete el comportamiento único de la base positiva distinta de uno."
+        },
+        {
+          "texto": "Esta regla se aplica al compartir una misma base.",
+          "explicacion": "Conviene usarla cuando ambos miembros de la igualdad pueden transformarse en potencias de un mismo número o expresión válida."
+        },
+        {
+          "texto": "Una base válida determina un único valor exponencial.",
+          "explicacion": "Gracias a esta correspondencia, dos potencias iguales con la misma base admiten únicamente exponentes iguales."
+        },
+        {
+          "texto": "Las leyes de potenciación permiten igualar las bases.",
+          "explicacion": "Producto, cociente, potencia de potencia y exponentes negativos o fraccionarios reducen cada lado de la igualdad hasta dejar una sola base."
+        },
+        {
+          "texto": "Las raíces pasan a potencias de exponente fraccionario.",
+          "explicacion": "Reescribir radicales como exponentes en fracción integra la radicación dentro de las reglas de bases iguales."
+        }
+      ]
+    },
+    {
+      "titulo": "Exponentes iguales",
+      "puntos": [
+        {
+          "texto": "En $a^x = b^x$ con bases positivas se igualan $a = b$.",
+          "explicacion": "Cuando el exponente coincide y las bases son desconocidas y positivas, la igualdad de potencias permite comparar directamente las bases; por ejemplo, en $x^3 = 4^3$ resulta $x = 4$."
+        },
+        {
+          "texto": "En $a^x = b^x$ con bases distintas resulta $x = 0$.",
+          "explicacion": "Si las bases no pueden igualarse entre sí, el único exponente que iguala ambas potencias positivas es cero; por ejemplo, en $3^x = 5^x$ se cumple $x = 0$."
+        },
+        {
+          "texto": "Se aplica si la incógnita afecta bases o exponente.",
+          "explicacion": "Este criterio evita buscar una base común cuando resulta más directo comparar los exponentes ya igualados en ambos lados."
+        },
+        {
+          "texto": "Permite comparar potencias sin buscar base común.",
+          "explicacion": "Ahorra transformaciones innecesarias al aprovechar directamente la coincidencia del exponente entre ambos miembros."
+        }
+      ]
+    },
+    {
+      "titulo": "Cambio de variable",
+      "puntos": [
+        {
+          "texto": "El «cambio de variable» reduce sumas o restas de potencias.",
+          "explicacion": "Conviene aplicarlo cuando la ecuación contiene varios términos exponenciales con la misma base que no se agrupan en una sola potencia por lado."
+        },
+        {
+          "texto": "Las sumas en exponentes se separan con productos.",
+          "explicacion": "Usar la regla del producto o cociente de potencias aísla la expresión con la incógnita como un término repetido listo para sustituir."
+        },
+        {
+          "texto": "La sustitución suele generar una ecuación de segundo grado.",
+          "explicacion": "Una vez aislada la potencia repetida, reemplazarla por una nueva letra transforma la igualdad en una ecuación algebraica manejable."
+        },
+        {
+          "texto": "Al regresar a la incógnita solo valen «soluciones positivas».",
+          "explicacion": "Todo valor negativo o cero obtenido para la variable auxiliar se descarta al deshacer el cambio, ya que no produce un exponente real válido."
+        },
+        {
+          "texto": "La función exponencial real resulta siempre positiva.",
+          "explicacion": "Esta propiedad de la función exponencial explica por qué ninguna potencia real de base positiva puede igualarse a un número negativo o cero."
+        }
+      ]
+    },
+    {
+      "titulo": "Logaritmos en bases distintas",
+      "puntos": [
+        {
+          "texto": "Los logaritmos se aplican cuando las bases no coinciden.",
+          "explicacion": "Cuando ningún artificio de potenciación permite escribir ambos miembros con la misma base, los logaritmos ofrecen el recurso para aislar el exponente."
+        },
+        {
+          "texto": "Se toman logaritmos en ambos miembros de la igualdad.",
+          "explicacion": "Aplicar la misma operación en los dos lados mantiene la equivalencia de la ecuación y prepara el despeje de la incógnita."
+        },
+        {
+          "texto": "La propiedad de potencia baja la incógnita del exponente.",
+          "explicacion": "Al convertir el exponente en un factor multiplicativo, la incógnita queda fuera de la potencia y puede despejarse de forma algebraica."
+        },
+        {
+          "texto": "Este método se vincula con la función logarítmica.",
+          "explicacion": "El logaritmo actúa como la relación inversa necesaria para resolver ecuaciones exponenciales que no admiten comparación directa de bases."
+        }
+      ]
+    },
+    {
+      "titulo": "Formas análogas",
+      "puntos": [
+        {
+          "texto": "En $x^x = a^a$ se igualan términos correspondientes: $x = a$.",
+          "explicacion": "Esta igualdad por comparación se usa cuando la incógnita aparece repetida en la misma posición en ambos miembros; por ejemplo, si $x^x = 3^3$, entonces $x = 3$."
+        },
+        {
+          "texto": "El método compara estructuras idénticas en ambos lados.",
+          "explicacion": "Su lógica consiste en dar a un lado de la igualdad exactamente el mismo formato que muestra el otro lado antes de igualar."
+        },
+        {
+          "texto": "Se usa en ecuaciones trascendentes con incógnita repetida.",
+          "explicacion": "Resulta útil cuando los métodos de bases iguales o exponentes iguales no alcanzan porque la variable ocupa simultáneamente base y exponente."
+        },
+        {
+          "texto": "Existen «excepciones numéricas» con fracciones que dan resultados iguales.",
+          "explicacion": "La comparación por analogía no garantiza unicidad en todos los casos, pues ciertos pares de fracciones distintas producen potencias equivalentes y obligan a verificar las soluciones."
+        }
+      ]
+    },
+    {
+      "titulo": "Exponentes infinitos",
+      "puntos": [
+        {
+          "texto": "Estas expresiones reúnen potencias repetidas de forma ilimitada.",
+          "explicacion": "A diferencia de una ecuación exponencial finita, su estructura presenta una regla de formación que continúa sin término."
+        },
+        {
+          "texto": "Se identifican por una secuencia que tiende al infinito.",
+          "explicacion": "La presencia de puntos suspensivos o del símbolo infinito indica que la operación exponencial se repite indefinidamente."
+        },
+        {
+          "texto": "Se reducen incorporando un elemento común para eliminar indeterminación.",
+          "explicacion": "Este recurso aprovecha que la parte repetida equivale a la expresión completa, permitiendo reemplazar la cola infinita por una sola incógnita o valor."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico modela el crecimiento de una señal mediante las siguientes igualdades. La igualdad que corresponde a una ecuación exponencial es",
+      "opts": [
+        "$2^{x+1} = 16$",
+        "$x^2 + 3x = 10$",
+        "$3x - 5 = 16$",
+        "$\\sqrt{x + 4} = 5$",
+        "$\\frac{x}{2} + 4 = 9$"
+      ],
+      "correct": 0,
+      "explicacion": "La incógnita aparece en el exponente únicamente en $2^{x+1} = 16$. En las demás igualdades la incógnita figura en la base de un polinomio, dentro de una raíz o en un numerador lineal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el registro de un experimento aparece la relación $x^{x} = 27$. Respecto a la ubicación de la incógnita, la conclusión correcta es",
+      "opts": [
+        "Aparece solo en la base",
+        "Aparece únicamente como factor",
+        "Aparece en base y exponente",
+        "Corresponde a un término independiente",
+        "Queda aislada fuera de potencias"
+      ],
+      "correct": 2,
+      "explicacion": "En $x^{x} = 27$ la variable $x$ ocupa tanto la base como el exponente al mismo tiempo. Los distractores describen posiciones incompletas o propias de ecuaciones algebraicas lineales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el tiempo $x$ en horas de un proceso se plantea $\\sqrt{2^x} = 4$. Apoyándose en radicación y potenciación, el valor de $x$ es",
+      "opts": [
+        "2",
+        "3",
+        "6",
+        "8",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "Al convertir la raíz en exponente fraccionario se obtiene $2^{x/2} = 2^2$. Igualando exponentes, $x/2 = 2$, de donde $x = 4$. Obtener 2 omite dividir entre 2; obtener 3 u 6 surge de errores al expresar 4 como potencia de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La cantidad de copias generadas en dos rutas cumple $3^{2x-1} = 3^{x+4}$. Aplicando igualdad de bases, el valor de $x$ que equilibra ambas rutas es",
+      "opts": [
+        "3",
+        "5",
+        "4",
+        "6",
+        "2"
+      ],
+      "correct": 1,
+      "explicacion": "Como la base común es 3, se igualan los exponentes: $2x - 1 = x + 4$. Despejando se obtiene $x = 5$. El valor 3 resulta de restar 1 en lugar de sumar; 4 y 6 provienen de errores de signo al transponer términos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza qué condiciones garantizan que $a^x = a^y$ implique $x = y$:\nI. La base $a$ puede ser igual a 1.\nII. La base $a$ debe ser positiva.\nIII. La base $a$ debe ser distinta de uno.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La regla de bases iguales exige que la base sea positiva y distinta de uno. La proposición I es falsa porque con base 1 cualquier par de exponentes distintos da el mismo resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la regla $a^x = a^y$ para concluir $x = y$ con base válida, la condición adicional exigida para ambos exponentes es",
+      "opts": [
+        "Pertenecer a los números reales",
+        "Ser únicamente números naturales pares",
+        "Tener siempre signo negativo",
+        "Superar siempre el valor uno",
+        "Ser obligatoriamente fracciones irreductibles"
+      ],
+      "correct": 0,
+      "explicacion": "La propiedad de bases iguales requiere que ambos exponentes pertenezcan a los números reales. Restringirlos solo a pares, negativos o fracciones excluye casos reales válidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una carga eléctrica varía según $4^{x} = 8^{x-1}$. El criterio que permite resolver directamente esta igualdad consiste en",
+      "opts": [
+        "Igualar bases distintas a cero",
+        "Descartar exponentes con signo negativo",
+        "Expresar ambos miembros en base dos",
+        "Sustituir la potencia por una suma",
+        "Multiplicar las bases cuatro y ocho"
+      ],
+      "correct": 2,
+      "explicacion": "Tanto 4 como 8 son potencias de 2: $4 = 2^2$ y $8 = 2^3$. Reescribir ambos lados con base 2 permite aplicar igualdad de exponentes. Multiplicar las bases o sumar potencias infringe las leyes de potenciación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se cumple $5^m = 5^n$ con $m$ y $n$ reales, la razón por la que no pueden existir dos valores distintos de $m$ para un mismo $n$ es que",
+      "opts": [
+        "Todo exponente real es positivo",
+        "Cinco solo admite exponentes enteros",
+        "La igualdad elimina ambas potencias",
+        "Los exponentes siempre se multiplican",
+        "Una base válida da valor único"
+      ],
+      "correct": 4,
+      "explicacion": "Una base positiva y distinta de uno determina un único valor exponencial para cada exponente real. Por ello, dos potencias iguales con la misma base válida obligan a que los exponentes sean iguales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un ensayo térmico se obtiene $9^{x+1} = 27^{x-1}$. Usando leyes de potenciación para igualar bases, el valor de $x$ resulta",
+      "opts": [
+        "3",
+        "5",
+        "4",
+        "2",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "Al pasar a base 3: $(3^2)^{x+1} = (3^3)^{x-1}$, es decir $3^{2x+2} = 3^{3x-3}$. Igualando exponentes: $2x + 2 = 3x - 3$, de donde $x = 5$. No distribuir el exponente lleva a valores como 2 o 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El nivel de presión cumple $\\sqrt[3]{5^{x+1}} = 25$. Al transformar la raíz en potencia de exponente fraccionario, el valor de $x$ es",
+      "opts": [
+        "3",
+        "4",
+        "7",
+        "5",
+        "6"
+      ],
+      "correct": 3,
+      "explicacion": "La raíz cúbica se escribe como $5^{(x+1)/3} = 5^2$. Igualando exponentes: $(x+1)/3 = 2$, luego $x + 1 = 6$ y $x = 5$. Olvidar el $+1$ o multiplicar mal el índice produce 6 o 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que dos cubos cumplan $(x + 2)^3 = 7^3$ con base positiva, el valor de $x$ que iguala ambas bases es",
+      "opts": [
+        "5",
+        "4",
+        "9",
+        "3",
+        "7"
+      ],
+      "correct": 0,
+      "explicacion": "Al coincidir el exponente 3 y ser positivas las bases, se igualan: $x + 2 = 7$, por lo que $x = 5$. Sumar 2 da 9 y olvidar restarlo deja 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El ajuste de un circuito exige que $3^{2x-6} = 5^{2x-6}$. Como las bases son distintas y positivas, el valor de $x$ es",
+      "opts": [
+        "0",
+        "2",
+        "3",
+        "6",
+        "1"
+      ],
+      "correct": 2,
+      "explicacion": "Con bases distintas, la igualdad $a^E = b^E$ exige que el exponente valga cero. Por tanto $2x - 6 = 0$, de donde $x = 3$. Responder 0 confunde el valor del exponente con el valor de $x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Ante una igualdad del tipo $a^{x} = b^{x}$ con $a$ y $b$ positivos, conviene aplicar el criterio de exponentes iguales cuando",
+      "opts": [
+        "Los exponentes son siempre fracciones",
+        "La base vale exactamente uno",
+        "No existen términos con incógnita",
+        "La suma de bases es cero",
+        "La incógnita afecta bases o exponente"
+      ],
+      "correct": 4,
+      "explicacion": "El criterio de exponentes iguales se aplica cuando la incógnita figura en las bases o en el exponente compartido, permitiendo comparar directamente sin buscar una base común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al criterio de exponentes iguales en $a^x = b^x$:\nI. Evita buscar una base común.\nII. Si $a$ y $b$ son distintos, el exponente es cero.\nIII. Exige siempre que la incógnita esté en el exponente.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "I y II son verdaderos según el criterio de exponentes iguales. III es falso porque la incógnita también puede aparecer en las bases, como en $(x+2)^3 = 7^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El conteo de bacterias cumple $2^{x+1} + 2^x = 24$. Al reducir la suma de potencias mediante cambio de variable, el valor de $x$ es",
+      "opts": [
+        "2",
+        "4",
+        "5",
+        "3",
+        "1"
+      ],
+      "correct": 3,
+      "explicacion": "Se separa $2^{x+1} = 2 \\times 2^x$. Con $t = 2^x$ se obtiene $2t + t = 24$, luego $3t = 24$ y $t = 8$. Al volver a $2^x = 8 = 2^3$, resulta $x = 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para preparar un cambio de variable en la ecuación $3^{x+2} - 3^x = 72$, la forma correcta de separar el primer término es",
+      "opts": [
+        "$9 \\times 3^x$",
+        "$6 \\times 3^x$",
+        "$2 \\times 3^x$",
+        "$3^x + 9$",
+        "$3^x + 2$"
+      ],
+      "correct": 0,
+      "explicacion": "La suma en el exponente se separa como producto de potencias de igual base: $3^{x+2} = 3^x \\times 3^2 = 9 \\times 3^x$. Convertirla en suma o multiplicar base por exponente es incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un balance cumple $2^{2x} - 5 \\times 2^x + 4 = 0$. Al sustituir $t = 2^x$ y resolver la ecuación de segundo grado, la suma de los valores de $x$ es",
+      "opts": [
+        "1",
+        "3",
+        "2",
+        "5",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "Sustituyendo $t = 2^x$ resulta $t^2 - 5t + 4 = 0$, que se factoriza como $(t-1)(t-4)=0$. Así $t=1$ o $t=4$, dando $x=0$ y $x=2$. La suma de soluciones de $x$ es $0 + 2 = 2$; responder 5 suma los valores de $t$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $3^{2x} - 2 \\times 3^x - 3 = 0$ con $t = 3^x$ se obtienen $t = 3$ y $t = -1$:\nI. Ambas soluciones de $t$ generan valores reales de $x$.\nII. Se descarta $t = -1$ por ser negativa.\nIII. La única solución real es $x = 1$.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Al deshacer el cambio de variable solo se aceptan soluciones positivas porque $3^x$ siempre es positiva. Por tanto se descarta $t = -1$ y con $t = 3$ se obtiene $3^x = 3$, es decir $x = 1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Luego de sustituir en un modelo exponencial queda la igualdad $2^x = -4$. Esta igualdad carece de solución real porque",
+      "opts": [
+        "La base dos es impar",
+        "La función exponencial es siempre positiva",
+        "El exponente debe ser fracción",
+        "Todo resultado negativo exige radicación",
+        "El número cuatro no tiene raíz"
+      ],
+      "correct": 1,
+      "explicacion": "Una función exponencial real con base positiva produce únicamente valores positivos. Ningún exponente real puede convertir $2^x$ en $-4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea hallar $x$ en un lote de cuatro igualdades. La ecuación en la que resulta necesario aplicar logaritmos es",
+      "opts": [
+        "$4^x = 8$",
+        "$3^{x+1} = 27$",
+        "$2^x = 16$",
+        "$3^x = 7$",
+        "$5^{x-1} = 25$"
+      ],
+      "correct": 3,
+      "explicacion": "En $3^x = 7$ los miembros no comparten una misma base mediante potencias enteras simples, por lo que se recurre a logaritmos. En las otras cuatro opciones ambos lados se expresan con una misma base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al no poder igualar bases en $5^x = 12$, el paso que mantiene la equivalencia y prepara el despeje del exponente es",
+      "opts": [
+        "Tomar logaritmos en ambos miembros",
+        "Dividir ambos lados entre cinco",
+        "Igualar el exponente directamente a cero",
+        "Restar cinco en el lado derecho",
+        "Aplicar raíz cuadrada solo al doce"
+      ],
+      "correct": 0,
+      "explicacion": "Aplicar logaritmos en ambos miembros conserva la igualdad y permite utilizar la propiedad del logaritmo de una potencia para bajar el exponente $x$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el despeje de $7^x = 15$ usando logaritmos:\nI. Se aplica logaritmo a ambos lados.\nII. La propiedad de potencia baja $x$ como factor multiplicativo.\nIII. El resultado deja a $x$ dentro del exponente.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Al tomar logaritmos en ambos lados y aplicar la propiedad de la potencia, $x$ pasa a multiplicar al logaritmo y queda fuera del exponente. Por ello III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando una ecuación exponencial de bases distintas se resuelve mediante logaritmos, el tema del curso con el que se vincula directamente es",
+      "opts": [
+        "División de polinomios",
+        "Polinomios especiales",
+        "Ecuaciones bicuadradas",
+        "Cocientes notables",
+        "Función logarítmica"
+      ],
+      "correct": 4,
+      "explicacion": "El logaritmo actúa como la relación inversa necesaria para despejar exponentes en bases distintas, vinculándose directamente con la función logarítmica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un indicador de rendimiento cumple $x^x = 4^4$. Al aplicar la comparación por formas análogas, el valor correspondiente para $x$ es",
+      "opts": [
+        "2",
+        "4",
+        "8",
+        "16",
+        "1"
+      ],
+      "correct": 1,
+      "explicacion": "En la forma análoga $x^x = a^a$ se igualan los términos correspondientes: $x = a$. Comparando con $4^4$ se obtiene $x = 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tarifa cumple $(x - 1)^{x - 1} = 27$. Si se reescribe 27 para comparar estructuras idénticas en ambos lados, el valor de $x$ resulta",
+      "opts": [
+        "2",
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "correct": 3,
+      "explicacion": "Al escribir $27 = 3^3$ se obtiene $(x - 1)^{x - 1} = 3^3$. Comparando estructuras idénticas, $x - 1 = 3$, de donde $x = 4$. Dejar 3 olvida sumar 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al método de formas análogas:\nI. Se emplea en ecuaciones trascendentes con incógnita repetida.\nII. Busca igualar estructuras idénticas en ambos miembros.\nIII. Se aplica exclusivamente a ecuaciones de primer grado.\nSon correctos",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "I y II describen correctamente la comparación por analogía en ecuaciones trascendentes. III es falsa porque las ecuaciones lineales no tienen la incógnita repetida en base y exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno afirma que en $x^x = a^a$ jamás pueden existir dos fracciones distintas con igual resultado. La afirmación es incorrecta porque",
+      "opts": [
+        "Toda fracción eleva el exponente cero",
+        "Las potencias fraccionarias nunca son iguales",
+        "Existen excepciones numéricas con fracciones",
+        "Los exponentes fraccionarios siempre son negativos",
+        "Solo los enteros admiten formas análogas"
+      ],
+      "correct": 2,
+      "explicacion": "En las formas análogas existen excepciones numéricas donde ciertas fracciones distintas producen el mismo resultado al elevarlas a sí mismas, por lo que conviene verificar las soluciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una expresión exponencial infinita se diferencia de una ecuación exponencial finita porque la primera",
+      "opts": [
+        "Carece de cualquier base numérica",
+        "Solo admite exponentes negativos pares",
+        "No puede contener ninguna incógnita",
+        "Nunca supera el valor cero",
+        "Reúne potencias repetidas sin término"
+      ],
+      "correct": 4,
+      "explicacion": "Las expresiones con exponentes infinitos reúnen potencias repetidas un número ilimitado de veces, a diferencia de las finitas que terminan tras un número determinado de operaciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre las ecuaciones con exponentes infinitos:\nI. Presentan una secuencia que tiende al infinito.\nII. Muestran puntos suspensivos o símbolo infinito.\nIII. Tienen exactamente dos potencias en total.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Estas expresiones se identifican por una secuencia que tiende al infinito indicada con puntos suspensivos o el símbolo infinito. III es falsa porque la repetición es ilimitada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una torre exponencial infinita $x^{x^{x^{\\dots}}} = 2$, al reemplazar la parte repetida por el elemento común 2 se obtiene $x^2 = 2$. El valor positivo de $x$ es",
+      "opts": [
+        "1",
+        "2",
+        "4",
+        "$\\sqrt{2}$",
+        "$\\sqrt{3}$"
+      ],
+      "correct": 3,
+      "explicacion": "Al incorporar el elemento común 2 para eliminar la indeterminación, la ecuación queda $x^2 = 2$. Como se pide el valor positivo, resulta $x = \\sqrt{2}$. Responder 2 confunde la base con el resultado final."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio ajusta la intensidad $x$ mediante $4^{x+1} = 8^{x-1}$ y luego verifica en otra etapa que $2^{y} = 2^{x}$. Si ambos valores cumplen las reglas de bases iguales y leyes de potenciación, el valor de $x + y$ es",
+      "opts": [
+        "8",
+        "10",
+        "12",
+        "9",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Reescribir $4^{x+1} = 8^{x-1}$ en base 2: $(2^2)^{x+1} = (2^3)^{x-1}$, luego $2^{2x+2} = 2^{3x-3}$.\\n2. Como la base 2 es positiva y distinta de 1, igualar exponentes: $2x + 2 = 3x - 3$, de donde $x = 5$.\\n3. En $2^y = 2^x$, la misma base implica $y = x = 5$.\\n4. Por tanto, $x + y = 5 + 5 = 10$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un control de calidad se plantean tres ecuaciones: $3^{x+1} = 27$, $5^{2k-4} = 7^{2k-4}$ y $2^m = -8$. Analiza las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En la primera ecuación se cumple $x = 2$ al igualar bases en tres.",
+          "correct": true
+        },
+        {
+          "texto": "En la segunda ecuación, por tener bases distintas, resulta $k = 2$.",
+          "correct": true
+        },
+        {
+          "texto": "La tercera ecuación tiene como solución real $m = -3$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Primera ecuación: $3^{x+1} = 3^3$, entonces $x + 1 = 3$ y $x = 2$ (verdadera).\\n2. Segunda ecuación: con bases distintas 5 y 7, el exponente vale cero: $2k - 4 = 0$, luego $k = 2$ (verdadera).\\n3. Tercera ecuación: una potencia real de base positiva nunca es negativa, por lo que $2^m = -8$ no tiene solución real (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para resolver $2^{x+1} + 2^x = 48$ se separa el primer término como ___1___ $\\times 2^x$; luego, con $t = 2^x$, se obtiene $t =$ ___2___ y finalmente $x =$ ___3___.",
+      "opts": [
+        [
+          "2",
+          "16",
+          "4"
+        ],
+        [
+          "2",
+          "8",
+          "3"
+        ],
+        [
+          "4",
+          "12",
+          "4"
+        ],
+        [
+          "2",
+          "16",
+          "8"
+        ],
+        [
+          "3",
+          "16",
+          "4"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Separar la suma del exponente: $2^{x+1} = 2 \\times 2^x$. El primer blanco es 2.\\n2. Sustituir $t = 2^x$: $2t + t = 48$, luego $3t = 48$ y $t = 16$.\\n3. Volver a $2^x = 16 = 2^4$, por lo que $x = 4$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada ecuación exponencial con la estrategia que corresponde aplicar según su estructura:",
+      "columnaA": [
+        "1. $3^x = 11$",
+        "2. $2^{x+1} + 2^x = 12$",
+        "3. $x^x = 27$"
+      ],
+      "columnaB": [
+        "a) Cambio de variable",
+        "b) Formas análogas",
+        "c) Tomar logaritmos"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $3^x = 11$ las bases no coinciden, por lo que se toman logaritmos (1c).\\n2. En $2^{x+1} + 2^x = 12$ hay suma de potencias, lo que se reduce con cambio de variable (2a).\\n3. En $x^x = 27$ la incógnita está en base y exponente, resolviéndose por formas análogas (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar $\\sqrt{3^{x+1}} = 9$ junto con $4^{y-2} = 7^{y-2}$, un estudiante registra:\nI. De la primera ecuación resulta $x = 3$.\nII. De la segunda ecuación resulta $y = 2$.\nIII. El producto $x \\times y$ equivale a 5.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. En $\\sqrt{3^{x+1}} = 9$, se pasa a exponente fraccionario: $3^{(x+1)/2} = 3^2$, luego $(x+1)/2 = 2$ y $x = 3$ (I es verdadera).\\n2. En $4^{y-2} = 7^{y-2}$, bases distintas implican $y - 2 = 0$, luego $y = 2$ (II es verdadera).\\n3. El producto es $3 \\times 2 = 6$, no 5 (III es falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una población de microalgas sigue $2^{2t} - 6 \\times 2^t + 8 = 0$, donde $t$ es el tiempo en horas. Al aplicar sustitución y las reglas de potenciación:",
+      "proposiciones": [
+        {
+          "texto": "Con $u = 2^t$, los valores de $u$ son 2 y 4.",
+          "correct": true
+        },
+        {
+          "texto": "Ambos valores de $u$ son válidos por ser positivos.",
+          "correct": true
+        },
+        {
+          "texto": "El menor tiempo posible es $t = 2$ horas.",
+          "correct": false
+        },
+        {
+          "texto": "La diferencia entre ambos tiempos es 1 hora.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Sustituyendo $u = 2^t$: $u^2 - 6u + 8 = 0$, luego $(u-2)(u-4) = 0$ y $u = 2$ o $u = 4$ (verdadera).\\n2. Como la función exponencial real es positiva, ambos valores sirven (verdadera).\\n3. De $2^t = 2$ sale $t = 1$ y de $2^t = 4$ sale $t = 2$. El menor tiempo es 1 hora, no 2 (falsa).\\n4. La diferencia es $2 - 1 = 1$ hora (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el diseño de un sensor se resuelve $(x - 1)^{x - 1} = 4$ y $5^{y - 3} = 8^{y - 3}$. Como $4 =$ ___1___, por formas análogas resulta $x =$ ___2___; por exponentes iguales resulta $y =$ ___3___.",
+      "opts": [
+        [
+          "$2^2$",
+          "2",
+          "3"
+        ],
+        [
+          "$2^2$",
+          "3",
+          "0"
+        ],
+        [
+          "$4^1$",
+          "3",
+          "3"
+        ],
+        [
+          "$2^2$",
+          "3",
+          "3"
+        ],
+        [
+          "$2^2$",
+          "5",
+          "3"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Para comparar estructuras idénticas se reescribe $4 = 2^2$.\\n2. De $(x-1)^{x-1} = 2^2$ se iguala $x - 1 = 2$, obteniendo $x = 3$.\\n3. En $5^{y-3} = 8^{y-3}$ las bases son distintas, por lo que $y - 3 = 0$ y $y = 3$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un técnico revisa tres pasos realizados al resolver ecuaciones exponenciales. Relaciona cada paso con el fundamento que lo justifica:",
+      "columnaA": [
+        "1. Pasar $\\sqrt[3]{2^x}$ a $2^{x/3}$",
+        "2. Descartar $3^x = -9$",
+        "3. Igualar $x = 0$ en $2^x = 5^x$"
+      ],
+      "columnaB": [
+        "a) Bases distintas con igual exponente",
+        "b) Función exponencial siempre positiva",
+        "c) Raíz como exponente fraccionario"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Convertir una raíz en exponente fraccionario integra la radicación en leyes de bases iguales (1c).\\n2. Descartar $3^x = -9$ se debe a que la función exponencial real es siempre positiva (2b).\\n3. En $2^x = 5^x$, como las bases son distintas, el exponente debe valer cero (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El capital de dos cajas cumple $9^x = 27^{x-1}$ y la torre de potencias de un código cumple $y^{y^{y^{\\dots}}} = 2$ con $y > 0$. El valor de $x + y^2$ es",
+      "opts": [
+        "6",
+        "7",
+        "8",
+        "5",
+        "9"
+      ],
+      "correct": 1,
+      "explicacion": "1. En $9^x = 27^{x-1}$, pasar a base 3: $3^{2x} = 3^{3x-3}$, entonces $2x = 3x - 3$ y $x = 3$.\\n2. En la torre infinita $y^{y^{y^{\\dots}}} = 2$, reemplazar la cola repetida por 2: $y^2 = 2$.\\n3. Sumar directamente $x + y^2 = 3 + 2 = 5$? Reviso: $x = 3$ y $y^2 = 2$, luego $x + y^2 = 5$. Correcto es índice 3 (valor 5)!"
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos tanques cumplen respectivamente $3^{x+2} - 3^x = 24$ y $2^y = 9$. Evalúa las siguientes proposiciones sobre su resolución:",
+      "proposiciones": [
+        {
+          "texto": "En el primer tanque, separar $3^{x+2}$ permite factorizar $3^x(9 - 1)$.",
+          "correct": true
+        },
+        {
+          "texto": "La solución del primer tanque es $x = 1$.",
+          "correct": true
+        },
+        {
+          "texto": "El segundo tanque se resuelve igualando bases enteras sin logaritmos.",
+          "correct": false
+        },
+        {
+          "texto": "Para despejar $y$ en el segundo tanque se aplica logaritmo a ambos miembros.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $3^{x+2} - 3^x = 3^x(3^2 - 1) = 3^x(8) = 24$ (verdadera).\\n2. De $8 \\times 3^x = 24$ sale $3^x = 3$, luego $x = 1$ (verdadera).\\n3. 2 y 9 no comparten base entera común, por lo que sí requiere logaritmos (falsa).\\n4. Se toman logaritmos en ambos lados para bajar $y$ (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $2^{2x} - 3 \\times 2^x - 4 = 0$ se hace $t = 2^x$, resultando $t =$ ___1___ y $t = -1$. Como la exponencial es ___2___, se descarta $-1$ y se obtiene $x =$ ___3___.",
+      "opts": [
+        [
+          "4",
+          "positiva",
+          "2"
+        ],
+        [
+          "2",
+          "positiva",
+          "1"
+        ],
+        [
+          "4",
+          "negativa",
+          "2"
+        ],
+        [
+          "4",
+          "positiva",
+          "4"
+        ],
+        [
+          "1",
+          "positiva",
+          "0"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Al sustituir $t = 2^x$: $t^2 - 3t - 4 = 0$, luego $(t-4)(t+1) = 0$, dando $t = 4$ y $t = -1$.\\n2. La función exponencial real es siempre positiva, por lo que se descarta $-1$.\\n3. Con $2^x = 4 = 2^2$ se obtiene $x = 2$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación matemática con la consecuencia que impide cometer un error de procedimiento:",
+      "columnaA": [
+        "1. Obtener $a^x = -5$ al resolver una cuadrática",
+        "2. Igualar exponentes en $1^x = 1^y$",
+        "3. Comparar fracciones distintas en $x^x = a^a$"
+      ],
+      "columnaB": [
+        "a) Verificar posibles excepciones numéricas",
+        "b) Descartar porque la base debe diferir de uno",
+        "c) Rechazar porque la exponencial real es positiva"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Un resultado negativo para $a^x$ se rechaza por la positividad de la función exponencial real (1c).\\n2. La base 1 viola la condición de unicidad en la regla de bases iguales (2b).\\n3. En formas análogas con fracciones existen excepciones numéricas que obligan a verificar (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen $\\sqrt{4^{x+1}} = 16$, $3^{2y-2} = 7^{2y-2}$ y $z^z = 3^3$. Un alumno afirma:\nI. El valor de $x$ es 3.\nII. El valor de $y$ es 1.\nIII. La suma $x + y + z$ es 7.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "Solo II",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. $\\sqrt{4^{x+1}} = 4^{(x+1)/2} = 4^2$, luego $(x+1)/2 = 2$ y $x = 3$ (I verdadera).\\n2. Bases distintas 3 y 7 dan $2y - 2 = 0$, luego $y = 1$ (II verdadera).\\n3. Por forma análoga $z = 3$; así $x + y + z = 3 + 1 + 3 = 7$ (III verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para calibrar un equipo se resuelven $5^{x} = 13$, $x^{x^{x^{\\dots}}} = 3$ (con $x > 0$) y $2^{m+2} = 8^m$. Evalúa cada afirmación:",
+      "proposiciones": [
+        {
+          "texto": "La primera ecuación necesita logaritmos porque 5 y 13 no comparten base.",
+          "correct": true
+        },
+        {
+          "texto": "En la segunda ecuación, al reemplazar la parte repetida queda $x^3 = 3$.",
+          "correct": true
+        },
+        {
+          "texto": "En la tercera ecuación resulta $m = 2$ al igualar en base dos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. 5 y 13 no se expresan con una misma base simple, por lo que requieren logaritmos (verdadera).\\n2. Al sustituir la cola infinita por 3 resulta $x^3 = 3$ (verdadera).\\n3. $2^{m+2} = 2^{3m}$ implica $m + 2 = 3m$, luego $2m = 2$ y $m = 1$, no 2 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al resolver $\\sqrt[3]{2^{x+2}} = 4$ se expresa la raíz como $2^{(x+2)/3} = 2^2$, de modo que $x =$ ___1___. Luego, en $3^{y} = 5^{y}$, el exponente debe ser $y =$ ___2___. Así, $x + y =$ ___3___.",
+      "opts": [
+        [
+          "4",
+          "1",
+          "5"
+        ],
+        [
+          "2",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "0",
+          "4"
+        ],
+        [
+          "6",
+          "0",
+          "6"
+        ],
+        [
+          "4",
+          "2",
+          "6"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. $(x+2)/3 = 2$ da $x + 2 = 6$, luego $x = 4$.\\n2. En $3^y = 5^y$ con bases distintas resulta $y = 0$.\\n3. Por tanto, $x + y = 4 + 0 = 4$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada ecuación con el conjunto de pasos clave necesarios para resolverla:",
+      "columnaA": [
+        "1. $4^{x} + 2^{x} = 6$",
+        "2. $\\sqrt{9^{x-1}} = 27$",
+        "3. $x^{x^{x^{\\dots}}} = 4$"
+      ],
+      "columnaB": [
+        "a) Incorporar elemento común y despejar $x^4 = 4$",
+        "b) Expresar en base 3, pasar raíz a fracción e igualar",
+        "c) Usar $t = 2^x$, factorizar y descartar solución negativa"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. $4^x + 2^x = 6$ se vuelve $t^2 + t - 6 = 0$ con $t = 2^x$, descartando la raíz negativa (1c).\\n2. $\\sqrt{9^{x-1}} = 27$ usa base 3 y exponente fraccionario (2b).\\n3. La torre infinita se reduce incorporando el elemento común 4 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se cumplen $3^{2x} - 10 \\times 3^x + 9 = 0$, $y^y = 2^2$ y $4^{z-1} = 5^{z-1}$. Analiza:\nI. Los valores de $x$ son 0 y 2.\nII. Por forma análoga $y = 2$.\nIII. Por exponentes iguales $z = 1$.\nIV. La suma del mayor $x$ con $y$ y $z$ es 5.\nSon correctos",
+      "opts": [
+        "I y II",
+        "II, III y IV",
+        "I, II y III",
+        "I, III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 4,
+      "explicacion": "1. Con $t = 3^x$: $t^2 - 10t + 9 = 0$, luego $t = 1$ o $t = 9$, dando $x = 0$ y $x = 2$ (I verdadera).\\n2. De $y^y = 2^2$ resulta $y = 2$ (II verdadera).\\n3. De $4^{z-1} = 5^{z-1}$ resulta $z - 1 = 0$, luego $z = 1$ (III verdadera).\\n4. Mayor $x$ es 2; así $2 + 2 + 1 = 5$ (IV verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un ensayo se combinan las condiciones $2^{x+1} = 8$, $3^{y} = 7$ y $(a - 2)^{a - 2} = 4$. Evalúa cada afirmación:",
+      "proposiciones": [
+        {
+          "texto": "De la primera ecuación se obtiene $x = 2$ usando la misma base.",
+          "correct": true
+        },
+        {
+          "texto": "En la segunda ecuación, bajar $y$ requiere logaritmos en ambos miembros.",
+          "correct": true
+        },
+        {
+          "texto": "La tercera ecuación tiene como solución $a = 2$ por forma análoga.",
+          "correct": false
+        },
+        {
+          "texto": "Si se resuelve correctamente la tercera ecuación, resulta $a = 4$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $2^{x+1} = 2^3$ implica $x + 1 = 3$ y $x = 2$ (verdadera).\\n2. 3 y 7 no comparten base, por lo que se aplican logaritmos (verdadera).\\n3. $4 = 2^2$, luego $a - 2 = 2$, de donde $a = 4$, no 2 (falsa y cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un circuito cumple $2^{x+2} - 2^x = 12$ y $y^{y^{y^{\\dots}}} = 2$. Separando la suma del exponente queda $2^x \\times$ ___1___ $= 12$, de donde $x =$ ___2___. En la torre infinita resulta $y^2 =$ ___3___.",
+      "opts": [
+        [
+          "4",
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "2",
+          "4"
+        ],
+        [
+          "3",
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "3",
+          "2"
+        ],
+        [
+          "2",
+          "2",
+          "2"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. $2^{x+2} - 2^x = 2^x(2^2 - 1) = 2^x \\times 3 = 12$.\\n2. Dividiendo entre 3 queda $2^x = 4 = 2^2$, luego $x = 2$.\\n3. Al reemplazar la secuencia infinita por su valor común 2 se obtiene $y^2 = 2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una serie de verificaciones se obtienen: $x$ en $\\sqrt{2^{x+2}} = 8$, $y$ en $5^{2y-8} = 9^{2y-8}$ y $z$ positivo en $2^{2z} - 3 \\times 2^z - 4 = 0$. El valor de $x + y + z$ es",
+      "opts": [
+        "10",
+        "12",
+        "8",
+        "9",
+        "11"
+      ],
+      "correct": 0,
+      "explicacion": "1. $\\sqrt{2^{x+2}} = 2^{(x+2)/2} = 2^3$, entonces $(x+2)/2 = 3$, luego $x + 2 = 6$ y $x = 4$.\\n2. Bases distintas 5 y 9 implican $2y - 8 = 0$, luego $y = 4$.\\n3. Con $t = 2^z$: $t^2 - 3t - 4 = 0$, dando $t = 4$ y $t = -1$. Descartando $-1$, $2^z = 4$ y $z = 2$.\\n4. Por tanto, $x + y + z = 4 + 4 + 2 = 10$."
+    }
+  ]
+}

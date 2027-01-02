@@ -1,0 +1,1014 @@
+{
+  "curso": "Aritmética",
+  "tema": "Sucesiones y Progresiones aritméticas y geométricas",
+  "glosario": {
+    "Progresión aritmética": "Sucesión con diferencia constante entre términos consecutivos.",
+    "Razón aritmética": "Diferencia constante entre un término y su anterior.",
+    "Término enésimo": "Valor que ocupa la posición n en la sucesión.",
+    "Términos equidistantes": "Pareja igualmente alejada de ambos extremos.",
+    "Término central": "Elemento ubicado exactamente en medio de la sucesión.",
+    "Progresión geométrica": "Sucesión con cociente constante entre términos consecutivos.",
+    "Razón geométrica": "Cociente constante entre un término y su anterior.",
+    "Monotonía": "Comportamiento creciente, decreciente, constante o alternado.",
+    "Sucesión cuadrática": "Sucesión polinomial con segunda diferencia constante.",
+    "Interpolación": "Inserción de términos intermedios entre dos extremos."
+  },
+  "theory": [
+    {
+      "titulo": "Progresión aritmética",
+      "puntos": [
+        {
+          "texto": "Una progresión aritmética mantiene diferencia constante r entre consecutivos.",
+          "explicacion": "Esta regla se aplica cuando cada elemento se obtiene sumando siempre la misma cantidad fija al elemento anterior. Para comprobarla, se resta cualquier término menos su inmediato anterior y se verifica que el resultado no cambie a lo largo de toda la sucesión."
+        },
+        {
+          "texto": "El término enésimo es $a_n = a_1 + (n - 1) \\times r$.",
+          "explicacion": "Se usa cuando se conocen el primer término, la posición buscada y la razón constante, porque para llegar al lugar n se suma la razón n menos 1 veces. Por ejemplo, si el primer término es 6, la razón es 3 y se busca la posición 20, se sustituye $a_{20} = 6 + (20 - 1) \\times 3 = 6 + 19 \\times 3 = 6 + 57 = 63$, así que el vigésimo término vale 63."
+        },
+        {
+          "texto": "El término anterior al primero es $t_0 = a_1 - r$.",
+          "explicacion": "Este valor auxiliar permite reescribir la ley lineal de la sucesión como $a_n = r \\times n + t_0$, útil cuando se necesita una expresión directa en función de la posición n. Por ejemplo, si el primer término es 6 y la razón es 3, entonces $t_0 = 6 - 3 = 3$ y la regla queda $a_n = 3n + 3$, que para $n = 20$ produce $3 \\times 20 + 3 = 63$."
+        },
+        {
+          "texto": "El número de términos es $n = (a_n - a_1) \\div r + 1$.",
+          "explicacion": "Esta fórmula se aplica únicamente en progresiones finitas cuya razón sea distinta de cero, ya que dividir entre cero no está definido. Al sumar 1 se incluye también el primer término dentro del conteo. Por ejemplo, desde 6 hasta 63 con razón 3 se calcula $n = (63 - 6) \\div 3 + 1 = 57 \\div 3 + 1 = 19 + 1 = 20$, confirmando que hay 20 términos."
+        },
+        {
+          "texto": "La suma de términos es $S_n = (a_1 + a_n) \\times n \\div 2$.",
+          "explicacion": "Funciona porque los términos equidistantes de los extremos siempre suman lo mismo, formando parejas con valor constante igual a la suma del primero más el último. Por ejemplo, para sumar los 20 primeros términos desde 6 hasta 63 se calcula $S_{20} = (6 + 63) \\times 20 \\div 2 = 69 \\times 20 \\div 2 = 69 \\times 10 = 690$."
+        },
+        {
+          "texto": "La suma también equivale a $S_n = [2a_1 + (n - 1) \\times r] \\times n \\div 2$.",
+          "explicacion": "Esta forma resulta de reemplazar el último término en la suma básica cuando el dato del último valor no se conoce directamente. Por ejemplo, con primer término 6, razón 3 y 20 términos se opera $S_{20} = [2 \\times 6 + (20 - 1) \\times 3] \\times 20 \\div 2 = (12 + 57) \\times 10 = 69 \\times 10 = 690$."
+        },
+        {
+          "texto": "Dos términos equidistantes suman igual que los extremos.",
+          "explicacion": "Al avanzar un lugar desde el inicio se suma la razón r y al retroceder un lugar desde el final se resta r, por lo que ambas variaciones se compensan y dejan la suma intacta. En una secuencia como 2, 5, 8, 11 y 14 se observa que $2 + 14 = 16$ y los equidistantes internos también cumplen $5 + 11 = 16$."
+        },
+        {
+          "texto": "Con n impar, el término central es $(a_1 + a_n) \\div 2$.",
+          "explicacion": "Al haber una cantidad impar de elementos, existe un único término ubicado exactamente en el centro, que equidista de ambos extremos y por eso coincide con su media aritmética. Por ejemplo, en 2, 5, 8, 11 y 14, se obtiene $(2 + 14) \\div 2 = 16 \\div 2 = 8$, que es efectivamente el tercer término."
+        },
+        {
+          "texto": "Una progresión aritmética crece si la razón r es positiva.",
+          "explicacion": "Cuando $r > 0$, cada nuevo término recibe un incremento positivo respecto al anterior, de modo que los valores aumentan de manera constante conforme avanza la posición n."
+        },
+        {
+          "texto": "Una progresión aritmética decrece si la razón r es negativa.",
+          "explicacion": "Cuando $r < 0$, sumar la razón equivale a restar una cantidad fija en cada paso, provocando que cada término sea estrictamente menor que el precedente."
+        }
+      ]
+    },
+    {
+      "titulo": "Progresión geométrica",
+      "puntos": [
+        {
+          "texto": "Una progresión geométrica mantiene razón constante q entre consecutivos.",
+          "explicacion": "Cada elemento se genera multiplicando el anterior por un mismo factor fijo q. Exige que tanto el primer término como la razón sean distintos de cero para que la sucesión no colapse ni quede indefinida al dividir un término entre su inmediato anterior."
+        },
+        {
+          "texto": "El término enésimo es $a_n = a_1 \\times q^{n-1}$.",
+          "explicacion": "Funciona porque el primer término se multiplica por la razón q tantas veces como saltos separan la posición 1 de la posición n, es decir, n menos 1 veces. Por ejemplo, con primer término 3 y razón 2, el quinto término se obtiene con $a_5 = 3 \\times 2^{5-1} = 3 \\times 2^4 = 3 \\times 16 = 48$."
+        },
+        {
+          "texto": "Dos términos se relacionan mediante $a_n = a_k \\times q^{n-k}$.",
+          "explicacion": "Se aplica cuando no se dispone del primer término pero sí de otro término en la posición conocida k, pues entre la posición k y la n existen exactamente n menos k multiplicaciones por q. Por ejemplo, si el tercer término vale 12 y la razón es 2, el quinto término es $a_5 = 12 \\times 2^{5-3} = 12 \\times 4 = 48$."
+        },
+        {
+          "texto": "La suma finita es $S_n = a_1 \\times (q^n - 1) \\div (q - 1)$.",
+          "explicacion": "Esta regla exige que la razón q sea distinta de 1 para evitar división entre cero. Permite sumar n términos consecutivos sin escribirlos uno por uno. Por ejemplo, con primer término 3, razón 2 y 4 términos se calcula $S_4 = 3 \\times (2^4 - 1) \\div (2 - 1) = 3 \\times (16 - 1) \\div 1 = 3 \\times 15 = 45$."
+        },
+        {
+          "texto": "Si la razón q es 1, la suma vale $S_n = n \\times a_1$.",
+          "explicacion": "Cuando $q = 1$, la progresión se vuelve constante y todos sus términos son idénticos al primero, por lo que sumar n términos equivale simplemente a repetir $a_1$ exactamente n veces. Por ejemplo, al sumar 5 términos de valor 4 se obtiene $S_5 = 5 \\times 4 = 20$."
+        },
+        {
+          "texto": "La suma infinita convergente es $S_{\\infty} = a_1 \\div (1 - q)$.",
+          "explicacion": "Solo se aplica cuando el valor absoluto de q es menor que 1, porque únicamente en ese rango las potencias crecientes de q se aproximan a cero. Por ejemplo, si el primer término es 2 y la razón es 0,5, entonces $S_{\\infty} = 2 \\div (1 - 0,5) = 2 \\div 0,5 = 4$."
+        },
+        {
+          "texto": "El producto de términos es $P_n = \\sqrt{(a_1 \\times a_n)^n}$.",
+          "explicacion": "Se utiliza en progresiones geométricas limitadas de términos positivos, ya que al agrupar parejas equidistantes cada una aporta el mismo producto igual al de los extremos. Por ejemplo, en 2, 6, 18 y 54 se calcula $P_4 = \\sqrt{(2 \\times 54)^4} = \\sqrt{108^4} = 108^2 = 11\\,664$."
+        },
+        {
+          "texto": "Dos términos equidistantes multiplican igual que los extremos.",
+          "explicacion": "Al avanzar un lugar desde el inicio se multiplica por la razón q y al retroceder un lugar desde el final se divide entre q, de modo que ambos factores se cancelan y mantienen constante el producto."
+        },
+        {
+          "texto": "Con n impar y positiva, el central es $\\sqrt{a_1 \\times a_n}$.",
+          "explicacion": "Si la cantidad de términos es impar y todos son positivos, el término ubicado justo en medio se multiplica consigo mismo para igualar el producto de los extremos, coincidiendo con la media geométrica. Por ejemplo, en 2, 6 y 18 se calcula $\\sqrt{2 \\times 18} = \\sqrt{36} = 6$."
+        }
+      ]
+    },
+    {
+      "titulo": "Monotonía geométrica",
+      "puntos": [
+        {
+          "texto": "Si $a_1 > 0$ y $q > 1$, la progresión es creciente.",
+          "explicacion": "Al multiplicar repetidamente un número positivo por un factor mayor que la unidad, cada nuevo término supera al anterior en magnitud y mantiene signo positivo."
+        },
+        {
+          "texto": "Si $a_1 > 0$ y $0 < q < 1$, la progresión es decreciente.",
+          "explicacion": "Al multiplicar un valor positivo por una fracción positiva menor que 1, el resultado conserva su signo pero reduce su tamaño en cada paso acercándose hacia cero."
+        },
+        {
+          "texto": "Si $a_1 < 0$ y $q > 1$, la progresión es decreciente.",
+          "explicacion": "Aunque el valor absoluto aumenta en cada paso al multiplicar por un factor mayor que 1, el signo negativo hace que los términos sean cada vez más negativos y por lo tanto menores."
+        },
+        {
+          "texto": "Si $a_1 < 0$ y $0 < q < 1$, la progresión es creciente.",
+          "explicacion": "La fracción propia entre 0 y 1 reduce el tamaño numérico de los términos negativos, de modo que estos se acercan progresivamente hacia cero y cada término resulta mayor que el anterior."
+        },
+        {
+          "texto": "Si $q = 1$, la progresión geométrica es constante.",
+          "explicacion": "Sin importar el signo del primer término distinto de cero, multiplicar por la unidad deja intacto cada valor y genera una secuencia donde todos los elementos son iguales."
+        },
+        {
+          "texto": "Si $q < 0$, la progresión es alternada u oscilante.",
+          "explicacion": "Cada multiplicación por una razón negativa invierte el signo del término anterior, por lo que la sucesión cambia continuamente entre valores positivos y negativos."
+        }
+      ]
+    },
+    {
+      "titulo": "Sucesión cuadrática",
+      "puntos": [
+        {
+          "texto": "Una sucesión cuadrática tiene segunda diferencia constante entre términos.",
+          "explicacion": "En el primer nivel las restas entre términos consecutivos no son iguales, pero al volver a restar esas primeras diferencias se obtiene una cantidad fija llamada razón del segundo nivel."
+        },
+        {
+          "texto": "Su término enésimo es $t_n = a \\times n^2 + b \\times n + c$.",
+          "explicacion": "La posición n pertenece a los números naturales y los coeficientes reales a, b y c determinan de forma única cada elemento de la sucesión según su lugar."
+        },
+        {
+          "texto": "En la regla práctica, primero se iguala $2a = r$.",
+          "explicacion": "El valor r representa la razón constante obtenida en el segundo nivel de diferencias. Igualarla al doble del coeficiente principal permite despejar a de manera inmediata."
+        },
+        {
+          "texto": "Luego se halla b restando a al primer nivel.",
+          "explicacion": "Se toma el valor del primer nivel anterior al inicial y se le resta el coeficiente a ya calculado, respetando la relación $a + b$ igual a ese primer valor."
+        },
+        {
+          "texto": "Después se obtiene c como el término anterior al primero.",
+          "explicacion": "Al evaluar la fórmula general en $n = 0$, los términos con n se anulan y solo permanece c, coincidiendo con el elemento previo al primer término de la sucesión. Por ejemplo, para 4, 9, 18, 31 y 48, las primeras diferencias son 5, 9, 13 y 17, y la segunda diferencia es 4; así $2a = 4$ da $a = 2$, el valor anterior a 5 en el primer nivel es 1 de modo que $b = 1 - 2 = -1$, y el término anterior a 4 es $c = 4 - 1 = 3$, formando $t_n = 2n^2 - n + 3$."
+        }
+      ]
+    },
+    {
+      "titulo": "Interpolación de medios",
+      "puntos": [
+        {
+          "texto": "Interpolar consiste en insertar m términos entre extremos dados.",
+          "explicacion": "Entre el extremo inicial a y el extremo final b se colocan m valores intermedios siguiendo una misma regla de progresión, por lo que la sucesión completa queda formada por $m + 2$ términos en total."
+        },
+        {
+          "texto": "Los medios aritméticos cumplen $b = a + (m + 1) \\times r$.",
+          "explicacion": "Como la nueva progresión tiene $m + 2$ términos, la razón r se suma $(m + 2) - 1 = m + 1$ veces desde a hasta b. Por ejemplo, para interpolar 4 medios aritméticos entre 5 y 20 se plantea $20 = 5 + (4 + 1) \\times r$, luego $15 = 5r$ y $r = 3$, generando los medios 8, 11, 14 y 17."
+        },
+        {
+          "texto": "Los medios geométricos cumplen $b = a \\times q^{m+1}$.",
+          "explicacion": "En una progresión geométrica de $m + 2$ términos, el primer extremo se multiplica por la razón q un total de $m + 1$ veces para alcanzar el último extremo. Por ejemplo, al interpolar 3 medios geométricos entre 3 y 48 se obtiene $48 = 3 \\times q^{3+1}$, luego $q^4 = 16$ y tomando la razón positiva $q = 2$, los medios resultan 6, 12 y 24."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico registra la altura de cuatro escalones consecutivos en centímetros. Para que las medidas formen una progresión aritmética, el par de registros que mantiene esa condición es",
+      "opts": [
+        "12, 16, 21 y 25",
+        "14, 19, 24 y 29",
+        "10, 15, 22 y 29",
+        "18, 22, 26 y 31",
+        "20, 24, 29 y 34"
+      ],
+      "correct": 1,
+      "explicacion": "Se analizan las diferencias entre cada medida y su inmediata anterior. En 14, 19, 24 y 29 se cumple $19 - 14 = 5$, $24 - 19 = 5$ y $29 - 24 = 5$, manteniendo diferencia constante. En las demás listas, alguna resta varía en una o dos unidades (por ejemplo, $21 - 16 = 5$ frente a $16 - 12 = 4$), rompiendo la condición de progresión aritmética."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fila de asientos numerados, el primero tiene el código 12 y cada asiento siguiente aumenta en 4 unidades respecto al anterior. El código del asiento ubicado en el lugar 15 es",
+      "opts": [
+        "64",
+        "72",
+        "68",
+        "56",
+        "60"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $a_1 = 12$, $r = 4$ y $n = 15$. Aplicando $a_n = a_1 + (n - 1) \\times r$, se obtiene $a_{15} = 12 + (15 - 1) \\times 4 = 12 + 56 = 68$. El valor 72 resulta de multiplicar $15 \\times 4$ sin restar 1; 64 y 60 surgen de confundir el número de saltos con 13 o 12; 56 omite sumar el primer término."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una secuencia lineal inicia en 17 y avanza sumando 6 en cada paso. Para hallar directamente el décimo término usando el término anterior al primero $t_0$, la expresión correcta y su valor son",
+      "opts": [
+        "$a_n = 11n + 6$ y 116",
+        "$a_n = 6n + 17$ y 77",
+        "$a_n = 6n + 23$ y 83",
+        "$a_n = 6n + 11$ y 71",
+        "$a_n = 6n - 11$ y 49"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: $a_1 = 17$ y $r = 6$. Primero se halla $t_0 = a_1 - r = 17 - 6 = 11$. Luego la regla lineal es $a_n = r \\times n + t_0 = 6n + 11$, que para $n = 10$ da $6 \\times 10 + 11 = 71$. Usar $t_0 = 17$ olvida restar $r$; usar 23 suma $r$ en lugar de restarlo; intercambiar 11 y 6 confunde razón con término previo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un almacén se apilan cajas con etiquetas desde 15 hasta 87, aumentando de 6 en 6. La cantidad total de cajas etiquetadas en esa fila es",
+      "opts": [
+        "11",
+        "12",
+        "15",
+        "14",
+        "13"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: $a_1 = 15$, $a_n = 87$ y $r = 6$ (distinto de cero). Usando $n = (a_n - a_1) \\div r + 1$, se calcula $n = (87 - 15) \\div 6 + 1 = 72 \\div 6 + 1 = 12 + 1 = 13$. Obtener 12 omite sumar 1 para incluir el primer término; 14 y 15 provienen de sumar indebidamente antes de dividir o contar extremos repetidos; 11 resta 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante ahorra montos en progresión aritmética durante 11 días: 8 soles el primer día y 48 soles el último.\nI. El total ahorrado es 308 soles.\nII. Si el último día ahorra 52 soles, el total sube en 22 soles.\nIII. La suma se obtiene multiplicando el número de días por la suma de extremos.\nDe los enunciados anteriores, son correctos",
+      "opts": [
+        "I y II",
+        "Solo II",
+        "Solo I",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Se usa $S_n = (a_1 + a_n) \\times n \\div 2$. En I: $(8 + 48) \\times 11 \\div 2 = 56 \\times 11 \\div 2 = 308$ soles (verdadero). En II: $(8 + 52) \\times 11 \\div 2 = 330$ soles, que excede en $330 - 308 = 22$ soles (verdadero). En III se omite dividir entre 2 (falso). Por tanto, son correctos I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo produce 10 piezas el primer día y cada día siguiente produce 5 piezas más que el anterior. La producción acumulada al cabo de 12 días es",
+      "opts": [
+        "420 piezas",
+        "450 piezas",
+        "480 piezas",
+        "390 piezas",
+        "510 piezas"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: $a_1 = 10$, $r = 5$ y $n = 12$. Como no se da el último término, se aplica $S_n = [2a_1 + (n - 1) \\times r] \\times n \\div 2$. Sustituyendo: $S_{12} = [2 \\times 10 + 11 \\times 5] \\times 12 \\div 2 = (20 + 55) \\times 6 = 75 \\times 6 = 450$ piezas. El valor 480 usa 12 en lugar de 11; 390 usa $a_1$ en vez de $2a_1$; 420 y 510 provienen de errores en la multiplicación por $n \\div 2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una progresión aritmética finita, el primer y el último término suman 90. Si el tercer término es 22, el antepenúltimo término vale",
+      "opts": [
+        "64",
+        "66",
+        "68",
+        "70",
+        "72"
+      ],
+      "correct": 2,
+      "explicacion": "El tercer término y el antepenúltimo son equidistantes de los extremos, por lo que su suma iguala la suma de los extremos: $a_3 + a_{n-2} = a_1 + a_n = 90$. Despejando, $a_{n-2} = 90 - 22 = 68$. Los distractores 64, 66, 70 y 72 surgen de restar incorrectamente o suponer una razón no dada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se registran 9 mediciones diarias en progresión aritmética, donde la primera fue 14 °C y la última 46 °C. El valor registrado exactamente el quinto día fue",
+      "opts": [
+        "28 °C",
+        "29 °C",
+        "31 °C",
+        "30 °C",
+        "32 °C"
+      ],
+      "correct": 3,
+      "explicacion": "Como $n = 9$ es impar, el quinto día corresponde al término central, igual a $(a_1 + a_n) \\div 2$. Calculando: $(14 + 46) \\div 2 = 60 \\div 2 = 30$ °C. El valor 32 resulta de dividir la diferencia $(46 - 14) = 32$ sin promediar extremos; 28, 29 y 31 provienen de desplazar una unidad o restar en vez de sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una progresión aritmética tiene diferencia constante $r$ entre términos consecutivos. Se garantiza que los valores aumentan conforme crece la posición $n$ únicamente cuando",
+      "opts": [
+        "el primer término es positivo",
+        "el número de términos es par",
+        "la razón es igual a uno",
+        "el último término supera a cero",
+        "la razón es mayor que cero"
+      ],
+      "correct": 4,
+      "explicacion": "En una progresión aritmética, el crecimiento depende exclusivamente del signo de la razón $r$: si $r > 0$, cada término suma una cantidad positiva al anterior y la sucesión crece. El signo de $a_1$, de $a_n$ o la paridad de $n$ no determinan el crecimiento, y exigir $r = 1$ excluye infinitas progresiones crecientes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tanque pierde agua formando una progresión aritmética con $r < 0$.\nI. Cada medición es menor que la anterior.\nII. Si comienza en 50 litros, jamás será negativa.\nIII. La diferencia entre el quinto y cuarto término es negativa.\nRespecto a este caso, son correctos",
+      "opts": [
+        "I y III",
+        "Solo III",
+        "I y II",
+        "Solo I",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando $r < 0$, la progresión aritmética es decreciente: cada término resulta menor que el precedente (I verdadero) y cualquier diferencia $a_5 - a_4 = r$ es negativa (III verdadero). En II, si la progresión continúa indefinidamente, los términos terminarán siendo negativos matemáticamente (falso). Por eso, I y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De las siguientes secuencias de cuatro números, la única que cumple las condiciones para ser una progresión geométrica es",
+      "opts": [
+        "0, 2, 4 y 8",
+        "4, 12, 36 y 108",
+        "3, 6, 12 y 18",
+        "2, 4, 8 y 14",
+        "5, 5, 0 y 0"
+      ],
+      "correct": 1,
+      "explicacion": "Una progresión geométrica exige primer término y razón distintos de cero, y cociente constante entre consecutivos. En 4, 12, 36 y 108 se verifica $12 \\div 4 = 3$, $36 \\div 12 = 3$ y $108 \\div 36 = 3$. Las listas con 0 violan la restricción de términos y razón no nulos; las otras dos cambian su cociente en el último término."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una población de bacterias inicia con 5 unidades y se triplica cada hora. La cantidad de bacterias al llegar a la quinta medición es",
+      "opts": [
+        "135",
+        "243",
+        "405",
+        "1215",
+        "75"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $a_1 = 5$, $q = 3$ y $n = 5$. Se aplica $a_n = a_1 \\times q^{n-1}$: $a_5 = 5 \\times 3^{5-1} = 5 \\times 3^4 = 5 \\times 81 = 405$. El valor 135 usa exponente 3 en lugar de 4; 1215 usa exponente 5; 243 omite multiplicar por 5; 75 confunde potencia con producto ($5 \\times 3 \\times 5$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una progresión geométrica de razón 3, el segundo término es 6. Sin calcular el primer término, el sexto término se obtiene y equivale a",
+      "opts": [
+        "162",
+        "54",
+        "1458",
+        "486",
+        "243"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: $a_2 = 6$, $k = 2$, $n = 6$ y $q = 3$. Con $a_n = a_k \\times q^{n-k}$, se calcula $a_6 = 6 \\times 3^{6-2} = 6 \\times 3^4 = 6 \\times 81 = 486$. El valor 162 usa $3^3$; 1458 usa $3^5$ (como si 6 fuera $a_1$); 54 usa $3^2$; 243 resulta de confundir los factores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un usuario envía un mensaje a 4 personas en la primera ronda y cada ronda siguiente triplica el número de envíos. El total de mensajes en las primeras 4 rondas es",
+      "opts": [
+        "120",
+        "156",
+        "320",
+        "164",
+        "160"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: $a_1 = 4$, $q = 3$ (distinto de 1) y $n = 4$. Aplicando $S_n = a_1 \\times (q^n - 1) \\div (q - 1)$, resulta $S_4 = 4 \\times (3^4 - 1) \\div (3 - 1) = 4 \\times 80 \\div 2 = 160$. El valor 320 olvida dividir entre $(q - 1)$; 164 suma 1 en vez de restarlo; 120 y 156 surgen de errores al calcular $3^4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una progresión geométrica tiene primer término 18 y razón $q = 1$, la suma de sus 7 primeros términos resulta igual a",
+      "opts": [
+        "126",
+        "108",
+        "144",
+        "18",
+        "1"
+      ],
+      "correct": 0,
+      "explicacion": "La fórmula fraccionaria no se aplica cuando $q = 1$ porque anula el denominador. En su lugar se usa $S_n = n \\times a_1$, obteniendo $S_7 = 7 \\times 18 = 126$. El valor 18 corresponde a un solo término; 108 y 144 usan 6 u 8 términos por error de conteo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una progresión geométrica infinita tiene $a_1 = 12$ y $q = 1/3$.\nI. La razón cumple $|q| < 1$, así que la suma converge.\nII. La suma infinita vale 18.\nIII. Si $q$ fuera $3/2$, se aplicaría la misma fórmula.\nDe los enunciados, son correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "La suma infinita $S_{\\infty} = a_1 \\div (1 - q)$ solo vale si $|q| < 1$. Aquí $|1/3| < 1$ (I verdadero), y $S_{\\infty} = 12 \\div (1 - 1/3) = 12 \\div (2/3) = 18$ (II verdadero). Para $q = 3/2$, $|q| > 1$, por lo que las potencias no tienden a cero (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una progresión geométrica positiva de 3 términos, el primero es 2 y el último es 18. El producto de los 3 términos es",
+      "opts": [
+        "36",
+        "108",
+        "216",
+        "648",
+        "72"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $a_1 = 2$, $a_3 = 18$ y $n = 3$. Usando $P_n = \\sqrt{(a_1 \\times a_n)^n}$, se obtiene $P_3 = \\sqrt{(2 \\times 18)^3} = \\sqrt{36^3} = 6^3 = 216$. El valor 36 olvida elevar al cubo y sacar raíz; 108 calcula $36 \\times 3$; 648 multiplica $36 \\times 18$; 72 duplica el producto de extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una progresión geométrica finita, el primer término es 3 y el último es 96. Si el segundo término es 6, el penúltimo término debe ser",
+      "opts": [
+        "32",
+        "42",
+        "54",
+        "48",
+        "93"
+      ],
+      "correct": 3,
+      "explicacion": "Los términos segundo y penúltimo son equidistantes, así que $a_2 \\times a_{n-1} = a_1 \\times a_n = 3 \\times 96 = 288$. Despejando, $a_{n-1} = 288 \\div 6 = 48$. El valor 93 aplica indebidamente la propiedad aditiva ($3 + 96 - 6 = 93$) en vez de la multiplicativa; 32, 42 y 54 surgen de errores al dividir 288."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco mediciones positivas forman una progresión geométrica. Si la primera mide 4 y la quinta mide 36, la tercera medición vale",
+      "opts": [
+        "10",
+        "144",
+        "18",
+        "20",
+        "12"
+      ],
+      "correct": 4,
+      "explicacion": "Como $n = 5$ es impar y todos los términos son positivos, el término central es $\\sqrt{a_1 \\times a_n} = \\sqrt{4 \\times 36} = \\sqrt{144} = 12$. El valor 20 confunde con la media aritmética $(4 + 36) \\div 2$; 144 omite extraer la raíz cuadrada; 10 y 18 provienen de estimaciones incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un capital inicial positivo se multiplica cada periodo por un factor $q = 1,2$. Respecto al comportamiento de la sucesión obtenida, se afirma que es",
+      "opts": [
+        "creciente porque ambos son positivos adecuados",
+        "decreciente porque el factor es decimal",
+        "constante por mantenerse el mismo factor",
+        "alternada por cambiar en cada periodo",
+        "indeterminada por faltar el último término"
+      ],
+      "correct": 0,
+      "explicacion": "Con primer término positivo ($a_1 > 0$) y razón mayor que la unidad ($q = 1,2 > 1$), cada nuevo término supera al anterior en magnitud y mantiene signo positivo, generando una progresión geométrica creciente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sustancia inicia con 80 gramos y conserva cada hora la mitad de lo que tenía. La clasificación que describe esta sucesión es",
+      "opts": [
+        "creciente con todos los términos positivos",
+        "decreciente con todos los términos positivos",
+        "alternada entre términos positivos y negativos",
+        "constante desde el segundo término en adelante",
+        "decreciente con términos cada vez más negativos"
+      ],
+      "correct": 1,
+      "explicacion": "Aquí $a_1 = 80 > 0$ y $q = 0,5$, que cumple $0 < q < 1$. Al multiplicar un positivo por una razón entre 0 y 1, los valores se reducen acercándose a cero pero siempre permanecen positivos, por lo que es decreciente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analiza una progresión geométrica con $a_1 = -3$ y $q = 2$.\nI. Los términos se vuelven cada vez más negativos.\nII. La progresión es decreciente.\nIII. El tercer término es mayor que el primero.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Como $a_1 < 0$ y $q > 1$, los términos son $-3, -6, -12, \\dots$, volviéndose cada vez más negativos (I verdadero) y, por tanto, menores: la progresión es decreciente (II verdadero). En III, $-12$ es menor que $-3$ (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un registro térmico en progresión geométrica parte de -16 °C y se multiplica cada hora por $q = 0,5$. A medida que avanzan las horas, la sucesión resulta",
+      "opts": [
+        "decreciente porque la razón es menor que uno",
+        "constante porque mantiene el signo negativo",
+        "oscilante por tener primer término negativo",
+        "creciente porque se acerca hacia cero",
+        "creciente porque supera pronto los cero grados"
+      ],
+      "correct": 3,
+      "explicacion": "Con $a_1 < 0$ y $0 < q < 1$, los términos son $-16, -8, -4, -2, \\dots$. La fracción reduce el tamaño numérico de los negativos, acercándolos a cero; como $-8 > -16$, cada término es mayor que el anterior y la progresión es creciente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una progresión geométrica comienza en -7 y mantiene razón $q = 1$, la sucesión resultante se clasifica como",
+      "opts": [
+        "decreciente porque el inicio es negativo",
+        "creciente porque la razón es positiva",
+        "nula al no cambiar entre posiciones",
+        "alternada por repetir el término inicial",
+        "constante sin importar el signo inicial"
+      ],
+      "correct": 4,
+      "explicacion": "Cuando $q = 1$, multiplicar por la unidad deja intacto el valor en cada posición ($-7, -7, -7, \\dots$), produciendo una progresión constante independientemente del signo del primer término distinto de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una progresión geométrica tiene primer término 5 y razón $q = -2$. El comportamiento característico que distingue a sus términos es que",
+      "opts": [
+        "alternan continuamente entre positivos y negativos",
+        "decrecen de forma continua sin cambiar signo",
+        "permanecen negativos a partir del segundo lugar",
+        "se mantienen constantes en valor absoluto",
+        "convergen rápidamente hacia el valor cero"
+      ],
+      "correct": 0,
+      "explicacion": "Toda progresión geométrica con $q < 0$ es alternada u oscilante, pues multiplicar por una razón negativa invierte el signo en cada paso: $5, -10, 20, -40, \\dots$. Las demás opciones ignoran la alternancia de signos o suponen $|q| = 1$ o $|q| < 1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De las siguientes secuencias de cuatro términos, la que corresponde a una sucesión cuadrática o de segundo orden es",
+      "opts": [
+        "3, 7, 11 y 15",
+        "4, 9, 18 y 31",
+        "2, 4, 8 y 16",
+        "5, 5, 5 y 5",
+        "1, 2, 5 y 14"
+      ],
+      "correct": 1,
+      "explicacion": "En 4, 9, 18 y 31, las primeras diferencias son 5, 9 y 13; al restarlas se obtiene 4 y 4, una segunda diferencia constante. En 3, 7, 11 y 15 la primera diferencia ya es constante; en 2, 4, 8 y 16 el cociente es constante; en 5, 5, 5 y 5 es constante; y en 1, 2, 5 y 14 las primeras diferencias son 1, 3 y 9, cuya segunda diferencia es 2 y 6 (no constante)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sucesión cuadrática obedece a la ley $t_n = 3n^2 - 2n + 5$ para todo número natural $n$. El cuarto término de dicha sucesión es",
+      "opts": [
+        "41",
+        "53",
+        "45",
+        "21",
+        "49"
+      ],
+      "correct": 2,
+      "explicacion": "Sustituyendo $n = 4$ en $t_n = 3n^2 - 2n + 5$: $t_4 = 3 \\times 4^2 - 2 \\times 4 + 5 = 3 \\times 16 - 8 + 5 = 48 - 8 + 5 = 45$. El valor 53 suma $2n$ en lugar de restarlo; 41 omite sumar 5 y ajusta mal; 21 confunde $3 \\times 4^2$ con $(3 \\times 4)^2$ o multiplica mal; 49 usa $n = 4$ mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular las diferencias de una sucesión cuadrática se encuentra que la razón constante del segundo nivel es 6. En la regla práctica, el coeficiente $a$ de $n^2$ vale",
+      "opts": [
+        "2",
+        "12",
+        "6",
+        "3",
+        "1,5"
+      ],
+      "correct": 3,
+      "explicacion": "En el primer paso de la regla práctica se iguala $2a = r$, donde $r$ es la razón constante del segundo nivel. Como $r = 6$, entonces $2a = 6$ y $a = 3$. Elegir 6 olvida dividir entre 2; elegir 12 multiplica por 2 en lugar de dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la sucesión cuadrática 5, 11, 23 y 41, las primeras diferencias son 6, 12 y 18, y la segunda es 6.\nI. El primer valor del primer nivel anterior al 6 es 0.\nII. El coeficiente $a$ resulta 3.\nIII. El coeficiente $b$ resulta $-3$.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Del segundo nivel: $2a = 6$, así que $a = 3$ (II verdadero). Retrocediendo un lugar en el primer nivel: $6 - 6 = 0$ (I verdadero). Restando $a$ a ese valor: $b = 0 - 3 = -3$ (III verdadero). Por lo tanto, los tres enunciados son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la misma sucesión cuadrática 5, 11, 23 y 41, cuyo primer valor del primer nivel (previo al 6) es 0, el término independiente $c$ del término enésimo es",
+      "opts": [
+        "5",
+        "3",
+        "0",
+        "6",
+        "11"
+      ],
+      "correct": 0,
+      "explicacion": "El coeficiente $c$ coincide con el término anterior al primero ($t_0$). Como el salto previo a 5 vale 0, se obtiene $c = 5 - 0 = 5$. El valor 0 confunde el primer nivel con $t_0$; 6 y 11 toman el primer salto o el segundo término."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si entre dos valores extremos dados se insertan 6 medios siguiendo una misma regla de progresión, la cantidad total de términos que tendrá la progresión completa es",
+      "opts": [
+        "6",
+        "8",
+        "7",
+        "9",
+        "5"
+      ],
+      "correct": 1,
+      "explicacion": "Al interpolar $m$ términos entre dos extremos $a$ y $b$, la progresión resultante incluye los $m$ medios más los 2 extremos, sumando $m + 2$ términos. Con $m = 6$, se obtienen $6 + 2 = 8$ términos. El valor 7 incluye solo un extremo; 6 omite ambos extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea interpolar 5 medios aritméticos entre 7 y 31. La razón aritmética constante que permite construir los términos intermedios es",
+      "opts": [
+        "3",
+        "4,8",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $a = 7$, $b = 31$ y $m = 5$. Aplicando $b = a + (m + 1) \\times r$, se plantea $31 = 7 + (5 + 1) \\times r$, luego $24 = 6r$ y $r = 4$. El valor 4,8 divide 24 entre $m = 5$ en lugar de $m + 1 = 6$; 6 y 5 provienen de dividir 31 o 24 con un valor erróneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre 2 y 162 se interpolan 3 medios geométricos con razón positiva. La razón geométrica que genera dichos medios intermedios es",
+      "opts": [
+        "2",
+        "6",
+        "4",
+        "3",
+        "9"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: $a = 2$, $b = 162$ y $m = 3$. Usando $b = a \\times q^{m+1}$, resulta $162 = 2 \\times q^{3+1}$, es decir $81 = q^4$. Como la razón es positiva, $q = 3$. El valor 9 olvida tomar la raíz cuarta y saca raíz cuadrada; 4 y 6 provienen de errores al dividir 162 entre 2 o confundir potencia con producto."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una progresión aritmética inicia en 5 y tiene razón 4. Si posee 8 términos en total, la suma de todos sus términos es",
+      "opts": [
+        "136",
+        "148",
+        "152",
+        "164",
+        "168"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: hallamos el octavo término con $a_n = a_1 + (n - 1) \\times r$: $a_8 = 5 + 7 \\times 4 = 33$. Paso 2: calculamos la suma con $S_n = (a_1 + a_n) \\times n \\div 2$: $S_8 = (5 + 33) \\times 8 \\div 2 = 38 \\times 4 = 152$. Verificación con la segunda fórmula: $[2 \\times 5 + 7 \\times 4] \\times 8 \\div 2 = 38 \\times 4 = 152$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Respecto a una progresión aritmética con $a_1 = 20$ y $r = -3$ de 7 términos, evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La progresión es decreciente porque $r < 0$.",
+          "correct": true
+        },
+        {
+          "texto": "El término central es 11.",
+          "correct": true
+        },
+        {
+          "texto": "El séptimo término vale 0.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: como $r = -3 < 0$, la progresión es decreciente (verdadero). Paso 2: el séptimo término es $a_7 = 20 + 6 \\times (-3) = 2$, no 0 (falso). Paso 3: con $n = 7$ impar, el término central es $(a_1 + a_7) \\div 2 = (20 + 2) \\div 2 = 11$ (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una progresión geométrica positiva con $a_2 = 6$ y $a_4 = 54$, la razón $q$ vale ___1___, el primer término $a_1$ es ___2___ y la suma de los 4 primeros términos resulta ___3___.",
+      "opts": [
+        [
+          "3",
+          "2",
+          "78"
+        ],
+        [
+          "9",
+          "2",
+          "80"
+        ],
+        [
+          "3",
+          "6",
+          "80"
+        ],
+        [
+          "3",
+          "2",
+          "80"
+        ],
+        [
+          "2",
+          "3",
+          "45"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: con $a_4 = a_2 \\times q^{4-2}$ se obtiene $54 = 6 \\times q^2$, luego $q^2 = 9$ y como es positiva, $q = 3$. Paso 2: hallamos $a_1 = a_2 \\div q = 6 \\div 3 = 2$. Paso 3: con $S_4 = a_1 \\times (q^4 - 1) \\div (q - 1) = 2 \\times (81 - 1) \\div 2 = 80$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada progresión geométrica con la clasificación correcta de su monotonía:",
+      "columnaA": [
+        "1. $a_1 = -8$ y $q = 0,5$",
+        "2. $a_1 = 5$ y $q = -3$",
+        "3. $a_1 = -4$ y $q = 2$"
+      ],
+      "columnaB": [
+        "a) Decreciente",
+        "b) Creciente",
+        "c) Alternada u oscilante"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: si $a_1 < 0$ y $0 < q < 1$, los negativos se acercan a cero, así que es creciente (1b). Paso 2: si $q < 0$, los signos se alternan (2c). Paso 3: si $a_1 < 0$ y $q > 1$, los valores se hacen más negativos, así que es decreciente (3a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una progresión geométrica positiva de 5 términos, el primero es 3 y el último es 48.\nI. El término central es 12.\nII. El producto de los términos segundo y cuarto es 144.\nIII. La razón geométrica es 2.\nSon correctos",
+      "opts": [
+        "I, II y III",
+        "I y II",
+        "I y III",
+        "II y III",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: con $n = 5$ impar y términos positivos, el central es $\\sqrt{3 \\times 48} = \\sqrt{144} = 12$ (I verdadero). Paso 2: los términos segundo y cuarto son equidistantes, así que $a_2 \\times a_4 = 3 \\times 48 = 144$ (II verdadero). Paso 3: $a_5 = a_1 \\times q^4$ implica $48 = 3 \\times q^4$, entonces $q^4 = 16$ y $q = 2$ (III verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una persona ahorra 8 soles el primer día y cada día siguiente aumenta su ahorro en 3 soles. Si el último día ahorra 35 soles, el total acumulado en todos esos días es",
+      "opts": [
+        "195",
+        "215",
+        "205",
+        "225",
+        "235"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: hallamos el número de días con $n = (a_n - a_1) \\div r + 1 = (35 - 8) \\div 3 + 1 = 27 \\div 3 + 1 = 10$ días. Paso 2: calculamos el ahorro total con $S_{10} = (8 + 35) \\times 10 \\div 2 = 43 \\times 5 = 215$ soles."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al interpolar 3 medios aritméticos entre 6 y 26 se forma una progresión aritmética. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La progresión completa tiene 5 términos.",
+          "correct": true
+        },
+        {
+          "texto": "La razón aritmética es 5.",
+          "correct": true
+        },
+        {
+          "texto": "El término central es 15.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: al insertar $m = 3$ medios entre 2 extremos, resultan $m + 2 = 5$ términos (verdadero). Paso 2: $26 = 6 + (3 + 1) \\times r$ da $20 = 4r$, luego $r = 5$ (verdadero). Paso 3: el término central es $(6 + 26) \\div 2 = 16$, no 15 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una pelota cae y recorre distancias que forman una progresión geométrica con $a_1 = 24$ y $q = 1/3$. Por cumplir $|q| < 1$, la sucesión es ___1___ y su suma infinita vale ___2___. Si otra sucesión geométrica tiene $a_1 = 24$ y $q = 1$, sus 3 primeros términos suman ___3___.",
+      "opts": [
+        [
+          "decreciente",
+          "32",
+          "72"
+        ],
+        [
+          "creciente",
+          "36",
+          "72"
+        ],
+        [
+          "decreciente",
+          "36",
+          "72"
+        ],
+        [
+          "decreciente",
+          "36",
+          "24"
+        ],
+        [
+          "constante",
+          "36",
+          "72"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: como $a_1 = 24 > 0$ y $0 < 1/3 < 1$, la progresión es decreciente. Paso 2: la suma infinita es $S_{\\infty} = 24 \\div (1 - 1/3) = 24 \\div (2/3) = 36$. Paso 3: cuando $q = 1$, la suma de 3 términos es $S_3 = 3 \\times 24 = 72$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación numérica con el valor principal que se obtiene de ella:",
+      "columnaA": [
+        "1. Interpolar 4 medios aritméticos entre 5 y 20",
+        "2. Segunda diferencia constante 8 en sucesión cuadrática",
+        "3. Interpolar 3 medios geométricos positivos entre 2 y 162"
+      ],
+      "columnaB": [
+        "a) $a = 4$",
+        "b) $q = 3$",
+        "c) $r = 3$"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: $20 = 5 + (4 + 1) \\times r$ da $15 = 5r$, luego $r = 3$ (1c). Paso 2: $2a = 8$, entonces $a = 4$ (2a). Paso 3: $162 = 2 \\times q^{3+1}$ da $q^4 = 81$, así que $q = 3$ (3b). Resultado: 1c - 2a - 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un atleta corre 10 km la primera semana y aumenta 2 km cada semana siguiente hasta completar 12 semanas.\nI. El término anterior al primero vale 8 km.\nII. En la duodécima semana recorre 32 km.\nIII. El recorrido acumulado total es 252 km.\nSon correctos",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: $t_0 = a_1 - r = 10 - 2 = 8$ km (I verdadero). Paso 2: $a_{12} = 10 + 11 \\times 2 = 32$ km (II verdadero). Paso 3: $S_{12} = (10 + 32) \\times 12 \\div 2 = 42 \\times 6 = 252$ km (III verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se interpolan 4 medios aritméticos entre los extremos 6 y 26. La suma de todos los términos que forman la progresión aritmética resultante es",
+      "opts": [
+        "96",
+        "80",
+        "64",
+        "104",
+        "112"
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: la progresión completa tiene $m + 2 = 4 + 2 = 6$ términos. Paso 2: hallamos la razón con $26 = 6 + 5r$, resultando $r = 4$ (medios: 10, 14, 18 y 22). Paso 3: sumamos con $S_6 = (6 + 26) \\times 6 \\div 2 = 32 \\times 3 = 96$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analiza la sucesión cuadrática 4, 9, 18, 31 y 48. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La razón constante del segundo nivel es 4.",
+          "correct": true
+        },
+        {
+          "texto": "El coeficiente $b$ del término enésimo es 1.",
+          "correct": false
+        },
+        {
+          "texto": "El término anterior al primero vale 3.",
+          "correct": true
+        },
+        {
+          "texto": "El término enésimo es $t_n = 2n^2 - n + 3$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: primeras diferencias 5, 9, 13, 17; segunda diferencia constante 4 (verdadero). Paso 2: $2a = 4$ da $a = 2$; valor previo del primer nivel es $5 - 4 = 1$, así que $b = 1 - 2 = -1$, no 1 (falso). Paso 3: $c = t_0 = 4 - 1 = 3$ (verdadero). Paso 4: reuniendo coeficientes resulta $t_n = 2n^2 - n + 3$ (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una progresión geométrica positiva de 3 términos con $a_1 = 2$ y $a_3 = 18$, el término central es ___1___, la razón $q$ vale ___2___ y el producto $P_3$ de los tres términos es ___3___.",
+      "opts": [
+        [
+          "10",
+          "3",
+          "216"
+        ],
+        [
+          "6",
+          "3",
+          "216"
+        ],
+        [
+          "6",
+          "9",
+          "216"
+        ],
+        [
+          "6",
+          "3",
+          "36"
+        ],
+        [
+          "9",
+          "3",
+          "108"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: término central igual a $\\sqrt{2 \\times 18} = \\sqrt{36} = 6$. Paso 2: como $a_3 = a_1 \\times q^2$, se obtiene $18 = 2q^2$, luego $q^2 = 9$ y $q = 3$. Paso 3: $P_3 = \\sqrt{(2 \\times 18)^3} = \\sqrt{36^3} = 6^3 = 216$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sucesión cuadrática comienza con los términos 3, 8, 17 y 30. Si se continúa bajo la misma ley polinomial, el décimo término de la sucesión es",
+      "opts": [
+        "182",
+        "188",
+        "192",
+        "202",
+        "212"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: primeras diferencias 5, 9 y 13; segunda diferencia constante 4. Paso 2: $2a = 4$ da $a = 2$. Paso 3: el valor previo del primer nivel es $5 - 4 = 1$, entonces $b = 1 - 2 = -1$. Paso 4: $c = t_0 = 3 - 1 = 2$, obteniendo $t_n = 2n^2 - n + 2$. Paso 5: evaluamos $t_{10} = 2 \\times 100 - 10 + 2 = 192$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición matemática con la consecuencia correcta dentro de las progresiones:",
+      "columnaA": [
+        "1. Razón $q$ con $|q| < 1$ en PG infinita",
+        "2. Razón $r = 0$ en intento de contar términos PA",
+        "3. Razón $q = 1$ al sumar $n$ términos de PG"
+      ],
+      "columnaB": [
+        "a) Se usa $S_n = n \\times a_1$",
+        "b) Existe suma infinita $S_{\\infty} = a_1 \\div (1 - q)$",
+        "c) No se puede aplicar $n = (a_n - a_1) \\div r + 1$"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: solo cuando $|q| < 1$ converge la suma infinita de una PG (1b). Paso 2: en el conteo finito de una PA se exige $r$ distinto de cero para evitar dividir entre cero (2c). Paso 3: cuando $q = 1$, la PG es constante y se suma con $n \\times a_1$ (3a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El último término de una progresión aritmética de inicio 3 y razón 3 coincide con la suma infinita de una progresión geométrica de $a_1 = 18$ y $q = 1/3$. La suma de dicha suma infinita más la cantidad de términos de la progresión aritmética es",
+      "opts": [
+        "30",
+        "33",
+        "42",
+        "39",
+        "36"
+      ],
+      "correct": 4,
+      "explicacion": "Paso 1: como $|1/3| < 1$, calculamos $S_{\\infty} = 18 \\div (1 - 1/3) = 18 \\div (2/3) = 27$. Paso 2: ese valor es $a_n = 27$ en la progresión aritmética. Paso 3: hallamos $n = (27 - 3) \\div 3 + 1 = 8 + 1 = 9$. Paso 4: sumamos ambos resultados: $27 + 9 = 36$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos sucesiones positivas inician en 4 y tienen como tercer término 16: la primera es progresión aritmética y la segunda es progresión geométrica. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La razón aritmética de la primera es 6.",
+          "correct": true
+        },
+        {
+          "texto": "La razón geométrica de la segunda es 2.",
+          "correct": true
+        },
+        {
+          "texto": "El segundo término de la primera supera al de la segunda.",
+          "correct": true
+        },
+        {
+          "texto": "La suma de los 3 primeros términos es igual en ambas.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: en la PA, $16 = 4 + 2r$ da $r = 6$ (verdadero) y el segundo término es 10. Paso 2: en la PG positiva, $16 = 4q^2$ da $q = 2$ (verdadero) y el segundo término es 8. Paso 3: $10 > 8$ (verdadero). Paso 4: suma PA $= 4 + 10 + 16 = 30$; suma PG $= 4 + 8 + 16 = 28$, distintas (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al interpolar 3 medios aritméticos entre 10 y 30, la razón vale ___1___ y el término central es ___2___. Como $r > 0$, la progresión resulta ___3___.",
+      "opts": [
+        [
+          "5",
+          "20",
+          "creciente"
+        ],
+        [
+          "4",
+          "20",
+          "creciente"
+        ],
+        [
+          "5",
+          "15",
+          "creciente"
+        ],
+        [
+          "5",
+          "20",
+          "decreciente"
+        ],
+        [
+          "6",
+          "20",
+          "constante"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: $30 = 10 + (3 + 1) \\times r$ da $20 = 4r$, así que $r = 5$. Paso 2: la progresión tiene 5 términos (impar), por lo que su centro es $(10 + 30) \\div 2 = 20$. Paso 3: como $r = 5 > 0$, la progresión es creciente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Entre 3 y 48 se interpolan 3 medios geométricos positivos.\nI. La razón geométrica es 2.\nII. El término central coincide con el segundo medio y vale 12.\nIII. La suma de los 5 términos es 93.\nIV. La suma más el término central da 105.\nDe estos enunciados, son correctos",
+      "opts": [
+        "I y II",
+        "I, II, III y IV",
+        "I, III y IV",
+        "II, III y IV",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: $48 = 3 \\times q^{3+1}$ da $q^4 = 16$, luego $q = 2$ (I verdadero). Paso 2: la progresión es 3, 6, 12, 24 y 48; el central es $\\sqrt{3 \\times 48} = 12$ (II verdadero). Paso 3: $S_5 = 3 \\times (2^5 - 1) \\div (2 - 1) = 3 \\times 31 = 93$ (III verdadero). Paso 4: $93 + 12 = 105$ (IV verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se interpolan 3 medios aritméticos entre 4 y 20. El término central de esa progresión aritmética se usa como primer término de una progresión geométrica infinita de razón $q = 0,5$. La suma infinita obtenida es",
+      "opts": [
+        "18",
+        "20",
+        "24",
+        "22",
+        "28"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: al interpolar 3 medios entre 4 y 20 resultan 5 términos (impar), cuyo término central es $(4 + 20) \\div 2 = 12$. Paso 2: usamos $a_1 = 12$ y $q = 0,5$ (cumple $|q| < 1$) en la suma infinita: $S_{\\infty} = 12 \\div (1 - 0,5) = 12 \\div 0,5 = 24$."
+    }
+  ]
+}

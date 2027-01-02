@@ -1,0 +1,1927 @@
+{
+  "curso": "Física",
+  "tema": "Movimiento vertical o caída libre",
+  "glosario": {
+    "Caída libre": "Movimiento vertical causado únicamente por la gravedad.",
+    "Gravedad": "Aceleración constante dirigida hacia el centro terrestre.",
+    "Magnitud vectorial": "Cantidad física que tiene módulo y dirección.",
+    "Magnitud escalar": "Cantidad física definida solo por su valor.",
+    "Rapidez": "Valor numérico o módulo de la velocidad.",
+    "Altura máxima": "Punto más alto donde la velocidad es cero.",
+    "Tiempo de subida": "Duración del ascenso hasta la altura máxima.",
+    "Tiempo de vuelo": "Duración total desde lanzar hasta regresar.",
+    "Velocidad terminal": "Velocidad constante al equilibrarse peso y aire.",
+    "Pendiente": "Inclinación de una recta en una gráfica.",
+    "Trayectoria": "Camino recorrido por un cuerpo en movimiento."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto de caída libre",
+      "puntos": [
+        {
+          "texto": "La «caída libre» es movimiento vertical debido solo a gravedad.",
+          "explicacion": "El desplazamiento ocurre en una línea recta perpendicular al suelo, porque la gravedad es la única causa que modifica el movimiento del cuerpo en ascenso o descenso."
+        },
+        {
+          "texto": "Ocurre en el vacío, despreciando la «resistencia del aire».",
+          "explicacion": "Al eliminar el aire, no existen fuerzas opuestas que frenen el cuerpo ni alteren su aceleración constante durante el trayecto."
+        },
+        {
+          "texto": "Es un caso particular del «Movimiento Rectilíneo Uniformemente Variado (MRUV)».",
+          "explicacion": "Conserva la misma estructura de movimiento con aceleración constante, pero en dirección vertical y utilizando la aceleración de la gravedad en lugar de una aceleración cualquiera."
+        },
+        {
+          "texto": "La única fuerza actuante es el «peso» del cuerpo.",
+          "explicacion": "Al no intervenir el aire ni otros empujes externos después de soltar o lanzar el objeto, el peso mantiene invariable la aceleración vertical."
+        },
+        {
+          "texto": "Todos los cuerpos caen con «igual aceleración» sin importar su masa.",
+          "explicacion": "En ausencia de aire, dos objetos distintos soltados a la vez aumentan su rapidez al mismo ritmo porque la gravedad no depende de la masa del cuerpo."
+        }
+      ]
+    },
+    {
+      "titulo": "Aceleración de la gravedad",
+      "puntos": [
+        {
+          "texto": "La «aceleración de la gravedad» es una magnitud vectorial.",
+          "explicacion": "Además de poseer un valor numérico, siempre mantiene una dirección vertical y un sentido orientado hacia el centro de la Tierra."
+        },
+        {
+          "texto": "Su valor estándar en la superficie es aproximadamente $9,8\\text{ m/s}^2$.",
+          "explicacion": "Este valor representa la aceleración promedio cerca de la superficie terrestre cuando se estudia el movimiento ideal sin resistencia del aire."
+        },
+        {
+          "texto": "Suele redondearse a $10\\text{ m/s}^2$ para simplificar los cálculos.",
+          "explicacion": "Aproximar el valor a diez metros por segundo al cuadrado facilita las operaciones mentales y numéricas al analizar los cambios de rapidez cada segundo."
+        },
+        {
+          "texto": "Su valor varía ligeramente según la «altitud» del lugar.",
+          "explicacion": "La aceleración de la gravedad no es estrictamente idéntica en todas las alturas respecto a la superficie terrestre, por lo que se adopta un valor estándar local."
+        },
+        {
+          "texto": "Su valor varía ligeramente según la «latitud» terrestre.",
+          "explicacion": "Según la ubicación entre los polos y el ecuador, la gravedad cambia levemente en sus cifras decimales."
+        },
+        {
+          "texto": "En los «polos» terrestres la gravedad vale $9,832\\text{ m/s}^2$.",
+          "explicacion": "Este valor supera ligeramente al promedio superficial estándar de $9,8\\text{ m/s}^2$ debido a la variación con la latitud."
+        },
+        {
+          "texto": "En el «ecuador» terrestre la gravedad vale $9,780\\text{ m/s}^2$.",
+          "explicacion": "Es levemente menor que el valor estándar de $9,8\\text{ m/s}^2$ y menor que el valor registrado en los polos."
+        },
+        {
+          "texto": "Indica cuánto cambia la «velocidad» en cada segundo.",
+          "explicacion": "Con un valor redondeado de $10\\text{ m/s}^2$, por cada segundo que transcurre en caída libre, la rapidez varía exactamente en $10\\text{ m/s}$."
+        },
+        {
+          "texto": "Al bajar, la «rapidez» del cuerpo aumenta cada segundo.",
+          "explicacion": "Como el cuerpo se mueve en el mismo sentido vertical que la gravedad, esta favorece el descenso e incrementa el módulo de la velocidad."
+        },
+        {
+          "texto": "Al subir, la «rapidez» del cuerpo disminuye cada segundo.",
+          "explicacion": "Durante el ascenso, la gravedad apunta en sentido opuesto al movimiento, por lo que frena progresivamente al cuerpo hasta detenerlo momentáneamente."
+        }
+      ]
+    },
+    {
+      "titulo": "Magnitudes y unidades",
+      "puntos": [
+        {
+          "texto": "El «Sistema Internacional (SI)» estandariza las unidades del movimiento.",
+          "explicacion": "Utilizar unidades coherentes entre sí evita errores al sustituir datos en las ecuaciones escalares o vectoriales de caída libre."
+        },
+        {
+          "texto": "La «velocidad inicial» ($v_0$) es vectorial y se mide en m/s.",
+          "explicacion": "Indica con qué rapidez y en qué sentido vertical comienza el movimiento; si el cuerpo se suelta sin empuje, vale cero."
+        },
+        {
+          "texto": "La «velocidad final» ($v_f$) es vectorial y se mide en m/s.",
+          "explicacion": "Corresponde a la velocidad que tiene el cuerpo al concluir el intervalo analizado, o justo antes de impactar el suelo."
+        },
+        {
+          "texto": "El «tiempo» ($t$) es escalar, siempre positivo, y se mide en s.",
+          "explicacion": "Representa la duración transcurrida entre el instante inicial y el final; nunca adopta valores negativos en el análisis físico."
+        },
+        {
+          "texto": "La «altura recorrida» ($h$) es escalar y se mide en m.",
+          "explicacion": "Expresa la longitud vertical comprendida entre el nivel de partida y el nivel de llegada durante el intervalo de tiempo estudiado."
+        },
+        {
+          "texto": "La «aceleración de la gravedad» ($g$) se mide en $\\text{m/s}^2$.",
+          "explicacion": "Sus unidades reflejan que la velocidad medida en m/s cambia por cada segundo transcurrido de movimiento vertical."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla de signos",
+      "puntos": [
+        {
+          "texto": "Las «ecuaciones escalares» usan signos según el sentido del movimiento.",
+          "explicacion": "Al trabajar únicamente con los módulos de las velocidades y la altura, el signo delante del término con gravedad indica si la rapidez aumenta o disminuye."
+        },
+        {
+          "texto": "Se usa signo «positivo (+)» cuando el cuerpo desciende.",
+          "explicacion": "Durante la bajada, la gravedad incrementa la rapidez del objeto, por lo que su efecto se suma al movimiento inicial."
+        },
+        {
+          "texto": "Se usa signo «negativo (−)» cuando el cuerpo asciende.",
+          "explicacion": "Durante la subida, la gravedad reduce la rapidez del objeto, por lo que su efecto se resta al valor inicial."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuaciones escalares",
+      "puntos": [
+        {
+          "texto": "La «velocidad final» es $v_f = v_0 \\pm g \\cdot t$.",
+          "explicacion": "Ejemplo directo (bajada): un cuerpo se lanza hacia abajo con $v_0 = 20\\text{ m/s}$ durante $t = 4\\text{ s}$, usando $g = 10\\text{ m/s}^2$. Se aplica el signo positivo porque desciende: $v_f = 20 + 10 \\cdot 4$. Primero se multiplica $10 \\cdot 4 = 40$, y luego se suma $20 + 40 = 60$. El resultado es $v_f = 60\\text{ m/s}$, la rapidez alcanzada tras cuatro segundos."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = v_f \\mp g \\cdot t$.",
+          "explicacion": "Fórmula inicial: $v_f = v_0 + g \\cdot t$ (en bajada). Se necesita encontrar $v_0$. Datos: $v_f = 50\\text{ m/s}$, $g = 10\\text{ m/s}^2$ y $t = 3\\text{ s}$. Se resta $g \\cdot t$ a ambos lados para aislar $v_0$: $v_f - g \\cdot t = v_0$, es decir, $v_0 = v_f - g \\cdot t$. Sustituyendo: $v_0 = 50 - 10 \\cdot 3 = 50 - 30 = 20\\text{ m/s}$. El cuerpo fue lanzado hacia abajo con rapidez inicial de $20\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $t$: $t = \\frac{v_f - v_0}{g}$ en descenso.",
+          "explicacion": "Fórmula inicial: $v_f = v_0 + g \\cdot t$ (en bajada). Se necesita encontrar $t$. Datos: $v_0 = 10\\text{ m/s}$, $v_f = 40\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Se resta $v_0$ a ambos lados: $v_f - v_0 = g \\cdot t$. Luego se divide ambos lados entre $g$: $t = \\frac{v_f - v_0}{g}$. Sustituyendo: $t = \\frac{40 - 10}{10} = \\frac{30}{10} = 3\\text{ s}$. El cuerpo tarda $3\\text{ s}$ en pasar de $10$ a $40\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{v_f - v_0}{t}$ en descenso.",
+          "explicacion": "Fórmula inicial: $v_f = v_0 + g \\cdot t$ (en bajada). Se necesita encontrar $g$. Datos: $v_0 = 5\\text{ m/s}$, $v_f = 24,6\\text{ m/s}$ y $t = 2\\text{ s}$. Se resta $v_0$ a ambos lados: $v_f - v_0 = g \\cdot t$. Luego se divide ambos lados entre $t$: $g = \\frac{v_f - v_0}{t}$. Sustituyendo: $g = \\frac{24,6 - 5}{2} = \\frac{19,6}{2} = 9,8\\text{ m/s}^2$. Ese valor corresponde a la gravedad del lugar."
+        },
+        {
+          "texto": "La «altura con velocidades» es $h = \\left(\\frac{v_0 + v_f}{2}\\right) \\cdot t$.",
+          "explicacion": "Ejemplo directo: un cuerpo desciende pasando de $v_0 = 10\\text{ m/s}$ a $v_f = 30\\text{ m/s}$ en $t = 2\\text{ s}$. Sustituyendo: $h = \\left(\\frac{10 + 30}{2}\\right) \\cdot 2$. Primero se suma $10 + 30 = 40$, se divide $\\frac{40}{2} = 20$ y se multiplica $20 \\cdot 2 = 40$. La altura recorrida en ese lapso es $h = 40\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de $t$: $t = \\frac{2h}{v_0 + v_f}$.",
+          "explicacion": "Fórmula inicial: $h = \\left(\\frac{v_0 + v_f}{2}\\right) \\cdot t$. Se necesita encontrar $t$. Datos: $h = 60\\text{ m}$, $v_0 = 10\\text{ m/s}$ y $v_f = 20\\text{ m/s}$. Se multiplica ambos lados por $2$: $2h = (v_0 + v_f) \\cdot t$. Luego se divide ambos lados entre $(v_0 + v_f)$: $t = \\frac{2h}{v_0 + v_f}$. Sustituyendo: $t = \\frac{2 \\cdot 60}{10 + 20} = \\frac{120}{30} = 4\\text{ s}$. El recorrido vertical duró $4\\text{ s}$."
+        },
+        {
+          "texto": "Despeje de $v_f$: $v_f = \\frac{2h}{t} - v_0$.",
+          "explicacion": "Fórmula inicial: $h = \\left(\\frac{v_0 + v_f}{2}\\right) \\cdot t$. Se necesita encontrar $v_f$. Datos: $h = 75\\text{ m}$, $t = 3\\text{ s}$ y $v_0 = 10\\text{ m/s}$. Se multiplica por $2$ y se divide entre $t$ a ambos lados: $\\frac{2h}{t} = v_0 + v_f$. Se resta $v_0$ a ambos lados: $v_f = \\frac{2h}{t} - v_0$. Sustituyendo: $v_f = \\frac{2 \\cdot 75}{3} - 10 = \\frac{150}{3} - 10 = 50 - 10 = 40\\text{ m/s}$. La rapidez final fue de $40\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = \\frac{2h}{t} - v_f$.",
+          "explicacion": "Fórmula inicial: $h = \\left(\\frac{v_0 + v_f}{2}\\right) \\cdot t$. Se necesita encontrar $v_0$. Datos: $h = 80\\text{ m}$, $t = 4\\text{ s}$ y $v_f = 35\\text{ m/s}$. Se multiplica por $2$ y se divide entre $t$ a ambos lados: $\\frac{2h}{t} = v_0 + v_f$. Se resta $v_f$ a ambos lados: $v_0 = \\frac{2h}{t} - v_f$. Sustituyendo: $v_0 = \\frac{2 \\cdot 80}{4} - 35 = 40 - 35 = 5\\text{ m/s}$. El cuerpo inició con rapidez de $5\\text{ m/s}$."
+        },
+        {
+          "texto": "La «altura con tiempo» es $h = v_0 \\cdot t \\pm \\frac{g \\cdot t^2}{2}$.",
+          "explicacion": "Ejemplo directo (bajada): un objeto se lanza hacia abajo con $v_0 = 10\\text{ m/s}$ durante $t = 5\\text{ s}$, con $g = 10\\text{ m/s}^2$. Se usa signo positivo: $h = 10 \\cdot 5 + \\frac{10 \\cdot 5^2}{2}$. Se calcula $10 \\cdot 5 = 50$, $5^2 = 25$, $\\frac{10 \\cdot 25}{2} = 125$. Sumando $50 + 125 = 175$. El objeto desciende $h = 175\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = \\frac{h}{t} - \\frac{g \\cdot t}{2}$ en bajada.",
+          "explicacion": "Fórmula inicial: $h = v_0 \\cdot t + \\frac{g \\cdot t^2}{2}$ (en bajada). Se necesita encontrar $v_0$. Datos: $h = 60\\text{ m}$, $t = 3\\text{ s}$ y $g = 10\\text{ m/s}^2$. Se resta $\\frac{g \\cdot t^2}{2}$ a ambos lados y luego se divide todo entre $t$: $v_0 = \\frac{h}{t} - \\frac{g \\cdot t}{2}$. Sustituyendo: $v_0 = \\frac{60}{3} - \\frac{10 \\cdot 3}{2} = 20 - 15 = 5\\text{ m/s}$. La rapidez inicial hacia abajo fue de $5\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{2(h - v_0 \\cdot t)}{t^2}$ en bajada.",
+          "explicacion": "Fórmula inicial: $h = v_0 \\cdot t + \\frac{g \\cdot t^2}{2}$ (en bajada). Se necesita encontrar $g$. Datos: $h = 39,6\\text{ m}$, $v_0 = 10\\text{ m/s}$ y $t = 2\\text{ s}$. Se resta $v_0 \\cdot t$ a ambos lados: $h - v_0 \\cdot t = \\frac{g \\cdot t^2}{2}$. Se multiplica por $2$ y se divide entre $t^2$: $g = \\frac{2(h - v_0 \\cdot t)}{t^2}$. Sustituyendo: $g = \\frac{2(39,6 - 20)}{4} = \\frac{2 \\cdot 19,6}{4} = \\frac{39,2}{4} = 9,8\\text{ m/s}^2$."
+        },
+        {
+          "texto": "La «velocidad sin tiempo» es $v_f^2 = v_0^2 \\pm 2 \\cdot g \\cdot h$.",
+          "explicacion": "Ejemplo directo (subida): un cuerpo sube con $v_0 = 30\\text{ m/s}$ y recorre $h = 25\\text{ m}$, con $g = 10\\text{ m/s}^2$. Se usa signo negativo: $v_f^2 = 30^2 - 2 \\cdot 10 \\cdot 25$. Calculando: $v_f^2 = 900 - 500 = 400$. Extrayendo raíz cuadrada positiva por tratarse de rapidez: $v_f = \\sqrt{400} = 20\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $h$: $h = \\frac{v_f^2 - v_0^2}{2g}$ en bajada.",
+          "explicacion": "Fórmula inicial: $v_f^2 = v_0^2 + 2 \\cdot g \\cdot h$ (en bajada). Se necesita encontrar $h$. Datos: $v_0 = 10\\text{ m/s}$, $v_f = 30\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Se resta $v_0^2$ a ambos lados: $v_f^2 - v_0^2 = 2 \\cdot g \\cdot h$. Luego se divide ambos lados entre $2g$: $h = \\frac{v_f^2 - v_0^2}{2g}$. Sustituyendo: $h = \\frac{30^2 - 10^2}{2 \\cdot 10} = \\frac{900 - 100}{20} = \\frac{800}{20} = 40\\text{ m}$. La altura descendida fue de $40\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = \\sqrt{v_f^2 - 2 \\cdot g \\cdot h}$ en bajada.",
+          "explicacion": "Fórmula inicial: $v_f^2 = v_0^2 + 2 \\cdot g \\cdot h$ (en bajada). Se necesita encontrar $v_0$. Datos: $v_f = 25\\text{ m/s}$, $g = 10\\text{ m/s}^2$ y $h = 20\\text{ m}$. Se resta $2 \\cdot g \\cdot h$ a ambos lados: $v_0^2 = v_f^2 - 2 \\cdot g \\cdot h$. Al extraer raíz cuadrada existen dos signos posibles ($+$ y $-$), pero para rapidez inicial se toma el positivo. Sustituyendo: $v_0 = \\sqrt{25^2 - 2 \\cdot 10 \\cdot 20} = \\sqrt{625 - 400} = \\sqrt{225} = 15\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{v_f^2 - v_0^2}{2h}$ en bajada.",
+          "explicacion": "Fórmula inicial: $v_f^2 = v_0^2 + 2 \\cdot g \\cdot h$ (en bajada). Se necesita encontrar $g$. Datos: $v_0 = 0\\text{ m/s}$, $v_f = 20\\text{ m/s}$ y $h = 20\\text{ m}$. Se resta $v_0^2$ y se divide entre $2h$ a ambos lados: $g = \\frac{v_f^2 - v_0^2}{2h}$. Sustituyendo: $g = \\frac{20^2 - 0^2}{2 \\cdot 20} = \\frac{400}{40} = 10\\text{ m/s}^2$. Ese valor representa la aceleración gravitatoria."
+        },
+        {
+          "texto": "La «altura en el n-ésimo segundo» es $h_n = v_0 \\pm \\frac{g}{2}(2n - 1)$.",
+          "explicacion": "Ejemplo directo (bajada): un cuerpo cae desde el reposo ($v_0 = 0$) con $g = 10\\text{ m/s}^2$ y se pide la altura en el tercer segundo ($n = 3$). Sustituyendo con signo positivo: $h_3 = 0 + \\frac{10}{2}(2 \\cdot 3 - 1) = 5(6 - 1) = 5 \\cdot 5 = 25\\text{ m}$. Durante ese único segundo recorre $25\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = h_n - \\frac{g}{2}(2n - 1)$ en bajada.",
+          "explicacion": "Fórmula inicial: $h_n = v_0 + \\frac{g}{2}(2n - 1)$ (en bajada). Se necesita encontrar $v_0$. Datos: $h_2 = 25\\text{ m}$, $n = 2$ y $g = 10\\text{ m/s}^2$. Se resta $\\frac{g}{2}(2n - 1)$ a ambos lados: $v_0 = h_n - \\frac{g}{2}(2n - 1)$. Sustituyendo: $v_0 = 25 - \\frac{10}{2}(2 \\cdot 2 - 1) = 25 - 5 \\cdot 3 = 25 - 15 = 10\\text{ m/s}$. La rapidez inicial fue de $10\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{2(h_n - v_0)}{2n - 1}$ en bajada.",
+          "explicacion": "Fórmula inicial: $h_n = v_0 + \\frac{g}{2}(2n - 1)$ (en bajada). Se necesita encontrar $g$. Datos: $h_3 = 30\\text{ m}$, $v_0 = 5\\text{ m/s}$ y $n = 3$. Se resta $v_0$ a ambos lados, se multiplica por $2$ y se divide entre $(2n - 1)$: $g = \\frac{2(h_n - v_0)}{2n - 1}$. Sustituyendo: $g = \\frac{2(30 - 5)}{2 \\cdot 3 - 1} = \\frac{50}{5} = 10\\text{ m/s}^2$."
+        },
+        {
+          "texto": "Despeje de $n$: $n = \\frac{1}{2}\\left(\\frac{2(h_n - v_0)}{g} + 1\\right)$ en bajada.",
+          "explicacion": "Fórmula inicial: $h_n = v_0 + \\frac{g}{2}(2n - 1)$ (en bajada). Se necesita encontrar $n$. Datos: $h_n = 35\\text{ m}$, $v_0 = 0\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Se resta $v_0$, se multiplica por $2$ y se divide entre $g$: $\\frac{2(h_n - v_0)}{g} = 2n - 1$. Luego se suma $1$ y se divide entre $2$. Sustituyendo: $n = \\frac{1}{2}\\left(\\frac{2(35 - 0)}{10} + 1\\right) = \\frac{1}{2}(7 + 1) = 4$. Ocurre en el cuarto segundo."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuaciones vectoriales",
+      "puntos": [
+        {
+          "texto": "Las «ecuaciones vectoriales» emplean un eje vertical fijo de referencia.",
+          "explicacion": "Este enfoque evita cambiar signos entre la subida y la bajada, porque los sentidos quedan determinados por el eje elegido desde el inicio."
+        },
+        {
+          "texto": "Con eje positivo hacia arriba, la aceleración es siempre $-g$.",
+          "explicacion": "Como la gravedad apunta permanentemente hacia el centro de la Tierra, su componente en ese eje resulta negativa tanto al subir como al bajar."
+        },
+        {
+          "texto": "Al subir, la velocidad es «positiva»; al bajar, «negativa».",
+          "explicacion": "El signo algebraico de la velocidad en el eje vertical indica directamente en qué sentido se está desplazando el cuerpo en ese instante."
+        },
+        {
+          "texto": "La «posición vertical» es $y = y_0 + v_0 \\cdot t - \\frac{g \\cdot t^2}{2}$.",
+          "explicacion": "Ejemplo directo: desde $y_0 = 0$ se lanza un objeto hacia arriba con $v_0 = 50\\text{ m/s}$, usando $g = 10\\text{ m/s}^2$, y se evalúa en $t = 2\\text{ s}$. Sustituyendo: $y = 0 + 50 \\cdot 2 - \\frac{10 \\cdot 2^2}{2} = 100 - 20 = 80\\text{ m}$. A los dos segundos está $80\\text{ m}$ por encima del origen."
+        },
+        {
+          "texto": "Despeje de $y_0$: $y_0 = y - v_0 \\cdot t + \\frac{g \\cdot t^2}{2}$.",
+          "explicacion": "Fórmula inicial: $y = y_0 + v_0 \\cdot t - \\frac{g \\cdot t^2}{2}$. Se necesita encontrar $y_0$. Datos: $y = 50\\text{ m}$, $v_0 = 20\\text{ m/s}$, $t = 2\\text{ s}$ y $g = 10\\text{ m/s}^2$. Se resta $v_0 \\cdot t$ y se suma $\\frac{g \\cdot t^2}{2}$ a ambos lados para aislar $y_0$. Sustituyendo: $y_0 = 50 - 20 \\cdot 2 + \\frac{10 \\cdot 2^2}{2} = 50 - 40 + 20 = 30\\text{ m}$. El lanzamiento partió $30\\text{ m}$ sobre el origen."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = \\frac{y - y_0 + \\frac{g \\cdot t^2}{2}}{t}$.",
+          "explicacion": "Fórmula inicial: $y = y_0 + v_0 \\cdot t - \\frac{g \\cdot t^2}{2}$. Se necesita encontrar $v_0$. Datos: $y = 80\\text{ m}$, $y_0 = 0\\text{ m}$, $t = 8\\text{ s}$ y $g = 10\\text{ m/s}^2$. Se resta $y_0$ y se suma $\\frac{g \\cdot t^2}{2}$ a ambos lados, luego se divide entre $t$. Sustituyendo: $v_0 = \\frac{80 - 0 + \\frac{10 \\cdot 8^2}{2}}{8} = \\frac{80 + 320}{8} = \\frac{400}{8} = 50\\text{ m/s}$. La velocidad inicial fue de $+50\\text{ m/s}$."
+        },
+        {
+          "texto": "La «velocidad vertical» es $v = v_0 - g \\cdot t$.",
+          "explicacion": "Ejemplo directo: un objeto parte hacia arriba con $v_0 = 50\\text{ m/s}$ y $g = 10\\text{ m/s}^2$; se halla su velocidad a los $t = 8\\text{ s}$. Sustituyendo: $v = 50 - 10 \\cdot 8 = 50 - 80 = -30\\text{ m/s}$. El signo negativo indica que a los ocho segundos ya está descendiendo con rapidez de $30\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = v + g \\cdot t$.",
+          "explicacion": "Fórmula inicial: $v = v_0 - g \\cdot t$. Se necesita encontrar $v_0$. Datos: $v = -10\\text{ m/s}$, $g = 10\\text{ m/s}^2$ y $t = 4\\text{ s}$. Se suma $g \\cdot t$ a ambos lados para aislar $v_0$: $v_0 = v + g \\cdot t$. Sustituyendo: $v_0 = -10 + 10 \\cdot 4 = -10 + 40 = 30\\text{ m/s}$. El cuerpo fue lanzado inicialmente hacia arriba con $30\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $t$: $t = \\frac{v_0 - v}{g}$.",
+          "explicacion": "Fórmula inicial: $v = v_0 - g \\cdot t$. Se necesita encontrar $t$. Datos: $v_0 = 30\\text{ m/s}$, $v = 0\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Se suma $g \\cdot t$ y se resta $v$ a ambos lados: $g \\cdot t = v_0 - v$. Luego se divide entre $g$: $t = \\frac{v_0 - v}{g}$. Sustituyendo: $t = \\frac{30 - 0}{10} = 3\\text{ s}$. Alcanza velocidad nula a los tres segundos."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades del lanzamiento",
+      "puntos": [
+        {
+          "texto": "Las «propiedades del lanzamiento» describen simetría y límites verticales.",
+          "explicacion": "Estas relaciones se deducen de la aceleración gravitatoria constante cuando no existe resistencia del aire en el trayecto."
+        },
+        {
+          "texto": "En la «altura máxima», la velocidad instantánea es cero.",
+          "explicacion": "Durante el ascenso la velocidad disminuye hasta anularse por un instante en el punto más alto, momento en que el cuerpo invierte su sentido para iniciar la bajada."
+        },
+        {
+          "texto": "En la altura máxima, la «aceleración» sigue siendo $g$ hacia abajo.",
+          "explicacion": "Aunque la velocidad valga cero en la cúspide, la gravedad no desaparece ni se anula, porque es precisamente lo que provoca el descenso posterior."
+        },
+        {
+          "texto": "En un mismo nivel, rapidez de «subida y bajada» coinciden.",
+          "explicacion": "Al pasar de regreso por una misma altura, el módulo de la velocidad es idéntico al que tenía al subir, aunque su dirección vectorial sea opuesta."
+        },
+        {
+          "texto": "Entre dos niveles, el «tiempo de subida» iguala al de bajada.",
+          "explicacion": "Por la simetría de la aceleración constante sin aire, subir desde un nivel hasta la cima toma exactamente la misma duración que descender de vuelta a ese nivel."
+        },
+        {
+          "texto": "La «velocidad final» se evalúa justo antes del suelo.",
+          "explicacion": "Una vez que el cuerpo choca con la superficie y se detiene, deja de encontrarse en caída libre porque intervienen otras fuerzas distintas del peso."
+        },
+        {
+          "texto": "El «tiempo de subida» es $t_s = \\frac{v_0}{g}$.",
+          "explicacion": "Ejemplo directo: un objeto se lanza hacia arriba con $v_0 = 80\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Sustituyendo: $t_s = \\frac{80}{10} = 8\\text{ s}$. El cuerpo tarda ocho segundos en llegar a su altura máxima, donde su velocidad es cero."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = g \\cdot t_s$.",
+          "explicacion": "Fórmula inicial: $t_s = \\frac{v_0}{g}$. Se necesita encontrar $v_0$. Datos: $t_s = 5\\text{ s}$ y $g = 10\\text{ m/s}^2$. Se multiplica ambos lados por $g$ para aislar $v_0$: $v_0 = g \\cdot t_s$. Sustituyendo: $v_0 = 10 \\cdot 5 = 50\\text{ m/s}$. El lanzamiento vertical debió realizarse con rapidez inicial de $50\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{v_0}{t_s}$.",
+          "explicacion": "Fórmula inicial: $t_s = \\frac{v_0}{g}$. Se necesita encontrar $g$. Datos: $v_0 = 29,4\\text{ m/s}$ y $t_s = 3\\text{ s}$. Se multiplica ambos lados por $g$ y se divide entre $t_s$: $g = \\frac{v_0}{t_s}$. Sustituyendo: $g = \\frac{29,4}{3} = 9,8\\text{ m/s}^2$. Ese valor corresponde a la gravedad estándar terrestre."
+        },
+        {
+          "texto": "El «tiempo de vuelo» es $t_v = 2 \\cdot t_s = \\frac{2 \\cdot v_0}{g}$.",
+          "explicacion": "Ejemplo directo: una pelota se lanza verticalmente hacia arriba con $v_0 = 20\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Sustituyendo: $t_v = \\frac{2 \\cdot 20}{10} = \\frac{40}{10} = 4\\text{ s}$. La pelota tarda dos segundos en subir y dos en regresar al mismo nivel de salida."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = \\frac{g \\cdot t_v}{2}$.",
+          "explicacion": "Fórmula inicial: $t_v = \\frac{2 \\cdot v_0}{g}$. Se necesita encontrar $v_0$. Datos: $t_v = 6\\text{ s}$ y $g = 10\\text{ m/s}^2$. Se multiplica ambos lados por $g$ y se divide entre $2$: $v_0 = \\frac{g \\cdot t_v}{2}$. Sustituyendo: $v_0 = \\frac{10 \\cdot 6}{2} = \\frac{60}{2} = 30\\text{ m/s}$. La rapidez de lanzamiento fue de $30\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $t_s$: $t_s = \\frac{t_v}{2}$.",
+          "explicacion": "Fórmula inicial: $t_v = 2 \\cdot t_s$. Se necesita encontrar $t_s$. Dato: $t_v = 10\\text{ s}$. Se divide ambos lados entre $2$ para aislar $t_s$: $t_s = \\frac{t_v}{2}$. Sustituyendo: $t_s = \\frac{10}{2} = 5\\text{ s}$. Si el vuelo completo al mismo nivel dura diez segundos, la subida ocupa cinco segundos."
+        },
+        {
+          "texto": "La «altura máxima» es $H_{max} = \\frac{v_0^2}{2g}$.",
+          "explicacion": "Ejemplo directo: un proyectil se lanza verticalmente hacia arriba con $v_0 = 30\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Sustituyendo: $H_{max} = \\frac{30^2}{2 \\cdot 10} = \\frac{900}{20} = 45\\text{ m}$. El punto más alto alcanzado queda $45\\text{ m}$ arriba del lanzamiento."
+        },
+        {
+          "texto": "Despeje de $v_0$: $v_0 = \\sqrt{2 \\cdot g \\cdot H_{max}}$.",
+          "explicacion": "Fórmula inicial: $H_{max} = \\frac{v_0^2}{2g}$. Se necesita encontrar $v_0$. Datos: $H_{max} = 80\\text{ m}$ y $g = 10\\text{ m/s}^2$. Se multiplica por $2g$ a ambos lados: $v_0^2 = 2 \\cdot g \\cdot H_{max}$. Al extraer raíz cuadrada surgen dos valores posibles ($+$ y $-$), eligiéndose el positivo para la rapidez inicial. Sustituyendo: $v_0 = \\sqrt{2 \\cdot 10 \\cdot 80} = \\sqrt{1600} = 40\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{v_0^2}{2 \\cdot H_{max}}$.",
+          "explicacion": "Fórmula inicial: $H_{max} = \\frac{v_0^2}{2g}$. Se necesita encontrar $g$. Datos: $v_0 = 20\\text{ m/s}$ y $H_{max} = 20\\text{ m}$. Se multiplica por $g$ y se divide entre $H_{max}$ a ambos lados: $g = \\frac{v_0^2}{2 \\cdot H_{max}}$. Sustituyendo: $g = \\frac{20^2}{2 \\cdot 20} = \\frac{400}{40} = 10\\text{ m/s}^2$."
+        }
+      ]
+    },
+    {
+      "titulo": "Caída desde el reposo",
+      "puntos": [
+        {
+          "texto": "Si un cuerpo se suelta sin empuje, su $v_0 = 0$.",
+          "explicacion": "Partir del reposo simplifica las ecuaciones generales de caída libre porque todos los términos multiplicados por la velocidad inicial desaparecen."
+        },
+        {
+          "texto": "La «velocidad final» con tiempo es $v_f = g \\cdot t$.",
+          "explicacion": "Ejemplo directo: se deja caer una piedra durante $t = 2\\text{ s}$ con $g = 10\\text{ m/s}^2$. Sustituyendo: $v_f = 10 \\cdot 2 = 20\\text{ m/s}$. Al cabo de dos segundos la piedra alcanza una rapidez de $20\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $t$: $t = \\frac{v_f}{g}$.",
+          "explicacion": "Fórmula inicial: $v_f = g \\cdot t$. Se necesita encontrar $t$. Datos: $v_f = 50\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Se divide ambos lados entre $g$: $t = \\frac{v_f}{g}$. Sustituyendo: $t = \\frac{50}{10} = 5\\text{ s}$. El cuerpo cayó durante cinco segundos desde el reposo."
+        },
+        {
+          "texto": "La «velocidad final» con altura es $v_f = \\sqrt{2 \\cdot g \\cdot h}$.",
+          "explicacion": "Ejemplo directo: un objeto cae desde el reposo una altura $h = 20\\text{ m}$ con $g = 10\\text{ m/s}^2$. Sustituyendo: $v_f = \\sqrt{2 \\cdot 10 \\cdot 20} = \\sqrt{400} = 20\\text{ m/s}$. La rapidez justo antes de tocar el piso es de $20\\text{ m/s}$."
+        },
+        {
+          "texto": "Despeje de $h$: $h = \\frac{v_f^2}{2g}$.",
+          "explicacion": "Fórmula inicial: $v_f = \\sqrt{2 \\cdot g \\cdot h}$. Se necesita encontrar $h$. Datos: $v_f = 30\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Se eleva al cuadrado ambos lados: $v_f^2 = 2 \\cdot g \\cdot h$. Luego se divide ambos lados entre $2g$: $h = \\frac{v_f^2}{2g}$. Sustituyendo: $h = \\frac{30^2}{2 \\cdot 10} = \\frac{900}{20} = 45\\text{ m}$. La altura total descendida es $45\\text{ m}$."
+        },
+        {
+          "texto": "La «altura recorrida» desde el reposo es $h = \\frac{g \\cdot t^2}{2}$.",
+          "explicacion": "Ejemplo directo: un objeto se suelta desde una torre y llega al suelo en $t = 3\\text{ s}$, con $g = 10\\text{ m/s}^2$. Sustituyendo: $h = \\frac{10 \\cdot 3^2}{2} = \\frac{10 \\cdot 9}{2} = 45\\text{ m}$. La altura de la torre es de $45\\text{ m}$."
+        },
+        {
+          "texto": "Despeje de $g$: $g = \\frac{2h}{t^2}$.",
+          "explicacion": "Fórmula inicial: $h = \\frac{g \\cdot t^2}{2}$. Se necesita encontrar $g$. Datos: $h = 80\\text{ m}$ y $t = 4\\text{ s}$. Se multiplica ambos lados por $2$ y se divide entre $t^2$: $g = \\frac{2h}{t^2}$. Sustituyendo: $g = \\frac{2 \\cdot 80}{4^2} = \\frac{160}{16} = 10\\text{ m/s}^2$."
+        },
+        {
+          "texto": "El «tiempo de caída» desde el reposo es $t = \\sqrt{\\frac{2h}{g}}$.",
+          "explicacion": "Ejemplo directo: una piedra cae desde $h = 45\\text{ m}$ con $g = 10\\text{ m/s}^2$. Sustituyendo: $t = \\sqrt{\\frac{2 \\cdot 45}{10}} = \\sqrt{\\frac{90}{10}} = \\sqrt{9} = 3\\text{ s}$. Tarda tres segundos en llegar al piso, tomándose únicamente la raíz positiva por ser tiempo físico."
+        },
+        {
+          "texto": "Los «números de Galileo» siguen la proporción 1, 3, 5, 7.",
+          "explicacion": "Como la gravedad es constante y el cuerpo parte del reposo, las distancias recorridas en cada segundo consecutivo aumentan según números impares sucesivos."
+        },
+        {
+          "texto": "Con $g = 10\\text{ m/s}^2$, recorre $5\\text{ m}$ en el primer segundo.",
+          "explicacion": "Sustituyendo $t = 1\\text{ s}$ en la altura desde el reposo se obtiene la mitad de la gravedad, que sirve como base para los segundos siguientes."
+        },
+        {
+          "texto": "En cada segundo siguiente la distancia aumenta en $10\\text{ m}$.",
+          "explicacion": "Así, con gravedad de $10\\text{ m/s}^2$, las alturas sucesivas por segundo desde el reposo son $5\\text{ m}$, $15\\text{ m}$, $25\\text{ m}$ y $35\\text{ m}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Gráficas del movimiento",
+      "puntos": [
+        {
+          "texto": "Las «gráficas» muestran el cambio de velocidad y posición en tiempo.",
+          "explicacion": "Permiten visualizar de manera directa si el cambio respecto al tiempo es lineal o cuadrático durante la caída libre."
+        },
+        {
+          "texto": "La gráfica «velocidad-tiempo» es una recta con pendiente $g$.",
+          "explicacion": "Al aumentar la velocidad de forma lineal en intervalos iguales de tiempo, su representación gráfica es una línea recta cuya inclinación coincide con la aceleración gravitatoria."
+        },
+        {
+          "texto": "La gráfica «posición-tiempo» forma una curva parabólica.",
+          "explicacion": "Como la distancia recorrida depende del cuadrado del tiempo, el cuerpo avanza tramos cada vez mayores en segundos sucesivos, generando una parábola."
+        }
+      ]
+    },
+    {
+      "titulo": "Caída con aire",
+      "puntos": [
+        {
+          "texto": "En caída real aparece una «fuerza de resistencia» del aire.",
+          "explicacion": "Esta fuerza actúa en sentido opuesto a la gravedad y se opone al movimiento del cuerpo, diferenciando la caída real de la ideal."
+        },
+        {
+          "texto": "La «aceleración» disminuye hasta ser cero al equilibrarse fuerzas.",
+          "explicacion": "Mientras la resistencia del aire crece, la fuerza neta hacia abajo se reduce hasta anularse cuando se iguala con la gravedad."
+        },
+        {
+          "texto": "Al anularse la aceleración se alcanza «velocidad terminal» constante.",
+          "explicacion": "En ese estado de equilibrio dinámico, el objeto continúa descendiendo pero ya no incrementa su rapidez."
+        },
+        {
+          "texto": "Objetos más «masivos» suelen tener mayor velocidad terminal.",
+          "explicacion": "Por eso, cuando sí interviene la resistencia del aire, la masa del cuerpo influye en la rapidez constante máxima que logra durante su caída."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto desciende verticalmente en una cámara sin aire donde no hay empujes externos. A partir de esta observación, el movimiento se clasifica como caída libre porque",
+      "opts": [
+        "actúa solo la gravedad",
+        "su rapidez permanece constante",
+        "desciende con masa nula",
+        "su aceleración aumenta siempre",
+        "carece de trayectoria vertical"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: descenso vertical sin aire ni empujes. Se aplica el concepto de caída libre: únicamente la gravedad modifica el movimiento. Los distractores fallan porque la rapidez cambia, la masa no es nula, la aceleración es constante y la trayectoria es vertical."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento se comparan dos caídas verticales: una en un tubo sellado sin aire y otra en el patio con viento. Para cumplir el modelo ideal de caída libre, se requiere",
+      "opts": [
+        "aumentar la masa inicial",
+        "despreciar la resistencia del aire",
+        "aplicar un empuje lateral",
+        "lanzar el objeto horizontalmente",
+        "medir solo trayectos cortos"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: contraste entre vacío y viento. La condición de validez ideal exige despreciar la resistencia del aire. Los demás factores no eliminan la fuerza opuesta del aire ni conservan el movimiento vertical puro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor registra un descenso vertical cuya velocidad cambia exactamente 10 m/s en cada segundo transcurrido. Respecto al tipo de movimiento analizado, se deduce que",
+      "opts": [
+        "corresponde a velocidad uniforme",
+        "carece de aceleración vertical",
+        "es un caso del MRUV",
+        "varía su aceleración constantemente",
+        "describe una trayectoria parabólica"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: variación constante de velocidad en línea vertical. La caída libre conserva aceleración constante y trayectoria rectilínea, igual que el MRUV. Los distractores niegan la aceleración, su constancia o su forma vertical."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Después de soltar una pelota en el vacío, se analizan las interacciones presentes mientras desciende. Respecto a las fuerzas actuantes durante el trayecto, se concluye que",
+      "opts": [
+        "solo actúa la resistencia",
+        "actúan peso y empuje",
+        "no actúa ninguna fuerza",
+        "solo actúa el peso",
+        "la gravedad es nula"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: pelota liberada en el vacío. En caída libre ideal, la única fuerza presente es el peso del cuerpo. Los distractores añaden fuerzas ausentes o niegan la acción gravitatoria."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde la misma altura en el vacío se sueltan a la vez una esfera de acero y una pluma. Analice:\nI. Ambas experimentan igual aceleración.\nII. La esfera llega primero siempre.\nIII. La masa determina la aceleración.\nIV. Llegan simultáneamente al suelo.\nSeñale cuáles son correctos.",
+      "opts": [
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y IV",
+        "I y IV"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: masas distintas soltadas simultáneamente en vacío. Todos los cuerpos caen con igual aceleración sin importar su masa, por lo que llegan juntos (I y IV). II y III asignan falsamente mayor aceleración a la mayor masa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante indica que la aceleración de la gravedad vale 9,8 m/s² sin añadir más información. Para completar esa magnitud vectorial, necesariamente falta precisar",
+      "opts": [
+        "su dirección hacia abajo",
+        "la masa del móvil",
+        "la temperatura del aire",
+        "el volumen del cuerpo",
+        "el tiempo de observación"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: solo se expresó un valor numérico. Por ser magnitud vectorial, requiere dirección vertical orientada hacia el centro terrestre. Los distractores no definen la dirección de un vector."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un informe de caída libre ideal cerca de la superficie terrestre se omite redondear la constante gravitatoria. El valor estándar que corresponde registrar es",
+      "opts": [
+        "8,9 m/s²",
+        "9,8 m/s²",
+        "10,8 m/s²",
+        "98 m/s²",
+        "0,98 m/s²"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: valor estándar sin redondear en la superficie. La teoría establece 9,8 m/s² como aproximación estándar superficial. Los otros valores invierten cifras o desplazan la coma decimal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante una estimación rápida sin decimales, se calcula cuánto cambia la rapidez de un objeto cada segundo en el vacío. Para simplificar ese cálculo suele adoptarse",
+      "opts": [
+        "9,8 m/s²",
+        "9,832 m/s²",
+        "10 m/s²",
+        "9,780 m/s²",
+        "5 m/s²"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: simplificación numérica sin decimales. Para facilitar operaciones suele redondearse la gravedad a 10 m/s². Los distractores mantienen decimales o confunden g con g/2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo compara mediciones de gravedad efectuadas al nivel del mar y en una montaña alta. De estas ligeras diferencias se concluye que la gravedad",
+      "opts": [
+        "es idéntica en todo lugar",
+        "depende de la masa caída",
+        "se anula en la cima",
+        "varía ligeramente con la altitud",
+        "se duplica sobre el mar"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: mediciones a distinta altura geográfica. La aceleración de la gravedad varía ligeramente según la altitud del lugar. Los distractores niegan esa variación o la exageran."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar registros de gravedad entre zonas cercanas al polo y al ecuador aparecen pequeñas diferencias decimales. Este comportamiento ocurre principalmente porque la gravedad",
+      "opts": [
+        "cambia con el color",
+        "depende de la velocidad",
+        "aumenta por el viento",
+        "varía según el tiempo",
+        "varía según la latitud"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: registros a distinta ubicación entre polo y ecuador. La teoría indica que g varía ligeramente según la latitud terrestre. Los demás factores no causan ese cambio geográfico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una estación científica instalada en una región polar realiza mediciones precisas de caída libre. El valor de aceleración gravitatoria que corresponde a esa ubicación es",
+      "opts": [
+        "9,832 m/s²",
+        "9,780 m/s²",
+        "9,800 m/s²",
+        "9,000 m/s²",
+        "10,200 m/s²"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: medición en los polos terrestres. Allí la gravedad vale 9,832 m/s², ligeramente mayor al estándar. El valor 9,780 m/s² corresponde al ecuador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Otra estación realiza el mismo ensayo exactamente en la línea ecuatorial. El valor de gravedad característico de esa latitud es",
+      "opts": [
+        "9,832 m/s²",
+        "9,780 m/s²",
+        "10,000 m/s²",
+        "9,980 m/s²",
+        "8,780 m/s²"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: ensayo en el ecuador terrestre. En esa latitud la gravedad vale 9,780 m/s². Los distractores confunden con el polo o alteran los dígitos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil en caída libre experimenta una gravedad de $10\\text{ m/s}^2$. Respecto al significado directo de ese número en cada segundo de movimiento, se afirma que",
+      "opts": [
+        "recorre 10 m siempre",
+        "mantiene rapidez de 10 m/s",
+        "su velocidad cambia en 10 m/s",
+        "su altura aumenta 10 m",
+        "su aceleración crece cada segundo"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: g = 10 m/s². Indica cuánto cambia la velocidad en cada segundo. Los distractores confunden aceleración con desplazamiento o con rapidez constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una piedra es lanzada verticalmente hacia abajo con $12\\text{ m/s}$ en el vacío ($g = 10\\text{ m/s}^2$). Después de un segundo de descenso, su rapidez",
+      "opts": [
+        "disminuye hasta 2 m/s",
+        "permanece en 12 m/s",
+        "se anula por completo",
+        "aumenta hasta 22 m/s",
+        "se reduce a la mitad"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: descenso con $v_0 = 12\\text{ m/s}$ y $g = 10\\text{ m/s}^2$. Al bajar, la rapidez aumenta 10 m/s cada segundo: $12 + 10 = 22\\text{ m/s}$. Los distractores suponen frenado o constancia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera asciende verticalmente con $35\\text{ m/s}$ en el vacío ($g = 10\\text{ m/s}^2$). Analice tras un segundo:\nI. Su rapidez disminuye a 25 m/s.\nII. La gravedad apunta hacia arriba.\nIII. La aceleración frena su subida.\nIV. Su rapidez aumenta a 45 m/s.\nSeñale cuáles son correctos.",
+      "opts": [
+        "Solo II",
+        "II y IV",
+        "I, II y III",
+        "Solo IV",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: ascenso con g = 10 m/s². La gravedad hacia abajo frena el cuerpo y reduce la rapidez a 25 m/s (I y III). II invierte la dirección de g y IV asume bajada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuaderno de datos combina alturas en pies, tiempos en minutos y rapideces en km/h. Antes de sustituirlos en las fórmulas estándar de caída libre, se debe",
+      "opts": [
+        "convertir al Sistema Internacional",
+        "eliminar el valor gravitatorio",
+        "usar solo gráficas rectas",
+        "ignorar los signos negativos",
+        "promediar todas las unidades"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: unidades heterogéneas. El Sistema Internacional (SI) estandariza las unidades para mantener coherencia en las ecuaciones. Sin conversión los resultados pierden validez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un lanzamiento vertical se reporta que el móvil inicia con 15 m/s hacia arriba. Respecto a la clasificación y unidad SI de esa velocidad inicial, es",
+      "opts": [
+        "escalar medida en m/s²",
+        "vectorial medida en m/s",
+        "escalar medida en m",
+        "vectorial medida en s",
+        "carente de sentido vertical"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: rapidez con sentido hacia arriba. La velocidad inicial es vectorial y se mide en m/s. Los distractores confunden escalar/vectorial o asignan otra unidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Justo antes de tocar el suelo se mide una velocidad hacia abajo de 30 m/s. Esta magnitud corresponde a una velocidad final que es",
+      "opts": [
+        "escalar medida en m/s²",
+        "escalar medida en m/s",
+        "vectorial medida en m/s",
+        "vectorial medida en m",
+        "constante durante el descenso"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: velocidad justo antes del impacto con sentido definido. Es vectorial y su unidad SI es m/s. Los distractores alteran su carácter o unidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver un problema de caída libre se obtienen matemáticamente +3 s y −5 s para la duración del trayecto. Se descarta −5 s porque el tiempo es",
+      "opts": [
+        "vectorial orientado hacia abajo",
+        "negativo cuando el cuerpo baja",
+        "dependiente de la masa",
+        "escalar y siempre positivo",
+        "medido en metros siempre"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: soluciones +3 s y −5 s. El tiempo es escalar y siempre positivo en el SI (s). Por ello se descarta cualquier valor negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor registra la longitud vertical entre el punto de partida y el de llegada sin indicar sentido. Esa altura recorrida corresponde a una magnitud",
+      "opts": [
+        "vectorial en metros cuadrados",
+        "vectorial en m/s",
+        "escalar en segundos",
+        "vectorial en segundos",
+        "escalar medida en metros"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: longitud vertical sin dirección. La altura recorrida (h) es escalar y se mide en m en el SI. Los distractores mezclan unidades o la hacen vectorial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de magnitudes SI para caída libre falta completar la unidad correspondiente a la aceleración de la gravedad. El registro correcto es",
+      "opts": [
+        "m/s²",
+        "m/s",
+        "s/m",
+        "m·s",
+        "m"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: fila de aceleración gravitatoria en SI. Su unidad es m/s², pues expresa cambio de velocidad (m/s) por segundo. Las demás corresponden a otras magnitudes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante trabaja con módulos en las ecuaciones escalares de caída libre. Para indicar correctamente si la rapidez aumenta o disminuye, debe aplicar",
+      "opts": [
+        "una masa de referencia",
+        "la regla de signos",
+        "una gráfica parabólica obligatoria",
+        "el valor polar exacto",
+        "la fuerza del viento"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: uso de ecuaciones escalares con módulos. La regla de signos delante del término gravitatorio distingue entre descenso (aumento) y ascenso (disminución)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera es lanzada verticalmente hacia abajo en el vacío. Al emplear las ecuaciones escalares durante todo su descenso, delante de la gravedad se utiliza el signo",
+      "opts": [
+        "negativo siempre",
+        "nulo por simetría",
+        "positivo (+)",
+        "alternado cada segundo",
+        "igual al tiempo"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: movimiento descendente en ecuaciones escalares. Como la rapidez aumenta al bajar, se coloca signo positivo (+) delante de la gravedad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pelota asciende verticalmente tras ser lanzada desde el suelo. Durante la subida en ecuaciones escalares, el efecto gravitatorio se incorpora con el signo",
+      "opts": [
+        "positivo (+)",
+        "doble positivo",
+        "cero (0)",
+        "negativo (−)",
+        "opuesto al tiempo"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: movimiento ascendente en ecuaciones escalares. Al subir la gravedad frena al cuerpo, por lo que se usa el signo negativo (−)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera se lanza hacia abajo con $v_0 = 15\\text{ m/s}$ en el vacío ($g = 10\\text{ m/s}^2$). Luego de $t = 3\\text{ s}$ de descenso, su rapidez final alcanza",
+      "opts": [
+        "15 m/s",
+        "25 m/s",
+        "30 m/s",
+        "35 m/s",
+        "45 m/s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $v_f = v_0 + g \\cdot t$. 2. Sustitución: $15 + 10 \\cdot 3$. 3. Operación: $15 + 30 = 45\\text{ m/s}$. Distractores omiten $v_0$, suman una sola vez g o fallan la suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras $t = 4\\text{ s}$ de descenso ($g = 10\\text{ m/s}^2$), un objeto alcanza $v_f = 52\\text{ m/s}$. Con el despeje adecuado, su rapidez inicial hacia abajo fue",
+      "opts": [
+        "12 m/s",
+        "22 m/s",
+        "40 m/s",
+        "92 m/s",
+        "13 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $v_0 = v_f - g \\cdot t$. 2. Sustitución: $52 - 10 \\cdot 4 = 52 - 40 = 12\\text{ m/s}$. 3. Verificación: $12 + 40 = 52$. Distractores suman (92), omiten $v_f$ (40) o dividen entre 4 (13)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil baja pasando de $v_0 = 18\\text{ m/s}$ a $v_f = 48\\text{ m/s}$ donde $g = 10\\text{ m/s}^2$. El tiempo transcurrido en ese tramo es",
+      "opts": [
+        "2 s",
+        "3 s",
+        "4,8 s",
+        "6,6 s",
+        "1,8 s"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $t = \\frac{v_f - v_0}{g}$. 2. Sustitución: $\\frac{48 - 18}{10} = \\frac{30}{10} = 3\\text{ s}$. Distractores omiten $v_0$ (4,8), suman velocidades (6,6) o usan solo $v_0$ (1,8)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un entorno experimental, un cuerpo baja durante $t = 5\\text{ s}$ pasando de $v_0 = 4\\text{ m/s}$ a $v_f = 24\\text{ m/s}$. La gravedad local vale",
+      "opts": [
+        "2 m/s²",
+        "5,6 m/s²",
+        "4 m/s²",
+        "4,8 m/s²",
+        "20 m/s²"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $g = \\frac{v_f - v_0}{t}$. 2. Sustitución: $\\frac{24 - 4}{5} = \\frac{20}{5} = 4\\text{ m/s}^2$. Distractores no restan $v_0$ (4,8), suman (5,6) o no dividen entre t (20)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante $t = 4\\text{ s}$ de bajada vertical, un paquete pasa de $v_0 = 12\\text{ m/s}$ a $v_f = 28\\text{ m/s}$. La altura descendida en ese lapso es",
+      "opts": [
+        "40 m",
+        "56 m",
+        "64 m",
+        "80 m",
+        "160 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $h = \\left(\\frac{v_0 + v_f}{2}\\right) \\cdot t$. 2. Sustitución: $\\left(\\frac{12 + 28}{2}\\right) \\cdot 4 = 20 \\cdot 4 = 80\\text{ m}$. Distractores olvidan dividir entre 2 (160) o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bloque desciende $h = 90\\text{ m}$ pasando de $v_0 = 10\\text{ m/s}$ a $v_f = 20\\text{ m/s}$. El tiempo empleado en recorrer esa altura es",
+      "opts": [
+        "3 s",
+        "4,5 s",
+        "9 s",
+        "12 s",
+        "6 s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $t = \\frac{2h}{v_0 + v_f}$. 2. Sustitución: $\\frac{2 \\cdot 90}{10 + 20} = \\frac{180}{30} = 6\\text{ s}$. Distractores olvidan el factor 2 (3) o dividen entre una sola velocidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $t = 4\\text{ s}$, un objeto desciende $h = 100\\text{ m}$ partiendo con $v_0 = 10\\text{ m/s}$. La rapidez final alcanzada al terminar ese descenso es",
+      "opts": [
+        "40 m/s",
+        "30 m/s",
+        "25 m/s",
+        "50 m/s",
+        "60 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $v_f = \\frac{2h}{t} - v_0$. 2. Sustitución: $\\frac{2 \\cdot 100}{4} - 10 = 50 - 10 = 40\\text{ m/s}$. Distractores no restan $v_0$ (50), lo suman (60) u omiten el 2 (25)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo baja $h = 120\\text{ m}$ en $t = 5\\text{ s}$ llegando con $v_f = 38\\text{ m/s}$. La rapidez inicial al comenzar ese tramo vertical fue",
+      "opts": [
+        "14 m/s",
+        "10 m/s",
+        "24 m/s",
+        "48 m/s",
+        "86 m/s"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $v_0 = \\frac{2h}{t} - v_f$. 2. Sustitución: $\\frac{2 \\cdot 120}{5} - 38 = 48 - 38 = 10\\text{ m/s}$. Distractores olvidan restar $v_f$ (48), lo suman (86) u omiten el 2 (24)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una piedra se lanza hacia abajo con $v_0 = 12\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Al cabo de $t = 4\\text{ s}$, la altura descendida es",
+      "opts": [
+        "48 m",
+        "80 m",
+        "128 m",
+        "208 m",
+        "96 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $h = v_0 \\cdot t + \\frac{g \\cdot t^2}{2}$. 2. Sustitución: $12 \\cdot 4 + \\frac{10 \\cdot 16}{2} = 48 + 80 = 128\\text{ m}$. Distractores calculan solo un término o no dividen entre 2 (208)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo baja $h = 185\\text{ m}$ en $t = 5\\text{ s}$ en un lugar donde $g = 10\\text{ m/s}^2$. Su rapidez inicial de lanzamiento hacia abajo fue",
+      "opts": [
+        "37 m/s",
+        "25 m/s",
+        "62 m/s",
+        "12 m/s",
+        "15 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $v_0 = \\frac{h}{t} - \\frac{g \\cdot t}{2}$. 2. Sustitución: $\\frac{185}{5} - \\frac{10 \\cdot 5}{2} = 37 - 25 = 12\\text{ m/s}$. Verificación: $12 \\cdot 5 + 5 \\cdot 25 = 60 + 125 = 185\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil desciende $h = 39,6\\text{ m}$ en $t = 2\\text{ s}$ tras ser lanzado hacia abajo con $v_0 = 10\\text{ m/s}$. La gravedad del lugar vale",
+      "opts": [
+        "4,9 m/s²",
+        "10 m/s²",
+        "19,6 m/s²",
+        "5,8 m/s²",
+        "9,8 m/s²"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $g = \\frac{2(h - v_0 \\cdot t)}{t^2}$. 2. Sustitución: $\\frac{2(39,6 - 20)}{4} = \\frac{39,2}{4} = 9,8\\text{ m/s}^2$. Distractores omiten el factor 2 (4,9) o no dividen entre 4 (19,6)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo sube verticalmente con $v_0 = 30\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Luego de ascender $h = 25\\text{ m}$, su rapidez instantánea es",
+      "opts": [
+        "20 m/s",
+        "10 m/s",
+        "25 m/s",
+        "35 m/s",
+        "40 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $v_f^2 = v_0^2 - 2 \\cdot g \\cdot h$. 2. Sustitución: $30^2 - 2 \\cdot 10 \\cdot 25 = 900 - 500 = 400$. 3. Raíz: $\\sqrt{400} = 20\\text{ m/s}$. Distractor 35/40 usa signo incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto desciende acelerando desde $v_0 = 10\\text{ m/s}$ hasta $v_f = 30\\text{ m/s}$ con $g = 10\\text{ m/s}^2$. La altura recorrida durante ese tramo es",
+      "opts": [
+        "20 m",
+        "40 m",
+        "80 m",
+        "50 m",
+        "10 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $h = \\frac{v_f^2 - v_0^2}{2g}$. 2. Sustitución: $\\frac{900 - 100}{20} = \\frac{800}{20} = 40\\text{ m}$. Distractores olvidan el 2 del denominador (80) o restan linealmente (20)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al bajar $h = 20\\text{ m}$ con $g = 10\\text{ m/s}^2$, un móvil alcanza $v_f = 25\\text{ m/s}$. La rapidez inicial de lanzamiento hacia abajo fue",
+      "opts": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "20 m/s",
+        "32 m/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $v_0 = \\sqrt{v_f^2 - 2 \\cdot g \\cdot h}$. 2. Sustitución: $\\sqrt{625 - 400} = \\sqrt{225} = 15\\text{ m/s}$ (se toma raíz positiva). Distractor 32 suma en vez de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto parte del reposo y desciende $h = 20\\text{ m}$ llegando con $v_f = 20\\text{ m/s}$. La aceleración de la gravedad en esa región vale",
+      "opts": [
+        "5 m/s²",
+        "20 m/s²",
+        "9,8 m/s²",
+        "10 m/s²",
+        "40 m/s²"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $g = \\frac{v_f^2 - v_0^2}{2h}$. 2. Sustitución: $\\frac{400 - 0}{2 \\cdot 20} = \\frac{400}{40} = 10\\text{ m/s}^2$. Distractores omiten el factor 2 (20) o el cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo se suelta desde el reposo ($v_0 = 0$) en un lugar con $g = 10\\text{ m/s}^2$. La altura recorrida exclusivamente durante el tercer segundo ($n = 3$) es",
+      "opts": [
+        "15 m",
+        "35 m",
+        "45 m",
+        "20 m",
+        "25 m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $h_n = v_0 + \\frac{g}{2}(2n - 1)$. 2. Sustitución: $0 + 5(6 - 1) = 25\\text{ m}$. Distractor 45 es la altura total en 3 s; 15 es el segundo segundo; 35 el cuarto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil lanzado verticalmente hacia abajo recorre $h_2 = 25\\text{ m}$ durante su segundo segundo ($n = 2$, $g = 10\\text{ m/s}^2$). Su rapidez inicial fue",
+      "opts": [
+        "10 m/s",
+        "15 m/s",
+        "5 m/s",
+        "20 m/s",
+        "25 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $v_0 = h_n - \\frac{g}{2}(2n - 1)$. 2. Sustitución: $25 - 5(4 - 1) = 25 - 15 = 10\\text{ m/s}$. Verificación: $10 + 15 = 25\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al bajar con $v_0 = 5\\text{ m/s}$, un objeto recorre $h_3 = 30\\text{ m}$ en el tercer segundo ($n = 3$). La gravedad local es",
+      "opts": [
+        "5 m/s²",
+        "10 m/s²",
+        "12 m/s²",
+        "8 m/s²",
+        "20 m/s²"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $g = \\frac{2(h_n - v_0)}{2n - 1}$. 2. Sustitución: $\\frac{2(30 - 5)}{6 - 1} = \\frac{50}{5} = 10\\text{ m/s}^2$. Distractores omiten el factor 2 (5) o no restan $v_0$ (12)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una piedra soltada desde el reposo ($g = 10\\text{ m/s}^2$) recorre $35\\text{ m}$ en un único segundo n-ésimo. Ese tramo ocurre durante el segundo número",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $n = \\frac{1}{2}\\left(\\frac{2(h_n - v_0)}{g} + 1\\right)$. 2. Sustitución: $\\frac{1}{2}\\left(\\frac{70}{10} + 1\\right) = \\frac{8}{2} = 4$. Verificación: $5(2 \\cdot 4 - 1) = 35\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero desea estudiar un lanzamiento completo de subida y bajada en una sola ecuación sin partir el movimiento en dos tramos. Para lograrlo debe emplear",
+      "opts": [
+        "una masa variable",
+        "ecuaciones solo de reposo",
+        "ecuaciones escalares separadas",
+        "un eje vertical fijo",
+        "una tabla de tiempos"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: análisis unificado de subida y bajada. Las ecuaciones vectoriales usan un eje vertical fijo de referencia que evita cambiar signos entre tramos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un análisis vectorial se fija el eje vertical positivo hacia arriba. Analice los enunciados:\nI. Al subir la aceleración es +g.\nII. Al bajar la aceleración es −g.\nIII. La aceleración siempre es −g.\nIV. En la cima la aceleración se anula.\nSeñale cuáles son correctos.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo IV",
+        "I y IV",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: eje positivo hacia arriba. Como la gravedad apunta permanentemente hacia abajo, su componente siempre vale −g tanto en subida como en bajada. II y III son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con eje positivo hacia arriba, un sensor reporta una velocidad instantánea de −18 m/s en cierto instante de vuelo. Este signo negativo indica que el cuerpo",
+      "opts": [
+        "está descendiendo verticalmente",
+        "continúa subiendo más rápido",
+        "se detuvo en la cima",
+        "tiene gravedad positiva",
+        "aumenta su altura máxima"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: velocidad vectorial negativa con eje hacia arriba. Al subir la velocidad es positiva y al bajar es negativa. Por tanto el móvil desciende con rapidez de 18 m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde $y_0 = 0$ se lanza un objeto hacia arriba con $v_0 = 50\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Al cabo de $t = 2\\text{ s}$, su posición vectorial es",
+      "opts": [
+        "120 m",
+        "80 m",
+        "100 m",
+        "60 m",
+        "40 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $y = y_0 + v_0 \\cdot t - \\frac{g \\cdot t^2}{2}$. 2. Sustitución: $0 + 50 \\cdot 2 - 5 \\cdot 4 = 100 - 20 = 80\\text{ m}$. Distractor 120 usa signo positivo para g."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil lanzado hacia arriba con $v_0 = 20\\text{ m/s}$ ($g = 10\\text{ m/s}^2$) alcanza la posición $y = 50\\text{ m}$ a los $t = 2\\text{ s}$. La posición inicial $y_0$ fue",
+      "opts": [
+        "10 m",
+        "20 m",
+        "30 m",
+        "50 m",
+        "70 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $y_0 = y - v_0 \\cdot t + \\frac{g \\cdot t^2}{2}$. 2. Sustitución: $50 - 40 + 20 = 30\\text{ m}$. Verificación: $30 + 40 - 20 = 50\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde $y_0 = 0$ se lanza verticalmente un cuerpo ($g = 10\\text{ m/s}^2$) que a los $t = 8\\text{ s}$ se ubica en $y = 80\\text{ m}$. Su velocidad inicial fue",
+      "opts": [
+        "10 m/s",
+        "20 m/s",
+        "30 m/s",
+        "50 m/s",
+        "40 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $v_0 = \\frac{y - y_0 + \\frac{g \\cdot t^2}{2}}{t}$. 2. Sustitución: $\\frac{80 + 320}{8} = \\frac{400}{8} = 50\\text{ m/s}$. Verificación: $50 \\cdot 8 - 5 \\cdot 64 = 400 - 320 = 80\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto parte hacia arriba con $v_0 = 50\\text{ m/s}$ ($g = 10\\text{ m/s}^2$, eje positivo arriba). A los $t = 8\\text{ s}$ de vuelo, su velocidad vertical es",
+      "opts": [
+        "+30 m/s",
+        "+130 m/s",
+        "−50 m/s",
+        "0 m/s",
+        "−30 m/s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $v = v_0 - g \\cdot t$. 2. Sustitución: $50 - 10 \\cdot 8 = -30\\text{ m/s}$. El signo negativo indica descenso a 30 m/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A los $t = 4\\text{ s}$ de lanzamiento ($g = 10\\text{ m/s}^2$), un cuerpo baja con velocidad vectorial $v = -10\\text{ m/s}$. Su velocidad inicial hacia arriba fue",
+      "opts": [
+        "30 m/s",
+        "50 m/s",
+        "40 m/s",
+        "10 m/s",
+        "20 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $v_0 = v + g \\cdot t$. 2. Sustitución: $-10 + 10 \\cdot 4 = 30\\text{ m/s}$. Distractor 50 ignora el signo negativo de v."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo es lanzado hacia arriba con $v_0 = 30\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Utilizando la ecuación vectorial de velocidad, alcanza $v = 0\\text{ m/s}$ en",
+      "opts": [
+        "1 s",
+        "3 s",
+        "6 s",
+        "4 s",
+        "2 s"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $t = \\frac{v_0 - v}{g}$. 2. Sustitución: $\\frac{30 - 0}{10} = 3\\text{ s}$. Distractor 6 corresponde al tiempo total de vuelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un lanzamiento vertical sin aire se comparan los tramos ascendente y descendente respecto al mismo nivel. Las propiedades del lanzamiento permiten deducir que",
+      "opts": [
+        "la gravedad cambia de sentido",
+        "la subida dura el doble",
+        "ambos tramos muestran simetría",
+        "la rapidez final es nula",
+        "la aceleración varía por tramos"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: ausencia de aire y aceleración constante. Ello produce simetría exacta entre la subida y la bajada respecto al mismo nivel."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pelota lanzada verticalmente hacia arriba alcanza su punto más alto antes de iniciar el regreso. En ese instante preciso de altura máxima, ocurre que",
+      "opts": [
+        "su aceleración vale cero",
+        "su gravedad apunta arriba",
+        "su rapidez es máxima",
+        "su velocidad instantánea es cero",
+        "el tiempo se detiene"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: instante en la cúspide. La velocidad disminuye hasta anularse momentáneamente antes de invertir su sentido para descender."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Mientras un cuerpo está detenido por un instante en su altura máxima ($g = 10\\text{ m/s}^2$), un estudiante afirma que no sufre aceleración. Esa afirmación es incorrecta porque en la cúspide",
+      "opts": [
+        "la velocidad sigue aumentando",
+        "el peso se invierte arriba",
+        "no existe gravedad alguna",
+        "la rapidez es negativa",
+        "la aceleración sigue siendo g"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: cúspide del lanzamiento. Aunque la velocidad instantánea sea cero, la gravedad continúa actuando hacia abajo con magnitud g, provocando la caída posterior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera lanzada desde el suelo pasa por un balcón a 15 m de altura al subir con rapidez de 20 m/s. Cuando vuelve a cruzar ese mismo balcón al bajar, su rapidez será",
+      "opts": [
+        "20 m/s",
+        "10 m/s",
+        "40 m/s",
+        "0 m/s",
+        "30 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: dos cruces por el mismo nivel sin aire. Por simetría, la rapidez de bajada coincide con la de subida en un mismo nivel (20 m/s), aunque su sentido sea opuesto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil tarda 4 s en subir desde una terraza hasta su altura máxima en el vacío. Al descender desde la cúspide de vuelta a la terraza, empleará",
+      "opts": [
+        "2 s",
+        "4 s",
+        "8 s",
+        "6 s",
+        "1 s"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: movimiento entre los mismos dos niveles sin aire. El tiempo de bajada iguala al tiempo de subida (4 s)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver un ejercicio de caída libre sobre una moneda que cae hacia el pavimento, un estudiante propone que la velocidad final es cero porque la moneda termina quieta. Su error consiste en no evaluar $v_f$",
+      "opts": [
+        "en la mitad del trayecto",
+        "a un metro del suelo",
+        "justo antes del suelo",
+        "después del primer rebote",
+        "durante el reposo posterior"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: impacto contra el pavimento. Al chocar aparecen fuerzas distintas del peso y termina la caída libre; por ello $v_f$ se evalúa justo antes del impacto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto es lanzado verticalmente hacia arriba con $v_0 = 80\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). El tiempo que demora en alcanzar su altura máxima es",
+      "opts": [
+        "4 s",
+        "16 s",
+        "10 s",
+        "8 s",
+        "6 s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $t_s = \\frac{v_0}{g}$. 2. Sustitución: $\\frac{80}{10} = 8\\text{ s}$. Distractor 16 corresponde al vuelo completo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil tarda $t_s = 5\\text{ s}$ en llegar a su altura máxima ($g = 10\\text{ m/s}^2$). La rapidez inicial con que fue lanzado hacia arriba fue",
+      "opts": [
+        "2 m/s",
+        "25 m/s",
+        "100 m/s",
+        "40 m/s",
+        "50 m/s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $v_0 = g \\cdot t_s$. 2. Sustitución: $10 \\cdot 5 = 50\\text{ m/s}$. Verificación: $50/10 = 5\\text{ s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento, un móvil lanzado hacia arriba con $v_0 = 29,4\\text{ m/s}$ demora $t_s = 3\\text{ s}$ en detenerse arriba. La gravedad en ese ensayo vale",
+      "opts": [
+        "9,8 m/s²",
+        "10 m/s²",
+        "9,4 m/s²",
+        "8,9 m/s²",
+        "14,7 m/s²"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $g = \\frac{v_0}{t_s}$. 2. Sustitución: $\\frac{29,4}{3} = 9,8\\text{ m/s}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pelota se lanza verticalmente hacia arriba con $v_0 = 20\\text{ m/s}$ ($g = 10\\text{ m/s}^2$) y regresa al mismo nivel. Su tiempo total de vuelo es",
+      "opts": [
+        "2 s",
+        "4 s",
+        "6 s",
+        "8 s",
+        "1 s"
+      ],
+      "correct": 1,
+      "explicacion": "1. Relación: $t_v = \\frac{2 \\cdot v_0}{g}$. 2. Sustitución: $\\frac{2 \\cdot 20}{10} = 4\\text{ s}$. Distractor 2 es solo el tiempo de subida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una piedra lanzada hacia arriba vuelve a la mano del lanzador tras $t_v = 6\\text{ s}$ de vuelo ($g = 10\\text{ m/s}^2$). La rapidez de lanzamiento fue",
+      "opts": [
+        "15 m/s",
+        "60 m/s",
+        "30 m/s",
+        "20 m/s",
+        "10 m/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Despeje: $v_0 = \\frac{g \\cdot t_v}{2}$. 2. Sustitución: $\\frac{10 \\cdot 6}{2} = 30\\text{ m/s}$. Distractor 60 omite dividir entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo permanece $t_v = 10\\text{ s}$ en el aire al ser lanzado verticalmente y volver al mismo nivel. El tiempo que empleó solo en subir fue",
+      "opts": [
+        "2 s",
+        "10 s",
+        "20 s",
+        "5 s",
+        "4 s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $t_s = \\frac{t_v}{2}$. 2. Sustitución: $\\frac{10}{2} = 5\\text{ s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil se lanza hacia arriba con $v_0 = 30\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). La altura máxima alcanzada sobre el punto de lanzamiento es",
+      "opts": [
+        "30 m",
+        "60 m",
+        "90 m",
+        "15 m",
+        "45 m"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $H_{max} = \\frac{v_0^2}{2g}$. 2. Sustitución: $\\frac{900}{20} = 45\\text{ m}$. Distractor 90 omite el 2 del denominador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que un cuerpo lanzado verticalmente alcance una altura máxima de $80\\text{ m}$ ($g = 10\\text{ m/s}^2$), debe lanzarse con una rapidez inicial de",
+      "opts": [
+        "40 m/s",
+        "20 m/s",
+        "80 m/s",
+        "16 m/s",
+        "28 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despeje: $v_0 = \\sqrt{2 \\cdot g \\cdot H_{max}}$. 2. Sustitución: $\\sqrt{2 \\cdot 10 \\cdot 80} = \\sqrt{1600} = 40\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo lanzado hacia arriba con $v_0 = 20\\text{ m/s}$ alcanza exactamente $H_{max} = 20\\text{ m}$. El valor de la gravedad en ese lugar es",
+      "opts": [
+        "5 m/s²",
+        "10 m/s²",
+        "20 m/s²",
+        "2 m/s²",
+        "4 m/s²"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $g = \\frac{v_0^2}{2 \\cdot H_{max}}$. 2. Sustitución: $\\frac{400}{40} = 10\\text{ m/s}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un enunciado indica que un operario deja caer un tornillo sin empujarlo. Esta condición permite simplificar las ecuaciones de caída libre estableciendo que",
+      "opts": [
+        "la gravedad se anula",
+        "el tiempo es cero",
+        "la velocidad inicial es cero",
+        "la altura es constante",
+        "la rapidez final es cero"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: expresión «deja caer sin empujarlo». Significa partir del reposo, es decir, $v_0 = 0$, anulando los términos que la contienen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde lo alto de un edificio se suelta una piedra ($g = 10\\text{ m/s}^2$). Después de transcurrir $t = 2\\text{ s}$ de caída, su rapidez final es",
+      "opts": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "20 m/s",
+        "40 m/s"
+      ],
+      "correct": 3,
+      "explicacion": "1. Relación: $v_f = g \\cdot t$. 2. Sustitución: $10 \\cdot 2 = 20\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto soltado desde el reposo ($g = 10\\text{ m/s}^2$) impacta justo antes del suelo con $v_f = 50\\text{ m/s}$. El tiempo que duró su caída fue",
+      "opts": [
+        "2 s",
+        "10 s",
+        "2,5 s",
+        "25 s",
+        "5 s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Despeje: $t = \\frac{v_f}{g}$. 2. Sustitución: $\\frac{50}{10} = 5\\text{ s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cuerpo cae libremente desde el reposo una altura $h = 20\\text{ m}$ ($g = 10\\text{ m/s}^2$). Su rapidez justo antes de llegar al piso es",
+      "opts": [
+        "20 m/s",
+        "10 m/s",
+        "14 m/s",
+        "40 m/s",
+        "200 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Relación: $v_f = \\sqrt{2 \\cdot g \\cdot h}$. 2. Sustitución: $\\sqrt{400} = 20\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una canica se suelta desde el reposo ($g = 10\\text{ m/s}^2$) y llega al suelo con $v_f = 30\\text{ m/s}$. La altura total desde la que cayó fue",
+      "opts": [
+        "30 m",
+        "45 m",
+        "90 m",
+        "15 m",
+        "60 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Despeje: $h = \\frac{v_f^2}{2g}$. 2. Sustitución: $\\frac{900}{20} = 45\\text{ m}$. Distractor 90 omite dividir entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se suelta un objeto desde lo alto de una torre y tarda $t = 3\\text{ s}$ en tocar el suelo ($g = 10\\text{ m/s}^2$). La altura de la torre es",
+      "opts": [
+        "15 m",
+        "30 m",
+        "45 m",
+        "90 m",
+        "60 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Relación: $h = \\frac{g \\cdot t^2}{2}$. 2. Sustitución: $\\frac{10 \\cdot 9}{2} = 45\\text{ m}$. Distractor 90 omite dividir entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera soltada desde $h = 80\\text{ m}$ demora $t = 4\\text{ s}$ en llegar al piso. La gravedad en ese ensayo vale",
+      "opts": [
+        "5 m/s²",
+        "20 m/s²",
+        "40 m/s²",
+        "10 m/s²",
+        "8 m/s²"
+      ],
+      "correct": 3,
+      "explicacion": "1. Despeje: $g = \\frac{2h}{t^2}$. 2. Sustitución: $\\frac{160}{16} = 10\\text{ m/s}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se suelta una piedra desde un acantilado de $h = 45\\text{ m}$ ($g = 10\\text{ m/s}^2$). El tiempo que tarda en llegar al agua es",
+      "opts": [
+        "2 s",
+        "4,5 s",
+        "9 s",
+        "6 s",
+        "3 s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Relación: $t = \\sqrt{\\frac{2h}{g}}$. 2. Sustitución: $\\sqrt{\\frac{90}{10}} = \\sqrt{9} = 3\\text{ s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cronómetro registra la distancia caída por un objeto soltado desde el reposo durante cuatro segundos consecutivos. Según los números de Galileo, esos tramos mantienen la proporción",
+      "opts": [
+        "1, 3, 5, 7",
+        "1, 2, 3, 4",
+        "2, 4, 6, 8",
+        "1, 4, 9, 16",
+        "1, 1, 1, 1"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: intervalos consecutivos iguales desde el reposo. Los números de Galileo indican proporciones de impares sucesivos (1, 3, 5, 7). La secuencia 1, 4, 9, 16 corresponde a alturas acumuladas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al soltar una esfera desde el reposo en un lugar con $g = 10\\text{ m/s}^2$, la distancia que desciende durante su primer segundo es",
+      "opts": [
+        "10 m",
+        "5 m",
+        "15 m",
+        "20 m",
+        "2,5 m"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: caída desde reposo durante el primer segundo con g = 10 m/s². Aplicando $h = \\frac{10 \\cdot 1^2}{2} = 5\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un objeto soltado desde el reposo ($g = 10\\text{ m/s}^2$) recorre $5\\text{ m}$ en el primer segundo y $15\\text{ m}$ en el segundo. Este patrón ocurre porque en cada segundo siguiente la distancia aumenta en",
+      "opts": [
+        "5 m",
+        "15 m",
+        "10 m",
+        "20 m",
+        "25 m"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: secuencia 5 m, 15 m, 25 m... Con $g = 10\\text{ m/s}^2$, la distancia recorrida en cada segundo consecutivo aumenta exactamente en 10 m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para comparar visualmente si la caída libre cambia lineal o cuadráticamente respecto al tiempo, un analista construye sus gráficas. Dichas representaciones muestran principalmente cómo cambian",
+      "opts": [
+        "masa y peso",
+        "fuerza y rozamiento",
+        "altitud y latitud",
+        "velocidad y posición",
+        "gravedad y volumen"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: estudio cinemático de caída libre. Las gráficas analizan cómo varían la velocidad y la posición respecto al tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una gráfica velocidad-tiempo (v-t) de un cuerpo en caída libre desde el reposo sin aire, se observa una línea recta ascendente desde el origen. La pendiente de esa recta equivale a",
+      "opts": [
+        "la masa del cuerpo",
+        "la altura máxima",
+        "el tiempo de vuelo",
+        "la velocidad inicial",
+        "la gravedad g"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: gráfica lineal v-t de caída libre. Como $v = g \\cdot t$, la pendiente de la recta coincide con la aceleración de la gravedad g."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar la altura descendida respecto al tiempo desde el reposo ($h = \\frac{g \\cdot t^2}{2}$), los puntos no forman una línea recta. La forma resultante es una",
+      "opts": [
+        "curva parabólica",
+        "recta horizontal",
+        "recta vertical",
+        "circunferencia cerrada",
+        "curva constante"
+      ],
+      "correct": 0,
+      "explicacion": "Evidencia: dependencia cuadrática del tiempo en $h = \\frac{g \\cdot t^2}{2}$. Por ello la gráfica posición-tiempo forma una curva parabólica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un paracaidista desciende por la atmósfera y no sigue exactamente el modelo de vacío. La diferencia principal ocurre porque aparece una fuerza de resistencia del aire que actúa",
+      "opts": [
+        "hacia abajo con g",
+        "opuesta al movimiento",
+        "solo en el vacío",
+        "solo al subir",
+        "multiplicando la masa"
+      ],
+      "correct": 1,
+      "explicacion": "Evidencia: caída real con atmósfera. El aire ejerce una fuerza de resistencia opuesta a la gravedad que altera la aceleración constante ideal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Conforme una gota de lluvia gana rapidez en el aire, la resistencia atmosférica crece. Respecto a su aceleración instantánea hasta equilibrarse las fuerzas, ocurre que",
+      "opts": [
+        "aumenta indefinidamente",
+        "se vuelve negativa siempre",
+        "disminuye hasta ser cero",
+        "permanece en 9,8 m/s²",
+        "cambia con la latitud"
+      ],
+      "correct": 2,
+      "explicacion": "Evidencia: aumento de la fuerza opuesta del aire. La aceleración neta disminuye hasta hacerse cero cuando la resistencia equilibra a la gravedad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando la fuerza de resistencia del aire equilibra al peso de un cuerpo que cae, la aceleración se anula. En ese instante el cuerpo",
+      "opts": [
+        "se detiene por completo",
+        "comienza a ascender",
+        "cae en el vacío",
+        "mantiene velocidad terminal constante",
+        "aumenta su aceleración"
+      ],
+      "correct": 3,
+      "explicacion": "Evidencia: equilibrio de fuerzas durante el descenso. Al anularse la aceleración, el objeto continúa bajando con velocidad terminal constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En presencia de aire se sueltan dos esferas del mismo tamaño y forma, pero una es mucho más masiva que la otra. Respecto a la velocidad terminal alcanzada, se cumple que",
+      "opts": [
+        "la ligera alcanza mayor velocidad",
+        "ambas tienen igual velocidad siempre",
+        "ninguna alcanza velocidad constante",
+        "la masa no influye nunca",
+        "la más masiva es mayor"
+      ],
+      "correct": 4,
+      "explicacion": "Evidencia: dos cuerpos de igual forma y distinta masa cayendo con aire. En presencia de aire, los objetos más masivos suelen tener mayor velocidad terminal."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde lo alto de una torre se suelta una esfera en el vacío ($g = 10\\text{ m/s}^2$) que llega al suelo tras $t = 4\\text{ s}$. Si el impacto se mide justo antes de tocar el piso, su rapidez final y altura descendida son",
+      "opts": [
+        "40 m/s",
+        "80 m/s",
+        "20 m/s",
+        "50 m/s",
+        "30 m/s"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por ser caída desde reposo, $v_0 = 0$. 2. Altura: $h = \\frac{10 \\cdot 4^2}{2} = 80\\text{ m}$. 3. Rapidez final: $v_f = \\sqrt{2 \\cdot 10 \\cdot 80} = \\sqrt{1600} = 40\\text{ m/s}$ (o $v_f = 10 \\cdot 4 = 40\\text{ m/s}$)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un laboratorio se sueltan una bola metálica y una hoja seca primero en una cámara sin aire y luego al aire libre. Interprete las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En la cámara sin aire ambas caen con igual aceleración.",
+          "correct": true
+        },
+        {
+          "texto": "Al aire libre la aceleración permanece siempre constante.",
+          "correct": false
+        },
+        {
+          "texto": "En el vacío la única fuerza actuante es el peso.",
+          "correct": true
+        },
+        {
+          "texto": "En presencia de aire nunca existe velocidad terminal.",
+          "correct": false
+        }
+      ],
+      "explicacion": "En el vacío solo actúa el peso y todos los cuerpos tienen igual aceleración sin importar su masa (1 y 3 verdaderas). Con aire aparece resistencia opuesta que disminuye la aceleración hasta cero, generando velocidad terminal constante (2 y 4 falsas)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si se fija un eje vertical positivo hacia arriba y se lanza un objeto con rapidez inicial $v_0$, durante todo el vuelo la aceleración es ___1___; al llegar a la altura máxima su velocidad instantánea es ___2___ y su rapidez al regresar al nivel inicial ___3___.",
+      "opts": [
+        [
+          "−g",
+          "cero",
+          "coincide con la inicial"
+        ],
+        [
+          "+g",
+          "cero",
+          "es el doble"
+        ],
+        [
+          "−g",
+          "máxima",
+          "coincide con la inicial"
+        ],
+        [
+          "cero",
+          "cero",
+          "se anula siempre"
+        ],
+        [
+          "+g",
+          "negativa",
+          "es menor"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Con eje positivo hacia arriba, la gravedad siempre vale −g (inclusive en la cúspide). En la altura máxima la velocidad instantánea es cero y, por simetría, al volver al nivel de partida la rapidez coincide con la inicial."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada magnitud o representación de caída libre con su interpretación física correcta:",
+      "columnaA": [
+        "1. Pendiente de la gráfica v-t",
+        "2. Signo negativo en ecuaciones escalares",
+        "3. Tiempo de un lanzamiento"
+      ],
+      "columnaB": [
+        "a) Magnitud escalar siempre positiva en s",
+        "b) Aceleración gravitatoria constante g",
+        "c) Movimiento ascendente donde baja la rapidez"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "En la gráfica velocidad-tiempo la pendiente es g (1b); en ecuaciones escalares se usa signo negativo cuando el cuerpo sube (2c); el tiempo es escalar y siempre positivo en s (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un proyectil lanzado verticalmente hacia arriba en el vacío ($g = 10\\text{ m/s}^2$) regresa al punto de partida tras $t_v = 6\\text{ s}$. La altura máxima alcanzada sobre ese nivel es",
+      "opts": [
+        "90 m",
+        "30 m",
+        "45 m",
+        "60 m",
+        "15 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Tiempo de subida: $t_s = \\frac{t_v}{2} = \\frac{6}{2} = 3\\text{ s}$. 2. Rapidez inicial: $v_0 = g \\cdot t_s = 10 \\cdot 3 = 30\\text{ m/s}$. 3. Altura máxima: $H_{max} = \\frac{30^2}{2 \\cdot 10} = \\frac{900}{20} = 45\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pelota es lanzada verticalmente hacia arriba con $v_0 = 40\\text{ m/s}$ ($g = 10\\text{ m/s}^2$, eje positivo arriba). Analice:\nI. Alcanza la cúspide a los 4 s.\nII. A los 4 s su aceleración es 0.\nIII. Regresa al origen a los 8 s.\nIV. A los 6 s su velocidad es −20 m/s.\nSeñale cuáles son correctos.",
+      "opts": [
+        "Solo I",
+        "II y IV",
+        "I y II",
+        "I, III y IV",
+        "I y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. $t_s = 40/10 = 4\\text{ s}$ (I correcta). 2. En la cúspide la aceleración sigue siendo $-g$ (II falsa). 3. $t_v = 2 \\cdot 4 = 8\\text{ s}$ (III correcta). 4. $v = 40 - 10 \\cdot 6 = -20\\text{ m/s}$ (IV correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un cuerpo se deja caer desde el reposo en un lugar con $g = 10\\text{ m/s}^2$. Respecto a su gráfica y distancias en segundos sucesivos:",
+      "proposiciones": [
+        {
+          "texto": "En el primer segundo recorre 5 m.",
+          "correct": true
+        },
+        {
+          "texto": "La gráfica posición-tiempo es una línea recta.",
+          "correct": false
+        },
+        {
+          "texto": "En el tercer segundo desciende 25 m.",
+          "correct": true
+        },
+        {
+          "texto": "Las distancias por segundo siguen proporción 1, 2, 3.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Desde el reposo con g = 10 m/s², recorre 5 m el primero, 15 m el segundo y 25 m el tercero (1 y 3 verdaderas). La gráfica h-t es parabólica y las proporciones de Galileo son 1, 3, 5, 7 (2 y 4 falsas)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un objeto desciende con aceleración constante $g = 10\\text{ m/s}^2$ pasando de $v_0 = 10\\text{ m/s}$ a $v_f = 30\\text{ m/s}$. El tiempo empleado es ___1___ y la altura total descendida equivale a ___2___.",
+      "opts": [
+        [
+          "4 s",
+          "80 m"
+        ],
+        [
+          "2 s",
+          "20 m"
+        ],
+        [
+          "3 s",
+          "60 m"
+        ],
+        [
+          "2 s",
+          "80 m"
+        ],
+        [
+          "2 s",
+          "40 m"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Tiempo: $t = \\frac{30 - 10}{10} = 2\\text{ s}$. 2. Altura: $h = \\left(\\frac{10 + 30}{2}\\right) \\cdot 2 = 20 \\cdot 2 = 40\\text{ m}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada valor o condición física con su correspondencia correcta en caída libre:",
+      "columnaA": [
+        "1. Gravedad en los polos",
+        "2. Gravedad en el ecuador",
+        "3. Valor estándar superficial"
+      ],
+      "columnaB": [
+        "a) 9,8 m/s²",
+        "b) 9,780 m/s²",
+        "c) 9,832 m/s²"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "La teoría reporta 9,832 m/s² en los polos (1c), 9,780 m/s² en el ecuador (2b) y 9,8 m/s² como valor estándar en la superficie (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde el origen ($y_0 = 0$) se lanza un móvil hacia arriba con $v_0 = 50\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). En el instante en que su velocidad vertical vale $-10\\text{ m/s}$, su altura respecto al origen es",
+      "opts": [
+        "100 m",
+        "120 m",
+        "125 m",
+        "80 m",
+        "140 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Tiempo usando ecuación vectorial: $-10 = 50 - 10t$, entonces $10t = 60$, $t = 6\\text{ s}$. 2. Posición: $y = 0 + 50 \\cdot 6 - 5 \\cdot 6^2 = 300 - 180 = 120\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una piedra se suelta desde una azotea ($g = 10\\text{ m/s}^2$) y llega al suelo exactamente al completar el cuarto segundo. Analice:\nI. En el cuarto segundo recorre 35 m.\nII. La altura total de la azotea es 80 m.\nIII. Llega al suelo con rapidez de 40 m/s.\nIV. En los dos primeros segundos recorre 15 m.\nSeñale cuáles son correctos.",
+      "opts": [
+        "Solo I",
+        "I y IV",
+        "I, II y III",
+        "II y IV",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. $h_4 = 5(2 \\cdot 4 - 1) = 35\\text{ m}$ (I correcta). 2. $h = 5 \\cdot 4^2 = 80\\text{ m}$ (II correcta). 3. $v_f = 10 \\cdot 4 = 40\\text{ m/s}$ (III correcta). 4. En 2 s recorre $5 + 15 = 20\\text{ m}$ (IV falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una esfera se lanza hacia arriba desde una azotea con rapidez $v_0$ y cae hasta la calle por debajo de ella (sin aire). Evaluando el trayecto completo:",
+      "proposiciones": [
+        {
+          "texto": "En el cruce de regreso por la azotea su rapidez es $v_0$.",
+          "correct": true
+        },
+        {
+          "texto": "Su rapidez al tocar la calle es menor que $v_0$.",
+          "correct": false
+        },
+        {
+          "texto": "La ecuación vectorial sirve para todo el vuelo sin dividirlo.",
+          "correct": true
+        },
+        {
+          "texto": "La altura máxima depende de la masa de la esfera.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Al regresar por el mismo nivel de la azotea conserva rapidez $v_0$ (1 verdadera). Luego sigue acelerando al bajar hacia la calle, superando $v_0$ (2 falsa). La ecuación vectorial unifica subida y bajada (3 verdadera) y $H_{max} = v_0^2/(2g)$ no depende de la masa (4 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "A diferencia del vacío, durante una caída real en atmósfera actúa una fuerza opuesta llamada ___1___. A medida que aumenta la rapidez, la aceleración neta ___2___ hasta volverse cero, momento en que se alcanza ___3___.",
+      "opts": [
+        [
+          "peso",
+          "aumenta",
+          "altura máxima"
+        ],
+        [
+          "resistencia del aire",
+          "aumenta",
+          "velocidad inicial"
+        ],
+        [
+          "gravedad polar",
+          "se invierte",
+          "reposo absoluto"
+        ],
+        [
+          "resistencia del aire",
+          "disminuye",
+          "velocidad terminal"
+        ],
+        [
+          "masa",
+          "permanece igual",
+          "caída libre"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "En caída real actúa la resistencia del aire opuesta a la gravedad; la aceleración disminuye hasta ser cero y el móvil desciende con velocidad terminal constante."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación descrita en un lanzamiento vertical sin aire con la expresión correcta que permite resolverla:",
+      "columnaA": [
+        "1. Hallar el tiempo hasta la cima",
+        "2. Hallar altura desde reposo",
+        "3. Hallar distancia en el n-ésimo segundo"
+      ],
+      "columnaB": [
+        "a) $h = \\frac{g \\cdot t^2}{2}$",
+        "b) $t_s = \\frac{v_0}{g}$",
+        "c) $h_n = v_0 \\pm \\frac{g}{2}(2n - 1)$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 4,
+      "explicacion": "El tiempo de subida se halla con $t_s = v_0/g$ (1b), la altura desde reposo con $h = gt^2/2$ (2a) y el tramo en el n-ésimo segundo con $h_n = v_0 \\pm (g/2)(2n-1)$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Desde una plataforma se lanza hacia abajo un objeto con $v_0 = 10\\text{ m/s}$ ($g = 10\\text{ m/s}^2$) y demora $t = 3\\text{ s}$ en llegar al piso. Su rapidez justo antes del impacto y la altura recorrida determinan una altura de",
+      "opts": [
+        "75 m",
+        "45 m",
+        "30 m",
+        "60 m",
+        "90 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Rapidez final: $v_f = 10 + 10 \\cdot 3 = 40\\text{ m/s}$. 2. Altura mediante velocidad sin tiempo: $h = \\frac{40^2 - 10^2}{2 \\cdot 10} = \\frac{1600 - 100}{20} = 75\\text{ m}$ (igual que $10 \\cdot 3 + 5 \\cdot 9 = 75\\text{ m}$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un mismo proyectil es lanzado verticalmente hacia arriba con idéntica rapidez inicial $v_0$ en el ecuador ($9,780\\text{ m/s}^2$) y en los polos ($9,832\\text{ m/s}^2$), despreciando el aire. Analice:\nI. En los polos alcanza menor altura máxima.\nII. En el ecuador permanece más tiempo en vuelo.\nIII. La altura máxima es inversamente proporcional a g.\nIV. En ambos sitios la gravedad actúa igual.\nSeñale cuáles son correctos.",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "II y IV",
+        "Solo IV",
+        "I y IV"
+      ],
+      "correct": 1,
+      "explicacion": "Como $H_{max} = \\frac{v_0^2}{2g}$ y $t_v = \\frac{2v_0}{g}$, ambos son inversamente proporcionales a g (III correcta). Como g es mayor en polos, allí sube menos (I correcta) y en ecuador dura más en el aire (II correcta). IV es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una piedra se deja caer desde el reposo ($g = 10\\text{ m/s}^2$). Si en el último segundo de su caída recorre exactamente $45\\text{ m}$, la altura total desde la que se soltó es",
+      "opts": [
+        "80 m",
+        "100 m",
+        "125 m",
+        "45 m",
+        "180 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos n: $45 = 5(2n - 1)$, luego $9 = 2n - 1$, $2n = 10$, $n = 5\\text{ s}$. 2. Altura total desde reposo: $h = 5 \\cdot 5^2 = 5 \\cdot 25 = 125\\text{ m}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan dos esferas idénticas en tamaño pero de diferente masa que caen desde muy alto en atmósfera real frente a un ensayo en el vacío. Indique verdadero o falso:",
+      "proposiciones": [
+        {
+          "texto": "En vacío sus gráficas v-t tienen la misma pendiente.",
+          "correct": true
+        },
+        {
+          "texto": "Con aire la esfera más masiva suele lograr mayor velocidad terminal.",
+          "correct": true
+        },
+        {
+          "texto": "Al alcanzar velocidad terminal la fuerza de resistencia es cero.",
+          "correct": false
+        },
+        {
+          "texto": "En caída ideal sin aire la velocidad terminal se alcanza a los 2 s.",
+          "correct": false
+        }
+      ],
+      "explicacion": "En vacío la pendiente v-t es g para ambas (1 verdadera). Con aire, los cuerpos más masivos suelen tener mayor velocidad terminal (2 verdadera). Al lograrse velocidad terminal las fuerzas se equilibran, no se anulan (3 falsa), y en vacío no existe velocidad terminal (4 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si un objeto lanzado verticalmente hacia arriba duplica su rapidez inicial $v_0$ sin aire, su tiempo de subida se ___1___, su tiempo de vuelo se ___2___ y su altura máxima se ___3___.",
+      "opts": [
+        [
+          "mantiene",
+          "duplica",
+          "duplica"
+        ],
+        [
+          "cuadruplica",
+          "duplica",
+          "duplica"
+        ],
+        [
+          "duplica",
+          "cuadruplica",
+          "duplica"
+        ],
+        [
+          "duplica",
+          "duplica",
+          "cuadruplica"
+        ],
+        [
+          "duplica",
+          "mantiene",
+          "cuadruplica"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "Como $t_s = \\frac{v_0}{g}$ y $t_v = \\frac{2v_0}{g}$ son proporcionales a $v_0$, ambos se duplican. Como $H_{max} = \\frac{v_0^2}{2g}$ depende de $v_0^2$, se cuadruplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pelota se lanza hacia arriba con $v_0 = 40\\text{ m/s}$ ($g = 10\\text{ m/s}^2$) desde el suelo ($y_0 = 0$). ¿Cuántos segundos transcurren entre la primera y la segunda vez que la pelota pasa exactamente por la posición $y = 60\\text{ m}$?",
+      "opts": [
+        "2 s",
+        "6 s",
+        "8 s",
+        "5 s",
+        "4 s"
+      ],
+      "correct": 4,
+      "explicacion": "1. Ecuación vectorial: $60 = 40t - 5t^2$, simplificando: $t^2 - 8t + 12 = 0$, luego $(t - 2)(t - 6) = 0$. 2. Cruza por 60 m a los 2 s (subida) y a los 6 s (bajada). 3. Diferencia: $6 - 2 = 4\\text{ s}$."
+    }
+  ]
+}

@@ -1,0 +1,1166 @@
+{
+  "curso": "Habilidad Lógico Matemático",
+  "tema": "Perímetros de figuras poligonales y circulares",
+  "glosario": {
+    "perímetro": "Longitud total del borde que limita una figura.",
+    "polígono regular": "Figura con todos sus lados y ángulos iguales.",
+    "diagonal": "Segmento que une dos vértices no consecutivos.",
+    "radio": "Segmento del centro a cualquier punto circular.",
+    "diámetro": "Cuerda que pasa por el centro circular.",
+    "arco": "Porción de la circunferencia comprendida entre puntos.",
+    "ángulo central": "Ángulo cuyo vértice coincide con el centro.",
+    "radián": "Unidad angular que mide el arco entre radio.",
+    "semicírculo": "Región limitada por un diámetro y su arco.",
+    "sector circular": "Porción del círculo limitada por dos radios.",
+    "arbelos": "Región entre tres semicircunferencias con diámetros colineales.",
+    "congruente": "Figuras con exactamente igual forma y tamaño."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto de perímetro",
+      "puntos": [
+        {
+          "texto": "El «perímetro» mide la longitud total del borde de una región.",
+          "explicacion": "Esta medida recorre toda la línea que encierra la superficie plana, sin incluir su interior. Se aplica tanto a figuras rectas como a figuras curvas o combinadas."
+        },
+        {
+          "texto": "Todas las medidas usan la misma «unidad lineal» antes de sumar.",
+          "explicacion": "Sumar cantidades expresadas en unidades distintas produce un resultado incorrecto. Por ejemplo, si un rectángulo tiene base de 2 metros y altura de 50 centímetros, primero se convierte 2 metros a 200 centímetros y luego se calcula el perímetro."
+        },
+        {
+          "texto": "Dos figuras con «igual perímetro» pueden tener áreas distintas.",
+          "explicacion": "El perímetro mide solo el contorno y el área mide la superficie interior, por lo que son magnitudes independientes. Por ejemplo, un rectángulo de lados 1 y 9 tiene perímetro 20 y área 9, mientras un cuadrado de lado 5 tiene perímetro 20 y área 25."
+        }
+      ]
+    },
+    {
+      "titulo": "Perímetro de polígonos",
+      "puntos": [
+        {
+          "texto": "El perímetro del «triángulo escaleno» es $P = a + b + c$.",
+          "explicacion": "Sus tres lados a, b y c tienen longitudes diferentes, por lo que no hay atajos por multiplicación. Con lados de 5, 7 y 9 centímetros, el cálculo es $P = 5 + 7 + 9 = 21$ centímetros."
+        },
+        {
+          "texto": "El perímetro del «triángulo isósceles» es $P = 2a + b$.",
+          "explicacion": "Dos de sus lados miden a y el tercer lado desigual mide b. Si los lados iguales miden 6 metros y la base mide 4 metros, resulta $P = 2 \\times 6 + 4 = 12 + 4 = 16$ metros."
+        },
+        {
+          "texto": "El perímetro del «triángulo equilátero» es $P = 3l$.",
+          "explicacion": "Como los tres lados miden l, sumar tres veces equivale a multiplicar por 3. Con un lado de 8 centímetros, se obtiene $P = 3 \\times 8 = 24$ centímetros."
+        },
+        {
+          "texto": "El perímetro del «cuadrado» según su lado es $P = 4l$.",
+          "explicacion": "Sus cuatro lados tienen la misma longitud l, así que el borde total cuadruplica un lado. Si el lado mide 7 metros, entonces $P = 4 \\times 7 = 28$ metros."
+        },
+        {
+          "texto": "El perímetro del «cuadrado» según su diagonal es $P = 2\\sqrt{2}d$.",
+          "explicacion": "Como la diagonal d divide al cuadrado en dos triángulos rectángulos isósceles, cada lado vale $d \\div \\sqrt{2}$, y al multiplicar por 4 queda $2\\sqrt{2}d$. Si $d = 5\\sqrt{2}$ centímetros, entonces $P = 2\\sqrt{2} \\times 5\\sqrt{2} = 2 \\times 5 \\times 2 = 20$ centímetros.",
+          "imagen": "",
+          "imagen_idea": "Figura de un cuadrado con una diagonal trazada y rotulada con la letra d, mostrando sus cuatro lados iguales sin etiqueta numérica."
+        },
+        {
+          "texto": "El perímetro del «rectángulo» es $P = 2(b + h)$.",
+          "explicacion": "Los lados paralelos opuestos tienen igual longitud, por lo que base b y altura h aparecen dos veces cada una. Con $b = 10$ centímetros y $h = 4$ centímetros, se obtiene $P = 2(10 + 4) = 2 \\times 14 = 28$ centímetros."
+        },
+        {
+          "texto": "El perímetro del «paralelogramo» es $P = 2(a + b)$.",
+          "explicacion": "Sus lados opuestos son paralelos e iguales entre sí, tomando a y b como dos lados contiguos. Si $a = 7$ metros y $b = 5$ metros, entonces $P = 2(7 + 5) = 2 \\times 12 = 24$ metros."
+        },
+        {
+          "texto": "El perímetro del «rombo» según su lado es $P = 4l$.",
+          "explicacion": "Al ser un paralelogramo con los cuatro lados iguales de longitud l, basta multiplicar un lado por 4. Para un lado de 9 centímetros, el resultado es $P = 4 \\times 9 = 36$ centímetros."
+        },
+        {
+          "texto": "El perímetro del «rombo» según diagonales es $P = 4\\sqrt{(D \\div 2)^2 + (d \\div 2)^2}$.",
+          "explicacion": "Las diagonales mayor D y menor d se cortan perpendicularmente por la mitad formando triángulos rectángulos donde el lado es la hipotenusa. Si $D = 8$ y $d = 6$, las mitades son 4 y 3, el lado es $\\sqrt{4^2 + 3^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5$, y $P = 4 \\times 5 = 20$.",
+          "imagen": "",
+          "imagen_idea": "Figura de un rombo con sus dos diagonales perpendiculares rotuladas como D y d, destacando un triángulo rectángulo interior formado por las mitades de las diagonales y un lado."
+        },
+        {
+          "texto": "El perímetro del «trapecio» es $P = B + b + c + d$.",
+          "explicacion": "Se suman la base mayor B, la base menor b y los dos lados oblicuos c y d porque pueden tener medidas distintas. Si las bases miden 10 y 6 centímetros y los lados oblicuos miden 5 y 5 centímetros, resulta $P = 10 + 6 + 5 + 5 = 26$ centímetros."
+        },
+        {
+          "texto": "El perímetro del «polígono regular» es $P = n \\times l$.",
+          "explicacion": "Cuando una figura tiene n lados de igual longitud l, sumar todos equivale a multiplicar la cantidad de lados por su medida. En un hexágono regular ($n = 6$) de lado 4 metros, se obtiene $P = 6 \\times 4 = 24$ metros."
+        }
+      ]
+    },
+    {
+      "titulo": "Figuras escalonadas",
+      "puntos": [
+        {
+          "texto": "La «propiedad de la escalera» exige avanzar sin retroceder.",
+          "explicacion": "Una línea quebrada une vértices opuestos de un rectángulo usando únicamente tramos horizontales y verticales en una misma dirección de avance. Si algún tramo retrocede, se genera una longitud adicional que debe sumarse aparte.",
+          "imagen": "",
+          "imagen_idea": "Diagrama de un rectángulo de base b y altura h con una línea escalonada que va desde la esquina superior izquierda hasta la esquina inferior derecha sin retroceder."
+        },
+        {
+          "texto": "Los «tramos horizontales» suman la base del rectángulo contenedor.",
+          "explicacion": "Al proyectar verticalmente cada escalón horizontal hacia la base b, las proyecciones encajan sin superponerse ni dejar huecos. Por eso no hace falta conocer la medida individual de cada peldaño."
+        },
+        {
+          "texto": "Los «tramos verticales» suman la altura del rectángulo contenedor.",
+          "explicacion": "Al proyectar horizontalmente cada contrahuella vertical hacia el lado de altura h, juntas cubren exactamente todo el costado. El resultado depende solo de la altura total del rectángulo."
+        },
+        {
+          "texto": "El perímetro de la figura escalonada equivale a $P = 2(b + h)$.",
+          "explicacion": "La suma de todos los escalones aporta una base b y una altura h, que se agregan a la base y altura exteriores. Con $b = 8$ metros y $h = 6$ metros, el perímetro es $P = 2(8 + 6) = 2 \\times 14 = 28$ metros."
+        }
+      ]
+    },
+    {
+      "titulo": "Circunferencia y arcos",
+      "puntos": [
+        {
+          "texto": "El «diámetro» equivale siempre al doble del radio.",
+          "explicacion": "La relación $d = 2r$ permite convertir entre ambos datos antes de aplicar una fórmula circular. Sustituir el diámetro en lugar del radio duplica erróneamente la longitud calculada."
+        },
+        {
+          "texto": "El número «$\\pi$» vale aproximadamente 3.1416.",
+          "explicacion": "Este número expresa la razón constante entre la longitud de cualquier circunferencia y su diámetro. En los cálculos exactos se deja indicado con el símbolo $\\pi$ sin redondear."
+        },
+        {
+          "texto": "La «circunferencia» con radio mide $P = 2\\pi r$.",
+          "explicacion": "Esta fórmula se utiliza cuando el dato conocido es el radio r medido desde el centro hasta el borde. Con $r = 5$ centímetros, la longitud resulta $P = 2 \\times \\pi \\times 5 = 10\\pi$ centímetros."
+        },
+        {
+          "texto": "La «circunferencia» con diámetro mide $P = \\pi d$.",
+          "explicacion": "Como $d = 2r$, reemplazar $2r$ por d evita multiplicar innecesariamente por 2. Para un diámetro $d = 10$ centímetros, se obtiene directamente $P = 10\\pi$ centímetros."
+        },
+        {
+          "texto": "La «longitud de arco» en grados es $\\ell = 2\\pi r \\times \\alpha \\div 360°$.",
+          "explicacion": "Representa la fracción del ángulo central $\\alpha$ respecto a una vuelta completa de 360° multiplicada por la circunferencia total. Con $r = 6$ centímetros y $\\alpha = 60°$, resulta $\\ell = 2\\pi \\times 6 \\times 60° \\div 360° = 12\\pi \\times 1 \\div 6 = 2\\pi$ centímetros.",
+          "imagen": "",
+          "imagen_idea": "Diagrama de un arco de circunferencia correspondiente a un ángulo central rotulado con α en grados y dos radios rotulados con r."
+        },
+        {
+          "texto": "La «longitud de arco» en radianes es $\\ell = \\theta \\times r$.",
+          "explicacion": "Cuando el ángulo central $\\theta$ está expresado en radianes, el factor de conversión ya está integrado en la unidad. Con $r = 4$ metros y $\\theta = \\pi \\div 2$ radianes, se obtiene $\\ell = (\\pi \\div 2) \\times 4 = 2\\pi$ metros."
+        }
+      ]
+    },
+    {
+      "titulo": "Regiones circulares",
+      "puntos": [
+        {
+          "texto": "El perímetro del «semicírculo» es $P = \\pi r + 2r$.",
+          "explicacion": "El borde cerrado combina la mitad de una circunferencia ($\\pi r$) y el segmento recto del diámetro ($2r$). Si $r = 4$ centímetros, el perímetro es $P = 4\\pi + 2 \\times 4 = 4\\pi + 8$ centímetros.",
+          "imagen": "",
+          "imagen_idea": "Figura de un semicírculo destacando en línea continua su arco semicircular de longitud πr y su diámetro inferior rotulado como 2r."
+        },
+        {
+          "texto": "Omitir el «diámetro» calcula solo una semicircunferencia abierta.",
+          "explicacion": "El segmento recto forma parte de la frontera que encierra la región semicircular. Si se solicita el perímetro de la región y no solo del arco, siempre debe sumarse $2r$."
+        },
+        {
+          "texto": "El perímetro del «sector circular» es $P = \\ell + 2r$.",
+          "explicacion": "El contorno de la región está formado por el arco exterior $\\ell$ más los dos radios laterales de longitud r. Para un radio $r = 10$ centímetros y un arco $\\ell = 5$ centímetros, resulta $P = 5 + 2 \\times 10 = 25$ centímetros.",
+          "imagen": "",
+          "imagen_idea": "Figura de un sector circular con los dos radios rotulados como r y el arco exterior curvo rotulado con ℓ."
+        }
+      ]
+    },
+    {
+      "titulo": "Semicircunferencias colineales",
+      "puntos": [
+        {
+          "texto": "El «arbelos» se forma entre tres semicircunferencias sobre un diámetro.",
+          "explicacion": "Esta figura corresponde a la región comprendida dentro de un semicírculo mayor de diámetro AB y fuera de dos semicírculos interiores trazados sobre AC y CB.",
+          "imagen": "",
+          "imagen_idea": "Figura del arbelos sobre un segmento horizontal AB con un punto interior C, mostrando el semicírculo mayor sobre AB y dos semicírculos interiores sobre AC y CB."
+        },
+        {
+          "texto": "Cada «semicircunferencia» aporta una longitud igual a $\\pi r$.",
+          "explicacion": "Como la circunferencia completa mide $2\\pi r$, dividir entre 2 deja $\\pi r$, donde r es la mitad del diámetro correspondiente. Para un diámetro de 6 centímetros, el radio es 3 y el arco mide $3\\pi$ centímetros."
+        },
+        {
+          "texto": "El perímetro total del «arbelos» equivale a $P = \\pi \\times AB$.",
+          "explicacion": "La suma de los radios interiores iguala al radio mayor, de modo que los tres arcos juntos completan la longitud de una circunferencia de diámetro AB. Si $AC = 4$ y $CB = 6$, entonces $AB = 10$ y los arcos suman $5\\pi + 2\\pi + 3\\pi = 10\\pi$."
+        },
+        {
+          "texto": "La posición del «punto interior» C no altera el perímetro.",
+          "explicacion": "Mientras C permanezca sobre el segmento AB, los dos diámetros parciales siguen sumando el total AB. Esto permite hallar el perímetro conociendo únicamente la longitud de AB."
+        }
+      ]
+    },
+    {
+      "titulo": "Regiones compuestas",
+      "puntos": [
+        {
+          "texto": "El perímetro recorre todo borde exterior e interior de la «región sombreada».",
+          "explicacion": "Cuando una figura contiene huecos o recortes internos, las líneas que rodean esos vacíos también separan la región del exterior. Por eso deben incluirse en la suma total del contorno."
+        },
+        {
+          "texto": "Los «tramos interiores» que bordean la región también se suman.",
+          "explicacion": "Una línea ubicada dentro de la figura grande forma parte del perímetro si limita directamente el área sombreada. Ignorar estos bordes subestima la longitud real solicitada."
+        },
+        {
+          "texto": "Los «lados compartidos» entre figuras unidas quedan ocultos y se omiten.",
+          "explicacion": "Al pegar dos polígonos por uno de sus lados, ese segmento pasa al interior del conjunto y deja de ser frontera. Por ejemplo, al unir dos cuadrados de lado 4 centímetros por un lado, el perímetro no es $16 + 16 = 32$, sino $32 - 8 = 24$ centímetros."
+        },
+        {
+          "texto": "El «traslado» de piezas congruentes simplifica el cálculo sin cambiar el perímetro.",
+          "explicacion": "Mover una porción congruente hacia un hueco equivalente permite visualizar una figura más sencilla. Esta técnica se apoya en las transformaciones geométricas de rotación y traslación de figuras."
+        },
+        {
+          "texto": "En «hojas plegadas» y cortadas, el despliegue multiplica el borde recortado.",
+          "explicacion": "Cada doblez superpone capas de papel que reciben el mismo corte simultáneamente. Al abrir la hoja por completo, el contorno del recorte aparece repetido según el número de capas dobladas."
+        },
+        {
+          "texto": "Las «fichas adyacentes» reducen el perímetro total por cada tramo en contacto.",
+          "explicacion": "Cada vez que dos fichas comparten un borde completo o parcial, ambos lados ocultos desaparecen del contorno exterior. Conviene contar únicamente los tramos que quedan expuestos alrededor."
+        },
+        {
+          "texto": "El «teorema de Pitágoras» calcula lados oblicuos faltantes en triángulos rectángulos.",
+          "explicacion": "Cuando se conocen dos lados de un triángulo rectángulo, la relación $c^2 = a^2 + b^2$ permite obtener el tercero antes de sumar el perímetro. Con catetos de 3 y 4 centímetros, la hipotenusa es $\\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$ centímetros."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular de 12 m de largo y 8 m de ancho se cerca con una malla. Si además se pinta toda la superficie interior, la medida que determina la cantidad exacta de malla comprada es",
+      "opts": [
+        "la longitud del contorno de 40 m",
+        "la superficie interior de 96 m²",
+        "la mitad del contorno de 20 m",
+        "el doble del largo de 24 m",
+        "la suma de esquinas de 4 m"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos son largo 12 m y ancho 8 m. La malla rodea el borde, por lo que corresponde al perímetro: 12 + 8 + 12 + 8 = 40 m. Pintar el interior mide área (96 m²). Las demás opciones omiten lados o confunden área con perímetro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero tiene un marco rectangular de 2 m de largo y 40 cm de ancho. Si debe colocar moldura en todo el borde, la longitud total correcta expresada en centímetros es",
+      "opts": [
+        "84 cm",
+        "480 cm",
+        "240 cm",
+        "408 cm",
+        "800 cm"
+      ],
+      "correct": 1,
+      "explicacion": "Primero se convierte 2 m a centímetros: 2 m = 200 cm. Luego se suman los cuatro lados en la misma unidad lineal: 200 + 40 + 200 + 40 = 480 cm. 84 cm resulta de sumar sin convertir; 240 cm es solo medio perímetro; 408 cm confunde decenas; 800 cm multiplica dimensiones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se diseñan un rectángulo de 1 m por 9 m y un cuadrado de 5 m de lado. Analiza los siguientes enunciados:\nI. Ambos terrenos requieren igual cantidad de cerca.\nII. El rectángulo encierra mayor superficie que el cuadrado.\nIII. Tener igual borde obliga a tener igual área.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "Solo II",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "El rectángulo tiene perímetro 2(1 + 9) = 20 m y área 9 m². El cuadrado tiene perímetro 4 × 5 = 20 m y área 25 m². Por tanto, I es verdadero. II es falso porque 9 < 25. III es falso porque dos figuras de igual perímetro pueden tener áreas distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cartel con forma de triángulo escaleno tiene lados de 14 cm, 19 cm y 23 cm. Si se coloca cinta adhesiva alrededor de todo su borde sin superponer, la longitud total necesaria es",
+      "opts": [
+        "42 cm",
+        "52 cm",
+        "58 cm",
+        "56 cm",
+        "62 cm"
+      ],
+      "correct": 3,
+      "explicacion": "En un triángulo escaleno los tres lados son distintos y se aplica P = a + b + c. Sustituyendo: P = 14 + 19 + 23 = 56 cm. 42 cm omite el primer lado; 52 cm, 58 cm y 62 cm provienen de errores de suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un banderín con forma de triángulo isósceles tiene dos lados iguales de 13 cm y una base de 10 cm. Si se bordea con hilo dorado todo el contorno, la longitud de hilo utilizada es",
+      "opts": [
+        "23 cm",
+        "33 cm",
+        "46 cm",
+        "39 cm",
+        "36 cm"
+      ],
+      "correct": 4,
+      "explicacion": "Para el triángulo isósceles se usa P = 2a + b, con a = 13 cm y b = 10 cm. Operando: P = 2(13) + 10 = 26 + 10 = 36 cm. 23 cm suma solo dos lados; 33 cm intercambia a y b; 39 cm asume equilátero; 46 cm duplica ambos datos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una señal vial de triángulo equilátero tiene perímetro de 81 cm. Si se reemplaza por otra semejante cuyo lado mide 5 cm menos, la nueva longitud de borde total es",
+      "opts": [
+        "66 cm",
+        "71 cm",
+        "76 cm",
+        "22 cm",
+        "61 cm"
+      ],
+      "correct": 0,
+      "explicacion": "Del dato P = 3l = 81 cm se obtiene l = 81 ÷ 3 = 27 cm. El nuevo lado es 27 - 5 = 22 cm. Multiplicando por 3: P = 3 × 22 = 66 cm. 76 cm resta 5 solo una vez; 22 cm es un lado; 71 cm y 61 cm restan mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El plano de un jardín cuadrado muestra un perímetro de 52 m. Si se decide ampliar cada lado en 3 m para construir un borde de piedra, la nueva longitud del perímetro será",
+      "opts": [
+        "55 m",
+        "64 m",
+        "60 m",
+        "58 m",
+        "68 m"
+      ],
+      "correct": 1,
+      "explicacion": "Como P = 4l = 52 m, el lado inicial es l = 52 ÷ 4 = 13 m. Al aumentar 3 m, el nuevo lado es 16 m y el perímetro es P = 4 × 16 = 64 m. 55 m suma 3 una vez; 58 m lo suma dos veces; 60 m y 68 m cometen error al multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un espejo cuadrado tiene una diagonal que mide $6\\sqrt{2}$ dm. Para colocarle un marco metálico alrededor de sus cuatro lados, la longitud total del marco requerida es",
+      "opts": [
+        "12 dm",
+        "18 dm",
+        "24 dm",
+        "30 dm",
+        "36 dm"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $P = 2\\sqrt{2}d$. Sustituyendo $d = 6\\sqrt{2}$ dm: $P = 2\\sqrt{2} \\times 6\\sqrt{2} = 12 \\times 2 = 24$ dm. 12 dm olvida multiplicar $\\sqrt{2} \\times \\sqrt{2} = 2$; 18 dm y 30 dm alteran el factor; 36 dm multiplica por 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pizarra rectangular mide 240 cm de base y su altura es la tercera parte de la base. Si se desea enmarcar todo su perímetro, se necesitan",
+      "opts": [
+        "320 cm",
+        "480 cm",
+        "560 cm",
+        "640 cm",
+        "720 cm"
+      ],
+      "correct": 3,
+      "explicacion": "La altura es h = 240 ÷ 3 = 80 cm. Aplicando P = 2(b + h): P = 2(240 + 80) = 2(320) = 640 cm. 320 cm es solo medio perímetro; 480 cm duplica solo la base; 560 cm y 720 cm sustituyen mal h."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un lote en forma de paralelogramo tiene dos lados contiguos de 15 m y 9 m. Analiza los enunciados sobre su cercado:\nI. Los lados opuestos tienen la misma longitud.\nII. Sumar 15 y 9 da el perímetro total.\nIII. Se requieren 48 m de cerca para rodearlo.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "En un paralelogramo los lados opuestos son iguales (I verdadero). Sumar 15 + 9 = 24 m da solo la mitad del contorno (II falso). El perímetro total es P = 2(15 + 9) = 48 m (III verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una baldosa con forma de rombo tiene un lado de 17 cm. Si se acomoda una tira decorativa alrededor de todo su borde exterior, la longitud total de la tira es",
+      "opts": [
+        "68 cm",
+        "51 cm",
+        "64 cm",
+        "34 cm",
+        "72 cm"
+      ],
+      "correct": 0,
+      "explicacion": "Un rombo tiene cuatro lados iguales, por lo que P = 4l. Con l = 17 cm: P = 4 × 17 = 68 cm. 34 cm multiplica por 2; 51 cm por 3; 64 cm y 72 cm provienen de error aritmético."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una cometa en forma de rombo tiene diagonales de 16 cm y 12 cm. Para reforzar todo su contorno con varilla flexible, la longitud mínima de varilla necesaria es",
+      "opts": [
+        "20 cm",
+        "40 cm",
+        "28 cm",
+        "48 cm",
+        "56 cm"
+      ],
+      "correct": 1,
+      "explicacion": "Las mitades de las diagonales son 16 ÷ 2 = 8 cm y 12 ÷ 2 = 6 cm. Usando $P = 4\\sqrt{8^2 + 6^2} = 4\\sqrt{64 + 36} = 4\\sqrt{100} = 4 \\times 10 = 40$ cm. 20 cm multiplica por 2; 28 cm suma diagonales; 48 cm y 56 cm omiten dividir entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno con forma de trapecio tiene bases de 18 m y 10 m, y lados oblicuos de 7 m y 9 m. Para colocar una valla completa en el borde, la longitud total es",
+      "opts": [
+        "28 m",
+        "35 m",
+        "44 m",
+        "42 m",
+        "46 m"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica P = B + b + c + d. Sustituyendo los cuatro lados: P = 18 + 10 + 7 + 9 = 44 m. 28 m suma solo las bases; 35 m omite un lado oblicuo; 42 m duplica el lado menor; 46 m duplica el lado mayor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente tiene forma de octógono regular cuyo lado mide 3.5 m. Si se instala una baranda metálica alrededor de toda la fuente, la longitud total de baranda es",
+      "opts": [
+        "21 m",
+        "24.5 m",
+        "31.5 m",
+        "28 m",
+        "35 m"
+      ],
+      "correct": 3,
+      "explicacion": "Un octógono regular tiene n = 8 lados iguales. Aplicando P = n × l: P = 8 × 3.5 = 28 m. 21 m usa n = 6; 24.5 m usa n = 7; 31.5 m usa n = 9; 35 m usa n = 10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sendero escalonado une dos esquinas opuestas de un patio rectangular usando tramos horizontales y verticales. En cierto punto el sendero retrocede 2 m horizontalmente antes de seguir avanzando. Con respecto a la propiedad de la escalera,",
+      "opts": [
+        "la regla se cumple sin cambios",
+        "el retroceso se descuenta del total",
+        "se anula toda la base",
+        "la altura del patio se duplica",
+        "el retroceso suma longitud adicional"
+      ],
+      "correct": 4,
+      "explicacion": "La propiedad de la escalera exige que la línea quebrada avance sin retroceder. Cuando existe un tramo que retrocede, ese recorrido extra no forma parte de la proyección simple y debe sumarse aparte."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un graderío de 11 m de base horizontal y 5 m de altura total tiene seis escalones de anchos desconocidos que avanzan sin retroceder. La suma de las longitudes de todos los peldaños horizontales es",
+      "opts": [
+        "11 m",
+        "6 m",
+        "5 m",
+        "16 m",
+        "22 m"
+      ],
+      "correct": 0,
+      "explicacion": "Al proyectar verticalmente cada peldaño horizontal sobre la base de 11 m, encajan exactamente sin dejar huecos ni superponerse. Por eso suman 11 m, sin importar cuántos escalones sean."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fachada escalonada inscrita en un rectángulo de 14 m de base y 9 m de altura, cada tramo vertical sube hacia el mismo sentido. La suma total de todos esos tramos verticales mide",
+      "opts": [
+        "14 m",
+        "9 m",
+        "18 m",
+        "23 m",
+        "28 m"
+      ],
+      "correct": 1,
+      "explicacion": "Cada contrahuella vertical se proyecta horizontalmente sobre el lado de altura del rectángulo contenedor. Como no retroceden, juntas cubren exactamente los 9 m de altura total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El perfil de una escalera de concreto ocupa una base de 9 m y una pared vertical de 5 m, con cinco escalones que no retroceden. El perímetro completo de dicho perfil es",
+      "opts": [
+        "14 m",
+        "23 m",
+        "28 m",
+        "32 m",
+        "45 m"
+      ],
+      "correct": 2,
+      "explicacion": "Por equivalencia con el rectángulo contenedor se usa P = 2(b + h). Con b = 9 m y h = 5 m: P = 2(9 + 5) = 2 × 14 = 28 m. 14 m omite los escalones; 23 m agrega solo la base; 32 m suma mal; 45 m calcula área."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico mide el ancho total (diámetro) de una rueda circular y obtiene 26 cm. Antes de reemplazar en la fórmula $P = 2\\pi r$, el valor correcto que debe usar para r es",
+      "opts": [
+        "6.5 cm",
+        "39 cm",
+        "26 cm",
+        "13 cm",
+        "52 cm"
+      ],
+      "correct": 3,
+      "explicacion": "El diámetro equivale al doble del radio ($d = 2r$). Despejando: $r = 26 \\div 2 = 13$ cm. Usar 26 cm en lugar de 13 cm duplicaría erróneamente la circunferencia; 52 cm duplica el diámetro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para estimar con decimales el largo de una cinta que rodea una tapa de 1 m de diámetro, se emplea $\\pi \\approx 3.1416$. Analiza los enunciados:\nI. El cociente entre circunferencia y diámetro es constante.\nII. La cinta mide aproximadamente 3.14 m.\nIII. El valor exacto no puede expresarse con $\\pi$.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "El número $\\pi$ representa la razón constante entre circunferencia y diámetro (I verdadero). Con $d = 1$ m, $P = \\pi \\times 1 \\approx 3.1416$ m, que se aproxima a 3.14 m (II verdadero). En cálculos exactos sí se deja indicado con $\\pi$ (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una mesa circular tiene 7 m de radio. Si se rodea su borde con una cinta decorativa sin dejar espacio libre, la longitud exacta de cinta requerida es",
+      "opts": [
+        "$14\\pi$ m",
+        "$7\\pi$ m",
+        "$21\\pi$ m",
+        "$28\\pi$ m",
+        "$49\\pi$ m"
+      ],
+      "correct": 0,
+      "explicacion": "Se usa $P = 2\\pi r$ porque el dato es el radio r = 7 m. Sustituyendo: $P = 2\\pi \\times 7 = 14\\pi$ m. $7\\pi$ olvida multiplicar por 2; $28\\pi$ duplica innecesariamente; $49\\pi$ eleva al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reloj circular de pared mide 18 cm de diámetro. La longitud exacta de su borde exterior en centímetros es",
+      "opts": [
+        "$9\\pi$ cm",
+        "$18\\pi$ cm",
+        "$27\\pi$ cm",
+        "$36\\pi$ cm",
+        "$81\\pi$ cm"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando se conoce el diámetro d = 18 cm, se aplica directamente $P = \\pi d = 18\\pi$ cm. $9\\pi$ confunde diámetro con radio; $36\\pi$ multiplica d por 2 innecesariamente; $81\\pi$ usa área."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un péndulo traza un arco con radio de 12 cm y ángulo central de 60°. La longitud exacta del arco recorrido por la punta del péndulo es",
+      "opts": [
+        "$2\\pi$ cm",
+        "$6\\pi$ cm",
+        "$4\\pi$ cm",
+        "$8\\pi$ cm",
+        "$12\\pi$ cm"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica $\\ell = 2\\pi r \\times \\alpha \\div 360°$. Sustituyendo r = 12 cm y $\\alpha = 60°$: $\\ell = 2\\pi(12) \\times 60° \\div 360° = 24\\pi \\div 6 = 4\\pi$ cm. $2\\pi$ omite el factor 2; $6\\pi$ divide entre 4; $12\\pi$ divide entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aspersor gira formando un arco de radio 10 m con un ángulo central de $\\pi \\div 5$ radianes. La longitud exacta del arco regado es",
+      "opts": [
+        "$\\pi$ m",
+        "$5\\pi$ m",
+        "$4\\pi$ m",
+        "$2\\pi$ m",
+        "$10\\pi$ m"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando el ángulo central está en radianes se usa $\\ell = \\theta \\times r$. Sustituyendo: $\\ell = (\\pi \\div 5) \\times 10 = 2\\pi$ m. $\\pi$ divide por 10; $4\\pi$ duplica por error; $5\\pi$ divide entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ventana tiene forma de semicírculo cerrado de 6 m de radio. Si se coloca sellador por todo el contorno recto y curvo, la longitud total de sellador es",
+      "opts": [
+        "$6\\pi$ m",
+        "$6\\pi + 6$ m",
+        "$12\\pi + 6$ m",
+        "$12\\pi + 12$ m",
+        "$6\\pi + 12$ m"
+      ],
+      "correct": 4,
+      "explicacion": "El perímetro del semicírculo es $P = \\pi r + 2r$. Con r = 6 m: arco = $6\\pi$ m y diámetro = $2 \\times 6 = 12$ m. Total: $6\\pi + 12$ m. $6\\pi$ omite el diámetro; $6\\pi + 6$ suma solo un radio; $12\\pi + 12$ usa circunferencia entera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para cercar una jardinera semicircular de 4 m de radio, un obrero calculó solo $4\\pi$ m de malla. Al comparar su cálculo con la forma real de la jardinera,",
+      "opts": [
+        "falta cubrir el diámetro recto",
+        "sobra una vuelta de radio",
+        "el arco debió ser 8π",
+        "se duplicó el borde curvo",
+        "no falta ningún tramo recto"
+      ],
+      "correct": 0,
+      "explicacion": "La expresión $\\pi r = 4\\pi$ m mide únicamente la semicircunferencia curva abierta. Para cerrar la región semicircular falta sumar el diámetro recto de $2r = 8$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una porción de jardín con forma de sector circular tiene radio de 9 m y un arco curvo de 11 m. Para bordearla completamente con ladrillos, la longitud total necesaria es",
+      "opts": [
+        "20 m",
+        "29 m",
+        "31 m",
+        "33 m",
+        "38 m"
+      ],
+      "correct": 1,
+      "explicacion": "El perímetro del sector circular es $P = \\ell + 2r$. Con $\\ell = 11$ m y $r = 9$ m: $P = 11 + 2(9) = 11 + 18 = 29$ m. 20 m suma solo un radio; 31 m duplica el arco; 33 m y 38 m suman mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un diseño se dibuja un semicírculo mayor sobre un segmento AB y dos semicírculos interiores sobre AC y CB. Analiza los enunciados:\nI. La región entre ellos se denomina arbelos.\nII. Los tres diámetros son colineales sobre AB.\nIII. Los dos arcos interiores no bordean la figura.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Por definición, el arbelos es la región interior al semicírculo mayor sobre AB y exterior a dos semicírculos interiores sobre AC y CB (I y II verdaderos). Los dos arcos interiores sí forman parte del borde (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre un segmento se traza una semicircunferencia cuyo diámetro mide 14 cm. La longitud exacta de ese tramo curvo es",
+      "opts": [
+        "$28\\pi$ cm",
+        "$14\\pi$ cm",
+        "$21\\pi$ cm",
+        "$7\\pi$ cm",
+        "$49\\pi$ cm"
+      ],
+      "correct": 3,
+      "explicacion": "Cada semicircunferencia aporta $\\pi r$. Como el diámetro es 14 cm, el radio es $r = 14 \\div 2 = 7$ cm. Por lo tanto, la longitud es $7\\pi$ cm. $14\\pi$ corresponde a una circunferencia completa; $28\\pi$ duplica d."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un arbelos trazado sobre el segmento AB, se conoce que AC = 4 cm y CB = 8 cm. El perímetro total de la región del arbelos es",
+      "opts": [
+        "$6\\pi$ cm",
+        "$8\\pi$ cm",
+        "$10\\pi$ cm",
+        "$24\\pi$ cm",
+        "$12\\pi$ cm"
+      ],
+      "correct": 4,
+      "explicacion": "Primero se obtiene el diámetro mayor: $AB = 4 + 8 = 12$ cm. El perímetro del arbelos siempre equivale a $P = \\pi \\times AB = 12\\pi$ cm. Comprobando: $6\\pi + 2\\pi + 4\\pi = 12\\pi$ cm. $6\\pi$ mide solo el arco mayor; $24\\pi$ duplica AB."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un arbelos sobre un segmento AB de 20 cm, el punto interior C se mueve desde 2 cm del extremo A hasta 10 cm del extremo A. El perímetro de la región",
+      "opts": [
+        "se mantiene igual a 20π",
+        "disminuye hasta llegar a 10π",
+        "aumenta hasta llegar a 40π",
+        "depende del doble de AC",
+        "no puede saberse sin CB"
+      ],
+      "correct": 0,
+      "explicacion": "Mientras C permanezca sobre AB, los diámetros parciales siempre suman AB = 20 cm. Por eso los tres arcos juntos siempre miden $P = \\pi \\times AB = 20\\pi$ cm sin importar la ubicación de C."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una placa cuadrada de 10 cm de lado tiene en su interior un hueco cuadrado de 2 cm de lado. Para saber el perímetro total de la placa sombreada, se debe considerar",
+      "opts": [
+        "solo el borde exterior de 40 cm",
+        "el exterior más el hueco: 48 cm",
+        "el exterior menos el hueco: 32 cm",
+        "solo el contorno interior de 8 cm",
+        "la diferencia de áreas: 96 cm"
+      ],
+      "correct": 1,
+      "explicacion": "El perímetro recorre todo borde exterior e interior que limita la región sombreada. El borde exterior mide $4 \\times 10 = 40$ cm y el interior mide $4 \\times 2 = 8$ cm. Sumando ambos: 40 + 8 = 48 cm. Restar 8 cm es un error típico de confundir perímetro con área."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De una lámina circular de contorno $12\\pi$ cm se retira un círculo interior concéntrico cuyo contorno mide $4\\pi$ cm. Respecto al perímetro de la corona que queda, es correcto afirmar que",
+      "opts": [
+        "es igual a 8π cm",
+        "es igual a 12π cm",
+        "es igual a 16π cm",
+        "el borde interior se descarta",
+        "el contorno total se divide"
+      ],
+      "correct": 2,
+      "explicacion": "Los tramos interiores que limitan la región sombreada también se suman al perímetro. La corona queda limitada por dos circunferencias: $12\\pi + 4\\pi = 16\\pi$ cm. $8\\pi$ resta erróneamente como si fuera área."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos rectángulos iguales de 6 cm por 4 cm se unen completamente por uno de sus lados de 4 cm formando una sola pieza rectangular. El perímetro de la pieza resultante es",
+      "opts": [
+        "20 cm",
+        "28 cm",
+        "36 cm",
+        "32 cm",
+        "40 cm"
+      ],
+      "correct": 3,
+      "explicacion": "Cada rectángulo tiene perímetro $2(6 + 4) = 20$ cm (suma 40 cm). Al unirlos por el lado de 4 cm, ese lado queda oculto en ambas piezas ($2 \\times 4 = 8$ cm). Restando: $40 - 8 = 32$ cm. Comprobación: el rectángulo unido mide 12 por 4, y $2(12 + 4) = 32$ cm."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una figura plana tiene una saliente semicircular de radio 3 cm en un lado y un hueco semicircular congruente en el lado opuesto. Analiza los enunciados:\nI. Trasladar la saliente al hueco conserva el área.\nII. El borde curvo desaparece al calcular el perímetro.\nIII. Los dos arcos siguen sumando $6\\pi$ cm.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "Trasladar una pieza congruente simplifica la figura sin alterar su área ni sus longitudes equivalentes (I verdadero). Aunque visualmente se compensan para el área, cada semicircunferencia aporta $3\\pi$ cm al borde, sumando $6\\pi$ cm (III verdadero y II falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una hoja cuadrada se dobla por la mitad dos veces formando 4 capas. Sobre el papel plegado se realiza un recorte interior completo de perímetro 5 cm. Al desplegar totalmente la hoja, la longitud total de borde agregada por los cortes es",
+      "opts": [
+        "20 cm",
+        "10 cm",
+        "15 cm",
+        "5 cm",
+        "25 cm"
+      ],
+      "correct": 0,
+      "explicacion": "Al doblar dos veces por la mitad se superponen 4 capas simultáneamente. El corte interior de 5 cm de borde atraviesa todas las capas, por lo que al desplegar se multiplica: $4 \\times 5 = 20$ cm. 10 cm usa solo 2 capas; 15 cm usa 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se forman 3 fichas cuadradas congruentes de 5 cm de lado colocadas en fila, tocándose por un lado completo entre cada par consecutivo. El perímetro total de la figura formada es",
+      "opts": [
+        "30 cm",
+        "40 cm",
+        "45 cm",
+        "50 cm",
+        "60 cm"
+      ],
+      "correct": 1,
+      "explicacion": "Tres cuadrados separados suman $3 \\times 20 = 60$ cm. Hay 2 contactos entre fichas adyacentes y en cada contacto se ocultan 2 lados de 5 cm ($2 \\times 2 \\times 5 = 20$ cm). Restando: $60 - 20 = 40$ cm. 50 cm descuenta solo un lado por contacto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno tiene forma de triángulo rectángulo cuyos catetos miden 6 m y 8 m. Si se desea cercar completamente sus tres lados, la longitud total de cerca es",
+      "opts": [
+        "14 m",
+        "20 m",
+        "24 m",
+        "28 m",
+        "48 m"
+      ],
+      "correct": 2,
+      "explicacion": "Aplicando el teorema de Pitágoras para hallar la hipotenusa: $c = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$ m. Sumando los tres lados: $P = 6 + 8 + 10 = 24$ m. 14 m omite la hipotenusa; 48 m es $6 \\times 8$."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular mide 3 m de largo y 150 cm de ancho. Si se cerca con una vuelta completa de alambre y luego se desea expresar el resultado total en centímetros, el valor numérico que corresponde es",
+      "opts": [
+        "306",
+        "450",
+        "900",
+        "600",
+        "1200"
+      ],
+      "correct": 2,
+      "explicacion": "1. Convertimos el largo a centímetros para usar la misma unidad lineal: $3 \\text{ m} = 300 \\text{ cm}$.\n2. Aplicamos la fórmula del rectángulo $P = 2(b + h)$: $P = 2(300 + 150) = 2(450) = 900 \\text{ cm}$.\n3. Verificación: $300 + 150 + 300 + 150 = 900$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un terreno cuadrado tiene una diagonal de $5\\sqrt{2}$ m y otro terreno rectangular mide 8 m de largo por 2 m de ancho. Determina si cada proposición es verdadera o falsa:",
+      "proposiciones": [
+        {
+          "texto": "El perímetro del terreno cuadrado es 20 m.",
+          "correct": true
+        },
+        {
+          "texto": "El terreno rectangular tiene perímetro de 16 m.",
+          "correct": false
+        },
+        {
+          "texto": "Ambos terrenos tienen exactamente la misma área.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Para el cuadrado usamos $P = 2\\sqrt{2}d = 2\\sqrt{2} \\times 5\\sqrt{2} = 20$ m (verdadero).\n2. Su lado es $20 \\div 4 = 5$ m, así que su área es 25 m².\n3. El rectángulo tiene perímetro $2(8 + 2) = 20$ m (falso que sea 16 m) y área $8 \\times 2 = 16$ m².\n4. Como $25 \\neq 16$, igual perímetro no implica igual área (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un rombo tiene diagonales de 10 cm y 24 cm. Las mitades miden ___1___ cm y 12 cm; por Pitágoras cada lado mide ___2___ cm y el perímetro total es ___3___ cm.",
+      "opts": [
+        [
+          "5",
+          "13",
+          "26"
+        ],
+        [
+          "5",
+          "17",
+          "68"
+        ],
+        [
+          "10",
+          "13",
+          "52"
+        ],
+        [
+          "5",
+          "13",
+          "52"
+        ],
+        [
+          "6",
+          "13",
+          "52"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Mitades de las diagonales: $10 \\div 2 = 5$ cm y $24 \\div 2 = 12$ cm.\n2. Lado por Pitágoras: $\\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13$ cm.\n3. Perímetro del rombo: $P = 4 \\times 13 = 52$ cm."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada figura circular con su perímetro exacto en centímetros:",
+      "columnaA": [
+        "1. Semicírculo de radio 5 cm",
+        "2. Sector circular de radio 5 cm y arco 4π cm",
+        "3. Arbelos sobre un segmento AB de 10 cm"
+      ],
+      "columnaB": [
+        "a) $10\\pi$ cm",
+        "b) $5\\pi + 10$ cm",
+        "c) $4\\pi + 10$ cm"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Semicírculo: $P = \\pi r + 2r = 5\\pi + 10$ cm (1b).\n2. Sector circular: $P = \\ell + 2r = 4\\pi + 10$ cm (2c).\n3. Arbelos: $P = \\pi \\times AB = 10\\pi$ cm (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un perfil escalonado avanza sin retroceder dentro de un rectángulo de 12 m de base y 7 m de altura. Si se coloca una moldura en todo su contorno y luego se añade un tramo extra de 4 m de retroceso horizontal, el perímetro total en metros es",
+      "opts": [
+        "42",
+        "38",
+        "46",
+        "50",
+        "54"
+      ],
+      "correct": 0,
+      "explicacion": "1. Sin retroceso, la figura escalonada equivale al rectángulo contenedor: $P = 2(12 + 7) = 38$ m.\n2. El retroceso horizontal de 4 m no queda compensado en la proyección simple, por lo que suma longitud adicional: $38 + 4 = 42$ m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un parque circular de 20 m de diámetro se delimita un arco con ángulo central de 90° para un paseo. Evalúa las afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "El radio del parque mide 10 m.",
+          "correct": true
+        },
+        {
+          "texto": "La longitud total del borde circular es 20π m.",
+          "correct": true
+        },
+        {
+          "texto": "El arco del paseo mide 10π m.",
+          "correct": false
+        },
+        {
+          "texto": "El perímetro del sector del paseo es 5π + 20 m.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Radio: $r = 20 \\div 2 = 10$ m (verdadero).\n2. Circunferencia: $P = \\pi d = 20\\pi$ m (verdadero).\n3. Arco de 90°: $\\ell = 2\\pi(10) \\times 90° \\div 360° = 5\\pi$ m (falso que sea $10\\pi$).\n4. Sector circular: $P = \\ell + 2r = 5\\pi + 20$ m (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Se unen 2 cuadrados de 6 cm de lado formando un rectángulo. La suma separada es ___1___ cm, el borde oculto total mide ___2___ cm y el perímetro final es ___3___ cm.",
+      "opts": [
+        [
+          "48",
+          "6",
+          "42"
+        ],
+        [
+          "48",
+          "12",
+          "36"
+        ],
+        [
+          "36",
+          "12",
+          "24"
+        ],
+        [
+          "48",
+          "18",
+          "30"
+        ],
+        [
+          "24",
+          "6",
+          "18"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Cada cuadrado tiene perímetro $4 \\times 6 = 24$ cm; los dos separados suman 48 cm.\n2. En el contacto se ocultan 2 lados de 6 cm: $2 \\times 6 = 12$ cm.\n3. Perímetro final: $48 - 12 = 36$ cm. Verificación: el rectángulo mide 12 por 6 y $2(12 + 6) = 36$ cm."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocia cada situación de medición con la longitud exacta del arco correspondiente:",
+      "columnaA": [
+        "1. Radio 6 m y ángulo central 120°",
+        "2. Diámetro 12 m y ángulo central π ÷ 3 rad",
+        "3. Radio 12 m y ángulo central π ÷ 2 rad"
+      ],
+      "columnaB": [
+        "a) $6\\pi$ m",
+        "b) $4\\pi$ m",
+        "c) $2\\pi$ m"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. $\\ell = 2\\pi(6) \\times 120° \\div 360° = 4\\pi$ m (1b).\n2. Radio $= 12 \\div 2 = 6$ m; $\\ell = (\\pi \\div 3) \\times 6 = 2\\pi$ m (2c).\n3. $\\ell = (\\pi \\div 2) \\times 12 = 6\\pi$ m (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno se compone de un rectángulo de 12 m de largo y 8 m de ancho unido por un lado de 8 m a un triángulo rectángulo cuyos catetos son 8 m y 6 m. El lado de 8 m queda oculto. El perímetro total del terreno en metros es",
+      "opts": [
+        "38",
+        "42",
+        "44",
+        "48",
+        "56"
+      ],
+      "correct": 3,
+      "explicacion": "1. Hipotenusa del triángulo por Pitágoras: $c = \\sqrt{8^2 + 6^2} = 10$ m.\n2. Perímetro separado del rectángulo: $2(12 + 8) = 40$ m.\n3. Perímetro separado del triángulo: $8 + 6 + 10 = 24$ m.\n4. Se resta el lado compartido de 8 m en ambas figuras ($2 \\times 8 = 16$ m): $40 + 24 - 16 = 48$ m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un patio hexagonal regular tiene lados de 4 m y otro patio rectangular mide 10 m de largo por 200 cm de ancho. Analiza los enunciados:",
+      "proposiciones": [
+        {
+          "texto": "El ancho del patio rectangular equivale a 2 m.",
+          "correct": true
+        },
+        {
+          "texto": "Ambos patios tienen un perímetro de 24 m.",
+          "correct": true
+        },
+        {
+          "texto": "El perímetro del hexágono regular se calcula como 6 + 4.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Conversión: $200 \\text{ cm} = 2 \\text{ m}$ (verdadero).\n2. Perímetro del rectángulo: $2(10 + 2) = 24$ m; del hexágono: $6 \\times 4 = 24$ m (verdadero).\n3. El polígono regular multiplica $n \\times l$, no suma (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Sobre un segmento AB se construye un arbelos con AC = 6 cm y CB = 10 cm. El diámetro mayor AB mide ___1___ cm, el arco mayor mide ___2___ cm y el perímetro total del arbelos es ___3___ cm.",
+      "opts": [
+        [
+          "8",
+          "4π",
+          "8π"
+        ],
+        [
+          "16",
+          "16π",
+          "32π"
+        ],
+        [
+          "12",
+          "6π",
+          "12π"
+        ],
+        [
+          "16",
+          "8π",
+          "24π"
+        ],
+        [
+          "16",
+          "8π",
+          "16π"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. $AB = AC + CB = 6 + 10 = 16$ cm.\n2. Radio mayor $= 16 \\div 2 = 8$ cm, así que el arco mayor es $8\\pi$ cm.\n3. Perímetro del arbelos: $P = \\pi \\times AB = 16\\pi$ cm (suma: $8\\pi + 3\\pi + 5\\pi = 16\\pi$)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada modificación geométrica con el efecto correcto sobre el perímetro total:",
+      "columnaA": [
+        "1. Recortar un hueco interior completo de borde 6 cm en una lámina",
+        "2. Pegar dos fichas cuadradas de lado 3 cm por un lado completo",
+        "3. Doblar una hoja dos veces y cortar un borde interior de 4 cm"
+      ],
+      "columnaB": [
+        "a) Agrega 16 cm al contorno desplegado",
+        "b) Agrega 6 cm al perímetro de la lámina",
+        "c) Reduce 6 cm respecto a la suma separada"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. El borde del hueco interior se suma al perímetro: agrega 6 cm (1b).\n2. Dos lados de 3 cm quedan ocultos: descuenta $2 \\times 3 = 6$ cm (2c).\n3. Dos dobleces crean 4 capas: $4 \\times 4 = 16$ cm agregados (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una parcela con forma de trapecio de bases 14 m y 8 m y lados oblicuos de 5 m y 5 m, se reemplaza un lado oblicuo de 5 m por una línea escalonada inscrita en un rectángulo de base 3 m y altura 4 m sin retroceder. El nuevo perímetro de la parcela en metros es",
+      "opts": [
+        "30",
+        "34",
+        "32",
+        "36",
+        "38"
+      ],
+      "correct": 1,
+      "explicacion": "1. Perímetro original del trapecio: $14 + 8 + 5 + 5 = 32$ m.\n2. Al quitar un lado oblicuo de 5 m quedan $32 - 5 = 27$ m.\n3. La línea escalonada sin retroceder aporta la suma horizontal más vertical: $3 + 4 = 7$ m.\n4. Nuevo perímetro: $27 + 7 = 34$ m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una lámina cuadrada de 12 cm de lado tiene un hueco cuadrado interior de 3 cm de lado. Luego se compara con un cuadrado de 12 cm de lado sin hueco doblado y cortado con un recorte interior de 3 cm de borde en 4 capas. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "El borde exterior del primer cuadrado mide 48 cm.",
+          "correct": true
+        },
+        {
+          "texto": "El perímetro de la primera lámina con hueco es 36 cm.",
+          "correct": false
+        },
+        {
+          "texto": "La primera lámina tiene perímetro de 60 cm.",
+          "correct": true
+        },
+        {
+          "texto": "Al desplegar la hoja doblada, el corte interior agrega 12 cm.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Borde exterior: $4 \\times 12 = 48$ cm (verdadero).\n2. El hueco interior de $4 \\times 3 = 12$ cm se suma al exterior: $48 + 12 = 60$ cm (falso 36, verdadero 60).\n3. Con 4 capas, el corte de 3 cm agrega $4 \\times 3 = 12$ cm (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un triángulo rectángulo tiene catetos de 9 cm y 12 cm. Su hipotenusa mide ___1___ cm, su perímetro es ___2___ cm y un cuadrado con ese mismo perímetro tendría lado de ___3___ cm.",
+      "opts": [
+        [
+          "15",
+          "21",
+          "7"
+        ],
+        [
+          "15",
+          "36",
+          "12"
+        ],
+        [
+          "15",
+          "36",
+          "9"
+        ],
+        [
+          "14",
+          "35",
+          "9"
+        ],
+        [
+          "18",
+          "39",
+          "10"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Pitágoras: $\\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15$ cm.\n2. Perímetro: $9 + 12 + 15 = 36$ cm.\n3. Lado del cuadrado de igual perímetro: $36 \\div 4 = 9$ cm."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada figura con la estrategia correcta para obtener su perímetro:",
+      "columnaA": [
+        "1. Escalera de 10 peldaños dentro de un rectángulo sin retroceder",
+        "2. Región de arbelos cuando el punto interior C se mueve sobre AB",
+        "3. Tres fichas cuadradas pegadas en fila por dos contactos"
+      ],
+      "columnaB": [
+        "a) Multiplicar AB por π ignorando la posición de C",
+        "b) Restar cuatro lados ocultos a la suma de perímetros",
+        "c) Calcular el doble de la suma de base y altura"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. Escalera sin retroceder equivale al rectángulo: $P = 2(b + h)$ (1c).\n2. Arbelos siempre vale $\\pi \\times AB$ sin importar C (2a).\n3. Dos contactos entre fichas ocultan 4 lados en total (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno cuadrado de diagonal $10\\sqrt{2}$ m y un terreno hexagonal regular de igual perímetro se cercan por separado. Si además se divide el lado del hexágono entre 2 para saber cuánto mide el lado de un triángulo equilátero de perímetro 3 veces ese nuevo lado, la suma numérica del perímetro del cuadrado y el del triángulo en metros es",
+      "opts": [
+        "40",
+        "45",
+        "60",
+        "55",
+        "50"
+      ],
+      "correct": 4,
+      "explicacion": "1. Perímetro del cuadrado: $P = 2\\sqrt{2} \\times 10\\sqrt{2} = 40$ m.\n2. El hexágono regular tiene 6 lados y perímetro 40 m, así que cada lado mide $40 \\div 6 = 20/3$ m.\n3. La mitad del lado es $10/3$ m.\n4. El triángulo equilátero de lado $10/3$ m tiene perímetro $3 \\times (10/3) = 10$ m.\n5. Suma solicitada: $40 + 10 = 50$ m."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un diseñador traza dos sectores circulares de radio 6 cm y ángulo central 180° cada uno, y los une por su diámetro para formar un círculo. Evalúa las afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "Cada sector de 180° equivale a un semicírculo de perímetro 6π + 12 cm.",
+          "correct": true
+        },
+        {
+          "texto": "Al unirlos, ambos diámetros quedan ocultos y se descuentan 24 cm.",
+          "correct": true
+        },
+        {
+          "texto": "El perímetro del círculo final es 12π + 24 cm.",
+          "correct": false
+        },
+        {
+          "texto": "El borde final coincide con π × d siendo d = 12 cm.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Arco de 180°: $2\\pi(6) \\times 180° \\div 360° = 6\\pi$ cm; con diámetro 12 cm da $6\\pi + 12$ cm (verdadero).\n2. Al unirlos por el diámetro de 12 cm, se ocultan 2 segmentos ($2 \\times 12 = 24$ cm) (verdadero).\n3. Perímetro final: $2(6\\pi + 12) - 24 = 12\\pi$ cm (falso que sea $12\\pi + 24$).\n4. Con $d = 12$ cm, $\\pi d = 12\\pi$ cm (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un rectángulo de 9 m por 5 m, un paralelogramo de lados 9 m y 5 m y un rombo de lado 7 m se cercan. Los dos primeros tienen perímetro ___1___ m, el rombo tiene perímetro ___2___ m y los tres cercados juntos suman ___3___ m.",
+      "opts": [
+        [
+          "28",
+          "28",
+          "84"
+        ],
+        [
+          "28",
+          "14",
+          "70"
+        ],
+        [
+          "14",
+          "28",
+          "56"
+        ],
+        [
+          "28",
+          "28",
+          "56"
+        ],
+        [
+          "28",
+          "21",
+          "77"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Rectángulo y paralelogramo: $P = 2(9 + 5) = 28$ m cada uno.\n2. Rombo: $P = 4 \\times 7 = 28$ m.\n3. Suma de los tres cercados: $28 + 28 + 28 = 84$ m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno tiene forma de triángulo rectángulo de catetos 300 cm y 400 cm. Sobre su hipotenusa AB se traza un arbelos exterior tomando un punto C cualquiera en AB. Si se retira la hipotenusa recta para dejar el contorno curvo del arbelos y se suma en centímetros los dos catetos más el arco del arbelos con $\\pi \\approx 3.14$, la parte entera más cercana al total es",
+      "opts": [
+        "1200",
+        "2270",
+        "1700",
+        "2485",
+        "2700"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por Pitágoras, la hipotenusa mide $AB = \\sqrt{300^2 + 400^2} = 500$ cm.\n2. El contorno curvo del arbelos sobre AB mide $\\pi \\times AB = 500\\pi$ cm.\n3. Usando $\\pi \\approx 3.14$: $500 \\times 3.14 = 1570$ cm.\n4. Sumando los dos catetos y el arco del arbelos: $300 + 400 + 1570 = 2270$ cm."
+    }
+  ]
+}

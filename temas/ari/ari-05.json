@@ -1,0 +1,1094 @@
+{
+  "curso": "Aritmética",
+  "tema": "Operaciones con conjuntos y Diagramas de Venn y Carroll",
+  "glosario": {
+    "Conjunto universal": "Totalidad de elementos considerados en una situación dada.",
+    "Conjuntos disjuntos": "Conjuntos que no comparten ningún elemento común.",
+    "Conjuntos comparables": "Conjuntos donde uno está incluido dentro del otro.",
+    "Cardinal": "Cantidad total de elementos distintos de un conjunto.",
+    "Complementación": "Cálculo de una parte restándola al total.",
+    "Dicotómico": "Clasificación basada en tener o no un atributo.",
+    "Intersección": "Zona común donde coinciden elementos de varios conjuntos.",
+    "Unión": "Agrupación que reúne elementos sin repetir los comunes."
+  },
+  "theory": [
+    {
+      "titulo": "Operaciones básicas",
+      "puntos": [
+        {
+          "texto": "La «unión» A ∪ B reúne elementos de A, B o ambos.",
+          "explicacion": "Se aplica cuando un elemento cumple al menos una de las condiciones planteadas. El resultado incluye tanto las zonas exclusivas como la zona común, pero cada elemento se cuenta una sola vez."
+        },
+        {
+          "texto": "La «intersección» A ∩ B agrupa elementos comunes a ambos.",
+          "explicacion": "Sirve para identificar qué elementos satisfacen dos condiciones al mismo tiempo. Solo forman parte de ella quienes pertenecen simultáneamente a A y a B."
+        },
+        {
+          "texto": "La «diferencia» A − B contiene elementos exclusivos de A.",
+          "explicacion": "Excluye de A todo elemento que también aparezca en B. El orden sí altera el resultado, porque A − B conserva la parte exclusiva de A y no la de B."
+        },
+        {
+          "texto": "La «diferencia simétrica» A Δ B excluye la intersección común.",
+          "explicacion": "Se aplica cuando se piden elementos que pertenecen exactamente a uno de los dos conjuntos. Se expresa de dos formas equivalentes: como (A − B) ∪ (B − A) o como (A ∪ B) − (A ∩ B)."
+        },
+        {
+          "texto": "El «complemento» Aᶜ reúne elementos de U fuera de A.",
+          "explicacion": "Depende siempre del conjunto universal U elegido para la situación, ya que no existe un universo absoluto. También se escribe con apóstrofo como A' y agrupa todo lo que no cumple la condición de A."
+        },
+        {
+          "texto": "En «conjuntos disjuntos» la intersección es el conjunto vacío ∅.",
+          "explicacion": "Al no existir elementos compartidos, la unión simplemente reúne ambos grupos sin riesgo de duplicar conteos. Esta separación define los casos donde las categorías son mutuamente excluyentes."
+        },
+        {
+          "texto": "Si A está incluido en B, A ∩ B es A.",
+          "explicacion": "Esta situación ocurre entre conjuntos comparables, donde todos los elementos de A ya pertenecen a B. Por la misma razón, al unirlos no se agregan elementos nuevos y A ∪ B resulta igual a B."
+        },
+        {
+          "texto": "El conector «y» en un enunciado indica intersección.",
+          "explicacion": "Exige que el elemento cumpla ambas condiciones de manera simultánea, por lo que restringe la búsqueda al área compartida por los conjuntos nombrados."
+        },
+        {
+          "texto": "El conector «o» inclusivo indica unión entre conjuntos.",
+          "explicacion": "Permite que el elemento cumpla la primera condición, la segunda o ambas a la vez. Es la traducción directa de la operación A ∪ B en problemas verbales."
+        }
+      ]
+    },
+    {
+      "titulo": "Álgebra de conjuntos",
+      "puntos": [
+        {
+          "texto": "La «idempotencia» establece que A ∪ A = A.",
+          "explicacion": "También se cumple A ∩ A = A. Funciona porque repetir un mismo conjunto no añade ni quita elementos, y se aplica al simplificar expresiones donde una misma letra aparece duplicada."
+        },
+        {
+          "texto": "La «conmutatividad» permite cambiar el orden de los conjuntos.",
+          "explicacion": "Se verifica que A ∪ B = B ∪ A y que A ∩ B = B ∩ A. Esta libertad no cambia la región resultante y resulta útil para reordenar expresiones antes de aplicar otras leyes."
+        },
+        {
+          "texto": "La «asociatividad» permite reagrupar tres conjuntos sin cambiar resultados.",
+          "explicacion": "Cumple (A ∪ B) ∪ C = A ∪ (B ∪ C) y lo mismo con la intersección. Solo es válida cuando las dos operaciones son iguales, ya que permite mover paréntesis para simplificar más rápido."
+        },
+        {
+          "texto": "La «distributividad» reparte una operación sobre otra distinta.",
+          "explicacion": "Se presenta en dos formas: A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) y A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C). Permite expandir paréntesis o extraer un conjunto común como factor."
+        },
+        {
+          "texto": "La ley de «De Morgan» niega una unión completa.",
+          "explicacion": "Establece que (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ. Funciona porque quedar fuera de la unión obliga a estar fuera de A y fuera de B al mismo tiempo, transformando la unión en intersección."
+        },
+        {
+          "texto": "La ley de «De Morgan» niega una intersección completa.",
+          "explicacion": "Establece que (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ. No pertenecer a ambos conjuntos a la vez significa faltar al menos en uno de ellos, por lo que la intersección se transforma en unión."
+        },
+        {
+          "texto": "La «absorción» reduce A ∪ (A ∩ B) al conjunto A.",
+          "explicacion": "También reduce A ∩ (A ∪ B) a A. Funciona porque A ∩ B ya está contenido dentro de A, y A siempre está contenido dentro de A ∪ B, de modo que el término compuesto no aporta elementos nuevos."
+        },
+        {
+          "texto": "La «absorción» con complemento simplifica A ∪ (Aᶜ ∩ B).",
+          "explicacion": "El resultado es A ∪ B, mientras que A ∩ (Aᶜ ∪ B) se reduce a A ∩ B. Se aplica cuando el conjunto exterior aparece negado dentro del paréntesis, eliminando el complemento repetido."
+        },
+        {
+          "texto": "La ley del «complemento» une A con Aᶜ obteniendo U.",
+          "explicacion": "En cambio, la intersección A ∩ Aᶜ resulta vacía porque ningún elemento pertenece y no pertenece a A simultáneamente. Estas dos identidades sirven para cerrar simplificaciones."
+        },
+        {
+          "texto": "El «doble complemento» (Aᶜ)ᶜ devuelve el conjunto original A.",
+          "explicacion": "Además, en los casos extremos el complemento del universo es el vacío (Uᶜ = ∅) y el complemento del vacío es el universo (∅ᶜ = U). Negar dos veces anula la inversión de pertenencia."
+        },
+        {
+          "texto": "La «diferencia» A − B equivale a A ∩ Bᶜ.",
+          "explicacion": "Reescribir una resta como intersección permite aplicar las leyes de De Morgan, distributividad y absorción sobre expresiones que originalmente contienen restas de conjuntos."
+        }
+      ]
+    },
+    {
+      "titulo": "Cardinalidad de conjuntos",
+      "puntos": [
+        {
+          "texto": "El cardinal «n(A ∪ B)» resta una vez la intersección.",
+          "explicacion": "La fórmula n(A ∪ B) = n(A) + n(B) − n(A ∩ B) corrige el doble conteo de los elementos compartidos, porque al sumar n(A) y n(B) la intersección se cuenta dos veces."
+        },
+        {
+          "texto": "Con «conjuntos disjuntos» la unión suma ambos cardinales.",
+          "explicacion": "Al ser vacía la intersección, n(A ∩ B) vale cero y la fórmula se simplifica a n(A ∪ B) = n(A) + n(B). Se aplica únicamente cuando no existe ningún elemento común."
+        },
+        {
+          "texto": "Contar «exactamente uno» resta dos veces la intersección.",
+          "explicacion": "La expresión n(A) + n(B) − 2 × n(A ∩ B) elimina por completo a los elementos compartidos tanto de n(A) como de n(B), dejando únicamente las dos zonas exclusivas."
+        },
+        {
+          "texto": "Para tres conjuntos «n(A ∪ B ∪ C)» alterna sumas y restas.",
+          "explicacion": "Suma n(A), n(B), n(C) y n(A ∩ B ∩ C), y resta las tres intersecciones dobles n(A ∩ B), n(A ∩ C) y n(B ∩ C). Este principio de inclusión-exclusión también fundamenta el cálculo de probabilidad de uniones."
+        },
+        {
+          "texto": "El «cardinal del complemento» es n(Aᶜ) = n(U) − n(A).",
+          "explicacion": "Se aplica a cualquier conjunto finito A contenido en el universo U. Permite conocer cuántos elementos no cumplen una condición cuando ya se conoce el total y los que sí la cumplen."
+        },
+        {
+          "texto": "La «unión» nunca supera al total del universo U.",
+          "explicacion": "Es una condición de validez obligatoria porque todos los elementos considerados deben pertenecer a U. Además, la unión tampoco puede ser menor que alguno de sus conjuntos individuales."
+        },
+        {
+          "texto": "La «intersección» nunca supera al menor conjunto individual.",
+          "explicacion": "Como los elementos comunes deben estar presentes en ambos grupos a la vez, la zona compartida queda limitada por el tamaño del conjunto que tiene menos elementos."
+        }
+      ]
+    },
+    {
+      "titulo": "Diagramas de Venn-Euler",
+      "puntos": [
+        {
+          "texto": "Un «diagrama de Venn» representa conjuntos con regiones cerradas.",
+          "explicacion": "Un rectángulo representa el conjunto universal U que encierra toda la situación, y los círculos u óvalos muestran cada conjunto junto con sus posibles zonas superpuestas."
+        },
+        {
+          "texto": "El diagrama de «Venn» dibuja todas las regiones posibles.",
+          "explicacion": "Incluso si alguna zona queda vacía, conserva todas las combinaciones entre conjuntos. En cambio, el diagrama de Euler dibuja solo las relaciones reales que existen en el caso, como inclusión o disjunción."
+        },
+        {
+          "texto": "Dos conjuntos generan «cuatro regiones» excluyentes en U.",
+          "explicacion": "Estas zonas representan solo A, solo B, ambos conjuntos y ninguno de los dos. Al no solaparse entre sí, la suma de las cuatro regiones siempre iguala el total del universo U."
+        },
+        {
+          "texto": "El «llenado ordenado» comienza desde la intersección más específica.",
+          "explicacion": "Primero se ubica el centro común, luego se calculan las intersecciones dobles restando ese centro, después se completan las zonas exclusivas y finalmente el exterior. Así se evita contar un mismo elemento en dos regiones."
+        },
+        {
+          "texto": "En «tres conjuntos» las intersecciones dobles excluyen el centro.",
+          "explicacion": "Al restar la intersección triple a cada intersección entre pares se obtienen quienes pertenecen exactamente a dos conjuntos. Mientras tanto, las zonas exclusivas agrupan a solo uno y la parte exterior representa ninguno."
+        }
+      ]
+    },
+    {
+      "titulo": "Diagrama de Carroll",
+      "puntos": [
+        {
+          "texto": "El «diagrama de Carroll» organiza conjuntos disjuntos en tablas.",
+          "explicacion": "Consiste en un cuadro de doble entrada que se aplica cuando las características son dicotómicas, es decir, de tipo sí o no. Evita dibujar círculos cuando los atributos no pueden solaparse."
+        },
+        {
+          "texto": "Los atributos son «excluyentes» como hombres y mujeres.",
+          "explicacion": "Cada elemento del universo encaja en una sola celda porque posee o no posee cada característica analizada, sin existir zonas de intersección entre filas paralelas o columnas paralelas."
+        },
+        {
+          "texto": "Cada fila y columna lleva su «total parcial».",
+          "explicacion": "Estos totales se anotan en los extremos de la tabla. La suma de los totales de todas las filas siempre coincide con la suma de los totales de todas las columnas, igualando el universo."
+        },
+        {
+          "texto": "La «complementación» permite hallar datos faltantes en la tabla.",
+          "explicacion": "Cuando se conoce el total de una fila o columna y uno de sus subgrupos, restar el subgrupo conocido revela automáticamente la cantidad restante de esa categoría."
+        },
+        {
+          "texto": "En «baile en parejas» suelen igualarse quienes bailan.",
+          "explicacion": "Si las personas bailan en pareja mixta, la cantidad de hombres que bailan coincide con la cantidad de mujeres que bailan, lo cual conecta ambas filas dentro de la tabla."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, el conjunto A reúne los códigos {1, 2, 3, 4} y el conjunto B reúne {3, 4, 5, 6}. Si se forma una lista con quienes pertenecen a A, a B o a ambos sin repetir elementos, la cantidad total de códigos en esa lista es",
+      "opts": [
+        "6 códigos",
+        "5 códigos",
+        "4 códigos",
+        "7 códigos",
+        "8 códigos"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: A = {1, 2, 3, 4} y B = {3, 4, 5, 6}. Relación: la unión A ∪ B reúne los elementos de ambos conjuntos sin repetir los comunes {3, 4}. Operación: A ∪ B = {1, 2, 3, 4, 5, 6}, que contiene 6 elementos. Validez: cada código figura una sola vez. Distractores: 8 suma ambos tamaños duplicando comunes; 4 y 5 omiten elementos; 7 duplica solo un común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén clasifica lotes con A = {2, 4, 6, 8, 10} y B = {4, 6, 9, 12}. Para aplicar un control especial solo a los lotes presentes en ambas clasificaciones a la vez, los códigos seleccionados forman el conjunto",
+      "opts": [
+        "{2, 8, 10}",
+        "{4, 6}",
+        "{9, 12}",
+        "{2, 4, 6, 8, 9, 10, 12}",
+        "{2, 8, 9, 10, 12}"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: A = {2, 4, 6, 8, 10} y B = {4, 6, 9, 12}. Relación: la intersección A ∩ B agrupa los elementos comunes a ambos conjuntos simultáneamente. Operación: solo 4 y 6 están en A y en B. Validez: cumple ambas condiciones. Distractores: {2, 8, 10} es A − B; {9, 12} es B − A; las otras corresponden a la unión y a la diferencia simétrica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen los registros A = {1, 3, 5, 7, 9} y B = {3, 7, 11}. Un reporte debe incluir únicamente los registros que figuran en A pero no en B, por lo que el conjunto resultante contiene",
+      "opts": [
+        "{11}",
+        "{3, 7}",
+        "{1, 5, 9}",
+        "{1, 5, 9, 11}",
+        "{1, 3, 5, 7, 9, 11}"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: A = {1, 3, 5, 7, 9} y B = {3, 7, 11}. Relación: la diferencia A − B conserva los elementos exclusivos de A. Operación: se quitan 3 y 7 de A, quedando {1, 5, 9}. Validez: ninguno pertenece a B. Distractores: {11} es B − A; {3, 7} es A ∩ B; {1, 5, 9, 11} es A Δ B; la última es A ∪ B."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos equipos tienen las fichas A = {2, 4, 6, 8} y B = {6, 8, 10, 12}. Para premiar únicamente las fichas exclusivas de un solo equipo, se evalúan los siguientes enunciados:\nI. El conjunto requerido es A Δ B = {2, 4, 10, 12}.\nII. Las fichas 6 y 8 quedan incluidas en la premiación.\nIII. Equivale a calcular (A ∪ B) − (A ∩ B).\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: A = {2, 4, 6, 8} y B = {6, 8, 10, 12}. Relación: la diferencia simétrica A Δ B equivale a (A ∪ B) − (A ∩ B) y excluye los comunes. Análisis: I es verdadero ({2, 4, 10, 12}); II es falso porque 6 y 8 pertenecen a ambos y se excluyen; III es verdadero por equivalencia. Distractores: incluyen II o descartan I o III por confundir diferencia simétrica con unión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el conjunto universal U reúne los enteros del 1 al 10 y A = {2, 4, 6, 8, 10}, el conjunto Aᶜ que agrupa los elementos de U que no pertenecen a A tiene",
+      "opts": [
+        "4 elementos",
+        "10 elementos",
+        "6 elementos",
+        "7 elementos",
+        "5 elementos"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} y A = {2, 4, 6, 8, 10}. Relación: el complemento Aᶜ reúne los elementos de U fuera de A. Operación: Aᶜ = {1, 3, 5, 7, 9}, que tiene 5 elementos. Validez: depende del universo U fijado. Distractores: 10 confunde con todo U; 4, 6 y 7 resultan de omitir o añadir elementos al restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una clasificación de libros, ningún libro de la sección A aparece en la sección B. Respecto a la relación entre ambas secciones, se concluye correctamente que",
+      "opts": [
+        "Su intersección es el vacío ∅",
+        "Su intersección es el universo U",
+        "La unión resulta igual a A",
+        "A está incluido dentro de B",
+        "La diferencia A − B es vacía"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: A y B no comparten ningún elemento. Relación: son conjuntos disjuntos, por lo que su intersección es el conjunto vacío ∅. Validez: ningún elemento satisface ambas pertenencias. Distractores: intersección igual a U, unión igual a A, inclusión o diferencia vacía corresponden a relaciones falsas o a conjuntos comparables."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Todo participante del grupo A también está inscrito en el grupo B. Si se selecciona a quienes pertenecen a ambos grupos a la vez, el conjunto obtenido coincide siempre con",
+      "opts": [
+        "El conjunto B",
+        "El conjunto A",
+        "El conjunto vacío",
+        "El complemento Aᶜ",
+        "El universo U"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: A está incluido en B (conjuntos comparables). Relación: la intersección de conjuntos comparables devuelve el conjunto contenido, A ∩ B = A. Validez: todos los elementos de A ya están en B. Distractores: B sería el resultado de la unión A ∪ B; vacío corresponde a disjuntos; Aᶜ y U no cumplen la condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una encuesta escolar se pregunta por estudiantes que practican fútbol «y» natación. Esta expresión verbal se traduce al lenguaje de conjuntos mediante la operación",
+      "opts": [
+        "F − N",
+        "F ∪ N",
+        "F ∩ N",
+        "F Δ N",
+        "Fᶜ ∩ N"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: condición con el conector «y». Relación: en los enunciados, «y» exige pertenencia simultánea a ambos grupos, es decir, intersección F ∩ N. Validez: selecciona únicamente quienes practican los dos deportes. Distractores: F ∪ N corresponde a «o» inclusivo; F − N excluye natación; F Δ N excluye ambos a la vez; Fᶜ ∩ N significa solo natación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para acceder a un beneficio basta presentar carné de biblioteca «o» constancia de matrícula en sentido inclusivo. Quienes califican corresponden a la región",
+      "opts": [
+        "B ∩ M",
+        "B − M",
+        "Bᶜ ∪ Mᶜ",
+        "B ∪ M",
+        "M − B"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: condición con «o» inclusivo. Relación: el «o» inclusivo permite cumplir la primera condición, la segunda o ambas, lo que representa la unión B ∪ M. Validez: abarca tanto exclusivos como comunes. Distractores: B ∩ M exige ambos; B − M y M − B excluyen uno; Bᶜ ∪ Mᶜ es el complemento de la intersección."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al depurar una lista duplicada de pedidos se forma la expresión (A ∪ A) ∩ A. Aplicando la ley de idempotencia, el conjunto simplificado es",
+      "opts": [
+        "∅",
+        "U",
+        "Aᶜ",
+        "A ∪ Aᶜ",
+        "A"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: expresión (A ∪ A) ∩ A. Relación: por idempotencia, A ∪ A = A y A ∩ A = A. Operación: primero A ∪ A se reduce a A, y luego A ∩ A se reduce a A. Validez: repetir un conjunto no agrega ni quita elementos. Distractores: ∅, U y Aᶜ confunden idempotencia con leyes del complemento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista cambia el orden de consulta de dos bases de datos y analiza las siguientes afirmaciones:\nI. El conjunto A ∪ B contiene lo mismo que B ∪ A.\nII. El conjunto A ∩ B contiene lo mismo que B ∩ A.\nIII. La diferencia A − B coincide siempre con B − A.\n¿Cuáles son correctas?",
+      "opts": [
+        "I y II",
+        "Solo II",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: operaciones entre dos conjuntos al invertir el orden. Relación: la conmutatividad se cumple para unión e intersección, pero no para diferencia. Análisis: I y II son verdaderas; III es falsa porque A − B conserva exclusivos de A y B − A exclusivos de B. Distractores: incluyen III o excluyen una operación conmutativa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un sistema con tres filtros iguales se evalúa (A ∩ B) ∩ C. Para reagrupar las operaciones sin alterar el conjunto final, se puede escribir",
+      "opts": [
+        "A ∪ (B ∩ C)",
+        "A ∩ (B ∩ C)",
+        "(A ∪ B) ∩ C",
+        "A ∩ (B ∪ C)",
+        "Aᶜ ∩ (B ∩ C)"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: (A ∩ B) ∩ C. Relación: la asociatividad permite mover paréntesis cuando las operaciones son iguales. Operación: (A ∩ B) ∩ C = A ∩ (B ∩ C). Validez: no altera los elementos comunes a los tres filtros. Distractores: mezclar unión con intersección exige distributividad y cambia el resultado; negar A altera el conjunto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reescribir la expresión A ∪ (B ∩ C) para factorizar o expandir sus condiciones, la forma equivalente correcta por ley distributiva es",
+      "opts": [
+        "(A ∪ B) ∪ (A ∪ C)",
+        "(A ∩ B) ∪ (A ∩ C)",
+        "(A ∪ B) ∩ (A ∪ C)",
+        "(A ∩ B) ∩ (A ∩ C)",
+        "A ∩ (B ∪ C)"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: A ∪ (B ∩ C). Relación: la distributividad reparte la unión exterior sobre la intersección interior. Operación: A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C). Validez: conserva la misma región lógica. Distractores: los demás intercambian erróneamente los símbolos de unión e intersección o repiten la misma operación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una auditoría se busca a los clientes que no cumplen la condición A ∪ B, es decir, pertenecen a (A ∪ B)ᶜ. La expresión equivalente es",
+      "opts": [
+        "Aᶜ ∪ Bᶜ",
+        "Aᶜ ∪ B",
+        "A ∩ Bᶜ",
+        "Aᶜ ∩ Bᶜ",
+        "A ∩ B"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: (A ∪ B)ᶜ. Relación: la ley de De Morgan transforma el complemento de una unión en la intersección de complementos. Operación: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ. Validez: quedar fuera de la unión obliga a faltar en ambos. Distractores: Aᶜ ∪ Bᶜ corresponde a negar una intersección; los otros niegan solo un conjunto o no niegan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para descartar únicamente a quienes no cumplen ambas metas simultáneamente, se representa (A ∩ B)ᶜ. Según De Morgan, esto equivale a",
+      "opts": [
+        "Aᶜ ∩ Bᶜ",
+        "(A ∪ B)ᶜ",
+        "A − Bᶜ",
+        "A ∪ B",
+        "Aᶜ ∪ Bᶜ"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: (A ∩ B)ᶜ. Relación: la ley de De Morgan convierte el complemento de una intersección en la unión de complementos. Operación: (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ. Validez: no cumplir ambas a la vez implica fallar al menos en una. Distractores: Aᶜ ∩ Bᶜ es el complemento de la unión; las otras no invierten correctamente la operación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reporte técnico genera la condición redundante A ∪ (A ∩ B). Al simplificarla mediante la ley de absorción básica se obtiene",
+      "opts": [
+        "A",
+        "A ∩ B",
+        "A ∪ B",
+        "B",
+        "∅"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: A ∪ (A ∩ B). Relación: por absorción, A ∪ (A ∩ B) = A porque A ∩ B ya está contenido dentro de A. Operación: unir A con una parte suya no añade elementos. Validez: funciona para cualquier par A y B. Distractores: A ∪ B agrega elementos exclusivos de B; B y A ∩ B omiten elementos propios de A."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide simplificar la condición A ∪ (Aᶜ ∩ B) para agilizar un filtro de datos. Aplicando la absorción con complemento se obtiene",
+      "opts": [
+        "A ∩ B",
+        "A ∪ B",
+        "Aᶜ ∪ B",
+        "A",
+        "B"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: A ∪ (Aᶜ ∩ B). Relación: la ley de absorción con complemento establece A ∪ (Aᶜ ∩ B) = A ∪ B. Validez: se elimina el complemento repetido dentro del paréntesis porque lo exterior ya cubre A. Distractores: A ∩ B resulta de invertir las operaciones; A y B pierden una parte válida de la unión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado un universo U y un subconjunto A, analice las siguientes igualdades:\nI. A ∪ Aᶜ = U.\nII. A ∩ Aᶜ = ∅.\nIII. A ∪ Aᶜ = ∅.\n¿Cuáles se cumplen siempre?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: un conjunto A y su complemento Aᶜ en U. Relación: por leyes del complemento, A ∪ Aᶜ = U y A ∩ Aᶜ = ∅. Análisis: I y II son verdaderas; III es falsa porque la unión de un conjunto con lo que está fuera de él cubre todo U, no el vacío. Distractores: aceptan III o rechazan una ley verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un registro niega dos veces la pertenencia a un grupo A formando (Aᶜ)ᶜ. Este resultado coincide exactamente con",
+      "opts": [
+        "Aᶜ",
+        "∅",
+        "U",
+        "A",
+        "Uᶜ"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: (Aᶜ)ᶜ. Relación: la ley del doble complemento establece que negar dos veces devuelve el conjunto original A. Validez: anula la inversión de pertenencia. Distractores: Aᶜ niega solo una vez; ∅, U y Uᶜ confunden con los casos extremos del universo y del vacío."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aplicar las leyes de De Morgan sobre la diferencia A − B, primero conviene reescribirla como una intersección equivalente, la cual es",
+      "opts": [
+        "Aᶜ ∩ B",
+        "Aᶜ ∩ Bᶜ",
+        "Aᶜ ∪ B",
+        "A ∪ Bᶜ",
+        "A ∩ Bᶜ"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: diferencia A − B. Relación: la propiedad de la diferencia indica que A − B = A ∩ Bᶜ. Validez: exige pertenecer a A y no pertenecer a B al mismo tiempo. Distractores: Aᶜ ∩ B representa B − A; las otras incluyen uniones o niegan el conjunto equivocado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un grupo de estudiantes, 24 practican vóley, 18 practican básquet y 7 practican ambos deportes. El número de estudiantes que practica al menos uno de estos deportes es",
+      "opts": [
+        "35",
+        "32",
+        "38",
+        "42",
+        "49"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: n(V) = 24, n(B) = 18, n(V ∩ B) = 7. Relación: n(V ∪ B) = n(V) + n(B) − n(V ∩ B). Operación: 24 + 18 − 7 = 35. Validez: restar 7 corrige el doble conteo. Distractores: 42 no resta la intersección; 49 la suma en vez de restar; 32 y 38 son errores de resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos turnos de laboratorio son disjuntos: 14 alumnos asisten solo en la mañana y 19 solo en la tarde. Si nadie asiste a ambos turnos, el total reunido es",
+      "opts": [
+        "5",
+        "33",
+        "28",
+        "35",
+        "38"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: conjuntos disjuntos con n(M) = 14 y n(T) = 19, n(M ∩ T) = 0. Relación: n(M ∪ T) = n(M) + n(T). Operación: 14 + 19 = 33. Validez: no hay elementos comunes que descontar. Distractores: 5 resta en vez de sumar; 28 duplica el menor; 38 duplica el mayor; 35 suma con error."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un taller, 22 inscritos llevan dibujo, 17 llevan pintura y 6 llevan ambos cursos. La cantidad de inscritos que lleva exactamente uno de los dos cursos es",
+      "opts": [
+        "21",
+        "33",
+        "27",
+        "39",
+        "45"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: n(D) = 22, n(P) = 17, n(D ∩ P) = 6. Relación: exactamente uno = n(D) + n(P) − 2 × n(D ∩ P). Operación: 22 + 17 − 2(6) = 39 − 12 = 27. Validez: excluye totalmente la zona compartida. Distractores: 33 resta la intersección una sola vez (calcula la unión); 39 no resta; 45 la suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una encuesta sobre tres revistas se sabe que n(A) = 20, n(B) = 22, n(C) = 18, n(A ∩ B) = 8, n(A ∩ C) = 6, n(B ∩ C) = 7 y n(A ∩ B ∩ C) = 3. El total en A ∪ B ∪ C es",
+      "opts": [
+        "36",
+        "39",
+        "45",
+        "42",
+        "60"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: tres conjuntos con intersecciones dadas. Relación: inclusión-exclusión suma n(A)+n(B)+n(C)+n(A∩B∩C) y resta las tres intersecciones dobles. Operación: (20+22+18) − (8+6+7) + 3 = 60 − 21 + 3 = 42. Validez: cada región queda contada una vez. Distractores: 36 resta 3 en lugar de sumar; 39 omite el +3; 60 no resta intersecciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un total de 50 trabajadores en una oficina, 32 dominan hojas de cálculo. Aplicando la relación del cardinal del complemento, quienes no dominan hojas de cálculo son",
+      "opts": [
+        "16",
+        "82",
+        "20",
+        "22",
+        "18"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: n(U) = 50 y n(A) = 32. Relación: n(Aᶜ) = n(U) − n(A). Operación: 50 − 32 = 18. Validez: divide el universo en quienes cumplen y quienes no cumplen la condición. Distractores: 82 suma en lugar de restar; 16, 20 y 22 provienen de errores aritméticos al descontar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza un grupo de 40 encuestados y obtiene n(A) = 28 y n(B) = 21. Evalúe los siguientes valores propuestos para la unión n(A ∪ B):\nI. Es válido que n(A ∪ B) = 42.\nII. Es válido que n(A ∪ B) = 25.\nIII. Es válido que n(A ∪ B) = 35.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo III",
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: n(U) = 40, n(A) = 28, n(B) = 21. Relación: la unión nunca supera a n(U) ni es menor que el mayor conjunto individual (28 ≤ n(A ∪ B) ≤ 40). Análisis: I es falso (42 > 40); II es falso (25 < 28); III es verdadero (35 está en rango). Distractores: ignoran el límite superior o inferior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en un club 19 socios practican ajedrez y 13 practican tenis de mesa, el mayor valor posible que puede alcanzar la intersección de ambos grupos es",
+      "opts": [
+        "6",
+        "13",
+        "16",
+        "19",
+        "32"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: n(A) = 19 y n(T) = 13. Relación: la intersección nunca supera al menor conjunto individual. Operación: el máximo valor posible es 13, ocurriendo cuando todos los de tenis también juegan ajedrez. Validez: no puede haber más comunes que miembros en el grupo menor. Distractores: 19 supera a T; 32 es la suma; 6 es la diferencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al organizar una encuesta mediante un diagrama de Venn, la función que cumple el rectángulo exterior que envuelve a los círculos es representar",
+      "opts": [
+        "Solo la intersección común",
+        "Únicamente elementos vacíos",
+        "El conjunto universal U",
+        "Solo conjuntos disjuntos",
+        "La diferencia simétrica total"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: estructura de un diagrama de Venn. Relación: el rectángulo encierra al conjunto universal U y contiene a todos los círculos y a quienes no pertenecen a ninguno. Validez: delimita el total del problema. Distractores: intersección, vacíos, disjuntos y diferencia simétrica corresponden a subregiones o relaciones particulares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos grupos A y B no tienen ningún elemento en común. Si se compara su representación gráfica, la diferencia correcta entre el diagrama de Venn y el de Euler es que",
+      "opts": [
+        "Venn no usa el rectángulo universal",
+        "Venn prohíbe dibujar zonas vacías",
+        "Euler dibuja siempre cuatro regiones",
+        "Euler omite la región común vacía",
+        "Euler exige solapar ambos círculos"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: dos conjuntos disjuntos. Relación: el diagrama de Venn conserva todas las regiones posibles aunque estén vacías, mientras que el de Euler dibuja solo las relaciones reales como disjunción o inclusión. Validez: refleja el uso distinto de ambos esquemas. Distractores: invierten las definiciones de Venn y Euler."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un universo de 45 asistentes representado con dos conjuntos A y B, se ubican 14 en solo A, 9 en ambos y 16 en solo B. La cantidad ubicada en la región exterior es",
+      "opts": [
+        "5",
+        "39",
+        "9",
+        "14",
+        "6"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: n(U) = 45, solo A = 14, ambos = 9, solo B = 16. Relación: las cuatro regiones excluyentes suman U. Operación: 14 + 9 + 16 = 39; luego 45 − 39 = 6. Validez: incluye las cuatro regiones sin solapamiento. Distractores: 39 es la unión; 9 y 14 repiten regiones internas; 5 es error de cálculo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un problema con tres conjuntos A, B y C se sabe que la intersección triple tiene 5 elementos y que A ∩ B tiene 12. Al iniciar el llenado ordenado del diagrama, el valor que va en la región de solo A y B es",
+      "opts": [
+        "7",
+        "5",
+        "12",
+        "17",
+        "22"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: n(A ∩ B ∩ C) = 5 y n(A ∩ B) = 12. Relación: primero se ubica el centro común y luego se resta a las intersecciones dobles. Operación: 12 − 5 = 7. Validez: evita contar a los 5 del centro dos veces. Distractores: 12 no resta el centro; 17 suma en vez de restar; 5 repite el centro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para tres conjuntos en un diagrama de Venn se conocen n(A ∩ B) = 14, n(A ∩ C) = 11, n(B ∩ C) = 10 y n(A ∩ B ∩ C) = 4. Quienes pertenecen exactamente a dos conjuntos son",
+      "opts": [
+        "18",
+        "23",
+        "27",
+        "31",
+        "35"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: tres intersecciones dobles y la intersección triple igual a 4. Relación: cada zona de solo dos se halla restando el centro común. Operación: (14 − 4) + (11 − 4) + (10 − 4) = 10 + 7 + 6 = 23. Validez: excluye a quienes están en los tres. Distractores: 35 suma las dobles sin restar; 31 resta 4 una sola vez; 27 lo resta dos veces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fábrica se desea clasificar a los empleados según sexo (hombre o mujer) y según si usan casco o no. La herramienta gráfica más adecuada para organizar estos datos disjuntos es",
+      "opts": [
+        "Una diferencia simétrica",
+        "Tres círculos superpuestos",
+        "Un diagrama de Carroll",
+        "Una ley de absorción",
+        "Un conjunto incomparable"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: atributos dicotómicos y excluyentes. Relación: el diagrama de Carroll es un cuadro de doble entrada pensado para conjuntos disjuntos de tipo sí o no. Validez: evita regiones vacías innecesarias. Distractores: círculos superpuestos son para conjuntos con posible solapamiento; los otros no son representaciones gráficas tabulares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la ubicación de los atributos en un diagrama de Carroll, analice las afirmaciones:\nI. Una misma persona puede contarse en dos filas distintas.\nII. Las columnas paralelas representan categorías excluyentes.\nIII. Cada elemento ocupa exactamente una celda interior.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: estructura de atributos excluyentes en Carroll. Relación: las filas y columnas agrupan características dicotómicas sin solapamiento. Análisis: I es falso porque duplicaría elementos; II y III son verdaderas porque las categorías son excluyentes y cada elemento va en una única celda. Distractores: validan I o descartan II o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de Carroll de una reunión, el total de hombres es 30 y el total de mujeres es 25. Si en total 24 personas bailan, la cantidad total de personas que no bailan es",
+      "opts": [
+        "24",
+        "29",
+        "55",
+        "36",
+        "31"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: total hombres = 30, total mujeres = 25, total bailan = 24. Relación: la suma total de filas iguala la suma total de columnas. Operación: total general = 30 + 25 = 55; luego no bailan = 55 − 24 = 31. Validez: ambas sumas coinciden en 55. Distractores: 55 es el total general; 24 repite quienes bailan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la columna de hombres de un diagrama de Carroll figura un total de 28 personas. Si se registra que 11 hombres usan lentes, la cantidad de hombres que no usan lentes se obtiene por complementación y es",
+      "opts": [
+        "17",
+        "16",
+        "15",
+        "19",
+        "39"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: total columna hombres = 28 y hombres con lentes = 11. Relación: por complementación se resta el subgrupo conocido al total de su columna. Operación: 28 − 11 = 17. Validez: ambos subgrupos completan exactamente los 28 hombres. Distractores: 39 suma en vez de restar; los demás son errores de resta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A una fiesta asisten 60 personas y bailan en parejas mixtas. Si 18 hombres no bailan y 14 mujeres no bailan, la cantidad de hombres que sí bailan es",
+      "opts": [
+        "12",
+        "14",
+        "16",
+        "28",
+        "32"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: n(U) = 60, no bailan = 18 + 14 = 32. Relación: en baile en parejas, hombres que bailan iguala a mujeres que bailan. Operación: total que bailan = 60 − 32 = 28; dividiendo en partes iguales resulta 28 ÷ 2 = 14. Validez: 14 hombres y 14 mujeres bailan. Distractores: 28 es el total que baila sin dividir; 32 es quienes no bailan."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un instituto de 50 estudiantes, 28 cursan inglés, 22 cursan francés y 9 no cursan ninguno de los dos idiomas. La cantidad de estudiantes que cursa exactamente uno de estos dos idiomas es",
+      "opts": [
+        "23",
+        "27",
+        "32",
+        "36",
+        "41"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos la unión restando quienes no cursan ninguno al universo: n(I ∪ F) = 50 − 9 = 41.\n2. Aplicamos inclusión-exclusión para hallar la intersección: 41 = 28 + 22 − n(I ∩ F), de donde n(I ∩ F) = 50 − 41 = 9.\n3. Calculamos exactamente uno restando dos veces la intersección: 28 + 22 − 2(9) = 50 − 18 = 32."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un analista simplifica la expresión E = (A − B) ∪ (A ∩ B) aplicando leyes del álgebra de conjuntos dentro de un universo U.",
+      "proposiciones": [
+        {
+          "texto": "Reescribir A − B como A ∩ Bᶜ permite agrupar usando distributividad.",
+          "correct": true
+        },
+        {
+          "texto": "Al aplicar distributividad queda A ∩ (Bᶜ ∪ B), equivalente a A ∩ U.",
+          "correct": true
+        },
+        {
+          "texto": "El resultado final de simplificar la expresión E es el conjunto vacío ∅.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Por propiedad de la diferencia, A − B = A ∩ Bᶜ, dando (A ∩ Bᶜ) ∪ (A ∩ B).\n2. Por distributividad inversa se obtiene A ∩ (Bᶜ ∪ B).\n3. Por ley del complemento, Bᶜ ∪ B = U, y al intersectar con A resulta A, no el vacío."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un diagrama de Venn con dos conjuntos dentro de U, si A y B son disjuntos, la intersección vale ___1___ y el cardinal de la unión es ___2___. Si además existen elementos fuera de ambos, estos corresponden a ___3___.",
+      "opts": [
+        [
+          "0",
+          "n(A) + n(B)",
+          "(A ∪ B)ᶜ"
+        ],
+        [
+          "n(U)",
+          "n(A) − n(B)",
+          "A ∩ B"
+        ],
+        [
+          "0",
+          "n(A) − n(B)",
+          "(A ∪ B)ᶜ"
+        ],
+        [
+          "1",
+          "n(A) + n(B)",
+          "A Δ B"
+        ],
+        [
+          "0",
+          "n(A) + n(B)",
+          "A ∩ B"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. En conjuntos disjuntos no hay elementos comunes, así que n(A ∩ B) = 0.\n2. Por inclusión-exclusión sin intersección, n(A ∪ B) = n(A) + n(B).\n3. Quienes quedan fuera de ambos círculos pertenecen al complemento de la unión: (A ∪ B)ᶜ."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un grupo de 65 deportistas, 30 practican natación (A), 28 ciclismo (B) y 25 atletismo (C). Si 12 practican A y B, 10 practican A y C, 9 practican B y C, y 4 practican los tres deportes, el número de deportistas que no practica ninguno es",
+      "opts": [
+        "6",
+        "9",
+        "12",
+        "15",
+        "18"
+      ],
+      "correct": 1,
+      "explicacion": "1. Aplicamos inclusión-exclusión para tres conjuntos: n(A ∪ B ∪ C) = (30 + 28 + 25) − (12 + 10 + 9) + 4 = 83 − 31 + 4 = 56.\n2. Hallamos el complemento respecto al universo U = 65: n((A ∪ B ∪ C)ᶜ) = 65 − 56 = 9."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de conjuntos con la operación o diagrama que resuelve correctamente el conteo:",
+      "columnaA": [
+        "1. Hombres y mujeres que usan o no uniforme",
+        "2. Elementos que están en A o B, pero no en ambos",
+        "3. Estudiantes que no practican ni fútbol ni básquet"
+      ],
+      "columnaB": [
+        "a) (F ∪ B)ᶜ = Fᶜ ∩ Bᶜ",
+        "b) Diagrama de Carroll",
+        "c) Diferencia simétrica A Δ B"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Sexo y uso de uniforme son atributos dicotómicos excluyentes, por lo que corresponde un diagrama de Carroll (1b).\n2. Elementos exclusivos de uno solo corresponden a A Δ B (2c).\n3. No practicar ninguno equivale a (F ∪ B)ᶜ, que por De Morgan es Fᶜ ∩ Bᶜ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un restaurante recibe 80 comensales que bailan en parejas mixtas durante una cena. Se observa que 22 hombres y 18 mujeres no bailan. Respecto a la distribución total en la tabla de Carroll, el total de mujeres presentes es",
+      "opts": [
+        "20",
+        "28",
+        "34",
+        "38",
+        "42"
+      ],
+      "correct": 3,
+      "explicacion": "1. Quienes no bailan suman 22 + 18 = 40.\n2. Por complementación sobre el total de 80, quienes bailan son 80 − 40 = 40.\n3. En baile en parejas mixtas se igualan hombres y mujeres que bailan: 40 ÷ 2 = 20 mujeres bailan.\n4. El total de mujeres es 20 + 18 = 38."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una biblioteca se revisan dos colecciones A y B donde A está incluido en B. Sobre las operaciones y cardinales resultantes se afirma:\nI. La intersección n(A ∩ B) es igual a n(A).\nII. La diferencia A − B resulta ser el conjunto vacío ∅.\nIII. La unión n(A ∪ B) es igual a n(A) + n(B).\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Si A está incluido en B, todo elemento de A ya está en B, así que A ∩ B = A (I verdadera) y A − B = ∅ (II verdadera).\n2. Para la unión se cumple n(A ∪ B) = n(B), no la suma, porque solo se suman si fueran disjuntos (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una empresa clasifica a 100 trabajadores mediante un diagrama de Venn de dos conjuntos: capacitación en seguridad (S) y primeros auxilios (P), donde n(S) = 60, n(P) = 55 y n(S ∩ P) = 25.",
+      "proposiciones": [
+        {
+          "texto": "La cantidad de trabajadores en S ∪ P es 90.",
+          "correct": true
+        },
+        {
+          "texto": "Quienes no llevan ninguna capacitación son 10 trabajadores.",
+          "correct": true
+        },
+        {
+          "texto": "La cantidad que lleva exactamente una capacitación es 65.",
+          "correct": true
+        },
+        {
+          "texto": "Es posible que la intersección n(S ∩ P) sea igual a 58.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. n(S ∪ P) = 60 + 55 − 25 = 90 (verdadero).\n2. Complemento: 100 − 90 = 10 (verdadero).\n3. Exactamente uno: 60 + 55 − 2(25) = 65 (verdadero).\n4. La intersección nunca supera al menor conjunto (55), por lo que 58 es imposible (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para negar la condición de cumplir A o B se escribe ___1___. Por ley de De Morgan, esto equivale a ___2___, lo que gráficamente representa la región ___3___ del diagrama de Venn.",
+      "opts": [
+        [
+          "(A ∩ B)ᶜ",
+          "Aᶜ ∪ Bᶜ",
+          "central"
+        ],
+        [
+          "(A ∪ B)ᶜ",
+          "Aᶜ ∩ Bᶜ",
+          "exterior"
+        ],
+        [
+          "(A ∪ B)ᶜ",
+          "Aᶜ ∪ Bᶜ",
+          "exterior"
+        ],
+        [
+          "(A ∩ B)ᶜ",
+          "Aᶜ ∩ Bᶜ",
+          "exclusiva"
+        ],
+        [
+          "A − B",
+          "A ∩ Bᶜ",
+          "exterior"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Cumplir A o B es la unión A ∪ B; su negación es (A ∪ B)ᶜ.\n2. Por la ley de De Morgan, (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ.\n3. En el diagrama de Venn, esta región corresponde a la zona exterior fuera de ambos círculos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada expresión algebraica de conjuntos con su resultado simplificado usando las leyes correspondientes:",
+      "columnaA": [
+        "1. A ∪ (Aᶜ ∩ B)",
+        "2. (A ∩ B)ᶜ",
+        "3. A ∪ (A ∩ B)"
+      ],
+      "columnaB": [
+        "a) Aᶜ ∪ Bᶜ",
+        "b) A",
+        "c) A ∪ B"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por absorción con complemento, A ∪ (Aᶜ ∩ B) = A ∪ B (1c).\n2. Por ley de De Morgan, (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ (2a).\n3. Por absorción básica, A ∪ (A ∩ B) = A (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un congreso de 70 profesionales, 8 no hablan inglés (A), portugués (B) ni francés (C). Además, n(A) = 32, n(B) = 30, n(C) = 26, n(A ∩ B) = 11, n(A ∩ C) = 10 y n(B ∩ C) = 9. La cantidad que habla exactamente dos de estos idiomas es",
+      "opts": [
+        "12",
+        "15",
+        "18",
+        "22",
+        "26"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos la unión: n(A ∪ B ∪ C) = 70 − 8 = 62.\n2. Usamos inclusión-exclusión para despejar el centro: 62 = (32 + 30 + 26) − (11 + 10 + 9) + n(A ∩ B ∩ C) = 88 − 30 + x, así que x = 62 − 58 = 4.\n3. Sumamos las tres zonas de solo dos restando el centro a cada doble: (11 − 4) + (10 − 4) + (9 − 4) = 7 + 6 + 5 = 18."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta simplificar la expresión [(A ∪ B)ᶜ]ᶜ ∩ (A ∪ Aᶜ). Al revisar su procedimiento se plantean los siguientes enunciados:\nI. Por doble complemento, [(A ∪ B)ᶜ]ᶜ equivale a A ∪ B.\nII. Por ley del complemento, A ∪ Aᶜ equivale al universo U.\nIII. La simplificación final correcta es A ∩ B.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Negar dos veces la unión devuelve A ∪ B (I verdadera).\n2. Unir A con su complemento devuelve U (II verdadera).\n3. Al intersectar (A ∪ B) con U el resultado es A ∪ B, no A ∩ B (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se construye un diagrama de Carroll para 90 estudiantes divididos en hombres y mujeres que aprueban o desaprueban un curso, donde 40 son mujeres, 60 aprobaron en total y 25 mujeres aprobaron.",
+      "proposiciones": [
+        {
+          "texto": "La cantidad de hombres presentes en el curso es 50.",
+          "correct": true
+        },
+        {
+          "texto": "Por complementación, 15 mujeres desaprobaron el curso.",
+          "correct": true
+        },
+        {
+          "texto": "La cantidad de hombres que aprobaron es 35.",
+          "correct": true
+        },
+        {
+          "texto": "El total de personas que desaprobaron supera a quienes aprobaron.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Total hombres: 90 − 40 = 50 (verdadero).\n2. Mujeres que desaprueban: 40 − 25 = 15 (verdadero).\n3. Hombres que aprueban: 60 − 25 = 35 (verdadero).\n4. Desaprueban 90 − 60 = 30, que es menor que 60 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al llenar un diagrama de Venn con tres conjuntos, primero se ubica la ___1___; luego se restan esos elementos a cada ___2___; y finalmente, si sobran elementos dentro del rectángulo, estos se colocan en ___3___.",
+      "opts": [
+        [
+          "intersección triple",
+          "intersección doble",
+          "la zona exterior"
+        ],
+        [
+          "zona exclusiva",
+          "intersección triple",
+          "el centro"
+        ],
+        [
+          "intersección triple",
+          "zona exclusiva",
+          "el centro"
+        ],
+        [
+          "intersección doble",
+          "intersección triple",
+          "la zona exterior"
+        ],
+        [
+          "zona exclusiva",
+          "intersección doble",
+          "el centro"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El llenado ordenado comienza en la intersección más específica: la intersección triple.\n2. Luego se resta el centro común a cada intersección doble.\n3. Finalmente, los elementos que no pertenecen a ningún conjunto se colocan en la zona exterior del rectángulo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada paso de la resolución con la propiedad o regla que lo justifica:",
+      "columnaA": [
+        "1. Pasar de A − B a A ∩ Bᶜ",
+        "2. Pasar de A ∩ (B ∪ C) a (A ∩ B) ∪ (A ∩ C)",
+        "3. Hallar n(Aᶜ) restando n(A) al total n(U)"
+      ],
+      "columnaB": [
+        "a) Ley distributiva",
+        "b) Cardinal del complemento",
+        "c) Propiedad de la diferencia"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Reescribir la resta como intersección con el complemento usa la propiedad de la diferencia (1c).\n2. Repartir la intersección sobre la unión usa la ley distributiva (2a).\n3. Restar n(A) al universo n(U) calcula el cardinal del complemento (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "De un grupo de 90 postulantes, 48 postulan a ingeniería (A), 42 a ciencias (B) y 15 no postulan a ninguna de estas dos áreas. Aplicando el complemento, inclusión-exclusión y la definición de diferencia simétrica, la cantidad en A Δ B es",
+      "opts": [
+        "45",
+        "52",
+        "60",
+        "68",
+        "75"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos la unión por complemento: n(A ∪ B) = 90 − 15 = 75.\n2. Calculamos la intersección: n(A ∩ B) = 48 + 42 − 75 = 15.\n3. Aplicamos A Δ B = (A ∪ B) − (A ∩ B): 75 − 15 = 60 (equivale a 33 en solo A más 27 en solo B)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una verificación de datos sobre dos conjuntos A y B dentro de U = 50, se reportan n(A) = 32, n(B) = 26 y n(A ∪ B) = 55. Respecto a la consistencia de este reporte se evalúa:\nI. El valor reportado de la unión viola la condición de validez respecto a U.\nII. Con esos totales, n(A ∩ B) tendría que ser al menos 8 para no superar U.\nIII. Como máximo, la intersección entre A y B puede valer 26.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. I es verdadera: la unión (55) nunca puede superar al universo U (50).\n2. II es verdadera: como 32 + 26 = 58 y la unión no puede pasar de 50, la intersección debe ser al menos 58 − 50 = 8.\n3. III es verdadera: la intersección nunca supera al menor conjunto individual (26)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos conjuntos A y B son representados en un diagrama de Euler dentro de un universo U, y se sabe que además cumplen la relación A − B = A.",
+      "proposiciones": [
+        {
+          "texto": "La condición A − B = A implica que A y B son conjuntos disjuntos.",
+          "correct": true
+        },
+        {
+          "texto": "En consecuencia, el cardinal de la unión es n(A) + n(B).",
+          "correct": true
+        },
+        {
+          "texto": "La diferencia simétrica A Δ B coincide con la unión A ∪ B.",
+          "correct": true
+        },
+        {
+          "texto": "En el diagrama de Euler los círculos de A y B deben solaparse.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Si quitar B no afecta a A, no tienen elementos comunes, por lo que son disjuntos (verdadero).\n2. Al ser disjuntos, n(A ∪ B) = n(A) + n(B) (verdadero).\n3. Como la intersección es vacía, A Δ B = (A ∪ B) − ∅ = A ∪ B (verdadero).\n4. El diagrama de Euler no dibuja solapamiento cuando los conjuntos son disjuntos (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al simplificar (Aᶜ ∪ B)ᶜ mediante la ley de De Morgan y el doble complemento se obtiene ___1___, que por la propiedad de la diferencia equivale a ___2___. Si A y B son disjuntos, este resultado coincide con ___3___.",
+      "opts": [
+        [
+          "A ∩ Bᶜ",
+          "A − B",
+          "A"
+        ],
+        [
+          "Aᶜ ∩ B",
+          "B − A",
+          "B"
+        ],
+        [
+          "A ∩ Bᶜ",
+          "B − A",
+          "A"
+        ],
+        [
+          "A ∪ Bᶜ",
+          "A − B",
+          "∅"
+        ],
+        [
+          "A ∩ Bᶜ",
+          "A − B",
+          "∅"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por De Morgan y doble complemento: (Aᶜ ∪ B)ᶜ = (Aᶜ)ᶜ ∩ Bᶜ = A ∩ Bᶜ.\n2. Por propiedad de la diferencia, A ∩ Bᶜ equivale a A − B.\n3. Si A y B son disjuntos, quitar B no quita nada de A, así que resulta A."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición verificada en un problema de conteo con la inferencia válida que se desprende de ella:",
+      "columnaA": [
+        "1. n(A ∩ B) = 0",
+        "2. n(A ∩ B) = n(A) y n(A) < n(B)",
+        "3. n(A ∪ B) = n(U)"
+      ],
+      "columnaB": [
+        "a) La zona exterior (A ∪ B)ᶜ es vacía",
+        "b) A y B son disjuntos",
+        "c) A está incluido en B y B − A no es vacío"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Intersección de cardinal cero significa ausencia de elementos comunes, es decir, disjuntos (1b).\n2. Si toda A está en la intersección y es menor que B, A está incluida en B quedando elementos en B − A (2c).\n3. Si la unión iguala al universo, no quedan elementos fuera de los círculos (3a)."
+    }
+  ]
+}

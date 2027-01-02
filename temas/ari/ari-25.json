@@ -1,0 +1,936 @@
+{
+  "curso": "Aritmética",
+  "tema": "Reparto proporcional",
+  "glosario": {
+    "índice de reparto": "Número que determina la proporción de cada parte.",
+    "constante de proporcionalidad": "Cociente o producto fijo entre parte e índice.",
+    "inverso multiplicativo": "Recíproco de un número distinto de cero.",
+    "mínimo común múltiplo": "Menor múltiplo común positivo entre varios denominadores.",
+    "índice efectivo": "Factor único al combinar relaciones por participante.",
+    "capital único": "Suma de aportes expresados en igual unidad temporal.",
+    "ganancia neta": "Utilidad real tras recuperar el capital inicial."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto general",
+      "puntos": [
+        {
+          "texto": "El «reparto proporcional» distribuye una cantidad total en partes proporcionales.",
+          "explicacion": "Esta operación toma un total conocido y lo divide entre varios destinatarios siguiendo una relación matemática fija, en lugar de asignar cantidades iguales sin criterio."
+        },
+        {
+          "texto": "Los números de referencia reciben el nombre de «índices de reparto».",
+          "explicacion": "También actúan como factores que fijan cuánto corresponde a cada parte según su relación con el total; un cambio en estos valores modifica la distribución obtenida."
+        },
+        {
+          "texto": "El reparto aplica la relación entre «magnitudes proporcionales».",
+          "explicacion": "Se apoya en una serie de razones iguales entre las cantidades repartidas y sus respectivos factores, de modo que todas las partes obedecen la misma proporción."
+        },
+        {
+          "texto": "La «suma de las partes» recupera la cantidad total repartida.",
+          "explicacion": "Esta igualdad sirve como control básico de consistencia, ya que el total no debe aumentar ni reducirse al concluir la distribución entre los participantes."
+        }
+      ]
+    },
+    {
+      "titulo": "Reparto simple directo",
+      "puntos": [
+        {
+          "texto": "Cada parte varía directamente con su único «índice positivo».",
+          "explicacion": "Se aplica cuando a un mayor índice le corresponde una mayor parte en la misma proporción, y a un menor índice le corresponde una parte menor."
+        },
+        {
+          "texto": "La «constante» divide el total entre la suma de índices.",
+          "explicacion": "Se expresa como $k = \\frac{N}{a + b + c}$, donde $N$ es el total repartido y $a$, $b$, $c$ son los índices; funciona porque el total equivale a la suma de cada índice multiplicado por la misma constante."
+        },
+        {
+          "texto": "Cada parte multiplica la constante por su respectivo «índice».",
+          "explicacion": "Se calcula como $\\text{parte} = k \\times \\text{índice}$, asegurando que cada destinatario reciba exactamente tantas unidades de $k$ como indica su factor de referencia."
+        },
+        {
+          "texto": "Los «índices» admiten multiplicarse o dividirse por una constante positiva.",
+          "explicacion": "Esta simplificación no altera el reparto final porque mantiene intactas las razones entre las partes; permite trabajar con números más pequeños y fáciles de operar sin perder exactitud."
+        }
+      ]
+    },
+    {
+      "titulo": "Reparto simple inverso",
+      "puntos": [
+        {
+          "texto": "Cada parte varía inversamente con su «índice de inversión».",
+          "explicacion": "Se aplica cuando un índice mayor exige asignar una parte menor en proporción contraria, y un índice menor recibe una parte mayor."
+        },
+        {
+          "texto": "Cada índice se reemplaza por su «inverso multiplicativo».",
+          "explicacion": "Sustituir cada valor por su recíproco transforma la relación inversa en un reparto simple directo equivalente, permitiendo aplicar las mismas reglas de distribución proporcional."
+        },
+        {
+          "texto": "Los recíprocos se homogeneizan con el «mínimo común múltiplo».",
+          "explicacion": "Se usa el mínimo común múltiplo de los denominadores para convertir las fracciones en otras equivalentes con denominador común, y después se reparte directamente respecto a los numeradores enteros."
+        },
+        {
+          "texto": "La «constante» divide el total entre la suma de inversos.",
+          "explicacion": "Se expresa como $k = \\frac{N}{\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}}$, donde $a$, $b$, $c$ son los índices originales; funciona al tratar los recíprocos como nuevos índices de un reparto directo."
+        }
+      ]
+    },
+    {
+      "titulo": "Reparto compuesto",
+      "puntos": [
+        {
+          "texto": "El reparto compuesto combina «índices directos» con índices inversos.",
+          "explicacion": "Se aplica cuando la cantidad que recibe cada participante depende simultáneamente de dos o más factores con distintos tipos de proporcionalidad."
+        },
+        {
+          "texto": "Cada participante obtiene un único «índice efectivo».",
+          "explicacion": "Este factor se forma multiplicando los índices directos por el inverso multiplicativo de los índices inversos correspondientes a esa misma persona o grupo."
+        },
+        {
+          "texto": "El cálculo final usa un «reparto simple directo» con índices efectivos.",
+          "explicacion": "Una vez concentradas las condiciones en un solo índice por participante, la distribución se comporta como un reparto directo ordinario sin necesidad de separar los factores."
+        },
+        {
+          "texto": "No se deben sumar los «factores» por separado.",
+          "explicacion": "Sumar por un lado los factores directos y por otro los inversos rompe el vínculo entre los datos que pertenecen a cada participante individual."
+        },
+        {
+          "texto": "Las fracciones resultantes se homogeneizan con un «común denominador».",
+          "explicacion": "Llevar los índices efectivos fraccionarios a un mismo denominador permite descartarlo y efectuar el reparto directamente entre los numeradores enteros obtenidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Comprobación del reparto",
+      "puntos": [
+        {
+          "texto": "En reparto directo el cociente entre parte e índice es «constante».",
+          "explicacion": "La relación $\\frac{\\text{parte}}{\\text{índice original}}$ mantiene el mismo valor para todos los participantes, lo que confirma que se respetó la razón directa."
+        },
+        {
+          "texto": "En reparto inverso el producto entre parte e índice es «constante».",
+          "explicacion": "La relación $\\text{parte} \\times \\text{índice original}$ arroja igual resultado en cada participante, verificando que un índice mayor produjo una parte proporcionalmente menor."
+        },
+        {
+          "texto": "En reparto compuesto el cociente con el «índice efectivo» es constante.",
+          "explicacion": "La relación $\\frac{\\text{parte}}{\\text{índice efectivo}}$ permanece fija para cada participante, demostrando que las condiciones directas e inversas se integraron correctamente."
+        }
+      ]
+    },
+    {
+      "titulo": "Regla de compañía",
+      "puntos": [
+        {
+          "texto": "La «regla de compañía» reparte ganancias o pérdidas entre socios.",
+          "explicacion": "Es un caso particular del reparto proporcional aplicado a sociedades comerciales, donde se consideran el capital aportado y el tiempo como magnitudes directamente proporcionales al resultado."
+        },
+        {
+          "texto": "Con «tiempo constante» la ganancia es proporcional solo al capital.",
+          "explicacion": "La relación $\\frac{\\text{ganancia}}{\\text{capital}} = k$ aplica cuando todos los socios mantienen su aporte durante el mismo periodo, por lo que el tiempo deja de diferenciar las partes."
+        },
+        {
+          "texto": "Con «capital constante» la ganancia es proporcional solo al tiempo.",
+          "explicacion": "La relación $\\frac{\\text{ganancia}}{\\text{tiempo}} = k$ aplica cuando todos los socios aportan la misma suma inicial, de modo que únicamente la duración define la proporción."
+        },
+        {
+          "texto": "Con capital y tiempo variables se usa su «producto».",
+          "explicacion": "La relación $\\frac{\\text{ganancia}}{\\text{capital} \\times \\text{tiempo}} = k$ integra ambos factores en un índice efectivo directo para cada socio."
+        },
+        {
+          "texto": "El «capital único» suma aportes en igual unidad de tiempo.",
+          "explicacion": "Permite unificar distintos montos invertidos por un socio en periodos equivalentes antes de comparar su participación con la de los demás."
+        },
+        {
+          "texto": "La «ganancia neta» indica utilidad real tras recuperar el capital.",
+          "explicacion": "Distingue el beneficio efectivo obtenido en la operación frente al dinero que el socio simplemente recuperó de su inversión inicial."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa debe distribuir S/ 600 entre tres áreas según sus metas alcanzadas: 1, 2 y 3 metas. Si en lugar de repartir S/ 200 a cada área se aplica un reparto proporcional, la característica que distingue esta distribución es que",
+      "opts": [
+        "cada área recibe una parte distinta según su índice",
+        "todas las áreas reciben exactamente la misma cantidad",
+        "el monto total aumenta al considerar las metas",
+        "las metas se ignoran para evitar diferencias",
+        "solo el área con más metas cobra"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: total de S/ 600 y metas 1, 2 y 3. 2. Se aplica la noción de reparto proporcional, que asigna partes según una relación fija y no en montos iguales. 3. Al depender de los índices, cada área recibe un monto proporcional a sus metas. 4. La respuesta correcta refleja esa distribución diferenciada. 5. Los distractores confunden reparto proporcional con reparto igualitario, alteran el total, ignoran los índices o excluyen participantes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reparte un presupuesto de S/ 900 entre tres proyectos con prioridades 2, 3 y 4. Si posteriormente la prioridad del tercer proyecto sube a 5 manteniendo el presupuesto fijo, los números 2, 3 y 5 cumplen la función de",
+      "opts": [
+        "fijar las partes iguales del reparto",
+        "indicar el monto total por distribuir",
+        "establecer la proporción de cada parte",
+        "anular la diferencia entre proyectos",
+        "reemplazar la suma de las partes"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: presupuesto de S/ 900 y prioridades 2, 3 y 5. 2. Los números de referencia son índices de reparto. 3. Su función es determinar la proporción que corresponde a cada parte; al cambiar uno de ellos, cambia la distribución. 4. Por eso fijan la proporción. 5. Los distractores los confunden con reparto igualitario, monto total, anulación de diferencias o reemplazo de la suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al repartir una bonificación según la producción de tres trabajadores, se verifica que los montos obtenidos y sus producciones forman una serie de razones iguales. Esta condición demuestra que el reparto se sustenta en",
+      "opts": [
+        "la igualdad exacta de los montos",
+        "la resta sucesiva de las producciones",
+        "el reemplazo del total por índices",
+        "la eliminación de las razones individuales",
+        "la relación entre magnitudes proporcionales"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato relevante: serie de razones iguales entre montos y producciones. 2. El reparto proporcional se apoya en magnitudes proporcionales. 3. Al formar una serie de razones iguales, todas las partes obedecen la misma proporción respecto a sus factores. 4. Esto valida la opción de magnitudes proporcionales. 5. Los distractores contradicen la existencia de razones iguales o proponen operaciones ajenas al concepto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante distribuye S/ 750 entre tres personas y obtiene S/ 180, S/ 240 y S/ 300. Antes de entregar el dinero evalúa los resultados.\nI. El control básico de consistencia no se cumple.\nII. Faltan S/ 30 para recuperar el total repartido.\nIII. La distribución es válida porque las partes son distintas.\nSon correctos los enunciados:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "Solo II",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: total S/ 750 y partes 180, 240 y 300. 2. La suma de las partes debe recuperar exactamente el total. 3. 180 + 240 + 300 = 720, y 750 - 720 = 30. 4. I es verdadero porque no se cumple el control; II es verdadero porque faltan S/ 30; III es falso porque que sean distintas no garantiza recuperar el total. 5. Por ello la respuesta es I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres socios reciben utilidades de forma directamente proporcional a sus aportes de 2, 5 y 8 mil soles. Considerando la regla del reparto simple directo, se afirma necesariamente que",
+      "opts": [
+        "quien aportó 2 recibe la mayor parte",
+        "quien aportó 5 recibe la menor parte",
+        "todos reciben igual parte de utilidad",
+        "quien aportó 8 recibe la mayor parte",
+        "el aporte menor duplica al mayor"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: aportes 2, 5 y 8 mil soles en reparto directo. 2. En el reparto simple directo cada parte varía directamente con su índice positivo. 3. A mayor índice corresponde mayor parte en la misma proporción. 4. Como 8 es el mayor índice, quien aportó 8 recibe más. 5. Los distractores invierten la relación, la hacen igualitaria o asignan falsos órdenes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea repartir S/ 450 en forma directamente proporcional a 2, 3 y 4. Para determinar la constante de proporcionalidad que rige la distribución, el valor que se obtiene es",
+      "opts": [
+        "S/ 50",
+        "S/ 45",
+        "S/ 75",
+        "S/ 90",
+        "S/ 150"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $N = 450$, índices 2, 3 y 4. 2. Se usa $k = \\frac{N}{a + b + c}$. 3. Suma de índices: 2 + 3 + 4 = 9; entonces $k = \\frac{450}{9} = 50$. 4. El valor S/ 50 cumple que $2(50)+3(50)+4(50)=450$. 5. Distractores: S/ 45 divide entre 10; S/ 75 divide entre 6; S/ 90 divide entre 5; S/ 150 divide entre 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un reparto directamente proporcional se halló que la constante es $k = 35$. Si dos participantes tienen índices 4 y 7 respectivamente, la diferencia entre la parte mayor y la parte menor es",
+      "opts": [
+        "S/ 70",
+        "S/ 140",
+        "S/ 105",
+        "S/ 245",
+        "S/ 385"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $k = 35$, índices 4 y 7. 2. Cada parte se obtiene con $\\text{parte} = k \\times \\text{índice}$. 3. Parte menor: $35 \\times 4 = 140$; parte mayor: $35 \\times 7 = 245$; diferencia: $245 - 140 = 105$. 4. Es válido porque ambos factores comparten la misma constante $k$. 5. Distractores: S/ 140 y S/ 245 son partes individuales; S/ 385 es la suma; S/ 70 resta 1 al índice."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reparten S/ 600 en partes directamente proporcionales a 30, 45 y 75. Un estudiante divide los tres índices entre 15 y obtiene 2, 3 y 5.\nI. El reparto final no se altera al dividir por 15.\nII. Las razones entre las partes permanecen intactas.\nIII. La parte intermedia resulta S/ 180.\nSon correctos los enunciados:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $N = 600$, índices 30, 45 y 75 simplificados a 2, 3 y 5. 2. Los índices admiten dividirse por una constante positiva sin alterar el reparto. 3. Suma simplificada: 2 + 3 + 5 = 10; $k = 600/10 = 60$; parte intermedia: $3 \\times 60 = 180$. 4. I, II y III son correctos porque la simplificación preserva las razones y entrega S/ 180. 5. Las demás combinaciones omiten enunciados verdaderos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un premio de S/ 500 se distribuye inversamente proporcional al número de faltas de tres empleados: 1, 3 y 6 faltas. Según la regla del reparto simple inverso, la distribución correcta exige que",
+      "opts": [
+        "quien tuvo 6 faltas reciba más",
+        "quien tuvo 1 falta reciba más",
+        "quien tuvo 1 falta reciba menos",
+        "los tres reciban el mismo monto",
+        "quien tuvo 3 faltas reciba menos"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: premio S/ 500 e índices de inversión 1, 3 y 6. 2. En reparto inverso cada parte varía inversamente con su índice. 3. Un índice menor produce una parte mayor en proporción contraria. 4. Como 1 es el menor índice, ese empleado recibe más. 5. Los distractores aplican relación directa, igualitaria o confunden el menor índice."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para repartir una cantidad de manera inversamente proporcional a los números 2, 5 y 8, el primer paso operativo que transforma el problema en un reparto directo equivalente consiste en",
+      "opts": [
+        "restar los números del monto total",
+        "elevar al cuadrado cada índice dado",
+        "multiplicar todos los índices entre sí",
+        "reemplazar cada índice por su recíproco",
+        "promediar los índices antes de repartir"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: índices 2, 5 y 8 en reparto inverso. 2. Se sustituye cada índice por su inverso multiplicativo. 3. Al usar $\\frac{1}{2}$, $\\frac{1}{5}$ y $\\frac{1}{8}$, la relación inversa se transforma en un reparto simple directo equivalente. 4. Así se pueden aplicar las reglas del reparto directo. 5. Los distractores proponen operaciones que no convierten la relación inversa en directa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reparten S/ 540 inversamente proporcional a 3, 4 y 6. Al homogeneizar sus inversos multiplicativos con el mínimo común múltiplo de los denominadores, la mayor parte que corresponde entregar es",
+      "opts": [
+        "S/ 120",
+        "S/ 180",
+        "S/ 240",
+        "S/ 216",
+        "S/ 270"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $N = 540$, índices 3, 4 y 6. 2. Inversos: $\\frac{1}{3}, \\frac{1}{4}, \\frac{1}{6}$; el mínimo común múltiplo de 3, 4 y 6 es 12. 3. Al homogeneizar se obtienen numeradores 4, 3 y 2 (suma 9); $k = 540/9 = 60$; mayor parte: $4 \\times 60 = 240$. 4. Corresponde al índice original 3. 5. Distractores: S/ 120 y S/ 180 son las otras partes; S/ 216 divide mal; S/ 270 supone la mitad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un reparto inversamente proporcional a 2 y 5 se distribuye un total de S/ 280. Usando la expresión de la constante que divide el total entre la suma de inversos, el valor de dicha constante es",
+      "opts": [
+        "S/ 400",
+        "S/ 80",
+        "S/ 140",
+        "S/ 200",
+        "S/ 40"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $N = 280$, índices 2 y 5. 2. Fórmula: $k = \\frac{N}{\\frac{1}{a} + \\frac{1}{b}}$. 3. Suma de inversos: $\\frac{1}{2} + \\frac{1}{5} = \\frac{7}{10}$; entonces $k = \\frac{280}{7/10} = 400$. 4. Las partes son $400 \\times \\frac{1}{2} = 200$ y $400 \\times \\frac{1}{5} = 80$, sumando 280. 5. Distractores: S/ 40 divide entre 7 (directo); S/ 80 y S/ 200 son las partes; S/ 140 divide entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa asigna bonos que dependen a la vez de las horas trabajadas (a más horas, más bono) y de los atrasos (a más atrasos, menos bono). Esta situación corresponde a un",
+      "opts": [
+        "reparto simple directo únicamente",
+        "reparto simple inverso únicamente",
+        "reparto igualitario sin índices",
+        "reparto compuesto con ambos factores",
+        "control exclusivo de la suma total"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: horas trabajadas (directo) y atrasos (inverso). 2. El reparto compuesto combina índices directos e inversos simultáneamente para cada participante. 3. Al existir dos factores con distinto tipo de proporcionalidad, no basta un reparto simple. 4. Por eso se clasifica como reparto compuesto. 5. Los distractores omiten uno de los factores o anulan la proporcionalidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un reparto compuesto, dos participantes tienen índices directos 3 y 4, e índices inversos 2 y 3 respectivamente. Los índices efectivos individuales antes de homogeneizar son",
+      "opts": [
+        "6 y 12",
+        "3/2 y 4/3",
+        "2/3 y 3/4",
+        "5 y 7",
+        "1 y 1"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: directos 3 y 4; inversos 2 y 3. 2. El índice efectivo multiplica cada índice directo por el inverso multiplicativo del índice inverso del mismo participante. 3. Primero: $3 \\times \\frac{1}{2} = \\frac{3}{2}$; segundo: $4 \\times \\frac{1}{3} = \\frac{4}{3}$. 4. Así se concentra cada participante en un solo factor. 5. Distractores: 6 y 12 multiplican sin invertir; 2/3 y 3/4 invierten al revés; 5 y 7 suman; 1 y 1 restan."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras calcular y homogeneizar los índices efectivos de dos equipos, se obtienen 9 y 8. Para repartir S/ 340 entre ellos, el procedimiento correcto que entrega el monto del primer equipo es",
+      "opts": [
+        "división igualitaria dando S/ 170",
+        "reparto simple inverso dando S/ 160",
+        "reparto simple directo dando S/ 160",
+        "reparto simple inverso dando S/ 180",
+        "reparto simple directo dando S/ 180"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: índices efectivos 9 y 8, total S/ 340. 2. El cálculo final con índices efectivos es siempre un reparto simple directo. 3. Suma: 9 + 8 = 17; $k = 340/17 = 20$; primer equipo: $9 \\times 20 = 180$. 4. Esto es válido porque las condiciones ya quedaron integradas en 9 y 8. 5. Los distractores aplican reparto inverso indebidamente, intercambian los montos o reparten en partes iguales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un reparto compuesto, un alumno suma primero los factores directos de todos los participantes y por otro lado suma sus factores inversos.\nI. El procedimiento es incorrecto.\nII. Se pierde el vínculo entre los datos de cada participante.\nIII. Se debe obtener primero un índice efectivo por persona.\nSon correctos los enunciados:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato relevante: suma separada de factores directos e inversos. 2. La regla prohíbe sumar los factores por separado porque rompe la relación individual. 3. Cada participante debe combinar sus propios factores en un único índice efectivo. 4. I, II y III describen correctamente el error, su causa y su corrección. 5. Las demás alternativas omiten alguna afirmación verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular los índices efectivos de tres participantes se obtienen las fracciones $\\frac{2}{3}$, $\\frac{3}{4}$ y $\\frac{5}{6}$. Si se reparte un total de S/ 540 homogeneizando con común denominador 12, la mayor parte es",
+      "opts": [
+        "S/ 200",
+        "S/ 180",
+        "S/ 160",
+        "S/ 220",
+        "S/ 240"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $N = 540$, fracciones $\\frac{2}{3}, \\frac{3}{4}, \\frac{5}{6}$, denominador común 12. 2. Homogeneizando: $\\frac{8}{12}, \\frac{9}{12}, \\frac{10}{12}$; se descarta 12 y se reparte directo a 8, 9 y 10. 3. Suma: 8 + 9 + 10 = 27; $k = 540/27 = 20$; mayor parte: $10 \\times 20 = 200$. 4. Corresponde a $\\frac{5}{6}$. 5. Distractores: S/ 160 y S/ 180 son las otras partes; S/ 220 y S/ 240 provienen de errores de suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reparto directamente proporcional con índices 2, 5 y 7 entregó S/ 60, S/ 150 y S/ 210 respectivamente. Para verificar que se respetó la razón directa, se comprueba que",
+      "opts": [
+        "el producto parte por índice es 120",
+        "el producto parte por índice es 30",
+        "la diferencia parte menos índice es 58",
+        "el cociente parte entre índice es 20",
+        "el cociente parte entre índice es 30"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: partes 60, 150, 210 e índices 2, 5, 7. 2. En reparto directo la condición constante es $\\frac{\\text{parte}}{\\text{índice original}}$. 3. Evaluando: $60/2 = 30$, $150/5 = 30$ y $210/7 = 30$. 4. Como el cociente permanece fijo, la razón directa es correcta. 5. Los distractores usan producto (propio del inverso), resta o un cociente erróneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reparte una suma inversamente proporcional a 3, 4 y 6, y se obtienen tres partes: A, B y C.\nI. El producto $A \\times 3$ equivale a $B \\times 4$.\nII. El cociente $A / 3$ equivale a $C / 6$.\nIII. El producto $B \\times 4$ equivale a $C \\times 6$.\nSon correctos los enunciados:",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: reparto inverso con índices 3, 4 y 6. 2. La verificación inversa exige que $\\text{parte} \\times \\text{índice original}$ sea constante. 3. Por ello $A \\times 3 = B \\times 4 = C \\times 6$. 4. I y III son verdaderos; II es falso porque usa cociente, que corresponde al reparto directo. 5. La respuesta es I y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un reparto compuesto se determinaron los índices efectivos 4, 5 y 6 para tres áreas. Si la primera área recibe S/ 100 y el reparto es correcto, las partes de las otras dos áreas suman",
+      "opts": [
+        "S/ 225",
+        "S/ 250",
+        "S/ 300",
+        "S/ 275",
+        "S/ 375"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: índices efectivos 4, 5 y 6; primera parte S/ 100. 2. En reparto compuesto el cociente $\\frac{\\text{parte}}{\\text{índice efectivo}}$ es constante. 3. $k = 100/4 = 25$; segunda parte: $5 \\times 25 = 125$; tercera parte: $6 \\times 25 = 150$; suma de ambas: $125 + 150 = 275$. 4. Todas conservan el cociente 25. 5. Distractores: S/ 375 incluye la primera parte; S/ 250 y S/ 300 usan constantes equivocadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una sociedad comercial obtuvo una pérdida al finalizar el periodo. Al aplicar la regla de compañía para distribuirla entre los socios, tanto el capital aportado como el tiempo se consideran magnitudes",
+      "opts": [
+        "directamente proporcionales a la pérdida",
+        "inversamente proporcionales a la pérdida",
+        "independientes del resultado obtenido",
+        "iguales para todos los socios",
+        "contrarias entre sí por definición"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: pérdida comercial, capital y tiempo de cada socio. 2. La regla de compañía es un caso particular de reparto proporcional. 3. Considera el capital y el tiempo como magnitudes directamente proporcionales tanto a la ganancia como a la pérdida. 4. Por eso a mayor capital o tiempo corresponde mayor parte de la pérdida. 5. Los distractores invierten o anulan esta relación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos socios inician un negocio al mismo tiempo y permanecen igual número de meses. Si el primero aporta S/ 4000, el segundo S/ 6000 y la ganancia total es S/ 1500, al segundo socio le corresponde",
+      "opts": [
+        "S/ 600",
+        "S/ 750",
+        "S/ 900",
+        "S/ 800",
+        "S/ 1000"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: tiempo constante, capitales S/ 4000 y S/ 6000, ganancia S/ 1500. 2. Con tiempo constante se usa $\\frac{\\text{ganancia}}{\\text{capital}} = k$. 3. Simplificando 4000 y 6000 entre 1000 quedan índices 4 y 6 (suma 10); $k = 1500/10 = 150$; segundo socio: $6 \\times 150 = 900$. 4. Se verifica que $600/4 = 900/6 = 150$. 5. Distractores: S/ 600 es del primer socio; S/ 750 reparte igual; S/ 800 y S/ 1000 usan proporciones erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres socios aportan exactamente el mismo capital inicial, pero permanecen 3, 5 y 7 meses en la empresa. Si deben repartirse S/ 900 de utilidad, la mayor ganancia individual es",
+      "opts": [
+        "S/ 180",
+        "S/ 300",
+        "S/ 360",
+        "S/ 450",
+        "S/ 420"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: capital constante, tiempos 3, 5 y 7 meses, utilidad S/ 900. 2. Con capital constante se cumple $\\frac{\\text{ganancia}}{\\text{tiempo}} = k$. 3. Suma de tiempos: 3 + 5 + 7 = 15; $k = 900/15 = 60$; mayor parte: $7 \\times 60 = 420$. 4. Corresponde al socio de 7 meses. 5. Distractores: S/ 180 y S/ 300 son las otras ganancias; S/ 450 divide entre 2; S/ 360 usa $6 \\times 60$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un socio aporta S/ 2000 durante 6 meses y otro aporta S/ 3000 durante 8 meses. Si la ganancia total fue S/ 1800, el monto que corresponde al segundo socio es",
+      "opts": [
+        "S/ 600",
+        "S/ 1200",
+        "S/ 1080",
+        "S/ 900",
+        "S/ 1350"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: socio 1 (2000 por 6 meses) y socio 2 (3000 por 8 meses), ganancia S/ 1800. 2. Con capital y tiempo variables se usa $\\frac{\\text{ganancia}}{\\text{capital} \\times \\text{tiempo}} = k$. 3. Productos: 12000 y 24000, simplificados a 1 y 2 (suma 3); $k = 1800/3 = 600$; socio 2: $2 \\times 600 = 1200$. 4. Es válido porque ambos factores se integran multiplicando. 5. Distractores: S/ 600 es del socio 1; S/ 900 es igualitario; S/ 1080 ignora el tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un socio invierte S/ 1000 durante 4 meses y luego añade otros S/ 2000 que permanecen 2 meses en la misma sociedad.\nI. Para comparar con otros socios conviene unificar aportes en igual unidad de tiempo.\nII. El capital único suma aportes expresados en igual unidad temporal.\nIII. Sus dos aportes no deben mezclarse bajo ninguna condición.\nSon correctos los enunciados:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dos aportes de un mismo socio en distintos tiempos. 2. El capital único permite sumar aportes expresados en la misma unidad de tiempo antes de compararlos con otros socios. 3. I y II reflejan esa función y definición. 4. III es falso porque precisamente se unifican para comparar su participación. 5. Por tanto la respuesta es I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al cierre de una sociedad comercial, cada socio recibe el dinero de su inversión original junto con la utilidad que le correspondió. Para evaluar cuánto ganó realmente, la magnitud que mide esa utilidad es",
+      "opts": [
+        "el mínimo común múltiplo",
+        "el capital inicial aportado",
+        "el tiempo total de sociedad",
+        "la suma de índices efectivos",
+        "la ganancia neta del socio"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: dinero recuperado (inversión original) y utilidad añadida. 2. La ganancia neta indica la utilidad real tras recuperar el capital inicial. 3. Permite distinguir el beneficio efectivo frente al monto invertido que solo regresó al socio. 4. Por ello corresponde a ganancia neta. 5. Los distractores nombran magnitudes de entrada o herramientas auxiliares."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres grupos reciben S/ 650 en partes directamente proporcionales a 20, 30 y 80 integrantes. Tras simplificar los índices dividiendo por su mayor factor común, la diferencia en soles entre la mayor parte y la menor parte es",
+      "opts": [
+        "100",
+        "250",
+        "300",
+        "350",
+        "400"
+      ],
+      "correct": 2,
+      "explicacion": "1. Simplificamos los índices 20, 30 y 80 dividiendo entre 10, obteniendo 2, 3 y 8. 2. La suma de índices simplificados es 2 + 3 + 8 = 13. 3. Calculamos la constante: $k = \\frac{650}{13} = 50$. 4. Hallamos mayor y menor parte: $8 \\times 50 = 400$ y $2 \\times 50 = 100$. 5. Restamos: $400 - 100 = 300$. 6. Verificación: $100 + 150 + 400 = 650$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se distribuyen S/ 480 en forma directamente proporcional a 2, 4 y 6, y un alumno propone las partes S/ 80, S/ 160 y S/ 240. Evalúa cada proposición.",
+      "proposiciones": [
+        {
+          "texto": "La suma de las partes propuestas recupera exactamente el total de S/ 480.",
+          "correct": true
+        },
+        {
+          "texto": "El cociente entre cada parte y su índice es constante e igual a 40.",
+          "correct": true
+        },
+        {
+          "texto": "Si los índices se dividen entre 2, la parte mayor baja a S/ 120.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Verificamos la suma: $80 + 160 + 240 = 480$ (verdadero). 2. Comprobamos la razón directa: $80/2 = 40$, $160/4 = 40$ y $240/6 = 40$ (verdadero). 3. Dividir todos los índices entre 2 no altera el reparto final, por lo que la parte mayor sigue siendo S/ 240 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para repartir S/ 390 en forma inversamente proporcional a 2, 3 y 4, primero reemplazamos cada índice por su ___1___, luego homogeneizamos usando el mínimo común múltiplo ___2___ y obtenemos una suma de numeradores igual a ___3___.",
+      "opts": [
+        [
+          "recíproco",
+          "12",
+          "13"
+        ],
+        [
+          "cuadrado",
+          "12",
+          "13"
+        ],
+        [
+          "recíproco",
+          "24",
+          "13"
+        ],
+        [
+          "recíproco",
+          "12",
+          "9"
+        ],
+        [
+          "doble",
+          "24",
+          "9"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. En reparto inverso cada índice se reemplaza por su inverso multiplicativo o recíproco ($\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{4}$). 2. El mínimo común múltiplo de 2, 3 y 4 es 12. 3. Homogeneizando se obtienen numeradores 6, 4 y 3, cuya suma es $6 + 4 + 3 = 13$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de reparto con la condición constante que permite comprobarla correctamente.",
+      "columnaA": [
+        "1. Reparto directo a edades.",
+        "2. Reparto inverso a tardanzas.",
+        "3. Reparto compuesto con índice efectivo."
+      ],
+      "columnaB": [
+        "a) Parte × índice original = constante.",
+        "b) Parte ÷ índice efectivo = constante.",
+        "c) Parte ÷ índice original = constante."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. En reparto simple directo el cociente parte entre índice original es constante (1c). 2. En reparto simple inverso el producto parte por índice original es constante (2a). 3. En reparto compuesto el cociente parte entre índice efectivo es constante (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bono de S/ 420 se reparte de forma inversamente proporcional a los errores cometidos por tres asistentes: 2, 3 y 6 errores. Considerando el reparto correcto, la suma en soles de la mayor parte con la menor parte es",
+      "opts": [
+        "210",
+        "280",
+        "240",
+        "320",
+        "350"
+      ],
+      "correct": 1,
+      "explicacion": "1. Reemplazamos 2, 3 y 6 por sus inversos $\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{6}$. 2. El mínimo común múltiplo es 6, obteniendo numeradores 3, 2 y 1 (suma 6). 3. Constante: $k = \\frac{420}{6} = 70$. 4. Partes: mayor $3 \\times 70 = 210$ y menor $1 \\times 70 = 70$. 5. Sumamos ambas: $210 + 70 = 280$. 6. Verificación: $210 \\times 2 = 140 \\times 3 = 70 \\times 6 = 420$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Ana y Luis forman una sociedad durante 10 meses. Ana aporta S/ 3000 y Luis S/ 5000. Al final reparten una ganancia de S/ 1600. Evalúa cada proposición.",
+      "proposiciones": [
+        {
+          "texto": "Al tener igual tiempo, el reparto depende solo de los capitales.",
+          "correct": true
+        },
+        {
+          "texto": "La constante de proporcionalidad con índices 3 y 5 es S/ 200.",
+          "correct": true
+        },
+        {
+          "texto": "Ana recibe S/ 1000 y Luis recibe S/ 600.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Con tiempo constante la ganancia es directamente proporcional solo al capital (verdadero). 2. Simplificando 3000 y 5000 a 3 y 5, suma = 8 y $k = 1600/8 = 200$ (verdadero). 3. Ana recibe $3 \\times 200 = 600$ y Luis $5 \\times 200 = 1000$; la proposición los invierte (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un reparto compuesto de S/ 260, los participantes tienen índices directos 2 y 3 e inversos 3 y 4. Sus índices efectivos fraccionarios son ___1___ y ___2___, que al homogeneizarse con denominador 12 permiten repartir directamente a ___3___.",
+      "opts": [
+        [
+          "6",
+          "12",
+          "8 y 9"
+        ],
+        [
+          "3/2",
+          "4/3",
+          "8 y 9"
+        ],
+        [
+          "2/3",
+          "3/4",
+          "6 y 12"
+        ],
+        [
+          "2/3",
+          "3/4",
+          "8 y 9"
+        ],
+        [
+          "2/3",
+          "3/4",
+          "2 y 3"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Multiplicamos cada factor directo por el inverso del inverso: $2 \\times \\frac{1}{3} = \\frac{2}{3}$ y $3 \\times \\frac{1}{4} = \\frac{3}{4}$. 2. Homogeneizamos con común denominador 12: $\\frac{8}{12}$ y $\\frac{9}{12}$. 3. Se descarta 12 y se reparte directamente a 8 y 9."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición de una sociedad comercial con la relación matemática que determina la ganancia de cada socio.",
+      "columnaA": [
+        "1. Todos los socios permanecen el mismo tiempo.",
+        "2. Todos los socios aportan el mismo capital.",
+        "3. Capitales y tiempos distintos por socio."
+      ],
+      "columnaB": [
+        "a) Ganancia ÷ tiempo = constante.",
+        "b) Ganancia ÷ (capital × tiempo) = constante.",
+        "c) Ganancia ÷ capital = constante."
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Tiempo constante elimina el factor tiempo: ganancia ÷ capital = constante (1c). 2. Capital constante elimina el factor capital: ganancia ÷ tiempo = constante (2a). 3. Ambos variables exigen multiplicar ambos factores en el denominador (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una sociedad, el socio A invierte S/ 3000 durante 4 meses y el socio B invierte S/ 2000 durante 9 meses. Si la ganancia total fue S/ 2500, el monto en soles que corresponde al socio B es",
+      "opts": [
+        "1000",
+        "1250",
+        "1400",
+        "1600",
+        "1500"
+      ],
+      "correct": 4,
+      "explicacion": "1. Multiplicamos capital por tiempo para cada socio: A tiene $3000 \\times 4 = 12000$ y B tiene $2000 \\times 9 = 18000$. 2. Simplificamos dividiendo entre 6000: índices 2 y 3 (suma 5). 3. Constante: $k = \\frac{2500}{5} = 500$. 4. Parte de B: $3 \\times 500 = 1500$. 5. Verificación: $1000 + 1500 = 2500$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se reparten bonos en forma directamente proporcional a tareas completadas e inversamente proporcional a errores. Un trabajador tiene 6 tareas y 2 errores; otro tiene 4 tareas y 4 errores. Evalúa cada proposición.",
+      "proposiciones": [
+        {
+          "texto": "El índice efectivo del primero es 3 y el del segundo es 1.",
+          "correct": true
+        },
+        {
+          "texto": "Sumar todas las tareas y todos los errores por separado conserva la relación.",
+          "correct": false
+        },
+        {
+          "texto": "El primer trabajador debe recibir el triple que el segundo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Índices efectivos: primero $6/2 = 3$ y segundo $4/4 = 1$ (verdadero). 2. Sumar factores por separado rompe el vínculo de cada participante (falso). 3. Como los índices efectivos son 3 y 1, en el reparto directo final el primero recibe el triple (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al repartir S/ 660 inversamente proporcional a 2, 3 y 6, los numeradores homogeneizados son ___1___, la constante del reparto directo equivalente es ___2___ y la comprobación del reparto inverso verifica un producto constante de ___3___.",
+      "opts": [
+        [
+          "3, 2 y 1",
+          "60",
+          "330"
+        ],
+        [
+          "2, 3 y 6",
+          "60",
+          "660"
+        ],
+        [
+          "3, 2 y 1",
+          "110",
+          "660"
+        ],
+        [
+          "3, 2 y 1",
+          "110",
+          "330"
+        ],
+        [
+          "6, 4 y 2",
+          "110",
+          "660"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Inversos $\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{6}$ con mínimo común múltiplo 6 dan numeradores 3, 2 y 1 (suma 6). 2. Constante: $k = \\frac{660}{6} = 110$, con partes 330, 220 y 110. 3. Comprobación inversa: $330 \\times 2 = 220 \\times 3 = 110 \\times 6 = 660$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada error cometido al resolver un reparto proporcional con la corrección adecuada.",
+      "columnaA": [
+        "1. Sumar factores directos e inversos por separado.",
+        "2. Dividir cada parte entre su índice en reparto inverso.",
+        "3. Comparar aportes en meses y años sin convertir."
+      ],
+      "columnaB": [
+        "a) Multiplicar cada parte por su índice original.",
+        "b) Expresar los aportes en igual unidad de tiempo.",
+        "c) Calcular un índice efectivo por participante."
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. No se suman factores separados; se construye un índice efectivo individual (1c). 2. En reparto inverso se verifica multiplicando parte por índice original (2a). 3. Para aplicar capital único se requieren unidades temporales iguales (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se reparten S/ 440 en forma directamente proporcional a 3 y 5, e inversamente proporcional a 2 y 4 respectivamente. Después de homogeneizar los índices efectivos y repartir directamente, la parte mayor en soles es",
+      "opts": [
+        "165",
+        "240",
+        "220",
+        "200",
+        "275"
+      ],
+      "correct": 1,
+      "explicacion": "1. Índices efectivos: $\\frac{3}{2}$ y $\\frac{5}{4}$. 2. Homogeneizamos con común denominador 4: $\\frac{6}{4}$ y $\\frac{5}{4}$, obteniendo índices 6 y 5 (suma 11). 3. Constante: $k = \\frac{440}{11} = 40$. 4. Parte mayor: $6 \\times 40 = 240$. 5. Verificación: $240 + 200 = 440$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un reparto compuesto de S/ 510 usa índices efectivos 9 y 8, pero un estudiante reporta S/ 270 para el primero y S/ 240 para el segundo. Evalúa cada proposición.",
+      "proposiciones": [
+        {
+          "texto": "La suma de ambas partes recupera el total de S/ 510.",
+          "correct": true
+        },
+        {
+          "texto": "El cociente entre cada parte y su índice efectivo es 30.",
+          "correct": true
+        },
+        {
+          "texto": "El reparto es inválido porque 270 y 240 no son iguales.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Suma: $270 + 240 = 510$ (verdadero). 2. Comprobación compuesta: $270/9 = 30$ y $240/8 = 30$, cociente constante (verdadero). 3. En un reparto proporcional las partes no tienen que ser iguales salvo que los índices coincidan (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una sociedad con capitales y tiempos variables, el reparto de la ganancia es directamente proporcional al ___1___ de ambos factores; cuando un socio aporta en periodos equivalentes se forma el ___2___ y su utilidad real tras recuperar lo invertido se llama ___3___.",
+      "opts": [
+        [
+          "cociente",
+          "índice efectivo",
+          "suma total"
+        ],
+        [
+          "cociente",
+          "capital único",
+          "ganancia neta"
+        ],
+        [
+          "producto",
+          "índice inverso",
+          "ganancia neta"
+        ],
+        [
+          "producto",
+          "capital único",
+          "suma total"
+        ],
+        [
+          "producto",
+          "capital único",
+          "ganancia neta"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Con capital y tiempo variables, la ganancia es proporcional al producto (capital × tiempo). 2. Sumar aportes en igual unidad de tiempo da el capital único. 3. La utilidad real luego de recuperar el capital inicial es la ganancia neta."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un total de S/ 360 se reparte entre dos participantes con índices 1 y 2. Relaciona cada modificación con su efecto correcto.",
+      "columnaA": [
+        "1. Pasar de reparto directo a inverso.",
+        "2. Multiplicar ambos índices por 5.",
+        "3. Duplicar únicamente el primer índice."
+      ],
+      "columnaB": [
+        "a) Ambos reciben S/ 180.",
+        "b) Las partes no cambian.",
+        "c) Se intercambian las partes de S/ 120 y S/ 240."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. Directo (1 y 2) da S/ 120 y S/ 240; inverso (1/1 y 1/2, es decir 2 y 1) invierte a S/ 240 y S/ 120 (1c). 2. Multiplicar todos los índices por una constante positiva no cambia el reparto (2b). 3. Duplicar solo el primer índice produce índices 2 y 2, repartiendo S/ 180 a cada uno (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El socio A aportó S/ 5000 durante 4 meses y el socio B aportó S/ 4000 durante 6 meses. Si la ganancia neta de A tras recuperar su capital fue S/ 1200, la ganancia neta en soles que corresponde al socio B es",
+      "opts": [
+        "960",
+        "1440",
+        "1200",
+        "1000",
+        "1500"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos los productos capital × tiempo: A tiene $5000 \\times 4 = 20000$ y B tiene $4000 \\times 6 = 24000$. 2. Simplificamos dividiendo entre 4000: índices 5 y 6. 3. Usamos la condición constante $\\frac{\\text{ganancia}}{\\text{índice}} = k$: $k = \\frac{1200}{5} = 240$. 4. Ganancia neta de B: $6 \\times 240 = 1440$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un monto de S/ 300 se reparte entre dos personas con índices 2 y 3. Analiza las siguientes proposiciones comparando un reparto directo frente a uno inverso.",
+      "proposiciones": [
+        {
+          "texto": "En el reparto directo la mayor parte es S/ 180 y en el inverso también.",
+          "correct": true
+        },
+        {
+          "texto": "En ambos repartos la primera persona recibe exactamente el mismo monto.",
+          "correct": false
+        },
+        {
+          "texto": "En el reparto inverso la suma de las partes sigue siendo S/ 300.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Directo (2 y 3): partes 120 y 180; inverso (1/2 y 1/3, es decir 3 y 2): partes 180 y 120; en ambos la mayor parte es S/ 180 (verdadero). 2. La primera persona recibe S/ 120 en directo y S/ 180 en inverso (falso). 3. La suma siempre recupera el total de S/ 300 (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un reparto directo a 3 y 7, si se entrega S/ 90 al primer participante, la constante es ___1___, el segundo participante recibe ___2___ y el total repartido que valida el control de suma es ___3___.",
+      "opts": [
+        [
+          "30",
+          "210",
+          "210"
+        ],
+        [
+          "30",
+          "180",
+          "270"
+        ],
+        [
+          "10",
+          "70",
+          "160"
+        ],
+        [
+          "30",
+          "210",
+          "300"
+        ],
+        [
+          "15",
+          "105",
+          "195"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Comprobación directa: $k = \\frac{90}{3} = 30$. 2. Segunda parte: $7 \\times 30 = 210$. 3. Control de consistencia por suma: $90 + 210 = 300$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación de verificación con el tipo de reparto o situación donde se cumple necesariamente.",
+      "columnaA": [
+        "1. Parte × índice original = constante.",
+        "2. Parte ÷ (capital × tiempo) = constante.",
+        "3. Parte ÷ índice efectivo = constante."
+      ],
+      "columnaB": [
+        "a) Reparto compuesto de dos o más factores.",
+        "b) Regla de compañía con capital y tiempo variables.",
+        "c) Reparto simple inverso."
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. El producto parte por índice original constante caracteriza al reparto simple inverso (1c). 2. La división entre capital por tiempo corresponde a la regla de compañía con ambos factores variables (2b). 3. La división entre el índice efectivo valida el reparto compuesto (3a)."
+    }
+  ]
+}

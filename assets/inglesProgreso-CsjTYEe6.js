@@ -1,0 +1,1 @@
+var e=`curso-ingles-progreso-v2`;function t(){try{return JSON.parse(localStorage.getItem(e))||{}}catch{return{}}}function n(t){try{localStorage.setItem(e,JSON.stringify(t))}catch{}}function r(e,t){let n=e[t]&&e[t].secciones||{};return Object.values(n).filter(e=>e.dominada).length}export{n,r,t};

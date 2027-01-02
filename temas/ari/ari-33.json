@@ -1,0 +1,1186 @@
+{
+  "curso": "Aritmética",
+  "tema": "Moda y Mediana",
+  "glosario": {
+    "moda": "Valor con mayor frecuencia absoluta del conjunto.",
+    "frecuencia absoluta": "Cantidad de veces que aparece un dato.",
+    "frecuencia acumulada": "Suma progresiva de las frecuencias absolutas.",
+    "variable nominal": "Categoría cualitativa sin orden numérico natural.",
+    "variable ordinal": "Categoría cualitativa que posee un orden natural.",
+    "variable cuantitativa": "Dato numérico medible o contable.",
+    "unimodal": "Distribución con una sola moda.",
+    "bimodal": "Distribución con dos modas distintas.",
+    "multimodal": "Distribución con más de dos modas.",
+    "amodal": "Distribución donde ningún valor se repite.",
+    "clase modal": "Intervalo que concentra la mayor frecuencia absoluta.",
+    "amplitud": "Diferencia entre límites de un intervalo.",
+    "mediana": "Valor central de un conjunto de datos ordenados.",
+    "clase mediana": "Primer intervalo cuya frecuencia acumulada alcanza n÷2.",
+    "asimetría": "Falta de equilibrio en la distribución de datos."
+  },
+  "theory": [
+    {
+      "titulo": "Moda en datos sueltos",
+      "puntos": [
+        {
+          "texto": "La «moda» es el valor con mayor frecuencia absoluta.",
+          "explicacion": "Se simboliza como Mo y señala el resultado más común del conjunto. Funciona porque identifica la mayor concentración de apariciones sin depender de los valores extremos."
+        },
+        {
+          "texto": "La moda se aplica a cualquier tipo de variable.",
+          "explicacion": "Sirve en variables nominales, ordinales y cuantitativas porque solo requiere contar cuántas veces se repite cada categoría o número, sin necesitar orden ni operaciones aritméticas."
+        },
+        {
+          "texto": "La moda es el dato, no la frecuencia máxima.",
+          "explicacion": "La frecuencia máxima indica cuántas veces aparece el resultado, mientras que la moda corresponde al valor de la variable asociado a ese conteo mayor."
+        },
+        {
+          "texto": "Una distribución «unimodal» posee exactamente una sola moda.",
+          "explicacion": "Ocurre cuando un único valor supera en frecuencia absoluta a todos los demás datos del conjunto, concentrando por sí solo la máxima repetición."
+        },
+        {
+          "texto": "Una distribución «bimodal» posee dos modas distintas.",
+          "explicacion": "Aparece cuando exactamente dos valores diferentes empatan en la mayor frecuencia absoluta de toda la distribución."
+        },
+        {
+          "texto": "Una distribución «multimodal» posee más de dos modas.",
+          "explicacion": "Se produce cuando tres o más valores distintos comparten simultáneamente la frecuencia absoluta más alta del conjunto."
+        },
+        {
+          "texto": "Una distribución «amodal» carece de moda definida.",
+          "explicacion": "Sucede cuando ningún valor se repite más que otro en el conjunto, por lo que no existe un resultado más frecuente."
+        },
+        {
+          "texto": "La transformación lineal es Mo(Y) = a×Mo(X) + b.",
+          "explicacion": "Se cumple cuando cada observación X se transforma mediante Y = a×X + b, ya que multiplicar por la constante a y sumar b traslada por igual todas las frecuencias."
+        },
+        {
+          "texto": "En muestras pequeñas, la moda resulta inestable.",
+          "explicacion": "Al contar con pocos datos, agregar o quitar una sola observación puede cambiar rápidamente cuál es el valor con mayor frecuencia."
+        }
+      ]
+    },
+    {
+      "titulo": "Moda en datos agrupados",
+      "puntos": [
+        {
+          "texto": "La «clase modal» es el intervalo con mayor frecuencia absoluta.",
+          "explicacion": "Se identifica antes de aplicar cualquier estimación numérica, pues delimita el tramo donde se agrupa la mayor cantidad de datos."
+        },
+        {
+          "texto": "Varios intervalos con frecuencia máxima generan una distribución multimodal.",
+          "explicacion": "Cuando dos o más clases comparten el conteo más alto, ninguna domina por sí sola y la distribución conserva múltiples clases modales."
+        },
+        {
+          "texto": "La fórmula agrupada es Mo = Li + (Δ1 ÷ (Δ1 + Δ2)) × A.",
+          "explicacion": "Funciona interpolando dentro de la clase modal según el peso relativo de las frecuencias vecinas respecto al límite inferior del intervalo."
+        },
+        {
+          "texto": "Li es el límite inferior del intervalo modal.",
+          "explicacion": "Marca el punto de partida desde el cual se suma la fracción de amplitud determinada por las diferencias de frecuencias."
+        },
+        {
+          "texto": "A representa la amplitud del intervalo modal.",
+          "explicacion": "Define el tamaño del tramo numérico sobre el que se realiza la interpolación para ubicar la estimación modal."
+        },
+        {
+          "texto": "Δ1 es la frecuencia modal menos la frecuencia anterior.",
+          "explicacion": "Mide cuánto sobresale la clase modal respecto al intervalo inmediatamente previo, acercando la estimación al límite superior si la diferencia es grande."
+        },
+        {
+          "texto": "Δ2 es la frecuencia modal menos la frecuencia siguiente.",
+          "explicacion": "Mide cuánto sobresale la clase modal respecto al intervalo inmediatamente posterior, balanceando la ubicación de la moda dentro de la clase."
+        },
+        {
+          "texto": "La fórmula agrupada exige intervalos de igual amplitud.",
+          "explicacion": "Esta condición de validez garantiza que comparar directamente frecuencias absolutas refleje la verdadera concentración de datos en cada tramo."
+        }
+      ]
+    },
+    {
+      "titulo": "Mediana en datos sueltos",
+      "puntos": [
+        {
+          "texto": "La «mediana» es el valor central de un conjunto ordenado.",
+          "explicacion": "Se simboliza como Me y divide la distribución en dos mitades con igual cantidad de observaciones, funcionando por posición para evitar distorsiones por valores extremos."
+        },
+        {
+          "texto": "La mediana se aplica a variables ordinales y cuantitativas.",
+          "explicacion": "Nunca sirve en variables nominales porque estas carecen de un orden natural que permita ubicar un elemento en el centro."
+        },
+        {
+          "texto": "La mediana coincide con el segundo cuartil.",
+          "explicacion": "Ambos conceptos señalan el punto que separa exactamente la primera mitad y la segunda mitad de la distribución ordenada."
+        },
+        {
+          "texto": "El cálculo exige ordenar primero todos los datos.",
+          "explicacion": "El ordenamiento puede ser de menor a mayor o viceversa, y es obligatorio porque la mediana depende exclusivamente de la posición en la secuencia."
+        },
+        {
+          "texto": "Con n impar, la mediana ocupa la posición (n + 1)÷2.",
+          "explicacion": "Cuando el total de datos n es impar, existe un único elemento central que deja igual cantidad de observaciones a cada lado."
+        },
+        {
+          "texto": "Con n par, promedia las posiciones n÷2 y (n÷2) + 1.",
+          "explicacion": "Al no existir un único dato central cuando el total de datos n es par, se toma la media de los dos valores intermedios."
+        },
+        {
+          "texto": "En listas pares, la mediana puede no ser dato original.",
+          "explicacion": "Esto ocurre cuando los dos valores centrales son distintos y su promedio genera un número intermedio ausente en la lista inicial."
+        },
+        {
+          "texto": "En tablas sin intervalos se usan frecuencias acumuladas.",
+          "explicacion": "Las frecuencias acumuladas permiten localizar sin expandir toda la lista el primer valor que alcanza la posición central buscada."
+        }
+      ]
+    },
+    {
+      "titulo": "Mediana en datos agrupados",
+      "puntos": [
+        {
+          "texto": "La «clase mediana» contiene la posición central n÷2.",
+          "explicacion": "Corresponde al primer intervalo cuya frecuencia acumulada iguala o supera la mitad del total de datos n."
+        },
+        {
+          "texto": "La fórmula agrupada es Me = Li + ((n÷2 - Fi-1) ÷ fi) × A.",
+          "explicacion": "Interpola linealmente dentro de la clase mediana para estimar qué punto del intervalo acumula exactamente la mitad de las observaciones."
+        },
+        {
+          "texto": "Li es el límite inferior de la clase mediana.",
+          "explicacion": "Sirve como valor base dentro del intervalo desde donde avanza el desplazamiento proporcional hacia la posición central."
+        },
+        {
+          "texto": "Fi-1 es la frecuencia acumulada anterior a la clase mediana.",
+          "explicacion": "Descuenta todos los datos ubicados antes del intervalo mediano para calcular cuántas observaciones faltan dentro de dicha clase."
+        },
+        {
+          "texto": "fi es la frecuencia absoluta de la clase mediana.",
+          "explicacion": "Determina la proporción de observaciones faltantes que corresponde al recorrido dentro del intervalo seleccionado."
+        },
+        {
+          "texto": "A es la amplitud de la clase mediana.",
+          "explicacion": "Escala la fracción obtenida al tamaño real del intervalo numérico para expresar la mediana en la misma unidad de los datos."
+        },
+        {
+          "texto": "La fórmula supone distribución uniforme en cada intervalo.",
+          "explicacion": "Solo bajo ese supuesto el avance proporcional dentro del tramo coincide con la ubicación exacta de la mitad de los datos."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades generales",
+      "puntos": [
+        {
+          "texto": "La moda y la mediana resisten valores extremos.",
+          "explicacion": "Un dato muy grande o muy pequeño no altera la frecuencia máxima ni cambia la posición central en la lista ordenada."
+        },
+        {
+          "texto": "La transformación lineal es Me(Y) = a×Me(X) + b.",
+          "explicacion": "Si cada dato X se transforma mediante Y = a×X + b, la nueva mediana conserva exactamente la misma operación sobre la mediana original."
+        },
+        {
+          "texto": "La mediana conjunta no promedia medianas de grupos.",
+          "explicacion": "Al unir dos grupos separados, la posición central global depende del orden combinado de todos los datos y no de sus medianas individuales."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación con la simetría",
+      "puntos": [
+        {
+          "texto": "En distribución simétrica y unimodal las tres medidas coinciden.",
+          "explicacion": "Cuando los datos se reparten equilibradamente alrededor de un único pico central, la moda, la mediana y la media ocupan el mismo valor."
+        },
+        {
+          "texto": "En asimetría derecha la moda suele ser menor.",
+          "explicacion": "En esa forma de distribución, la media tiende a ubicarse como el valor mayor debido al desplazamiento de los datos."
+        },
+        {
+          "texto": "En asimetría izquierda la media suele ser menor.",
+          "explicacion": "En sentido inverso a la asimetría derecha, la moda tiende a situarse como el valor mayor del conjunto."
+        }
+      ]
+    },
+    {
+      "titulo": "Comparación de medidas",
+      "puntos": [
+        {
+          "texto": "La moda indica el valor más frecuente del conjunto.",
+          "explicacion": "A diferencia de la mediana, que señala el centro ordenado, y la media, que representa el punto de equilibrio."
+        },
+        {
+          "texto": "Solo la media requiere exclusivamente variables cuantitativas.",
+          "explicacion": "La moda admite también variables nominales, mientras que la mediana acepta variables ordinales además de cuantitativas."
+        },
+        {
+          "texto": "Los valores extremos afectan fuertemente solo a la media.",
+          "explicacion": "Frente a observaciones atípicas, la moda no sufre efecto alguno y la mediana experimenta un efecto mínimo."
+        },
+        {
+          "texto": "La mediana y la media son siempre únicas.",
+          "explicacion": "En cambio, la moda puede no existir en conjuntos amodales o presentar varios valores en distribuciones bimodales y multimodales."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las notas de siete estudiantes en una práctica fueron 12, 15, 12, 18, 15, 12 y 14. Al identificar el resultado más frecuente del grupo, la moda es",
+      "opts": [
+        "12",
+        "14",
+        "15",
+        "16",
+        "18"
+      ],
+      "correct": 0,
+      "explicacion": "Se cuentan las apariciones de cada nota: 12 aparece 3 veces, 15 aparece 2 veces, 14 una vez y 18 una vez. La mayor frecuencia absoluta es 3 y corresponde al valor 12. Distractores: 15 es el segundo más frecuente; 14 es el valor intermedio; 18 es el máximo; 16 no pertenece al conjunto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una encuesta se registró el color favorito de doce clientes: 5 eligieron azul, 3 verde, 2 rojo y 2 amarillo. Respecto al cálculo de la moda en estos datos, se concluye que",
+      "opts": [
+        "Sí aplica y vale 5",
+        "No aplica por ser cualitativa",
+        "Sí aplica y es azul",
+        "No aplica sin orden previo",
+        "Sí aplica y es verde"
+      ],
+      "correct": 2,
+      "explicacion": "El color favorito es una variable nominal. La moda es la medida aplicable a cualquier tipo de variable, incluidas las nominales, porque solo cuenta repeticiones. El valor más repetido es azul. Distractores: descartarla por ser cualitativa o exigir orden confunde la moda con la mediana; 5 es la frecuencia y no el valor; verde solo aparece 3 veces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller de reparación, la tabla de fallas diarias registró: falla tipo 1 (4 veces), falla tipo 2 (9 veces), falla tipo 3 (6 veces) y falla tipo 4 (2 veces). El valor de la moda es",
+      "opts": [
+        "9",
+        "3",
+        "4",
+        "6",
+        "2"
+      ],
+      "correct": 4,
+      "explicacion": "Los datos son los tipos de falla 1, 2, 3 y 4, con frecuencias 4, 9, 6 y 2. La frecuencia máxima es 9, pero la moda no es esa frecuencia sino el dato correspondiente: 2. Distractores: 9 confunde frecuencia máxima con moda; 4 y 6 son otras frecuencias; 3 es el tipo con segunda mayor frecuencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El número de libros leídos en el mes por ocho alumnos fue: 2, 3, 2, 4, 2, 3, 5 y 1. Analice los enunciados:\nI. La frecuencia máxima del grupo es 3.\nII. El valor 2 es la única moda.\nIII. La distribución es unimodal.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y II",
+        "II y III",
+        "Solo II"
+      ],
+      "correct": 1,
+      "explicacion": "Contando frecuencias: 2 aparece 3 veces; 3 aparece 2 veces; 1, 4 y 5 una vez. La frecuencia máxima es 3 (I verdadera). El único dato con esa frecuencia es 2 (II verdadera). Al haber una sola moda, la distribución es unimodal (III verdadera). Las demás combinaciones omiten afirmaciones válidas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las edades de diez asistentes a un club fueron: 18, 20, 18, 22, 20, 21, 18, 20, 23 y 19. Según la cantidad de valores con mayor frecuencia absoluta, la distribución es",
+      "opts": [
+        "Unimodal con moda 18",
+        "Amodal sin ningún dato modal",
+        "Multimodal con tres modas",
+        "Bimodal con modas 18 y 20",
+        "Bimodal con modas 20 y 22"
+      ],
+      "correct": 3,
+      "explicacion": "Al contar las apariciones: 18 aparece 3 veces, 20 aparece 3 veces, y 19, 21, 22 y 23 una vez cada uno. Dos valores distintos empatan en la frecuencia máxima de 3, por lo que es bimodal con modas 18 y 20. Distractores: unimodal omite el empate; multimodal requiere más de dos; amodal aplica sin repeticiones; 22 no empata."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba corta, nueve valores registrados fueron: 4, 5, 6, 4, 5, 6, 7, 8 y 9. Por la cantidad de modas presentes, esta distribución se clasifica como",
+      "opts": [
+        "Multimodal",
+        "Bimodal",
+        "Unimodal",
+        "Amodal",
+        "Simétrica pura"
+      ],
+      "correct": 0,
+      "explicacion": "Los valores 4, 5 y 6 aparecen 2 veces cada uno, mientras 7, 8 y 9 aparecen una sola vez. Como tres valores distintos comparten la frecuencia máxima, hay más de dos modas y la distribución es multimodal. Distractores: unimodal es una moda; bimodal son dos; amodal es ninguna; simétrica pura no clasifica cantidad de modas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las temperaturas mínimas de seis días distintos fueron 11, 13, 12, 15, 14 y 16 grados. Al intentar determinar la moda de este conjunto, se obtiene una distribución",
+      "opts": [
+        "Unimodal de valor 13",
+        "Bimodal de valores 13 y 14",
+        "Multimodal de seis modas",
+        "Amodal sin moda definida",
+        "Unimodal de valor 16"
+      ],
+      "correct": 3,
+      "explicacion": "Cada temperatura aparece exactamente una vez, de modo que ningún valor se repite más que los otros. Cuando ningún dato presenta mayor repetición que el resto, la distribución es amodal y carece de moda definida. Distractores: elegir 13 o 14 toma valores centrales; elegir seis modas confunde empate de frecuencia 1 con multimodalidad; 16 es el máximo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Los precios de un producto en varias tiendas tienen una moda de 25 soles. Si cada tienda aplica la transformación Y = 2×X + 3 para calcular el nuevo precio, la nueva moda en soles es",
+      "opts": [
+        "50",
+        "53",
+        "28",
+        "56",
+        "47"
+      ],
+      "correct": 1,
+      "explicacion": "Por la propiedad de transformación lineal, si Y = a×X + b entonces Mo(Y) = a×Mo(X) + b. Sustituyendo a = 2, b = 3 y Mo(X) = 25: Mo(Y) = 2×25 + 3 = 50 + 3 = 53. Distractores: 50 omite sumar 3; 28 omite multiplicar por 2; 56 hace 2×(25+3); 47 resta 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se registran cinco datos: 4, 4, 6, 6 y 4. Si se sustituye un solo dato 4 por un 6, la moda pasa de 4 a 6. Este cambio ilustra principalmente que en muestras pequeñas la moda",
+      "opts": [
+        "Siempre coincide con el mínimo",
+        "Permanece constante al cambiar datos",
+        "Depende únicamente de valores extremos",
+        "Nunca permite clasificar la muestra",
+        "Resulta inestable ante pocos cambios"
+      ],
+      "correct": 4,
+      "explicacion": "Originalmente 4 aparecía 3 veces y 6 dos veces; al cambiar un único valor, 6 pasa a 3 apariciones y 4 baja a 2. Esto demuestra la inestabilidad de la moda en muestras pequeñas, donde modificar un dato cambia el resultado modal. Distractores: las demás opciones contradicen el comportamiento observado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las edades agrupadas en intervalos de igual amplitud muestran frecuencias absolutas: [10; 20) con 5, [20; 30) con 14, [30; 40) con 9 y [40; 50) con 7. La clase modal corresponde al intervalo",
+      "opts": [
+        "[10; 20)",
+        "[30; 40)",
+        "[20; 30)",
+        "[40; 50)",
+        "[20; 40)"
+      ],
+      "correct": 2,
+      "explicacion": "La clase modal es el intervalo que concentra la mayor frecuencia absoluta. Comparando 5, 14, 9 y 7, el máximo es 14, ubicado en [20; 30). Distractores: los otros intervalos tienen frecuencias menores; [20; 40) une erróneamente dos clases."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla de intervalos de igual amplitud presenta frecuencias absolutas: [0; 10) con 4, [10; 20) con 12, [20; 30) con 8, [30; 40) con 12 y [40; 50) con 12. Respecto a las clases modales, la distribución es",
+      "opts": [
+        "Amodal sin clase modal",
+        "Unimodal en [10; 20)",
+        "Bimodal en dos tramos",
+        "Constante en todo rango",
+        "Multimodal con tres clases"
+      ],
+      "correct": 4,
+      "explicacion": "Los intervalos [10; 20), [30; 40) y [40; 50) empatan en la frecuencia máxima de 12. Al presentarse tres intervalos con frecuencia máxima, la distribución es multimodal con tres clases modales. Distractores: unimodal y bimodal ignoran uno o dos empates; amodal no aplica cuando hay picos claros."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla con intervalos de amplitud 10, la clase modal es [20; 30) con frecuencia 15. La frecuencia anterior es 9 y la siguiente es 11. Usando la fórmula agrupada, la moda estimada es",
+      "opts": [
+        "26",
+        "25",
+        "24",
+        "27",
+        "28"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: Li = 20, A = 10, frecuencia modal 15, anterior 9 y siguiente 11. Calculamos Δ1 = 15 - 9 = 6 y Δ2 = 15 - 11 = 4. Aplicamos Mo = 20 + (6 ÷ (6 + 4)) × 10 = 20 + (6 ÷ 10) × 10 = 20 + 6 = 26. Distractores: 24 usa Δ2 en el numerador; 25 toma el punto medio; 27 y 28 resultan de sumas o restas erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la estimación de la moda agrupada, la clase modal es [40; 48), con Δ1 = 10, Δ2 = 15 y amplitud 8. Al aplicar la fórmula Mo = Li + (Δ1 ÷ (Δ1 + Δ2)) × A, el valor que actúa como Li es",
+      "opts": [
+        "8",
+        "44",
+        "40",
+        "48",
+        "10"
+      ],
+      "correct": 2,
+      "explicacion": "En la fórmula agrupada, Li representa el límite inferior del intervalo modal desde donde se suma la fracción de amplitud. En [40; 48), ese límite inferior es 40. Distractores: 8 es la amplitud A; 44 es el punto medio; 48 es el límite superior; 10 es Δ1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto de pesos se agrupa en intervalos continuos de igual tamaño, siendo [50; 56) la clase modal. Para calcular la moda agrupada mediante interpolación, el valor de A es",
+      "opts": [
+        "3",
+        "53",
+        "50",
+        "6",
+        "56"
+      ],
+      "correct": 3,
+      "explicacion": "En la fórmula agrupada, A es la amplitud del intervalo modal, es decir, la longitud del tramo numérico: 56 - 50 = 6. Distractores: 3 divide erróneamente la amplitud entre 2; 50 es el límite inferior; 53 es la marca de clase; 56 es el límite superior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de frecuencias, la clase anterior tiene frecuencia 12, la clase modal tiene 25 y la siguiente tiene 17. El valor de Δ1 que interviene en el numerador de la interpolación modal es",
+      "opts": [
+        "5",
+        "13",
+        "12",
+        "8",
+        "17"
+      ],
+      "correct": 1,
+      "explicacion": "La diferencia Δ1 equivale a la frecuencia modal menos la frecuencia anterior: 25 - 12 = 13. Distractores: 8 corresponde a Δ2 (25 - 17); 5 es la resta entre frecuencias vecinas (17 - 12); 12 y 17 son las frecuencias vecinas sin restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una distribución de frecuencias agrupadas, la clase anterior registra 14 datos, la clase modal registra 26 y la posterior registra 11. Al evaluar la diferencia Δ2 se obtiene",
+      "opts": [
+        "3",
+        "11",
+        "15",
+        "14",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "Por definición, Δ2 es la frecuencia modal menos la frecuencia siguiente: 26 - 11 = 15. Distractores: 12 corresponde a Δ1 (26 - 14); 3 es 14 - 11; 11 y 14 toman directamente las frecuencias vecinas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante observa una tabla con intervalos [0; 10) con 8 datos, [10; 15) con 9 datos y [15; 35) con 10 datos. Respecto al uso directo de la fórmula agrupada de la moda, analice:\nI. Los intervalos tienen diferente amplitud.\nII. No se cumple la condición de validez.\nIII. La fórmula exige igual amplitud en todos los intervalos.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Las amplitudes son 10, 5 y 20, todas distintas (I verdadera). La fórmula agrupada de la moda solo se aplica cuando todos los intervalos poseen igual amplitud (III verdadera). Por tanto, no cumple la condición de validez para aplicarse directamente (II verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Los tiempos en segundos de siete atletas fueron: 14, 18, 15, 20, 16, 17 y 19. Al ubicar el valor que divide el conjunto ordenado en dos mitades iguales, la mediana es",
+      "opts": [
+        "17",
+        "16",
+        "15",
+        "18",
+        "20"
+      ],
+      "correct": 0,
+      "explicacion": "Primero se ordenan los datos: 14, 15, 16, 17, 18, 19, 20. Como hay 7 datos, el valor central deja tres menores y tres mayores: es 17. Distractores: 20 es el dato central sin ordenar; 16 y 18 son los valores adyacentes; 15 es el segundo dato ordenado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una empresa se recopilan dos variables: el estado civil (soltero, casado, viudo) y el nivel de satisfacción (bajo, medio, alto). Sobre el cálculo de la mediana, se determina que",
+      "opts": [
+        "Solo aplica al estado civil",
+        "Solo aplica al nivel de satisfacción",
+        "Aplica a ambas por ser cualitativas",
+        "No aplica a ninguna de las dos",
+        "Exige convertir ambas a frecuencias"
+      ],
+      "correct": 1,
+      "explicacion": "La mediana solo se aplica a variables ordinales y cuantitativas, nunca a nominales. El nivel de satisfacción posee un orden natural (ordinal), mientras el estado civil carece de orden (nominal). Distractores: las otras opciones ignoran la exigencia de orden natural."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un estudio de calificaciones ordenadas, se determinó que el segundo cuartil es 14,5. Sin realizar cálculos adicionales sobre los datos originales, el valor de la mediana es",
+      "opts": [
+        "7,25",
+        "14,0",
+        "15,0",
+        "14,5",
+        "29,0"
+      ],
+      "correct": 3,
+      "explicacion": "La mediana coincide por definición con el segundo cuartil, pues ambos separan la primera mitad y la segunda mitad de la distribución ordenada. Por ello vale 14,5. Distractores: 7,25 divide entre 2; 29,0 duplica; 14,0 y 15,0 redondean sin motivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco gastos registrados en orden de llegada fueron: 40, 10, 50, 20 y 30 soles. Un alumno elige 50 como mediana por estar escrito en el tercer lugar. El error cometido consiste en",
+      "opts": [
+        "Usar un número par de datos",
+        "Omitir el ordenamiento previo obligatorio",
+        "Tomar la frecuencia en lugar del dato",
+        "Dividir el valor central entre dos",
+        "Calcular el promedio de los extremos"
+      ],
+      "correct": 1,
+      "explicacion": "La mediana depende de la posición dentro de la secuencia ordenada. Ordenando los gastos (10, 20, 30, 40, 50), el valor central es 30 y no 50. Distractores: hay 5 datos (impar); no hay tabla de frecuencias; no se divide entre dos ni se promedian extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una lista ordenada de 19 observaciones numéricas distintas, la posición exacta que ocupa la mediana dentro de la secuencia es la",
+      "opts": [
+        "8",
+        "9",
+        "9,5",
+        "11",
+        "10"
+      ],
+      "correct": 4,
+      "explicacion": "Con n = 19 (impar), la posición de la mediana es (n + 1) ÷ 2 = (19 + 1) ÷ 2 = 20 ÷ 2 = 10. Distractores: 9,5 usa n ÷ 2 (propio de datos agrupados); 9 trunca 9,5; 8 y 11 desplazan erróneamente la posición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lista ordenada de 12 puntajes presenta en la posición 6 el valor 13 y en la posición 7 el valor 17. Al calcular la mediana del conjunto se obtiene",
+      "opts": [
+        "15",
+        "14",
+        "13",
+        "16",
+        "17"
+      ],
+      "correct": 0,
+      "explicacion": "Con n = 12 (par), la mediana promedia las posiciones n ÷ 2 = 6 y (n ÷ 2) + 1 = 7. Promediando sus valores: (13 + 17) ÷ 2 = 30 ÷ 2 = 15. Distractores: 13 y 17 toman solo uno de los centrales; 14 y 16 cometen error aritmético."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los datos ordenados 2, 4, 6 y 8. Al hallar la mediana, analice los enunciados:\nI. El total de datos n es par.\nII. La mediana resulta igual a 5.\nIII. La mediana no pertenece al conjunto original.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "Hay 4 datos, por lo que n es par (I verdadera). Los valores centrales son 4 y 6, cuyo promedio es (4 + 6) ÷ 2 = 5 (II verdadera). Como 5 no aparece en {2, 4, 6, 8}, en listas pares la mediana puede no ser un dato original (III verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla sin intervalos registra número de hijos: 0 (frecuencia acumulada 4), 1 (acumulada 9), 2 (acumulada 15) y 3 (acumulada 19). Si el total es 19, la mediana es",
+      "opts": [
+        "0",
+        "1",
+        "3",
+        "2",
+        "10"
+      ],
+      "correct": 3,
+      "explicacion": "Con n = 19 (impar), la posición central es (19 + 1) ÷ 2 = 10. En frecuencias acumuladas se busca el primer valor que alcanza 10: 9 es menor y 15 ya lo supera, correspondiendo al valor 2. Distractores: 10 confunde posición con valor; 1 se queda en acumulada 9; 0 y 3 están lejos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla agrupada de 50 datos, las frecuencias acumuladas de los intervalos son: [10; 20) con 12, [20; 30) con 24, [30; 40) con 38 y [40; 50) con 50. La clase mediana es",
+      "opts": [
+        "[30; 40)",
+        "[20; 30)",
+        "[10; 20)",
+        "[40; 50)",
+        "[20; 40)"
+      ],
+      "correct": 0,
+      "explicacion": "La posición central para datos agrupados es n ÷ 2 = 50 ÷ 2 = 25. El primer intervalo cuya frecuencia acumulada iguala o supera 25 es [30; 40), con 38. Distractores: [20; 30) solo llega a 24; [10; 20) y [40; 50) no son el primero en alcanzar 25."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una muestra agrupada de 40 datos tiene clase mediana [20; 30) con frecuencia absoluta 16 y frecuencia acumulada anterior 12. Aplicando la fórmula agrupada, la mediana estimada es",
+      "opts": [
+        "22,5",
+        "24,0",
+        "27,5",
+        "26,5",
+        "25,0"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: Li = 20, n = 40, n ÷ 2 = 20, Fi-1 = 12, fi = 16, A = 10. Sustituimos: Me = 20 + ((20 - 12) ÷ 16) × 10 = 20 + (8 ÷ 16) × 10 = 20 + 5 = 25,0. Distractores: 27,5 usa Fi-1=8 o invierte proporciones; 22,5 y 26,5 resultan de divisiones erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para interpolar la mediana en la clase mediana [30; 42) con n ÷ 2 = 30, Fi-1 = 24 y fi = 12, el valor que ocupa el lugar de Li en la fórmula es",
+      "opts": [
+        "12",
+        "30",
+        "24",
+        "36",
+        "42"
+      ],
+      "correct": 1,
+      "explicacion": "Li es el límite inferior de la clase mediana [30; 42), que sirve como punto de partida del avance proporcional: es 30. Distractores: 42 es el límite superior; 36 es la marca de clase; 24 es Fi-1; 12 es la amplitud y fi."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tabla de frecuencias, el intervalo anterior a la clase mediana tiene frecuencia absoluta 8 y acumulada 19; la clase mediana tiene frecuencia absoluta 14 y acumulada 33. El valor de Fi-1 es",
+      "opts": [
+        "8",
+        "14",
+        "25",
+        "19",
+        "33"
+      ],
+      "correct": 3,
+      "explicacion": "Fi-1 es la frecuencia acumulada anterior a la clase mediana, es decir, la suma de todos los datos previos: 19. Distractores: 8 es la frecuencia absoluta simple anterior; 14 es fi; 33 es la acumulada de la propia clase mediana; 25 no corresponde."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una tabla agrupa 60 observaciones y la clase mediana presenta frecuencia absoluta 15 y acumulada 39, con acumulada previa 24, el denominador fi en la fórmula agrupada es",
+      "opts": [
+        "30",
+        "24",
+        "15",
+        "39",
+        "60"
+      ],
+      "correct": 2,
+      "explicacion": "El denominador fi corresponde a la frecuencia absoluta de la propia clase mediana, que es 15. Distractores: 24 es Fi-1; 30 es n ÷ 2; 39 es la acumulada de la clase; 60 es el total n."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La clase mediana de una distribución salarial es [1200; 1500), con frecuencia absoluta 20. En la fórmula agrupada de la mediana, el factor A que multiplica a la fracción vale",
+      "opts": [
+        "150",
+        "1350",
+        "1200",
+        "300",
+        "1500"
+      ],
+      "correct": 3,
+      "explicacion": "A es la amplitud de la clase mediana, obtenida al restar el límite superior menos el inferior: 1500 - 1200 = 300. Distractores: 150 divide entre 2; 1200 es Li; 1350 es la marca de clase; 1500 es el límite superior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista estima la mediana agrupada dentro del intervalo [10; 20) mediante interpolación lineal. La exactitud de este cálculo descansa en suponer que los datos dentro del intervalo",
+      "opts": [
+        "Se concentran solo en Li",
+        "Tienen distribución uniforme",
+        "Son todos exactamente iguales",
+        "Se agrupan solo en el centro",
+        "No presentan valores repetidos"
+      ],
+      "correct": 1,
+      "explicacion": "La fórmula de la mediana agrupada supone distribución uniforme dentro de cada intervalo, lo que permite avanzar proporcionalmente desde Li hasta cubrir la mitad de los datos. Distractores: las demás opciones contradicen el supuesto de interpolación lineal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el conjunto ordenado 4, 6, 8, 8, 10, se cambia el valor 10 por 100. Respecto a la moda y la mediana del nuevo conjunto, se cumple que",
+      "opts": [
+        "Ambas permanecen iguales a 8",
+        "Ambas aumentan fuertemente",
+        "Solo la moda cambia a 100",
+        "Solo la mediana aumenta a 50",
+        "La moda desaparece del grupo"
+      ],
+      "correct": 0,
+      "explicacion": "La lista nueva ordenada es 4, 6, 8, 8, 100. La mayor frecuencia sigue siendo 8 (2 veces) y el valor central en la tercera posición sigue siendo 8. Tanto moda como mediana resisten valores extremos. Distractores: las demás opciones atribuyen sensibilidad extrema propia de la media."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un grupo de datos tiene mediana igual a 14. Si cada dato X se modifica según la regla Y = 3×X - 5, la mediana del nuevo conjunto es",
+      "opts": [
+        "32",
+        "27",
+        "42",
+        "47",
+        "37"
+      ],
+      "correct": 4,
+      "explicacion": "Por transformación lineal, Me(Y) = a×Me(X) + b. Con a = 3, b = -5 y Me(X) = 14: Me(Y) = 3×14 - 5 = 42 - 5 = 37. Distractores: 42 omite restar 5; 47 suma 5 en lugar de restar; 27 calcula 3×(14 - 5); 32 resta 10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El grupo A (1, 2, 10) tiene mediana 2 y el grupo B (3, 4, 5) tiene mediana 4. Sobre la mediana del grupo unido A y B, analice:\nI. El promedio de las medianas individuales es 3.\nII. Al ordenar los seis datos, la mediana global es 3,5.\nIII. La mediana conjunta no promedia medianas separadas.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "El promedio de 2 y 4 es 3 (I verdadera). La lista unida ordenada es 1, 2, 3, 4, 5, 10; los centrales son 3 y 4, dando mediana (3 + 4) ÷ 2 = 3,5 (II verdadera). Como 3 es diferente de 3,5, se confirma que la mediana conjunta no se obtiene promediando medianas separadas (III verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las estaturas de un grupo siguen una distribución simétrica y unimodal cuya mediana es 168 cm. Respecto a la moda y la media de ese mismo grupo, se deduce que",
+      "opts": [
+        "Ambas coinciden en 168 cm",
+        "La moda es menor que 168 cm",
+        "La media supera los 168 cm",
+        "Ninguna puede calcularse así",
+        "Suman juntas 168 cm exactos"
+      ],
+      "correct": 0,
+      "explicacion": "En toda distribución simétrica y unimodal, la moda, la mediana y la media coinciden en el mismo valor central. Por lo tanto, ambas valen 168 cm. Distractores: las desigualdades corresponden a distribuciones asimétricas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Los ingresos mensuales de una zona presentan asimetría derecha. Considerando la posición relativa típica entre las medidas, el valor que suele ubicarse como el menor de los tres es la",
+      "opts": [
+        "Media",
+        "Mediana",
+        "Frecuencia",
+        "Moda",
+        "Amplitud"
+      ],
+      "correct": 3,
+      "explicacion": "En distribuciones con asimetría derecha, la moda suele ser la menor de las tres medidas y la media la mayor. Distractores: la media tiende a ser la mayor; amplitud y frecuencia no son medidas de tendencia central."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las notas de una evaluación difícil muestran asimetría izquierda. En este tipo de distribución, la medida de tendencia central que suele resultar menor que las otras dos es la",
+      "opts": [
+        "Moda",
+        "Mediana",
+        "Media",
+        "Frecuencia acumulada",
+        "Clase modal"
+      ],
+      "correct": 2,
+      "explicacion": "En distribuciones con asimetría izquierda, la media suele ser la menor y la moda la mayor, invirtiendo el orden de la asimetría derecha. Distractores: la moda suele ser la mayor; mediana queda entre ambas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una zapatería desea saber qué talla de calzado debe reponer en mayor cantidad según sus ventas del mes. La medida que indica directamente el valor más frecuente es la",
+      "opts": [
+        "Mediana",
+        "Moda",
+        "Media",
+        "Frecuencia acumulada",
+        "Amplitud modal"
+      ],
+      "correct": 1,
+      "explicacion": "La moda señala el valor más frecuente del conjunto, a diferencia de la mediana (centro ordenado) y la media (punto de equilibrio). Para reponer la talla más vendida corresponde la moda. Distractores: mediana y media no indican la talla más repetida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un investigador clasifica las variables de su ficha en: medio de transporte, grado de escolaridad y edad en años. La única medida que exige exclusivamente variables cuantitativas es la",
+      "opts": [
+        "Moda",
+        "Mediana",
+        "Frecuencia",
+        "Clase modal",
+        "Media"
+      ],
+      "correct": 4,
+      "explicacion": "Solo la media requiere exclusivamente variables cuantitativas. La moda admite incluso variables nominales y la mediana acepta ordinales además de cuantitativas. Distractores: las otras opciones sí operan con variables no cuantitativas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una lista de salarios de diez trabajadores, el sueldo del gerente es veinte veces mayor que el de los demás. La medida de tendencia central que resulta fuertemente afectada por este valor extremo es la",
+      "opts": [
+        "Moda",
+        "Mediana",
+        "Media",
+        "Clase mediana",
+        "Clase modal"
+      ],
+      "correct": 2,
+      "explicacion": "Los valores extremos afectan fuertemente solo a la media; frente a observaciones atípicas, la moda no sufre efecto alguno y la mediana tiene un efecto mínimo. Distractores: moda y mediana resisten valores extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar si las medidas de tendencia central garantizan siempre un único resultado, analice los enunciados:\nI. La mediana es siempre única.\nII. La media es siempre única.\nIII. La moda puede no existir o ser múltiple.\n¿Cuáles son correctos?",
+      "opts": [
+        "I, II y III",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "Solo I"
+      ],
+      "correct": 0,
+      "explicacion": "Tanto la mediana como la media producen siempre un único valor en cualquier conjunto aplicable (I y II verdaderas). La moda puede no existir en conjuntos amodales o tener varios valores en distribuciones bimodales o multimodales (III verdadera)."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las puntuaciones de nueve participantes fueron: 4, 6, 8, 6, 10, 6, 12, 8 y 14. Al sumar el valor de la moda y el valor de la mediana del conjunto, se obtiene",
+      "opts": [
+        "12",
+        "14",
+        "15",
+        "16",
+        "18"
+      ],
+      "correct": 1,
+      "explicacion": "1. Ordenamos los datos de menor a mayor: 4, 6, 6, 6, 8, 8, 10, 12, 14.\n2. Identificamos la moda: el valor 6 aparece 3 veces (frecuencia máxima), entonces Mo = 6.\n3. Ubicamos la mediana: con n = 9 (impar), ocupa la posición (9 + 1) ÷ 2 = 5, que corresponde al valor 8 (Me = 8).\n4. Sumamos ambas medidas: Mo + Me = 6 + 8 = 14."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se registran los datos ordenados: 3, 5, 5, 7, 9, 9, 11 y 13. Evalúe cada afirmación sobre este conjunto:",
+      "proposiciones": [
+        {
+          "texto": "La distribución es bimodal con modas 5 y 9.",
+          "correct": true
+        },
+        {
+          "texto": "La mediana es 7 por ser el cuarto valor.",
+          "correct": false
+        },
+        {
+          "texto": "La mediana vale 8 y no pertenece al conjunto.",
+          "correct": true
+        },
+        {
+          "texto": "La distribución es amodal porque hay empate.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Frecuencias: 5 y 9 aparecen 2 veces cada uno; los demás una vez. Por ello es bimodal con modas 5 y 9 (V).\n2. Como n = 8 (par), la mediana promedia las posiciones 4 y 5: (7 + 9) ÷ 2 = 8, por lo que decir que es 7 es falso (F).\n3. El valor 8 no figura en la lista original (V).\n4. Un empate en frecuencia máxima genera bimodalidad, no amodalidad (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un conjunto de datos X tiene moda 10 y mediana 12. Si cada dato se transforma mediante Y = 2×X + 3, la nueva moda resulta ___1___ y la nueva mediana es ___2___, por lo que la suma de ambas nuevas medidas asciende a ___3___.",
+      "opts": [
+        [
+          "23",
+          "27",
+          "50"
+        ],
+        [
+          "20",
+          "24",
+          "44"
+        ],
+        [
+          "26",
+          "30",
+          "56"
+        ],
+        [
+          "27",
+          "23",
+          "50"
+        ],
+        [
+          "13",
+          "15",
+          "28"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Aplicamos transformación lineal a la moda: Mo(Y) = 2×10 + 3 = 23.\n2. Aplicamos transformación lineal a la mediana: Me(Y) = 2×12 + 3 = 27.\n3. Sumamos ambos resultados: 23 + 27 = 50."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada conjunto de datos con la medida o clasificación que le corresponde:",
+      "columnaA": [
+        "1. Colores favoritos: rojo, azul, rojo, verde",
+        "2. Calificación ordinal: bajo, medio, alto",
+        "3. Edades sin repetir: 10, 12, 15, 18, 20"
+      ],
+      "columnaB": [
+        "a) Distribución amodal con mediana 15",
+        "b) Solo admite moda por ser nominal",
+        "c) Admite mediana pero no media"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. El color favorito es variable nominal, por lo que solo admite moda (1b).\n2. La calificación bajo, medio, alto es variable ordinal, por lo que admite mediana pero no media (2c).\n3. En 10, 12, 15, 18, 20 ningún dato se repite (amodal) y el central es 15 (3a). Resultado: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla de intervalos de amplitud 10 registra: [10; 20) con frecuencia 8, [20; 30) con 20, [30; 40) con 12 y [40; 50) con 4. La suma de la moda agrupada y la mediana agrupada es",
+      "opts": [
+        "49",
+        "51",
+        "54",
+        "53",
+        "55"
+      ],
+      "correct": 3,
+      "explicacion": "1. Total de datos: n = 8 + 20 + 12 + 4 = 44. Acumuladas: 8, 28, 40, 44.\n2. Clase modal: [20; 30). Con Δ1 = 20 - 8 = 12 y Δ2 = 20 - 12 = 8: Mo = 20 + (12 ÷ (12 + 8)) × 10 = 20 + 6 = 26.\n3. Clase mediana: n ÷ 2 = 22, primer intervalo que alcanza 22 es [20; 30) con Fi-1 = 8 y fi = 20: Me = 20 + ((22 - 8) ÷ 20) × 10 = 20 + 7 = 27.\n4. Suma: 26 + 27 = 53."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El número de inasistencias de un grupo se tabula sin intervalos: 0 (frecuencia 2), 1 (frecuencia 5), 2 (frecuencia 3) y 10 (frecuencia 1). Analice:\nI. El total de datos es 11 y la mediana es 1.\nII. La moda del grupo vale 5.\nIII. Si el 10 cambia por 50, ni la moda ni la mediana cambian.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Frecuencias acumuladas: 2, 7, 10, 11. Con n = 11 (impar), la posición central es (11 + 1) ÷ 2 = 6, ubicada en el valor 1 (I verdadera).\n2. La frecuencia máxima es 5, pero la moda es el dato correspondiente: 1, no 5 (II falsa).\n3. Cambiar 10 por 50 afecta un extremo sin cambiar frecuencias ni posición central (III verdadera). Correctas: I y III."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudio de sueldos mensuales en una oficina reporta una distribución con fuerte asimetría derecha y un único pico de frecuencia. Evalúe las afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "La moda suele resultar menor que la media.",
+          "correct": true
+        },
+        {
+          "texto": "La mediana y la moda resisten los sueldos extremos.",
+          "correct": true
+        },
+        {
+          "texto": "La moda, mediana y media deben coincidir exactamente.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En una asimetría derecha, la moda suele ubicarse como el menor valor y la media como el mayor (V).\n2. Tanto la moda como la mediana resisten valores extremos porque no dependen de su magnitud (V).\n3. Las tres medidas coinciden solo cuando la distribución es simétrica y unimodal (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una tabla con 60 datos agrupados tiene clase mediana [30; 42) con frecuencia acumulada anterior 24 y frecuencia absoluta 12. Su amplitud vale ___1___, la mediana estimada resulta ___2___ y el cálculo supone distribución ___3___ dentro del intervalo.",
+      "opts": [
+        [
+          "10",
+          "35",
+          "simétrica"
+        ],
+        [
+          "12",
+          "36",
+          "uniforme"
+        ],
+        [
+          "12",
+          "34",
+          "uniforme"
+        ],
+        [
+          "6",
+          "33",
+          "bimodal"
+        ],
+        [
+          "12",
+          "36",
+          "amodal"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. La amplitud es A = 42 - 30 = 12.\n2. Posición central: n ÷ 2 = 60 ÷ 2 = 30. Aplicando la fórmula: Me = 30 + ((30 - 24) ÷ 12) × 12 = 30 + 6 = 36.\n3. La interpolación lineal supone distribución uniforme dentro de cada intervalo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Los puntajes de seis alumnos fueron: 10, 12, 12, 15, 18 y 20. Si todos los puntajes se transforman según Y = 2×X + 4, la suma de la nueva moda y la nueva mediana es",
+      "opts": [
+        "59",
+        "57",
+        "55",
+        "61",
+        "63"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos originales ordenados: 10, 12, 12, 15, 18, 20 (n = 6, par).\n2. Moda original: 12 (aparece 2 veces). Mediana original: (12 + 15) ÷ 2 = 13,5.\n3. Transformación lineal: Mo(Y) = 2×12 + 4 = 28; Me(Y) = 2×13,5 + 4 = 31.\n4. Suma: 28 + 31 = 59."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación estadística con la consecuencia válida que se deduce de la teoría:",
+      "columnaA": [
+        "1. Distribución simétrica y unimodal",
+        "2. Distribución con asimetría izquierda",
+        "3. Unión de dos grupos separados"
+      ],
+      "columnaB": [
+        "a) La media suele ser la menor medida",
+        "b) No se promedian sus medianas individuales",
+        "c) Moda, mediana y media coinciden"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. En una distribución simétrica y unimodal las tres medidas coinciden (1c).\n2. En asimetría izquierda la media suele ser menor y la moda mayor (2a).\n3. Al unir dos grupos, la mediana conjunta no se obtiene promediando sus medianas individuales (3b)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular la moda agrupada con la fórmula estándar, todos los intervalos deben tener igual ___1___. En una clase modal [50; 60) con frecuencia 16, anterior 10 y siguiente 14, la diferencia Δ1 vale ___2___ y la moda estimada es ___3___.",
+      "opts": [
+        [
+          "mediana",
+          "6",
+          "55,0"
+        ],
+        [
+          "frecuencia",
+          "2",
+          "52,5"
+        ],
+        [
+          "amplitud",
+          "2",
+          "57,5"
+        ],
+        [
+          "amplitud",
+          "6",
+          "57,5"
+        ],
+        [
+          "amplitud",
+          "6",
+          "52,5"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Condición de validez: todos los intervalos deben tener igual amplitud.\n2. Δ1 = 16 - 10 = 6 y Δ2 = 16 - 14 = 2. Amplitud A = 60 - 50 = 10.\n3. Mo = 50 + (6 ÷ (6 + 2)) × 10 = 50 + 7,5 = 57,5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las edades agrupadas de 40 empleados se muestran: [10; 20) con 6, [20; 30) con 14, [30; 40) con 12 y [40; 50) con 8. Si cada edad X se transforma con Y = 2×X + 5, la diferencia Me(Y) - Mo(Y) es",
+      "opts": [
+        "2",
+        "3",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "1. Frecuencias acumuladas: 6, 20, 32, 40. Con n ÷ 2 = 20, la clase mediana es [20; 30): Me(X) = 20 + ((20 - 6) ÷ 14) × 10 = 30.\n2. La clase modal también es [20; 30): Δ1 = 14 - 6 = 8, Δ2 = 14 - 12 = 2. Mo(X) = 20 + (8 ÷ 10) × 10 = 28.\n3. Transformando: Me(Y) = 2×30 + 5 = 65; Mo(Y) = 2×28 + 5 = 61.\n4. Diferencia: 65 - 61 = 4."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza la lista 15, 3, 9, 9, 21 sin ordenarla y también una tabla con intervalos [0; 10) (frecuencia 5), [10; 30) (frecuencia 8) y [30; 40) (frecuencia 6). Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La mediana de la lista sin ordenar puede tomarse como 9.",
+          "correct": true
+        },
+        {
+          "texto": "La tabla permite aplicar directo la fórmula modal agrupada.",
+          "correct": false
+        },
+        {
+          "texto": "En la lista, cambiar 21 por 90 mantiene intacta la mediana.",
+          "correct": true
+        },
+        {
+          "texto": "El valor de la moda de la lista coincide con su mediana.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Al ordenar la lista (3, 9, 9, 15, 21), el valor central es 9; casualmente coincide con el tercer dato sin ordenar (V).\n2. Las amplitudes son 10, 20 y 10 (diferentes), por lo que no cumple la condición de igual amplitud de la fórmula modal agrupada (F).\n3. La mediana resiste valores extremos, así que cambiar 21 por 90 no altera el centro 9 (V).\n4. La moda es 9 (2 veces) y la mediana es 9 (V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un grupo de 10 personas se evalúan sus edades ordenadas: 14, 15, 15, 16, 17, 19, 20, 20, 20 y 85. Analice los enunciados:\nI. La moda es 20 y la mediana es 18.\nII. La mediana coincide con un valor que no está en la lista.\nIII. El valor 85 afecta fuertemente a la media pero no a la mediana.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Frecuencia máxima: 20 (3 veces), luego Mo = 20. Con n = 10 (par), promedia posiciones 5 y 6: (17 + 19) ÷ 2 = 18 (I verdadera).\n2. El 18 no aparece en la lista original (II verdadera).\n3. El valor extremo 85 afecta fuertemente solo a la media; la mediana y la moda resisten extremos (III verdadera)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada error de procedimiento en el cálculo estadístico con la corrección correcta:",
+      "columnaA": [
+        "1. Usar n ÷ 2 en lista suelta impar",
+        "2. Tomar la frecuencia máxima como moda",
+        "3. Aplicar fórmula modal con amplitudes distintas"
+      ],
+      "columnaB": [
+        "a) Verificar igual amplitud entre intervalos",
+        "b) Elegir el dato asociado a la frecuencia",
+        "c) Calcular la posición mediante (n + 1) ÷ 2"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. En listas sueltas con n impar corresponde (n + 1) ÷ 2 (1c).\n2. La moda es el valor del dato y no su frecuencia (2b).\n3. La fórmula modal agrupada exige intervalos de igual amplitud (3a). Resultado: 1c - 2b - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El grupo A tiene los datos 4, 6, 6, 8 y 10; el grupo B tiene 12, 14, 14, 16 y 18. Si se unen ambos grupos y luego a cada dato X se aplica Y = 3×X - 2, la mediana del conjunto final es",
+      "opts": [
+        "28",
+        "31",
+        "30",
+        "29",
+        "33"
+      ],
+      "correct": 1,
+      "explicacion": "1. Al unir A y B en orden se obtienen 10 datos: 4, 6, 6, 8, 10, 12, 14, 14, 16, 18.\n2. Como n = 10 (par), la mediana conjunta promedia las posiciones 5 y 6: (10 + 12) ÷ 2 = 11 (note que promediar medianas separadas 6 y 14 daría 10, lo cual es incorrecto).\n3. Aplicamos transformación lineal: Me(Y) = 3×11 - 2 = 33 - 2 = 31."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sobre un conjunto de datos cuantitativos continuos agrupados en intervalos de igual amplitud, analice las siguientes inferencias:",
+      "proposiciones": [
+        {
+          "texto": "Si la distribución es unimodal y simétrica, la media iguala al segundo cuartil.",
+          "correct": true
+        },
+        {
+          "texto": "Una muestra con dos clases modales garantiza dos medianas distintas.",
+          "correct": false
+        },
+        {
+          "texto": "Si ningún valor suelto se repite, la distribución se clasifica como amodal.",
+          "correct": true
+        },
+        {
+          "texto": "La fórmula de la mediana agrupada exige igual amplitud en todos los intervalos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. El segundo cuartil coincide con la mediana, y en distribución simétrica y unimodal media y mediana coinciden (V).\n2. La mediana es siempre única, aunque la distribución tenga varias modas (F).\n3. Cuando ningún valor se repite, no hay moda y es amodal (V).\n4. La condición de igual amplitud se establece en los apuntes para la fórmula agrupada de la moda, no para la de la mediana (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una tabla de variables cuantitativas con un salario extremo muy alto, la distribución presenta asimetría ___1___, donde la media resulta fuertemente ___2___ mientras que la mediana coincide por definición con el ___3___.",
+      "opts": [
+        [
+          "izquierda",
+          "afectada",
+          "primer cuartil"
+        ],
+        [
+          "izquierda",
+          "estable",
+          "segundo cuartil"
+        ],
+        [
+          "derecha",
+          "afectada",
+          "valor máximo"
+        ],
+        [
+          "derecha",
+          "afectada",
+          "segundo cuartil"
+        ],
+        [
+          "derecha",
+          "estable",
+          "primer cuartil"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Un salario extremo alto desplaza la media hacia la derecha, generando asimetría derecha.\n2. Frente a valores extremos, solo la media se ve fuertemente afectada.\n3. Por definición, la mediana coincide con el segundo cuartil de la distribución."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tabla con intervalos de igual amplitud 10 registra: [10; 20) con frecuencia 8, [20; 30) con 20, [30; 40) con 12 y [40; 50) con frecuencia a. Si la mediana agrupada estimada vale 28, el valor de la frecuencia a es",
+      "opts": [
+        "4",
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como Me = 28 está dentro de [20; 30), esa es la clase mediana con Li = 20, Fi-1 = 8, fi = 20 y A = 10.\n2. Sustituimos en la fórmula: 28 = 20 + ((n ÷ 2 - 8) ÷ 20) × 10.\n3. Restamos 20 y simplificamos: 8 = (n ÷ 2 - 8) ÷ 2, por lo que n ÷ 2 - 8 = 16, dando n ÷ 2 = 24 y n = 48.\n4. Como el total es 8 + 20 + 12 + a = 48, se obtiene 40 + a = 48, es decir, a = 8."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se recopilan datos sobre el modelo de celular (nominal) y el tiempo diario de uso en horas (cuantitativo). Respecto a las medidas de tendencia central, analice:\nI. En el modelo de celular solo puede obtenerse la moda.\nII. Si el tiempo de uso se duplica y se suma 1 hora, tanto la moda como la mediana siguen la misma transformación.\nIII. La mediana y la media siempre garantizan un resultado único.\nIV. En datos de uso sin ordenar, tomar el dato central siempre da la mediana correcta.\n¿Cuáles son correctos?",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "II, III y IV",
+        "I y IV",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Las variables nominales solo admiten moda (I verdadera).\n2. Por transformación lineal, si Y = 2×X + 1 entonces Mo(Y) = 2×Mo(X) + 1 y Me(Y) = 2×Me(X) + 1 (II verdadera).\n3. Tanto mediana como media son siempre únicas (III verdadera).\n4. Para hallar la mediana es obligatorio ordenar primero los datos (IV falsa). Correctas: I, II y III."
+    }
+  ]
+}

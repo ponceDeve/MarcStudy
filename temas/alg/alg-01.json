@@ -1,0 +1,1582 @@
+{
+  "curso": "Álgebra",
+  "tema": "Números reales, Relación de orden e Intervalos",
+  "glosario": {
+    "Clausura": "Operación cuyo resultado permanece en el mismo conjunto.",
+    "Inverso aditivo": "Número opuesto que sumado al original da cero.",
+    "Inverso multiplicativo": "Número recíproco que multiplicado al original da uno.",
+    "Tricotomía": "Comparación única entre menor, igual o mayor.",
+    "Supremo": "Menor cota superior de un conjunto real acotado.",
+    "Ínfimo": "Mayor cota inferior de un conjunto real acotado.",
+    "Intervalo": "Subconjunto real representado por segmento o semirrecta.",
+    "Recíproco": "Cociente de uno entre un número no nulo.",
+    "Desigualdad estricta": "Comparación que excluye la igualdad entre expresiones.",
+    "Complemento": "Reales que no pertenecen a un conjunto dado."
+  },
+  "theory": [
+    {
+      "titulo": "Clasificación de números reales",
+      "puntos": [
+        {
+          "texto": "Los «números reales (R)» reúnen racionales e irracionales.",
+          "explicacion": "Esta unión cubre la totalidad de los valores ubicables en una línea continua, sin dejar huecos entre un tipo de número y otro."
+        },
+        {
+          "texto": "Los «números naturales (N)» sirven para contar cantidades enteras positivas.",
+          "explicacion": "Forman el conjunto más básico y se encuentran incluidos dentro de los enteros, por lo que todo natural también es entero y racional."
+        },
+        {
+          "texto": "Los «números enteros (Z)» incluyen naturales, sus opuestos y el cero.",
+          "explicacion": "Permiten representar tanto aumentos como reducciones o ausencias de cantidad, manteniendo exactitud sin parte fraccionaria."
+        },
+        {
+          "texto": "Los «números racionales (Q)» expresan cocientes entre dos números enteros.",
+          "explicacion": "Exigen que el denominador sea distinto de cero para que la división tenga sentido dentro del sistema numérico."
+        },
+        {
+          "texto": "Los decimales racionales son exactos, periódicos puros o periódicos mixtos.",
+          "explicacion": "Cualquiera de estas tres formas termina o repite un bloque de cifras, lo cual garantiza que pueda reescribirse como fracción de enteros."
+        },
+        {
+          "texto": "Los «números irracionales (I)» poseen infinitas cifras decimales no periódicas.",
+          "explicacion": "Por carecer de repetición infinita no pueden escribirse como cociente de enteros; casos clásicos son $\\sqrt{2}$ y $\\pi$."
+        },
+        {
+          "texto": "La «cadena de inclusión» cumple $N \\subset Z \\subset Q \\subset R$.",
+          "explicacion": "Cada conjunto amplía al anterior para resolver nuevas operaciones, de modo que un número perteneciente a un nivel interno pertenece también a los externos."
+        },
+        {
+          "texto": "La «recta real» asigna un único punto a cada número real.",
+          "explicacion": "Esta correspondencia biunívoca permite visualizar el tamaño relativo de los números y entender geométricamente las comparaciones de orden."
+        },
+        {
+          "texto": "Las raíces cuadradas de negativos pertenecen a los «números imaginarios».",
+          "explicacion": "Ningún real multiplicado por sí mismo resulta negativo, por lo que estos valores quedan fuera de R y corresponden al estudio de los números complejos."
+        }
+      ]
+    },
+    {
+      "titulo": "Axiomas algebraicos",
+      "puntos": [
+        {
+          "texto": "La «clausura» mantiene la suma y el producto dentro de R.",
+          "explicacion": "Garantiza que al operar cualquier par de reales nunca se obtenga un valor ajeno al conjunto real, dando siempre un resultado único."
+        },
+        {
+          "texto": "La «propiedad conmutativa» permite cambiar el orden al sumar o multiplicar.",
+          "explicacion": "Aplica únicamente en adición y multiplicación; intercambiar operandos facilita reorganizar expresiones sin alterar su valor numérico."
+        },
+        {
+          "texto": "La «propiedad asociativa» permite reagrupar sumandos o factores sin cambios.",
+          "explicacion": "Sirve para operar tres o más cantidades en el orden más conveniente manteniendo idéntico el resultado final."
+        },
+        {
+          "texto": "El «elemento neutro» es cero en adición y uno en multiplicación.",
+          "explicacion": "Sumar cero o multiplicar por uno deja intacto a cualquier real; por ejemplo, $7 + 0 = 7$ y $7 \\times 1 = 7$."
+        },
+        {
+          "texto": "El «inverso aditivo» de un real x es su opuesto $-x$.",
+          "explicacion": "Al sumarse ambos se obtiene el neutro aditivo cero, mecanismo que fundamenta el concepto de resta como suma con el opuesto."
+        },
+        {
+          "texto": "El «inverso multiplicativo» de un real x no nulo es $1/x$.",
+          "explicacion": "Multiplicar un número por su recíproco produce el neutro uno; por ejemplo, $5 \\times (1/5) = 1$. Solo aplica cuando x es distinto de cero."
+        },
+        {
+          "texto": "La «propiedad distributiva» transforma $x(y + z)$ en $xy + xz$.",
+          "explicacion": "Conecta la multiplicación con la adición y permite expandir paréntesis o agrupar términos comunes. Con números: $3(2 + 4) = 6 + 12 = 18$."
+        },
+        {
+          "texto": "La «unicidad» asegura un solo neutro y un solo inverso.",
+          "explicacion": "Impide que existan dos ceros, dos unos o dos opuestos distintos para un mismo número real, evitando ambigüedades al simplificar."
+        },
+        {
+          "texto": "La «división entre cero» está prohibida en los números reales.",
+          "explicacion": "Carece de sentido porque ningún número real multiplicado por cero da uno, de modo que el cero no posee inverso multiplicativo."
+        },
+        {
+          "texto": "La «propiedad cancelativa» elimina un factor común distinto de cero.",
+          "explicacion": "Permite simplificar ambos lados de una igualdad únicamente cuando se garantiza que el factor no se anula; de lo contrario se pierden restricciones válidas."
+        },
+        {
+          "texto": "El «producto nulo» indica que $xy = 0$ si algún factor es cero.",
+          "explicacion": "Cuando dos reales multiplicados dan cero, obligatoriamente al menos uno vale cero; esta regla es la base para resolver ecuaciones factorizadas."
+        }
+      ]
+    },
+    {
+      "titulo": "Relación de orden",
+      "puntos": [
+        {
+          "texto": "La relación «$x < y$» significa que $y - x$ es positivo.",
+          "explicacion": "Traduce la comparación geométrica a un criterio aritmético verificable; por ejemplo, $3 < 8$ se confirma porque $8 - 3 = 5$ es positivo."
+        },
+        {
+          "texto": "La desigualdad «$x \\leq y$» admite que sea menor o igual.",
+          "explicacion": "Se cumple cuando se verifica cualquiera de las dos posibilidades; por eso tanto $4 \\leq 7$ como $4 \\leq 4$ son afirmaciones verdaderas."
+        },
+        {
+          "texto": "La «ley de tricotomía» fija exactamente una relación entre dos reales.",
+          "explicacion": "Al comparar dos números solo ocurre una de tres opciones: el primero es menor, es igual o es mayor que el segundo, nunca dos a la vez."
+        },
+        {
+          "texto": "El «orden total» permite comparar cualquier par de reales distintos.",
+          "explicacion": "Derivado de la tricotomía, asegura que todos los números reales puedan ubicarse ordenadamente de izquierda a derecha sobre la recta real."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades del orden",
+      "puntos": [
+        {
+          "texto": "La «propiedad reflexiva» establece que todo real cumple $x \\leq x$.",
+          "explicacion": "Resulta verdadera porque la desigualdad no estricta acepta la igualdad de un número consigo mismo."
+        },
+        {
+          "texto": "La «propiedad antisimétrica» fuerza $x = y$ cuando $x \\leq y$ e $y \\leq x$.",
+          "explicacion": "La única manera de que ninguno quede estrictamente a la derecha del otro en la recta real es que ambos coincidan en el mismo punto."
+        },
+        {
+          "texto": "La «propiedad transitiva» deduce $x < z$ desde $x < y$ e $y < z$.",
+          "explicacion": "Permite encadenar comparaciones consecutivas sin necesidad de comparar directamente los extremos; por ejemplo, como $2 < 5$ y $5 < 9$, entonces $2 < 9$."
+        },
+        {
+          "texto": "El «signo respecto al cero» separa reales positivos de negativos.",
+          "explicacion": "Todo número mayor que cero se ubica a su derecha y es positivo; todo número menor que cero se ubica a su izquierda y es negativo."
+        },
+        {
+          "texto": "El «axioma de completitud» garantiza supremo para conjuntos acotados superiormente.",
+          "explicacion": "Exige que el conjunto sea no vacío; asegura que la recta real no tenga saltos ni vacíos en sus cotas más ajustadas."
+        }
+      ]
+    },
+    {
+      "titulo": "Teoremas de desigualdades",
+      "puntos": [
+        {
+          "texto": "Sumar o restar un mismo real «conserva el sentido».",
+          "explicacion": "Desplaza ambos números la misma distancia en la recta real sin invertir su posición relativa. Con números: si $3 < 6$, al restar 5 resulta $-2 < 1$."
+        },
+        {
+          "texto": "Desigualdades del «mismo sentido» pueden sumarse miembro a miembro.",
+          "explicacion": "Mantienen la dirección original porque se agregan cantidades menores con menores y mayores con mayores. Ejemplo: de $1 < 3$ y $2 < 5$ sale $3 < 8$."
+        },
+        {
+          "texto": "Multiplicar o dividir por un «positivo» mantiene el sentido.",
+          "explicacion": "Escala las magnitudes conservando el signo y el orden en la recta. Con números: si $-2 < 4$, al multiplicar por 3 se obtiene $-6 < 12$."
+        },
+        {
+          "texto": "Multiplicar o dividir por un «negativo» invierte el sentido.",
+          "explicacion": "Al cambiar el signo se refleja la posición respecto al cero. Con números: si $2 < 5$, al multiplicar por $-1$ se obtiene $-2 > -5$."
+        },
+        {
+          "texto": "El producto «$xy > 0$» ocurre cuando ambos tienen igual signo.",
+          "explicacion": "Se cumple tanto si ambos factores son positivos como si ambos son negativos, ya que signos iguales siempre producen un resultado positivo."
+        },
+        {
+          "texto": "El «cuadrado de un real» no nulo siempre es positivo.",
+          "explicacion": "Por multiplicar un valor por sí mismo, sus signos coinciden en ambos casos y resulta $x^2 > 0$. Si x vale cero, el cuadrado es cero."
+        },
+        {
+          "texto": "«Elevar al cuadrado» conserva el sentido solo entre positivos.",
+          "explicacion": "Cuando ambos miembros superan cero, el producto mayor sigue siendo mayor; ejemplo: $2 < 5$ da $4 < 25$."
+        },
+        {
+          "texto": "Si intervienen negativos, «elevar al cuadrado» altera el orden.",
+          "explicacion": "Los signos negativos se vuelven positivos al elevarse y se pierde la equivalencia original; por ejemplo, $-4 < 2$ cambia a $16 > 4$."
+        },
+        {
+          "texto": "«Invertir una desigualdad» de igual signo cambia su sentido.",
+          "explicacion": "Aplica solo si ambos son positivos o ambos negativos, nunca con signos opuestos. Dividir uno entre un valor mayor produce un cociente menor: de $2 < 4$ sale $1/2 > 1/4$."
+        },
+        {
+          "texto": "Se restan desigualdades solo cuando tienen «sentido distinto».",
+          "explicacion": "Al restar una desigualdad en sentido opuesto se conserva la dirección del minuendo; por ejemplo, al restar $1 < 3$ de $8 > 4$ se obtiene $7 > 1$."
+        }
+      ]
+    },
+    {
+      "titulo": "Desigualdad de medias",
+      "puntos": [
+        {
+          "texto": "Para reales positivos se cumple «$MH \\leq MG \\leq MA \\leq MC$».",
+          "explicacion": "Establece una jerarquía fija entre cuatro promedios distintos: armónico, geométrico, aritmético y cuadrático. Ejemplo con 4 y 9: $MG = \\sqrt{36} = 6$ y $MA = 13/2 = 6,5$, así $6 < 6,5$."
+        },
+        {
+          "texto": "La «media aritmética (MA)» divide la suma entre la cantidad.",
+          "explicacion": "Representa el promedio habitual de n números reales. Para 4 y 9 se calcula $(4 + 9)/2 = 6,5$."
+        },
+        {
+          "texto": "La «media geométrica (MG)» extrae raíz n-ésima del producto.",
+          "explicacion": "Exige factores positivos para que la raíz de índice par exista en los reales. Para 4 y 9 se obtiene $\\sqrt{4 \\times 9} = 6$."
+        },
+        {
+          "texto": "La «media armónica (MH)» divide n entre suma de recíprocos.",
+          "explicacion": "Requiere términos distintos de cero para evitar divisiones inválidas. Para 4 y 9 resulta $2 / (1/4 + 1/9) = 72/13$, aproximadamente $5,54$."
+        },
+        {
+          "texto": "La «media cuadrática (MC)» es la mayor de las cuatro.",
+          "explicacion": "Mide el promedio usando los cuadrados de los términos, lo que la sitúa siempre por encima o igual a las otras tres medias en reales positivos."
+        },
+        {
+          "texto": "Todas las medias coinciden cuando los términos «son iguales».",
+          "explicacion": "En ese caso límite la desigualdad se convierte en igualdad exacta; por ejemplo, si ambos valores son 5, entonces MA, MG y MH valen 5."
+        }
+      ]
+    },
+    {
+      "titulo": "Intervalos acotados",
+      "puntos": [
+        {
+          "texto": "Un «intervalo» representa un segmento continuo de números reales.",
+          "explicacion": "Agrupa todos los valores comprendidos entre dos extremos dados, diferenciando si cada extremo pertenece o no al conjunto."
+        },
+        {
+          "texto": "El «intervalo abierto» $(a, b)$ satisface $a < x < b$.",
+          "explicacion": "Incluye los valores intermedios pero excluye ambos extremos; se emplea cuando las desigualdades son estrictas."
+        },
+        {
+          "texto": "El «intervalo cerrado» $[a, b]$ satisface $a \\leq x \\leq b$.",
+          "explicacion": "Incorpora tanto a como b junto con todos los reales entre ambos, correspondiendo a desigualdades no estrictas."
+        },
+        {
+          "texto": "El intervalo «abierto a la derecha» $[a, b)$ cumple $a \\leq x < b$.",
+          "explicacion": "Acepta el extremo inferior a como parte del conjunto, mientras excluye al extremo superior b."
+        },
+        {
+          "texto": "El intervalo «abierto a la izquierda» $(a, b]$ cumple $a < x \\leq b$.",
+          "explicacion": "Deja fuera al extremo inferior a y sí contiene al extremo superior b."
+        }
+      ]
+    },
+    {
+      "titulo": "Intervalos no acotados",
+      "puntos": [
+        {
+          "texto": "Un intervalo «no acotado» forma una semirrecta infinita.",
+          "explicacion": "Solo tiene un límite finito en uno de sus lados y se extiende indefinidamente hacia el infinito positivo o negativo."
+        },
+        {
+          "texto": "El intervalo «$(a, +\\infty)$» contiene reales mayores que a.",
+          "explicacion": "Corresponde a la desigualdad $x > a$ y excluye el extremo inicial a. El símbolo infinito siempre lleva paréntesis abierto."
+        },
+        {
+          "texto": "El intervalo «$[a, +\\infty)$» contiene reales mayores o iguales que a.",
+          "explicacion": "Representa la condición $x \\geq a$, por lo que a sí pertenece al conjunto mientras no existe un valor máximo."
+        },
+        {
+          "texto": "El intervalo «$(-\\infty, a)$» contiene reales menores que a.",
+          "explicacion": "Traduce la desigualdad $x < a$, excluyendo al número a y careciendo de un extremo inferior mínimo."
+        },
+        {
+          "texto": "El intervalo «$(-\\infty, a]$» contiene reales menores o iguales que a.",
+          "explicacion": "Expresa $x \\leq a$, de modo que el número a sí queda incluido dentro de la semirrecta."
+        }
+      ]
+    },
+    {
+      "titulo": "Cotas y extremos",
+      "puntos": [
+        {
+          "texto": "El «máximo» y el «mínimo» deben pertenecer al intervalo.",
+          "explicacion": "Son los valores reales más grande o más pequeño efectivamente incluidos; un intervalo abierto carece de ambos porque excluye sus extremos."
+        },
+        {
+          "texto": "El «supremo» y el «ínfimo» son las cotas más ajustadas.",
+          "explicacion": "Existen aunque el extremo sea abierto; por ejemplo, en $[0, 1)$ el ínfimo y mínimo valen 0, mientras el supremo vale 1 pero no tiene máximo."
+        }
+      ]
+    },
+    {
+      "titulo": "Operaciones con intervalos",
+      "puntos": [
+        {
+          "texto": "La «unión» agrupa elementos que pertenecen a A o a B.",
+          "explicacion": "Combina ambos subconjuntos sin omitir valores; por ejemplo, $[-5, 2) \\cup (-1, 4) = [-5, 4)$ porque se traslapan en la recta."
+        },
+        {
+          "texto": "La «intersección» reúne elementos comunes a A y a B.",
+          "explicacion": "Siempre produce un único intervalo, aunque resulte vacío si no comparten puntos. Ejemplo: $[-5, 2) \\cap (-1, 4) = (-1, 2)$."
+        },
+        {
+          "texto": "La «diferencia» $A - B$ conserva solo los exclusivos de A.",
+          "explicacion": "Quita de A todo elemento que también aparezca en B. Ejemplo: $[-5, 3] - (-2, 4] = [-5, -2]$ porque $-2$ no estaba en B."
+        },
+        {
+          "texto": "El «complemento» de A reúne los reales fuera de A.",
+          "explicacion": "Invierte la inclusión de los extremos; por ejemplo, el complemento de $[-3, 1)$ es $(-\\infty, -3) \\cup [1, +\\infty)$."
+        },
+        {
+          "texto": "Con «inclusión», la unión da el intervalo mayor.",
+          "explicacion": "Si todos los elementos de un intervalo ya viven dentro de otro, agregar el menor no añade ningún valor nuevo; en cambio la intersección devuelve el menor."
+        },
+        {
+          "texto": "El «intervalo vacío» se simboliza con $\\emptyset$.",
+          "explicacion": "Representa la ausencia total de elementos, como cuando dos intervalos no se cruzan; su complemento equivale a todo el conjunto R."
+        },
+        {
+          "texto": "Los intervalos expresan soluciones en el estudio de «inecuaciones».",
+          "explicacion": "A diferencia de las ecuaciones con valores aislados, las desigualdades con incógnita generan rangos continuos que se describen mediante estas operaciones."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al clasificar la medida de un lado que vale $\\sqrt{5}$ metros junto con un registro de $2,5$ metros, la afirmación correcta respecto al conjunto de los números reales es que",
+      "opts": [
+        "ambos valores pertenecen a los reales",
+        "solo el decimal es número real",
+        "solo la raíz es número real",
+        "ninguno pertenece al conjunto real",
+        "la raíz queda fuera de los reales"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos relevantes son $\\sqrt{5}$ (irracional) y $2,5$ (racional). Como los reales reúnen racionales e irracionales, ambos pertenecen a R. Los distractores excluyen indebidamente a uno o ambos tipos de números reales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un inventario se registran las cantidades $-4$, $0$, $3$, $7/2$ y $12$. La cantidad de registros que pueden contarse como números naturales es",
+      "opts": [
+        "1 registro",
+        "2 registros",
+        "3 registros",
+        "4 registros",
+        "5 registros"
+      ],
+      "correct": 1,
+      "explicacion": "Los naturales son los enteros positivos usados para contar. De la lista solo califican 3 y 12, es decir, 2 registros. Error común: incluir el 0 (3), incluir el negativo -4 o incluir la fracción 7/2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un termómetro marca $-8$, $0$, $5$, $-2,5$ y $1/4$ en distintos momentos del día. Los valores que pertenecen exactamente al conjunto de los enteros son",
+      "opts": [
+        "solo 5 y 0",
+        "solo -8 y 5",
+        "solo -8, 0 y 5",
+        "todos menos 1/4",
+        "los cinco registros"
+      ],
+      "correct": 2,
+      "explicacion": "Los enteros reúnen los naturales, sus opuestos y el cero, sin parte fraccionaria ni decimal. Cumplen -8, 0 y 5. Los distractores omiten el negativo, omiten el cero o incluyen indebidamente decimales o fracciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico intenta representar los cocientes $4/2$, $-3/5$, $0/7$, $5/0$ y $9/4$ como números racionales. La expresión que NO cumple la condición de número racional es",
+      "opts": [
+        "4/2",
+        "-3/5",
+        "0/7",
+        "5/0",
+        "9/4"
+      ],
+      "correct": 3,
+      "explicacion": "Todo racional exige ser cociente de dos enteros con denominador distinto de cero. En 5/0 el denominador es cero, por lo que no define un racional. El distractor 0/7 sí es válido porque su resultado es 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al revisar cuatro expresiones decimales:\nI. $0,35$\nII. $0,121212...$\nIII. $2,4777...$\nIV. $0,1010010001...$\nLos decimales que corresponden a números racionales son",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y IV",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "I es decimal exacto, II es periódico puro y III es periódico mixto; los tres son racionales. IV tiene infinitas cifras sin periodo repetitivo, por lo que no es racional. Los distractores omiten algún tipo periódico o incluyen IV."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al construir una rampa se obtiene una longitud en metros igual a $\\sqrt{11}$, además de dos tramos de $3,2$ y $4/3$. Respecto a los números irracionales, se cumple que",
+      "opts": [
+        "el único irracional es la raíz",
+        "el único irracional es la fracción",
+        "3,2 y la raíz son irracionales",
+        "todos los tramos son irracionales",
+        "ningún tramo es irracional"
+      ],
+      "correct": 0,
+      "explicacion": "Los irracionales poseen infinitas cifras decimales no periódicas. $\\sqrt{11}$ es irracional; $3,2$ es exacto y $4/3$ es periódico, ambos racionales. Los distractores confunden decimales periódicos o exactos con irracionales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se ubica el número entero negativo $-6$ en la cadena de inclusión $N \\subset Z \\subset Q \\subset R$, entonces se puede afirmar que $-6$",
+      "opts": [
+        "pertenece a todos los conjuntos",
+        "pertenece a Z, Q y R",
+        "pertenece solo a Z y N",
+        "pertenece únicamente al conjunto Z",
+        "pertenece solo a Q y I"
+      ],
+      "correct": 1,
+      "explicacion": "Como $N \\subset Z \\subset Q \\subset R$, todo entero negativo está en Z y automáticamente en Q y R, pero no en N (que solo incluye positivos). Los distractores lo incluyen en N o ignoran su inclusión en Q y R."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una recta real se ubican las temperaturas $a$ y $b$. Si $a$ se encuentra estrictamente a la izquierda de $b$, la conclusión válida es que",
+      "opts": [
+        "ambos ocupan el mismo punto",
+        "a es mayor que b",
+        "a y b son puntos distintos",
+        "no pueden ubicarse en la recta",
+        "un mismo punto representa a ambos"
+      ],
+      "correct": 2,
+      "explicacion": "La recta real asigna un único punto a cada número real. Al estar en posiciones distintas, necesariamente corresponden a números reales diferentes. Los distractores contradicen la correspondencia biunívoca o el orden en la recta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar las expresiones:\nI. $\\sqrt{16}$\nII. $\\sqrt{-9}$\nIII. $-\\sqrt{25}$\nIV. $\\sqrt{-4}$\nLas que quedan fuera de los reales por ser números imaginarios son",
+      "opts": [
+        "Solo II",
+        "II y III",
+        "I y III",
+        "II y IV",
+        "I, II y IV"
+      ],
+      "correct": 3,
+      "explicacion": "Las raíces cuadradas de números negativos pertenecen a los imaginarios, no a R. Cumplen II ($\\sqrt{-9}$) y IV ($\\sqrt{-4}$). En III el signo menos está fuera de la raíz, dando -5, que sí es real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller se suman y multiplican dos mediciones cualesquiera $a$ y $b$ pertenecientes a R. Por la propiedad de clausura, se garantiza que",
+      "opts": [
+        "el producto puede ser imaginario",
+        "la suma siempre es entera",
+        "ambos resultados dependen del orden",
+        "el producto siempre es positivo",
+        "suma y producto siguen en R"
+      ],
+      "correct": 4,
+      "explicacion": "La clausura asegura que la suma y el producto de dos reales producen siempre otro número real único. Los distractores restringen indebidamente a enteros, positivos o suponen salidas fuera de R."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar el costo de dos pedidos, se calcula primero $15 + 28$ y luego $28 + 15$, obteniendo el mismo monto. La operación que NO mantiene siempre esta equivalencia es",
+      "opts": [
+        "la resta de ambos montos",
+        "la suma de tres montos",
+        "el producto de dos montos",
+        "la suma con orden inverso",
+        "el producto con orden inverso"
+      ],
+      "correct": 0,
+      "explicacion": "La propiedad conmutativa aplica únicamente en adición y multiplicación. En la resta, $15 - 28 = -13$ mientras $28 - 15 = 13$, valores distintos. Los demás sí conservan su equivalencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante calcula $(12 \\times 5) \\times 4 = 60 \\times 4 = 240$ y también $12 \\times (5 \\times 4) = 12 \\times 20 = 240$. La razón de que ambos coincidan es que",
+      "opts": [
+        "se invirtió el signo de 5",
+        "se reagruparon factores sin alterar",
+        "se canceló un factor común",
+        "se usó el inverso aditivo",
+        "se distribuyó sobre una suma"
+      ],
+      "correct": 1,
+      "explicacion": "Cambiar los paréntesis en multiplicaciones consecutivas mantiene intacto el resultado por la propiedad asociativa. Los distractores nombran otros axiomas algebraicos que no intervienen al reagrupar factores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una balanza electrónica, si al peso $p$ se le suma un valor $e_1$ y no cambia, y luego se multiplica por $e_2$ y tampoco cambia, entonces $e_1 + e_2$ vale",
+      "opts": [
+        "0",
+        "2",
+        "1",
+        "-1",
+        "p"
+      ],
+      "correct": 2,
+      "explicacion": "El elemento neutro de la adición es $e_1 = 0$ y el de la multiplicación es $e_2 = 1$. Por tanto, $e_1 + e_2 = 0 + 1 = 1$. Error común: creer que ambos neutros son 0 (opción 0) o ambos son 1 (opción 2)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un saldo bancario registra $-140$ soles. Para llevar exactamente ese saldo a cero mediante una única operación de depósito, se debe agregar su inverso aditivo, cuyo valor es",
+      "opts": [
+        "-140 soles",
+        "1/140 soles",
+        "-1/140 soles",
+        "140 soles",
+        "0 soles"
+      ],
+      "correct": 3,
+      "explicacion": "El inverso aditivo de $-140$ es $-(-140) = 140$, pues $-140 + 140 = 0$. Los distractores confunden con el inverso multiplicativo ($1/140$), con el mismo número o con el neutro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la existencia del inverso multiplicativo en los números:\nI. $8$\nII. $-3/4$\nIII. $0$\nIV. $0,25$\nLos valores que poseen inverso multiplicativo real son",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y IV",
+        "II, III y IV",
+        "I, II y IV"
+      ],
+      "correct": 4,
+      "explicacion": "Todo número real distinto de cero posee inverso multiplicativo $1/x$. Cumplen 8 (1/8), -3/4 (-4/3) y 0,25 (4). Solo III (el cero) carece de inverso multiplicativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para estimar el costo de 6 paquetes que contienen un cuaderno de $x$ soles y un lápiz de $3$ soles, se aplica la propiedad distributiva. La expresión equivalente es",
+      "opts": [
+        "$6x + 18$",
+        "$6x + 3$",
+        "$6x + 9$",
+        "$x + 18$",
+        "$18x + 6$"
+      ],
+      "correct": 0,
+      "explicacion": "Se plantea $6(x + 3) = 6x + 6 \\times 3 = 6x + 18$. Error común: multiplicar solo el primer término ($6x + 3$), sumar en vez de multiplicar ($6x + 9$) o intercambiar coeficientes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que dos expresiones $m$ y $n$ cumplen simultáneamente $7 + m = 7$ y $7 + n = 7$. Por la unicidad del elemento neutro aditivo, se deduce que",
+      "opts": [
+        "m es el opuesto de n",
+        "m y n valen cero",
+        "m vale cero y n vale uno",
+        "existen dos neutros distintos",
+        "el producto mn es uno"
+      ],
+      "correct": 1,
+      "explicacion": "La unicidad asegura que existe un único neutro aditivo en R, el cero. Por eso necesariamente $m = 0$ y $n = 0$. Los distractores suponen neutros múltiples o confunden con el neutro multiplicativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el rendimiento por hora con la fórmula $R = 120 / t$, se obtiene un resultado indefinido en R cuando $t$ toma un valor específico porque",
+      "opts": [
+        "t es un número negativo",
+        "t es un número irracional",
+        "t carece de inverso multiplicativo",
+        "t supera al dividendo",
+        "t resulta menor que uno"
+      ],
+      "correct": 2,
+      "explicacion": "La división entre cero está prohibida porque el cero carece de inverso multiplicativo: ningún real multiplicado por cero da uno. Los demás distractores sí producen cocientes reales válidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la igualdad $x \\times k = 5 \\times k$, un estudiante divide ambos lados entre $k$ y concluye $x = 5$. Para que esa cancelación sea válida en todos los casos, se exige que",
+      "opts": [
+        "x sea mayor que cinco",
+        "k sea un entero positivo",
+        "x sea distinto de cero",
+        "k sea distinto de cero",
+        "k sea igual a cinco"
+      ],
+      "correct": 3,
+      "explicacion": "La propiedad cancelativa solo permite eliminar un factor común cuando se garantiza que no es cero. Si $k = 0$, la igualdad $x \\times 0 = 5 \\times 0$ es cierta para cualquier x, no solo 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos factores reales cumplen $(a - 3)(b + 2) = 0$. Considerando la propiedad del producto nulo, se puede concluir necesariamente que",
+      "opts": [
+        "a vale tres y b vale dos",
+        "ambos factores son positivos",
+        "a vale cero y b vale cero",
+        "a y b son iguales entre sí",
+        "a vale tres o b vale -2"
+      ],
+      "correct": 4,
+      "explicacion": "Si $xy = 0$, obligatoriamente al menos un factor es cero: $a - 3 = 0$ da $a = 3$, o bien $b + 2 = 0$ da $b = -2$. Error común: cambiar el signo de $-2$ o exigir ambos simultáneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las temperaturas de dos ciudades son $x = -7$ y $y = -3$. Aplicando el criterio aritmético de orden $x < y$, el valor de $y - x$ que confirma esta relación es",
+      "opts": [
+        "4",
+        "-4",
+        "-10",
+        "10",
+        "0"
+      ],
+      "correct": 0,
+      "explicacion": "La relación $x < y$ equivale a que $y - x$ sea positivo. Sustituyendo: $-3 - (-7) = -3 + 7 = 4 > 0$. Error común: restar al revés (-4) o no cambiar el signo del sustraendo (-10)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja soporta un peso máximo dado por $p \\leq 25$ kilogramos. Considerando las cargas:\nI. 24,5 kg\nII. 25 kg\nIII. 25,1 kg\nIV. 0 kg\nLas cargas válidas según la desigualdad son",
+      "opts": [
+        "Solo I",
+        "I, II y IV",
+        "I y IV",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 1,
+      "explicacion": "La desigualdad no estricta $p \\leq 25$ admite valores menores o iguales a 25. Cumplen 24,5, 25 y 0. Solo 25,1 supera el límite. Error común: excluir el 25 como si fuera desigualdad estricta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se comparan dos números reales cualesquiera $m$ y $n$, la ley de tricotomía impide que ocurra simultáneamente",
+      "opts": [
+        "que m sea igual a m",
+        "que m sea mayor que cero",
+        "que m sea menor y mayor",
+        "que m sea distinto de n",
+        "que n sea igual a cero"
+      ],
+      "correct": 2,
+      "explicacion": "Entre dos reales ocurre exactamente una de tres relaciones: $m < n$, $m = n$ o $m > n$. Nunca pueden cumplirse dos a la vez, como ser menor y mayor simultáneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que las cantidades $\\sqrt{7}$ y $2,65$ no pueden compararse porque una es irracional y la otra es racional. Por el orden total en R, esta afirmación es",
+      "opts": [
+        "verdadera por ser distintos conjuntos",
+        "verdadera solo en la recta",
+        "correcta para números positivos",
+        "falsa pues todo par es comparable",
+        "válida si falta una unidad"
+      ],
+      "correct": 3,
+      "explicacion": "El orden total en R garantiza que cualquier par de números reales distintos siempre puede compararse de izquierda a derecha en la recta real, sin importar si son racionales o irracionales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para cualquier medición real $m$, la afirmación correcta al evaluar las desigualdades:\nI. $m < m$\nII. $m \\leq m$\nIII. $m \\geq m$\nresulta ser",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Por la propiedad reflexiva, todo real cumple $m \\leq m$ y también $m \\geq m$ porque admiten la igualdad. La relación estricta $m < m$ siempre es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un auditor verifica que el gasto $G$ cumple al mismo tiempo $G \\leq 450$ y $G \\geq 450$. Aplicando la propiedad antisimétrica, se determina que $G$ es",
+      "opts": [
+        "exactamente 450",
+        "menor que 450",
+        "mayor que 450",
+        "igual a cero",
+        "indeterminado en R"
+      ],
+      "correct": 0,
+      "explicacion": "Si $G \\leq 450$ y $450 \\leq G$, la única forma de que ambos enunciados sean ciertos simultáneamente es que $G = 450$, por propiedad antisimétrica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una carrera se sabe que el tiempo de Ana es menor que el de Beto, y el de Beto es menor que el de Carlos. Si Carlos tardó 18 segundos, entonces el tiempo de Ana",
+      "opts": [
+        "es exactamente 18 segundos",
+        "es menor que 18 segundos",
+        "es mayor que 18 segundos",
+        "no puede compararse aún",
+        "es igual al de Beto"
+      ],
+      "correct": 1,
+      "explicacion": "Por propiedad transitiva, si $t_A < t_B$ y $t_B < 18$, entonces $t_A < 18$. No hace falta conocer el tiempo exacto de Beto para concluir la comparación entre Ana y Carlos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un buzo desciende a $-12$ metros y un dron vuela a $+8$ metros respecto al nivel del mar (cero). Respecto al cero en la recta real, se cumple que",
+      "opts": [
+        "ambos se ubican a la izquierda",
+        "el dron está a la izquierda",
+        "el buzo está a la izquierda",
+        "ambos son números negativos",
+        "ninguno se relaciona con cero"
+      ],
+      "correct": 2,
+      "explicacion": "Todo número menor que cero es negativo y se ubica a la izquierda del cero; todo número mayor que cero es positivo y se ubica a su derecha. Por tanto, $-12$ va a la izquierda y $+8$ a la derecha."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto no vacío $A$ contiene todos los números reales menores que 5. Por el axioma de completitud, se asegura que el conjunto $A$",
+      "opts": [
+        "posee elemento máximo en A",
+        "carece de cotas superiores",
+        "contiene únicamente números enteros",
+        "posee supremo en los reales",
+        "no admite comparaciones reales"
+      ],
+      "correct": 3,
+      "explicacion": "Al ser no vacío y acotado superiormente por 5, el axioma de completitud garantiza que $A$ posee un supremo real (5), aunque 5 no pertenezca a $A$ y por ello no tenga máximo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la variable real $x$ cumple $2 < x < 7$, al restar 5 a toda la expresión para obtener el rango de $x - 5$ resulta",
+      "opts": [
+        "$-3 > x - 5 > 2$",
+        "$7 < x - 5 < 12$",
+        "$3 < x - 5 < 2$",
+        "$-7 < x - 5 < -2$",
+        "$-3 < x - 5 < 2$"
+      ],
+      "correct": 4,
+      "explicacion": "Sumar o restar un mismo real conserva el sentido. Restando 5: $2 - 5 < x - 5 < 7 - 5$, lo que da $-3 < x - 5 < 2$. Error común: invertir el sentido o sumar en vez de restar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos costos variables verifican $10 < a < 15$ y $4 < b < 9$. Al sumar miembro a miembro para acotar el costo total $a + b$, se obtiene",
+      "opts": [
+        "$14 < a + b < 24$",
+        "$6 < a + b < 6$",
+        "$1 < a + b < 11$",
+        "$14 > a + b > 24$",
+        "$19 < a + b < 19$"
+      ],
+      "correct": 0,
+      "explicacion": "Desigualdades del mismo sentido se suman conservando el sentido: $10 + 4 < a + b < 15 + 9$, resultando $14 < a + b < 24$. Error común: restar los extremos o cruzarlos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una magnitud $x$ cumple $-4 < x \\leq 3$. Al triplicar todos los miembros para hallar la variación de $3x$, el intervalo resultante es",
+      "opts": [
+        "$-12 > 3x \\geq 9$",
+        "$-12 < 3x \\leq 9$",
+        "$-1 < 3x \\leq 6$",
+        "$12 < 3x \\leq -9$",
+        "$-12 \\leq 3x < 9$"
+      ],
+      "correct": 1,
+      "explicacion": "Multiplicar por un número positivo (3) conserva el sentido y la condición de los extremos: $3(-4) < 3x \\leq 3(3)$, dando $-12 < 3x \\leq 9$. Los distractores invierten el signo o suman 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $-5 < x < 2$, al multiplicar toda la desigualdad por $-2$ para determinar los límites de $-2x$, se obtiene correctamente",
+      "opts": [
+        "$10 < -2x < -4$",
+        "$-10 < -2x < 4$",
+        "$-4 < -2x < 10$",
+        "$-7 < -2x < 0$",
+        "$4 < -2x < 10$"
+      ],
+      "correct": 2,
+      "explicacion": "Multiplicar por un negativo ($-2$) invierte el sentido: $(-2)(-5) > -2x > (-2)(2)$, es decir, $10 > -2x > -4$, que ordenado de menor a mayor es $-4 < -2x < 10$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar el producto $ab > 0$ con números reales:\nI. Ambos factores son positivos\nII. Ambos factores son negativos\nIII. Uno es positivo y otro negativo\nIV. Al menos uno vale cero\nLos casos que cumplen la condición son",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y IV",
+        "I y II",
+        "III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "El producto de dos reales es positivo cuando ambos tienen el mismo signo: ambos positivos o ambos negativos. Signos opuestos producen un negativo y un factor cero produce cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $k$ es un número real cualquiera distinto de cero, respecto al valor de $k^2 + 3$ siempre se cumple que",
+      "opts": [
+        "es igual a tres",
+        "es menor que tres",
+        "puede ser negativo",
+        "es menor que cero",
+        "es mayor que tres"
+      ],
+      "correct": 4,
+      "explicacion": "Por ser $k \\neq 0$, siempre $k^2 > 0$. Al sumar 3 a ambos lados (conservando el sentido) se obtiene $k^2 + 3 > 3$. Si se permitiera $k = 0$, podría ser igual a 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un lado cuadrado real $x$ varía en el intervalo $3 < x < 6$. Al elevar al cuadrado para acotar el área $x^2$, resulta",
+      "opts": [
+        "$9 < x^2 < 36$",
+        "$6 < x^2 < 12$",
+        "$0 < x^2 < 36$",
+        "$9 > x^2 > 36$",
+        "$3 < x^2 < 36$"
+      ],
+      "correct": 0,
+      "explicacion": "Como ambos extremos son positivos, elevar al cuadrado conserva el sentido: $3^2 < x^2 < 6^2$, lo que da $9 < x^2 < 36$. Error común: duplicar en vez de elevar (6 y 12) o fijar mínimo 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una temperatura real $t$ cumple $-5 < t < 2$, un estudiante eleva directamente los extremos y escribe $25 < t^2 < 4$. Su error radica en que",
+      "opts": [
+        "olvidó multiplicar por menos uno",
+        "elevó con extremos de distinto signo",
+        "sumó en lugar de multiplicar",
+        "omitió dividir entre dos",
+        "debía invertir el signo inicial"
+      ],
+      "correct": 1,
+      "explicacion": "Elevar al cuadrado solo conserva el sentido si ambos miembros son positivos. Al incluir negativos y el cero, el orden se altera y $t^2$ alcanza el valor mínimo 0, no 25."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $2 < x < 5$, al invertir todos los términos para acotar la expresión $1/x$, se obtiene",
+      "opts": [
+        "$1/2 < 1/x < 1/5$",
+        "$-1/5 < 1/x < -1/2$",
+        "$1/5 < 1/x < 1/2$",
+        "$1/2 \\leq 1/x \\leq 1/5$",
+        "$0 < 1/x < 1/5$"
+      ],
+      "correct": 2,
+      "explicacion": "Como 2 y 5 tienen el mismo signo (positivos), invertir cambia el sentido: $1/2 > 1/x > 1/5$. Ordenando de menor a mayor se obtiene $1/5 < 1/x < 1/2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen las desigualdades $7 < a < 12$ y $2 < b < 5$. Al transformar la segunda para restar y acotar $a - b$, se obtiene",
+      "opts": [
+        "$5 < a - b < 7$",
+        "$9 < a - b < 17$",
+        "$7 < a - b < 10$",
+        "$2 < a - b < 10$",
+        "$2 > a - b > 10$"
+      ],
+      "correct": 3,
+      "explicacion": "Se multiplica $2 < b < 5$ por $-1$, invirtiendo el sentido: $-5 < -b < -2$. Luego se suma miembro a miembro con $7 < a < 12$ (mismo sentido): $7 - 5 < a - b < 12 - 2$, dando $2 < a - b < 10$. Error común: restar directamente los extremos (5 y 7)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos números reales positivos cualesquiera $a$ y $b$, respecto a sus cuatro medias:\nI. $MH \\leq MG$\nII. $MG \\leq MA$\nIII. $MA \\leq MC$\nIV. $MC < MH$\nLas desigualdades correctas son",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y IV",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "La relación fundamental para reales positivos establece $MH \\leq MG \\leq MA \\leq MC$. Por tanto I, II y III son verdaderas, mientras IV contradice el orden general."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las calificaciones de tres evaluaciones son 12, 15 y 18. El valor que corresponde a la media aritmética (MA) de estas tres notas es",
+      "opts": [
+        "15",
+        "14",
+        "16",
+        "45",
+        "13,5"
+      ],
+      "correct": 0,
+      "explicacion": "La media aritmética divide la suma entre la cantidad total: $(12 + 15 + 18) / 3 = 45 / 3 = 15$. Error común: olvidar dividir entre 3 (45) o promediar solo dos notas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular tiene lados de 4 metros y 16 metros. El lado de un cuadrado cuya área sea igual a la del rectángulo equivale a la media geométrica (MG) de 4 y 16, que vale",
+      "opts": [
+        "10 metros",
+        "8 metros",
+        "6 metros",
+        "12 metros",
+        "64 metros"
+      ],
+      "correct": 1,
+      "explicacion": "La media geométrica de dos términos positivos es la raíz cuadrada de su producto: $MG = \\sqrt{4 \\times 16} = \\sqrt{64} = 8$. Error común: calcular la MA (10) u olvidar extraer la raíz (64)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un móvil recorre un tramo a 6 km/h y regresa por el mismo tramo a 12 km/h. La rapidez promedio corresponde a la media armónica (MH) de 6 y 12, cuyo valor es",
+      "opts": [
+        "9 km/h",
+        "6 km/h",
+        "8 km/h",
+        "10 km/h",
+        "7,5 km/h"
+      ],
+      "correct": 2,
+      "explicacion": "La media armónica es $MH = 2 / (1/6 + 1/12) = 2 / (3/12) = 24 / 3 = 8$ km/h. Error común: calcular la MA (9) en vez de la MH."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conocen dos reales positivos distintos cuyas medias aritmética, geométrica y armónica valen $6$, $5,5$ y $5,04$. Respecto a su media cuadrática (MC), necesariamente se cumple que",
+      "opts": [
+        "es menor que 5,04",
+        "es exactamente 5,5",
+        "es igual a 6",
+        "es mayor que 6",
+        "es igual a 5,04"
+      ],
+      "correct": 3,
+      "explicacion": "Para términos positivos distintos, MC es estrictamente mayor que MA, MG y MH. Como MA vale 6, MC debe ser mayor que 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos números positivos $p$ y $q$ se verifica que su media aritmética es igual a su media geométrica y ambas valen 14. Entonces el valor de $p + q$ es",
+      "opts": [
+        "14",
+        "7",
+        "21",
+        "196",
+        "28"
+      ],
+      "correct": 4,
+      "explicacion": "Las medias coinciden solo cuando todos los términos son iguales. Por tanto $p = q = 14$, de donde $p + q = 14 + 14 = 28$. Error común: confundir con $p \\times q = 196$ o con el valor individual 14."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico describe el rango de voltaje entre 10 V y 14 V incluyendo todos los valores decimales intermedios. Esta representación matemática corresponde a un",
+      "opts": [
+        "intervalo de números reales",
+        "conjunto de solo cinco enteros",
+        "número irracional aislado",
+        "par ordenado sin continuidad",
+        "valor absoluto negativo"
+      ],
+      "correct": 0,
+      "explicacion": "Un intervalo es un subconjunto continuo de R representado por un segmento entre dos extremos, que incluye todos los decimales y fracciones intermedios, no solo los enteros."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una alerta suena si la temperatura $T$ pertenece al intervalo abierto $(18, 25)$. Evaluando los registros:\nI. 18 °C\nII. 20,5 °C\nIII. 25 °C\nIV. 24,9 °C\nLos que activan la alerta son",
+      "opts": [
+        "Solo II",
+        "II y IV",
+        "I y III",
+        "I, II y III",
+        "II, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "El intervalo abierto $(18, 25)$ satisface $18 < T < 25$, excluyendo ambos extremos. Solo cumplen 20,5 y 24,9. Los extremos 18 y 25 quedan excluidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El horario de atención de un almacén admite llegadas $h$ en el intervalo cerrado $[9, 17]$. La afirmación correcta respecto a los extremos es que",
+      "opts": [
+        "excluye únicamente el 9",
+        "excluye ambos extremos",
+        "incluye tanto el 9 como el 17",
+        "incluye solo valores enteros",
+        "excluye únicamente el 17"
+      ],
+      "correct": 2,
+      "explicacion": "Un intervalo cerrado $[9, 17]$ corresponde a $9 \\leq h \\leq 17$, por lo que incorpora tanto el extremo inferior 9 como el superior 17 junto con todos los reales intermedios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un bono se entrega si la antigüedad $x$ (en años) está en $[2, 6)$. El caso que NO califica para recibir el bono es",
+      "opts": [
+        "2 años",
+        "3,5 años",
+        "5,9 años",
+        "6 años",
+        "4 años"
+      ],
+      "correct": 3,
+      "explicacion": "El intervalo abierto a la derecha $[2, 6)$ equivale a $2 \\leq x < 6$. Acepta 2, pero excluye exactamente al 6. Los demás valores sí pertenecen al intervalo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la concentración de un reactivo $c$ se mantiene dentro de $(4, 9]$, la desigualdad que expresa exactamente esta condición es",
+      "opts": [
+        "$4 \\leq c \\leq 9$",
+        "$4 < c < 9$",
+        "$4 \\leq c < 9$",
+        "$c \\geq 4$",
+        "$4 < c \\leq 9$"
+      ],
+      "correct": 4,
+      "explicacion": "El intervalo abierto a la izquierda $(4, 9]$ excluye el extremo inferior 4 y sí contiene al extremo superior 9, traduciéndose en $4 < c \\leq 9$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor registra tiempos de espera que pueden crecer sin límite a partir de un instante inicial. En la recta real, este conjunto se representa mediante",
+      "opts": [
+        "una semirrecta infinita",
+        "un segmento cerrado acotado",
+        "un único punto aislado",
+        "un intervalo vacío",
+        "dos puntos opuestos"
+      ],
+      "correct": 0,
+      "explicacion": "Los intervalos no acotados poseen un solo límite finito y se extienden indefinidamente hacia $+\\infty$ o $-\\infty$, formando una semirrecta en la recta real."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para aprobar un control de calidad, la presión $P$ debe ubicarse en $(30, +\\infty)$. La presión mínima válida entre las opciones mostradas es",
+      "opts": [
+        "30",
+        "30,1",
+        "29,9",
+        "0",
+        "ninguna de las anteriores"
+      ],
+      "correct": 1,
+      "explicacion": "El intervalo $(30, +\\infty)$ equivale a $P > 30$, por lo que el 30 queda excluido. Entre los valores propuestos, 30,1 es el menor valor que sí cumple la condición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La edad requerida $e$ para un trámite se expresa con la condición $e \\geq 18$. La notación de intervalo correcta es",
+      "opts": [
+        "$(18, +\\infty)$",
+        "$(-\\infty, 18]$",
+        "$[18, +\\infty)$",
+        "$[18, +\\infty]$",
+        "$(-\\infty, 18)$"
+      ],
+      "correct": 2,
+      "explicacion": "La desigualdad $e \\geq 18$ incluye al 18 (corchete cerrado) y se extiende hacia $+\\infty$ (siempre abierto). El distractor $[18, +\\infty]$ es incorrecto porque el infinito nunca se cierra."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de laboratorio, la temperatura $T$ debe pertenecer a $(-\\infty, -2)$. Analizando los registros:\nI. $-5$\nII. $-2$\nIII. $-2,1$\nIV. $0$\nLos registros permitidos son",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y IV",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "El intervalo $(-\\infty, -2)$ corresponde a $T < -2$. Cumplen $-5$ y $-2,1$, pues ambos son menores que $-2$. El valor $-2$ se excluye y $0$ es mayor que $-2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tarifa reducida aplica para pesos $w$ en kilogramos menores o iguales a 10. La representación en intervalo de esta condición es",
+      "opts": [
+        "$(-\\infty, 10)$",
+        "$[10, +\\infty)$",
+        "$(10, +\\infty)$",
+        "$(-\\infty, 10]$ cerrado en infinito",
+        "$(-\\infty, 10]$"
+      ],
+      "correct": 4,
+      "explicacion": "La condición $w \\leq 10$ incluye al 10 y todos los valores menores hasta $-\\infty$, lo que se escribe $(-\\infty, 10]$. El distractor $(-\\infty, 10)$ excluye el 10."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado el intervalo $A = (3, 8]$, respecto a su máximo y su mínimo se cumple correctamente que",
+      "opts": [
+        "tiene máximo 8 y no tiene mínimo",
+        "tiene máximo 8 y mínimo 3",
+        "tiene mínimo 3 y no tiene máximo",
+        "no tiene máximo ni mínimo",
+        "tiene máximo 7 y mínimo 4"
+      ],
+      "correct": 0,
+      "explicacion": "El máximo y el mínimo deben pertenecer al intervalo. En $(3, 8]$, el 8 sí pertenece (es el máximo), pero el 3 está excluido, por lo que no existe un número mínimo en $A$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el intervalo abierto $B = (-2, 5)$, el valor de la suma entre su ínfimo y su supremo es",
+      "opts": [
+        "7",
+        "3",
+        "-3",
+        "-10",
+        "no existe dicha suma"
+      ],
+      "correct": 1,
+      "explicacion": "El ínfimo y el supremo son las cotas más ajustadas, pertenezcan o no al intervalo. En $(-2, 5)$ el ínfimo es $-2$ y el supremo es $5$. Su suma es $-2 + 5 = 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados los intervalos $A = [-3, 4)$ y $B = (1, 7]$, el resultado de la operación $A \\cup B$ es",
+      "opts": [
+        "$(1, 4)$",
+        "$[-3, 1]$",
+        "$[-3, 7]$",
+        "$(-3, 7)$",
+        "$[4, 7]$"
+      ],
+      "correct": 2,
+      "explicacion": "La unión agrupa todos los elementos de A o de B. Como ambos se traslapan entre 1 y 4, la unión va desde el extremo menor $-3$ (cerrado) hasta el mayor $7$ (cerrado): $[-3, 7]$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema requiere operar en ambos rangos $A = [-4, 5)$ y $B = (2, 8]$ simultáneamente. El intervalo válido de operación $A \\cap B$ es",
+      "opts": [
+        "$[-4, 8]$",
+        "$[2, 5]$",
+        "$[-4, 2]$",
+        "$(2, 5)$",
+        "$[5, 8]$"
+      ],
+      "correct": 3,
+      "explicacion": "La intersección reúne únicamente los elementos comunes a A y a B. La zona compartida inicia en 2 (abierto en B) y termina en 5 (abierto en A), dando $(2, 5)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sean los intervalos $A = [-2, 6]$ y $B = (3, 9]$. El conjunto $A - B$ que conserva solo los valores exclusivos de $A$ es",
+      "opts": [
+        "$[-2, 3)$",
+        "$(3, 6]$",
+        "$(6, 9]$",
+        "$[-2, 9]$",
+        "$[-2, 3]$"
+      ],
+      "correct": 4,
+      "explicacion": "La diferencia $A - B$ elimina de A los elementos que están en B. Como 3 NO pertenece a $B = (3, 9]$, entonces 3 permanece en $A - B$, resultando $[-2, 3]$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El rango operativo seguro de una máquina es $A = [1, 5)$. El complemento $A'$ que agrupa todos los reales fuera de ese rango es",
+      "opts": [
+        "$(-\\infty, 1) \\cup [5, +\\infty)$",
+        "$(-\\infty, 1] \\cup (5, +\\infty)$",
+        "$(-\\infty, 1) \\cup (5, +\\infty)$",
+        "$(-\\infty, 1] \\cup [5, +\\infty)$",
+        "$(1, 5]$"
+      ],
+      "correct": 0,
+      "explicacion": "El complemento invierte la inclusión de los extremos. Como 1 está en A, queda abierto en $A'$; como 5 no está en A, queda cerrado en $A'$. Por tanto: $(-\\infty, 1) \\cup [5, +\\infty)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el intervalo $M = (2, 5)$ está contenido dentro de $N = [-1, 8]$, entonces respecto a $M \\cup N$ y $M \\cap N$ se cumple que",
+      "opts": [
+        "la unión es M y la intersección es N",
+        "la unión es N y la intersección es M",
+        "ambas operaciones dan el vacío",
+        "ambas operaciones resultan iguales a N",
+        "la unión excluye los extremos de N"
+      ],
+      "correct": 1,
+      "explicacion": "Cuando un intervalo incluye a otro ($M \\subset N$), la unión devuelve el intervalo mayor ($N$) y la intersección devuelve el intervalo menor ($M$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los intervalos disjuntos $P = (-\\infty, -3)$ y $Q = [2, +\\infty)$. Al calcular $P \\cap Q$ y luego su complemento en R, se obtiene respectivamente",
+      "opts": [
+        "R y $\\emptyset$",
+        "$[-3, 2)$ y R",
+        "$\\emptyset$ y R",
+        "$\\emptyset$ y $(-3, 2)$",
+        "$(-3, 2)$ y $\\emptyset$"
+      ],
+      "correct": 2,
+      "explicacion": "Al no compartir elementos, $P \\cap Q = \\emptyset$. El complemento del intervalo vacío en R es todo el conjunto de los números reales R."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver una inecuación se obtienen los valores reales menores que 3 o mayores o iguales que 7. La forma correcta de expresar su conjunto solución mediante intervalos es",
+      "opts": [
+        "$(-\\infty, 3) \\cap [7, +\\infty)$",
+        "$[3, 7)$",
+        "$(3, 7]$",
+        "$(-\\infty, 3) \\cup [7, +\\infty)$",
+        "$(-\\infty, 3] \\cup (7, +\\infty)$"
+      ],
+      "correct": 3,
+      "explicacion": "El conector «o» corresponde a la unión de intervalos. Menores que 3 es $(-\\infty, 3)$ y mayores o iguales que 7 es $[7, +\\infty)$, resultando $(-\\infty, 3) \\cup [7, +\\infty)$."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un reactor opera cuando su temperatura $T$ pertenece al intervalo $(A \\cap B)$, donde $A = [-2, 9)$ y $B = (3, 12]$. El resultado de sumar el ínfimo y el supremo del intervalo de operación es",
+      "opts": [
+        "12",
+        "10",
+        "14",
+        "6",
+        "15"
+      ],
+      "correct": 0,
+      "explicacion": "1. Se halla la intersección $A \\cap B = [-2, 9) \\cap (3, 12] = (3, 9)$.\n2. En $(3, 9)$, aunque los extremos no pertenecen al intervalo, el ínfimo es 3 y el supremo es 9.\n3. Se calcula la suma: $3 + 9 = 12$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se conocen dos reales $a$ y $b$ que cumplen $a < b < 0$. Analiza las siguientes afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "El producto $ab$ es siempre positivo.",
+          "correct": true
+        },
+        {
+          "texto": "Al invertir ambos miembros se obtiene $1/a < 1/b$.",
+          "correct": false
+        },
+        {
+          "texto": "El inverso aditivo cumple $-a > -b > 0$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como ambos son negativos (igual signo), su producto $ab$ es positivo (verdadero).\n2. Al invertir dos números del mismo signo, la desigualdad cambia de sentido: $1/a > 1/b$ (falso).\n3. Multiplicar por $-1$ invierte el sentido de $a < b < 0$, resultando $-a > -b > 0$ (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El número $0,25$ pertenece al conjunto de los ___1___ porque es un decimal exacto. Su inverso multiplicativo es ___2___, y al multiplicarlos se obtiene el elemento neutro ___3___.",
+      "opts": [
+        [
+          "irracionales",
+          "4",
+          "0"
+        ],
+        [
+          "racionales",
+          "4",
+          "1"
+        ],
+        [
+          "racionales",
+          "-0,25",
+          "0"
+        ],
+        [
+          "naturales",
+          "1/4",
+          "1"
+        ],
+        [
+          "enteros",
+          "4",
+          "1"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Un decimal exacto se puede escribir como fracción ($1/4$), por tanto es racional.\n2. El inverso multiplicativo de $1/4$ es $4$, pues $(1/4) \\times 4 = 1$.\n3. El elemento neutro de la multiplicación en R es 1."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición con el tipo de extremo o resultado que le corresponde:",
+      "columnaA": [
+        "1. $x$ en $(-3, 4]$",
+        "2. $x$ en $[2, +\\infty)$",
+        "3. $x$ en $(-\\infty, 5)$"
+      ],
+      "columnaB": [
+        "a) Tiene mínimo 2 y no tiene máximo",
+        "b) Tiene máximo 4 y no tiene mínimo",
+        "c) Carece de máximo y de mínimo"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $(-3, 4]$ solo se incluye 4 (máximo), el -3 es abierto (sin mínimo): 1b.\n2. En $[2, +\\infty)$ se incluye 2 (mínimo) y crece sin límite (sin máximo): 2a.\n3. En $(-\\infty, 5)$ el 5 es abierto y baja sin límite: 3c."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una variable real $x$ cumple $-3 < x < 5$, se desea acotar la expresión $M = 2x + 4$. La suma del ínfimo y el supremo de $M$ es",
+      "opts": [
+        "8",
+        "10",
+        "4",
+        "12",
+        "14"
+      ],
+      "correct": 3,
+      "explicacion": "1. Multiplicamos $-3 < x < 5$ por 2 (positivo, conserva sentido): $-6 < 2x < 10$.\n2. Sumamos 4 (conserva sentido): $-2 < 2x + 4 < 14$.\n3. El ínfimo de $M$ es $-2$ y el supremo es $14$. Su suma es $-2 + 14 = 12$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para los lados positivos $a$ y $b$ de un patio rectangular, se sabe que $a = 4$ m y $b = 9$ m. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Su media geométrica es exactamente 6 m.",
+          "correct": true
+        },
+        {
+          "texto": "Su media aritmética es menor que su media geométrica.",
+          "correct": false
+        },
+        {
+          "texto": "Si $a$ y $b$ valen 6 m ambos, todas sus medias coinciden en 6 m.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $MG = \\sqrt{4 \\times 9} = \\sqrt{36} = 6$ m (verdadero).\n2. $MA = (4 + 9)/2 = 6,5$ m, que es mayor que $MG = 6$ m (falso).\n3. Cuando los términos son iguales, $MH = MG = MA = MC = 6$ m (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Sabiendo que $2 < x < 4$, al invertir ambos lados la desigualdad ___1___ su sentido y queda ___2___ $< 1/x <$ ___3___.",
+      "opts": [
+        [
+          "anula",
+          "-1/4",
+          "-1/2"
+        ],
+        [
+          "conserva",
+          "1/2",
+          "1/4"
+        ],
+        [
+          "invierte",
+          "1/2",
+          "1/4"
+        ],
+        [
+          "conserva",
+          "1/4",
+          "1/2"
+        ],
+        [
+          "invierte",
+          "1/4",
+          "1/2"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Como 2 y 4 tienen igual signo (positivos), invertir la desigualdad invierte el sentido.\n2. Se obtiene $1/2 > 1/x > 1/4$.\n3. Ordenado de menor a mayor: $1/4 < 1/x < 1/2$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Con $A = [1, 6)$ y $B = [4, 9]$, relaciona cada operación con su intervalo resultante:",
+      "columnaA": [
+        "1. $A \\cap B$",
+        "2. $A - B$",
+        "3. $A \\cup B$"
+      ],
+      "columnaB": [
+        "a) $[1, 4)$",
+        "b) $[1, 9]$",
+        "c) $[4, 6)$"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. Los elementos comunes a $[1, 6)$ y $[4, 9]$ son $[4, 6)$: 1c.\n2. Quitando de A los elementos desde 4 en adelante queda $[1, 4)$: 2a.\n3. La unión continua abarca desde 1 hasta 9: $[1, 9]$: 3b."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno rectangular de lados positivos $x$ e $y$ tiene un producto de lados $xy = 25$ metros cuadrados. Usando la relación entre MA y MG, el menor valor entero posible de su perímetro $2(x + y)$ es",
+      "opts": [
+        "10",
+        "20",
+        "15",
+        "25",
+        "50"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por la desigualdad de medias, $MA \\geq MG$, es decir, $(x + y)/2 \\geq \\sqrt{xy}$.\n2. Sustituyendo $xy = 25$: $(x + y)/2 \\geq \\sqrt{25} = 5$, luego $x + y \\geq 10$.\n3. Multiplicando por 2 (positivo): $2(x + y) \\geq 20$. El menor valor posible es 20 (cuando $x = y = 5$)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico grafica los números $p = \\sqrt{2}$, $q = 1,5$ y $r = -3/2$ en la recta real. Determina el valor de verdad:",
+      "proposiciones": [
+        {
+          "texto": "La diferencia $q - p$ es positiva, pues $p < q$.",
+          "correct": true
+        },
+        {
+          "texto": "El inverso aditivo de $r$ es igual a $q$.",
+          "correct": true
+        },
+        {
+          "texto": "El conjunto de reales menores que $p$ no tiene supremo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como $\\sqrt{2} \\approx 1,414 < 1,5$, $q - p > 0$ (verdadero).\n2. $r = -3/2 = -1,5$, cuyo opuesto es $1,5 = q$ (verdadero).\n3. Por el axioma de completitud, todo conjunto real no vacío acotado superiormente posee supremo ($p$) (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un indicador económico $x$ se mantiene en $1 < x < 2$. Se calcula el índice $K = 4/x + 3$. El producto del ínfimo por el supremo de $K$ es",
+      "opts": [
+        "28",
+        "21",
+        "35",
+        "15",
+        "40"
+      ],
+      "correct": 2,
+      "explicacion": "1. Invertimos $1 < x < 2$ (ambos positivos, invierte sentido): $1/2 < 1/x < 1$.\n2. Multiplicamos por 4 (positivo): $2 < 4/x < 4$.\n3. Sumamos 3: $5 < 4/x + 3 < 7$.\n4. El ínfimo es 5 y el supremo es 7. Su producto es $5 \\times 7 = 35$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para la igualdad $(x - 4)(x + 3) = 0$, la propiedad del ___1___ asegura que $x = 4$ o $x = -3$. En cambio, al multiplicar $-x < 5$ por $-1$, la desigualdad queda $x$ ___2___ ___3___.",
+      "opts": [
+        [
+          "elemento neutro",
+          ">",
+          "5"
+        ],
+        [
+          "inverso aditivo",
+          "<",
+          "-5"
+        ],
+        [
+          "producto nulo",
+          "<",
+          "5"
+        ],
+        [
+          "producto nulo",
+          ">",
+          "-5"
+        ],
+        [
+          "orden total",
+          ">",
+          "-5"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Si un producto es cero, al menos un factor es cero (producto nulo): $x - 4 = 0$ o $x + 3 = 0$.\n2. Al multiplicar por $-1$ se invierte el sentido de $<$ a $>$.\n3. Y el miembro derecho cambia a $5 \\times (-1) = -5$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada operación sobre desigualdades con su justificación matemática válida:",
+      "columnaA": [
+        "1. De $-2x < 6$ pasar a $x > -3$",
+        "2. De $2 < x < 5$ pasar a $4 < x^2 < 25$",
+        "3. De $x < y$ y $y < 10$ pasar a $x < 10$"
+      ],
+      "columnaB": [
+        "a) Propiedad transitiva del orden",
+        "b) Dividir por negativo invierte el sentido",
+        "c) Elevar positivos conserva el sentido"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dividir entre $-2$ invierte el sentido: 1b.\n2. Al ser 2 y 5 positivos, elevar al cuadrado conserva el sentido: 2c.\n3. Encadenar dos desigualdades usa transitividad: 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los intervalos $A = [-4, 6)$ y $B = [2, 10]$, se calcula el conjunto $C = (A - B) \\cap (-1, 5]$. La suma de los valores enteros que pertenecen a $C$ es",
+      "opts": [
+        "1",
+        "2",
+        "0",
+        "3",
+        "-1"
+      ],
+      "correct": 0,
+      "explicacion": "1. $A - B = [-4, 6) - [2, 10] = [-4, 2)$ porque 2 sí está en B.\n2. Se interseca con $(-1, 5]$: $C = [-4, 2) \\cap (-1, 5] = (-1, 2)$.\n3. Los enteros en $(-1, 2)$ son 0 y 1. Su suma es $0 + 1 = 1$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sean los intervalos $M = (1, 4)$ y $N = [0, 7]$, de modo que $M \\subset N$. Analiza las afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "La unión $M \\cup N$ es igual al intervalo $N$.",
+          "correct": true
+        },
+        {
+          "texto": "La intersección $M \\cap N$ es el intervalo vacío.",
+          "correct": false
+        },
+        {
+          "texto": "El complemento de $(M \\cap N)$ contiene a $1$ y a $4$.",
+          "correct": true
+        },
+        {
+          "texto": "La diferencia $M - N$ es igual a $\\emptyset$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Si $M \\subset N$, la unión es el mayor ($N$) (verdadero).\n2. La intersección es el menor ($M = (1, 4)$), no el vacío (falso).\n3. El complemento de $(1, 4)$ es $(-\\infty, 1] \\cup [4, +\\infty)$, que sí incluye 1 y 4 (verdadero).\n4. Como todo M está en N, al quitar N no queda nada ($\\emptyset$) (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para un número real $x$ que cumple $-6 < -2x + 4 \\leq 8$, se evalúan los enteros que pertenecen a la solución. El producto del mínimo entero por el máximo entero de dicho intervalo es",
+      "opts": [
+        "-10",
+        "-8",
+        "-12",
+        "-6",
+        "-15"
+      ],
+      "correct": 1,
+      "explicacion": "1. Restamos 4 (conserva sentido): $-10 < -2x \\leq 4$.\n2. Dividimos entre $-2$ (invierte sentido): $5 > x \\geq -2$, es decir, $x \\in [-2, 5)$.\n3. El mínimo entero es $-2$ y el máximo entero en $[-2, 5)$ es $4$.\n4. Su producto es $(-2) \\times 4 = -8$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para dos reales positivos $a = 2$ y $b = 8$, la media aritmética vale ___1___ y la media geométrica vale ___2___. Como $MA > MG$, se confirma que $a$ y $b$ son ___3___.",
+      "opts": [
+        [
+          "5",
+          "16",
+          "positivos"
+        ],
+        [
+          "4",
+          "5",
+          "iguales"
+        ],
+        [
+          "5",
+          "4",
+          "diferentes"
+        ],
+        [
+          "6",
+          "4",
+          "opuestos"
+        ],
+        [
+          "5",
+          "4",
+          "iguales"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. $MA = (2 + 8)/2 = 5$.\n2. $MG = \\sqrt{2 \\times 8} = \\sqrt{16} = 4$.\n3. Las medias solo coinciden cuando los términos son iguales; como $5 > 4$, necesariamente son diferentes."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada intervalo con su par correcto de ínfimo y supremo:",
+      "columnaA": [
+        "1. $(-3, 2) \\cup [0, 5]$",
+        "2. $[-4, 3] - (1, 5)$",
+        "3. $(-2, 6) \\cap [1, 4)$"
+      ],
+      "columnaB": [
+        "a) Ínfimo 1, supremo 4",
+        "b) Ínfimo -4, supremo 1",
+        "c) Ínfimo -3, supremo 5"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 3,
+      "explicacion": "1. $(-3, 2) \\cup [0, 5] = (-3, 5]$, con ínfimo -3 y supremo 5: 1c.\n2. $[-4, 3] - (1, 5) = [-4, 1]$, con ínfimo -4 y supremo 1: 2b.\n3. $(-2, 6) \\cap [1, 4) = [1, 4)$, con ínfimo 1 y supremo 4: 3a."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan dos reales $a$ y $b$ que cumplen $0 < a < b$. Determina cuáles proposiciones son verdaderas:",
+      "proposiciones": [
+        {
+          "texto": "Se verifica $a^2 < b^2$ porque ambos son positivos.",
+          "correct": true
+        },
+        {
+          "texto": "Al invertir ambos se obtiene $1/a > 1/b > 0$.",
+          "correct": true
+        },
+        {
+          "texto": "La media armónica de $a$ y $b$ es mayor que su media aritmética.",
+          "correct": false
+        },
+        {
+          "texto": "Existe un único inverso aditivo $-a$ que sumado con $a$ da cero.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Elevar positivos conserva el sentido: $a^2 < b^2$ (verdadero).\n2. Invertir positivos invierte el sentido manteniendo el signo positivo (verdadero).\n3. Siempre se cumple $MH \\leq MA$, nunca $MH > MA$ (falso).\n4. Por unicidad del inverso aditivo, $-a$ es único (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dado $A = (-3, 4]$ y $B = [1, 7)$, sea $D = (A \\cup B) - (A \\cap B)$. La cantidad de números enteros que pertenecen al conjunto $D$ es",
+      "opts": [
+        "4",
+        "8",
+        "6",
+        "7",
+        "5"
+      ],
+      "correct": 4,
+      "explicacion": "1. $A \\cup B = (-3, 7)$.\n2. $A \\cap B = [1, 4]$.\n3. $D = (-3, 7) - [1, 4] = (-3, 1) \\cup (4, 7)$.\n4. Enteros en $(-3, 1)$: $-2, -1, 0$ (3 enteros). Enteros en $(4, 7)$: $5, 6$ (2 enteros).\n5. Total de enteros en $D$: $3 + 2 = 5$."
+    }
+  ]
+}

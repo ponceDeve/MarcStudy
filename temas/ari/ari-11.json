@@ -1,0 +1,1398 @@
+{
+  "curso": "Aritmética",
+  "tema": "Divisibilidad",
+  "glosario": {
+    "divisible": "Que genera división exacta con residuo cero.",
+    "múltiplo": "Entero que resulta de multiplicar otro por entero.",
+    "divisor": "Entero contenido exactamente en otro número.",
+    "módulo": "Divisor fijo respecto al cual se evalúa divisibilidad.",
+    "residuo": "Cantidad que sobra tras efectuar una división.",
+    "cociente": "Resultado entero obtenido al dividir dos números.",
+    "mínimo común múltiplo": "Menor múltiplo común positivo de varios módulos.",
+    "primos entre sí": "Números cuyo único divisor común es uno.",
+    "criterio": "Regla práctica para comprobar divisibilidad sin dividir.",
+    "base": "Valor posicional que define un sistema numérico.",
+    "binomio": "Expresión algebraica formada por dos términos.",
+    "restos potenciales": "Residuos sucesivos de dividir potencias entre módulo.",
+    "gaussiano": "Cantidad de restos distintos de cero periódicos."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto de divisibilidad",
+      "puntos": [
+        {
+          "texto": "Un entero A es «divisible» por B si la división es exacta.",
+          "explicacion": "La exactitud exige que el cociente sea un número entero y que no quede ningún residuo. Por ejemplo, 20 dividido entre 4 produce cociente 5 y residuo 0, por lo que 20 es divisible por 4. Este principio rige las relaciones básicas de la teoría numérica."
+        }
+      ]
+    },
+    {
+      "titulo": "Múltiplo",
+      "puntos": [
+        {
+          "texto": "A es «múltiplo» de B cuando A = B × C con C entero.",
+          "explicacion": "El factor C indica cuántas veces exactas está contenido el módulo B dentro de A. Por ejemplo, 18 = 6 × 3 confirma que 18 es múltiplo de 6. Esta igualdad permite operar con múltiplos usando propiedades algebraicas sin necesidad de dividir."
+        },
+        {
+          "texto": "Todo número posee «infinitos múltiplos» positivos y negativos.",
+          "explicacion": "Al multiplicar un número fijo por los enteros 1, 2, 3 y sus opuestos negativos, la secuencia nunca termina. Esto diferencia a los múltiplos de los divisores, cuya cantidad siempre es limitada para números distintos de cero."
+        },
+        {
+          "texto": "Todo número entero es «múltiplo de sí mismo».",
+          "explicacion": "Esta propiedad se cumple porque en la relación A = B × C siempre es válido tomar C = 1. Así, cualquier entero como 7 satisface 7 = 7 × 1. Es un caso límite útil al verificar condiciones de igualdad entre dos números."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisor",
+      "puntos": [
+        {
+          "texto": "B es «divisor» de A si cabe exactamente en A.",
+          "explicacion": "Decir que B divide a A significa que el reparto de A en partes de tamaño B no deja sobrante. Por ejemplo, 5 cabe 3 veces exactas en 15, pues 15 ÷ 5 = 3 con residuo 0."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades del cero",
+      "puntos": [
+        {
+          "texto": "El «cero» es múltiplo de todo número excepto de sí mismo.",
+          "explicacion": "Para cualquier entero B diferente de cero se cumple 0 = B × 0, donde el factor entero es cero. En cambio, la división entre cero no está definida, lo que excluye al propio cero como módulo."
+        },
+        {
+          "texto": "Ningún número entero es «múltiplo de cero».",
+          "explicacion": "Si un entero A fuera múltiplo de cero, tendría que cumplir A = 0 × C. Ese producto siempre da cero y no puede generar ningún otro número entero, por lo que cero nunca divide a otros enteros."
+        }
+      ]
+    },
+    {
+      "titulo": "Operaciones con múltiplos",
+      "puntos": [
+        {
+          "texto": "La divisibilidad se conserva en la «suma» de múltiplos iguales.",
+          "explicacion": "Cuando dos cantidades comparten un mismo módulo n, sumarlas mantiene ese factor común. Por ejemplo, 12 y 18 son múltiplos de 6, y su suma 12 + 18 = 30 también es múltiplo de 6 porque 6 × (2 + 3) = 30."
+        },
+        {
+          "texto": "Dos múltiplos «restados» entre sí mantienen el mismo módulo.",
+          "explicacion": "Al sustraer dos expresiones con el mismo módulo n, el resultado continúa siendo exactamente divisible por n. Por ejemplo, 25 − 10 = 15, donde todos son múltiplos de 5 porque 5 × (5 − 2) = 15."
+        },
+        {
+          "texto": "La divisibilidad se conserva en la «multiplicación» por enteros.",
+          "explicacion": "Multiplicar un múltiplo de n por cualquier entero k solo cambia la cantidad de veces que aparece n como factor. Por ejemplo, si 14 es múltiplo de 7, entonces 14 × 3 = 42 sigue siendo múltiplo de 7."
+        }
+      ]
+    },
+    {
+      "titulo": "Principio de Arquímedes",
+      "puntos": [
+        {
+          "texto": "Si A × B × C es múltiplo de n, entonces «C» lo es.",
+          "explicacion": "Esta regla permite cancelar factores conocidos cuando se analiza un producto divisible por n. Si el producto 5 × 12 debe ser múltiplo de 6, como 5 no aporta factores de 6, necesariamente 12 asume toda la divisibilidad por 6."
+        },
+        {
+          "texto": "Solo aplica si A y B no comparten «factores» con n.",
+          "explicacion": "El único divisor común permitido entre esos factores y el módulo n es la unidad. Este concepto se conecta con los números primos entre sí; si hubiera un factor compartido, la divisibilidad se repartiría y no se podría asegurar que C sea múltiplo de n."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad con varios módulos",
+      "puntos": [
+        {
+          "texto": "Un múltiplo de varios módulos lo es de su «MCM».",
+          "explicacion": "El Mínimo común múltiplo (MCM) reúne todos los factores necesarios para que la división sea exacta frente a cada módulo por separado. Por ejemplo, un número múltiplo de 4 y 6 a la vez es múltiplo de 12, pues MCM(4, 6) = 12."
+        },
+        {
+          "texto": "Si todos dejan igual «residuo», se suma al múltiplo común.",
+          "explicacion": "Al retirar ese residuo común, la cantidad restante queda exactamente divisible por cada módulo y por su MCM. Por ejemplo, si un número deja residuo 2 al dividirse entre 4 y 6, tiene la forma múltiplo de 12 más 2, como 14 o 26."
+        },
+        {
+          "texto": "Divisible por factores sin divisores comunes implica serlo por su «producto».",
+          "explicacion": "Cuando los módulos no comparten factores aparte del 1, su MCM coincide exactamente con su producto. Así, cumplir simultáneamente con la divisibilidad por 3 y por 5 garantiza divisibilidad por 3 × 5 = 15."
+        }
+      ]
+    },
+    {
+      "titulo": "Criterios de divisibilidad",
+      "puntos": [
+        {
+          "texto": "Los «criterios» permiten verificar divisibilidad sin efectuar la división.",
+          "explicacion": "Son reglas prácticas basadas en las cifras o bloques de un numeral en base 10. Se aplican cuando el dividendo es grande y evitan operaciones largas de división tradicional."
+        },
+        {
+          "texto": "Si un criterio no se cumple, el resultado entrega el «residuo».",
+          "explicacion": "La expresión obtenida al aplicar la regla conserva la misma congruencia que el número original frente al módulo. Por ejemplo, al sumar las cifras de 25 se obtiene 7, que al dividirse entre 3 deja residuo 1, igual que 25 ÷ 3."
+        }
+      ]
+    },
+    {
+      "titulo": "Potencias de 2",
+      "puntos": [
+        {
+          "texto": "Es divisible por «2» si termina en cifra par.",
+          "explicacion": "Como 10 es divisible por 2, todas las decenas y órdenes superiores son múltiplos de 2. Solo la última cifra decide el residuo; por ejemplo, 38 es divisible por 2 porque termina en 8, que es par o cero."
+        },
+        {
+          "texto": "Un número es divisible por «4» según sus dos últimas cifras.",
+          "explicacion": "El bloque formado por las dos últimas cifras debe ser ceros o múltiplo de 4, porque 100 ya es múltiplo de 4. Por ejemplo, 516 es divisible por 4 porque 16 = 4 × 4."
+        },
+        {
+          "texto": "Un número es divisible por «8» según sus tres últimas cifras.",
+          "explicacion": "Como 1000 = 8 × 125, todo orden desde los millares ya contiene al 8. Por ejemplo, 1328 es divisible por 8 porque 328 ÷ 8 = 41 con residuo 0."
+        },
+        {
+          "texto": "Un número es divisible por «16» según sus cuatro últimas cifras.",
+          "explicacion": "Dado que 10000 es múltiplo de 16, únicamente las cuatro cifras de la derecha determinan la exactitud. Por ejemplo, 12240 es divisible por 16 porque 2240 ÷ 16 = 140."
+        },
+        {
+          "texto": "Un número es divisible por «2ⁿ» según sus n últimas cifras.",
+          "explicacion": "Esta regla generaliza los casos anteriores porque 10ⁿ contiene como factor a 2ⁿ. Por ejemplo, para n = 2 se revisan las 2 últimas cifras en el módulo 2² = 4."
+        }
+      ]
+    },
+    {
+      "titulo": "Potencias de 5",
+      "puntos": [
+        {
+          "texto": "Es divisible por «5» si termina en cero o 5.",
+          "explicacion": "Porque 10 = 2 × 5, todo valor desde las decenas ya es múltiplo de 5. Por ejemplo, 485 es divisible por 5 porque su cifra de unidades es 5."
+        },
+        {
+          "texto": "Un número es divisible por «25» según sus dos últimas cifras.",
+          "explicacion": "Como 100 = 4 × 25, solo importa el bloque final de dos dígitos, que debe ser 00 o múltiplo de 25. Por ejemplo, 775 es divisible por 25 porque 75 = 25 × 3."
+        },
+        {
+          "texto": "Un número es divisible por «125» según sus tres últimas cifras.",
+          "explicacion": "Al cumplirse 1000 = 8 × 125, basta comprobar que los tres últimos dígitos sean ceros o múltiplo de 125. Por ejemplo, 4250 es divisible por 125 porque 250 = 125 × 2."
+        },
+        {
+          "texto": "Un número es divisible por «5ⁿ» según sus n últimas cifras.",
+          "explicacion": "La regla funciona porque 10ⁿ = 2ⁿ × 5ⁿ siempre contiene a 5ⁿ. Por ejemplo, para n = 2 se evalúan las 2 últimas cifras frente al módulo 5² = 25."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 10",
+      "puntos": [
+        {
+          "texto": "Un número es divisible por «10» si termina en cero.",
+          "explicacion": "En el sistema decimal, cada cifra desde las decenas está multiplicada por una potencia de 10. Solo las unidades pueden aportar residuo; por ejemplo, 420 es divisible por 10 porque su última cifra es 0."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 3",
+      "puntos": [
+        {
+          "texto": "Es divisible por «3» si sus cifras suman múltiplo de 3.",
+          "explicacion": "Todas las potencias de 10 dejan residuo 1 al dividirse entre 3, por lo que cada cifra aporta su propio valor. Por ejemplo, en 480 la suma es 4 + 8 + 0 = 12, que es múltiplo de 3."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 9",
+      "puntos": [
+        {
+          "texto": "Es divisible por «9» si sus cifras suman múltiplo de 9.",
+          "explicacion": "Al igual que con el módulo 3, las potencias de 10 dejan residuo 1 al dividirse entre 9. Por ejemplo, en 504 la suma es 5 + 0 + 4 = 9, que confirma exactitud frente al módulo 9."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 11",
+      "puntos": [
+        {
+          "texto": "Divide «11» si suma alternada desde derecha es múltiplo.",
+          "explicacion": "Se suma el grupo de cifras de orden impar y se le resta el de orden par, contando desde las unidades. Por ejemplo, en 42702 se calcula (2 + 7 + 4) − (0 + 2) = 13 − 2 = 11, que es múltiplo de 11."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 7",
+      "puntos": [
+        {
+          "texto": "Divide «7» con pesos 1, 3, 2, −1, −3, −2 desde derecha.",
+          "explicacion": "Cada cifra se multiplica por su peso cíclico según los restos de potencias de 10 entre 7, y luego se suman los productos. Por ejemplo, en 34349 se obtiene (9 × 1) + (4 × 3) + (3 × 2) + (4 × −1) + (3 × −3) = 9 + 12 + 6 − 4 − 9 = 14, múltiplo de 7."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 13",
+      "puntos": [
+        {
+          "texto": "Divide «13» con pesos 1, −3, −4, −1, 3, 4 desde derecha.",
+          "explicacion": "El ciclo proviene de los restos positivos y negativos de las potencias de 10 frente al módulo 13. Por ejemplo, en 3822 se calcula (2 × 1) + (2 × −3) + (8 × −4) + (3 × −1) = 2 − 6 − 32 − 3 = −39, múltiplo de 13."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 33",
+      "puntos": [
+        {
+          "texto": "Divide «33» si bloques de dos cifras suman múltiplo.",
+          "explicacion": "Se agrupa el número de dos en dos desde la derecha porque 100 deja residuo 1 al dividirse entre 33. Por ejemplo, en 132 se separan los bloques 1 y 32, cuya suma es 1 + 32 = 33, múltiplo de 33."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad por 99",
+      "puntos": [
+        {
+          "texto": "Divide «99» si bloques de dos cifras suman múltiplo.",
+          "explicacion": "Funciona porque 100 = 99 + 1, de modo que cada bloque de dos cifras equivale a sí mismo en módulo 99. Por ejemplo, en 198 los bloques son 1 y 98, y su suma 1 + 98 = 99 es múltiplo de 99."
+        }
+      ]
+    },
+    {
+      "titulo": "Criterios compuestos",
+      "puntos": [
+        {
+          "texto": "Es divisible por «6» si lo es por 2 y 3.",
+          "explicacion": "Como 2 y 3 no comparten factores distintos de 1, cumplir ambos criterios asegura divisibilidad por su producto 6. Por ejemplo, 912 termina en cifra par y 9 + 1 + 2 = 12 es múltiplo de 3."
+        },
+        {
+          "texto": "Es divisible por «12» si lo es por 3 y 4.",
+          "explicacion": "Los módulos 3 y 4 no tienen divisores comunes aparte del 1, por lo que juntos equivalen a 3 × 4 = 12. Por ejemplo, 900 suma 9 en sus cifras y termina en 00."
+        },
+        {
+          "texto": "Es divisible por «14» si lo es por 2 y 7.",
+          "explicacion": "Al no compartir factores comunes salvo 1, el producto 2 × 7 = 14 queda verificado al cumplir ambos criterios. Por ejemplo, 546 es par y cumple el criterio del 7."
+        },
+        {
+          "texto": "Es divisible por «15» si lo es por 3 y 5.",
+          "explicacion": "La ausencia de divisores comunes entre 3 y 5 garantiza que el producto 3 × 5 = 15 sea exacto. Por ejemplo, 225 termina en 5 y la suma 2 + 2 + 5 = 9 es múltiplo de 3."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisibilidad en otras bases",
+      "puntos": [
+        {
+          "texto": "Todo numeral es múltiplo de su «base» más la última cifra.",
+          "explicacion": "Esta propiedad se apoya en los sistemas de numeración, porque toda posición anterior a las unidades contiene al menos una potencia de la base. Así, solo la cifra final aporta el residuo frente a esa base."
+        },
+        {
+          "texto": "En base k+1, divide «k» si cifras suman múltiplo de k.",
+          "explicacion": "Como k+1 deja residuo 1 respecto al módulo k, todas las potencias de la base equivalen a 1. Esta es la generalización exacta del criterio del 9 en base 10."
+        },
+        {
+          "texto": "En base k, divide «k+1» si impar menos par es múltiplo.",
+          "explicacion": "Se alternan signos empezando con positivo en las unidades desde la derecha, igual que en el criterio del 11 en base 10. Ocurre porque k deja residuo equivalente a −1 respecto al módulo k+1."
+        }
+      ]
+    },
+    {
+      "titulo": "Binomio de Newton",
+      "puntos": [
+        {
+          "texto": "Permite hallar «residuos» en potencias grandes sin calcular el cociente.",
+          "explicacion": "Resulta indispensable cuando el dividendo tiene un exponente muy elevado que hace inviable multiplicarlo directamente. Al expresar la base como múltiplo del módulo más un residuo pequeño, solo ese residuo se eleva a la potencia."
+        },
+        {
+          "texto": "En la suma «(x+y)ⁿ», los exponentes de cada término suman n.",
+          "explicacion": "Al desarrollar la potencia, el exponente del primer término desciende desde n hasta cero mientras el segundo asciende. Si x es múltiplo del módulo, todos los términos salvo el último quedan divisibles por ese módulo."
+        },
+        {
+          "texto": "En la resta «(x−y)ⁿ», los signos se alternan en cada término.",
+          "explicacion": "El segundo término entra con signo negativo, por lo que sus potencias pares resultan positivas y las impares negativas. Esto define si el residuo final tras aplicar el módulo conserva signo positivo o negativo."
+        }
+      ]
+    },
+    {
+      "titulo": "Restos potenciales",
+      "puntos": [
+        {
+          "texto": "Son «residuos» de potencias positivas de E entre m.",
+          "explicacion": "Al calcular sucesivamente los restos de E⁰, E¹, E² y siguientes respecto al módulo m, se obtiene una lista ordenada de valores menores que m. Esta secuencia revela el comportamiento periódico de las potencias."
+        },
+        {
+          "texto": "Exigen que el entero «E» sea diferente de cero.",
+          "explicacion": "Si la base E fuese nula, todas sus potencias positivas darían cero y no generarían información útil sobre el módulo. Además, la potencia cero se toma como punto de partida con resto 1."
+        },
+        {
+          "texto": "La secuencia es «periódica» o llega a cero y continúa así.",
+          "explicacion": "Como los residuos posibles frente a un módulo m son finitos, tarde o temprano uno se repite y el ciclo vuelve a empezar. Si un resto llega a ser cero, todas las potencias posteriores también serán divisibles por m."
+        },
+        {
+          "texto": "Sirven para deducir criterios multiplicando cifras por cada «resto».",
+          "explicacion": "En base 10, al reemplazar cada potencia de 10 por su resto potencial frente al módulo m, se obtiene el criterio general de divisibilidad. La suma ponderada resultante es divisible por m si y solo si el número original lo es."
+        }
+      ]
+    },
+    {
+      "titulo": "Gaussiano",
+      "puntos": [
+        {
+          "texto": "El «gaussiano» cuenta los restos distintos de cero que se repiten.",
+          "explicacion": "Representa la longitud exacta del período en la sucesión de restos potenciales de un entero E respecto a un módulo m. Por ejemplo, para las potencias de 7 en módulo 4, los restos 1, 3, 1, 3 tienen período de longitud 2."
+        },
+        {
+          "texto": "No existe gaussiano si E y m comparten «mismos factores primos».",
+          "explicacion": "Cuando todos los factores primos del módulo aparecen en la base E, al elevar E a una potencia suficientemente alta los residuos se vuelven cero para siempre. Al no haber un ciclo distinto de cero, no se puede definir un período gaussiano."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén reparte 184 botellas en cajas iguales sin que sobre ninguna. Si prueba empaques de 6, 7, 8, 9 y 10 unidades, la única capacidad que genera una división exacta es la caja de",
+      "opts": [
+        "6 botellas",
+        "7 botellas",
+        "8 botellas",
+        "9 botellas",
+        "10 botellas"
+      ],
+      "correct": 2,
+      "explicacion": "Se busca el divisor que produzca cociente entero y residuo cero al dividir 184. Al operar: 184 ÷ 8 = 23 exacto, por lo que 184 es divisible por 8. Los distractores fallan porque dejan residuo: 184 ÷ 6 da residuo 4; 184 ÷ 7 da residuo 2; 184 ÷ 9 da residuo 4; y 184 ÷ 10 da residuo 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una imprenta, cada paquete contiene 14 cuadernos. El gerente afirma que el stock actual es múltiplo de 14 porque cumple A = 14 × C con C entero. Si solo se consideran cantidades entre 90 y 105, el stock que confirma dicha relación es",
+      "opts": [
+        "98 cuadernos",
+        "96 cuadernos",
+        "94 cuadernos",
+        "100 cuadernos",
+        "102 cuadernos"
+      ],
+      "correct": 0,
+      "explicacion": "Un múltiplo de 14 tiene la forma 14 × C con C entero. Al probar C = 7 se obtiene 14 × 7 = 98, que está entre 90 y 105. Los otros valores no provienen de un entero C: 94 ÷ 14 = 6,71; 96 ÷ 14 = 6,85; 100 ÷ 14 = 7,14; y 102 ÷ 14 = 7,28."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema contable registra saldos que varían en saltos exactos de 15 soles, tanto en depósitos positivos como en deudas negativas. Sobre la cantidad total de posibles saldos múltiplos de 15 que admite la teoría, se concluye que",
+      "opts": [
+        "solo existen quince saldos posibles",
+        "solo existen valores positivos limitados",
+        "no existen múltiplos de signo negativo",
+        "la cantidad coincide con sus divisores",
+        "existen infinitos valores positivos y negativos"
+      ],
+      "correct": 4,
+      "explicacion": "Todo número entero posee infinitos múltiplos porque se obtienen multiplicando el módulo por enteros positivos y negativos sin límite. Por ello, los saldos múltiplos de 15 no se detienen en quince ni se restringen a valores positivos. Los demás enunciados confunden múltiplos con divisores o ignoran los factores negativos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una feria, un expositor tiene exactamente 23 artesanías y desea agruparlas en un solo lote completo. Respecto a si 23 es múltiplo de 23 en la relación A = B × C, corresponde afirmar que",
+      "opts": [
+        "no lo es porque falta otro grupo",
+        "sí lo es porque C vale uno",
+        "solo ocurre cuando A es número par",
+        "únicamente aplica si C es cero",
+        "no existe división exacta consigo mismo"
+      ],
+      "correct": 1,
+      "explicacion": "Todo número entero es múltiplo de sí mismo porque en A = B × C siempre es válido elegir C = 1. En este caso, 23 = 23 × 1 con cociente entero y residuo cero. Los distractores inventan restricciones falsas sobre paridad, valor nulo de C o número mínimo de grupos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero corta un listón de 84 centímetros en trozos idénticos sin desperdiciar madera. Si evalúa las siguientes longitudes como divisores exactos de 84:\nI. 12 centímetros\nII. 14 centímetros\nIII. 16 centímetros\nLas longitudes que caben una cantidad entera y exacta de veces son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Se verifica qué longitudes dividen exactamente a 84: 84 ÷ 12 = 7 (exacto, I es verdadera) y 84 ÷ 14 = 6 (exacto, II es verdadera). En cambio, 84 ÷ 16 = 5 con residuo 4, por lo que III es falsa. Por tanto, solo I y II son divisores de 84."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante revisa el estado de un contador marcado en 0 y evalúa su relación con los módulos 5, 9 y 0:\nI. 0 es múltiplo de 5\nII. 0 es múltiplo de 9\nIII. 0 es múltiplo de 0\nSegún las propiedades del cero, los enunciados correctos son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "El cero es múltiplo de todo entero distinto de cero porque 0 = 5 × 0 y 0 = 9 × 0 (I y II verdaderas). Sin embargo, cero no es múltiplo de sí mismo porque la división entre cero no está definida (III falsa). Los distractores incluyen el caso inválido del módulo cero u omiten un módulo válido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una ecuación del tipo 18 = 0 × C con C entero, un estudiante concluye que 18 podría ser múltiplo de cero. La razón matemática que invalida esa afirmación es que",
+      "opts": [
+        "el cociente resulta siempre la unidad",
+        "solo los números impares admiten módulo cero",
+        "el factor C debería ser negativo",
+        "cero únicamente divide a números menores",
+        "todo producto por cero resulta siempre cero"
+      ],
+      "correct": 4,
+      "explicacion": "Para que un entero A sea múltiplo de cero debe cumplirse A = 0 × C, pero todo producto por cero produce 0 y nunca 18. Por eso ningún entero no nulo es múltiplo de cero. Los demás enunciados proponen condiciones inexistentes sobre signo, paridad o tamaño."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tienda recibe dos lotes de polos: el primero tiene una cantidad múltiplo de 8 y el segundo también es múltiplo de 8. Si en total llegan 144 polos y el primer lote trajo 64, el segundo lote cumple que",
+      "opts": [
+        "conserva también la divisibilidad por ocho",
+        "siempre es un número impar distinto",
+        "deja residuo cuatro al dividirlo entre ocho",
+        "solo resulta divisible por cuatro exacto",
+        "depende del signo del primer lote"
+      ],
+      "correct": 0,
+      "explicacion": "La divisibilidad se conserva en la suma y diferencia de múltiplos del mismo módulo. Como 144 = 8 × 18 y 64 = 8 × 8, el segundo lote es 144 − 64 = 80 = 8 × 10, también múltiplo de 8. Los distractores rompen la conservación del módulo común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos depósitos almacenan agua en cantidades que son múltiplos de 12 litros. Si el primero contiene 156 litros y se le resta el contenido del segundo que es 84 litros, el volumen restante es",
+      "opts": [
+        "un valor mayor que ambos depósitos",
+        "un número con residuo seis en doce",
+        "una cantidad que solo divide a seis",
+        "un múltiplo de doce igual a 72",
+        "un múltiplo únicamente de cuatro y nueve"
+      ],
+      "correct": 3,
+      "explicacion": "Al restar dos múltiplos del mismo módulo 12, el resultado conserva ese módulo: 156 − 84 = 72, y 72 = 12 × 6. El distractor de residuo 6 supone una resta inexacta, y los otros no cumplen con 72 ÷ 12 = 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una máquina empaqueta diariamente una cantidad de piezas que es múltiplo de 7. Si trabaja durante 5 días consecutivos produciendo exactamente la misma cantidad cada día, la producción total acumulada",
+      "opts": [
+        "solo es múltiplo de cinco exacto",
+        "se mantiene siempre múltiplo de siete",
+        "pierde la propiedad de ser múltiplo siete",
+        "deja residuo cinco al dividir entre siete",
+        "necesita sumar dos para ser exacta"
+      ],
+      "correct": 1,
+      "explicacion": "Multiplicar un múltiplo de 7 por el entero 5 solo aumenta la cantidad de veces que aparece el factor 7 en el producto. Por ejemplo, si produce 14 diarios, en 5 días obtiene 14 × 5 = 70 = 7 × 10, manteniendo el módulo 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba de conteo se sabe que el producto 5 × 9 × C es múltiplo de 7. Como 5 y 9 no comparten factores con 7, se deduce necesariamente que",
+      "opts": [
+        "C debe ser múltiplo de siete",
+        "C debe ser múltiplo de nueve",
+        "C debe ser múltiplo de cinco",
+        "C debe valer exactamente cuarenta y cinco",
+        "C no puede ser múltiplo de siete"
+      ],
+      "correct": 0,
+      "explicacion": "Por el principio de Arquímedes, si A × B × C es múltiplo de n y ni A ni B comparten factores con n salvo 1, entonces C asume toda la divisibilidad por n. Aquí 5 y 9 no aportan el factor 7, de modo que C es múltiplo de 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno observa que 6 × C es múltiplo de 9 y concluye que C debe ser múltiplo de 9. El error en su razonamiento radica en que",
+      "opts": [
+        "el producto requiere al menos tres factores",
+        "C debería sumarse en vez de multiplicarse",
+        "nueve nunca aplica al principio mencionado",
+        "seis y nueve comparten el factor tres",
+        "C debe ser obligatoriamente un número primo"
+      ],
+      "correct": 3,
+      "explicacion": "El principio de Arquímedes exige que el factor conocido no comparta divisores con el módulo salvo 1. Como 6 y 9 comparten el factor 3, parte de la divisibilidad por 9 la aporta 6 y C podría ser apenas 3 (pues 6 × 3 = 18 es múltiplo de 9)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bodega cuenta sus sacos de arroz y nota que el total es simultáneamente múltiplo de 4 y de 6. El menor módulo positivo garantizado que divide exactamente a ese total es",
+      "opts": [
+        "6",
+        "12",
+        "10",
+        "8",
+        "24"
+      ],
+      "correct": 1,
+      "explicacion": "Si un número es múltiplo de varios módulos a la vez, lo es de su Mínimo común múltiplo (MCM). Para 4 y 6, MCM(4, 6) = 12, que es el menor entero positivo divisible por ambos. El valor 24 es un múltiplo común pero no el menor; 6, 8 y 10 no son divisibles por ambos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al agrupar libros de 4 en 4 o de 6 en 6, siempre sobran exactamente 3 libros. Si la cantidad de libros es mayor que 20 y menor que 35, el total exacto es",
+      "opts": [
+        "23 libros",
+        "25 libros",
+        "31 libros",
+        "29 libros",
+        "27 libros"
+      ],
+      "correct": 4,
+      "explicacion": "Cuando varios módulos dejan igual residuo, el número equivale al MCM más ese residuo. Aquí MCM(4, 6) = 12, por lo que el total es múltiplo de 12 más 3. Los valores posibles son 15, 27, 39...; entre 20 y 35 solo encaja 27 (27 ÷ 4 = 6 sobrando 3 y 27 ÷ 6 = 4 sobrando 3)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan tres afirmaciones sobre un entero N que es divisible por 3 y por 5 simultáneamente:\nI. N es divisible por 15\nII. N deja residuo 1 al dividirse entre 15\nIII. 3 y 5 no comparten factores comunes distintos de 1\nLas afirmaciones correctas son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "Solo III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Como 3 y 5 no tienen divisores comunes salvo 1 (III verdadera), ser divisible por ambos garantiza ser divisible por su producto 3 × 5 = 15 (I verdadera). Esto implica residuo cero en módulo 15, por lo que II es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico necesita comprobar si un código de siete cifras es divisible por 9 en pocos segundos y sin hacer la división tradicional. La ventaja principal de emplear un criterio de divisibilidad es que",
+      "opts": [
+        "calcula el cociente exacto de forma directa",
+        "reemplaza el cálculo largo por regla de cifras",
+        "solo funciona para números menores que cien",
+        "elimina la necesidad de conocer el módulo",
+        "permite dividir entre cero sin error alguno"
+      ],
+      "correct": 1,
+      "explicacion": "Los criterios de divisibilidad son reglas prácticas basadas en las cifras o bloques de un numeral en base 10 que permiten verificar si un número es múltiplo del módulo sin efectuar la división larga. No entregan el cociente ni aplican al módulo cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar el criterio de divisibilidad por 3 al número 254, un estudiante suma sus cifras y obtiene 11. Según la propiedad de los criterios cuando no se cumplen, el residuo de dividir 254 entre 3 es",
+      "opts": [
+        "0",
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct": 4,
+      "explicacion": "Si un criterio no resulta múltiplo del módulo, el valor obtenido entrega el mismo residuo que la división original. Al dividir 11 entre 3 se obtiene cociente 3 y residuo 2; comprobando: 254 = 3 × 84 + 2, por lo que el residuo es 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cajero debe empaquetar boletos en parejas exactas. Entre las siguientes numeraciones de lotes, la única que garantiza no dejar ningún boleto suelto es",
+      "opts": [
+        "634",
+        "529",
+        "417",
+        "741",
+        "853"
+      ],
+      "correct": 0,
+      "explicacion": "Para formar parejas exactas el número debe ser divisible por 2, lo cual ocurre únicamente cuando termina en cero o cifra par. Solo 634 termina en cifra par (4); los demás terminan en cifras impares (7, 9, 1 y 3)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estacionamiento distribuye autos en filas exactas de 4. Si se tienen las cantidades de autos 1214, 1522, 1836, 2142 y 2318, la única cantidad que llena las filas sin sobrantes es",
+      "opts": [
+        "1214",
+        "1522",
+        "1836",
+        "2142",
+        "2318"
+      ],
+      "correct": 2,
+      "explicacion": "Un número es divisible por 4 si el bloque de sus dos últimas cifras es 00 o múltiplo de 4. Revisando cada opción: 14, 22, 42 y 18 no son múltiplos de 4, mientras que 36 = 4 × 9 sí lo es, por lo que 1836 es divisible por 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan tres numerales para saber cuáles son divisibles por 8 revisando solo sus tres últimas cifras:\nI. 14328\nII. 25120\nIII. 39204\nLos numerales que cumplen el criterio de divisibilidad por 8 son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Un número es divisible por 8 si sus tres últimas cifras son múltiplo de 8. Para I: 328 ÷ 8 = 41 (exacto). Para II: 120 ÷ 8 = 15 (exacto). Para III: 204 ÷ 8 = 25 con residuo 4 (no cumple). Por eso solo I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fábrica empaca chips en lotes exactos de 16 unidades. De acuerdo con el criterio de divisibilidad por 16, el bloque mínimo de cifras finales que basta verificar en 5712240 para confirmar la exactitud es",
+      "opts": [
+        "0",
+        "40",
+        "240",
+        "12240",
+        "2240"
+      ],
+      "correct": 4,
+      "explicacion": "Como 10000 ya es múltiplo de 16, el criterio por 16 evalúa únicamente las cuatro últimas cifras de la derecha. En 5712240 esas cifras forman 2240, y 2240 ÷ 16 = 140 exacto. Los otros bloques son insuficientes o innecesariamente largos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si un número muy grande es divisible por 2⁵ = 32 usando la regla general de potencias de 2, la cantidad exacta de cifras finales que debe revisarse desde la derecha es",
+      "opts": [
+        "2 cifras",
+        "5 cifras",
+        "4 cifras",
+        "3 cifras",
+        "6 cifras"
+      ],
+      "correct": 1,
+      "explicacion": "La regla general establece que un número es divisible por 2ⁿ si el bloque formado por sus n últimas cifras lo es. Para 2⁵ = 32 se tiene n = 5, porque 10⁵ ya contiene a 2⁵ como factor exacto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una panadería embolsa panes en paquetes de 5 unidades. Entre los siguientes pedidos diarios, el único que puede atenderse sin dejar panes sueltos es",
+      "opts": [
+        "342",
+        "458",
+        "784",
+        "670",
+        "891"
+      ],
+      "correct": 3,
+      "explicacion": "Un número es divisible por 5 si termina en cero o en 5. Solo 670 termina en cero; los otros números terminan en 2, 8, 4 y 1, por lo que dejan residuo diferente de cero al dividirse entre 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cajero entrega premios únicamente en billetes de 25 unidades. Si dispone de cinco bolsas con los montos indicados, la única bolsa divisible por 25 es",
+      "opts": [
+        "1675",
+        "1430",
+        "1565",
+        "1315",
+        "1780"
+      ],
+      "correct": 0,
+      "explicacion": "Un número es divisible por 25 si sus dos últimas cifras son 00 o forman un múltiplo de 25 (25, 50 o 75). Solo 1675 termina en 75 = 25 × 3. Las terminaciones 15, 30, 65 y 80 no son múltiplos de 25."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se revisan tres producciones para saber cuáles permiten armar cajas exactas de 125 piezas:\nI. 4250\nII. 7375\nIII. 9200\nSegún el criterio del 125, las producciones exactas son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Para verificar divisibilidad por 125 se revisan las tres últimas cifras. En I: 250 = 125 × 2 (exacto). En II: 375 = 125 × 3 (exacto). En III: 200 ÷ 125 = 1 con residuo 75 (no cumple). Por lo tanto, solo I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la divisibilidad de un número de diez cifras por 5⁴ = 625 mediante el criterio general de potencias de 5, se necesita comprobar el bloque formado por las últimas",
+      "opts": [
+        "2 cifras",
+        "3 cifras",
+        "5 cifras",
+        "4 cifras",
+        "6 cifras"
+      ],
+      "correct": 3,
+      "explicacion": "Un número es divisible por 5ⁿ según el bloque formado por sus n últimas cifras, porque 10ⁿ contiene a 5ⁿ como factor. Como 625 = 5⁴, el exponente es n = 4 y basta comprobar las 4 cifras finales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una librería forma paquetes de 10 cuadernos. Si recibe cinco pedidos de 215, 342, 460, 588 y 625 cuadernos, el único pedido divisible por 10 es",
+      "opts": [
+        "460",
+        "342",
+        "215",
+        "588",
+        "625"
+      ],
+      "correct": 0,
+      "explicacion": "En el sistema decimal, un número es divisible por 10 únicamente cuando su última cifra es cero. Solo 460 termina en 0 (460 ÷ 10 = 46 exacto); los demás dejan residuos iguales a su cifra de unidades (5, 2, 8 y 5)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un numeral de la forma 4a2 es divisible por 3. Considerando que a es una cifra de un dígito entre 0 y 9, el menor valor entero que puede tomar a es",
+      "opts": [
+        "4",
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correct": 4,
+      "explicacion": "Para que 4a2 sea divisible por 3, la suma de sus cifras 4 + a + 2 = 6 + a debe ser múltiplo de 3. Probando el menor dígito posible, con a = 0 la suma es 6, que ya es múltiplo de 3. Los valores 1, 2 y 4 no dan múltiplo de 3, y 3 no es el menor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El número de serie 5b34 debe ser divisible por 9 para pasar un control de calidad. El único valor de la cifra b que cumple esta condición es",
+      "opts": [
+        "3",
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct": 1,
+      "explicacion": "El criterio del 9 exige que la suma de cifras sea múltiplo de 9: 5 + b + 3 + 4 = 12 + b. El múltiplo de 9 más cercano mayor que 12 es 18, por lo que b = 18 − 12 = 6. Los demás valores generan sumas no divisibles por 9."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al verificar si 4x702 es divisible por 11 mediante la suma alternada desde la derecha, la ecuación que permite determinar la cifra x es",
+      "opts": [
+        "9 − x = múltiplo de 11",
+        "x + 13 = múltiplo de 11",
+        "13 − x = múltiplo de 11",
+        "x − 9 = múltiplo de 11",
+        "11 − 2x = múltiplo de 11"
+      ],
+      "correct": 2,
+      "explicacion": "Contando desde la derecha, las cifras de orden impar son 2, 7 y 4 (suma 13), y las de orden par son 0 y x (suma x). Restando orden impar menos par se obtiene 13 − x, que debe ser múltiplo de 11 (dando x = 2)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante verifica la divisibilidad de 34349 entre 7 aplicando los pesos cíclicos desde la derecha. La suma ponderada exacta que obtiene antes de comprobar si es múltiplo de 7 es",
+      "opts": [
+        "10",
+        "12",
+        "18",
+        "16",
+        "14"
+      ],
+      "correct": 4,
+      "explicacion": "Se multiplican las cifras de 34349 desde la derecha por 1, 3, 2, −1, −3: (9 × 1) + (4 × 3) + (3 × 2) + (4 × −1) + (3 × −3) = 9 + 12 + 6 − 4 − 9 = 14. Como 14 es múltiplo de 7, el número sí es divisible por 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comprobar la divisibilidad de 3822 por 13 multiplicando sus cifras desde la derecha por los pesos 1, −3, −4, −1, el resultado que se obtiene es",
+      "opts": [
+        "−26",
+        "−35",
+        "−39",
+        "−19",
+        "−13"
+      ],
+      "correct": 2,
+      "explicacion": "Aplicando los pesos 1, −3, −4, −1 a las cifras 2, 2, 8, 3 desde la derecha: (2 × 1) + (2 × −3) + (8 × −4) + (3 × −1) = 2 − 6 − 32 − 3 = −39. Como −39 = 13 × (−3), se confirma que 3822 es divisible por 13."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si 132 es divisible por 33 agrupando bloques de dos cifras desde la derecha, los bloques y la suma resultante que validan el criterio son",
+      "opts": [
+        "1 y 32 con suma 33",
+        "13 y 2 con suma 15",
+        "1 y 23 con suma 24",
+        "3 y 12 con suma 15",
+        "13 y 20 con suma 33"
+      ],
+      "correct": 0,
+      "explicacion": "El criterio del 33 agrupa bloques de dos cifras empezando por la derecha. En 132 se forman los bloques 32 (derecha) y 1 (izquierda). Al sumarlos se obtiene 1 + 32 = 33, que es múltiplo de 33. Agrupar de izquierda a derecha es un error frecuente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan tres numerales mediante bloques de dos cifras desde la derecha para saber cuáles son divisibles por 99:\nI. 198\nII. 297\nIII. 188\nLos numerales que cumplen el criterio de divisibilidad por 99 son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Sumando bloques de dos cifras desde la derecha: para I (198), 1 + 98 = 99 (sí es múltiplo de 99); para II (297), 2 + 97 = 99 (sí es múltiplo de 99); para III (188), 1 + 88 = 89 (no es múltiplo de 99). Solo I y II cumplen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número de cuatro cifras debe ser divisible por 6. Entre las siguientes opciones, la única que cumple simultáneamente las dos condiciones necesarias es",
+      "opts": [
+        "1214",
+        "1518",
+        "1322",
+        "1725",
+        "1903"
+      ],
+      "correct": 1,
+      "explicacion": "Un número es divisible por 6 si lo es por 2 y por 3 a la vez. En 1518, termina en 8 (par, cumple 2) y la suma 1 + 5 + 1 + 8 = 15 es múltiplo de 3 (cumple 3). Los demás fallan en la paridad o en la suma de cifras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un distribuidor agrupa cajas en filas exactas de 12. De los cinco lotes disponibles, el único que permite armar filas sin sobrantes es",
+      "opts": [
+        "1114",
+        "1110",
+        "1104",
+        "1118",
+        "1122"
+      ],
+      "correct": 2,
+      "explicacion": "Para ser divisible por 12 debe serlo por 3 y por 4 simultáneamente. En 1104, las dos últimas cifras son 04 (múltiplo de 4) y la suma 1 + 1 + 0 + 4 = 6 (múltiplo de 3). Los demás fallan al menos uno de los dos criterios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan tres números para verificar si son divisibles por 14:\nI. 546\nII. 553\nIII. 560\nAplicando el criterio compuesto del 14, los que cumplen son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "Divisibilidad por 14 exige divisibilidad por 2 y por 7. En I (546): es par y (6 × 1) + (4 × 3) + (5 × 2) = 28 (múltiplo de 7). En II (553): es impar, falla el 2. En III (560): es par y 560 = 7 × 80 (múltiplo de 7). Solo I y III cumplen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén solo despacha paquetes en múltiplos exactos de 15. De los siguientes pedidos, el único que cumple ambas condiciones del criterio compuesto del 15 es",
+      "opts": [
+        "215",
+        "225",
+        "220",
+        "235",
+        "245"
+      ],
+      "correct": 1,
+      "explicacion": "Para ser divisible por 15 debe serlo por 3 y por 5. Todos terminan en 0 o 5 (cumplen 5), por lo que decide la suma de cifras: 215 suma 8, 220 suma 4, 225 suma 9 (múltiplo de 3), 235 suma 10 y 245 suma 11. Solo 225 cumple."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número está escrito en base 8 y su última cifra de la derecha es 5. Sin convertirlo a base 10, el residuo que se obtiene al dividirlo entre 8 es",
+      "opts": [
+        "5",
+        "3",
+        "0",
+        "7",
+        "8"
+      ],
+      "correct": 0,
+      "explicacion": "Todo numeral es múltiplo de su base más su última cifra, porque cada posición anterior contiene una potencia de la base. En base 8, si termina en 5, tiene la forma múltiplo de 8 más 5, de modo que su residuo al dividir entre 8 es exactamente 5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un numeral escrito en base 7 tiene como cifras 2, 4, 1 y 5. Si se desea saber si dicho numeral es divisible por 6 sin cambiar de base, se evalúa la suma de cifras, concluyendo que",
+      "opts": [
+        "no lo es porque falta el cero",
+        "no lo es porque suman diez",
+        "sí lo es porque suman seis",
+        "sí lo es porque suman doce",
+        "solo aplica para bases pares"
+      ],
+      "correct": 3,
+      "explicacion": "En base k + 1 = 7, un número es divisible por k = 6 si la suma de sus cifras es múltiplo de 6. Al sumar 2 + 4 + 1 + 5 = 12, que es múltiplo de 6, se confirma que el numeral sí es divisible por 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que un numeral en base 6 sea divisible por 7, se aplica el criterio alternado desde la derecha (orden impar menos orden par). Si las cifras del numeral de izquierda a derecha son 3, 5, 2, la condición da",
+      "opts": [
+        "1 y deja residuo 1 en 7",
+        "0 y sí es divisible por 7",
+        "2 y deja residuo 2 en 7",
+        "4 y deja residuo 4 en 7",
+        "5 y deja residuo 5 en 7"
+      ],
+      "correct": 1,
+      "explicacion": "En base k = 6, divide k + 1 = 7 si la suma de cifras de orden impar menos la de orden par desde la derecha es múltiplo de 7. En 352(6), impar es 2 + 3 = 5 y par es 5; al restar 5 − 5 = 0, que es múltiplo de 7, sí es divisible por 7."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista necesita hallar el residuo de una potencia con exponente muy grande dividida entre 9 sin calcular el cociente. La estrategia basada en el binomio de Newton consiste en",
+      "opts": [
+        "ignorar el exponente y dividir la base",
+        "multiplicar la base por el exponente",
+        "dividir el exponente entre la base dada",
+        "sumar la base y el módulo primero",
+        "expresar la base como múltiplo más residuo"
+      ],
+      "correct": 4,
+      "explicacion": "El binomio de Newton aplicado a divisibilidad permite escribir la base como un múltiplo del módulo más (o menos) un residuo pequeño. Así, todos los términos con el módulo quedan divisibles y solo se eleva el residuo a la potencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al desarrollar la potencia (x + y)⁵ mediante el binomio de Newton, en uno de los términos intermedios el factor x aparece elevado al exponente 3. El exponente que obligatoriamente acompaña al factor y en ese mismo término es",
+      "opts": [
+        "1",
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": 2,
+      "explicacion": "En el desarrollo de (x + y)ⁿ, los exponentes de ambos factores en cada término suman exactamente n. Como n = 5 y el exponente de x es 3, el exponente de y debe ser 5 − 3 = 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan las siguientes afirmaciones al desarrollar (x − y)⁴ en problemas de divisibilidad:\nI. El último término lleva signo positivo\nII. Los signos de los términos se alternan\nIII. Todos los términos resultan negativos\nLas afirmaciones correctas son",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "En la resta (x − y)ⁿ los signos se alternan empezando por positivo (II verdadera). Como el exponente 4 es par, el último término (−y)⁴ es positivo (I verdadera). Por eso III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular los primeros restos potenciales de la base 7 respecto al módulo 4 para los exponentes 0, 1 y 2 (7⁰ = 1, 7¹ = 7, 7² = 49), la secuencia de residuos que se obtiene es",
+      "opts": [
+        "1, 3, 1",
+        "1, 2, 1",
+        "0, 3, 1",
+        "1, 3, 2",
+        "1, 1, 3"
+      ],
+      "correct": 0,
+      "explicacion": "Dividiendo cada potencia entre el módulo 4: 1 ÷ 4 deja residuo 1; 7 ÷ 4 = 1 con residuo 3; y 49 ÷ 4 = 12 con residuo 1. La secuencia exacta de restos potenciales es 1, 3, 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta armar una tabla de restos potenciales respecto al módulo 5 usando E = 0. La razón por la cual la teoría excluye a E = 0 es que",
+      "opts": [
+        "el módulo cinco solo acepta bases pares",
+        "cero nunca puede elevarse a exponente dos",
+        "el residuo de cero entre cinco no existe",
+        "todas las potencias positivas valdrían cero",
+        "la potencia cero de cero es cinco"
+      ],
+      "correct": 3,
+      "explicacion": "Los restos potenciales exigen un entero E diferente de cero porque, si E = 0, todas sus potencias enteras positivas son cero y no producen información periódica útil sobre el módulo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al hallar los restos potenciales de 10 respecto al módulo 4 se obtiene 1 (para 10⁰), 2 (para 10¹) y 0 (para 10²). El resto potencial que necesariamente corresponde a 10³ en módulo 4 es",
+      "opts": [
+        "1",
+        "0",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 1,
+      "explicacion": "Una vez que la sucesión de restos potenciales llega a cero, todas las potencias siguientes también dejan residuo cero, pues cada nueva potencia multiplica por un número que ya es múltiplo del módulo. Así, 10³ = 1000 ÷ 4 = 250 con residuo 0."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En base 10, los restos potenciales de 10 respecto a un módulo m resultan 1, 3, 2, −1, −3, −2. Para verificar si un numeral es divisible por m usando estos restos, se debe",
+      "opts": [
+        "multiplicar el número por la suma de restos",
+        "sumar todas las cifras sin considerar restos",
+        "multiplicar cada cifra por su resto y sumar",
+        "restar el último resto a la cifra inicial",
+        "elevar cada cifra a la potencia del resto"
+      ],
+      "correct": 2,
+      "explicacion": "Los restos potenciales reemplazan a las potencias de 10 en la descomposición del número. Multiplicar cada cifra desde la derecha por su resto potencial y sumar los productos genera una expresión con el mismo residuo respecto a m."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La sucesión de restos potenciales de un entero E respecto al módulo m resulta 1, 5, 7, 8, 4, 2, 1, 5, 7, ... de manera periódica. El valor del gaussiano de E respecto a m es",
+      "opts": [
+        "4",
+        "5",
+        "8",
+        "7",
+        "6"
+      ],
+      "correct": 4,
+      "explicacion": "El gaussiano cuenta la cantidad de restos potenciales distintos entre sí y diferentes de cero que se repiten periódicamente. El ciclo aquí es (1, 5, 7, 8, 4, 2), que contiene exactamente 6 elementos distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se evalúan tres pares (E, m) para determinar en cuáles no existe gaussiano:\nI. (6, 12)\nII. (7, 4)\nIII. (10, 20)\nLos casos donde no existe gaussiano porque los factores primos de m están en E son",
+      "opts": [
+        "I y III",
+        "Solo II",
+        "Solo III",
+        "Solo I",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "No existe gaussiano cuando todos los factores primos del módulo aparecen en la base E, porque los restos eventualmente se vuelven cero para siempre. En I (6 y 12 tienen factores 2 y 3) y III (10 y 20 tienen factores 2 y 5) los restos se anulan. En II (7 y 4 no comparten factores primos) sí existe gaussiano."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al contar sus monedas de colección, Sofía descubre que al agruparlas de 4 en 4 o de 6 en 6 siempre le sobran exactamente 2 monedas. Si la cantidad total está entre 30 y 45 monedas, el número exacto de monedas que posee Sofía es",
+      "opts": [
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como al dividir entre 4 y 6 queda igual residuo 2, la cantidad equivale al MCM(4, 6) más 2.\n2. El MCM(4, 6) es 12, por lo que los múltiplos comunes más 2 son 14, 26, 38 y 50.\n3. El único valor entre 30 y 45 es 38.\n4. Verificación: 38 ÷ 4 = 9 con residuo 2, y 38 ÷ 6 = 6 con residuo 2."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una fábrica se sabe que el lote A es múltiplo de 6, el lote B también es múltiplo de 6 y además el producto 5 × C resulta múltiplo de 7. Respecto a las relaciones entre A, B y C, evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La suma A + B conserva la divisibilidad por 6.",
+          "correct": true
+        },
+        {
+          "texto": "La diferencia A − B solo es múltiplo de 3 y no de 6.",
+          "correct": false
+        },
+        {
+          "texto": "Como 5 y 7 no comparten factores, C es múltiplo de 7.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Por conservación de la divisibilidad en la suma, si A y B son múltiplos de 6, entonces A + B también lo es (verdadera).\n2. Por conservación en la resta, A − B mantiene el mismo módulo 6 (falsa).\n3. Por el principio de Arquímedes, al no compartir 5 y 7 factores salvo 1, el factor C asume la divisibilidad por 7 (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para que un numeral sea divisible por 15 debe cumplir dos criterios sin factores comunes: terminar en ___1___ o 5, y que la ___2___ de sus cifras sea múltiplo de ___3___.",
+      "opts": [
+        [
+          "0",
+          "suma",
+          "3"
+        ],
+        [
+          "2",
+          "suma",
+          "3"
+        ],
+        [
+          "0",
+          "resta",
+          "3"
+        ],
+        [
+          "0",
+          "suma",
+          "9"
+        ],
+        [
+          "5",
+          "resta",
+          "5"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Como 15 = 3 × 5 y ambos no comparten factores comunes distintos de 1, el número debe ser divisible por 5 y por 3.\n2. El criterio del 5 exige que la última cifra sea 0 o 5.\n3. El criterio del 3 exige que la suma de sus cifras sea múltiplo de 3."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada numeral con el módulo que lo divide exactamente según los criterios de divisibilidad.",
+      "columnaA": [
+        "1. 516",
+        "2. 420",
+        "3. 225"
+      ],
+      "columnaB": [
+        "a) Divisible por 15",
+        "b) Divisible por 4",
+        "c) Divisible por 10"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. 516 termina en 16 = 4 × 4, por lo que es divisible por 4 (1b).\n2. 420 termina en cero, por lo que es divisible por 10 (2c).\n3. 225 termina en 5 y suma 2 + 2 + 5 = 9 (múltiplo de 3), por lo que es divisible por 15 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un código de caja fuerte de cuatro cifras tiene la forma 4a2b y debe ser divisible por 12. Si se elige la combinación de cifras que logra el máximo valor posible para la suma a + b, dicho valor máximo es",
+      "opts": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "correct": 3,
+      "explicacion": "1. Para ser divisible por 12 debe serlo por 4 y por 3.\n2. Por el criterio del 4, el bloque 2b puede ser 20, 24 o 28; para maximizar a + b se prueba b = 8.\n3. Por el criterio del 3, 4 + a + 2 + 8 = 14 + a debe ser múltiplo de 3; los dígitos posibles son a = 1, 4 y 7.\n4. El máximo valor es a = 7 con b = 8, dando a + b = 15 (verificación: 4728 ÷ 12 = 394 exacto)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un depósito despacha 900 litros en bidones iguales. Respecto a las capacidades que permiten repartir sin sobrantes:\nI. Es divisible por 6 porque es par y sus cifras suman 9\nII. Es divisible por 12 porque termina en 00 y sus cifras suman múltiplo de 3\nIII. Es divisible por 15 porque termina en 0 y es múltiplo de 3\nIV. No es divisible por 25 porque no termina en 25 ni en 75\nLas afirmaciones correctas son",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "Solo II y III",
+        "II, III y IV",
+        "I, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. I es verdadera: 900 es par (múltiplo de 2) y 9 + 0 + 0 = 9 (múltiplo de 3).\n2. II es verdadera: termina en 00 (múltiplo de 4) y suma 9 (múltiplo de 3).\n3. III es verdadera: termina en 0 (múltiplo de 5) y suma 9 (múltiplo de 3).\n4. IV es falsa: el criterio del 25 incluye explícitamente terminar en 00 (900 ÷ 25 = 36)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Durante un repaso de propiedades de divisibilidad se analizan tres afirmaciones sobre los módulos 0 y 5:",
+      "proposiciones": [
+        {
+          "texto": "Cero es múltiplo de 5 porque 0 = 5 × 0.",
+          "correct": true
+        },
+        {
+          "texto": "El entero 5 es múltiplo de 0 si el cociente es 0.",
+          "correct": false
+        },
+        {
+          "texto": "En base 10, los restos potenciales de 10 en módulo 5 llegan a 0 y siguen en 0.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. La primera es verdadera porque todo entero no nulo divide a cero con cociente cero.\n2. La segunda es falsa porque ningún entero distinto de cero puede escribirse como 0 × C.\n3. La tercera es verdadera porque 10¹ = 10 deja residuo 0 en módulo 5 y todas las potencias superiores mantienen residuo 0."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al deducir criterios desde los restos potenciales de 10, para el módulo 7 se multiplican las cifras desde la derecha por 1, 3, ___1___, −1, −3, −2; mientras que para el módulo 13 el segundo peso es ___2___ y el cuarto es ___3___.",
+      "opts": [
+        [
+          "2",
+          "3",
+          "1"
+        ],
+        [
+          "−2",
+          "3",
+          "−1"
+        ],
+        [
+          "2",
+          "−3",
+          "−1"
+        ],
+        [
+          "2",
+          "−3",
+          "1"
+        ],
+        [
+          "−2",
+          "−3",
+          "−1"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Los pesos cíclicos del criterio del 7 desde la derecha son 1, 3, 2, −1, −3, −2; el tercer peso es 2.\n2. Los pesos cíclicos del criterio del 13 desde la derecha son 1, −3, −4, −1, 3, 4; el segundo peso es −3 y el cuarto es −1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una etiqueta numérica de cuatro cifras tiene la forma 5x4y y debe ser divisible por 15. Considerando todas las parejas posibles de cifras (x, y), el mayor valor que alcanza la suma x + y es",
+      "opts": [
+        "12",
+        "10",
+        "11",
+        "9",
+        "13"
+      ],
+      "correct": 0,
+      "explicacion": "1. Divisible por 15 equivale a ser divisible por 5 y por 3.\n2. Por criterio del 5, y puede ser 0 o 5.\n3. Si y = 0: 5 + x + 4 + 0 = 9 + x debe ser múltiplo de 3, luego x máximo es 9 y x + y = 9.\n4. Si y = 5: 5 + x + 4 + 5 = 14 + x debe ser múltiplo de 3, luego x máximo es 7 y x + y = 12.\n5. Comparando ambos casos, el mayor valor es 12 (5745 ÷ 15 = 383 exacto)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición de divisibilidad en base k con el criterio correcto que permite verificarla sin cambiar de base.",
+      "columnaA": [
+        "1. Divisibilidad por k en base k",
+        "2. Divisibilidad por k en base k+1",
+        "3. Divisibilidad por k+1 en base k"
+      ],
+      "columnaB": [
+        "a) Suma de orden impar menos par es múltiplo",
+        "b) La última cifra de la derecha es cero",
+        "c) La suma de sus cifras es múltiplo"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Todo numeral es múltiplo de su base más la última cifra, por lo que divide k en base k cuando termina en 0 (1b).\n2. En base k+1, k+1 deja residuo 1 en módulo k, así que la suma de cifras decide divisibilidad por k (2c).\n3. En base k, las potencias alternan signo frente al módulo k+1, aplicando suma impar menos par (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una auditoría se revisan los números 42702 y 504 respecto a criterios y principios de divisibilidad:\nI. 42702 es divisible por 11 porque (2 + 7 + 4) − (0 + 2) = 11\nII. 504 es divisible por 9 porque sus cifras suman 9\nIII. Todo número divisible por 9 es también divisible por 3\nIV. Si 4 × C es múltiplo de 6, necesariamente C es múltiplo de 6\nLos enunciados correctos son",
+      "opts": [
+        "Solo I y II",
+        "Solo II y III",
+        "I, III y IV",
+        "I, II y III",
+        "II, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "1. I es verdadera: suma de orden impar menos orden par da 11, múltiplo de 11.\n2. II es verdadera: 5 + 0 + 4 = 9.\n3. III es verdadera: todo múltiplo de 9 contiene al factor 3.\n4. IV es falsa: 4 y 6 comparten el factor 2, por lo que el principio de Arquímedes no aplica (por ejemplo, C = 3 cumple 4 × 3 = 12)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Al estudiar potencias grandes de un entero E respecto a un módulo m, se evalúan las siguientes afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "En (x − y)⁴, los signos se alternan y el término (−y)⁴ es positivo.",
+          "correct": true
+        },
+        {
+          "texto": "El par E = 6 y m = 12 posee un gaussiano positivo igual a 2.",
+          "correct": false
+        },
+        {
+          "texto": "El gaussiano de E = 7 respecto al módulo m = 4 es igual a 2.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. La primera es verdadera porque en una resta elevada a exponente par los signos se alternan y el último término resulta positivo.\n2. La segunda es falsa porque 6 y 12 comparten todos los factores primos del módulo (2 y 3), por lo que no existe gaussiano.\n3. La tercera es verdadera porque los restos de 7⁰, 7¹, 7² en módulo 4 son 1, 3, 1, 3, con período 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un número de cuatro cifras de la forma 24ab es simultáneamente divisible por 25 y por 3. Al analizar las cuatro terminaciones posibles del criterio del 25 y filtrar las que cumplen el criterio del 3, el mayor valor posible para a + b es",
+      "opts": [
+        "6",
+        "12",
+        "10",
+        "9",
+        "14"
+      ],
+      "correct": 1,
+      "explicacion": "1. Por criterio del 25, ab solo puede ser 00, 25, 50 o 75.\n2. Se evalúa el criterio del 3 sumando todas las cifras:\n   - Con 00: 2 + 4 + 0 + 0 = 6 (sí cumple, a + b = 0).\n   - Con 25: 2 + 4 + 2 + 5 = 13 (no cumple).\n   - Con 50: 2 + 4 + 5 + 0 = 11 (no cumple).\n   - Con 75: 2 + 4 + 7 + 5 = 18 (sí cumple, a + b = 12).\n3. El mayor valor es 12 (verificación: 2475 ÷ 25 = 99 y 2475 ÷ 3 = 825)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cuando una base E y un módulo m comparten los mismos ___1___ primos, la sucesión de restos potenciales llega a ___2___ y continúa así, por lo cual no existe ___3___.",
+      "opts": [
+        [
+          "factores",
+          "uno",
+          "gaussiano"
+        ],
+        [
+          "múltiplos",
+          "cero",
+          "residuo"
+        ],
+        [
+          "factores",
+          "cero",
+          "gaussiano"
+        ],
+        [
+          "divisores",
+          "cero",
+          "cociente"
+        ],
+        [
+          "factores",
+          "uno",
+          "módulo"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Si todos los factores primos del módulo m están presentes en E, al elevar E a potencias sucesivas siempre aparecerá el módulo completo como factor.\n2. Por ello los residuos llegan a cero y permanecen en cero.\n3. Como el gaussiano cuenta solo restos distintos de cero que se repiten, en ese caso no existe gaussiano."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada numeral con el procedimiento correcto que confirma su divisibilidad exacta.",
+      "columnaA": [
+        "1. 34349",
+        "2. 3822",
+        "3. 198"
+      ],
+      "columnaB": [
+        "a) Pesos 1, −3, −4, −1 suman −39 (módulo 13)",
+        "b) Bloques 1 y 98 suman 99 (módulo 99)",
+        "c) Pesos 1, 3, 2, −1, −3 suman 14 (módulo 7)"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1. Para 34349 con pesos del 7: 9 + 12 + 6 − 4 − 9 = 14, múltiplo de 7 (1c).\n2. Para 3822 con pesos del 13: 2 − 6 − 32 − 3 = −39, múltiplo de 13 (2a).\n3. Para 198 con bloques de 2 cifras: 1 + 98 = 99, múltiplo de 99 (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan los residuos y criterios de divisibilidad de un numeral muy grande que termina en 2240:\nI. Es divisible por 16 porque 2240 ÷ 16 = 140\nII. Es divisible por 8 porque sus tres últimas cifras 240 son múltiplo de 8\nIII. Es divisible por 10 porque termina en cero\nIV. Es divisible por 25 porque termina en 40\nLos enunciados correctos son",
+      "opts": [
+        "Solo I y II",
+        "Solo II y III",
+        "II, III y IV",
+        "I, III y IV",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. I es verdadera: el criterio del 16 evalúa las 4 últimas cifras y 2240 = 16 × 140.\n2. II es verdadera: 240 = 8 × 30.\n3. III es verdadera: termina en cifra 0.\n4. IV es falsa: 40 no es múltiplo de 25 (deja residuo 15)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un coleccionista revisa todos los números de dos cifras (desde 10 hasta 99) que al dividirse tanto entre 4 como entre 6 dejan siempre residuo 3. La cantidad total de números de dos cifras que cumplen esta condición es",
+      "opts": [
+        "6",
+        "7",
+        "9",
+        "8",
+        "10"
+      ],
+      "correct": 3,
+      "explicacion": "1. Al dejar igual residuo 3 en los módulos 4 y 6, el número tiene la forma MCM(4, 6) × k + 3 = 12k + 3.\n2. Se buscan valores en el rango de dos cifras: 10 ≤ 12k + 3 ≤ 99.\n3. Para k = 1 se obtiene 15; para k = 2 se obtiene 27; ...; para k = 8 se obtiene 99.\n4. Para k = 0 da 3 (una cifra) y para k = 9 da 111 (tres cifras).\n5. Por tanto existen exactamente 8 valores."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una prueba de verificación se comparan reglas en base 10 y en otras bases para los números indicados:",
+      "proposiciones": [
+        {
+          "texto": "Un numeral en base 7 con cifras 2, 4, 1 y 5 es divisible por 6.",
+          "correct": true
+        },
+        {
+          "texto": "Si un número es divisible por 2 y por 7, el criterio compuesto garantiza divisibilidad por 14.",
+          "correct": true
+        },
+        {
+          "texto": "Todo numeral escrito en base 8 que termina en 5 deja residuo 3 al dividirse entre 8.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Verdadera: en base k + 1 = 7, suma de cifras 2 + 4 + 1 + 5 = 12 es múltiplo de k = 6.\n2. Verdadera: 2 y 7 no comparten factores comunes distintos de 1, por lo que garantizan divisibilidad por 2 × 7 = 14.\n3. Falsa: todo numeral es múltiplo de su base más la última cifra, por lo que deja residuo 5, no 3."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al desarrollar (x − y)ⁿ con n impar, los exponentes de cada término suman ___1___, los signos se ___2___ empezando por positivo y el último término resulta ___3___.",
+      "opts": [
+        [
+          "n",
+          "repiten",
+          "negativo"
+        ],
+        [
+          "n",
+          "alternan",
+          "negativo"
+        ],
+        [
+          "n",
+          "alternan",
+          "positivo"
+        ],
+        [
+          "n − 1",
+          "alternan",
+          "negativo"
+        ],
+        [
+          "n",
+          "repiten",
+          "positivo"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. En todo desarrollo binomial de exponente n, la suma de los exponentes de x e y en cada término siempre es n.\n2. Al tratarse de una resta, los signos se alternan empezando por positivo.\n3. Como n es impar, la potencia impar de (−y) produce un último término con signo negativo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de evaluación modular con la conclusión matemática correcta.",
+      "columnaA": [
+        "1. Potencias de 7 en módulo 4",
+        "2. Potencias de 10 en módulo 9",
+        "3. Base E = 0 en módulo 5"
+      ],
+      "columnaB": [
+        "a) No aplica porque E debe ser distinto de cero",
+        "b) Restos periódicos 1, 3, 1, 3 con gaussiano 2",
+        "c) Restos constantes 1, 1, 1 que originan suma de cifras"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. 7⁰ = 1, 7¹ = 7 (resto 3), 7² = 49 (resto 1) en módulo 4 tiene período de longitud 2 (1b).\n2. Toda potencia de 10 deja resto 1 en módulo 9, por lo que basta sumar las cifras (2c).\n3. Los restos potenciales exigen por definición que E sea diferente de cero (3a)."
+    }
+  ]
+}

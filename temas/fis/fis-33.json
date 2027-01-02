@@ -1,0 +1,1161 @@
+{
+  "curso": "Física",
+  "tema": "Potencial eléctrico, Potencial de partículas cargadas y Potencial de una corteza esférica conductora",
+  "glosario": {
+    "Potencial eléctrico": "Energía potencial eléctrica por unidad de carga positiva.",
+    "Magnitud escalar": "Cantidad física con valor pero sin dirección.",
+    "Voltio": "Unidad de potencial equivalente a julio por culombio.",
+    "Carga de prueba": "Carga usada para medir el potencial eléctrico.",
+    "Carga puntual": "Partícula cargada aislada considerada en un punto.",
+    "Constante de Coulomb": "Constante de proporcionalidad igual a $9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$.",
+    "Superposición": "Suma escalar de los potenciales de varias cargas.",
+    "Corteza esférica conductora": "Cascarón conductor con carga distribuida en su superficie.",
+    "Campo eléctrico": "Propiedad del espacio alrededor de una carga eléctrica.",
+    "Generador de Van de Graaff": "Dispositivo que acumula potencial en su esfera conductora."
+  },
+  "theory": [
+    {
+      "titulo": "Potencial eléctrico",
+      "puntos": [
+        {
+          "texto": "El «potencial eléctrico» es energía potencial por unidad de carga positiva.",
+          "explicacion": "Esta magnitud relaciona cuánta energía potencial eléctrica corresponde a cada unidad de carga positiva colocada en un punto del espacio. Permite cuantificar el estado eléctrico de una ubicación sin depender de la carga que se coloque después."
+        },
+        {
+          "texto": "El potencial eléctrico expresa trabajo por unidad de carga desde el infinito.",
+          "explicacion": "Cuando una carga positiva se traslada desde el infinito hasta un punto determinado, el trabajo necesario dividido entre el valor de la carga coincide con el potencial eléctrico en ese punto. Por eso el potencial también refleja el esfuerzo por unidad de carga para ubicarla allí."
+        },
+        {
+          "texto": "El potencial eléctrico es una «magnitud escalar».",
+          "explicacion": "A diferencia de las magnitudes vectoriales, únicamente posee un valor numérico con su signo y su unidad, pero carece de dirección. Esta característica simplifica su manejo cuando intervienen varias cargas porque se opera con números."
+        },
+        {
+          "texto": "La unidad en el Sistema Internacional es el «voltio».",
+          "explicacion": "El voltio se simboliza con la letra V y equivale a un julio por cada culombio (J/C). Se obtiene directamente al dividir la unidad de energía o trabajo en julios entre la unidad de carga eléctrica en culombios."
+        },
+        {
+          "texto": "El potencial en el «infinito» se toma como cero.",
+          "explicacion": "Para asignar un valor numérico al potencial en cada punto del espacio es necesario fijar una referencia nula. Al elegir el infinito como cero, el potencial en cualquier punto mide el trabajo realizado desde esa posición muy lejana."
+        },
+        {
+          "texto": "El potencial no depende de la «carga de prueba».",
+          "explicacion": "Aunque se defina a partir de la energía potencial o del trabajo sobre una carga de prueba usada para medirlo, esa carga se simplifica en la división. Por ello, el potencial pertenece únicamente al punto del espacio donde se evalúa."
+        },
+        {
+          "texto": "La fórmula básica es $V = \\frac{E_p}{q}$.",
+          "explicacion": "La energía potencial eléctrica se mide en julios (J) y la carga en culombios (C). Ejemplo: si una carga de 3 C posee una energía potencial eléctrica de 60 J en un punto, se sustituyen ambos datos en $V = \\frac{60}{3} = 20$ V. El resultado indica que el potencial eléctrico en ese punto es de 20 voltios."
+        },
+        {
+          "texto": "Despeje de $E_p$: $E_p = V \\cdot q$.",
+          "explicacion": "Fórmula inicial: $V = \\frac{E_p}{q}$. Variable a encontrar: $E_p$ (energía potencial eléctrica). Datos: $V = 15$ V y $q = 4$ C. Multiplicamos ambos lados por $q$ para aislar $E_p$: $V \\cdot q = E_p$. Sustituimos los valores: $E_p = 15 \\times 4$. Operamos: $E_p = 60$ J. Una carga de 4 C situada en un punto de 15 V almacena 60 julios de energía potencial eléctrica."
+        },
+        {
+          "texto": "Despeje de $q$: $q = \\frac{E_p}{V}$.",
+          "explicacion": "Fórmula inicial: $V = \\frac{E_p}{q}$. Variable a encontrar: $q$ (carga eléctrica). Datos: $E_p = 45$ J y $V = 9$ V. Multiplicamos ambos lados por $q$: $V \\cdot q = E_p$. Dividimos ambos lados entre $V$ para aislar $q$: $q = \\frac{E_p}{V}$. Sustituimos: $q = \\frac{45}{9}$. Operamos: $q = 5$ C. La carga eléctrica situada en ese punto vale 5 culombios."
+        },
+        {
+          "texto": "La «energía potencial eléctrica» en un punto es $E_p = V \\cdot q$.",
+          "explicacion": "Si ya se conoce el potencial eléctrico en un punto, esta relación permite calcular directamente la energía potencial de cualquier carga colocada allí. Ejemplo: una carga de 2 C ubicada en un punto donde el potencial es 12 V tiene $E_p = 12 \\times 2 = 24$ J. Esto significa que la carga adquiere 24 julios de energía potencial eléctrica."
+        },
+        {
+          "texto": "El «trabajo de agente externo» desde el infinito es $W = q \\cdot V$.",
+          "explicacion": "Representa el trabajo mecánico realizado para trasladar una carga $q$ desde el infinito hasta un punto de potencial $V$. Ejemplo: trasladar una carga de 0,5 C hasta un punto de 40 V requiere $W = 0,5 \\times 40 = 20$ J. El agente externo realiza 20 julios de trabajo en ese traslado."
+        },
+        {
+          "texto": "Despeje de $q$: $q = \\frac{W}{V}$.",
+          "explicacion": "Fórmula inicial: $W = q \\cdot V$. Variable a encontrar: $q$ (carga trasladada). Datos: $W = 100$ J y $V = 25$ V. Dividimos ambos lados entre $V$ para aislar $q$: $\\frac{W}{V} = q$. Sustituimos: $q = \\frac{100}{25}$. Operamos: $q = 4$ C. La carga trasladada desde el infinito es de 4 culombios."
+        },
+        {
+          "texto": "Despeje de $V$: $V = \\frac{W}{q}$.",
+          "explicacion": "Fórmula inicial: $W = q \\cdot V$. Variable a encontrar: $V$ (potencial eléctrico). Datos: $W = 36$ J y $q = 3$ C. Dividimos ambos lados entre $q$ para aislar $V$: $\\frac{W}{q} = V$. Sustituimos: $V = \\frac{36}{3}$. Operamos: $V = 12$ V. El punto de llegada tiene un potencial eléctrico de 12 voltios."
+        },
+        {
+          "texto": "El potencial de la «Tierra» suele tomarse como cero de referencia.",
+          "explicacion": "En aplicaciones prácticas, en lugar de usar el infinito como referencia nula, se toma frecuentemente el potencial de la Tierra como cero. Así se dispone de un nivel de referencia concreto y accesible para medir otros potenciales."
+        }
+      ]
+    },
+    {
+      "titulo": "Potencial de partículas cargadas",
+      "puntos": [
+        {
+          "texto": "El potencial de una «carga puntual» es generado por una partícula aislada.",
+          "explicacion": "Corresponde al valor del potencial eléctrico creado en el espacio por una sola partícula cargada sin presencia de otras. Su magnitud depende únicamente de la carga de la partícula y de la distancia al punto evaluado."
+        },
+        {
+          "texto": "La fórmula para una carga puntual es $V = \\frac{k \\cdot q}{r}$.",
+          "explicacion": "Es válida en el vacío o en el aire. Ejemplo: una carga de $2 \\times 10^{-6}$ C a una distancia de 3 m en el vacío genera $V = \\frac{(9 \\times 10^9) \\times (2 \\times 10^{-6})}{3}$. Multiplicando el numerador se obtiene $18 \\times 10^3 = 18\\,000$. Al dividir entre 3 resulta $V = 6000$ V. El potencial eléctrico en ese punto es de 6000 voltios."
+        },
+        {
+          "texto": "Despeje de $q$: $q = \\frac{V \\cdot r}{k}$.",
+          "explicacion": "Fórmula inicial: $V = \\frac{k \\cdot q}{r}$. Variable a encontrar: $q$ (carga puntual). Datos: $V = 4500$ V, $r = 2$ m y $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$. Multiplicamos ambos lados por $r$: $V \\cdot r = k \\cdot q$. Dividimos ambos lados entre $k$ para aislar $q$: $q = \\frac{V \\cdot r}{k}$. Sustituimos: $q = \\frac{4500 \\times 2}{9 \\times 10^9}$. Operamos el numerador: $9000$. Dividimos entre $9 \\times 10^9$: $q = 1 \\times 10^{-6}$ C. La carga puntual que produce ese potencial es de $1 \\times 10^{-6}$ culombios."
+        },
+        {
+          "texto": "Despeje de $r$: $r = \\frac{k \\cdot q}{V}$.",
+          "explicacion": "Fórmula inicial: $V = \\frac{k \\cdot q}{r}$. Variable a encontrar: $r$ (distancia). Datos: $q = 4 \\times 10^{-6}$ C, $V = 9000$ V y $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$. Multiplicamos ambos lados por $r$: $V \\cdot r = k \\cdot q$. Dividimos ambos lados entre $V$ para aislar $r$: $r = \\frac{k \\cdot q}{V}$. Sustituimos: $r = \\frac{(9 \\times 10^9) \\times (4 \\times 10^{-6})}{9000}$. Operamos el numerador: $36\\,000$. Dividimos entre 9000: $r = 4$ m. El punto se encuentra a 4 metros de la carga puntual."
+        },
+        {
+          "texto": "La constante $k$ equivale a $9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$.",
+          "explicacion": "Se denomina «constante de Coulomb» y permite expresar el potencial eléctrico en voltios cuando la carga está en culombios y la distancia en metros. Corresponde al vacío o al aire."
+        },
+        {
+          "texto": "La variable $q$ es la carga puntual en culombios con signo.",
+          "explicacion": "Al ser el potencial una magnitud escalar, el signo algebraico de la carga determina directamente el signo del potencial resultante. Omitir el signo de la carga cambiaría erróneamente la naturaleza del potencial calculado."
+        },
+        {
+          "texto": "La variable $r$ es la distancia en metros desde la carga.",
+          "explicacion": "Mide la separación entre la partícula cargada y el punto donde se determina el potencial eléctrico. Debe expresarse en metros para mantener la coherencia con las unidades del Sistema Internacional."
+        },
+        {
+          "texto": "Una «carga positiva» produce un potencial eléctrico positivo.",
+          "explicacion": "Como $k$ y la distancia $r$ son cantidades positivas, al sustituir un valor positivo de $q$ en la fórmula el cociente resulta mayor que cero. Esto refleja que el signo del potencial coincide con el de la carga que lo origina."
+        },
+        {
+          "texto": "Una «carga negativa» produce un potencial eléctrico negativo.",
+          "explicacion": "Debido a que la constante $k$ y la distancia $r$ son siempre positivas, una carga con signo negativo produce un potencial menor que cero. Por eso es indispensable conservar el signo de la carga al calcular."
+        },
+        {
+          "texto": "En «ausencia de carga» el potencial eléctrico resulta nulo.",
+          "explicacion": "Si la carga puntual $q$ vale cero en la fórmula del potencial, el numerador se anula y el resultado es cero voltios. Sin carga eléctrica que lo genere, no existe potencial distinto de cero respecto al infinito."
+        },
+        {
+          "texto": "El potencial disminuye de forma inversamente proporcional a $r$.",
+          "explicacion": "Al alejarse de la carga puntual, el potencial decae con la primera potencia de la distancia $r$. En cambio, el «campo eléctrico» disminuye más rápido porque varía de forma inversamente proporcional a $r^2$."
+        },
+        {
+          "texto": "El principio de «superposición» establece que el potencial total es escalar.",
+          "explicacion": "Cuando varias cargas puntuales actúan sobre un mismo punto, cada una produce su propio potencial de forma independiente. El potencial neto se obtiene sumando algebraicamente los potenciales individuales sin descomponer vectores."
+        },
+        {
+          "texto": "Para un sistema de cargas puntuales se cumple $V = V_1 + V_2 + \\dots + V_n$.",
+          "explicacion": "Cada término se suma respetando el signo de la carga que lo origina. Ejemplo: si tres cargas producen en un mismo punto potenciales de $V_1 = +900$ V, $V_2 = -400$ V y $V_3 = +200$ V, entonces $V = 900 + (-400) + 200 = 700$ V. El potencial eléctrico total en ese punto es de 700 voltios."
+        }
+      ]
+    },
+    {
+      "titulo": "Corteza esférica conductora",
+      "puntos": [
+        {
+          "texto": "Una «corteza esférica conductora» es un cascarón de radio $R$ con carga $Q$.",
+          "explicacion": "Constituye un cuerpo conductor hueco con forma esférica en cuya superficie se deposita la carga total $Q$. Su radio $R$ define el límite entre la región interior y la región exterior."
+        },
+        {
+          "texto": "La carga neta se distribuye uniformemente sobre la superficie exterior.",
+          "explicacion": "En un conductor esférico, toda la carga total $Q$ se aloja de manera uniforme en su cara externa. Esta simetría es la que determina la forma sencilla de calcular el potencial tanto dentro como fuera del cascarón."
+        },
+        {
+          "texto": "En el interior el potencial es constante porque el campo es nulo.",
+          "explicacion": "Al estar el «campo eléctrico» anulado dentro de la corteza esférica conductora, el potencial eléctrico no varía de un punto interior a otro. Por ello, todo punto interno mantiene exactamente el mismo potencial que la superficie."
+        },
+        {
+          "texto": "En el exterior el potencial equivale a una carga puntual central.",
+          "explicacion": "Para cualquier punto ubicado fuera del cascarón, el efecto de la carga distribuida en la superficie coincide con el de concentrar toda la carga $Q$ en el centro. La distancia $r$ se mide siempre desde ese centro."
+        },
+        {
+          "texto": "El potencial es «continuo» al pasar por la superficie del cascarón.",
+          "explicacion": "No existe un salto brusco en el valor del potencial cuando la distancia $r$ alcanza el radio $R$. Tanto desde el lado interior como desde el lado exterior se llega exactamente al mismo valor superficial."
+        },
+        {
+          "texto": "El potencial de la corteza se anula en el infinito.",
+          "explicacion": "A medida que la distancia $r$ desde el centro crece hacia el infinito, la expresión exterior disminuye progresivamente hasta hacerse cero. Esto mantiene la misma referencia nula utilizada para las partículas cargadas."
+        },
+        {
+          "texto": "En el interior ($r < R$) el potencial es $V = \\frac{k \\cdot Q}{R}$.",
+          "explicacion": "El valor es constante e igual al potencial superficial aunque $r$ sea menor que $R$. Ejemplo: una corteza conductora de radio $R = 2$ m y carga $Q = 4 \\times 10^{-6}$ C tiene en un punto a $r = 0,5$ m del centro $V = \\frac{(9 \\times 10^9) \\times (4 \\times 10^{-6})}{2}$. El numerador es $36\\,000$ y al dividir entre 2 resulta $V = 18\\,000$ V. Todos los puntos interiores se encuentran a 18 000 voltios."
+        },
+        {
+          "texto": "En la superficie ($r = R$) el potencial es $V = \\frac{k \\cdot Q}{R}$.",
+          "explicacion": "Aquí la distancia $r$ coincide exactamente con el radio $R$ de la corteza. Ejemplo: para $R = 1,5$ m y $Q = 3 \\times 10^{-6}$ C, se calcula $V = \\frac{(9 \\times 10^9) \\times (3 \\times 10^{-6})}{1,5}$. El numerador vale $27\\,000$ y al dividir entre 1,5 se obtiene $V = 18\\,000$ V. El potencial sobre la superficie del cascarón es de 18 000 voltios."
+        },
+        {
+          "texto": "Despeje de $Q$: $Q = \\frac{V \\cdot R}{k}$.",
+          "explicacion": "Fórmula inicial: $V = \\frac{k \\cdot Q}{R}$ (válida en la superficie e interior). Variable a encontrar: $Q$ (carga total). Datos: $V = 9000$ V, $R = 0,5$ m y $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$. Multiplicamos ambos lados por $R$: $V \\cdot R = k \\cdot Q$. Dividimos ambos lados entre $k$ para aislar $Q$: $Q = \\frac{V \\cdot R}{k}$. Sustituimos: $Q = \\frac{9000 \\times 0,5}{9 \\times 10^9}$. Operamos el numerador: $4500$. Dividimos entre $9 \\times 10^9$: $Q = 0,5 \\times 10^{-6}$ C. La carga almacenada en la corteza es de $0,5 \\times 10^{-6}$ culombios."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{k \\cdot Q}{V}$.",
+          "explicacion": "Fórmula inicial: $V = \\frac{k \\cdot Q}{R}$ (válida en la superficie e interior). Variable a encontrar: $R$ (radio de la corteza). Datos: $Q = 2 \\times 10^{-6}$ C, $V = 6000$ V y $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$. Multiplicamos ambos lados por $R$: $V \\cdot R = k \\cdot Q$. Dividimos ambos lados entre $V$ para aislar $R$: $R = \\frac{k \\cdot Q}{V}$. Sustituimos: $R = \\frac{(9 \\times 10^9) \\times (2 \\times 10^{-6})}{6000}$. Operamos el numerador: $18\\,000$. Dividimos entre 6000: $R = 3$ m. El radio de la corteza esférica conductora es de 3 metros."
+        },
+        {
+          "texto": "En el exterior ($r > R$) el potencial es $V = \\frac{k \\cdot Q}{r}$.",
+          "explicacion": "Se usa la distancia $r$ medida desde el centro porque fuera de la corteza el potencial actúa como el de una carga puntual central. Ejemplo: si $R = 1$ m y $Q = 5 \\times 10^{-6}$ C, a $r = 5$ m se calcula $V = \\frac{(9 \\times 10^9) \\times (5 \\times 10^{-6})}{5}$. El numerador es $45\\,000$ y al dividir entre 5 resulta $V = 9000$ V. El potencial a 5 metros del centro vale 9000 voltios."
+        },
+        {
+          "texto": "La variable $r$ se mide desde el centro de la corteza.",
+          "explicacion": "Se expresa en metros y permite determinar si el punto analizado se ubica dentro ($r < R$), sobre ($r = R$) o fuera ($r > R$) del cascarón conductor."
+        },
+        {
+          "texto": "La variable $R$ representa el radio de la corteza en metros.",
+          "explicacion": "Es una dimensión fija del conductor que establece hasta dónde el potencial permanece constante antes de empezar a disminuir con la distancia."
+        },
+        {
+          "texto": "La variable $Q$ es la carga total del conductor con su signo.",
+          "explicacion": "Se mide en culombios (C). Igual que en las partículas cargadas, conservar su signo define si el potencial en la corteza y en su exterior es positivo o negativo."
+        },
+        {
+          "texto": "El «generador de Van de Graaff» acumula potencial en su esfera conductora.",
+          "explicacion": "Este dispositivo aplica el principio de una corteza esférica conductora, reuniendo carga en su esfera exterior para alcanzar un alto potencial eléctrico respecto a una referencia como la Tierra."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un laboratorio se evalúa el punto P de una región eléctrica colocando allí distintas cargas positivas y dividiendo su energía potencial entre cada carga. A partir de esta medición, la magnitud obtenida representa",
+      "opts": [
+        "la energía por unidad de carga positiva",
+        "la fuerza ejercida por cada carga negativa",
+        "la carga total acumulada en el espacio",
+        "la distancia desde la carga de prueba",
+        "la energía cinética por unidad de masa"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia clave es la división de la energía potencial eléctrica entre la carga positiva ubicada en P. Se aplica la definición de potencial eléctrico como energía potencial por unidad de carga positiva. Así, el cociente caracteriza al punto P. Las demás opciones confunden el potencial con fuerza, carga total, distancia o energía cinética por masa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico traslada una carga positiva muy lentamente desde un lugar sumamente lejano hasta el punto Q y divide el trabajo efectuado entre el valor de la carga. Ese resultado permite determinar directamente",
+      "opts": [
+        "la masa de la carga trasladada",
+        "el potencial eléctrico en el punto Q",
+        "el radio de la esfera conductora",
+        "la dirección del desplazamiento realizado",
+        "la constante de Coulomb del medio"
+      ],
+      "correct": 1,
+      "explicacion": "Se toma como evidencia el trabajo realizado por unidad de carga al traerla desde una posición lejana (infinito) hasta Q. El potencial eléctrico expresa precisamente ese trabajo por unidad de carga desde el infinito. Por eso la opción correcta es el potencial en Q. Las otras magnitudes no resultan de dividir trabajo entre carga."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante un experimento se analizan dos contribuciones de potencial eléctrico en un mismo punto, una positiva y otra negativa, sin asignarles dirección espacial alguna. Este procedimiento es válido porque el potencial eléctrico",
+      "opts": [
+        "siempre apunta hacia la carga positiva",
+        "requiere descomposición en ejes perpendiculares",
+        "es una magnitud escalar sin dirección",
+        "depende únicamente del vector velocidad",
+        "cambia solo si hay movimiento circular"
+      ],
+      "correct": 2,
+      "explicacion": "El hecho de operar solo con valores y signos, sin direcciones, evidencia que el potencial eléctrico es una magnitud escalar. Por carecer de dirección, se suma o resta algebraicamente como cualquier número. Los distractores le atribuyen rasgos vectoriales o dependencias no presentes en la teoría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el tablero de un equipo se registra una lectura igual a 1 J/C al evaluar un punto eléctrico en unidades del Sistema Internacional. Esa lectura expresada en la unidad correspondiente del potencial eléctrico equivale a",
+      "opts": [
+        "un culombio por metro",
+        "un newton por culombio",
+        "un julio por metro",
+        "un voltio",
+        "un vatio"
+      ],
+      "correct": 3,
+      "explicacion": "El dato relevante es la razón 1 J/C, es decir, un julio dividido entre un culombio. En el Sistema Internacional, la unidad de potencial eléctrico es el voltio (V), que equivale exactamente a J/C. Las demás alternativas corresponden a combinaciones o unidades diferentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para asignar un valor numérico único al potencial eléctrico en el punto M, un estudiante necesita establecer primero un nivel de referencia nulo en el espacio. Según la convención teórica habitual, dicho nivel se fija en",
+      "opts": [
+        "el centro de la carga positiva",
+        "el punto medio entre dos cargas",
+        "la posición donde está el observador",
+        "el punto de mayor energía potencial",
+        "el infinito"
+      ],
+      "correct": 4,
+      "explicacion": "La situación exige definir el cero de referencia del potencial eléctrico. La teoría establece que el potencial en el infinito se toma como cero para medir cualquier otro punto respecto a esa posición muy lejana. Las otras ubicaciones no corresponden a la referencia nula estándar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un punto A se mide el potencial eléctrico primero con una carga de prueba de 1 C y luego se reemplaza por otra de 3 C en el mismo punto. Sobre el valor del potencial en A se afirma que:\nI. Se triplica al usar la segunda carga.\nII. Permanece igual con ambas cargas.\nIII. Depende de la carga colocada en A.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo II",
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Al cambiar la carga de prueba de 1 C a 3 C en el mismo punto A, se evalúa la independencia del potencial. La teoría indica que el potencial eléctrico no depende de la carga de prueba usada para medirlo, por lo que solo II es correcta. I y III fallan porque suponen una dependencia inexistente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una partícula de 4 C ubicada en el punto P almacena una energía potencial eléctrica de 80 J respecto al infinito. Aplicando la relación básica del potencial, el valor del potencial eléctrico en el punto P es",
+      "opts": [
+        "10 V",
+        "20 V",
+        "40 V",
+        "160 V",
+        "320 V"
+      ],
+      "correct": 1,
+      "explicacion": "Se usa la fórmula básica $V = \\frac{E_p}{q}$, donde $E_p = 80$ J es la energía potencial eléctrica y $q = 4$ C es la carga. Al sustituir: $V = \\frac{80}{4} = 20$ V. El resultado se interpreta como 20 julios por cada culombio en P. Los distractores provienen de multiplicar ($80 \\times 4 = 320$), dividir entre 2 o alterar el factor numérico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un punto del espacio el potencial eléctrico es 30 V. Si se coloca allí una carga de 2 C, al despejar la energía potencial eléctrica de la fórmula básica $V = \\frac{E_p}{q}$ se obtiene",
+      "opts": [
+        "15 J",
+        "28 J",
+        "60 J",
+        "90 J",
+        "120 J"
+      ],
+      "correct": 2,
+      "explicacion": "Partiendo de $V = \\frac{E_p}{q}$, se multiplica ambos lados por $q$ para despejar $E_p = V \\cdot q$. Con $V = 30$ V y $q = 2$ C, se sustituye $E_p = 30 \\times 2 = 60$ J. Los distractores surgen de dividir ($30 / 2 = 15$), restar o multiplicar erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una carga situada en un punto de potencial 18 V posee una energía potencial eléctrica de 54 J. Al despejar la carga de la fórmula $V = \\frac{E_p}{q}$, el valor de dicha carga es",
+      "opts": [
+        "1 C",
+        "2 C",
+        "6 C",
+        "3 C",
+        "9 C"
+      ],
+      "correct": 3,
+      "explicacion": "De $V = \\frac{E_p}{q}$ se multiplica por $q$ y se divide entre $V$, obteniendo $q = \\frac{E_p}{V}$. Sustituyendo $E_p = 54$ J y $V = 18$ V: $q = \\frac{54}{18} = 3$ C. Los distractores provienen de errores de división al calcular el cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una región donde el potencial eléctrico vale 25 V se ubica una carga de 4 C para almacenar energía electrostática. La energía potencial eléctrica que adquiere dicha carga en ese punto es",
+      "opts": [
+        "6,25 J",
+        "21 J",
+        "29 J",
+        "50 J",
+        "100 J"
+      ],
+      "correct": 4,
+      "explicacion": "Se aplica directamente $E_p = V \\cdot q$, relacionando el potencial conocido ($V = 25$ V) con la carga situada ($q = 4$ C). Sustituyendo: $E_p = 25 \\times 4 = 100$ J. Las otras opciones resultan de dividir ($25 / 4 = 6,25$), sumar, restar o multiplicar por 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un agente externo traslada lentamente una carga de 2 C desde el infinito hasta un punto donde el potencial eléctrico es 35 V. El trabajo realizado por el agente externo en dicho proceso es",
+      "opts": [
+        "70 J",
+        "17,5 J",
+        "33 J",
+        "37 J",
+        "140 J"
+      ],
+      "correct": 0,
+      "explicacion": "La relación para el trabajo de agente externo desde el infinito es $W = q \\cdot V$. Con $q = 2$ C y $V = 35$ V, se calcula $W = 2 \\times 35 = 70$ J. Los distractores surgen de dividir ($35 / 2 = 17,5$), sumar, restar o duplicar el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para llevar cierta carga desde el infinito hasta un punto de potencial 40 V, un agente externo realizó un trabajo de 120 J. Despejando la carga de $W = q \\cdot V$, su valor es",
+      "opts": [
+        "0,33 C",
+        "3 C",
+        "4 C",
+        "30 C",
+        "80 C"
+      ],
+      "correct": 1,
+      "explicacion": "Partiendo de $W = q \\cdot V$, se divide ambos lados entre $V$ para obtener $q = \\frac{W}{V}$. Con $W = 120$ J y $V = 40$ V, se obtiene $q = \\frac{120}{40} = 3$ C. Los distractores nacen de invertir la fracción ($40 / 120$), restar o equivocar la potencia de diez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un agente externo realiza 90 J de trabajo al traer una carga de 6 C desde el infinito hasta el punto K. Al despejar el potencial en $W = q \\cdot V$, el potencial eléctrico en K es",
+      "opts": [
+        "6 V",
+        "12 V",
+        "15 V",
+        "54 V",
+        "540 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $W = q \\cdot V$ se divide ambos lados entre $q$, obteniendo $V = \\frac{W}{q}$. Sustituyendo $W = 90$ J y $q = 6$ C: $V = \\frac{90}{6} = 15$ V. El error más común en los distractores es multiplicar ($90 \\times 6 = 540$) o dividir mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una práctica de laboratorio se desea medir el potencial eléctrico de una esfera metálica sin usar una distancia infinita como referencia. Para establecer el cero práctico de potencial se acostumbra elegir",
+      "opts": [
+        "el aire que rodea la esfera",
+        "la posición de un termómetro",
+        "la superficie de una regla",
+        "la Tierra",
+        "un cuerpo con carga positiva"
+      ],
+      "correct": 3,
+      "explicacion": "En la práctica, el potencial de la Tierra se toma frecuentemente como cero de referencia en lugar del infinito, ya que ofrece un nivel concreto y accesible. Los demás elementos no constituyen la referencia nula convencional descrita en la teoría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el vacío existe únicamente una partícula cargada sin presencia de otras cargas cercanas que alteren el espacio. Sobre el potencial que genera esta carga puntual en cualquier punto cercano, indique qué afirmaciones son correctas:\nI. Corresponde a una partícula aislada.\nII. Depende solo de su carga y la distancia.\nIII. Requiere otra carga grande para existir.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I, II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "El potencial de una carga puntual es el generado por una partícula aislada y depende de su carga y de la distancia al punto evaluado, por lo que I y II son correctas. III es falsa porque no necesita otra carga grande para existir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el vacío se ubica una partícula con carga $q = 4 \\times 10^{-6}$ C. El potencial eléctrico generado a una distancia de 2 m de dicha partícula ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$) es",
+      "opts": [
+        "18 000 V",
+        "9000 V",
+        "36 000 V",
+        "4500 V",
+        "72 000 V"
+      ],
+      "correct": 0,
+      "explicacion": "Se aplica $V = \\frac{k \\cdot q}{r}$. Sustituyendo $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$, $q = 4 \\times 10^{-6}$ C y $r = 2$ m: $V = \\frac{(9 \\times 10^9)(4 \\times 10^{-6})}{2} = \\frac{36\\,000}{2} = 18\\,000$ V. Los distractores provienen de dividir entre $r^2 = 4$ (9000 V), olvidar dividir entre 2 (36 000 V) o equivocar un factor de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una partícula puntual produce un potencial eléctrico de 3000 V a 6 m de distancia en el vacío. Despejando la carga de $V = \\frac{k \\cdot q}{r}$ (con $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$), el valor de la carga es",
+      "opts": [
+        "0,5 µC",
+        "2 µC",
+        "4 µC",
+        "6 µC",
+        "18 µC"
+      ],
+      "correct": 1,
+      "explicacion": "De $V = \\frac{k \\cdot q}{r}$ se multiplica por $r$ y se divide entre $k$: $q = \\frac{V \\cdot r}{k}$. Sustituyendo $V = 3000$ V y $r = 6$ m: $q = \\frac{3000 \\times 6}{9 \\times 10^9} = \\frac{18\\,000}{9 \\times 10^9} = 2 \\times 10^{-6}$ C = 2 µC. Los distractores resultan de errores al despejar o no multiplicar por 6."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el vacío, una carga puntual de $5 \\times 10^{-6}$ C genera un potencial de 9000 V en el punto P. Despejando la distancia de $V = \\frac{k \\cdot q}{r}$, la separación entre la carga y P es",
+      "opts": [
+        "0,2 m",
+        "2 m",
+        "5 m",
+        "9 m",
+        "45 m"
+      ],
+      "correct": 2,
+      "explicacion": "De $V = \\frac{k \\cdot q}{r}$ se obtiene $r = \\frac{k \\cdot q}{V}$. Sustituyendo $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$, $q = 5 \\times 10^{-6}$ C y $V = 9000$ V: $r = \\frac{45\\,000}{9000} = 5$ m. Los distractores provienen de invertir la división (0,2 m) u omitir el cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular en unidades del Sistema Internacional el potencial eléctrico de una carga puntual situada en el aire o vacío, el valor numérico y la unidad que deben usarse para la constante $k$ son",
+      "opts": [
+        "$9 \\times 10^{-9}$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$",
+        "$9 \\times 10^6$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$",
+        "$9 \\times 10^9$ $\\text{N}\\cdot\\text{C}^2/\\text{m}^2$",
+        "$9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$",
+        "$9 \\times 10^9$ $\\text{J}\\cdot\\text{m}/\\text{C}$"
+      ],
+      "correct": 3,
+      "explicacion": "La constante de Coulomb en el vacío o aire vale $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$. Las otras alternativas alteran el signo o valor del exponente de 10 o invierten las unidades de metro y culombio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante calcula el potencial de una carga negativa de $-3$ µC pero ingresa $+3$ µC en la fórmula $V = \\frac{k \\cdot q}{r}$. La consecuencia directa de ese error en el resultado obtenido es que",
+      "opts": [
+        "la distancia $r$ se vuelve negativa",
+        "la constante $k$ cambia de unidad",
+        "el valor absoluto se duplica",
+        "el potencial se anula por completo",
+        "se invierte el signo del potencial"
+      ],
+      "correct": 4,
+      "explicacion": "Al ser el potencial una magnitud escalar, la carga puntual $q$ siempre debe colocarse con su signo algebraico. Si se omite el signo negativo, la magnitud numérica no cambia pero el potencial resultante sale positivo en vez de negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el problema se indica que un punto está a 50 cm de una carga puntual en el vacío. Antes de sustituir este dato en $V = \\frac{k \\cdot q}{r}$ con $k$ en el Sistema Internacional, la distancia $r$ debe expresarse en",
+      "opts": [
+        "metros",
+        "centímetros",
+        "milímetros",
+        "kilómetros",
+        "metros cuadrados"
+      ],
+      "correct": 0,
+      "explicacion": "La variable $r$ representa la distancia desde la carga hasta el punto y debe ingresarse en metros para mantener coherencia con las unidades de la constante $k$ ($\\text{N}\\cdot\\text{m}^2/\\text{C}^2$) y obtener el potencial en voltios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una partícula con carga $q > 0$ está aislada en el vacío y se evalúa cualquier punto situado a una distancia finita $r > 0$, respecto al signo del potencial eléctrico se concluye que",
+      "opts": [
+        "es negativo cerca de la carga",
+        "es positivo en todos esos puntos",
+        "se vuelve nulo a mitad de camino",
+        "cambia de signo al aumentar $r$",
+        "depende del signo del observador"
+      ],
+      "correct": 1,
+      "explicacion": "Como la constante $k$ y la distancia $r$ son cantidades positivas, al sustituir una carga positiva $q > 0$ en $V = \\frac{k \\cdot q}{r}$ el cociente siempre resulta positivo en todo punto a distancia finita."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar el espacio alrededor de una partícula puntual aislada con carga $q < 0$, respecto al potencial eléctrico en puntos a distancia finita se afirma que:\nI. Es menor que cero en cualquier punto.\nII. Tiene signo opuesto al de la carga.\nIII. Se mantiene negativo aunque aumente $r$.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Con $k > 0$, $r > 0$ y $q < 0$, el cociente $V = \\frac{k \\cdot q}{r}$ es siempre negativo a cualquier distancia finita (I y III correctas). II es falsa porque el potencial tiene el mismo signo que la carga que lo origina."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un experimento se descarga por completo una partícula de modo que su carga neta es cero. Al evaluar el potencial eléctrico generado por ella respecto al infinito, el resultado obtenido es",
+      "opts": [
+        "positivo y muy pequeño",
+        "negativo e independiente de $r$",
+        "igual a la constante $k$",
+        "nulo en todos los puntos",
+        "infinito en su centro"
+      ],
+      "correct": 3,
+      "explicacion": "En ausencia de carga ($q = 0$), el numerador de $V = \\frac{k \\cdot q}{r}$ se anula y el potencial eléctrico resulta cero voltios respecto al infinito en cualquier punto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un punto de medición se aleja de una carga puntual pasando de una distancia $r$ a una distancia $2r$. Comparando el nuevo potencial eléctrico con el inicial se comprueba que",
+      "opts": [
+        "se reduce a la cuarta parte",
+        "se duplica respecto al inicial",
+        "se mantiene exactamente constante",
+        "disminuye en forma cuadrática",
+        "se reduce a la mitad"
+      ],
+      "correct": 4,
+      "explicacion": "El potencial eléctrico de una carga puntual disminuye de forma inversamente proporcional a $r$ (no a $r^2$ como el campo eléctrico). Al duplicar la distancia de $r$ a $2r$, el potencial se divide entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres partículas puntuales generan simultáneamente potencial eléctrico en un punto P. Para hallar el potencial eléctrico total en P según el principio de superposición, se debe realizar",
+      "opts": [
+        "la suma escalar de potenciales individuales",
+        "la suma vectorial con ángulos incluidos",
+        "el producto de los tres potenciales",
+        "la resta solo de cargas positivas",
+        "la media geométrica de las distancias"
+      ],
+      "correct": 0,
+      "explicacion": "El principio de superposición establece que el potencial total generado por varias cargas puntuales es la suma escalar (algebraica) de los potenciales individuales que cada una crea en ese punto, sin usar descomposición vectorial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el punto P, tres cargas puntuales producen por separado potenciales de $V_1 = +1200$ V, $V_2 = -700$ V y $V_3 = +500$ V. El potencial eléctrico total en el punto P es",
+      "opts": [
+        "0 V",
+        "1000 V",
+        "1400 V",
+        "2400 V",
+        "500 V"
+      ],
+      "correct": 1,
+      "explicacion": "Se aplica $V = V_1 + V_2 + V_3$ respetando el signo de cada término: $V = 1200 + (-700) + 500 = 1000$ V. Los distractores nacen de sumar sin el signo negativo (2400 V) o restar mal el término negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio cuenta con un cascarón hueco de metal de radio $R$ al cual se le suministra una carga neta $Q$. Por sus características físicas, este objeto corresponde a",
+      "opts": [
+        "una partícula puntual sin volumen",
+        "una carga de prueba en el infinito",
+        "una corteza esférica conductora",
+        "un conjunto de cargas aisladas",
+        "una referencia nula como la Tierra"
+      ],
+      "correct": 2,
+      "explicacion": "Una corteza esférica conductora se define como un cascarón conductor de radio $R$ que posee una carga total $Q$ en su superficie. Las demás opciones no describen un cascarón metálico hueco de radio $R$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al depositar carga neta $Q$ en una corteza esférica conductora en equilibrio, un estudiante analiza cómo se aloja dicha carga. Respecto a su ubicación se afirma que:\nI. Se concentra únicamente en el centro hueco.\nII. Se distribuye uniformemente en su superficie exterior.\nIII. Permite aplicar fórmulas con simetría esférica.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 3,
+      "explicacion": "En una corteza esférica conductora, la carga neta se distribuye de manera uniforme sobre la superficie exterior, generando simetría esférica (II y III correctas). I es falsa porque no se concentra en el centro hueco."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de una corteza esférica conductora cargada se desplaza un sensor desde el centro hasta cerca de la pared interna. Si el potencial eléctrico se mantiene igual en toda esa región, la razón física es que",
+      "opts": [
+        "la distancia $r$ siempre es mayor que $R$",
+        "la constante $k$ se vuelve cero adentro",
+        "el potencial se anula en la superficie",
+        "la carga neta se acumula en el centro",
+        "el campo eléctrico interior es nulo"
+      ],
+      "correct": 4,
+      "explicacion": "En el interior de una corteza esférica conductora el potencial es constante porque el campo eléctrico en esa región es nulo. Al no variar el potencial, todos los puntos internos tienen el mismo valor que la superficie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un observador mide el potencial eléctrico en distintos puntos ubicados fuera de una corteza esférica conductora cargada con $Q$. Para calcular esos valores exteriores, el cascarón se comporta exactamente igual que",
+      "opts": [
+        "una carga puntual $Q$ ubicada en su centro",
+        "un conductor sin carga en el infinito",
+        "una carga de prueba sobre la superficie",
+        "una región donde el potencial es constante",
+        "una carga nula independiente de $r$"
+      ],
+      "correct": 0,
+      "explicacion": "En la región exterior ($r > R$), el potencial creado por la corteza equivale al de una carga puntual de valor $Q$ situada en su centro, midiéndose la distancia $r$ desde ese centro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al graficar el potencial eléctrico $V$ de una corteza esférica conductora frente a la distancia radial $r$, justo al cruzar la frontera $r = R$ se observa que la curva no presenta saltos bruscos. Esto demuestra que el potencial es",
+      "opts": [
+        "nulo en la frontera",
+        "continuo en la superficie",
+        "negativo en el interior",
+        "infinito cuando $r = R$",
+        "independiente de la carga $Q$"
+      ],
+      "correct": 1,
+      "explicacion": "El potencial eléctrico es continuo al pasar por la superficie del cascarón ($r = R$). Tanto la expresión interior como la exterior coinciden en el mismo valor $V = \\frac{k \\cdot Q}{R}$ en esa frontera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera conductora hueca con carga positiva está aislada en el vacío. Cuando un sensor se aleja del centro hasta una distancia que tiende al infinito, el potencial eléctrico registrado",
+      "opts": [
+        "permanece igual al valor superficial",
+        "crece proporcionalmente a $r$",
+        "se anula progresivamente",
+        "cambia a signo negativo",
+        "oscila alrededor de $k$"
+      ],
+      "correct": 2,
+      "explicacion": "Al aumentar la distancia $r$ hacia el infinito en la región exterior, el potencial disminuye inversamente con $r$ hasta anularse en el infinito, manteniendo la referencia nula estándar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corteza esférica conductora de radio $R = 3$ m posee una carga $Q = 6 \\times 10^{-6}$ C en el vacío. El potencial eléctrico en un punto interior situado a $r = 1$ m del centro es",
+      "opts": [
+        "6000 V",
+        "9000 V",
+        "54 000 V",
+        "18 000 V",
+        "36 000 V"
+      ],
+      "correct": 3,
+      "explicacion": "Como $r = 1$ m $< R = 3$ m, el punto es interior. En el interior el potencial es constante e igual al superficial: $V = \\frac{k \\cdot Q}{R} = \\frac{(9 \\times 10^9)(6 \\times 10^{-6})}{3} = \\frac{54\\,000}{3} = 18\\,000$ V. El error clásico es dividir entre $r = 1$ m obteniendo 54 000 V."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre la superficie de una corteza esférica conductora de radio $R = 0,5$ m se distribuye una carga $Q = 2 \\times 10^{-6}$ C. El potencial eléctrico en un punto de la superficie ($r = R$) vale",
+      "opts": [
+        "9000 V",
+        "18 000 V",
+        "27 000 V",
+        "72 000 V",
+        "36 000 V"
+      ],
+      "correct": 4,
+      "explicacion": "En la superficie ($r = R$) se aplica $V = \\frac{k \\cdot Q}{R}$. Sustituyendo $Q = 2 \\times 10^{-6}$ C y $R = 0,5$ m: $V = \\frac{(9 \\times 10^9)(2 \\times 10^{-6})}{0,5} = \\frac{18\\,000}{0,5} = 36\\,000$ V. Los distractores nacen de multiplicar por 0,5 (9000 V) o no dividir (18 000 V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corteza esférica conductora de radio $R = 1,5$ m presenta un potencial superficial de 12 000 V. Despejando la carga de $V = \\frac{k \\cdot Q}{R}$ (con $k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$), la carga almacenada en ella es",
+      "opts": [
+        "2 µC",
+        "1 µC",
+        "3 µC",
+        "6 µC",
+        "18 µC"
+      ],
+      "correct": 0,
+      "explicacion": "De $V = \\frac{k \\cdot Q}{R}$ se despeja $Q = \\frac{V \\cdot R}{k}$. Sustituyendo $V = 12\\,000$ V y $R = 1,5$ m: $Q = \\frac{12\\,000 \\times 1,5}{9 \\times 10^9} = \\frac{18\\,000}{9 \\times 10^9} = 2 \\times 10^{-6}$ C = 2 µC. Los distractores surgen de omitir el factor 1,5 o equivocar el cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corteza esférica conductora cargada con $Q = 4 \\times 10^{-6}$ C registra en su interior un potencial constante de 18 000 V. Despejando el radio de $V = \\frac{k \\cdot Q}{R}$, el valor de $R$ es",
+      "opts": [
+        "1 m",
+        "2 m",
+        "3 m",
+        "4 m",
+        "0,5 m"
+      ],
+      "correct": 1,
+      "explicacion": "Partiendo de $V = \\frac{k \\cdot Q}{R}$ se multiplica por $R$ y divide entre $V$: $R = \\frac{k \\cdot Q}{V}$. Con $Q = 4 \\times 10^{-6}$ C y $V = 18\\,000$ V: $R = \\frac{36\\,000}{18\\,000} = 2$ m. Los distractores provienen de invertir la fracción (0,5 m) o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corteza esférica conductora de radio $R = 1$ m tiene carga $Q = 8 \\times 10^{-6}$ C en el vacío. El potencial eléctrico en un punto exterior ubicado a $r = 4$ m del centro es",
+      "opts": [
+        "4500 V",
+        "9000 V",
+        "18 000 V",
+        "36 000 V",
+        "72 000 V"
+      ],
+      "correct": 2,
+      "explicacion": "Como $r = 4$ m $> R = 1$ m, el punto es exterior y se aplica $V = \\frac{k \\cdot Q}{r}$. Sustituyendo: $V = \\frac{(9 \\times 10^9)(8 \\times 10^{-6})}{4} = \\frac{72\\,000}{4} = 18\\,000$ V. Los distractores resultan de usar $R = 1$ m (72 000 V) o dividir entre $r^2 = 16$ (4500 V)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar el potencial de una corteza esférica conductora de radio $R$, un estudiante mide la distancia $r$ desde la pared más cercana en vez de hacerlo desde el centro. Respecto a este procedimiento se concluye que",
+      "opts": [
+        "es válido dentro del cascarón",
+        "produce el mismo valor en el exterior",
+        "duplica el radio del conductor",
+        "es incorrecto pues $r$ se mide del centro",
+        "solo falla si la carga es negativa"
+      ],
+      "correct": 3,
+      "explicacion": "En la corteza esférica conductora, la variable $r$ siempre se mide desde el centro de la esfera para determinar correctamente si el punto está dentro ($r < R$), en la superficie ($r = R$) o fuera ($r > R$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el papel de la variable $R$ en una corteza esférica conductora cargada se formulan las siguientes afirmaciones:\nI. Representa el radio de la corteza en metros.\nII. Define hasta dónde el potencial es constante.\nIII. Cambia según la posición del sensor.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "La variable $R$ es una dimensión fija del cascarón expresada en metros que fija el límite hasta donde el potencial interior se mantiene constante (I y II correctas). III es falsa porque la posición variable del sensor es $r$, no $R$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cortezas esféricas conductoras del mismo radio $R$ poseen cargas $+Q$ y $-Q$ respectivamente. Si se comparan sus potenciales en un punto exterior a la misma distancia $r > R$ del centro, resulta que",
+      "opts": [
+        "tienen igual magnitud y signo opuesto",
+        "ambos potenciales resultan positivos",
+        "ambos potenciales se anulan",
+        "el de la carga negativa es mayor",
+        "no dependen del signo de $Q$"
+      ],
+      "correct": 0,
+      "explicacion": "La carga total $Q$ de la corteza se sustituye con su signo en las fórmulas del potencial. Por eso, cargas $+Q$ y $-Q$ de igual magnitud producen potenciales de igual valor absoluto pero signos opuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio escolar utiliza un equipo con una gran esfera metálica hueca en su parte superior que reúne carga para alcanzar un elevado potencial eléctrico respecto a tierra. El principio estudiado se aplica en el",
+      "opts": [
+        "termómetro de mercurio",
+        "generador de Van de Graaff",
+        "dinamómetro de resorte",
+        "barómetro de columna",
+        "espejo plano común"
+      ],
+      "correct": 1,
+      "explicacion": "El generador de Van de Graaff aplica directamente el principio de una corteza esférica conductora, acumulando carga en su esfera exterior para alcanzar un alto potencial eléctrico respecto a una referencia como la Tierra."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una partícula puntual de $q = 2 \\times 10^{-6}$ C se ubica en el vacío a 3 m del punto P. Si luego se coloca en P una carga de prueba de 0,5 C, la energía potencial eléctrica que adquiere dicha carga de prueba ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$) es",
+      "opts": [
+        "1500 J",
+        "3000 J",
+        "6000 J",
+        "9000 J",
+        "12 000 J"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos el potencial creado en P: $V = \\frac{k \\cdot q}{r} = \\frac{(9 \\times 10^9)(2 \\times 10^{-6})}{3} = 6000$ V.\n2. Usamos la relación de energía potencial eléctrica: $E_p = V \\cdot q_0$.\n3. Sustituimos $V = 6000$ V y $q_0 = 0,5$ C: $E_p = 6000 \\times 0,5 = 3000$ J.\n4. Se interpreta que la carga adquiere 3000 julios de energía potencial en P."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una corteza esférica conductora de radio $R = 1$ m tiene una carga neta $Q = 3 \\times 10^{-6}$ C distribuida uniformemente en su superficie exterior ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$). Analice las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En $r = 0,5$ m del centro el potencial vale 27 000 V.",
+          "correct": true
+        },
+        {
+          "texto": "En la superficie el potencial vale menos que en el interior.",
+          "correct": false
+        },
+        {
+          "texto": "A 3 m del centro el potencial equivale a 9000 V.",
+          "correct": true
+        },
+        {
+          "texto": "En el infinito el potencial es igual al superficial.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Para el interior ($r = 0,5$ m $< 1$ m) y superficie ($r = 1$ m): $V = \\frac{k \\cdot Q}{R} = \\frac{(9 \\times 10^9)(3 \\times 10^{-6})}{1} = 27\\,000$ V. La primera es verdadera y la segunda es falsa porque ambos valores son iguales.\n2. Para el exterior ($r = 3$ m $> 1$ m): $V = \\frac{k \\cdot Q}{r} = \\frac{27\\,000}{3} = 9000$ V. La tercera es verdadera.\n3. La cuarta es falsa porque en el infinito el potencial se anula."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "El potencial eléctrico es una magnitud ___1___ cuya unidad en el Sistema Internacional es el ___2___, y al situar una carga negativa puntual en el vacío genera un potencial ___3___.",
+      "opts": [
+        [
+          "escalar",
+          "voltio",
+          "negativo"
+        ],
+        [
+          "vectorial",
+          "voltio",
+          "negativo"
+        ],
+        [
+          "escalar",
+          "julio",
+          "negativo"
+        ],
+        [
+          "escalar",
+          "voltio",
+          "positivo"
+        ],
+        [
+          "vectorial",
+          "julio",
+          "nulo"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El potencial eléctrico carece de dirección, por lo que es una magnitud escalar.\n2. Su unidad en el Sistema Internacional es el voltio (J/C).\n3. Como la carga se sustituye con su signo en $V = \\frac{k \\cdot q}{r}$ y $k, r > 0$, una carga negativa produce potencial negativo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En el vacío ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$), se evalúa el potencial a 2 m de tres partículas puntuales distintas. Relacione cada carga con el potencial que produce:",
+      "columnaA": [
+        "1. $q_1 = +2 \\times 10^{-6}$ C",
+        "2. $q_2 = -2 \\times 10^{-6}$ C",
+        "3. $q_3 = +4 \\times 10^{-6}$ C"
+      ],
+      "columnaB": [
+        "a) $-9000$ V",
+        "b) $+18\\,000$ V",
+        "c) $+9000$ V"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Aplicamos $V = \\frac{k \\cdot q}{r}$ con $r = 2$ m.\n2. Para $q_1$: $V_1 = \\frac{(9 \\times 10^9)(+2 \\times 10^{-6})}{2} = +9000$ V (1c).\n3. Para $q_2$: $V_2 = \\frac{(9 \\times 10^9)(-2 \\times 10^{-6})}{2} = -9000$ V (2a).\n4. Para $q_3$: $V_3 = \\frac{(9 \\times 10^9)(+4 \\times 10^{-6})}{2} = +18\\,000$ V (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos partículas puntuales de $+4 \\times 10^{-6}$ C y $-2 \\times 10^{-6}$ C están ambas a 2 m del punto P en el vacío. El trabajo de agente externo para traer una carga de 0,01 C desde el infinito hasta P ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$) es",
+      "opts": [
+        "45 J",
+        "180 J",
+        "270 J",
+        "90 J",
+        "900 J"
+      ],
+      "correct": 3,
+      "explicacion": "1. Hallamos cada potencial en P: $V_1 = \\frac{(9 \\times 10^9)(4 \\times 10^{-6})}{2} = +18\\,000$ V y $V_2 = \\frac{(9 \\times 10^9)(-2 \\times 10^{-6})}{2} = -9000$ V.\n2. Por superposición escalar: $V_P = 18\\,000 + (-9000) = 9000$ V.\n3. Calculamos el trabajo externo: $W = q \\cdot V_P = 0,01 \\times 9000 = 90$ J."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el interior de una corteza esférica conductora cargada, el potencial eléctrico se mantiene ___1___ porque el campo eléctrico interior es ___2___, y al cruzar la superficie $r = R$ resulta ___3___.",
+      "opts": [
+        [
+          "variable",
+          "nulo",
+          "continuo"
+        ],
+        [
+          "constante",
+          "máximo",
+          "continuo"
+        ],
+        [
+          "constante",
+          "nulo",
+          "discontinuo"
+        ],
+        [
+          "variable",
+          "máximo",
+          "nulo"
+        ],
+        [
+          "constante",
+          "nulo",
+          "continuo"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. En el interior ($r < R$) de un conductor hueco, el campo eléctrico es nulo.\n2. Por ello el potencial no cambia y se mantiene constante con el valor superficial.\n3. En $r = R$, tanto la región interna como la externa coinciden, de modo que el potencial es continuo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corteza esférica conductora de radio $R = 2$ m tiene una carga $Q = 4 \\times 10^{-6}$ C ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$). Respecto al potencial eléctrico se afirma:\nI. En $r = 0,5$ m vale 18 000 V.\nII. En $r = 2$ m vale 18 000 V.\nIII. En $r = 4$ m vale 9000 V.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "I, II y III",
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Como $r = 0,5$ m $< 2$ m y $r = 2$ m $= R$, ambos usan $V = \\frac{k \\cdot Q}{R} = \\frac{(9 \\times 10^9)(4 \\times 10^{-6})}{2} = 18\\,000$ V (I y II correctas).\n2. Como $r = 4$ m $> 2$ m, se usa $V = \\frac{k \\cdot Q}{r} = \\frac{36\\,000}{4} = 9000$ V (III correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se realiza una experiencia cambiando la carga de prueba colocada en un punto P creado por una carga puntual fija de $+6$ µC en el vacío. Analice las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Al duplicar la carga de prueba, el potencial en P se duplica.",
+          "correct": false
+        },
+        {
+          "texto": "Al duplicar la carga de prueba, su energía potencial se duplica.",
+          "correct": true
+        },
+        {
+          "texto": "Si se retira la carga de prueba, el potencial en P sigue igual.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. El potencial en P no depende de la carga de prueba usada para medirlo, por lo que la primera es falsa y la tercera es verdadera.\n2. Como $E_p = V \\cdot q$, al mantener $V$ fijo y duplicar $q$, la energía potencial se duplica (segunda verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una carga de $+6 \\times 10^{-6}$ C a 3 m de P y otra de $-4 \\times 10^{-6}$ C a 4 m de P crean un potencial neto en P. Si una partícula colocada allí adquiere 4500 J de energía potencial ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$), la carga de dicha partícula es",
+      "opts": [
+        "0,25 C",
+        "0,5 C",
+        "1 C",
+        "2 C",
+        "4,5 C"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos potenciales: $V_1 = \\frac{(9 \\times 10^9)(6 \\times 10^{-6})}{3} = +18\\,000$ V y $V_2 = \\frac{(9 \\times 10^9)(-4 \\times 10^{-6})}{4} = -9000$ V.\n2. Sumamos por superposición: $V_P = 18\\,000 - 9000 = 9000$ V.\n3. Despejamos la carga de $V = \\frac{E_p}{q}$: $q = \\frac{E_p}{V_P} = \\frac{4500}{9000} = 0,5$ C."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Para una corteza esférica conductora cargada de radio $R$ y carga $Q$, relacione cada posición medida desde el centro con su condición o comportamiento correcto:",
+      "columnaA": [
+        "1. Punto con $r < R$",
+        "2. Punto con $r = R$",
+        "3. Punto con $r > R$"
+      ],
+      "columnaB": [
+        "a) Equivale a carga puntual central ($V = \\frac{k \\cdot Q}{r}$)",
+        "b) Potencial constante con campo interno nulo",
+        "c) Frontera continua donde coincide $V = \\frac{k \\cdot Q}{R}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. En el interior ($r < R$) el campo eléctrico es nulo y el potencial es constante (1b).\n2. En la superficie ($r = R$) existe continuidad y el potencial vale $\\frac{k \\cdot Q}{R}$ (2c).\n3. En el exterior ($r > R$) actúa como una carga puntual en el centro (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corteza esférica conductora de radio $R = 1$ m posee carga $Q = 4 \\times 10^{-6}$ C. Un agente externo trae lentamente una carga de $2 \\times 10^{-3}$ C desde el infinito hasta un punto interior a $r = 0,5$ m del centro ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$). El trabajo realizado es",
+      "opts": [
+        "18 J",
+        "36 J",
+        "144 J",
+        "72 J",
+        "9 J"
+      ],
+      "correct": 3,
+      "explicacion": "1. El punto $r = 0,5$ m está en el interior ($r < R = 1$ m).\n2. El potencial interior es constante e igual al superficial: $V = \\frac{k \\cdot Q}{R} = \\frac{(9 \\times 10^9)(4 \\times 10^{-6})}{1} = 36\\,000$ V.\n3. El trabajo de agente externo desde el infinito es $W = q \\cdot V = (2 \\times 10^{-3})(36\\,000) = 72$ J."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para hallar el potencial de un sistema de varias cargas puntuales se aplica la suma ___1___ respetando cada ___2___, mientras que al alejarse de una sola carga el potencial disminuye inversamente proporcional a ___3___.",
+      "opts": [
+        [
+          "vectorial",
+          "signo",
+          "$r$"
+        ],
+        [
+          "escalar",
+          "dirección",
+          "$r$"
+        ],
+        [
+          "escalar",
+          "signo",
+          "$r^2$"
+        ],
+        [
+          "vectorial",
+          "dirección",
+          "$r^2$"
+        ],
+        [
+          "escalar",
+          "signo",
+          "$r$"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Por superposición, el potencial total es una suma escalar.\n2. En dicha suma cada carga puntual aporta con su respectivo signo.\n3. A diferencia del campo eléctrico ($1/r^2$), el potencial de una carga puntual disminuye inversamente proporcional a $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una esfera conductora hueca de radio $R = 2$ m tiene un potencial superficial de 9000 V ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$). Evalúe las siguientes afirmaciones:\nI. La carga total del conductor es 2 µC.\nII. A 6 m del centro el potencial vale 3000 V.\nIII. A 1 m del centro el potencial vale 18 000 V.\n¿Cuál o cuáles son correctas?",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Despejamos $Q$ en la superficie: $Q = \\frac{V \\cdot R}{k} = \\frac{9000 \\times 2}{9 \\times 10^9} = 2 \\times 10^{-6}$ C = 2 µC (I correcta).\n2. En el exterior ($r = 6$ m $> 2$ m): $V = \\frac{k \\cdot Q}{r} = \\frac{18\\,000}{6} = 3000$ V (II correcta).\n3. En el interior ($r = 1$ m $< 2$ m) el potencial es constante e igual al superficial (9000 V), no 18 000 V (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En el vacío se compara el comportamiento de una carga puntual $+Q$ en el origen y una corteza esférica conductora de radio $R$ con la misma carga total $+Q$ centrada en el origen. Analice las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Para todo $r > R$ ambas producen igual potencial.",
+          "correct": true
+        },
+        {
+          "texto": "Para $r < R$ el potencial de la corteza aumenta hacia el centro.",
+          "correct": false
+        },
+        {
+          "texto": "El potencial se anula en el infinito en ambos casos.",
+          "correct": true
+        },
+        {
+          "texto": "El signo del potencial es positivo en ambos sistemas.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Fuera de la corteza ($r > R$), ambas usan $V = \\frac{k \\cdot Q}{r}$ (primera verdadera).\n2. Dentro de la corteza ($r < R$) el potencial es constante, no aumenta hacia el centro (segunda falsa).\n3. Ambos se anulan en el infinito (tercera verdadera) y son positivos por tener carga $+Q$ (cuarta verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una carga puntual de $6 \\times 10^{-6}$ C produce un potencial de 18 000 V en un punto exterior a distancia $r$. Si con esa misma carga total se construye una corteza esférica conductora de radio $R = 1$ m ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$), el potencial en el centro de dicha corteza será",
+      "opts": [
+        "18 000 V",
+        "54 000 V",
+        "27 000 V",
+        "9000 V",
+        "0 V"
+      ],
+      "correct": 1,
+      "explicacion": "1. De la carga puntual hallamos $r = \\frac{k \\cdot Q}{V} = \\frac{54\\,000}{18\\,000} = 3$ m (dato que confirma que $Q = 6 \\times 10^{-6}$ C).\n2. El centro de la corteza ($r = 0 < R = 1$ m) es un punto interior.\n3. En el interior el potencial es constante e igual al superficial: $V = \\frac{k \\cdot Q}{R} = \\frac{(9 \\times 10^9)(6 \\times 10^{-6})}{1} = 54\\,000$ V."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Se analizan tres situaciones físicas relacionadas con el potencial eléctrico y la carga. Relacione cada situación con su consecuencia correcta:",
+      "columnaA": [
+        "1. Unir la esfera conductora a Tierra",
+        "2. Duplicar la distancia $r$ exterior",
+        "3. Sustituir $+Q$ por una carga nula"
+      ],
+      "columnaB": [
+        "a) El potencial exterior cae a la mitad",
+        "b) El potencial pasa a valer cero",
+        "c) Se fija el cero práctico de referencia"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. La Tierra se utiliza frecuentemente como cero práctico de referencia del potencial (1c).\n2. En el exterior el potencial es inversamente proporcional a $r$, así que al duplicar $r$ se reduce a la mitad (2a).\n3. En ausencia de carga ($Q = 0$) el potencial respecto al infinito resulta nulo (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un agente externo realiza 180 J de trabajo para trasladar una carga de 0,01 C desde el infinito hasta la superficie de un generador de Van de Graaff cuya esfera conductora tiene radio $R = 0,5$ m ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$). La carga acumulada en la esfera del generador es",
+      "opts": [
+        "0,25 µC",
+        "0,5 µC",
+        "2 µC",
+        "1 µC",
+        "4 µC"
+      ],
+      "correct": 3,
+      "explicacion": "1. Hallamos el potencial en la superficie despejando de $W = q \\cdot V$: $V = \\frac{180}{0,01} = 18\\,000$ V.\n2. Despejamos la carga de la corteza conductora: $Q = \\frac{V \\cdot R}{k}$.\n3. Sustituimos $V = 18\\,000$ V y $R = 0,5$ m: $Q = \\frac{18\\,000 \\times 0,5}{9 \\times 10^9} = \\frac{9000}{9 \\times 10^9} = 1 \\times 10^{-6}$ C = 1 µC."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un cascarón esférico conductor de radio $R = 1$ m se carga con $Q = -5 \\times 10^{-6}$ C en el vacío ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$). Considere la referencia nula en el infinito y analice las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "En todo el interior el potencial vale $-45\\,000$ V.",
+          "correct": true
+        },
+        {
+          "texto": "A 5 m del centro el potencial vale $-9000$ V.",
+          "correct": true
+        },
+        {
+          "texto": "A 5 m el potencial es más negativo que en la superficie.",
+          "correct": false
+        },
+        {
+          "texto": "Al tender $r$ al infinito el potencial tiende a cero.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En el interior y superficie: $V = \\frac{k \\cdot Q}{R} = \\frac{(9 \\times 10^9)(-5 \\times 10^{-6})}{1} = -45\\,000$ V (primera verdadera).\n2. A $r = 5$ m $> 1$ m: $V = \\frac{-45\\,000}{5} = -9000$ V (segunda verdadera).\n3. Como $-9000 > -45\\,000$, es menos negativo que en la superficie (tercera falsa).\n4. En el infinito el potencial se anula (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el generador de Van de Graaff la carga se distribuye uniformemente en la superficie ___1___, de modo que dentro de la esfera el potencial es ___2___ y fuera decrece inversamente con ___3___.",
+      "opts": [
+        [
+          "interior",
+          "constante",
+          "$r$"
+        ],
+        [
+          "exterior",
+          "variable",
+          "$r$"
+        ],
+        [
+          "exterior",
+          "constante",
+          "$r^2$"
+        ],
+        [
+          "interior",
+          "nulo",
+          "$r^2$"
+        ],
+        [
+          "exterior",
+          "constante",
+          "$r$"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Por ser una corteza esférica conductora, la carga neta se reparte en la superficie exterior.\n2. Dentro de la esfera el campo es nulo y por ello el potencial es constante.\n3. En el exterior equivale a una carga puntual en el centro y disminuye inversamente proporcional a $r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el punto P, dos cargas puntuales de $+4 \\times 10^{-6}$ C y $-2 \\times 10^{-6}$ C situadas ambas a 2 m producen cierto potencial neto. Si una corteza esférica conductora de radio $R = 1$ m alcanza en su superficie ese mismo potencial ($k = 9 \\times 10^9$ $\\text{N}\\cdot\\text{m}^2/\\text{C}^2$), la carga almacenada en dicha corteza es",
+      "opts": [
+        "1 µC",
+        "2 µC",
+        "0,5 µC",
+        "3 µC",
+        "4 µC"
+      ],
+      "correct": 0,
+      "explicacion": "1. Hallamos el potencial neto en P por superposición: $V_1 = \\frac{(9 \\times 10^9)(4 \\times 10^{-6})}{2} = +18\\,000$ V y $V_2 = \\frac{(9 \\times 10^9)(-2 \\times 10^{-6})}{2} = -9000$ V, por lo que $V_P = 18\\,000 - 9000 = 9000$ V.\n2. Igualamos al potencial superficial de la corteza: $V = \\frac{k \\cdot Q}{R}$.\n3. Despejamos $Q = \\frac{V \\cdot R}{k} = \\frac{9000 \\times 1}{9 \\times 10^9} = 1 \\times 10^{-6}$ C = 1 µC."
+    }
+  ]
+}

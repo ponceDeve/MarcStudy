@@ -1,0 +1,1019 @@
+{
+  "curso": "Aritmética",
+  "tema": "Varianza y desviación estándar y Coeficiente de variación",
+  "glosario": {
+    "Varianza": "Promedio de las desviaciones al cuadrado respecto a media.",
+    "Desviación": "Diferencia entre un dato y su media aritmética.",
+    "Población": "Conjunto total de elementos analizados en un estudio.",
+    "Muestra": "Subconjunto seleccionado de una población para ser analizado.",
+    "Desviación estándar": "Raíz cuadrada positiva de la varianza.",
+    "Desviación media": "Promedio de los valores absolutos de las desviaciones.",
+    "Marca de clase": "Punto medio del intervalo en datos agrupados.",
+    "Frecuencia absoluta": "Número de veces que aparece un valor o clase.",
+    "Coeficiente de variación": "Razón porcentual entre desviación estándar y media aritmética.",
+    "Adimensional": "Magnitud numérica que carece de unidades de medida.",
+    "Homogeneidad": "Grado en que los datos resultan parecidos entre sí.",
+    "Heterogeneidad": "Grado en que los datos resultan diferentes entre sí."
+  },
+  "theory": [
+    {
+      "titulo": "Varianza",
+      "puntos": [
+        {
+          "texto": "La «varianza» promedia los cuadrados de las desviaciones respecto a la media.",
+          "explicacion": "Mide qué tan alejados están los datos respecto a su promedio. Mientras más separados estén los valores entre sí, mayor resulta el valor de esta medida de dispersión."
+        },
+        {
+          "texto": "Las desviaciones se elevan al cuadrado para evitar que se cancelen.",
+          "explicacion": "Sumar directamente las diferencias simples respecto a la media aritmética siempre da cero porque los valores positivos compensan exactamente a los negativos. Al elevarlas al cuadrado, todas aportan cantidades no negativas."
+        },
+        {
+          "texto": "La varianza se expresa en «unidades al cuadrado» de los datos originales.",
+          "explicacion": "Al elevar al cuadrado cada diferencia respecto a la media, también se eleva al cuadrado la unidad de medida original, dificultando la interpretación directa en la misma escala de los datos."
+        },
+        {
+          "texto": "La varianza resulta siempre «mayor o igual que cero».",
+          "explicacion": "Como proviene de sumar cuadrados y dividirlos entre una cantidad positiva, nunca puede tomar un valor negativo."
+        },
+        {
+          "texto": "La varianza vale «cero» cuando todos los datos son iguales.",
+          "explicacion": "Si cada dato coincide con la media aritmética, todas las diferencias se anulan. Esto indica ausencia de dispersión y no significa que los datos valgan cero."
+        },
+        {
+          "texto": "La varianza es muy sensible a los «valores extremos».",
+          "explicacion": "Depende de la media aritmética y además eleva cada diferencia al cuadrado, por lo que un dato muy alejado del resto aumenta considerablemente el resultado final."
+        }
+      ]
+    },
+    {
+      "titulo": "Varianza poblacional",
+      "puntos": [
+        {
+          "texto": "La varianza poblacional es $\\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}$.",
+          "explicacion": "Para los datos 2, 4, 6 y 8, la media es $\\mu = \\frac{2 + 4 + 6 + 8}{4} = 5$. Las desviaciones al cuadrado son $(2 - 5)^2 = 9$, $(4 - 5)^2 = 1$, $(6 - 5)^2 = 1$ y $(8 - 5)^2 = 9$, que suman 20. Dividiendo entre $N = 4$ se obtiene $\\sigma^2 = \\frac{20}{4} = 5$ unidades cuadradas."
+        },
+        {
+          "texto": "El símbolo $N$ representa el total de datos de la «población».",
+          "explicacion": "Se divide entre el número completo de elementos cuando los datos disponibles constituyen todo el grupo analizado. En esta notación, $x_i$ es cada dato y $\\mu$ es la media poblacional."
+        }
+      ]
+    },
+    {
+      "titulo": "Varianza muestral",
+      "puntos": [
+        {
+          "texto": "La varianza muestral corregida es $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$.",
+          "explicacion": "Si 2, 4, 6 y 8 son una muestra, su media es $\\bar{x} = 5$ y la suma de desviaciones al cuadrado es $9 + 1 + 1 + 9 = 20$. Dividiendo entre $n - 1 = 4 - 1 = 3$ se obtiene $s^2 = \\frac{20}{3} \\approx 6{,}67$ unidades cuadradas."
+        },
+        {
+          "texto": "El denominador $n - 1$ requiere «más de un dato».",
+          "explicacion": "Cuando se analiza una muestra en lugar de toda la población, dividir entre $n - 1$ exige que el tamaño muestral $n$ sea mayor que 1 para no dividir entre cero. Aquí $\\bar{x}$ denota la media muestral."
+        }
+      ]
+    },
+    {
+      "titulo": "Fórmula abreviada",
+      "puntos": [
+        {
+          "texto": "La fórmula abreviada poblacional es $\\sigma^2 = \\frac{\\sum x_i^2}{N} - \\mu^2$.",
+          "explicacion": "Para 2, 4, 6 y 8 con $\\mu = 5$, los cuadrados son $2^2 = 4$, $4^2 = 16$, $6^2 = 36$ y $8^2 = 64$, cuya suma es 120. Luego se calcula $\\frac{120}{4} - 5^2 = 30 - 25 = 5$, obteniendo la misma varianza sin restar la media en cada dato."
+        },
+        {
+          "texto": "Esta forma agiliza el cálculo al evitar «restar la media» repetidamente.",
+          "explicacion": "Resulta práctica cuando la media aritmética no es un número exacto o entero, ya que trabaja directamente con los cuadrados de los datos originales antes de restar el cuadrado de la media."
+        }
+      ]
+    },
+    {
+      "titulo": "Desviación estándar",
+      "puntos": [
+        {
+          "texto": "La «desviación estándar» es la raíz cuadrada positiva de la varianza.",
+          "explicacion": "Se toma la raíz positiva porque la dispersión nunca es negativa. Para una varianza poblacional $\\sigma^2 = 9$, la desviación estándar es $\\sigma = \\sqrt{9} = 3$ en las mismas unidades originales."
+        },
+        {
+          "texto": "Para población se escribe $\\sigma = \\sqrt{\\sigma^2}$ y para muestra $s = \\sqrt{s^2}$.",
+          "explicacion": "Cada símbolo conserva la distinción entre población y muestra heredada de la varianza correspondiente. Si $\\sigma^2 = 5$, entonces $\\sigma = \\sqrt{5} \\approx 2{,}24$; si $s^2 = 6{,}67$, entonces $s = \\sqrt{6{,}67} \\approx 2{,}58$."
+        },
+        {
+          "texto": "La desviación estándar recupera las «unidades originales» de los datos.",
+          "explicacion": "Al extraer la raíz cuadrada de unidades elevadas al cuadrado, la medida vuelve a la misma escala que la media aritmética y los datos, lo que facilita interpretar cuánto se alejan en promedio."
+        },
+        {
+          "texto": "La desviación estándar es «no negativa» y vale cero con datos iguales.",
+          "explicacion": "Mantiene las mismas propiedades de signo que la varianza: no puede ser menor que cero y se anula únicamente cuando no existe diferencia alguna entre los valores observados."
+        },
+        {
+          "texto": "La «desviación media» usa valores absolutos, menos prácticos que los cuadrados.",
+          "explicacion": "Aunque ambas evitan que las desviaciones positivas y negativas se anulen, el manejo algebraico de los cuadrados y raíces hace preferible a la desviación estándar frente a los valores absolutos."
+        }
+      ]
+    },
+    {
+      "titulo": "Datos agrupados",
+      "puntos": [
+        {
+          "texto": "En «datos agrupados», cada clase usa su marca de clase $x_i$.",
+          "explicacion": "Cuando los datos están organizados en intervalos dentro de una tabla de frecuencias, el punto medio de cada intervalo representa a todos los valores contenidos en esa clase para efectuar los cálculos."
+        },
+        {
+          "texto": "La varianza agrupada poblacional es $\\sigma^2 = \\frac{\\sum f_i (x_i - \\mu)^2}{N}$.",
+          "explicacion": "Con marcas de clase 2, 6 y 10 y frecuencias 2, 4 y 2, el total es $N = 8$ y la media es $\\mu = \\frac{2(2) + 4(6) + 2(10)}{8} = \\frac{48}{8} = 6$. Luego la varianza es $\\sigma^2 = \\frac{2(2-6)^2 + 4(6-6)^2 + 2(10-6)^2}{8} = \\frac{32 + 0 + 32}{8} = 8$."
+        },
+        {
+          "texto": "La suma de las «frecuencias absolutas» $f_i$ equivale al total $N$.",
+          "explicacion": "Cada frecuencia indica cuántas veces aparece o cuántos elementos pertenecen a una clase. Sumarlas todas permite recuperar el número total de datos sin contarlos uno por uno."
+        },
+        {
+          "texto": "La desviación estándar agrupada es la «raíz cuadrada» de esa varianza.",
+          "explicacion": "Una vez obtenida la varianza agrupada $\\sigma^2 = 8$, extraer su raíz cuadrada positiva da $\\sigma = \\sqrt{8} \\approx 2{,}83$ en las unidades originales de la variable."
+        }
+      ]
+    },
+    {
+      "titulo": "Transformación lineal",
+      "puntos": [
+        {
+          "texto": "Una «transformación lineal» modifica cada dato como $y = a \\times x + b$.",
+          "explicacion": "Ocurre cuando todos los valores de un conjunto se multiplican por una constante $a$ y se les suma o resta otra constante $b$, generando una nueva serie cuyos parámetros dependen de los originales."
+        },
+        {
+          "texto": "Sumar o restar $b$ «no altera» la varianza ni la desviación estándar.",
+          "explicacion": "Desplazar todos los datos en la misma cantidad mueve la media en esa misma cantidad, por lo que la distancia de cada dato respecto al promedio permanece idéntica. Si la varianza de $x$ es 4, la de $y = x + 5$ sigue siendo 4."
+        },
+        {
+          "texto": "Multiplicar por $a$ multiplica la «varianza por $a^2$».",
+          "explicacion": "Como la varianza promedia diferencias elevadas al cuadrado, el factor constante también sale elevado al cuadrado. Si la varianza de $x$ es 4 y $y = 3x + 5$, entonces la varianza de $y$ es $3^2 \\times 4 = 9 \\times 4 = 36$."
+        },
+        {
+          "texto": "Multiplicar por $a$ multiplica la desviación estándar por «$|a|$».",
+          "explicacion": "Al extraer la raíz cuadrada de $a^2$, el factor que multiplica a la desviación estándar es el valor absoluto $|a|$. Si la desviación de $x$ es 2 y $y = 3x + 5$, la nueva desviación es $|3| \\times 2 = 6$."
+        },
+        {
+          "texto": "Se usa $|a|$ cuando $a$ es «negativo» para evitar dispersión negativa.",
+          "explicacion": "Las medidas de dispersión nunca pueden ser menores que cero. Si la transformación es $y = -3x + 5$ y la desviación de $x$ es 2, se aplica $|-3| \\times 2 = 3 \\times 2 = 6$, no $-6$."
+        }
+      ]
+    },
+    {
+      "titulo": "Coeficiente de variación",
+      "puntos": [
+        {
+          "texto": "El «coeficiente de variación (CV)» divide la desviación estándar entre la media.",
+          "explicacion": "Relaciona qué tan grande es la dispersión absoluta respecto al tamaño del promedio del conjunto. Permite evaluar la variabilidad relativa sin depender de la magnitud original de los datos."
+        },
+        {
+          "texto": "La fórmula porcentual es $CV = \\frac{\\sigma}{\\mu} \\times 100\\%$.",
+          "explicacion": "Si un grupo tiene media $\\mu = 20$ y desviación estándar $\\sigma = 4$, se sustituye para obtener $CV = \\frac{4}{20} \\times 100\\% = 0{,}2 \\times 100\\% = 20\\%$. Para una muestra se reemplaza $\\sigma$ por $s$ y $\\mu$ por $\\bar{x}$."
+        },
+        {
+          "texto": "El coeficiente de variación es «adimensional» y carece de unidades.",
+          "explicacion": "Al dividir una desviación estándar entre una media aritmética expresadas en la misma unidad, las unidades se simplifican y desaparecen, dejando un número puro o un porcentaje."
+        },
+        {
+          "texto": "El coeficiente requiere datos positivos y «media positiva».",
+          "explicacion": "Cuando la media aritmética es cero o muy cercana a cero, el cociente pierde sentido porque la división se indefine o arroja valores desproporcionados que no reflejan la dispersión real."
+        },
+        {
+          "texto": "Sirve para comparar dispersión entre grupos con «distintas medias o unidades».",
+          "explicacion": "Como elimina las unidades y escala respecto al promedio, permite comparar de forma válida conjuntos que miden características distintas o cuyos valores promedio tienen órdenes de magnitud diferentes."
+        },
+        {
+          "texto": "Menor coeficiente indica «mayor homogeneidad» y mayor indica mayor heterogeneidad.",
+          "explicacion": "Un porcentaje más bajo significa que los datos se encuentran más concentrados y parecidos entre sí alrededor de la media; uno más alto señala valores más dispersos y desiguales."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico mide el consumo diario de agua durante cinco días y registra 120 L, 130 L, 140 L, 150 L y 160 L. Para resumir todo el período con un solo valor representativo del conjunto finito de datos, resulta adecuado emplear un",
+      "opts": [
+        "rango total de litros medidos",
+        "promedio del conjunto de datos",
+        "dato mayor de la semana",
+        "dato menor de la semana",
+        "producto de los cinco registros"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: cinco registros diarios de consumo (120 L a 160 L). 2. Relación: un promedio resume un conjunto finito de datos numéricos en un único valor representativo. 3. Operación: no se pide un cálculo sino el criterio de representación del grupo. 4. Validez: el promedio sintetiza todo el conjunto. 5. Distractores: el rango mide amplitud, el mayor y el menor solo muestran extremos aislados, y el producto desborda la escala."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las edades ordenadas de siete participantes en un taller son 15, 16, 17, 18, 19, 20 y 21 años. Al elegir una medida que refleje el comportamiento típico de este grupo ordenado por magnitud, dicho valor se ubicará",
+      "opts": [
+        "siempre por debajo de 15",
+        "siempre por encima de 21",
+        "hacia el centro del grupo",
+        "exactamente en la suma total",
+        "fuera del intervalo de edades"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: edades ordenadas de 15 a 21 años. 2. Relación: los promedios o medidas de tendencia central suelen situarse hacia el centro de los datos ordenados por magnitud. 3. Operación: se analiza la posición esperada respecto al orden dado. 4. Validez: refleja el comportamiento central del taller. 5. Distractores: quedar bajo 15, sobre 21 o fuera del intervalo contradice la ubicación central; la suma total no es una edad representativa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio registra cuatro temperaturas: 18 °C, 21 °C, 24 °C y 29 °C. Un asistente entrega un informe afirmando haber hallado un promedio de 31 °C. Evaluando únicamente la acotación general de todo promedio, la conclusión correcta es que",
+      "opts": [
+        "el informe es necesariamente incorrecto",
+        "el valor es válido y exacto",
+        "debe ser exactamente igual a 18 °C",
+        "debe superar a 29 °C siempre",
+        "falta multiplicar los datos primero"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: menor dato 18 °C, mayor dato 29 °C y promedio reportado 31 °C. 2. Relación: todo promedio cumple que menor dato ≤ promedio ≤ mayor dato. 3. Operación: se compara 31 °C con el intervalo de 18 °C a 29 °C; como 31 > 29, viola la acotación. 4. Validez: el informe es necesariamente incorrecto. 5. Distractores: validar 31 °C o exigir superar 29 °C ignora la cota superior; exigir 18 °C confunde promedio con mínimo; multiplicar no corrige la cota."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un estudio sobre alturas de estudiantes, se menciona el uso de medidas de tendencia central para resumir la información.\nI. Las medias forman parte de estas medidas.\nII. La moda también es una medida de tendencia central.\nIII. La mediana queda excluida de este grupo.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tres afirmaciones sobre qué medidas pertenecen a la tendencia central. 2. Relación: las medidas de tendencia central incluyen las medias, la moda y la mediana. 3. Análisis: I es verdadera; II es verdadera; III es falsa porque la mediana sí pertenece a la tendencia central aunque se estudie aparte. 4. Validez: solo I y II son correctos. 5. Distractores: elegir Solo I o Solo II omite una medida válida; incluir III acepta una exclusión falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un deportista corrió 12 km, 15 km, 18 km y 23 km en cuatro jornadas de entrenamiento. La Media aritmética (MA) de las distancias recorridas en esos cuatro días es",
+      "opts": [
+        "15 km",
+        "16 km",
+        "20 km",
+        "18 km",
+        "17 km"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: cuatro distancias (12, 15, 18 y 23 km). 2. Relación: $MA = \\frac{a_1 + a_2 + a_3 + a_4}{4}$. 3. Operaciones: suma = 12 + 15 + 18 + 23 = 68; luego $MA = \\frac{68}{4} = 17$ km. 4. Validez: 17 km queda entre 12 km y 23 km. 5. Distractores: 15 km o 18 km resultan de promediar solo parte de los datos; 16 km surge de dividir 64 entre 4; 20 km proviene de un error al sumar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos lotes de producción contienen 14 y 26 cajas respectivamente. Para redistribuirlas de modo que ambos lotes tengan la misma cantidad mediante su Media aritmética (MA), cada lote quedará con",
+      "opts": [
+        "18 cajas",
+        "19 cajas",
+        "20 cajas",
+        "21 cajas",
+        "22 cajas"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: a = 14 cajas y b = 26 cajas. 2. Relación: para dos datos, $MA = \\frac{a + b}{2}$. 3. Operaciones: suma = 14 + 26 = 40; luego $MA = \\frac{40}{2} = 20$ cajas. 4. Validez: 20 es el punto medio exacto entre 14 y 26. 5. Distractores: 18, 19, 21 y 22 resultan de errores al sumar o al dividir la suma entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una ciudad de altura se registran cuatro temperaturas nocturnas: -4 °C, 0 °C, 7 °C y 9 °C. Sobre el cálculo de su Media aritmética (MA), se cumple que",
+      "opts": [
+        "es válida y resulta 3 °C",
+        "no existe por incluir un negativo",
+        "no existe por incluir un cero",
+        "es válida y resulta 4 °C",
+        "se calcula omitiendo el dato cero"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: -4 °C, 0 °C, 7 °C y 9 °C (n = 4). 2. Relación: la MA admite cualquier número real, incluidos negativos y cero. 3. Operaciones: suma = -4 + 0 + 7 + 9 = 12; luego $MA = \\frac{12}{4} = 3$ °C. 4. Validez: el resultado respeta la cota entre -4 °C y 9 °C. 5. Distractores: 4 °C surge al omitir el cero y dividir 12 entre 3; negar la existencia confunde las restricciones de la MA con las de la MG o la MH."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante obtuvo 11, 13 y 18 en tres prácticas y su reporte simplemente indica calcular su promedio, sin especificar el tipo. El valor que corresponde reportar es",
+      "opts": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: notas 11, 13 y 18. 2. Relación: cuando se menciona promedio sin especificar el tipo, se entiende la Media aritmética (MA). 3. Operaciones: suma = 11 + 13 + 18 = 42; luego $MA = \\frac{42}{3} = 14$. 4. Validez: 14 está comprendido entre 11 y 18. 5. Distractores: 13 corresponde al dato intermedio ordenado sin promediar; 15, 16 y 17 provienen de errores en la suma o la división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un curso evalúa cuatro prácticas que tienen exactamente la misma importancia en la calificación final. Para representar adecuadamente el desempeño en esta distribución uniforme, conviene aplicar la",
+      "opts": [
+        "Media armónica de las notas",
+        "Media geométrica de las notas",
+        "diferencia entre extremos del grupo",
+        "Media aritmética de las notas",
+        "suma total sin dividir nada"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: cuatro prácticas con igual importancia. 2. Relación: la MA se aplica cuando cada dato aporta igual al conjunto en una distribución uniforme. 3. Operación: se selecciona la medida adecuada al reparto equitativo de la suma. 4. Validez: evita sesgar la nota hacia valores pequeños o inversas. 5. Distractores: la MG se usa para tasas multiplicativas y la MH para razones físicas como velocidades."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres paquetes pesan 8 kg, 9 kg y 10 kg. Si se reemplaza el paquete de 10 kg por uno de 25 kg, la Media aritmética (MA) del conjunto",
+      "opts": [
+        "se mantiene igual en 9 kg",
+        "disminuye en 5 kg exactos",
+        "se duplica hasta 18 kg",
+        "aumenta en 15 kg exactos",
+        "aumenta en 5 kg exactos"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: grupo inicial (8, 9 y 10 kg) y grupo modificado (8, 9 y 25 kg). 2. Relación: la MA es sensible a valores extremos porque estos alteran la suma total. 3. Operaciones: inicialmente $MA = \\frac{8 + 9 + 10}{3} = 9$ kg; luego $MA = \\frac{8 + 9 + 25}{3} = \\frac{42}{3} = 14$ kg; variación = 14 - 9 = +5 kg. 4. Validez: el dato extremo de 25 kg desplazó el centro en 5 kg. 5. Distractores: 15 kg es el aumento en la suma sin dividir entre 3; 9 kg ignora el cambio; 18 kg duplica erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La Media aritmética (MA) de las puntuaciones de un grupo de jugadores es 16 puntos. Si por una bonificación general se suma 5 puntos a cada jugador, el nuevo promedio del grupo será",
+      "opts": [
+        "16 puntos",
+        "18 puntos",
+        "21 puntos",
+        "25 puntos",
+        "80 puntos"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: MA inicial = 16 puntos, constante sumada k = 5. 2. Relación: sumar una constante k a todos los datos aumenta la MA exactamente en k. 3. Operaciones: nueva $MA = 16 + 5 = 21$ puntos. 4. Validez: la suma total aumenta en $n \\times 5$, y al dividir entre $n$ queda +5. 5. Distractores: 16 omite el aumento; 80 multiplica erróneamente por 5; 18 y 25 provienen de operaciones equivocadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El salario promedio de una cuadrilla de operarios es 14 dólares por hora. Si la empresa decide triplicar el pago por hora a cada integrante, la nueva Media aritmética (MA) es",
+      "opts": [
+        "42 dólares",
+        "28 dólares",
+        "17 dólares",
+        "45 dólares",
+        "56 dólares"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: MA inicial = 14 dólares/hora, factor constante k = 3. 2. Relación: multiplicar todos los datos por una constante k multiplica la MA por k. 3. Operaciones: nueva $MA = 14 \\times 3 = 42$ dólares/hora. 4. Validez: cada término se triplica y por tanto la suma dividida entre n también se triplica. 5. Distractores: 17 suma 3 en lugar de multiplicar; 28 multiplica por 2; 56 multiplica por 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En cinco tramos consecutivos se colocan postes cuyas alturas en progresión aritmética son 7 m, 13 m, 19 m, 25 m y 31 m. Aprovechando la propiedad de los extremos, la Media aritmética (MA) de estas alturas es",
+      "opts": [
+        "15 m",
+        "19 m",
+        "17 m",
+        "21 m",
+        "24 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: progresión aritmética con primer término 7 m y último 31 m. 2. Relación: en una progresión aritmética la MA equivale al promedio del primero y el último. 3. Operaciones: $MA = \\frac{7 + 31}{2} = \\frac{38}{2} = 19$ m. 4. Validez: comprobación directa $(7+13+19+25+31)/5 = 95/5 = 19$ m. 5. Distractores: 24 m resulta de restar extremos; 15 m, 17 m y 21 m nacen de promediar pares que no son los extremos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, la nota del proyecto tiene mayor importancia que la nota de asistencia.\nI. Corresponde asignar un peso distinto a cada calificación.\nII. Ambos datos deben dividirse simplemente entre dos.\nIII. Se requiere calcular una Media ponderada (MP).\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dos calificaciones con distinta importancia relativa. 2. Relación: la Media ponderada (MP) asigna un peso a cada dato según su importancia o frecuencia. 3. Análisis: I es verdadera; II es falsa porque dividir entre dos asume igual importancia; III es verdadera. 4. Validez: solo I y III son correctos. 5. Distractores: incluir II aplica erróneamente media simple a un caso ponderado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante obtiene 12 en un curso de peso 2, 15 en uno de peso 3 y 18 en uno de peso 5. Aplicando la fórmula de Media ponderada (MP), su promedio final es",
+      "opts": [
+        "14,8",
+        "15,0",
+        "16,5",
+        "16,2",
+        "15,9"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: datos (12, 15, 18) con pesos (2, 3, 5). 2. Relación: $MP = \\frac{\\Sigma(w \\times x)}{\\Sigma w}$. 3. Operaciones: numerador = $12 \\times 2 + 15 \\times 3 + 18 \\times 5 = 24 + 45 + 90 = 159$; denominador = $2 + 3 + 5 = 10$; resultado $MP = \\frac{159}{10} = 15,9$. 4. Validez: al tener el 18 el mayor peso (5), la media se acerca a 18 y supera la media simple 15,0. 5. Distractores: 15,0 es la media simple ignorando los pesos; 14,8, 16,2 y 16,5 provienen de errores en los productos o sumas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El salón A tiene 20 alumnos con promedio 14 y el salón B tiene 30 alumnos con promedio 19. Al juntar ambos salones, el promedio general de los 50 estudiantes es",
+      "opts": [
+        "17,0",
+        "16,5",
+        "16,0",
+        "17,5",
+        "18,0"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: grupo A (peso 20, promedio 14) y grupo B (peso 30, promedio 19). 2. Relación: se combinan promedios de grupos mediante media ponderada usando sus tamaños como pesos. 3. Operaciones: numerador = $20 \\times 14 + 30 \\times 19 = 280 + 570 = 850$; total de alumnos = $20 + 30 = 50$; resultado $MP = \\frac{850}{50} = 17,0$. 4. Validez: se inclina hacia 19 porque el salón B tiene más alumnos. 5. Distractores: 16,5 es el promedio simple de 14 y 19 ignorando las cantidades; 16,0, 17,5 y 18,0 resultan de errores de cálculo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un indicador registra tres factores sucesivos de valor 2, 9 y 12. Calculando su centro multiplicativo mediante la Media geométrica (MG), el valor obtenido es",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: n = 3 datos (2, 9 y 12). 2. Relación: $MG = \\sqrt[n]{a_1 \\times a_2 \\times \\dots \\times a_n}$. 3. Operaciones: producto = $2 \\times 9 \\times 12 = 216$; luego $MG = \\sqrt[3]{216} = 6$. 4. Validez: $6^3 = 216$ y 6 queda entre 2 y 12. 5. Distractores: 7,67 sería aproximadamente la MA; 4, 5, 7 y 8 resultan de extraer mal la raíz cúbica o equivocarse en el producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las dimensiones de un rectángulo son 9 m y 16 m. Si se construye un cuadrado con la misma área cuyo lado es la Media geométrica (MG) de ambos valores, ese lado mide",
+      "opts": [
+        "10 m",
+        "12 m",
+        "11 m",
+        "12,5 m",
+        "14 m"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: a = 9 m y b = 16 m. 2. Relación: para dos datos, $MG = \\sqrt{a \\times b}$. 3. Operaciones: producto = $9 \\times 16 = 144$; luego $MG = \\sqrt{144} = 12$ m. 4. Validez: un cuadrado de lado 12 m tiene área $12^2 = 144\\text{ m}^2$, igual que $9 \\times 16$. 5. Distractores: 12,5 m es la MA; 10 m, 11 m y 14 m son aproximaciones erróneas de la raíz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al dominio de validez de la Media geométrica (MG) dentro de los números reales, analice los siguientes conjuntos:\nI. {4; 9; 16}\nII. {0; 5; 20}\nIII. {-4; 9}\n¿En cuál o cuáles se aplica válidamente la MG?",
+      "opts": [
+        "I y II",
+        "Solo II",
+        "Solo III",
+        "Solo I",
+        "I y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tres conjuntos numéricos distintos. 2. Relación: la MG requiere exclusivamente números positivos. 3. Análisis: I contiene solo positivos (válido); II incluye un cero que anula todo el producto; III incluye un negativo que impide extraer raíz cuadrada real. 4. Validez: solo I cumple la condición. 5. Distractores: incluir II ignora el efecto del cero; incluir III ignora la restricción en los reales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista desea promediar tres tasas de crecimiento anuales que se acumulan multiplicativamente año tras año. El promedio más apropiado para reflejar el efecto compuesto real es la",
+      "opts": [
+        "Media aritmética de las tasas",
+        "suma directa de las tres tasas",
+        "Media armónica de las tasas",
+        "diferencia entre tasa mayor y menor",
+        "Media geométrica de las tasas"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: tres tasas de crecimiento que se multiplican sucesivamente. 2. Relación: la MG se aplica a índices porcentuales, razones y tasas de crecimiento porque conserva el efecto compuesto multiplicativo. 3. Operación: selección del modelo según la naturaleza multiplicativa de los datos. 4. Validez: la raíz enésima del producto representa el factor medio equivalente. 5. Distractores: la MA sirve para datos aditivos y la MH para razones físicas como velocidades."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto muy disperso contiene los valores 1 y 100. Frente a la Media aritmética (MA), el comportamiento de la Media geométrica (MG) consiste en",
+      "opts": [
+        "dar mayor peso al valor 100",
+        "dar mayor peso al valor 1",
+        "resultar siempre mayor que la MA",
+        "anular por completo ambos valores",
+        "ignorar totalmente el valor 1"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: datos dispersos 1 y 100. 2. Relación: la MG da mayor peso a valores pequeños en conjuntos dispersos. 3. Operaciones: $MG = \\sqrt{1 \\times 100} = 10$, mientras que $MA = \\frac{1 + 100}{2} = 50,5$. 4. Validez: 10 está mucho más cerca de 1 que de 100, evitando que el valor grande domine. 5. Distractores: dar mayor peso a 100 describe a la MA; superar a la MA contradice la desigualdad de medias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen tres valores: 3, 4 y 12. Calculando la Media armónica (MH) mediante la inversa del promedio de sus inversas, el resultado obtenido es",
+      "opts": [
+        "4,5",
+        "4,0",
+        "3,0",
+        "5,0",
+        "6,3"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: n = 3 datos (3, 4 y 12). 2. Relación: $MH = \\frac{n}{\\Sigma(1 \\div x)}$. 3. Operaciones: inversas $\\frac{1}{3} + \\frac{1}{4} + \\frac{1}{12} = \\frac{4 + 3 + 1}{12} = \\frac{8}{12} = \\frac{2}{3}$; luego $MH = \\frac{3}{2/3} = \\frac{9}{2} = 4,5$. 4. Validez: 4,5 está entre 3 y 12 y es menor que la MA (6,33). 5. Distractores: 6,3 es la aproximación de la MA; 3,0, 4,0 y 5,0 surgen de sumar mal las fracciones inversas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos magnitudes 12 y 36, utilizando la forma simplificada de la Media armónica (MH), el valor resultante es",
+      "opts": [
+        "16",
+        "20",
+        "18",
+        "22",
+        "24"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: a = 12 y b = 36. 2. Relación: para dos datos, $MH = \\frac{2ab}{a + b}$. 3. Operaciones: numerador = $2 \\times 12 \\times 36 = 864$; denominador = $12 + 36 = 48$; resultado $MH = \\frac{864}{48} = 18$. 4. Validez: comprobación $\\frac{2}{1/12 + 1/36} = \\frac{2}{4/36} = 18$. 5. Distractores: 24 es la MA; 16, 20 y 22 provienen de olvidar el factor 2 o errar al dividir."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un programa intenta calcular la Media armónica (MH) de los números 0, 5 y 10 y devuelve un error de ejecución. La razón matemática de este fallo es que",
+      "opts": [
+        "no existen tres datos pares",
+        "falta multiplicar por cien antes",
+        "la MH exige solo números negativos",
+        "la suma supera diez unidades",
+        "la MH no admite el número cero"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: conjunto {0, 5, 10}. 2. Relación: la MH exige únicamente números no nulos porque se calculan las inversas $\\frac{1}{x}$. 3. Operación: al intentar evaluar $\\frac{1}{0}$, la división entre cero no existe. 4. Validez: esa indefinición detiene el cálculo. 5. Distractores: paridad, signos negativos o magnitud no impiden calcular inversas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba técnica se evalúa cuándo conviene usar la Media armónica (MH).\nI. Promediar rendimientos físicos expresados por unidad.\nII. Promediar tasas de cambio inversas al tiempo.\nIII. Promediar edades de un curso sin pesos.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tres situaciones de promedio. 2. Relación: la MH aplica a velocidades, tasas de cambio y rendimientos físicos. 3. Análisis: I y II son verdaderas; III es falsa porque las edades sin pesos se promedian con MA. 4. Validez: solo I y II corresponden a la MH. 5. Distractores: incluir III confunde el uso de MA con el de MH."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tren recorre el trayecto de ida de una ciudad a otra a 40 km/h y regresa por el mismo camino a 60 km/h. Su velocidad promedio en todo el viaje de ida y vuelta es",
+      "opts": [
+        "45 km/h",
+        "48 km/h",
+        "50 km/h",
+        "52 km/h",
+        "54 km/h"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: tramos de igual distancia con velocidades 40 km/h y 60 km/h. 2. Relación: en tramos de igual distancia, la velocidad promedio es la MH. 3. Operaciones: $MH = \\frac{2 \\times 40 \\times 60}{40 + 60} = \\frac{4800}{100} = 48$ km/h. 4. Validez: 48 km/h es menor que la MA (50 km/h). 5. Distractores: 50 km/h resulta de usar erróneamente la MA; 45, 52 y 54 km/h nacen de errores operativos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados dos números positivos 4 y 9, sus promedios son MA = 6,5, MG = 6 y MH = 5,54 aproximadamente. Según la desigualdad entre medias, el orden correcto de menor a mayor es",
+      "opts": [
+        "MA ≤ MG ≤ MH",
+        "MG ≤ MH ≤ MA",
+        "MH ≤ MG ≤ MA",
+        "MH ≤ MA ≤ MG",
+        "MG ≤ MA ≤ MH"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: MA = 6,5, MG = 6 y MH ≈ 5,54. 2. Relación: para datos positivos siempre se cumple $MH \\leq MG \\leq MA$. 3. Operaciones: ordenando numéricamente queda 5,54 ≤ 6 ≤ 6,5. 4. Validez: la MG siempre ocupa la posición intermedia. 5. Distractores: las demás permutaciones invierten o desordenan la jerarquía establecida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista calcula las tres medias de un conjunto de cuatro datos positivos y obtiene exactamente MA = 15, MG = 15 y MH = 15. A partir de este resultado se concluye necesariamente que",
+      "opts": [
+        "los cuatro datos son iguales a 15",
+        "los datos están en progresión",
+        "hay un dato igual a cero",
+        "un dato es mayor que 30",
+        "las tres fórmulas tienen igual expresión"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: MA = MG = MH = 15 para cuatro datos positivos. 2. Relación: las tres medias coinciden únicamente cuando todos los datos son iguales. 3. Operación: si todos valen x, entonces x = 15. 4. Validez: no hay variación entre los datos del grupo. 5. Distractores: si fueran distintos o hubiera un dato mayor a 30, MA superaría estrictamente a MH; un dato cero anula la MG e indefine la MH."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto positivo contiene al menos dos números distintos entre sí.\nI. La MA es estrictamente mayor que la MH.\nII. La MG resulta estrictamente mayor que la MA.\nIII. La MH es el menor de los tres promedios.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: datos positivos no todos iguales. 2. Relación: con datos distintos la desigualdad $MH < MG < MA$ es estricta. 3. Análisis: I es verdadera; II es falsa porque MG nunca supera a MA; III es verdadera. 4. Validez: solo I y III se cumplen. 5. Distractores: aceptar II invierte el orden entre MG y MA."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos números positivos tienen una Media aritmética (MA) igual a 18 y una Media geométrica (MG) igual a 12. Aplicando la identidad entre medias para dos números, su Media armónica (MH) es",
+      "opts": [
+        "6",
+        "10",
+        "9",
+        "8",
+        "15"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: MA = 18 y MG = 12 para dos positivos. 2. Relación: $MG^2 = MA \\times MH$. 3. Operaciones: $12^2 = 18 \\times MH$, luego $144 = 18 \\times MH$, despejando $MH = \\frac{144}{18} = 8$. 4. Validez: cumple $8 < 12 < 18$. 5. Distractores: 6 o 9 resultan de dividir mal; 10 y 15 provienen de restar o promediar erróneamente sin elevar MG al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un problema informa que para dos cantidades positivas MA = 25 y MH = 16, sin revelar cuánto valen las cantidades. La Media geométrica (MG) que se deduce directamente de la identidad es",
+      "opts": [
+        "20",
+        "19",
+        "18",
+        "20,5",
+        "21"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: MA = 25 y MH = 16. 2. Relación: la identidad $MG^2 = MA \\times MH$ halla una media conociendo las otras dos sin requerir los números originales. 3. Operaciones: $MG^2 = 25 \\times 16 = 400$; luego $MG = \\sqrt{400} = 20$. 4. Validez: cumple $16 < 20 < 25$. 5. Distractores: 20,5 es el promedio simple de 25 y 16; 18, 19 y 21 surgen de aproximaciones erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La Media aritmética (MA) de dos números positivos es 13 y su Media geométrica (MG) es 12. Usando la identidad de diferencia de cuadrados, la diferencia positiva entre ambos números es",
+      "opts": [
+        "5",
+        "6",
+        "10",
+        "8",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: MA = 13 y MG = 12. 2. Relación: $MA^2 - MG^2 = \\frac{(a - b)^2}{4}$. 3. Operaciones: $13^2 - 12^2 = 169 - 144 = 25$; luego $(a - b)^2 = 25 \\times 4 = 100$; extrayendo raíz, $a - b = \\sqrt{100} = 10$. 4. Validez: no fue necesario conocer a y b por separado. 5. Distractores: 5 resulta de olvidar multiplicar por 4; 6, 8 y 12 nacen de errores de despeje."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos números positivos se sabe que MA = 15 y MG = 12. Si se suma la Media armónica (MH) con la diferencia positiva entre ambos números, el resultado obtenido es",
+      "opts": [
+        "24,6",
+        "26,4",
+        "27,6",
+        "28,6",
+        "30,0"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallar MH usando $MG^2 = MA \\times MH$: $12^2 = 15 \\times MH$, entonces $MH = \\frac{144}{15} = 9,6$. 2. Hallar la diferencia usando $MA^2 - MG^2 = \\frac{(a - b)^2}{4}$: $15^2 - 12^2 = 225 - 144 = 81$, luego $(a - b)^2 = 81 \\times 4 = 324$, así $a - b = \\sqrt{324} = 18$. 3. Sumar ambos resultados: $9,6 + 18 = 27,6$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un grupo A de 10 estudiantes tiene promedio 12 y un grupo B de 15 estudiantes tiene promedio 17. Luego se suman 3 puntos a cada uno de los 25 estudiantes.",
+      "proposiciones": [
+        {
+          "texto": "Antes del aumento, el promedio general de los 25 estudiantes es 15.",
+          "correct": true
+        },
+        {
+          "texto": "Antes del aumento, el promedio general coincide con la media simple de 12 y 17.",
+          "correct": false
+        },
+        {
+          "texto": "Después de sumar 3 puntos a cada uno, el promedio general es 18.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Calcular el promedio ponderado inicial: $MP = \\frac{10 \\times 12 + 15 \\times 17}{10 + 15} = \\frac{120 + 255}{25} = \\frac{375}{25} = 15$ (proposición 1 verdadera). 2. La media simple de 12 y 17 sería 14,5, distinta de 15 por los distintos pesos (proposición 2 falsa). 3. Sumar la constante 3 a todos aumenta el promedio en 3: $15 + 3 = 18$ (proposición 3 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un móvil recorre dos tramos de igual distancia a 20 km/h y 80 km/h. Su velocidad promedio es la ___1___ y vale ___2___ km/h. Además, la Media geométrica es ___3___ y se cumple MH < MG < MA.",
+      "opts": [
+        [
+          "MH",
+          "32",
+          "40"
+        ],
+        [
+          "MA",
+          "50",
+          "40"
+        ],
+        [
+          "MH",
+          "40",
+          "32"
+        ],
+        [
+          "MG",
+          "32",
+          "50"
+        ],
+        [
+          "MA",
+          "32",
+          "40"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Al ser tramos de igual distancia, la velocidad promedio corresponde a la Media armónica (MH). 2. Operando: $MH = \\frac{2 \\times 20 \\times 80}{20 + 80} = \\frac{3200}{100} = 32$ km/h. 3. La Media geométrica es $MG = \\sqrt{20 \\times 80} = \\sqrt{1600} = 40$, verificándose $32 < 40 < 50$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco bonos en progresión aritmética son 4, 8, 12, 16 y 20 dólares. Si cada bono se duplica y luego se aumenta en 5 dólares, el nuevo promedio de los bonos es",
+      "opts": [
+        "24",
+        "26",
+        "28",
+        "29",
+        "34"
+      ],
+      "correct": 3,
+      "explicacion": "1. En una progresión aritmética, la MA inicial es el promedio de extremos: $MA = \\frac{4 + 20}{2} = 12$. 2. Al duplicar cada bono, el promedio se multiplica por 2: $12 \\times 2 = 24$. 3. Al sumar la constante 5 a todos, el promedio aumenta en 5: $24 + 5 = 29$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada operación o propiedad con el resultado que produce para los números positivos 4 y 9.",
+      "columnaA": [
+        "1. Media aritmética de 4 y 9",
+        "2. Media geométrica de 4 y 9",
+        "3. Producto MA × MH"
+      ],
+      "columnaB": [
+        "a) 36",
+        "b) 6,5",
+        "c) 6"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. $MA = \\frac{4 + 9}{2} = 6,5$ (1b). 2. $MG = \\sqrt{4 \\times 9} = \\sqrt{36} = 6$ (2c). 3. Por la identidad para dos positivos, $MA \\times MH = MG^2 = 6^2 = 36$ (3a). Resultado correcto: 1b - 2c - 3a."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno obtuvo 10 (peso 2), 14 (peso 3) y 18 (peso 5). Si el profesor sube 1 punto a cada una de las tres calificaciones, el nuevo promedio ponderado será",
+      "opts": [
+        "15,0",
+        "15,2",
+        "16,0",
+        "18,2",
+        "16,2"
+      ],
+      "correct": 4,
+      "explicacion": "1. Hallar el promedio ponderado inicial: $MP = \\frac{10 \\times 2 + 14 \\times 3 + 18 \\times 5}{2 + 3 + 5} = \\frac{20 + 42 + 90}{10} = \\frac{152}{10} = 15,2$. 2. Al sumar 1 punto a cada dato, el numerador aumenta en la suma de pesos (10), por lo que el promedio aumenta en 1: $15,2 + 1 = 16,2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ciclista sube una cuesta a 30 km/h y la baja por el mismo camino a 60 km/h.\nI. La velocidad promedio de todo el recorrido es 45 km/h.\nII. La velocidad promedio es la Media armónica y vale 40 km/h.\nIII. La Media aritmética de ambas velocidades es mayor que la velocidad promedio.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como las distancias de subida y bajada son iguales, se usa MH: $MH = \\frac{2 \\times 30 \\times 60}{30 + 60} = \\frac{3600}{90} = 40$ km/h (I es falsa, II es verdadera). 2. La MA es $\\frac{30 + 60}{2} = 45$ km/h, y 45 > 40 (III es verdadera). 3. Correctos: II y III."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere el conjunto de cuatro números positivos {2; 4; 8; 16}.",
+      "proposiciones": [
+        {
+          "texto": "Cualquier promedio del conjunto debe estar entre 2 y 16.",
+          "correct": true
+        },
+        {
+          "texto": "La Media aritmética del conjunto es 7,5.",
+          "correct": true
+        },
+        {
+          "texto": "La Media armónica es mayor que la Media geométrica.",
+          "correct": false
+        },
+        {
+          "texto": "Si se añade un dato igual a 0, la Media geométrica sigue siendo positiva.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Por cota general, menor dato ≤ promedio ≤ mayor dato: entre 2 y 16 (verdadera). 2. $MA = \\frac{2 + 4 + 8 + 16}{4} = \\frac{30}{4} = 7,5$ (verdadera). 3. Con datos distintos, $MH < MG < MA$, nunca MH > MG (falsa). 4. Un cero anula el producto y la MG no aplica con cero (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si dos números positivos cumplen MA = 20 y MH = 12,8, entonces $MG^2$ vale ___1___, su Media geométrica es ___2___ y la diferencia positiva entre ambos números es ___3___.",
+      "opts": [
+        [
+          "256",
+          "16",
+          "24"
+        ],
+        [
+          "256",
+          "16",
+          "12"
+        ],
+        [
+          "16",
+          "256",
+          "24"
+        ],
+        [
+          "400",
+          "20",
+          "24"
+        ],
+        [
+          "256",
+          "18",
+          "24"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Por la identidad $MG^2 = MA \\times MH$: $MG^2 = 20 \\times 12,8 = 256$. 2. Extrayendo raíz cuadrada: $MG = \\sqrt{256} = 16$. 3. Por $MA^2 - MG^2 = \\frac{(a - b)^2}{4}$: $20^2 - 16^2 = 400 - 256 = 144$; $(a - b)^2 = 144 \\times 4 = 576$; $a - b = \\sqrt{576} = 24$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller tiene 12 operarios que ganan en promedio 50 soles y 8 técnicos que ganan en promedio 60 soles. Si todos reciben un aumento del 10 %, es decir, su pago se multiplica por 1,1, el nuevo promedio general es",
+      "opts": [
+        "55,0",
+        "57,2",
+        "58,4",
+        "59,4",
+        "60,5"
+      ],
+      "correct": 3,
+      "explicacion": "1. Promedio ponderado inicial: $MP = \\frac{12 \\times 50 + 8 \\times 60}{12 + 8} = \\frac{600 + 480}{20} = \\frac{1080}{20} = 54$ soles. 2. Al multiplicar cada sueldo por la constante 1,1, el promedio también se multiplica por 1,1: $54 \\times 1,1 = 59,4$ soles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos números positivos tienen Media aritmética 15 y su diferencia positiva es 18. Combinando las dos identidades para dos números, el valor de su Media armónica (MH) es",
+      "opts": [
+        "8,4",
+        "9,6",
+        "9,0",
+        "10,8",
+        "12,0"
+      ],
+      "correct": 1,
+      "explicacion": "1. Usar $MA^2 - MG^2 = \\frac{(a - b)^2}{4}$: $15^2 - MG^2 = \\frac{18^2}{4}$, entonces $225 - MG^2 = \\frac{324}{4} = 81$. 2. Despejar $MG^2$: $MG^2 = 225 - 81 = 144$ (de donde MG = 12). 3. Usar $MG^2 = MA \\times MH$: $144 = 15 \\times MH$, luego $MH = \\frac{144}{15} = 9,6$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un auto viaja de A a B a 40 km/h y regresa de B a A a 120 km/h. Un estudiante calcula la velocidad promedio sumando ambas y dividiendo entre 2.\nI. El estudiante obtuvo 80 km/h al usar erróneamente la MA.\nII. La velocidad promedio correcta es la MH y vale 60 km/h.\nIII. La diferencia entre el valor erróneo y el correcto es 20 km/h.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. El estudiante calculó $MA = \\frac{40 + 120}{2} = 80$ km/h, lo cual es incorrecto para tramos de igual distancia (I verdadera). 2. El valor correcto es $MH = \\frac{2 \\times 40 \\times 120}{40 + 120} = \\frac{9600}{160} = 60$ km/h (II verdadera). 3. La diferencia es $80 - 60 = 20$ km/h (III verdadera). 4. Todas son correctas."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Para el conjunto de tres números positivos {3; 6; 12}, relacione cada tipo de promedio con su valor exacto.",
+      "columnaA": [
+        "1. Media aritmética (MA)",
+        "2. Media geométrica (MG)",
+        "3. Media armónica (MH)"
+      ],
+      "columnaB": [
+        "a) 36/7",
+        "b) 7",
+        "c) 6"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1a - 2b - 3c"
+      ],
+      "correct": 2,
+      "explicacion": "1. $MA = \\frac{3 + 6 + 12}{3} = \\frac{21}{3} = 7$ (1b). 2. $MG = \\sqrt[3]{3 \\times 6 \\times 12} = \\sqrt[3]{216} = 6$ (2c). 3. $MH = \\frac{3}{1/3 + 1/6 + 1/12} = \\frac{3}{7/12} = \\frac{36}{7}$ (3a). Se verifica $36/7 < 6 < 7$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La progresión aritmética 10, 14, 18, 22 y 26 tiene MA igual a ___1___ por sus extremos. Si se reemplaza 26 por 41, la suma aumenta en ___2___ y el nuevo promedio sube a ___3___.",
+      "opts": [
+        [
+          "18",
+          "15",
+          "21"
+        ],
+        [
+          "18",
+          "15",
+          "20"
+        ],
+        [
+          "19",
+          "15",
+          "21"
+        ],
+        [
+          "18",
+          "41",
+          "21"
+        ],
+        [
+          "15",
+          "18",
+          "21"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. En progresión aritmética, $MA = \\frac{10 + 26}{2} = 18$. 2. Al cambiar 26 por 41, la suma aumenta en $41 - 26 = 15$. 3. Dividiendo ese aumento entre los 5 datos, el promedio aumenta en $\\frac{15}{5} = 3$, quedando $18 + 3 = 21$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se evalúan dos datos positivos, 4 y 16, asignando peso w = 5 a cada uno.",
+      "proposiciones": [
+        {
+          "texto": "La Media ponderada obtenida es igual a la Media aritmética de 4 y 16.",
+          "correct": true
+        },
+        {
+          "texto": "El resultado de la Media ponderada es 10.",
+          "correct": true
+        },
+        {
+          "texto": "Su Media geométrica es mayor que 10.",
+          "correct": false
+        },
+        {
+          "texto": "Su Media armónica es igual a 6,4.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Cuando todos los pesos son iguales, $MP = \\frac{4 \\times 5 + 16 \\times 5}{5 + 5} = \\frac{100}{10} = 10$, igual a $MA = \\frac{4 + 16}{2} = 10$ (1 y 2 verdaderas). 2. $MG = \\sqrt{4 \\times 16} = 8 < 10$ (3 falsa). 3. $MH = \\frac{2 \\times 4 \\times 16}{4 + 16} = \\frac{128}{20} = 6,4$ (4 verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos números positivos distintos tienen MA = 17 y MG = 15. Hallando su suma y su diferencia positiva, el producto de la suma por la diferencia es",
+      "opts": [
+        "256",
+        "272",
+        "512",
+        "544",
+        "612"
+      ],
+      "correct": 3,
+      "explicacion": "1. De $MA = \\frac{a + b}{2} = 17$, se obtiene la suma $a + b = 34$. 2. De $MA^2 - MG^2 = \\frac{(a - b)^2}{4}$: $17^2 - 15^2 = 289 - 225 = 64$, luego $(a - b)^2 = 64 \\times 4 = 256$, así $a - b = 16$. 3. Multiplicar suma por diferencia: $34 \\times 16 = 544$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para tres números positivos a, b y c se cumple que MA = MG = MH = 12.\nI. Necesariamente a = b = c = 12.\nII. Si se suma 4 a cada número, el nuevo conjunto tiene MA = MG = MH = 16.\nIII. Si en vez de sumar se multiplica cada número por 0, la MH sigue siendo 0.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Las tres medias coinciden solo si todos los datos son iguales, entonces a = b = c = 12 (I verdadera). 2. Al sumar 4, los tres datos valen 16 y nuevamente coinciden en 16 (II verdadera). 3. Multiplicar por 0 produce ceros, lo cual invalida la MH por exigir números no nulos (III falsa). 4. Correctos: I y II."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un investigador compara las condiciones de validez y propiedades de MA, MG y MH sobre un conjunto de datos reales.",
+      "proposiciones": [
+        {
+          "texto": "La Media aritmética es la única de las tres que admite el cero y valores negativos sin restricción.",
+          "correct": true
+        },
+        {
+          "texto": "Si dos datos son positivos y distintos, MG siempre es mayor que MH.",
+          "correct": true
+        },
+        {
+          "texto": "En conjuntos muy dispersos, la Media geométrica da mayor peso al valor más grande.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. La MA admite cualquier número real; la MG exige positivos y la MH exige no nulos (proposición 1 verdadera). 2. Con datos positivos distintos se cumple $MH < MG < MA$ (proposición 2 verdadera). 3. La MG da mayor peso a los valores pequeños en conjuntos dispersos (proposición 3 falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para los números positivos 18 y 2, se obtiene MA = ___1___, MG = ___2___ y MH = ___3___. Además, el valor de $MA^2 - MG^2$ es ___4___.",
+      "opts": [
+        [
+          "10",
+          "6",
+          "4,0",
+          "64"
+        ],
+        [
+          "10",
+          "6",
+          "3,6",
+          "16"
+        ],
+        [
+          "6",
+          "10",
+          "3,6",
+          "64"
+        ],
+        [
+          "10",
+          "3,6",
+          "6",
+          "64"
+        ],
+        [
+          "10",
+          "6",
+          "3,6",
+          "64"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. $MA = \\frac{18 + 2}{2} = 10$. 2. $MG = \\sqrt{18 \\times 2} = \\sqrt{36} = 6$. 3. $MH = \\frac{2 \\times 18 \\times 2}{18 + 2} = \\frac{72}{20} = 3,6$. 4. $MA^2 - MG^2 = 10^2 - 6^2 = 100 - 36 = 64$, comprobable como $\\frac{(18 - 2)^2}{4} = \\frac{256}{4} = 64$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación con el criterio matemático y resultado que le corresponde.",
+      "columnaA": [
+        "1. Todos los datos positivos valen 12",
+        "2. Tramos de igual distancia a 40 y 60 km/h",
+        "3. Centro multiplicativo de 4 y 9"
+      ],
+      "columnaB": [
+        "a) MG = 6",
+        "b) MA = MG = MH = 12",
+        "c) MH = 48"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Si todos los datos valen 12, las tres medias coinciden en 12 (1b). 2. En tramos de igual distancia a 40 y 60 km/h, $MH = \\frac{2 \\times 40 \\times 60}{40 + 60} = 48$ (2c). 3. Para 4 y 9, el centro multiplicativo es $MG = \\sqrt{4 \\times 9} = 6$ (3a). Resultado: 1b - 2c - 3a."
+    }
+  ]
+}

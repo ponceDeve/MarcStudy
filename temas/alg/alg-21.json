@@ -1,0 +1,870 @@
+{
+  "curso": "Álgebra",
+  "tema": "Máximo Común Divisor de polinomios y Mínimo Común Múltiplo de polinomios",
+  "glosario": {
+    "Polinomio": "Expresión algebraica formada por términos con variables.",
+    "Factor primo": "Factor polinomio que no admite nueva descomposición.",
+    "Exponente": "Número que indica cuántas veces se multiplica.",
+    "Grado": "Mayor exponente de la variable en polinomio.",
+    "Divisor": "Polinomio que divide a otro sin residuo.",
+    "Múltiplo": "Polinomio divisible exactamente entre otro dado.",
+    "Residuo": "Polinomio sobrante al efectuar una división inexacta.",
+    "Resto nulo": "Residuo igual a cero en división exacta.",
+    "Fracción algebraica": "División indicada entre dos expresiones polinómicas.",
+    "Irreductible": "Fracción algebraica que no puede simplificarse más.",
+    "Factorización": "Descomposición de polinomio en producto de factores."
+  },
+  "theory": [
+    {
+      "titulo": "Máximo Común Divisor",
+      "puntos": [
+        {
+          "texto": "El «Máximo Común Divisor (MCD)» es el polinomio común de mayor grado.",
+          "explicacion": "Divide exactamente a cada uno de los polinomios dados sin dejar residuo. Al elegir el mayor grado posible entre los divisores comunes, recoge toda la parte compartida por las expresiones."
+        },
+        {
+          "texto": "Hallar el MCD exige descomponer cada polinomio mediante «factorización».",
+          "explicacion": "Antes de seleccionar los factores, cada expresión debe quedar expresada en factores primos. Sin esa descomposición previa no se distingue con certeza qué factores comparten los polinomios."
+        },
+        {
+          "texto": "El MCD multiplica solo los «factores primos comunes» con menor exponente.",
+          "explicacion": "Únicamente se eligen los factores presentes en todos los polinomios, tomando su potencia más baja. Funciona porque ese menor exponente asegura que el resultado divida exactamente a cada expresión sin excederla."
+        },
+        {
+          "texto": "El MCD permite simplificar «fracciones algebraicas» y hallar divisores comunes.",
+          "explicacion": "Se aplica cuando se busca reducir una fracción algebraica dividiendo sus términos por el mayor factor compartido. Así se conserva el valor de la expresión con polinomios de menor grado."
+        }
+      ]
+    },
+    {
+      "titulo": "Mínimo Común Múltiplo",
+      "puntos": [
+        {
+          "texto": "El «Mínimo Común Múltiplo (MCM)» tiene el menor grado divisible.",
+          "explicacion": "Es el polinomio común que puede dividirse exactamente entre cada polinomio dado. Buscar el menor grado posible evita agregar factores innecesarios que solo agrandarían la expresión."
+        },
+        {
+          "texto": "Hallar el MCM exige descomponer primero cada polinomio en «factores primos».",
+          "explicacion": "La descomposición previa permite identificar todos los factores presentes y sus exponentes en cada expresión. Sin este paso no puede construirse el múltiplo común de menor grado."
+        },
+        {
+          "texto": "El MCM multiplica factores comunes y no comunes con «mayor exponente».",
+          "explicacion": "Se incluye cada factor primo que aparezca en al menos un polinomio, elevado a su potencia más alta. Funciona porque así contiene cada factor necesario con potencia suficiente para ser divisible por todos."
+        },
+        {
+          "texto": "El MCM se aplica en «sumas de fracciones» y ecuaciones fraccionarias.",
+          "explicacion": "Cuando los denominadores son distintos, proporciona el mínimo común denominador. Esto permite sumar fracciones algebraicas o trabajar ecuaciones fraccionarias usando el menor grado común posible."
+        }
+      ]
+    },
+    {
+      "titulo": "Polinomios primos entre sí",
+      "puntos": [
+        {
+          "texto": "Dos polinomios son «primos entre sí (PESI)» si su MCD es 1.",
+          "explicacion": "En este caso el MCD también puede ser ±1. Significa que ambos polinomios no comparten ningún factor primo no constante que los divida de manera exacta."
+        },
+        {
+          "texto": "Si son PESI dos a dos, su MCM es su «producto».",
+          "explicacion": "Al no existir factores comunes repetidos entre pares de polinomios, todos los factores resultan no comunes. Por esa razón, el mínimo común múltiplo equivale directamente a multiplicar las expresiones."
+        },
+        {
+          "texto": "Una fracción con términos PESI es «irreductible» y no se simplifica.",
+          "explicacion": "Como numerador y denominador carecen de un factor común distinto de 1 o ±1, no existe un divisor común de mayor grado que permita reducir la fracción algebraica."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema del producto",
+      "puntos": [
+        {
+          "texto": "Para dos polinomios, «MCD(A;B) × MCM(A;B) = A(x) × B(x)».",
+          "explicacion": "Esta igualdad vincula el producto de dos polinomios con el producto de su máximo común divisor y su mínimo común múltiplo. Permite relacionar las cuatro expresiones cuando una de ellas falta."
+        },
+        {
+          "texto": "Esta relación solo aplica a «dos polinomios», nunca a más.",
+          "explicacion": "El caso límite impide extender la fórmula directamente a tres o más polinomios. Con más de dos expresiones, la igualdad deja de cumplirse como propiedad general."
+        },
+        {
+          "texto": "Un término faltante se obtiene dividiendo el «producto» entre los conocidos.",
+          "explicacion": "Si se conocen tres de los cuatro elementos de la igualdad, el cuarto se despeja mediante una división entre el producto correspondiente y el término conocido."
+        }
+      ]
+    },
+    {
+      "titulo": "Divisiones sucesivas",
+      "puntos": [
+        {
+          "texto": "El «algoritmo de Euclides» divide el mayor grado entre el menor.",
+          "explicacion": "Se aplica cuando conviene hallar el MCD de dos polinomios sin factorizarlos previamente. El grado determina qué expresión inicia como dividendo y cuál como divisor."
+        },
+        {
+          "texto": "Las divisiones sucesivas exigen «ordenar ambos polinomios» según una variable.",
+          "explicacion": "Antes de iniciar la división, conviene disponer los términos respecto a la misma variable. Esto permite comparar correctamente los grados del dividendo y del divisor en cada etapa."
+        },
+        {
+          "texto": "Si la primera división es exacta, el «divisor» es el MCD.",
+          "explicacion": "Cuando el residuo inicial es nulo, el divisor divide exactamente al dividendo y a sí mismo. Por no existir otro divisor común de mayor grado, ese divisor constituye el MCD."
+        },
+        {
+          "texto": "Si la división es inexacta, se divide «divisor entre residuo».",
+          "explicacion": "En cada nueva etapa el divisor anterior ocupa el lugar del dividendo y el residuo pasa a ser divisor. Este intercambio se repite hasta obtener un resto nulo."
+        },
+        {
+          "texto": "Al obtener resto nulo, el MCD es el «último divisor usado».",
+          "explicacion": "La secuencia se detiene cuando aparece una división exacta. El divisor que produjo ese resto nulo es el mayor factor común que divide a los polinomios originales."
+        },
+        {
+          "texto": "El MCD coincide entre «dividendo, divisor y residuo».",
+          "explicacion": "Esta propiedad explica por qué funciona el método de las divisiones sucesivas. Al sustituir el par original por el divisor y su residuo, el MCD se mantiene inalterado."
+        }
+      ]
+    },
+    {
+      "titulo": "Diferencia de polinomios",
+      "puntos": [
+        {
+          "texto": "La «diferencia» entre dos polinomios coincide con el MCD o lo contiene.",
+          "explicacion": "Al restar dos polinomios, el resultado conserva como factor todo divisor común que ambos compartan. Por eso la expresión obtenida puede ser exactamente el MCD o contenerlo."
+        },
+        {
+          "texto": "Esta propiedad ocurre cuando no son «primos entre sí».",
+          "explicacion": "Es la condición de uso necesaria para aplicar la propiedad: ambos polinomios deben compartir al menos un factor no constante. Si fueran PESI, la diferencia no contendría ese factor común."
+        },
+        {
+          "texto": "La resta sirve para detectar «divisores comunes» como atajo.",
+          "explicacion": "Cuando los polinomios originales son difíciles de comparar directamente, revisar su diferencia facilita reconocer qué factor común aparece en ambos."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara dos depósitos cuya capacidad está modelada por P(x) = $(x+1)^2(x-2)$ y Q(x) = $(x+1)(x-2)^3$. Para dividir ambos exactamente usando el mayor bloque común posible, el polinomio que corresponde a dicho bloque es",
+      "opts": [
+        "$(x+1)(x-2)$",
+        "$(x+1)^2(x-2)^3$",
+        "$(x+1)^2(x-2)$",
+        "$(x+1)(x-2)^3$",
+        "$(x+1)(x-2)^2$"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos relevantes son los factores primos comunes (x+1) y (x-2) en P(x) y Q(x). El MCD es el polinomio común de mayor grado que divide exactamente a ambos, tomando el menor exponente de cada factor común: $(x+1)^1(x-2)^1 = (x+1)(x-2)$. El distractor $(x+1)^2(x-2)^3$ corresponde al MCM; los demás toman exponentes mayores que el mínimo o mezclan un exponente intermedio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el MCD de dos polinomios desarrollados P(x) = $x^2 - 1$ y Q(x) = $x^2 - 3x + 2$, un estudiante intenta comparar directamente sus coeficientes sin reescribirlos. Según la teoría, el paso indispensable previo para seleccionar los factores del MCD consiste en",
+      "opts": [
+        "descomponer ambos en factores primos",
+        "sumar los términos de igual grado",
+        "evaluar ambos polinomios en cero",
+        "multiplicar ambos polinomios entre sí",
+        "igualar el término independiente a uno"
+      ],
+      "correct": 0,
+      "explicacion": "Se necesita determinar el MCD a partir de dos polinomios no factorizados. La regla exige descomponer primero cada polinomio mediante factorización en factores primos; así P(x) = (x-1)(x+1) y Q(x) = (x-1)(x-2), revelando el factor común (x-1). Sumar términos, evaluar en cero, multiplicar los polinomios o alterar el término independiente no identifica los factores primos compartidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al factorizar tres expresiones algebraicas se obtiene A(x) = $(x+2)^3(x-1)^2$, B(x) = $(x+2)(x-1)^4(x+5)$ y C(x) = $(x+2)^2(x-1)^3(x+5)^2$. Para garantizar que un polinomio divida exactamente a los tres a la vez, la expresión que representa al MCD es",
+      "opts": [
+        "$(x+2)^3(x-1)^4(x+5)^2$",
+        "$(x+2)(x-1)^2$",
+        "$(x+2)(x-1)^2(x+5)$",
+        "$(x+2)^2(x-1)^3$",
+        "$(x+2)(x-1)$"
+      ],
+      "correct": 1,
+      "explicacion": "Los únicos factores primos comunes a A, B y C son (x+2) y (x-1); el factor (x+5) falta en A. Tomando el menor exponente de cada factor común se obtiene MCD = $(x+2)^1(x-1)^2$. Incluir (x+5) ignora que no divide a A; elegir exponentes altos produce el MCM o un polinomio que no divide a alguno de los dados; usar $(x+2)(x-1)$ no alcanza el mayor grado común."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al uso del MCD para simplificar una fracción algebraica cuyos términos son P(x) = $(x+3)^2(x-2)$ y Q(x) = $(x+3)(x-2)^2$, analice los siguientes enunciados:\\nI. Dividir ambos términos por $(x+3)(x-2)$ reduce la fracción.\\nII. El valor de la fracción se conserva al simplificar.\\nIII. Dividir por $(x+3)^2(x-2)$ deja un cociente polinómico exacto en Q(x).\\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "El MCD de P(x) y Q(x) es $(x+3)(x-2)$. I es correcto porque dividir ambos términos por su MCD reduce la fracción al mayor factor compartido. II es correcto porque simplificar por un factor común conserva el valor de la fracción con menor grado. III es falso porque $(x+3)^2$ no divide exactamente a Q(x), donde el exponente de (x+3) es 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se requiere un polinomio común que sea divisible exactamente por P(x) = $(x-1)^2(x+4)$ y Q(x) = $(x-1)(x+4)^2$, pero que tenga el menor grado posible para no agregar factores innecesarios. El grado de dicho polinomio es",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 2,
+      "explicacion": "El polinomio común de menor grado divisible por ambos es el MCM. Para P y Q, los factores comunes y no comunes con mayor exponente dan MCM = $(x-1)^2(x+4)^2$, cuyo grado es 2 + 2 = 4. El valor 2 corresponde al grado del MCD; 3 es el grado de cada polinomio por separado; 5 y 6 resultan de sumar exponentes incorrectamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita el MCM de P(x) = $x^2 - 4$ y Q(x) = $x^2 + 4x + 4$. Si multiplica directamente P(x) × Q(x), obtiene grado 4, aunque el MCM tiene grado 3. El paso que omitió antes de elegir factores fue",
+      "opts": [
+        "descomponer primero en factores primos",
+        "restar los polinomios antes de dividir",
+        "ordenar solo el término independiente",
+        "dividir los coeficientes principales entre dos",
+        "cambiar los signos de ambos polinomios"
+      ],
+      "correct": 0,
+      "explicacion": "Al factorizar primero en factores primos se obtiene P(x) = (x-2)(x+2) y Q(x) = $(x+2)^2$. Así se identifica el factor común (x+2) y se construye el MCM = $(x-2)(x+2)^2$ de grado 3. Multiplicar sin factorizar duplica el factor común. Los otros pasos no corresponden a la regla previa exigida para hallar el MCM."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados los polinomios factorizados A(x) = $(x+1)^3(x-2)$, B(x) = $(x+1)(x-2)^2(x+5)$ y C(x) = $(x-2)^3(x+5)^2$, el polinomio que corresponde a su MCM es",
+      "opts": [
+        "$(x-2)$",
+        "$(x+1)(x-2)^2(x+5)$",
+        "$(x+1)^3(x-2)^3(x+5)^2$",
+        "$(x+1)^3(x-2)(x+5)^2$",
+        "$(x+1)^4(x-2)^6(x+5)^3$"
+      ],
+      "correct": 2,
+      "explicacion": "Para el MCM se toman todos los factores primos, comunes y no comunes, elevados a su mayor exponente: (x+1) con 3, (x-2) con 3 y (x+5) con 2. La opción $(x-2)$ corresponde al MCD; las demás olvidan el mayor exponente en algún factor o suman exponentes como si se multiplicaran los tres polinomios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea sumar tres fracciones algebraicas con denominadores distintos P(x) = $(x+1)^2$, Q(x) = $(x+1)(x-3)$ y R(x) = $(x-3)^2$. Analice las siguientes afirmaciones:\\nI. El MCM de los denominadores aporta el mínimo común denominador.\\nII. Dicho denominador común tiene grado 4.\\nIII. Basta usar el MCD $(x+1)(x-3)$ como denominador común.\\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta porque el MCM de denominadores distintos entrega el mínimo común denominador para sumar fracciones algebraicas. II es correcta porque MCM = $(x+1)^2(x-3)^2$, de grado 2 + 2 = 4. III es falsa porque los términos de P, Q y R no comparten $(x+1)(x-3)$ como múltiplo común ni siquiera tienen un factor común a los tres."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar los polinomios P(x) = (x+2)(x+5) y Q(x) = (x-1)(x+3) se comprueba que no comparten ningún factor primo no constante. Por esta razón, el valor que describe su MCD es",
+      "opts": [
+        "0",
+        "1",
+        "(x+2)",
+        "(x-1)",
+        "el producto P(x) × Q(x)"
+      ],
+      "correct": 1,
+      "explicacion": "Dos polinomios son primos entre sí (PESI) cuando no comparten factores primos no constantes, lo cual equivale a que su MCD sea 1 (o ±1). El valor 0 no puede dividir polinomios; los factores (x+2) y (x-1) no son comunes; el producto P(x) × Q(x) corresponde a su MCM, no al MCD."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres sensores tienen periodos polinómicos A(x) = x+1, B(x) = x+2 y C(x) = x+3, que son PESI dos a dos. Si se busca su MCM evaluado en x = 1, el valor obtenido es",
+      "opts": [
+        "6",
+        "12",
+        "18",
+        "24",
+        "36"
+      ],
+      "correct": 3,
+      "explicacion": "Como A, B y C son PESI dos a dos, su MCM es el producto directo: (x+1)(x+2)(x+3). Al evaluar en x = 1 se obtiene 2 × 3 × 4 = 24. El valor 6 proviene de evaluar en x = 0; 12 y 18 omiten un factor o usan un valor incorrecto; 36 multiplica por error una expresión adicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la fracción algebraica cuyo numerador es P(x) = x+4 y cuyo denominador es Q(x) = x-5, ambos PESI, la decisión correcta respecto a su simplificación es",
+      "opts": [
+        "no puede simplificarse por ser irreductible",
+        "dividir ambos por el factor común x",
+        "simplificar restando 4 y 5 directamente",
+        "multiplicar ambos términos por su MCM",
+        "reemplazar ambos términos por el número cero"
+      ],
+      "correct": 0,
+      "explicacion": "Cuando el numerador y el denominador son PESI, carecen de un factor común distinto de 1 o ±1. Por tanto, la fracción es irreductible y no admite simplificación. La variable x no es factor de ninguno de los dos polinomios y las demás acciones alteran el valor de la fracción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen dos polinomios A(x) y B(x) tales que en x = 3 se cumple A(3) = 16, B(3) = 4 y MCD(A;B) evaluado en x = 3 es 4. Considere:\\nI. Se cumple MCD(A;B) × MCM(A;B) = A(x) × B(x).\\nII. En x = 3, el MCM vale 16.\\nIII. En x = 3, el MCM vale 64.\\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta por el teorema del producto para dos polinomios. II es correcta porque 4 × MCM(3) = 16 × 4 = 64, de donde MCM(3) = 16. III es falsa porque 64 es el producto total A(3) × B(3), no el valor del MCM."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno quiere aplicar la igualdad MCD(A;B;C) × MCM(A;B;C) = A(x) × B(x) × C(x) para tres polinomios cualesquiera. La evaluación correcta de ese intento es que",
+      "opts": [
+        "solo vale para exactamente dos polinomios",
+        "funciona solo si son de igual grado",
+        "es válida para cualquier número de polinomios",
+        "requiere sumar primero los tres polinomios",
+        "aplica solo cuando todos son irreductibles"
+      ],
+      "correct": 0,
+      "explicacion": "El teorema del producto tiene como condición límite aplicarse únicamente a dos polinomios, nunca a tres o más. Con tres o más expresiones, el producto del MCD y MCM ya no equivale en general al producto de todos los polinomios dados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos polinomios A(x) y B(x), se sabe que MCD = x+2, MCM = (x+2)(x-1)(x+3) y A(x) = (x+2)(x-1). El valor numérico de B(x) evaluado en x = 2 es",
+      "opts": [
+        "4",
+        "10",
+        "16",
+        "20",
+        "24"
+      ],
+      "correct": 3,
+      "explicacion": "Por el teorema del producto, B(x) = [MCD × MCM] / A(x) = [(x+2)(x+2)(x-1)(x+3)] / [(x+2)(x-1)] = (x+2)(x+3). Evaluando en x = 2 se obtiene (2+2)(2+3) = 4 × 5 = 20. El valor 4 es solo MCD(2); 16 y 24 provienen de sustituir mal un factor o multiplicar incorrectamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea hallar el MCD de P(x) = $x^3 - 1$ y Q(x) = $x^2 - 1$ sin factorizarlos previamente, aplicando el algoritmo de Euclides. El planteamiento inicial correcto consiste en",
+      "opts": [
+        "dividir P(x) entre Q(x) por mayor grado",
+        "dividir Q(x) entre P(x) por menor grado",
+        "multiplicar ambos polinomios y restar uno",
+        "evaluar ambos polinomios en el mismo número",
+        "tomar el término constante como divisor inicial"
+      ],
+      "correct": 0,
+      "explicacion": "El algoritmo de Euclides divide el polinomio de mayor grado entre el de menor grado para iniciar las divisiones sucesivas. Como P(x) tiene grado 3 y Q(x) tiene grado 2, se divide P(x) entre Q(x). Invertir el orden no permite efectuar la división polinómica estándar del método."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Antes de aplicar divisiones sucesivas entre A(x) = $2x - 1 + x^3$ y B(x) = $-1 + x^2$, la acción necesaria para comparar correctamente los grados en cada etapa es",
+      "opts": [
+        "ordenar ambos según la variable x",
+        "eliminar el término independiente en ambos",
+        "convertir ambos en fracciones irreductibles",
+        "multiplicar B(x) por dos antes de dividir",
+        "separar los coeficientes positivos de negativos"
+      ],
+      "correct": 0,
+      "explicacion": "Las divisiones sucesivas exigen ordenar ambos polinomios según una misma variable antes de dividir. Esto permite identificar con claridad el mayor grado del dividendo y del divisor en cada paso del procedimiento. Las otras acciones alteran los polinomios o no ordenan sus grados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al efectuar la primera división entre A(x) = $x^3 + 2x^2 - x - 2$ y B(x) = $x^2 - 1$, el cociente es x+2 y el residuo es cero. Analice:\\nI. La primera división resulta exacta.\\nII. El MCD entre A(x) y B(x) es $x^2 - 1$.\\nIII. Se debe dividir ahora B(x) entre x+2.\\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta porque el residuo inicial es nulo. II es correcta porque, cuando la primera división es exacta, el divisor B(x) = $x^2 - 1$ coincide con el MCD. III es falsa porque el proceso termina al obtener resto nulo y nunca se divide entre el cociente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el algoritmo de Euclides aplicado a A(x) = $x^3 - 1$ y B(x) = $x^2 - 1$, la primera división deja cociente x y residuo r(x) = x-1, distinto de cero. La siguiente división que corresponde realizar es",
+      "opts": [
+        "dividir B(x) entre r(x)",
+        "dividir A(x) entre r(x)",
+        "dividir r(x) entre el cociente x",
+        "dividir A(x) entre el cociente x",
+        "dividir B(x) entre A(x)"
+      ],
+      "correct": 0,
+      "explicacion": "Si la división es inexacta, el algoritmo de Euclides indica dividir el divisor anterior B(x) entre el residuo obtenido r(x). Dividir el dividendo original o usar el cociente no sigue el intercambio exigido entre divisor y residuo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Continuando con A(x) = $x^3 - 1$ y B(x) = $x^2 - 1$, al dividir $x^2 - 1$ entre x-1 se obtiene cociente x+1 y resto nulo. El MCD evaluado en x = 5 es",
+      "opts": [
+        "2",
+        "4",
+        "6",
+        "24",
+        "124"
+      ],
+      "correct": 1,
+      "explicacion": "Al obtener resto nulo, el MCD es el último divisor usado, es decir, x-1. Evaluando en x = 5 se obtiene 5 - 1 = 4. El valor 6 corresponde al cociente x+1 evaluado en 5; 24 y 124 corresponden a B(5) y A(5)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante verifica que al dividir un polinomio A(x) entre B(x) queda un residuo r(x) no nulo. La razón matemática por la cual reemplazar el par (A; B) por (B; r) no altera el MCD es que",
+      "opts": [
+        "el MCD coincide entre dividendo, divisor y residuo",
+        "el residuo siempre tiene grado mayor al divisor",
+        "el cociente elimina todos los factores primos comunes",
+        "los residuos sucesivos siempre son primos entre sí",
+        "el divisor se multiplica por cada nuevo residuo"
+      ],
+      "correct": 0,
+      "explicacion": "El método de las divisiones sucesivas funciona precisamente porque el MCD se conserva entre dividendo, divisor y residuo. Por eso sustituir el par original por el divisor y el residuo mantiene exactamente el mismo MCD hasta llegar al resto nulo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dados A(x) = (x-1)(x+2) y B(x) = (x-1)(x+3), al calcular la diferencia B(x) - A(x) se obtiene x-1. Respecto al MCD(A;B), esta diferencia",
+      "opts": [
+        "coincide exactamente con el MCD",
+        "es siempre igual al MCM",
+        "no guarda relación con divisores comunes",
+        "elimina todo factor común existente",
+        "equivale siempre al producto de ambos"
+      ],
+      "correct": 0,
+      "explicacion": "B(x) - A(x) = (x-1)[(x+3)-(x+2)] = x-1. La propiedad establece que la diferencia entre dos polinomios no primos entre sí coincide con el MCD o lo contiene como factor. En este caso coincide exactamente con MCD(A;B) = x-1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre el uso de la diferencia A(x) - B(x) para detectar el MCD entre dos polinomios, analice:\\nI. Requiere que los polinomios no sean PESI.\\nII. Si fueran PESI, la diferencia aún contendría un factor común no constante.\\nIII. Aplica a cualquier par de polinomios no primos entre sí.\\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "I es correcta porque la condición necesaria es que no sean primos entre sí. II es falsa porque si fueran PESI no compartirían ningún factor común no constante que la resta pueda conservar. III es correcta por tratarse de la condición de uso de la propiedad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando dos polinomios resultan extensos para factorizarlos directamente, un atajo útil para reconocer qué divisor común comparten consiste en",
+      "opts": [
+        "analizar su diferencia para detectar factores",
+        "sumar sus coeficientes de mayor grado",
+        "evaluar el primero en cero y el segundo en uno",
+        "multiplicar ambos por su término independiente",
+        "descartar los términos de grado impar"
+      ],
+      "correct": 0,
+      "explicacion": "La resta sirve como atajo porque conserva todo divisor común presente en ambos polinomios no primos entre sí, facilitando reconocer qué factor aparece en ambos sin comparar directamente las expresiones extensas."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos piezas modulares representadas por P(x) = $(x-1)^3(x+2)^2$ y Q(x) = $(x-1)^2(x+2)^4(x-3)$, se determinan su MCD y su MCM. La suma del grado del MCD con el grado del MCM es",
+      "opts": [
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: Hallar el MCD tomando factores comunes con menor exponente: MCD = $(x-1)^2(x+2)^2$, de grado 2 + 2 = 4.\\nPaso 2: Hallar el MCM tomando factores comunes y no comunes con mayor exponente: MCM = $(x-1)^3(x+2)^4(x-3)$, de grado 3 + 4 + 1 = 8.\\nPaso 3: Sumar ambos grados: 4 + 8 = 12 (coincide con grado(P) + grado(Q) = 5 + 7 = 12)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza dos polinomios factorizados A(x) = $(x+1)^2(x-4)$ y B(x) = $(x+3)(x-5)$. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "A(x) y B(x) son primos entre sí (PESI).",
+          "correct": true
+        },
+        {
+          "texto": "Su MCM equivale al producto A(x) × B(x).",
+          "correct": true
+        },
+        {
+          "texto": "Su MCD es igual a (x+1)(x+3).",
+          "correct": false
+        },
+        {
+          "texto": "La fracción A(x)/B(x) es irreductible.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: Verificar factores comunes. A y B no comparten ningún factor primo no constante, por lo que son PESI (primera verdadera).\\nPaso 2: Al ser PESI, su MCD es 1 (tercera falsa).\\nPaso 3: Por ser PESI dos a dos, MCM = A(x) × B(x) (segunda verdadera).\\nPaso 4: Como carecen de factor común distinto de 1, A(x)/B(x) es irreductible (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para dos polinomios A(x) y B(x) se cumple que MCD × MCM = ___1___. Si ambos polinomios son primos entre sí, entonces el MCD es ___2___ y el MCM coincide con ___3___.",
+      "opts": [
+        [
+          "A(x) × B(x)",
+          "1",
+          "su producto"
+        ],
+        [
+          "1",
+          "A(x) × B(x)",
+          "su diferencia"
+        ],
+        [
+          "su producto",
+          "0",
+          "su cociente"
+        ],
+        [
+          "A(x) - B(x)",
+          "1",
+          "su producto"
+        ],
+        [
+          "A(x) × B(x)",
+          "0",
+          "1"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: Aplicar el teorema del producto para dos polinomios: MCD(A;B) × MCM(A;B) = A(x) × B(x).\\nPaso 2: Si son PESI, por definición su MCD es 1.\\nPaso 3: Al sustituir MCD = 1 en la igualdad, MCM = A(x) × B(x), es decir, su producto."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición sobre dos polinomios P(x) y Q(x) con su consecuencia directa:",
+      "columnaA": [
+        "1. P(x) y Q(x) son PESI",
+        "2. P(x) divide exactamente a Q(x)",
+        "3. Se factorizan completamente antes de elegir"
+      ],
+      "columnaB": [
+        "a) Permite hallar MCD y MCM según exponentes",
+        "b) La fracción P(x)/Q(x) no se simplifica",
+        "c) P(x) es el MCD de ambos"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "Paso 1: Si son PESI, su MCD es 1 y la fracción P(x)/Q(x) es irreductible (1b).\\nPaso 2: Si P(x) divide exactamente a Q(x), la primera división tiene residuo nulo y el divisor P(x) es el MCD (2c).\\nPaso 3: La factorización completa en factores primos permite elegir exponentes menores para MCD o mayores para MCM (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen dos polinomios A(x) = $x^3 + 2x^2 - x - 2$ y B(x) = $x^2 - 1$. Tras ordenarlos y aplicar divisiones sucesivas, el valor del MCD evaluado en x = 4 es",
+      "opts": [
+        "3",
+        "5",
+        "15",
+        "24",
+        "30"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: Ordenar y dividir A(x) (grado 3) entre B(x) (grado 2). El cociente es x+2 y el residuo es 0.\\nPaso 2: Al ser exacta la primera división, el divisor B(x) = $x^2 - 1$ es el MCD.\\nPaso 3: Evaluar en x = 4: $4^2 - 1 = 16 - 1 = 15$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un taller de diseño se modelan tres piezas mediante polinomios A(x), B(x) y C(x). Un operario propone relaciones usando el teorema del producto y la definición de MCD. Evalúe cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "El teorema MCD × MCM = producto aplica directamente a los tres polinomios.",
+          "correct": false
+        },
+        {
+          "texto": "Para A y B solos sí se cumple MCD(A;B) × MCM(A;B) = A(x) × B(x).",
+          "correct": true
+        },
+        {
+          "texto": "Si se conocen A, B y MCD(A;B), se halla MCM(A;B) dividiendo el producto entre el MCD.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: El teorema del producto solo es válido para exactamente dos polinomios, nunca para tres o más (primera falsa).\\nPaso 2: Para el par A y B sí se cumple la igualdad (segunda verdadera).\\nPaso 3: Conociendo tres de los cuatro términos, el faltante se obtiene dividiendo el producto entre el conocido (tercera verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si dos polinomios no son ___1___, su diferencia A(x) - B(x) coincide con el ___2___ o lo ___3___ como factor.",
+      "opts": [
+        [
+          "primos entre sí",
+          "MCD",
+          "contiene"
+        ],
+        [
+          "iguales",
+          "MCM",
+          "elimina"
+        ],
+        [
+          "primos entre sí",
+          "MCM",
+          "divide"
+        ],
+        [
+          "factorizables",
+          "residuo",
+          "contiene"
+        ],
+        [
+          "ordenados",
+          "MCD",
+          "anula"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: Condición de uso: ambos polinomios no deben ser primos entre sí (PESI).\\nPaso 2: Al restarlos se conserva todo divisor común, por lo que A(x) - B(x) coincide con el MCD o lo contiene como factor."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada método o propiedad con su aplicación práctica directa:",
+      "columnaA": [
+        "1. MCD por factorización",
+        "2. MCM por factorización",
+        "3. Algoritmo de Euclides"
+      ],
+      "columnaB": [
+        "a) Hallar el MCD sin factorizar previamente",
+        "b) Obtener el mínimo común denominador",
+        "c) Simplificar fracciones algebraicas"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: El MCD permite reducir fracciones algebraicas dividiendo sus términos por el mayor factor común (1c).\\nPaso 2: El MCM aporta el mínimo común denominador en sumas y ecuaciones fraccionarias (2b).\\nPaso 3: El algoritmo de Euclides se usa cuando conviene hallar el MCD sin factorizar previamente (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos tanques tienen volúmenes P(x) = $(x+2)^2(x-1)$ y Q(x) = $(x+2)(x-1)^2$. Analice las siguientes afirmaciones:\\nI. El MCD de P y Q es $(x+2)(x-1)$.\\nII. El MCM de P y Q es $(x+2)^2(x-1)^2$.\\nIII. La fracción P(x)/Q(x) ya es irreductible.\\nIV. En cualquier valor donde no se anulen, P(x)/Q(x) equivale a (x+2)/(x-1).\\nSon correctas:",
+      "opts": [
+        "I y II",
+        "II y III",
+        "I, II y IV",
+        "I, III y IV",
+        "Solo IV"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: Tomando factores comunes con menor exponente, MCD = $(x+2)(x-1)$ (I verdadera).\\nPaso 2: Con mayor exponente, MCM = $(x+2)^2(x-1)^2$ (II verdadera).\\nPaso 3: Como MCD no es 1, no son PESI y la fracción sí se simplifica (III falsa).\\nPaso 4: Al dividir P y Q entre su MCD queda (x+2)/(x-1) (IV verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se desea hallar el MCD de A(x) = $x^3 - 1$ y B(x) = $x^2 - 1$ mediante divisiones sucesivas. Evalúe el análisis del procedimiento:",
+      "proposiciones": [
+        {
+          "texto": "Primero se ordenan ambos polinomios según x y se divide A(x) entre B(x).",
+          "correct": true
+        },
+        {
+          "texto": "Como el primer residuo es x-1, el proceso se detiene de inmediato.",
+          "correct": false
+        },
+        {
+          "texto": "En la segunda etapa se divide B(x) entre x-1.",
+          "correct": true
+        },
+        {
+          "texto": "El MCD coincide entre A(x), B(x) y el residuo x-1.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: Ordenar y dividir mayor grado entre menor grado es obligatorio (primera verdadera).\\nPaso 2: El residuo x-1 no es nulo, por lo que no se detiene (segunda falsa).\\nPaso 3: Se divide el divisor B(x) entre el residuo x-1 (tercera verdadera).\\nPaso 4: El método se basa en que el MCD coincide entre dividendo, divisor y residuo (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En divisiones sucesivas inexactas, se divide el ___1___ anterior entre el ___2___ obtenido hasta llegar a un ___3___, donde el MCD es el último divisor usado.",
+      "opts": [
+        [
+          "divisor",
+          "residuo",
+          "resto nulo"
+        ],
+        [
+          "cociente",
+          "residuo",
+          "grado cero"
+        ],
+        [
+          "dividendo",
+          "cociente",
+          "resto nulo"
+        ],
+        [
+          "divisor",
+          "cociente",
+          "polinomio primo"
+        ],
+        [
+          "residuo",
+          "divisor",
+          "grado uno"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: Si la división no es exacta, se reemplaza el par original dividiendo el divisor anterior entre el residuo obtenido.\\nPaso 2: Este ciclo continúa hasta obtener resto nulo.\\nPaso 3: Al detenerse, el MCD buscado es el último divisor utilizado."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada etapa del algoritmo de Euclides con la conclusión que permite obtener:",
+      "columnaA": [
+        "1. Primera división con residuo cero",
+        "2. División con residuo r(x) no nulo",
+        "3. Segunda división con residuo cero"
+      ],
+      "columnaB": [
+        "a) El MCD es r(x), último divisor usado",
+        "b) El MCD es el divisor inicial",
+        "c) Se divide el divisor inicial entre r(x)"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: Si la primera división es exacta, el divisor inicial es directamente el MCD (1b).\\nPaso 2: Si el residuo r(x) no es nulo, se divide el divisor inicial entre r(x) (2c).\\nPaso 3: Si esa segunda división da resto nulo, el último divisor usado es r(x) y ese es el MCD (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos polinomios A(x) y B(x) tienen MCD = x+2 y MCM = (x+2)(x+5)(x-1). Si A(x) = (x+2)(x+5), el valor de la diferencia A(x) - B(x) evaluada en x = 3 es",
+      "opts": [
+        "5",
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Por el teorema del producto, B(x) = [MCD × MCM] / A(x) = (x+2)(x-1).\\nPaso 2: Calcular la diferencia: A(x) - B(x) = (x+2)[(x+5) - (x-1)] = 6(x+2), que contiene al MCD (x+2).\\nPaso 3: Evaluar en x = 3: 6(3+2) = 6 × 5 = 30. (Verificación: A(3)=40, B(3)=10, 40-10=30)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante afirma haber hallado el MCD de dos polinomios usando únicamente su resta A(x) - B(x). Evalúe las siguientes proposiciones sobre el análisis de esa estrategia:",
+      "proposiciones": [
+        {
+          "texto": "Si A y B son PESI, su resta contiene un factor común no constante.",
+          "correct": false
+        },
+        {
+          "texto": "Si A y B no son PESI, el MCD puede ser igual a la diferencia o dividirla exactamente.",
+          "correct": true
+        },
+        {
+          "texto": "Usar la diferencia sirve como atajo para detectar factores comunes antes de factorizar todo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Paso 1: Si son PESI no comparten factores no constantes, por lo que la resta no garantiza contener ninguno (primera falsa).\\nPaso 2: Cuando no son PESI, la diferencia coincide con el MCD o lo contiene (segunda verdadera).\\nPaso 3: Observar la resta facilita reconocer divisores comunes en expresiones extensas (tercera verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos polinomios con MCD = 1 son ___1___, su fracción es ___2___ y su MCM se calcula mediante ___3___.",
+      "opts": [
+        [
+          "PESI",
+          "irreductible",
+          "su producto"
+        ],
+        [
+          "equivalentes",
+          "reductible",
+          "su diferencia"
+        ],
+        [
+          "PESI",
+          "reductible",
+          "su cociente"
+        ],
+        [
+          "iguales",
+          "irreductible",
+          "su producto"
+        ],
+        [
+          "ordenados",
+          "irreductible",
+          "su suma"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Paso 1: Por definición, MCD = 1 implica que los polinomios son primos entre sí (PESI).\\nPaso 2: Al carecer de factor común no constante, la fracción formada por ambos es irreductible.\\nPaso 3: Por propiedad, si son PESI dos a dos, su MCM equivale a su producto directo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el estudio de dos polinomios A(x) y B(x) con MCD = d(x) y MCM = m(x), analice:\\nI. Se cumple d(x) × m(x) = A(x) × B(x).\\nII. Si d(x) = 1, entonces m(x) = A(x) × B(x).\\nIII. Si d(x) ≠ 1, la diferencia A(x) - B(x) contiene a d(x).\\nIV. Esta igualdad del producto también se cumple siempre para tres polinomios.\\nSon correctas:",
+      "opts": [
+        "I y II",
+        "II y III",
+        "I, II y III",
+        "I, III y IV",
+        "II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: I es verdadera por el teorema del producto para dos polinomios.\\nPaso 2: II es verdadera porque d(x) = 1 significa que son PESI, así que m(x) = A(x) × B(x).\\nPaso 3: III es verdadera porque al no ser PESI, la diferencia coincide con el MCD o lo contiene.\\nPaso 4: IV es falsa porque el teorema del producto no aplica a tres o más polinomios."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada error de procedimiento con la regla que lo corrige:",
+      "columnaA": [
+        "1. Tomar factores no comunes en el MCD",
+        "2. Aplicar MCD × MCM = producto a tres polinomios",
+        "3. Dividir sin ordenar grados en Euclides"
+      ],
+      "columnaB": [
+        "a) Ordenar ambos polinomios según una variable",
+        "b) Elegir solo factores primos comunes con menor exponente",
+        "c) Limitar el teorema únicamente a dos polinomios"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: En el MCD solo entran factores primos comunes con su menor exponente (1b).\\nPaso 2: El teorema del producto está restringido únicamente a dos polinomios (2c).\\nPaso 3: Las divisiones sucesivas exigen ordenar ambos polinomios respecto a la misma variable (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos expresiones factorizadas P(x) = $(x-2)^2(x+1)^3$ y Q(x) = $(x-2)^4(x+1)(x+4)^2$, se calcula el cociente entre su MCM y su MCD. Al evaluar ese cociente en x = 1, el resultado obtenido es",
+      "opts": [
+        "25",
+        "50",
+        "75",
+        "100",
+        "200"
+      ],
+      "correct": 3,
+      "explicacion": "Paso 1: Hallar el MCD con factores comunes y menor exponente: MCD = $(x-2)^2(x+1)$.\\nPaso 2: Hallar el MCM con todos los factores y mayor exponente: MCM = $(x-2)^4(x+1)^3(x+4)^2$.\\nPaso 3: Dividir MCM entre MCD: $(x-2)^2(x+1)^2(x+4)^2$.\\nPaso 4: Evaluar en x = 1: $(-1)^2(2)^2(5)^2 = 1 × 4 × 25 = 100$. (Verificación: MCM(1) = 200, MCD(1) = 2, 200/2 = 100)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En la revisión final de un problema con dos polinomios P(x) y Q(x) no PESI, cuyas divisiones sucesivas terminan en resto nulo, evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El último divisor antes del resto nulo coincide con el MCD.",
+          "correct": true
+        },
+        {
+          "texto": "Si se multiplica el MCD obtenido por el MCM, resulta P(x) × Q(x).",
+          "correct": true
+        },
+        {
+          "texto": "Al dividir P(x) y Q(x) entre ese MCD se obtiene una fracción irreductible.",
+          "correct": true
+        },
+        {
+          "texto": "La diferencia P(x) - Q(x) no puede contener a ese MCD.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Paso 1: Al obtener resto nulo en Euclides, el último divisor usado es el MCD (primera verdadera).\\nPaso 2: Por el teorema del producto para dos polinomios, MCD × MCM = P(x) × Q(x) (segunda verdadera).\\nPaso 3: Simplificar ambos términos por su MCD elimina todo factor común no constante, dejando términos PESI y fracción irreductible (tercera verdadera).\\nPaso 4: Como P y Q no son PESI, su diferencia coincide con el MCD o lo contiene (cuarta falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Considere dos polinomios A(x) y B(x) que cumplen A(x) = $(x-1)(x+2)$ y B(x) = $(x-1)(x+3)$. Analice las siguientes conclusiones:\\nI. Por diferencia, B(x) - A(x) = x-1 coincide con el MCD.\\nII. Si se aplica Euclides dividiendo A(x) entre B(x), el primer residuo es -1.\\nIII. Por el teorema del producto, MCM(A;B) = (x-1)(x+2)(x+3).\\nIV. La fracción A(x)/B(x) se simplifica a (x+2)/(x+3).\\nSon correctas:",
+      "opts": [
+        "I y II",
+        "II y III",
+        "I, III y IV",
+        "I, II y IV",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "Paso 1: B(x) - A(x) = (x-1)[(x+3)-(x+2)] = x-1, coincidiendo con el MCD (I verdadera).\\nPaso 2: Al dividir A(x) entre B(x) el cociente es 1 y el residuo es A(x) - B(x) = -(x-1), no -1 (II falsa).\\nPaso 3: MCM = [A(x) × B(x)] / MCD = (x-1)(x+2)(x+3) (III verdadera).\\nPaso 4: Dividiendo ambos términos entre el MCD (x-1) resulta (x+2)/(x+3) (IV verdadera)."
+    }
+  ]
+}

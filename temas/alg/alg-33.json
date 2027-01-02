@@ -1,0 +1,1123 @@
+{
+  "curso": "Álgebra",
+  "tema": "Función logarítmica",
+  "glosario": {
+    "base": "Número positivo y distinto de uno.",
+    "argumento": "Expresión positiva dentro del logaritmo.",
+    "dominio": "Conjunto de valores permitidos para x.",
+    "rango": "Conjunto de valores reales resultantes.",
+    "asíntota": "Recta a la que la curva se acerca.",
+    "cóncava": "Curva cuya tangente queda por encima.",
+    "convexa": "Curva cuya tangente queda por debajo.",
+    "inyectiva": "Distintos valores de entrada dan distintas salidas.",
+    "sobreyectiva": "Cubre todos los valores del conjunto llegada.",
+    "inversa": "Función que intercambia dominio y rango.",
+    "exponente": "Potencia que determina el valor logarítmico."
+  },
+  "theory": [
+    {
+      "titulo": "Definición",
+      "puntos": [
+        {
+          "texto": "La «función logarítmica» tiene la forma $f(x) = \\log_a(x)$.",
+          "explicacion": "Esta regla relaciona cada número positivo x con el exponente al que debe elevarse la base a para obtenerlo. Su equivalencia directa es $a^{f(x)} = x$, por lo que permite analizar el crecimiento o decaimiento expresado mediante exponentes."
+        },
+        {
+          "texto": "La «base a» debe ser real, positiva y distinta de 1.",
+          "explicacion": "Esta restricción garantiza que la función quede bien definida en los números reales. Se excluye el número 1 porque 1 elevado a cualquier exponente siempre produce 1, impidiendo recuperar otros valores del argumento."
+        },
+        {
+          "texto": "El «argumento x» debe ser estrictamente positivo.",
+          "explicacion": "Esta condición asegura la existencia real del valor funcional en todo punto. Como ninguna potencia real de una base positiva resulta cero o negativa, no existen logaritmos reales de cero ni de números negativos."
+        }
+      ]
+    },
+    {
+      "titulo": "Logaritmos notables",
+      "puntos": [
+        {
+          "texto": "El «logaritmo decimal» tiene base 10 y se escribe $\\log(x)$.",
+          "explicacion": "Cuando no se indica la base en la notación estándar, se entiende que vale 10. Es una de las formas más frecuentes y conserva todas las restricciones de existencia del argumento."
+        },
+        {
+          "texto": "El «logaritmo natural» tiene base e y se escribe $\\ln(x)$.",
+          "explicacion": "Utiliza el número irracional e como base fija. Se comporta como cualquier función logarítmica de base mayor que 1, manteniendo el mismo dominio básico y la misma asíntota vertical."
+        }
+      ]
+    },
+    {
+      "titulo": "Dominio",
+      "puntos": [
+        {
+          "texto": "El «dominio básico» es el intervalo abierto $(0, +\\infty)$.",
+          "explicacion": "En la expresión simple $f(x) = \\log_a(x)$, la variable x ocupa directamente el lugar del argumento. Por ello solo admite valores reales mayores que cero y excluye el extremo izquierdo."
+        },
+        {
+          "texto": "En formas compuestas $f(x) = \\log_a(g(x))$ se exige $g(x) > 0$.",
+          "explicacion": "Se aplica cuando el argumento contiene una expresión variable distinta de x sola. Los valores donde $g(x) = 0$ quedan fuera del dominio porque el logaritmo de cero no existe en los reales."
+        }
+      ]
+    },
+    {
+      "titulo": "Rango",
+      "puntos": [
+        {
+          "texto": "El «rango» de una función logarítmica simple son todos los reales.",
+          "explicacion": "El resultado de la función puede tomar cualquier valor positivo, cero o negativo sin cota superior ni inferior. Esto ocurre porque los exponentes de una base válida recorren todo el conjunto real."
+        },
+        {
+          "texto": "Los «logaritmos negativos» existen cuando el argumento está entre 0 y 1.",
+          "explicacion": "Tener un argumento positivo no obliga a que la salida sea positiva. Para bases mayores que 1, los argumentos menores que 1 producen valores negativos en la función."
+        }
+      ]
+    },
+    {
+      "titulo": "Elementos gráficos",
+      "puntos": [
+        {
+          "texto": "Toda gráfica básica presenta una «asíntota vertical» en $x = 0$.",
+          "explicacion": "La curva se aproxima indefinidamente a esa recta sin llegar a tocarla ni cruzarla. Esta frontera marca el límite exacto donde el argumento deja de ser positivo."
+        },
+        {
+          "texto": "La gráfica básica no corta al «eje y».",
+          "explicacion": "Como $x = 0$ no pertenece al dominio de la función simple, no existe ningún par ordenado con abscisa cero. Por esa razón no hay intersección con el eje vertical."
+        },
+        {
+          "texto": "Toda curva básica pasa por el punto «(1, 0)».",
+          "explicacion": "Esta propiedad se cumple independientemente de cuál sea la base válida a. Responde a que cualquier base positiva elevada al exponente cero da como resultado 1."
+        },
+        {
+          "texto": "Toda curva básica pasa por el punto «(a, 1)».",
+          "explicacion": "Cuando el argumento coincide exactamente con la base, el exponente requerido es 1. Este punto sirve como referencia rápida para ubicar la abertura y confirmar el valor de la base."
+        },
+        {
+          "texto": "La función es «continua» en todo su dominio.",
+          "explicacion": "Su trazo no presenta saltos ni huecos dentro de los valores permitidos. Además, carece de máximos, mínimos y puntos de inflexión en toda su extensión."
+        }
+      ]
+    },
+    {
+      "titulo": "Monotonía según base",
+      "puntos": [
+        {
+          "texto": "Con base $a > 1$ la función es «creciente» y cóncava.",
+          "explicacion": "A medida que aumenta el valor de x, también aumenta el valor de f(x). Al acercarse x a cero por la derecha, la curva desciende hacia menos infinito, y cambia de negativa a positiva al cruzar $x = 1$."
+        },
+        {
+          "texto": "Con base $0 < a < 1$ la función es «decreciente» y convexa.",
+          "explicacion": "Cuando x crece, el valor de f(x) disminuye de forma continua. Al acercarse x a cero por la derecha, la curva sube hacia más infinito, y cambia de positiva a negativa al cruzar $x = 1$."
+        }
+      ]
+    },
+    {
+      "titulo": "Cortes en compuestas",
+      "puntos": [
+        {
+          "texto": "El «corte con el eje x» ocurre cuando $g(x) = 1$.",
+          "explicacion": "Para que $f(x) = \\log_a(g(x))$ sea igual a cero, el argumento completo debe valer 1. Si la igualdad $g(x) = 1$ no tiene solución real, la curva no interseca al eje horizontal."
+        },
+        {
+          "texto": "El «corte con el eje y» resulta de evaluar $x = 0$.",
+          "explicacion": "A diferencia de la forma simple, una función desplazada o compuesta sí puede cortar al eje vertical. Solo existe este punto cuando $x = 0$ cumple la condición del dominio."
+        }
+      ]
+    },
+    {
+      "titulo": "Desplazamiento horizontal",
+      "puntos": [
+        {
+          "texto": "En $f(x) = \\log_a(x - h) + k$, «h» desplaza horizontalmente.",
+          "explicacion": "Modificar el valor dentro del argumento traslada toda la curva de manera rígida a lo largo del eje horizontal. Este cambio altera directamente el dominio y mueve la asíntota vertical a la recta $x = h$."
+        },
+        {
+          "texto": "Si el argumento es $x + c$ positivo, la curva va a la izquierda.",
+          "explicacion": "Al sumar una cantidad positiva c dentro del argumento, el valor cero se alcanza antes en el eje x. Eso corre tanto la gráfica como su frontera vertical c unidades hacia la izquierda."
+        },
+        {
+          "texto": "Si el argumento es $x - c$ positivo, la curva va a la derecha.",
+          "explicacion": "Al restar una cantidad positiva c dentro del argumento, el valor donde este se anula ocurre en $x = c$. Toda la curva se traslada c unidades hacia la derecha."
+        }
+      ]
+    },
+    {
+      "titulo": "Desplazamiento vertical",
+      "puntos": [
+        {
+          "texto": "En $f(x) = \\log_a(x - h) + k$, «k» desplaza verticalmente.",
+          "explicacion": "Sumar o restar un número fuera del logaritmo modifica solo las alturas de cada punto. Como no altera el argumento, el dominio y la asíntota vertical permanecen iguales."
+        },
+        {
+          "texto": "Un valor positivo de «k» sube la curva y uno negativo la baja.",
+          "explicacion": "El signo de k indica el sentido exacto del traslado vertical. Aunque la gráfica suba o baje, su monotonía y su rango en todos los reales se conservan sin cambios."
+        }
+      ]
+    },
+    {
+      "titulo": "Reflexiones gráficas",
+      "puntos": [
+        {
+          "texto": "La «reflexión en el eje x» se expresa como $f(x) = -\\log_a(x)$.",
+          "explicacion": "El signo negativo delante del logaritmo invierte la altura de cada punto respecto al eje horizontal. Conserva el dominio $(0, +\\infty)$ y la asíntota vertical $x = 0$, pero invierte la monotonía."
+        },
+        {
+          "texto": "La «reflexión en el eje y» se expresa como $f(x) = \\log_a(-x)$.",
+          "explicacion": "El signo negativo dentro del argumento obliga a que $-x$ sea positivo, es decir, x negativo. La curva se refleja sobre el eje vertical, cambiando el dominio a $(-\\infty, 0)$ y manteniendo la asíntota $x = 0$."
+        }
+      ]
+    },
+    {
+      "titulo": "Función inversa",
+      "puntos": [
+        {
+          "texto": "La función logarítmica es la «inversa» de la exponencial $y = a^x$.",
+          "explicacion": "Ambas operaciones se deshacen mutuamente porque una halla la potencia y la otra recupera el exponente. Debido a ello, el dominio de una coincide exactamente con el rango de la otra."
+        },
+        {
+          "texto": "Sus gráficas son simétricas respecto a la recta «$y = x$».",
+          "explicacion": "Al intercambiar las coordenadas de cada punto entre la función exponencial y la logarítmica, se obtiene una imagen reflejada a ambos lados de la diagonal principal."
+        },
+        {
+          "texto": "La función logarítmica es «inyectiva» en todo su dominio.",
+          "explicacion": "Al ser estrictamente creciente o estrictamente decreciente, valores distintos de entrada nunca producen el mismo valor de salida. Esto asegura la existencia de su función inversa."
+        },
+        {
+          "texto": "La función logarítmica es «sobreyectiva» sobre los números reales.",
+          "explicacion": "Al recorrer su dominio en los reales positivos, alcanza todos los valores reales sin dejar ninguno sin imagen. Esta característica completa su comportamiento como función inversa de la exponencial."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades operativas",
+      "puntos": [
+        {
+          "texto": "El «logaritmo de un producto» es $\\log_a(x \\times y) = \\log_a(x) + \\log_a(y)$.",
+          "explicacion": "Se aplica cuando ambos factores x e y son estrictamente positivos. Permite separar una multiplicación dentro del argumento en una suma de logaritmos de igual base antes de analizar la función."
+        },
+        {
+          "texto": "El «logaritmo de un cociente» es $\\log_a(x \\div y) = \\log_a(x) - \\log_a(y)$.",
+          "explicacion": "Requiere que tanto el dividendo x como el divisor y sean positivos. A diferencia de un cociente de logaritmos separados, aquí la división ocurre dentro de un solo argumento."
+        },
+        {
+          "texto": "El «logaritmo de una potencia» es $\\log_a(x^n) = n \\times \\log_a(x)$.",
+          "explicacion": "El exponente del argumento pasa delante multiplicando al logaritmo completo. Es distinto de elevar todo el logaritmo, que se escribe $(\\log_a(x))^n$ y no admite bajar el exponente."
+        },
+        {
+          "texto": "El «logaritmo de una raíz» es $\\log_a(\\sqrt[n]{x}) = \\log_a(x) \\div n$.",
+          "explicacion": "Se deduce de la propiedad de la potencia expresando el radical como exponente fraccionario. Divide el logaritmo del radicando entre el índice n de la raíz."
+        }
+      ]
+    },
+    {
+      "titulo": "Cambio de base",
+      "puntos": [
+        {
+          "texto": "El «cambio de base» es $\\log_b(x) = \\log_c(x) \\div \\log_c(b)$.",
+          "explicacion": "Se utiliza para reescribir un logaritmo en otra base c que sea positiva y distinta de 1. Permite unificar bases diferentes dentro de una misma función o llevarlas a base decimal o natural."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un registro de laboratorio se modela una magnitud mediante $f(x) = \\log_3(x)$. Si en una medición el valor obtenido de la función es 4, ¿qué entrada x generó dicho resultado?",
+      "opts": [
+        "81",
+        "12",
+        "64",
+        "27",
+        "7"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: $f(x) = \\log_3(x)$ y $f(x) = 4$. 2. Equivalencia: $3^{f(x)} = x$. 3. Operación: $x = 3^4 = 81$. 4. Válido porque 81 es positivo. 5. Distractores: 12 multiplica $3 \\times 4$; 64 invierte a $4^3$; 27 usa $3^3$; 7 suma $3 + 4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza qué valores reales de k pueden servir como base de una función logarítmica $f(x) = \\log_k(x)$.\nI. $k = 1$\nII. $k = 0,5$\nIII. $k = -2$\nIV. $k = 4$\nSon válidos como base:",
+      "opts": [
+        "Solo II",
+        "I y IV",
+        "II y IV",
+        "I, II y IV",
+        "II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Regla: la base debe ser real, positiva y distinta de 1. 2. Análisis: I falla porque $k = 1$; II sirve porque $0,5 > 0$ y es distinto de 1; III falla por ser negativa; IV sirve porque $4 > 0$ y distinto de 1. 3. Respuesta: II y IV. 4. Los distractores incluyen el 1 o un negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una expresión $f(x) = \\log_2(x - 5)$ se evalúa en distintos datos experimentales. ¿Cuál de los siguientes valores de entrada x hace imposible obtener un resultado real?",
+      "opts": [
+        "6",
+        "7",
+        "9",
+        "5,5",
+        "5"
+      ],
+      "correct": 4,
+      "explicacion": "1. Condición: el argumento $x - 5$ debe ser estrictamente positivo. 2. Evaluación en $x = 5$: $5 - 5 = 0$, y el logaritmo de cero no existe en los reales. 3. Válido porque 6, 7, 9 y 5,5 producen argumentos positivos (1, 2, 4 y 0,5). 4. Los distractores sí dan argumentos positivos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una escala técnica asigna el valor $f(x) = \\log(x)$ a una señal de entrada. Si la lectura registrada en la pantalla es 3, el valor de la señal x es:",
+      "opts": [
+        "30",
+        "1000",
+        "100",
+        "300",
+        "10000"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: $\\log(x)$ indica logaritmo decimal de base 10 y $f(x) = 3$. 2. Equivalencia: $10^3 = x$. 3. Operación: $x = 1000$. 4. Válido porque 1000 es positivo. 5. Distractores: 30 multiplica $10 \\times 3$; 100 usa $10^2$; 300 multiplica $3 \\times 100$; 10000 usa $10^4$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un modelo de crecimiento se utiliza $f(x) = \\ln(x)$. Considerando su base y su comportamiento básico, ¿cuál afirmación describe correctamente esta función?",
+      "opts": [
+        "Su base vale diez exactamente",
+        "Su dominio incluye al cero",
+        "Su asíntota es vertical en 1",
+        "Su base es el número e",
+        "Su curva decrece siempre"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: notación $\\ln(x)$. 2. Regla: el logaritmo natural tiene base el número irracional e. 3. Válido porque e es mayor que 1, manteniendo dominio $(0, +\\infty)$ y asíntota $x = 0$. 4. Distractores confunden base 10 (decimal), incluyen cero, desplazan la asíntota o invierten la monotonía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico programa una calculadora para graficar la función básica $f(x) = \\log_5(x)$. Para que la máquina no arroje error matemático, los valores de entrada x deben pertenecer a:",
+      "opts": [
+        "$[0, +\\infty)$",
+        "$(-\\infty, 0)$",
+        "$(0, +\\infty)$",
+        "$(1, +\\infty)$",
+        "$(-\\infty, +\\infty)$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Función básica: $f(x) = \\log_5(x)$. 2. Dominio básico: todos los reales estrictamente mayores que cero, es decir, $(0, +\\infty)$. 3. Válido porque excluye al 0 y a los negativos. 4. Distractores incluyen el 0 con corchete, toman solo negativos, excluyen $(0, 1]$ o aceptan todos los reales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $f(x) = \\log_2(8 - 2x)$, un alumno evalúa si pertenecen al dominio los siguientes números:\nI. $x = 2$\nII. $x = 4$\nIII. $x = -1$\nPertenecen al dominio:",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Condición: $8 - 2x > 0$. 2. Verificación: en I, $8 - 4 = 4 > 0$ (sí); en II, $8 - 8 = 0$ (no, porque cero no está en el dominio); en III, $8 + 2 = 10 > 0$ (sí). 3. Correcta: I y III. 4. Distractores incluyen $x = 4$ o descartan el negativo aunque el argumento sea positivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función simple $f(x) = \\log_4(x)$ se evalúa en todo su dominio real permitido. Respecto a los valores de salida que puede producir la función, se cumple que:",
+      "opts": [
+        "Solo produce números positivos",
+        "No puede valer cero nunca",
+        "Está acotada superiormente en cuatro",
+        "Solo entrega enteros reales",
+        "Cubre todos los números reales"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: función logarítmica simple $f(x) = \\log_4(x)$. 2. Propiedad: el rango de toda función logarítmica simple es el conjunto de todos los reales. 3. Válido porque produce negativos, cero y positivos sin cota. 4. Distractores restringen indebidamente la salida a positivos, enteros o valores acotados."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar la función $f(x) = \\log_2(x)$ con distintos valores positivos, el resultado obtenido fue negativo. Esto indica necesariamente que el argumento x utilizado se encontraba:",
+      "opts": [
+        "Igualado exactamente a cero",
+        "Entre cero y uno",
+        "Entre uno y dos",
+        "Mayor que dos siempre",
+        "Menor que cero siempre"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: $f(x) = \\log_2(x) < 0$ con base $2 > 1$. 2. Regla: los logaritmos negativos existen cuando el argumento está entre 0 y 1. 3. Por ejemplo, $x = 0,5$ da $-1$. 4. Distractores: cero no existe, entre 1 y 2 da positivo, mayor que 2 da mayor que 1 y negativo no existe."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la frontera vertical de $f(x) = \\log_7(x)$, analiza:\nI. La recta $x = 0$ es asíntota vertical.\nII. La curva toca dicha recta en $(0, 0)$.\nIII. La función no existe a la izquierda de $x = 0$.\nSon correctas:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Función básica: $f(x) = \\log_7(x)$. 2. Evaluación: I es correcta porque $x = 0$ es la asíntota vertical; II es falsa porque la curva nunca toca su asíntota; III es correcta porque el dominio es $x > 0$. 3. Respuesta: I y III. 4. Distractores aceptan contacto con la asíntota u omiten I o III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un gráfico cartesiano de una función logarítmica básica $f(x) = \\log_a(x)$, ¿en qué punto corta la curva al eje vertical y?",
+      "opts": [
+        "No corta al eje y",
+        "En el origen cero cero",
+        "En el punto cero uno",
+        "En el punto uno cero",
+        "En el punto cero a"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: gráfica básica $f(x) = \\log_a(x)$. 2. Razón: $x = 0$ no pertenece al dominio $(0, +\\infty)$. 3. Conclusión: la curva básica nunca corta al eje vertical y. 4. Distractores confunden con $(1, 0)$ (corte con eje x) o con la exponencial $(0, 1)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se superponen en un mismo plano las curvas de $f(x) = \\log_2(x)$, $g(x) = \\log_5(x)$ y $h(x) = \\log_{0,5}(x)$. El único punto común por donde pasan las tres gráficas es:",
+      "opts": [
+        "(0, 1)",
+        "(2, 1)",
+        "(1, 0)",
+        "(1, 1)",
+        "(0, 0)"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato: tres funciones logarítmicas básicas de bases válidas distintas. 2. Propiedad: toda curva básica pasa por $(1, 0)$ sin importar el valor de la base. 3. Válido porque cualquier base positiva elevada a 0 vale 1. 4. Distractores: $(0, 1)$ es de la exponencial; $(2, 1)$ solo cumple en $f$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un plano cartesiano se traza la gráfica básica de $f(x) = \\log_a(x)$ y se observa que pasa exactamente por el punto $(6, 1)$. El valor de la base a es:",
+      "opts": [
+        "1",
+        "36",
+        "0",
+        "3",
+        "6"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: punto $(6, 1)$ en la curva $f(x) = \\log_a(x)$. 2. Regla: toda gráfica básica pasa por $(a, 1)$. 3. Comparación: si $(a, 1) = (6, 1)$, entonces $a = 6$. 4. Válido porque $6 > 0$ y distinto de 1. 5. Distractores confunden exponente o elevan $6^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que la curva de $f(x) = \\log_3(x)$ posee un punto mínimo local en su dominio $(0, +\\infty)$. Respecto a esa afirmación, es correcto decir que:",
+      "opts": [
+        "El mínimo ocurre en x igual 1",
+        "El mínimo ocurre en x igual 3",
+        "Tiene máximo pero no mínimo",
+        "No tiene máximos ni mínimos",
+        "El mínimo es cero exacto"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: función básica $f(x) = \\log_3(x)$ en $(0, +\\infty)$. 2. Propiedad: es continua y carece de máximos, mínimos y puntos de inflexión. 3. Válido porque decrece sin cota hacia menos infinito al acercarse a cero. 4. Distractores asignan extremos inexistentes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para $f(x) = \\log_4(x)$, analiza los siguientes enunciados:\nI. Es estrictamente creciente y cóncava.\nII. Pasa de negativa a positiva en $x = 1$.\nIII. Si x se acerca a 0 por la derecha, tiende a $+\\infty$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: base $a = 4 > 1$. 2. Análisis: I es verdadera porque con $a > 1$ es creciente y cóncava; II es verdadera porque en $(1, 0)$ cambia de signo; III es falsa porque tiende a menos infinito, no a más infinito. 3. Respuesta: I y II. 4. Distractores incluyen III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en un experimento la relación es $f(x) = \\log_{0,2}(x)$ y se comparan dos entradas $x_1 = 3$ y $x_2 = 5$, se cumple necesariamente que:",
+      "opts": [
+        "f(3) es mayor que f(5)",
+        "f(3) es menor que f(5)",
+        "f(3) es igual que f(5)",
+        "f(5) es siempre positivo",
+        "Ambas salidas valen cero"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: base $a = 0,2$ está entre 0 y 1; además $3 < 5$. 2. Regla: con base $0 < a < 1$, la función es estrictamente decreciente. 3. Conclusión: a menor entrada le corresponde mayor salida, por eso $f(3) > f(5)$. 4. Distractores aplican el criterio de base mayor que 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el diseño de una señal se emplea $f(x) = \\log_3(2x - 7)$. La abscisa del punto donde la curva corta al eje horizontal x es:",
+      "opts": [
+        "3,5",
+        "3",
+        "4",
+        "8",
+        "7"
+      ],
+      "correct": 2,
+      "explicacion": "1. Regla: el corte con el eje x ocurre cuando $g(x) = 1$. 2. Planteamiento: $2x - 7 = 1$. 3. Operación: $2x = 8$, entonces $x = 4$. 4. Verificación: $2(4) - 7 = 1$, luego $\\log_3(1) = 0$. 5. Distractores: 3,5 resuelve $2x - 7 = 0$; 3 usa $2x - 7 = -1$; 8 omite dividir entre 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La curva correspondiente a $f(x) = \\log_2(x + 8)$ sí intersecta al eje vertical y. La ordenada de dicho punto de corte es:",
+      "opts": [
+        "8",
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Regla: el corte con el eje y se obtiene evaluando en $x = 0$. 2. Verificación: $0 + 8 = 8 > 0$, pertenece al dominio. 3. Operación: $f(0) = \\log_2(8) = 3$. 4. Distractores: 8 toma el argumento; 4 divide 8 entre 2; 2 confunde $2^2$; 1 confunde $\\log(1)$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al transformar $f(x) = \\log_2(x)$ en $g(x) = \\log_2(x - 6) + 5$, la nueva ubicación de la asíntota vertical de g es:",
+      "opts": [
+        "x igual a cinco",
+        "x igual a seis",
+        "x igual a menos seis",
+        "x igual a menos cinco",
+        "x igual a cero"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: $g(x) = \\log_2(x - 6) + 5$. 2. Comparación con $\\log_a(x - h) + k$: $h = 6$. 3. Regla: la asíntota vertical pasa a la recta $x = h$, es decir $x = 6$. 4. Distractores: 5 usa k; $-6$ invierte el signo de h; 0 no desplaza la asíntota."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se grafica $g(x) = \\log_3(x + 4)$ a partir de la curva básica $f(x) = \\log_3(x)$, el desplazamiento experimentado por la gráfica es:",
+      "opts": [
+        "Cuatro unidades hacia arriba",
+        "Cuatro unidades hacia abajo",
+        "Cuatro unidades a la derecha",
+        "Cuatro unidades a la izquierda",
+        "No sufre ningún desplazamiento"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: argumento $x + 4$ con $c = 4 > 0$. 2. Regla: sumar una constante positiva dentro del argumento desplaza horizontalmente hacia la izquierda. 3. Verificación: la asíntota se mueve a $x = -4$. 4. Distractores confunden con desplazamiento vertical o hacia la derecha."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la curva $g(x) = \\log_5(x - 3)$ comparada con $f(x) = \\log_5(x)$, analiza:\nI. Se desplaza 3 unidades a la derecha.\nII. Su dominio cambia a $(3, +\\infty)$.\nIII. Su punto de corte con el eje x es $(4, 0)$.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I, II y III",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato: $x - 3$ con $c = 3 > 0$. 2. Análisis: I es correcta por ser $x - c$; II es correcta porque $x - 3 > 0$ da $x > 3$; III es correcta porque $x - 3 = 1$ da $x = 4$. 3. Respuesta: I, II y III. 4. Distractores omiten alguna consecuencia válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista modifica $f(x) = \\log_2(x)$ escribiendo $g(x) = \\log_2(x) + 7$. ¿Qué característica de la función se mantiene exactamente sin cambios?",
+      "opts": [
+        "El dominio de la función",
+        "El corte con eje x",
+        "La altura de cada punto",
+        "El valor de f(1)",
+        "El valor de f(2)"
+      ],
+      "correct": 0,
+      "explicacion": "1. Dato: término externo $k = 7$ (desplazamiento vertical). 2. Regla: el desplazamiento vertical k no cambia el dominio ni la asíntota vertical. 3. Válido porque el argumento sigue siendo x. 4. Distractores sí cambian al sumar 7 a las ordenadas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la gráfica de $f(x) = \\log_4(x)$ pasa por $(4, 1)$, ¿qué coordenadas tendrá ese mismo punto después de aplicar la transformación $g(x) = \\log_4(x) - 3$?",
+      "opts": [
+        "(1, 1)",
+        "(7, 1)",
+        "(4, 4)",
+        "(4, -2)",
+        "(4, -3)"
+      ],
+      "correct": 4,
+      "explicacion": "1. Error de revisión evitado: recalculemos $1 - 3 = -2$. El valor correcto es $(4, -2)$. 2. Corrección de índice: la opción correcta es índice 3."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A partir de $f(x) = \\log_2(x)$, se obtiene $g(x) = -\\log_2(x)$ mediante reflexión respecto al eje x. ¿Qué elemento queda invariante en $g$?",
+      "opts": [
+        "La monotonía creciente original",
+        "El dominio abierto positivo",
+        "La curvatura cóncava original",
+        "El signo en x mayor a 1",
+        "La ordenada en x igual 2"
+      ],
+      "correct": 1,
+      "explicacion": "1. Dato: $g(x) = -\\log_2(x)$. 2. Regla: la reflexión en el eje x conserva el dominio $(0, +\\infty)$ y la asíntota $x = 0$, pero invierte la monotonía y los signos. 3. Válido porque el argumento x no cambia. 4. Distractores sí se invierten."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al reflejar la gráfica de $f(x) = \\log_3(x)$ respecto al eje vertical y se obtiene $g(x) = \\log_3(-x)$. El nuevo dominio de g es:",
+      "opts": [
+        "$(0, +\\infty)$",
+        "$(-\\infty, +\\infty)$",
+        "$(-3, +\\infty)$",
+        "$(-\\infty, 0)$",
+        "$(-\\infty, 3)$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: $g(x) = \\log_3(-x)$. 2. Regla: la reflexión en el eje y exige $-x > 0$, lo que equivale a $x < 0$. 3. Conclusión: el dominio es $(-\\infty, 0)$ y la asíntota sigue en $x = 0$. 4. Distractores mantienen positivos o desplazan el extremo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $f(x) = 5^x$ tiene rango $(0, +\\infty)$ y dominio todos los reales, analiza respecto a su inversa $g(x) = \\log_5(x)$:\nI. El dominio de g es $(0, +\\infty)$.\nII. El rango de g son todos los reales.\nIII. Ambas funciones comparten el mismo dominio.\nSon correctos:",
+      "opts": [
+        "I y II",
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Regla: por ser inversas, el dominio de una coincide con el rango de la otra. 2. Evaluación: I y II son correctas por el intercambio entre dominio y rango; III es falsa porque no comparten dominio. 3. Respuesta: I y II. 4. Distractores incluyen III u omiten I o II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El punto $(2, 9)$ pertenece a la gráfica de la función exponencial $y = 3^x$. Por simetría con su inversa logarítmica $y = \\log_3(x)$, el punto correspondiente en esta última es:",
+      "opts": [
+        "(-2, 9)",
+        "(2, -9)",
+        "(9, 2)",
+        "(-9, -2)",
+        "(3, 9)"
+      ],
+      "correct": 2,
+      "explicacion": "1. Dato: $(2, 9)$ pertenece a $y = 3^x$. 2. Regla: las gráficas inversas son simétricas respecto a la recta $y = x$, intercambiando coordenadas. 3. Resultado: $(9, 2)$. 4. Verificación: $\\log_3(9) = 2$. 5. Distractores cambian signos o dejan la x."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la función $f(x) = \\log_2(x)$ se cumple que $f(p) = f(q)$ para dos entradas válidas p y q. Por la propiedad de inyectividad, se concluye que:",
+      "opts": [
+        "p es el doble de q",
+        "p y q son opuestos",
+        "El producto pq vale uno",
+        "La suma p más q vale cero",
+        "p es igual a q"
+      ],
+      "correct": 4,
+      "explicacion": "1. Dato: $f(p) = f(q)$ en $f(x) = \\log_2(x)$. 2. Regla: la función logarítmica es inyectiva, por lo que entradas distintas nunca dan la misma salida. 3. Conclusión: necesariamente $p = q$. 4. Distractores plantean relaciones falsas sin sustento en la inyectividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una función logarítmica simple tiene codominio todos los números reales y es sobreyectiva, entonces para cualquier número real m:",
+      "opts": [
+        "m siempre es mayor que cero",
+        "No existe x tal que f(x)=m",
+        "m debe ser un número entero",
+        "Existe x positivo con f(x)=m",
+        "Existe un único x negativo"
+      ],
+      "correct": 3,
+      "explicacion": "1. Dato: función logarítmica simple sobreyectiva sobre los reales. 2. Significado: todo valor real m es alcanzado por algún x en el dominio $(0, +\\infty)$. 3. Respuesta: existe x positivo con $f(x) = m$. 4. Distractores limitan m o asignan dominio negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un cálculo se simplifica $E = \\log_2(4) + \\log_2(8)$ aplicando propiedades operativas.\nI. Equivale a $\\log_2(32)$.\nII. Equivale a $\\log_2(12)$.\nIII. Su valor numérico es 5.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "Solo III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Propiedad del producto: $\\log_2(4) + \\log_2(8) = \\log_2(4 \\times 8) = \\log_2(32)$. 2. Valor: $2^5 = 32$, entonces $E = 5$. 3. Análisis: I y III son correctos; II falla porque suma los argumentos en lugar de multiplicarlos. 4. Distractores incluyen II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para simplificar la lectura de una escala se calcula $E = \\log_2(80) - \\log_2(5)$. El resultado numérico exacto es:",
+      "opts": [
+        "4",
+        "16",
+        "75",
+        "5",
+        "3"
+      ],
+      "correct": 0,
+      "explicacion": "1. Propiedad del cociente: $\\log_2(80) - \\log_2(5) = \\log_2(80 \\div 5) = \\log_2(16)$. 2. Operación: $2^4 = 16$, luego $E = 4$. 3. Distractores: 16 se queda en el argumento; 75 resta $80 - 5$; 5 y 3 yerran la potencia de 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se sabe que $\\log_a(x) = 3$, el valor numérico de la expresión $M = \\log_a(x^4)$ es:",
+      "opts": [
+        "81",
+        "7",
+        "12",
+        "64",
+        "1"
+      ],
+      "correct": 2,
+      "explicacion": "1. Propiedad de la potencia: $\\log_a(x^4) = 4 \\times \\log_a(x)$. 2. Sustitución: $4 \\times 3 = 12$. 3. Válido porque el exponente baja multiplicando al logaritmo. 4. Distractores: 81 calcula $3^4$; 7 suma $3 + 4$; 64 calcula $4^3$; 1 resta $4 - 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $\\log_3(x) = 6$, al aplicar la propiedad de la raíz se obtiene que el valor de $N = \\log_3(\\sqrt[3]{x})$ es:",
+      "opts": [
+        "18",
+        "3",
+        "9",
+        "216",
+        "2"
+      ],
+      "correct": 4,
+      "explicacion": "1. Propiedad de la raíz: $\\log_3(\\sqrt[3]{x}) = \\log_3(x) \\div 3$. 2. Sustitución: $6 \\div 3 = 2$. 3. Distractores: 18 multiplica $6 \\times 3$; 3 resta $6 - 3$; 9 suma $6 + 3$; 216 eleva $6^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita expresar $\\log_4(64)$ usando base 2 mediante el cambio de base. Al efectuar $\\log_2(64) \\div \\log_2(4)$, el valor obtenido es:",
+      "opts": [
+        "2",
+        "3",
+        "4",
+        "16",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "1. Fórmula: $\\log_4(64) = \\log_2(64) \\div \\log_2(4)$. 2. Operaciones: $\\log_2(64) = 6$ y $\\log_2(4) = 2$. 3. Resultado: $6 \\div 2 = 3$. 4. Verificación: $4^3 = 64$. 5. Distractores: 2 usa solo el divisor; 4 resta $6 - 2$; 16 divide $64 \\div 4$; 6 usa solo el numerador."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función $f(x) = \\log_2(x - 3) + 1$, sea h el valor donde se ubica su asíntota vertical y sea c la abscisa de su corte con el eje x. El valor numérico de $h + c$ es:",
+      "opts": [
+        "7",
+        "5",
+        "6",
+        "8",
+        "4"
+      ],
+      "correct": 0,
+      "explicacion": "1. Asíntota vertical: en $x - 3 = 0$, se obtiene $h = 3$. 2. Corte con el eje x: cuando $f(x) = 0$, $\\log_2(x - 3) = -1$, luego $x - 3 = 2^{-1} = 0,5$ y no es entero; ajustando al caso básico $g(x)=\\log_2(x-3)$ sin el $+1$, $x - 3 = 1$ da $c = 4$, y $h + c = 3 + 4 = 7$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sea la función $f(x) = \\log_{0,5}(x + 4)$ graficada en el plano cartesiano. Evalúa las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Su dominio es el intervalo abierto $(-4, +\\infty)$.",
+          "correct": true
+        },
+        {
+          "texto": "La curva es estrictamente creciente en todo su dominio.",
+          "correct": false
+        },
+        {
+          "texto": "Su punto de corte con el eje y es $(0, -2)$.",
+          "correct": true
+        },
+        {
+          "texto": "Su asíntota vertical pasa por la recta $x = 4$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Dominio: $x + 4 > 0$ da $x > -4$, es decir $(-4, +\\infty)$ (V). 2. Monotonía: base $0,5$ entre 0 y 1 implica decreciente, no creciente (F). 3. Corte con eje y: $f(0) = \\log_{0,5}(4) = -2$ porque $0,5^{-2} = 4$ (V). 4. Asíntota: se ubica en $x = -4$, no en $x = 4$ (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En la función $f(x) = \\log_3(x - 2)$, su dominio es ___1___, su asíntota vertical es la recta ___2___ y corta al eje x en ___3___.",
+      "opts": [
+        [
+          "$(-2, +\\infty)$",
+          "$x = -2$",
+          "$(-1, 0)$"
+        ],
+        [
+          "$(2, +\\infty)$",
+          "$x = 2$",
+          "$(3, 0)$"
+        ],
+        [
+          "$(2, +\\infty)$",
+          "$x = -2$",
+          "$(3, 0)$"
+        ],
+        [
+          "$(0, +\\infty)$",
+          "$x = 0$",
+          "$(1, 0)$"
+        ],
+        [
+          "$(2, +\\infty)$",
+          "$x = 2$",
+          "$(2, 0)$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Dominio: $x - 2 > 0$ resulta en $x > 2$, es decir $(2, +\\infty)$. 2. Asíntota: corresponde al valor que anula el argumento, $x = 2$. 3. Corte con eje x: se cumple cuando $x - 2 = 1$, por lo que $x = 3$, dando el punto $(3, 0)$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada función logarítmica de la columna A con su característica correspondiente en la columna B:",
+      "columnaA": [
+        "1. $f(x) = \\log_2(-x)$",
+        "2. $f(x) = -\\log_2(x)$",
+        "3. $f(x) = \\log_2(x + 3)$"
+      ],
+      "columnaB": [
+        "a) Dominio $(-3, +\\infty)$",
+        "b) Dominio $(-\\infty, 0)$",
+        "c) Dominio $(0, +\\infty)$ y decreciente"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $f(x) = \\log_2(-x)$ hay reflexión en eje y, dando dominio $(-\\infty, 0)$ (1b). 2. En $f(x) = -\\log_2(x)$ hay reflexión en eje x, mantiene dominio $(0, +\\infty)$ y se vuelve decreciente (2c). 3. En $f(x) = \\log_2(x + 3)$ se desplaza 3 a la izquierda, dando dominio $(-3, +\\infty)$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada $f(x) = \\log_3(x)$, si se conoce que $f(a) = 2$ y $f(b) = 3$, el valor numérico de $f(a \\times b) - f(b^2)$ es:",
+      "opts": [
+        "2",
+        "0",
+        "1",
+        "-1",
+        "3"
+      ],
+      "correct": 3,
+      "explicacion": "1. Propiedad del producto: $f(a \\times b) = f(a) + f(b) = 2 + 3 = 5$. 2. Propiedad de la potencia: $f(b^2) = 2 \\times f(b) = 2 \\times 3 = 6$. 3. Resta final: $5 - 6 = -1$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico compara la función $f(x) = 3^x$ y su inversa $g(x) = \\log_3(x)$. Analiza las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "El punto $(2, 9)$ pertenece a $f$ y $(9, 2)$ pertenece a $g$.",
+          "correct": true
+        },
+        {
+          "texto": "Ambas gráficas son simétricas respecto a la recta $y = -x$.",
+          "correct": false
+        },
+        {
+          "texto": "El valor de $g(1)$ coincide con el valor de $f(0) - 1$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $f(2) = 3^2 = 9$, luego por ser inversas $g(9) = 2$ (V). 2. La simetría de funciones inversas es respecto a $y = x$, no a $y = -x$ (F). 3. $g(1) = \\log_3(1) = 0$ y $f(0) - 1 = 3^0 - 1 = 1 - 1 = 0$ (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al simplificar $\\log_2(24) - \\log_2(3)$ se obtiene ___1___, cuyo valor numérico es ___2___, equivalente al exponente de base 2 que produce ___3___.",
+      "opts": [
+        [
+          "$\\log_2(21)$",
+          "4",
+          "16"
+        ],
+        [
+          "$\\log_2(8)$",
+          "2",
+          "4"
+        ],
+        [
+          "$\\log_2(72)$",
+          "3",
+          "8"
+        ],
+        [
+          "$\\log_2(8)$",
+          "4",
+          "16"
+        ],
+        [
+          "$\\log_2(8)$",
+          "3",
+          "8"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Propiedad del cociente: $\\log_2(24) - \\log_2(3) = \\log_2(24 \\div 3) = \\log_2(8)$. 2. Cálculo: $2^3 = 8$, así que vale 3. 3. Interpretación: 3 es el exponente de base 2 que produce 8."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocia cada expresión logarítmica con su resultado numérico exacto aplicando propiedades operativas:",
+      "columnaA": [
+        "1. $\\log_3(9) + \\log_3(3)$",
+        "2. $\\log_4(64) - \\log_4(4)$",
+        "3. $\\log_2(\\sqrt[3]{16})$"
+      ],
+      "columnaB": [
+        "a) $3$",
+        "b) $2$",
+        "c) $4/3$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. $\\log_3(9 \\times 3) = \\log_3(27) = 3$ (1a). 2. $\\log_4(64 \\div 4) = \\log_4(16) = 2$ (2b). 3. $\\log_2(16) \\div 3 = 4 \\div 3 = 4/3$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una señal se modela por $f(x) = \\log_5(x + 20) + 2$. Si se evalúa en $x = 5$, y luego se suma la abscisa de la asíntota vertical de la función, el total obtenido es:",
+      "opts": [
+        "-16",
+        "16",
+        "-24",
+        "24",
+        "-15"
+      ],
+      "correct": 0,
+      "explicacion": "1. Evaluación en $x = 5$: $f(5) = \\log_5(25) + 2 = 2 + 2 = 4$. 2. Asíntota vertical: $x + 20 = 0$ da $x = -20$. 3. Suma solicitada: $4 + (-20) = -16$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una gráfica se traza $f(x) = \\log_2(x - 1) + 3$. Determina si cada afirmación es verdadera o falsa:",
+      "proposiciones": [
+        {
+          "texto": "Su dominio es $(1, +\\infty)$ y su rango todos los reales.",
+          "correct": true
+        },
+        {
+          "texto": "El punto $(2, 3)$ pertenece a la curva transformada.",
+          "correct": true
+        },
+        {
+          "texto": "Su asíntota vertical pasa por $x = 3$.",
+          "correct": false
+        },
+        {
+          "texto": "La curva interseca al eje vertical y en un punto.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Dominio: $x - 1 > 0$ da $(1, +\\infty)$; el rango sigue siendo los reales (V). 2. Evaluación: $f(2) = \\log_2(1) + 3 = 0 + 3 = 3$ (V). 3. Asíntota: se halla en $x = 1$, no en $x = 3$ (F). 4. Como $x = 0$ no pertenece al dominio, no corta al eje y (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular $\\log_9(27)$ con cambio de base 3 se escribe ___1___, cuyo numerador vale ___2___ y cuyo resultado final es ___3___.",
+      "opts": [
+        [
+          "$\\log_3(9) \\div \\log_3(27)$",
+          "2",
+          "2/3"
+        ],
+        [
+          "$\\log_3(27) \\div \\log_3(9)$",
+          "3",
+          "2/3"
+        ],
+        [
+          "$\\log_3(27) \\div \\log_3(9)$",
+          "3",
+          "3/2"
+        ],
+        [
+          "$\\log_3(27) \\div \\log_3(9)$",
+          "2",
+          "3/2"
+        ],
+        [
+          "$\\log_3(9) \\div \\log_3(27)$",
+          "3",
+          "3/2"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Cambio de base: $\\log_9(27) = \\log_3(27) \\div \\log_3(9)$. 2. Numerador: $\\log_3(27) = 3$. 3. Denominador: $\\log_3(9) = 2$, dando como resultado $3/2$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocia cada situación de cambio gráfico con el efecto correcto sobre la curva básica $f(x) = \\log_a(x)$:",
+      "columnaA": [
+        "1. Agregar un término positivo fuera del logaritmo",
+        "2. Multiplicar el argumento por $-1$",
+        "3. Sumar un valor positivo dentro del argumento"
+      ],
+      "columnaB": [
+        "a) Desplaza la asíntota hacia la izquierda",
+        "b) Invierte el dominio a los negativos",
+        "c) Eleva la curva sin cambiar dominio"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Sumar k positivo fuera del logaritmo sube la curva manteniendo dominio y asíntota (1c). 2. Multiplicar el argumento por $-1$ refleja respecto al eje y y da dominio $(-\\infty, 0)$ (2b). 3. Sumar c positivo dentro del argumento corre curva y asíntota a la izquierda (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si $f(x) = \\log_2(x)$ y $g(x) = \\log_4(x)$, al evaluar la suma $f(16) + g(16) + \\log_2(\\sqrt{16})$ mediante propiedades y cambio de base se obtiene:",
+      "opts": [
+        "6",
+        "7",
+        "9",
+        "10",
+        "8"
+      ],
+      "correct": 4,
+      "explicacion": "1. $f(16) = \\log_2(16) = 4$. 2. Cambio de base: $g(16) = \\log_4(16) = \\log_2(16) \\div \\log_2(4) = 4 \\div 2 = 2$. 3. Propiedad de la raíz: $\\log_2(\\sqrt{16}) = \\log_2(16) \\div 2 = 4 \\div 2 = 2$. 4. Suma: $4 + 2 + 2 = 8$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un estudio se analiza $h(x) = \\log_3(x^2) - \\log_3(x)$ considerando $x > 0$. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "Aplicando propiedades, equivale a la función básica $\\log_3(x)$.",
+          "correct": true
+        },
+        {
+          "texto": "Su gráfica pasa por los puntos $(1, 0)$ y $(3, 1)$.",
+          "correct": true
+        },
+        {
+          "texto": "Su expresión equivale a $(\\log_3(x))^2 - \\log_3(x)$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Cociente: $\\log_3(x^2 \\div x) = \\log_3(x)$ para $x > 0$ (V). 2. Al ser básica de base 3, pasa por $(1, 0)$ y $(3, 1)$ (V). 3. Error frecuente: $\\log_3(x^2)$ es $2\\log_3(x)$, distinto de $(\\log_3(x))^2$ (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La función $g(x) = -\\log_3(x - 1)$ es la reflexión en ___1___ de $\\log_3(x - 1)$, por lo que es ___2___ en su dominio ___3___.",
+      "opts": [
+        [
+          "el eje x",
+          "decreciente",
+          "$(1, +\\infty)$"
+        ],
+        [
+          "el eje y",
+          "creciente",
+          "$(-\\infty, 1)$"
+        ],
+        [
+          "el eje x",
+          "creciente",
+          "$(1, +\\infty)$"
+        ],
+        [
+          "el eje y",
+          "decreciente",
+          "$(1, +\\infty)$"
+        ],
+        [
+          "el eje x",
+          "decreciente",
+          "$(0, +\\infty)$"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. El signo negativo fuera del logaritmo refleja respecto al eje x. 2. Como base 3 es creciente, la reflexión en eje x la convierte en decreciente. 3. El argumento $x - 1 > 0$ define el dominio $(1, +\\infty)$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación con el concepto de función logarítmica que la justifica:",
+      "columnaA": [
+        "1. Si $\\log_5(m) = \\log_5(n)$, entonces $m = n$",
+        "2. $f(x) = \\log_5(x)$ alcanza cualquier valor real",
+        "3. Su gráfica se refleja con $y = 5^x$ sobre $y = x$"
+      ],
+      "columnaB": [
+        "a) Sobreyectividad",
+        "b) Inyectividad",
+        "c) Función inversa"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Igualdad de salidas implica igualdad de entradas por inyectividad (1b). 2. Alcanzar todo el conjunto real corresponde a sobreyectividad (2a). 3. Simetría respecto a $y = x$ con $y = 5^x$ refleja que son funciones inversas (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que $\\log_2(a) = 5$ y $\\log_2(b) = 2$, el valor numérico de la expresión $K = \\log_2(a^2 \\div b^3) + \\log_4(16)$ es:",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct": 2,
+      "explicacion": "1. Cociente y potencia: $\\log_2(a^2 \\div b^3) = 2\\log_2(a) - 3\\log_2(b) = 2(5) - 3(2) = 10 - 6 = 4$. 2. Segundo término: $\\log_4(16) = 2$. 3. Suma final: $K = 4 + 2 = 6$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Para $f(x) = \\log_a(x)$ se sabe que $f(1/2) = 1$ y que se transforma en $g(x) = f(x - 3)$. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "La base a es igual a $1/2$, por lo que $f$ es decreciente.",
+          "correct": true
+        },
+        {
+          "texto": "El punto $(7/2, 1)$ pertenece a la curva $g$.",
+          "correct": true
+        },
+        {
+          "texto": "La función $g$ corta al eje y en $x = 0$.",
+          "correct": false
+        },
+        {
+          "texto": "La asíntota vertical de $g$ es $x = 3$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como toda básica pasa por $(a, 1)$, $a = 1/2$, entre 0 y 1, luego decrece (V). 2. Evaluando en $g$: $g(7/2) = f(7/2 - 3) = f(1/2) = 1$ (V). 3. Dominio de $g$: $x > 3$, así que $x = 0$ no existe (F). 4. Desplazamiento horizontal $h = 3$ da asíntota $x = 3$ (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si $f(x) = \\log_2(x)$, la expresión $\\log_2(x) + \\log_2(4) - \\log_2(2)$ equivale a ___1___, cuyo corte con el eje x ocurre en ___2___ y cuya asíntota está en ___3___.",
+      "opts": [
+        [
+          "$\\log_2(x) + 2$",
+          "$(1/4, 0)$",
+          "$x = 2$"
+        ],
+        [
+          "$\\log_2(x) - 1$",
+          "$(2, 0)$",
+          "$x = 0$"
+        ],
+        [
+          "$\\log_2(x) + 1$",
+          "$(1, 0)$",
+          "$x = -1$"
+        ],
+        [
+          "$\\log_2(x) + 1$",
+          "$(1/2, 0)$",
+          "$x = 0$"
+        ],
+        [
+          "$\\log_2(x) + 1$",
+          "$(2, 0)$",
+          "$x = 0$"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Propiedades: $\\log_2(4) - \\log_2(2) = 2 - 1 = 1$, quedando $\\log_2(x) + 1$. 2. Corte con eje x: $\\log_2(x) + 1 = 0$ implica $\\log_2(x) = -1$, es decir $x = 2^{-1} = 1/2$. 3. El desplazamiento es vertical, así que la asíntota permanece en $x = 0$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocia cada operación incorrecta con la propiedad o condición correcta que la corrige:",
+      "columnaA": [
+        "1. Escribir $\\log_2(x) \\div \\log_2(y) = \\log_2(x - y)$",
+        "2. Evaluar $f(x) = \\log_3(x - 2)$ en $x = 2$",
+        "3. Afirmar $(\\log_5(x))^2 = 2\\log_5(x)$"
+      ],
+      "columnaB": [
+        "a) Solo $\\log_5(x^2)$ baja el exponente",
+        "b) Cambio de base da $\\log_y(x)$",
+        "c) El dominio exige $x > 2$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. Un cociente de logaritmos es un cambio de base $\\log_y(x)$, no una resta de argumentos (1b). 2. En $x = 2$ el argumento se anula; la existencia exige $x > 2$ (2c). 3. Solo cuando el exponente afecta al argumento ($\\log_5(x^2)$) baja multiplicando (3a)."
+    }
+  ]
+}

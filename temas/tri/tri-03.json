@@ -1,0 +1,844 @@
+{
+  "curso": "Trigonometría",
+  "tema": "Área de sector circular y Área de trapecio circular",
+  "glosario": {
+    "sector circular": "Porción de círculo entre dos radios y un arco.",
+    "ángulo central": "Ángulo cuyo vértice coincide con el centro del círculo.",
+    "radián": "Unidad angular usada en las fórmulas básicas de área.",
+    "longitud de arco": "Medida del borde curvo que limita al sector.",
+    "semicírculo": "Sector circular correspondiente a la mitad de un círculo.",
+    "región cuadrantal": "Sector circular equivalente a la cuarta parte del círculo.",
+    "segmento circular": "Región resultante de restar un triángulo al sector circular.",
+    "perímetro": "Suma de las longitudes de todos los bordes exteriores.",
+    "sectores concéntricos": "Sectores circulares que comparten exactamente el mismo centro.",
+    "trapecio circular": "Región obtenida al restar dos sectores circulares concéntricos.",
+    "espaciamiento": "Distancia radial entre los dos arcos de un trapecio."
+  },
+  "theory": [
+    {
+      "titulo": "Sector circular",
+      "puntos": [
+        {
+          "texto": "Un «sector circular» queda delimitado por dos radios y su arco.",
+          "explicacion": "Esta figura corresponde a una porción del círculo total cuyo vértice está en el centro. Sus bordes rectos son dos radios iguales y su borde curvo es el arco comprendido entre ambos."
+        },
+        {
+          "texto": "El «ángulo central» en radianes cumple $0 < \\theta \\leq 2\\pi$.",
+          "explicacion": "El ángulo central, representado por $\\theta$, debe ser positivo y no superar una vuelta completa de $2\\pi$ radianes para formar una región válida dentro del círculo. Usar valores en radianes permite relacionar directamente el ángulo con el radio y el área."
+        },
+        {
+          "texto": "La fórmula del área surge por «proporción directa» con el círculo.",
+          "explicacion": "El área del sector circular guarda con el área total del círculo la misma proporción que su ángulo central guarda con la vuelta completa. Por esa relación proporcional, basta conocer el ángulo y el radio para hallar la superficie."
+        },
+        {
+          "texto": "Con ángulo en radianes el área es $S = \\frac{\\theta \\times r^2}{2}$.",
+          "explicacion": "Aquí $S$ representa el área del sector, $\\theta$ el ángulo central en radianes y $r$ el radio. Esta regla básica se aplica cuando se conocen ambos parámetros. Si $\\theta = \\frac{\\pi}{2}$ radianes y $r = 4$, se sustituye: $S = \\frac{(\\pi \\div 2) \\times 4^2}{2} = \\frac{(\\pi \\div 2) \\times 16}{2} = \\frac{8\\pi}{2} = 4\\pi$."
+        },
+        {
+          "texto": "Con arco y radio el área es $S = \\frac{L \\times r}{2}$.",
+          "explicacion": "Aquí $L$ representa la longitud de arco, $r$ el radio y $S$ el área. Se aplica cuando falta el ángulo central y aprovecha la relación con el tema de longitud de arco. Si $L = 6$ y $r = 5$, se calcula: $S = \\frac{6 \\times 5}{2} = \\frac{30}{2} = 15$."
+        },
+        {
+          "texto": "Con arco y ángulo el área es $S = \\frac{L^2}{2 \\times \\theta}$.",
+          "explicacion": "Aquí $L$ es la longitud de arco, $\\theta$ el ángulo central en radianes y $S$ el área. Se aplica cuando no se conoce la medida del radio. Si $L = 6$ y $\\theta = 2$ radianes, se opera: $S = \\frac{6^2}{2 \\times 2} = \\frac{36}{4} = 9$."
+        },
+        {
+          "texto": "En grados sexagesimales el área es $S = \\frac{\\theta \\times \\pi \\times r^2}{360°}$.",
+          "explicacion": "Esta expresión se usa cuando el ángulo $\\theta$ viene dado en grados sexagesimales, evitando convertirlo previamente a radianes porque divide directamente entre la vuelta completa de $360°$. Si $\\theta = 60°$ y $r = 6$, resulta: $S = \\frac{60° \\times \\pi \\times 6^2}{360°} = \\frac{60° \\times \\pi \\times 36}{360°} = 6\\pi$."
+        },
+        {
+          "texto": "Un ángulo de otro sistema se convierte primero a «radianes».",
+          "explicacion": "Las fórmulas básicas de área requieren que el ángulo central esté en radianes o en grados sexagesimales según corresponda. Si el dato aparece en otro sistema angular, convertirlo primero a radianes permite aplicar de forma segura la fórmula general."
+        }
+      ]
+    },
+    {
+      "titulo": "Casos particulares",
+      "puntos": [
+        {
+          "texto": "El «semicírculo» tiene ángulo $\\pi$ y área $S = \\frac{\\pi \\times r^2}{2}$.",
+          "explicacion": "Esta regla aplica porque un ángulo central de $\\pi$ radianes abarca exactamente la mitad del círculo, por lo que su área se obtiene dividiendo el área total entre dos. Si $r = 4$, se calcula: $S = \\frac{\\pi \\times 4^2}{2} = \\frac{16\\pi}{2} = 8\\pi$."
+        },
+        {
+          "texto": "La «región cuadrantal» tiene ángulo $\\frac{\\pi}{2}$ y área $S = \\frac{\\pi \\times r^2}{4}$.",
+          "explicacion": "Un ángulo central de $\\frac{\\pi}{2}$ radianes divide el círculo en cuatro partes iguales, por lo que el área resulta de la cuarta parte del círculo completo. Si $r = 4$, se obtiene: $S = \\frac{\\pi \\times 4^2}{4} = \\frac{16\\pi}{4} = 4\\pi$."
+        },
+        {
+          "texto": "El «segmento circular» nace al restar el triángulo del sector.",
+          "explicacion": "Es un tipo de región vecina que no equivale al sector completo, sino únicamente a la parte curva que queda fuera del triángulo formado por el centro y los extremos del arco. Conviene distinguirlo para no aplicar directamente la fórmula del sector circular."
+        }
+      ]
+    },
+    {
+      "titulo": "Área máxima",
+      "puntos": [
+        {
+          "texto": "El «perímetro» del sector circular es $P = 2r + L$.",
+          "explicacion": "Aquí $P$ es el perímetro, $r$ el radio y $L$ la longitud de arco. Se obtiene sumando los dos radios rectos y el arco curvo que encierran la figura. Si $r = 3$ y $L = 4$, entonces $P = 2 \\times 3 + 4 = 6 + 4 = 10$."
+        },
+        {
+          "texto": "El «área máxima» ocurre cuando se cumple $L = 2r$.",
+          "explicacion": "Se aplica en problemas de optimización donde el perímetro del sector permanece constante y se busca la mayor superficie posible. Cuando la longitud del arco duplica la medida del radio, el producto entre ambos alcanza su valor máximo. Si $r = 5$, el arco óptimo mide $L = 2 \\times 5 = 10$."
+        },
+        {
+          "texto": "En el área máxima el ángulo central mide «2 radianes».",
+          "explicacion": "Como en la condición de área máxima la longitud de arco equivale al doble del radio ($L = 2r$), el ángulo central en radianes resulta exactamente igual a $2$. Esta consecuencia permite identificar rápidamente el ángulo óptimo sin depender del valor concreto del perímetro."
+        }
+      ]
+    },
+    {
+      "titulo": "Sectores concéntricos",
+      "puntos": [
+        {
+          "texto": "Los «sectores concéntricos» tienen centro común y radios $r$, $2r$, $3r$.",
+          "explicacion": "Comparten exactamente el mismo ángulo central y sus radios aumentan en partes iguales consecutivas. Esta disposición genera una secuencia ordenada de regiones separadas por arcos cada vez mayores."
+        },
+        {
+          "texto": "Las áreas sucesivas siguen la proporción de «números impares».",
+          "explicacion": "Las regiones entre arcos consecutivos miden $S$, $3S$, $5S$, $7S$, donde $S$ es el área del sector menor. Esto funciona porque el área crece con el cuadrado del radio, y se aplica únicamente cuando las separaciones radiales son iguales. Si $S = 2$, las siguientes regiones miden $3 \\times 2 = 6$, $5 \\times 2 = 10$ y $7 \\times 2 = 14$."
+        }
+      ]
+    },
+    {
+      "titulo": "Trapecio circular",
+      "puntos": [
+        {
+          "texto": "El «trapecio circular» nace al restar dos sectores concéntricos.",
+          "explicacion": "Al quitar un sector circular menor de otro sector circular mayor con el mismo centro y ángulo, queda una franja curva limitada por dos arcos paralelos y dos segmentos radiales laterales."
+        },
+        {
+          "texto": "El área con arcos y distancia es $S = \\frac{a + b}{2} \\times h$.",
+          "explicacion": "Aquí $a$ y $b$ son las longitudes de los arcos y $h$ es el espaciamiento o distancia entre ambos. Funciona igual que un trapecio común, reemplazando las bases por los arcos. Si $a = 4$, $b = 8$ y $h = 3$, resulta: $S = \\frac{4 + 8}{2} \\times 3 = \\frac{12}{2} \\times 3 = 6 \\times 3 = 18$."
+        },
+        {
+          "texto": "Con radios y grados se usa $S = \\pi \\times (R^2 - r^2) \\times \\frac{\\alpha}{360°}$.",
+          "explicacion": "Aquí $R$ es el radio mayor, $r$ el radio menor y $\\alpha$ el ángulo central en grados sexagesimales. Se aplica cuando no se conocen las longitudes de los arcos. Si $R = 5$, $r = 3$ y $\\alpha = 60°$, se calcula: $S = \\pi \\times (5^2 - 3^2) \\times \\frac{60°}{360°} = \\pi \\times (25 - 9) \\times \\frac{1}{6} = \\frac{16\\pi}{6} = \\frac{8\\pi}{3}$."
+        },
+        {
+          "texto": "El ángulo central en radianes cumple $\\theta = \\frac{b - a}{h}$.",
+          "explicacion": "Se aplica para hallar el ángulo central $\\theta$ usando únicamente el arco mayor $b$, el arco menor $a$ y el espaciamiento $h$ entre ellos. Si $b = 10$, $a = 4$ y $h = 3$, entonces $\\theta = \\frac{10 - 4}{3} = \\frac{6}{3} = 2$ radianes."
+        },
+        {
+          "texto": "El «perímetro» suma ambos arcos y dos veces $R - r$.",
+          "explicacion": "El contorno total del trapecio circular incluye el arco menor $a$, el arco mayor $b$ y sus dos segmentos laterales iguales, cada uno de longitud $R - r$. Si $a = 4$, $b = 8$, $R = 5$ y $r = 3$, el perímetro es $4 + 8 + 2 \\times (5 - 3) = 12 + 4 = 16$."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un jardínero quiere delimitar un sector circular en un parque circular usando dos sogas rectas iguales desde el centro y una cerca curva entre sus extremos. Considerando la geometría de esta región, los bordes que forman el sector corresponden a",
+      "opts": [
+        "Dos diámetros y una cuerda recta.",
+        "Una cuerda y un arco completo.",
+        "Dos radios y el arco comprendido.",
+        "Un radio y dos arcos iguales.",
+        "Dos cuerdas y un segmento recto."
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: dos sogas rectas iguales desde el centro y una cerca curva entre sus extremos. 2. Relación: un sector circular es la porción de círculo limitada por dos radios y el arco entre ellos. 3. Respuesta válida: los bordes coinciden con dos radios y el arco comprendido. 4. Distractores: los diámetros, cuerdas o segmentos rectos no nacen del centro hacia el arco formando un sector."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador evalúa tres valores para el ángulo central $\\theta$ (en radianes) de un sector circular dentro de un solo círculo:\nI. $\\theta = \\frac{\\pi}{3}$\nII. $\\theta = 0$\nIII. $\\theta = 2\\pi$\nConsiderando la condición válida para el ángulo central en radianes, ¿cuáles cumplen dicha condición?",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $\\theta = \\frac{\\pi}{3}$, $\\theta = 0$ y $\\theta = 2\\pi$ en radianes. 2. Condición: el ángulo central cumple $0 < \\theta \\leq 2\\pi$. 3. Evaluación: I cumple porque $\\frac{\\pi}{3}$ está entre $0$ y $2\\pi$; II no cumple porque no es mayor que $0$; III sí cumple porque se admite la igualdad a $2\\pi$. 4. Respuesta válida: I y III. 5. Distractores: incluir II ignora la desigualdad estricta $0 < \\theta$, y excluir III omite la igualdad $\\theta \\leq 2\\pi$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller divide un disco circular metálico en sectores que comparten el mismo radio. Si un sector duplica el ángulo central de otro sector del mismo disco, por la proporción directa con el área total del círculo su área resultará",
+      "opts": [
+        "La mitad del sector inicial.",
+        "Igual al área del sector inicial.",
+        "Cuatro veces la del sector inicial.",
+        "Tres veces la del sector inicial.",
+        "El doble del sector inicial."
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: mismo radio y ángulo central duplicado. 2. Relación: el área del sector circular guarda proporción directa con su ángulo central respecto a la vuelta completa. 3. Operación lógica: si el ángulo se multiplica por $2$ manteniendo el radio constante, el área también se multiplica por $2$. 4. Respuesta válida: el doble del sector inicial. 5. Distractores: cuadruplicar ocurre al duplicar el radio, no el ángulo; mitad e igual contradicen la proporcionalidad directa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una rebanada de una mesa circular tiene forma de sector circular con radio $r = 6\\text{ m}$ y ángulo central $\\theta = \\frac{\\pi}{3}\\text{ rad}$. Con estos datos, el área de dicha región es",
+      "opts": [
+        "$12\\pi\\text{ m}^2$",
+        "$6\\pi\\text{ m}^2$",
+        "$3\\pi\\text{ m}^2$",
+        "$18\\pi\\text{ m}^2$",
+        "$9\\pi\\text{ m}^2$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $r = 6\\text{ m}$ y $\\theta = \\frac{\\pi}{3}\\text{ rad}$. 2. Fórmula: $S = \\frac{\\theta \\times r^2}{2}$. 3. Operación: $S = \\frac{(\\pi \\div 3) \\times 6^2}{2} = \\frac{(\\pi \\div 3) \\times 36}{2} = \\frac{12\\pi}{2} = 6\\pi\\text{ m}^2$. 4. Respuesta válida: $6\\pi\\text{ m}^2$. 5. Distractores: $12\\pi$ olvida dividir entre $2$; $3\\pi$ divide dos veces; $18\\pi$ usa $r = 6$ sin dividir por $3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico mide el borde curvo de un jardín con forma de sector circular y obtiene una longitud de arco $L = 10\\text{ m}$ y un radio $r = 4\\text{ m}$. Sin conocer el ángulo central, el área del jardín es",
+      "opts": [
+        "$40\\text{ m}^2$",
+        "$14\\text{ m}^2$",
+        "$25\\text{ m}^2$",
+        "$20\\text{ m}^2$",
+        "$10\\text{ m}^2$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $L = 10\\text{ m}$ y $r = 4\\text{ m}$. 2. Fórmula: $S = \\frac{L \\times r}{2}$. 3. Operación: $S = \\frac{10 \\times 4}{2} = \\frac{40}{2} = 20\\text{ m}^2$. 4. Respuesta válida: $20\\text{ m}^2$. 5. Distractores: $40$ omite la división entre $2$; $14$ suma $L + r$; $10$ divide nuevamente entre $2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una pista curva en forma de sector circular se conoce únicamente la longitud de arco $L = 12\\text{ m}$ y el ángulo central $\\theta = 3\\text{ rad}$. El área de este sector circular es",
+      "opts": [
+        "$24\\text{ m}^2$",
+        "$48\\text{ m}^2$",
+        "$12\\text{ m}^2$",
+        "$36\\text{ m}^2$",
+        "$18\\text{ m}^2$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $L = 12\\text{ m}$ y $\\theta = 3\\text{ rad}$. 2. Fórmula: $S = \\frac{L^2}{2 \\times \\theta}$. 3. Operación: $S = \\frac{12^2}{2 \\times 3} = \\frac{144}{6} = 24\\text{ m}^2$. 4. Respuesta válida: $24\\text{ m}^2$. 5. Distractores: $48$ omite el $2$ del denominador; $36$ calcula $12 \\times 3$; $18$ reemplaza $L^2$ por $12 \\times 3 \\div 2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámina metálica con forma de sector circular posee un radio $r = 8\\text{ cm}$ y un ángulo central $\\theta = 90°$ en grados sexagesimales. Aplicando la fórmula en grados, su área resulta",
+      "opts": [
+        "$32\\pi\\text{ cm}^2$",
+        "$8\\pi\\text{ cm}^2$",
+        "$16\\pi\\text{ cm}^2$",
+        "$64\\pi\\text{ cm}^2$",
+        "$12\\pi\\text{ cm}^2$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: $r = 8\\text{ cm}$ y $\\theta = 90°$. 2. Fórmula: $S = \\frac{\\theta \\times \\pi \\times r^2}{360°}$. 3. Operación: $S = \\frac{90° \\times \\pi \\times 8^2}{360°} = \\frac{90° \\times \\pi \\times 64}{360°} = \\frac{64\\pi}{4} = 16\\pi\\text{ cm}^2$. 4. Respuesta válida: $16\\pi\\text{ cm}^2$. 5. Distractores: $64\\pi$ calcula el círculo completo; $32\\pi$ usa $180°$ en vez de $360°$; $8\\pi$ divide dos veces entre $2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el área de un sector circular con un ángulo dado en un sistema angular distinto del radial y del sexagesimal, se analizan estas afirmaciones:\nI. Conviene convertir primero el ángulo a radianes.\nII. Puede sustituirse directamente en $S = \\frac{\\theta \\times r^2}{2}$.\nIII. Permite aplicar de forma segura la fórmula general.\nRespecto a este procedimiento, ¿cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: ángulo dado en un sistema distinto del radial y del sexagesimal. 2. Regla: las fórmulas básicas exigen radianes o grados sexagesimales según corresponda; otro sistema debe convertirse primero a radianes. 3. Evaluación: I y III son correctas; II es falsa porque sustituir otro sistema directamente produce un área errónea. 4. Respuesta válida: I y III. 5. Distractores: las opciones con II aceptan sustituir un sistema incompatible sin conversión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un patio de juegos tiene forma de semicírculo con radio $r = 6\\text{ m}$. Considerando que su ángulo central es $\\pi$ radianes, el área total que cubre el patio es",
+      "opts": [
+        "$36\\pi\\text{ m}^2$",
+        "$18\\pi\\text{ m}^2$",
+        "$9\\pi\\text{ m}^2$",
+        "$12\\pi\\text{ m}^2$",
+        "$24\\pi\\text{ m}^2$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: semicírculo de radio $r = 6\\text{ m}$. 2. Fórmula: $S = \\frac{\\pi \\times r^2}{2}$. 3. Operación: $S = \\frac{\\pi \\times 6^2}{2} = \\frac{36\\pi}{2} = 18\\pi\\text{ m}^2$. 4. Respuesta válida: $18\\pi\\text{ m}^2$. 5. Distractores: $36\\pi$ omite dividir entre $2$; $9\\pi$ calcula una región cuadrantal; $12\\pi$ usa $2r$ en lugar de $r^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una esquina de una plaza se construye una fuente con forma de región cuadrantal de radio $r = 8\\text{ m}$. Dado que abarca la cuarta parte del círculo completo, su área es",
+      "opts": [
+        "$32\\pi\\text{ m}^2$",
+        "$64\\pi\\text{ m}^2$",
+        "$8\\pi\\text{ m}^2$",
+        "$16\\pi\\text{ m}^2$",
+        "$24\\pi\\text{ m}^2$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: región cuadrantal de radio $r = 8\\text{ m}$. 2. Fórmula: $S = \\frac{\\pi \\times r^2}{4}$. 3. Operación: $S = \\frac{\\pi \\times 8^2}{4} = \\frac{64\\pi}{4} = 16\\pi\\text{ m}^2$. 4. Respuesta válida: $16\\pi\\text{ m}^2$. 5. Distractores: $32\\pi$ divide entre $2$ (semicírculo); $64\\pi$ es el círculo completo; $8\\pi$ divide entre $8$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita el área de un segmento circular y evalúa las siguientes afirmaciones:\nI. Se obtiene al restar un triángulo del sector circular.\nII. Equivale exactamente al área del sector completo.\nIII. Es la parte curva fuera del triángulo interior.\nConsiderando la definición del segmento circular, ¿cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "Solo II"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: concepto de segmento circular como caso vecino. 2. Regla: el segmento circular nace al restar el triángulo del sector circular, quedando solo la parte curva exterior. 3. Evaluación: I y III son correctas; II es falsa porque confunde el segmento con el sector completo. 4. Respuesta válida: I y III. 5. Distractores: cualquier opción con II iguala erróneamente ambas regiones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea cercar todo el borde de un biohuerto en forma de sector circular cuyo radio mide $r = 7\\text{ m}$ y cuyo arco mide $L = 10\\text{ m}$. La longitud total de cerca necesaria es",
+      "opts": [
+        "$17\\text{ m}$",
+        "$27\\text{ m}$",
+        "$34\\text{ m}$",
+        "$20\\text{ m}$",
+        "$24\\text{ m}$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: $r = 7\\text{ m}$ y $L = 10\\text{ m}$. 2. Fórmula: $P = 2r + L$. 3. Operación: $P = 2 \\times 7 + 10 = 14 + 10 = 24\\text{ m}$. 4. Respuesta válida: $24\\text{ m}$. 5. Distractores: $17$ suma solo un radio; $27$ duplica el arco en vez del radio; $34$ duplica tanto radio como arco."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un constructor dispone de $36\\text{ m}$ de alambre para cercar un terreno en forma de sector circular y busca la mayor área posible. Bajo esta condición de optimización, el arco y el radio deben medir",
+      "opts": [
+        "Radio $9\\text{ m}$ y arco $18\\text{ m}$.",
+        "Radio $12\\text{ m}$ y arco $12\\text{ m}$.",
+        "Radio $6\\text{ m}$ y arco $24\\text{ m}$.",
+        "Radio $10\\text{ m}$ y arco $16\\text{ m}$.",
+        "Radio $8\\text{ m}$ y arco $20\\text{ m}$."
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: perímetro constante $P = 36\\text{ m}$. 2. Condición de área máxima: $L = 2r$. 3. Operación: sustituyendo en $P = 2r + L$ se obtiene $2r + 2r = 36 \\rightarrow 4r = 36 \\rightarrow r = 9\\text{ m}$, por lo tanto $L = 2 \\times 9 = 18\\text{ m}$. 4. Respuesta válida: radio $9\\text{ m}$ y arco $18\\text{ m}$. 5. Distractores: las demás parejas suman $36\\text{ m}$ de perímetro pero no cumplen $L = 2r$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un artesano diseña un abanico en forma de sector circular de perímetro fijo para obtener la máxima superficie posible. Si el radio mide $6\\text{ cm}$, el ángulo central del abanico óptimo y su área máxima son",
+      "opts": [
+        "$1\\text{ rad}$ y $18\\text{ cm}^2$.",
+        "$\\pi\\text{ rad}$ y $36\\pi\\text{ cm}^2$.",
+        "$3\\text{ rad}$ y $54\\text{ cm}^2$.",
+        "$2\\text{ rad}$ y $36\\text{ cm}^2$.",
+        "$2\\text{ rad}$ y $18\\text{ cm}^2$."
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: sector circular de área máxima con $r = 6\\text{ cm}$. 2. Regla: en el área máxima el ángulo central siempre mide $2$ radianes. 3. Operación: $S = \\frac{\\theta \\times r^2}{2} = \\frac{2 \\times 6^2}{2} = 36\\text{ cm}^2$. 4. Respuesta válida: $2\\text{ rad}$ y $36\\text{ cm}^2$. 5. Distractores: $18\\text{ cm}^2$ divide nuevamente entre $2$; los otros ángulos no corresponden a la condición óptima."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un gráfico muestra tres sectores circulares con el mismo centro y ángulo central, cuyos radios miden $r$, $2r$ y $3r$. Sobre ellos se afirma:\nI. Comparten exactamente el mismo ángulo central.\nII. Sus radios crecen en partes iguales.\nIII. Forman regiones separadas por arcos cada vez mayores.\n¿Cuáles de estas afirmaciones son correctas?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: sectores concéntricos con radios $r$, $2r$ y $3r$. 2. Regla: los sectores concéntricos comparten centro y ángulo central, y sus radios crecen en incrementos iguales formando regiones sucesivas cada vez mayores. 3. Evaluación: las tres afirmaciones se cumplen. 4. Respuesta válida: I, II y III. 5. Distractores: omitir cualquiera de las tres deja incompleta la característica de los sectores concéntricos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sector circular se divide mediante arcos concéntricos igualmente espaciados formando cuatro regiones sucesivas desde el centro. Si la región interior más pequeña tiene área $4\\text{ cm}^2$, el área de la tercera región es",
+      "opts": [
+        "$12\\text{ cm}^2$",
+        "$16\\text{ cm}^2$",
+        "$28\\text{ cm}^2$",
+        "$8\\text{ cm}^2$",
+        "$20\\text{ cm}^2$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: cuatro regiones concéntricas igualmente espaciadas y primera región $S = 4\\text{ cm}^2$. 2. Regla: las áreas sucesivas guardan la proporción $S$, $3S$, $5S$, $7S$. 3. Operación: la tercera región corresponde a $5S = 5 \\times 4 = 20\\text{ cm}^2$. 4. Respuesta válida: $20\\text{ cm}^2$. 5. Distractores: $12$ es la segunda región ($3S$); $28$ es la cuarta ($7S$); $8$ y $16$ asumen crecimiento lineal erróneo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pista curva tiene forma de trapecio circular obtenida al recortar un sector circular menor de $18\\text{ m}^2$ dentro de otro sector circular mayor concéntrico de $50\\text{ m}^2$. El área de la pista curva es",
+      "opts": [
+        "$68\\text{ m}^2$",
+        "$34\\text{ m}^2$",
+        "$32\\text{ m}^2$",
+        "$16\\text{ m}^2$",
+        "$25\\text{ m}^2$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: sector mayor $50\\text{ m}^2$ y sector menor concéntrico $18\\text{ m}^2$. 2. Regla: el trapecio circular nace al restar dos sectores concéntricos. 3. Operación: $S = 50 - 18 = 32\\text{ m}^2$. 4. Respuesta válida: $32\\text{ m}^2$. 5. Distractores: $68$ suma en vez de restar; $34$ y $16$ dividen erróneamente por $2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una franja curva de concreto con forma de trapecio circular tiene arcos de $a = 6\\text{ m}$ y $b = 10\\text{ m}$, separados por una distancia radial $h = 5\\text{ m}$. El área de esta franja es",
+      "opts": [
+        "$40\\text{ m}^2$",
+        "$80\\text{ m}^2$",
+        "$20\\text{ m}^2$",
+        "$50\\text{ m}^2$",
+        "$30\\text{ m}^2$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $a = 6\\text{ m}$, $b = 10\\text{ m}$ y $h = 5\\text{ m}$. 2. Fórmula: $S = \\frac{a + b}{2} \\times h$. 3. Operación: $S = \\frac{6 + 10}{2} \\times 5 = \\frac{16}{2} \\times 5 = 8 \\times 5 = 40\\text{ m}^2$. 4. Respuesta válida: $40\\text{ m}^2$. 5. Distractores: $80$ olvida dividir entre $2$; $20$ divide dos veces; $50$ usa solo el arco mayor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pieza industrial en forma de trapecio circular tiene radio mayor $R = 6\\text{ cm}$, radio menor $r = 2\\text{ cm}$ y ángulo central $\\alpha = 45°$. Aplicando la fórmula con radios y grados, su área es",
+      "opts": [
+        "$8\\pi\\text{ cm}^2$",
+        "$2\\pi\\text{ cm}^2$",
+        "$16\\pi\\text{ cm}^2$",
+        "$4\\pi\\text{ cm}^2$",
+        "$6\\pi\\text{ cm}^2$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: $R = 6\\text{ cm}$, $r = 2\\text{ cm}$ y $\\alpha = 45°$. 2. Fórmula: $S = \\pi \\times (R^2 - r^2) \\times \\frac{\\alpha}{360°}$. 3. Operación: $S = \\pi \\times (6^2 - 2^2) \\times \\frac{45°}{360°} = \\pi \\times (36 - 4) \\times \\frac{1}{8} = \\frac{32\\pi}{8} = 4\\pi\\text{ cm}^2$. 4. Respuesta válida: $4\\pi\\text{ cm}^2$. 5. Distractores: $8\\pi$ usa $\\frac{45°}{180°}$; $2\\pi$ calcula $(R - r)^2 = 16$ en vez de $R^2 - r^2 = 32$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un trapecio circular con arcos $b = 14\\text{ cm}$, $a = 6\\text{ cm}$ y espaciamiento $h = 4\\text{ cm}$, se evalúan estos resultados:\nI. El ángulo central en radianes es $2\\text{ rad}$.\nII. El ángulo se obtiene sumando $b + a$ y dividiendo entre $h$.\nIII. La expresión válida es $\\theta = \\frac{b - a}{h}$.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "I y II",
+        "II y III",
+        "Solo III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: $b = 14\\text{ cm}$, $a = 6\\text{ cm}$ y $h = 4\\text{ cm}$. 2. Fórmula: $\\theta = \\frac{b - a}{h}$. 3. Operación: $\\theta = \\frac{14 - 6}{4} = \\frac{8}{4} = 2\\text{ rad}$. 4. Evaluación: I y III son correctas; II es falsa porque suma en vez de restar los arcos. 5. Respuesta válida: I y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una acera en forma de trapecio circular posee arcos $a = 5\\text{ m}$ y $b = 11\\text{ m}$, con radio mayor $R = 9\\text{ m}$ y radio menor $r = 6\\text{ m}$. La longitud total del contorno de la acera es",
+      "opts": [
+        "$22\\text{ m}$",
+        "$19\\text{ m}$",
+        "$25\\text{ m}$",
+        "$16\\text{ m}$",
+        "$28\\text{ m}$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: $a = 5\\text{ m}$, $b = 11\\text{ m}$, $R = 9\\text{ m}$ y $r = 6\\text{ m}$. 2. Regla: el perímetro suma ambos arcos más el doble de $R - r$. 3. Operación: $P = 5 + 11 + 2 \\times (9 - 6) = 16 + 2 \\times 3 = 16 + 6 = 22\\text{ m}$. 4. Respuesta válida: $22\\text{ m}$. 5. Distractores: $19$ suma solo un lateral $R - r$; $16$ olvida los dos laterales."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una jardinera con forma de sector circular tiene un perímetro total de $28\\text{ m}$ y un radio de $6\\text{ m}$. Luego de determinar primero la longitud de su arco, el valor numérico de su área en metros cuadrados es",
+      "opts": [
+        "48",
+        "96",
+        "54",
+        "36",
+        "42"
+      ],
+      "correct": 0,
+      "explicacion": "1. Hallamos el arco usando $P = 2r + L$: $28 = 2(6) + L \\rightarrow 28 = 12 + L \\rightarrow L = 16\\text{ m}$. 2. Calculamos el área con $S = \\frac{L \\times r}{2}$: $S = \\frac{16 \\times 6}{2} = \\frac{96}{2} = 48\\text{ m}^2$. 3. Distractores: $96$ olvida dividir por $2$; $36$ supone $L = 12$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un diseñador compara un semicírculo de radio $r = 4\\text{ cm}$ con una región cuadrantal de radio $r = 8\\text{ cm}$. Analiza cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "El área del semicírculo es $8\\pi\\text{ cm}^2$.",
+          "correct": true
+        },
+        {
+          "texto": "El área de la región cuadrantal es $8\\pi\\text{ cm}^2$.",
+          "correct": false
+        },
+        {
+          "texto": "La región cuadrantal tiene el doble de área que el semicírculo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Semicírculo: $S = \\frac{\\pi \\times 4^2}{2} = \\frac{16\\pi}{2} = 8\\pi\\text{ cm}^2$ (verdadera). 2. Región cuadrantal: $S = \\frac{\\pi \\times 8^2}{4} = \\frac{64\\pi}{4} = 16\\pi\\text{ cm}^2$ (falsa la segunda proposición). 3. Comparación: $16\\pi$ es exactamente el doble de $8\\pi$ (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Tres sectores circulares concéntricos de radios $r$, $2r$ y $3r$ forman regiones sucesivas en proporción $S$, ___1___ y ___2___. Si el sector interior mide $S = 5\\text{ cm}^2$, la suma total de las tres regiones es ___3___.",
+      "opts": [
+        [
+          "3S",
+          "7S",
+          "55 cm²"
+        ],
+        [
+          "2S",
+          "3S",
+          "30 cm²"
+        ],
+        [
+          "3S",
+          "5S",
+          "45 cm²"
+        ],
+        [
+          "5S",
+          "3S",
+          "45 cm²"
+        ],
+        [
+          "3S",
+          "5S",
+          "40 cm²"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Los sectores concéntricos con radios $r$, $2r$, $3r$ siguen la proporción de números impares: $S$, $3S$ y $5S$. 2. La suma total es $S + 3S + 5S = 9S$. 3. Para $S = 5\\text{ cm}^2$, el área total es $9 \\times 5 = 45\\text{ cm}^2$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de medición con la fórmula o resultado adecuado:",
+      "columnaA": [
+        "1. Sector con $L = 6$ y $\\theta = 2\\text{ rad}$",
+        "2. Trapecio con $a = 4$, $b = 8$ y $h = 3$",
+        "3. Sector con $L = 6$ y $r = 5$"
+      ],
+      "columnaB": [
+        "a) Área igual a $15$",
+        "b) Área igual a $9$",
+        "c) Área igual a $18$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Con arco y ángulo: $S = \\frac{6^2}{2 \\times 2} = \\frac{36}{4} = 9$ (1b). 2. Trapecio circular: $S = \\frac{4 + 8}{2} \\times 3 = 6 \\times 3 = 18$ (2c). 3. Con arco y radio: $S = \\frac{6 \\times 5}{2} = 15$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una vía curva en forma de trapecio circular presenta arcos $a = 4\\text{ m}$, $b = 10\\text{ m}$ y distancia radial $h = 3\\text{ m}$. A partir de estos datos se afirma:\nI. El área de la vía es $21\\text{ m}^2$.\nII. El ángulo central mide $2\\text{ rad}$.\nIII. El perímetro de la vía es $20\\text{ m}$.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I, II y III",
+        "Solo III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Área: $S = \\frac{4 + 10}{2} \\times 3 = 7 \\times 3 = 21\\text{ m}^2$ (I correcta). 2. Ángulo: $\\theta = \\frac{10 - 4}{3} = \\frac{6}{3} = 2\\text{ rad}$ (II correcta). 3. Perímetro: $P = a + b + 2h = 4 + 10 + 2(3) = 20\\text{ m}$ (III correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un terreno en forma de sector circular se cerca con $20\\text{ m}$ de alambre fijo para maximizar su superficie. Evalúa cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "El radio del terreno óptimo mide $5\\text{ m}$.",
+          "correct": true
+        },
+        {
+          "texto": "El arco del terreno óptimo mide $10\\text{ m}$.",
+          "correct": true
+        },
+        {
+          "texto": "El ángulo central del terreno mide $1\\text{ rad}$.",
+          "correct": false
+        },
+        {
+          "texto": "El área máxima obtenida es $25\\text{ m}^2$.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En área máxima se cumple $L = 2r$ y $P = 2r + L = 4r = 20$, entonces $r = 5\\text{ m}$ y $L = 10\\text{ m}$ (1 y 2 verdaderas). 2. El ángulo central óptimo siempre mide $2\\text{ rad}$, no $1\\text{ rad}$ (3 falsa). 3. Área máxima: $S = \\frac{10 \\times 5}{2} = 25\\text{ m}^2$ (4 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un sector circular de radio $r = 6\\text{ cm}$ y ángulo $\\theta = 60°$ tiene área ___1___. Un semicírculo del mismo radio tiene área ___2___ y una región cuadrantal del mismo radio tiene área ___3___.",
+      "opts": [
+        [
+          "6π cm²",
+          "36π cm²",
+          "9π cm²"
+        ],
+        [
+          "12π cm²",
+          "18π cm²",
+          "9π cm²"
+        ],
+        [
+          "6π cm²",
+          "9π cm²",
+          "18π cm²"
+        ],
+        [
+          "18π cm²",
+          "6π cm²",
+          "9π cm²"
+        ],
+        [
+          "6π cm²",
+          "18π cm²",
+          "9π cm²"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Sector de $60°$: $S = \\frac{60° \\times \\pi \\times 6^2}{360°} = \\frac{36\\pi}{6} = 6\\pi\\text{ cm}^2$. 2. Semicírculo: $S = \\frac{\\pi \\times 6^2}{2} = 18\\pi\\text{ cm}^2$. 3. Región cuadrantal: $S = \\frac{\\pi \\times 6^2}{4} = 9\\pi\\text{ cm}^2$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Asocia cada región descrita con el valor que le corresponde:",
+      "columnaA": [
+        "1. Segunda región de sectores concéntricos si $S = 3$",
+        "2. Trapecio con $a = 4$, $b = 6$ y $R - r = 2$",
+        "3. Ángulo de trapecio con $a = 4$, $b = 10$ y $h = 2$"
+      ],
+      "columnaB": [
+        "a) Perímetro de $14$",
+        "b) Área de $9$",
+        "c) Ángulo de $3\\text{ rad}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Segunda región concéntrica: $3S = 3 \\times 3 = 9$ (1b). 2. Perímetro del trapecio: $P = 4 + 6 + 2(2) = 14$ (2a). 3. Ángulo central: $\\theta = \\frac{10 - 4}{2} = 3\\text{ rad}$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un agricultor desea cercar una parcela en forma de sector circular con $40\\text{ m}$ de malla metálica para obtener la máxima área posible. El valor numérico de dicha área máxima en metros cuadrados es",
+      "opts": [
+        "50",
+        "100",
+        "200",
+        "80",
+        "120"
+      ],
+      "correct": 1,
+      "explicacion": "1. Para área máxima $L = 2r$. 2. En $P = 2r + L$: $4r = 40 \\rightarrow r = 10\\text{ m}$ y $L = 20\\text{ m}$. 3. Área: $S = \\frac{L \\times r}{2} = \\frac{20 \\times 10}{2} = 100\\text{ m}^2$. 4. Distractores: $200$ olvida dividir entre $2$; $50$ divide dos veces."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un trapecio circular está comprendido entre los radios $r = 3\\text{ m}$ y $R = 5\\text{ m}$, con un ángulo central $\\alpha = 60°$. Verifica cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "El espaciamiento entre arcos es $h = 2\\text{ m}$.",
+          "correct": true
+        },
+        {
+          "texto": "El área del trapecio es $\\frac{8\\pi}{3}\\text{ m}^2$.",
+          "correct": true
+        },
+        {
+          "texto": "El área equivale a la suma de los dos sectores concéntricos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Espaciamiento: $h = R - r = 5 - 3 = 2\\text{ m}$ (verdadera). 2. Área: $S = \\pi \\times (5^2 - 3^2) \\times \\frac{60°}{360°} = \\pi \\times 16 \\times \\frac{1}{6} = \\frac{8\\pi}{3}\\text{ m}^2$ (verdadera). 3. El trapecio circular nace de la resta, no de la suma, de sectores concéntricos (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos arcos concéntricos de longitudes $a = 6$ y $b = 12$ tienen espaciamiento $h = 3$. El ángulo central en radianes es ___1___, el área del trapecio circular es ___2___ y su perímetro total es ___3___.",
+      "opts": [
+        [
+          "2 rad",
+          "27",
+          "24"
+        ],
+        [
+          "3 rad",
+          "27",
+          "24"
+        ],
+        [
+          "2 rad",
+          "54",
+          "24"
+        ],
+        [
+          "2 rad",
+          "27",
+          "21"
+        ],
+        [
+          "6 rad",
+          "27",
+          "24"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Ángulo: $\\theta = \\frac{12 - 6}{3} = 2\\text{ rad}$. 2. Área: $S = \\frac{6 + 12}{2} \\times 3 = 9 \\times 3 = 27$. 3. Perímetro: $P = 6 + 12 + 2(3) = 24$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición geométrica con su consecuencia correcta:",
+      "columnaA": [
+        "1. Sector circular de perímetro fijo y área máxima",
+        "2. Sector con ángulo central igual a $\\frac{\\pi}{2}$",
+        "3. Diferencia de dos sectores concéntricos"
+      ],
+      "columnaB": [
+        "a) Trapecio circular",
+        "b) Región cuadrantal",
+        "c) Ángulo central de $2\\text{ rad}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1c - 2b - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. En el área máxima se cumple $\\theta = 2\\text{ rad}$ (1c). 2. Un ángulo de $\\frac{\\pi}{2}$ define una región cuadrantal (2b). 3. La diferencia de dos sectores concéntricos origina un trapecio circular (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sector circular se divide con arcos concéntricos en radios $r = 2$, $2r = 4$ y $3r = 6$ con ángulo central $\\theta = 1\\text{ rad}$. Se analiza:\nI. El sector interior mide $S = 2$.\nII. El trapecio entre $r = 2$ y $r = 4$ mide $6$.\nIII. El trapecio entre $r = 4$ y $r = 6$ mide $10$.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "I, II y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Sector interior: $S = \\frac{1 \\times 2^2}{2} = 2$ (I correcta). 2. Por proporción impar ($S$, $3S$, $5S$): el primer trapecio mide $3S = 6$ (II correcta) y el segundo mide $5S = 10$ (III correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante revisa el diseño de tres piezas circulares del mismo radio $r = 6\\text{ cm}$. Evalúa cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "Un sector de $180°$ tiene la misma área que un semicírculo de igual radio.",
+          "correct": true
+        },
+        {
+          "texto": "Un segmento circular incluye el área del triángulo interior.",
+          "correct": false
+        },
+        {
+          "texto": "Un sector de $90°$ mide la mitad del semicírculo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $180°$ equivale a la mitad de $360°$, igual que el semicírculo (verdadera). 2. El segmento circular se obtiene restando el triángulo del sector, por lo que no lo incluye (falsa). 3. $90°$ es la mitad de $180°$, o la cuarta parte del círculo (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un trapecio circular con $R = 5$, $r = 3$ y $\\alpha = 90°$ tiene área ___1___. Un sector de radio $R = 5$ y ángulo $90°$ mide ___2___, mientras que el sector menor de radio $r = 3$ mide ___3___.",
+      "opts": [
+        [
+          "4π",
+          "9π/4",
+          "25π/4"
+        ],
+        [
+          "8π",
+          "25π/4",
+          "9π/4"
+        ],
+        [
+          "4π",
+          "25π/4",
+          "9π/4"
+        ],
+        [
+          "4π",
+          "25π/2",
+          "9π/2"
+        ],
+        [
+          "2π",
+          "25π/4",
+          "9π/4"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Sector mayor ($90°$ es cuadrantal): $\\frac{\\pi \\times 5^2}{4} = \\frac{25\\pi}{4}$. 2. Sector menor: $\\frac{\\pi \\times 3^2}{4} = \\frac{9\\pi}{4}$. 3. Trapecio circular (diferencia): $\\frac{25\\pi}{4} - \\frac{9\\pi}{4} = \\frac{16\\pi}{4} = 4\\pi$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada problema con su estrategia o condición principal:",
+      "columnaA": [
+        "1. Maximizar el área con perímetro constante",
+        "2. Hallar áreas sucesivas con radios $r, 2r, 3r$",
+        "3. Hallar el área con arcos $a, b$ y distancia $h$"
+      ],
+      "columnaB": [
+        "a) Usar proporción $S, 3S, 5S$",
+        "b) Aplicar $S = \\frac{a + b}{2} \\times h$",
+        "c) Imponer $L = 2r$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c"
+      ],
+      "correct": 1,
+      "explicacion": "1. Optimización de perímetro constante requiere $L = 2r$ (1c). 2. Sectores concéntricos igualmente espaciados siguen $S, 3S, 5S$ (2a). 3. Con ambos arcos y espaciamiento se aplica $S = \\frac{a + b}{2} \\times h$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un terreno en forma de sector circular de área máxima tiene perímetro $P = 16\\text{ m}$. Se divide su radio en dos partes iguales mediante un arco concéntrico interior. Analiza:\nI. El radio total mide $4\\text{ m}$.\nII. El área total del terreno mide $16\\text{ m}^2$.\nIII. El trapecio circular exterior mide $12\\text{ m}^2$.\n¿Cuáles son correctas?",
+      "opts": [
+        "I, II y III",
+        "I y II",
+        "II y III",
+        "Solo I",
+        "Solo III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Área máxima: $4r = 16 \\rightarrow r = 4\\text{ m}$ y $L = 8\\text{ m}$ (I correcta). 2. Área total: $S = \\frac{8 \\times 4}{2} = 16\\text{ m}^2$ (II correcta). 3. Con dos partes radiales iguales, las regiones son $S_1$ y $3S_1$, sumando $4S_1 = 16 \\rightarrow S_1 = 4\\text{ m}^2$; el trapecio exterior es $3S_1 = 12\\text{ m}^2$ (III correcta)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un ingeniero revisa las condiciones de validez en proyectos con sectores y trapecios circulares. Evalúa cada proposición:",
+      "proposiciones": [
+        {
+          "texto": "El ángulo $\\theta = 2\\text{ rad}$ del área máxima cumple $0 < \\theta \\leq 2\\pi$.",
+          "correct": true
+        },
+        {
+          "texto": "La proporción $S, 3S, 5S$ funciona aunque los incrementos radiales sean distintos.",
+          "correct": false
+        },
+        {
+          "texto": "En un trapecio circular, $\\theta = \\frac{b - a}{h}$ entrega el ángulo en radianes.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como $2\\pi \\approx 6{,}28$, el valor $2\\text{ rad}$ está dentro del rango válido $0 < \\theta \\leq 2\\pi$ (verdadera). 2. La proporción de números impares requiere separaciones radiales iguales (falsa). 3. La fórmula $\\theta = \\frac{b - a}{h}$ produce el ángulo en radianes (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un sector circular tiene radio $r = 10\\text{ m}$ y ángulo central $\\theta = 2\\text{ rad}$. Su longitud de arco es ___1___, su área total es ___2___ y si se divide en dos partes radiales iguales, el trapecio exterior mide ___3___.",
+      "opts": [
+        [
+          "20 m",
+          "100 m²",
+          "25 m²"
+        ],
+        [
+          "10 m",
+          "100 m²",
+          "75 m²"
+        ],
+        [
+          "20 m",
+          "200 m²",
+          "150 m²"
+        ],
+        [
+          "20 m",
+          "100 m²",
+          "50 m²"
+        ],
+        [
+          "20 m",
+          "100 m²",
+          "75 m²"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Con $\\theta = 2$ y $r = 10$, la condición $L = 2r$ da $L = 20\\text{ m}$. 2. Área total: $S = \\frac{2 \\times 10^2}{2} = 100\\text{ m}^2$. 3. Dividido en dos tramos radiales iguales, las áreas son $S_1$ y $3S_1$ ($4S_1 = 100 \\rightarrow S_1 = 25$), por lo que el trapecio exterior mide $3 \\times 25 = 75\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con $24\\text{ m}$ de cerca se construye un sector circular de área máxima. Luego se divide su radio en tres segmentos iguales mediante dos arcos concéntricos interiores. El valor numérico del área del trapecio circular exterior en metros cuadrados es",
+      "opts": [
+        "12",
+        "16",
+        "24",
+        "20",
+        "18"
+      ],
+      "correct": 3,
+      "explicacion": "1. Área máxima: $4r = 24 \\rightarrow r = 6\\text{ m}$ y $L = 12\\text{ m}$. 2. Área total del sector: $S = \\frac{12 \\times 6}{2} = 36\\text{ m}^2$. 3. Dividir el radio en tres partes iguales genera regiones $S_1$, $3S_1$ y $5S_1$, cuya suma es $9S_1 = 36 \\rightarrow S_1 = 4\\text{ m}^2$. 4. El trapecio exterior es $5S_1 = 5 \\times 4 = 20\\text{ m}^2$. 5. Distractores: $12$ es la región intermedia ($3S_1$); $16$ suma $S_1 + 3S_1$."
+    }
+  ]
+}

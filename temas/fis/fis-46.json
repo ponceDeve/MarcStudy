@@ -1,0 +1,1592 @@
+{
+  "curso": "Física",
+  "tema": "Transformador y Generador eléctrico",
+  "glosario": {
+    "inducción electromagnética": "Generación de voltaje mediante un flujo magnético variable.",
+    "corriente alterna": "Corriente eléctrica que cambia de sentido periódicamente.",
+    "corriente continua": "Corriente eléctrica que circula en un solo sentido.",
+    "bobina primaria": "Devanado del transformador que recibe el voltaje inicial.",
+    "bobina secundaria": "Devanado del transformador que entrega el voltaje transformado.",
+    "núcleo magnético": "Estructura que concentra el flujo magnético entre bobinas.",
+    "espira": "Cada vuelta completa de conductor en una bobina.",
+    "frecuencia": "Número de ciclos eléctricos ocurridos en un segundo.",
+    "efecto Joule": "Disipación de energía eléctrica en calor por resistencia.",
+    "corrientes parásitas": "Corrientes inducidas en el núcleo que generan calor.",
+    "histéresis": "Pérdida magnética en el núcleo durante su imantación.",
+    "rendimiento": "Proporción de potencia útil respecto a la absorbida.",
+    "alternador": "Generador rotativo que produce corriente alterna.",
+    "dínamo": "Generador rotativo que produce corriente continua.",
+    "estátor": "Parte fija exterior de una máquina eléctrica rotativa.",
+    "rotor": "Parte móvil giratoria de una máquina eléctrica rotativa.",
+    "anillos de rozamiento": "Aros conductores que conectan la bobina del alternador.",
+    "colector": "Láminas aisladas que convierten corriente alterna en continua.",
+    "fuerza electromotriz": "Voltaje generado capaz de impulsar una corriente eléctrica.",
+    "valor eficaz": "Equivalente continuo que produce igual efecto térmico."
+  },
+  "theory": [
+    {
+      "titulo": "Concepto del transformador",
+      "puntos": [
+        {
+          "texto": "El transformador varía voltaje y corriente mediante «inducción electromagnética».",
+          "explicacion": "Al variar el campo magnético producido en la entrada, el transformador induce un nuevo nivel de voltaje y corriente en la salida sin contacto eléctrico directo entre sus circuitos."
+        },
+        {
+          "texto": "El transformador funciona únicamente con «corriente alterna».",
+          "explicacion": "La corriente alterna cambia de magnitud y sentido de manera periódica, lo cual genera un flujo magnético variable imprescindible para que se produzca la inducción electromagnética hacia la salida."
+        },
+        {
+          "texto": "La «corriente continua» no induce voltaje en el transformador.",
+          "explicacion": "Como la corriente continua mantiene su magnitud y sentido constantes, produce un flujo magnético constante que no varía en el tiempo y, por lo tanto, no genera voltaje inducido en la salida."
+        },
+        {
+          "texto": "Con corriente continua, la bobina primaria solo se «sobrecalienta».",
+          "explicacion": "Al no existir flujo magnético variable que aproveche la energía para transferirla a la salida, la corriente continua circula por el conductor de entrada disipando energía en forma de calor."
+        }
+      ]
+    },
+    {
+      "titulo": "Partes del transformador",
+      "puntos": [
+        {
+          "texto": "El transformador consta de dos «bobinas» y un núcleo magnético.",
+          "explicacion": "Estas tres partes trabajan en conjunto para transferir energía eléctrica por medio de un campo magnético variable desde el circuito de entrada hasta el circuito de salida."
+        },
+        {
+          "texto": "La «bobina primaria» recibe el voltaje desde la fuente.",
+          "explicacion": "Al conectarse a la fuente de corriente alterna, esta bobina genera el campo magnético variable que atraviesa el núcleo y alimenta todo el proceso de transformación."
+        },
+        {
+          "texto": "La «bobina secundaria» entrega el voltaje transformado hacia la carga.",
+          "explicacion": "El flujo magnético variable que llega desde la bobina primaria induce en esta segunda bobina un voltaje cuyo valor depende de la proporción entre sus espiras."
+        },
+        {
+          "texto": "El «núcleo magnético» concentra el flujo entre ambas bobinas.",
+          "explicacion": "Al guiar las líneas de campo magnético de la bobina primaria hacia la secundaria, el núcleo reduce la dispersión del flujo y permite que la transferencia energética sea más eficiente."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de transformador",
+      "puntos": [
+        {
+          "texto": "El transformador «elevador» tiene $N_2 > N_1$ y aumenta el voltaje.",
+          "explicacion": "Al poseer más espiras en la bobina secundaria ($N_2$) que en la primaria ($N_1$), el voltaje de salida supera al de entrada. Se emplea en la transmisión eléctrica a distancia para adaptar niveles de tensión."
+        },
+        {
+          "texto": "El transformador «reductor» tiene $N_2 < N_1$ y disminuye el voltaje.",
+          "explicacion": "Como la bobina secundaria ($N_2$) cuenta con menos espiras que la primaria ($N_1$), entrega un voltaje menor al recibido. Se utiliza en la distribución eléctrica y para el consumo final."
+        },
+        {
+          "texto": "El transformador de «aislamiento» tiene $N_2 = N_1$ y conserva el voltaje.",
+          "explicacion": "Al tener igual número de espiras en ambas bobinas, el voltaje de salida iguala al de entrada sin elevarlo ni reducirlo. Su función principal es brindar protección y seguridad eléctrica."
+        }
+      ]
+    },
+    {
+      "titulo": "Transformador ideal",
+      "puntos": [
+        {
+          "texto": "El «transformador ideal» no tiene pérdidas por calor ni dispersión.",
+          "explicacion": "Es un modelo teórico en el que toda la energía eléctrica entregada a la bobina primaria se transfiere íntegramente a la bobina secundaria mediante el mismo flujo magnético."
+        },
+        {
+          "texto": "La frecuencia se mantiene constante: $f_1 = f_2$.",
+          "explicacion": "Aunque el transformador cambie los niveles de voltaje y corriente entre sus bobinas, el flujo magnético varía al mismo ritmo en ambas. Por ello, la frecuencia medida en hercios (Hz) no cambia."
+        },
+        {
+          "texto": "En el modelo ideal se cumple $V_1 \\times I_1 = V_2 \\times I_2$.",
+          "explicacion": "La potencia de entrada es igual a la de salida, donde $V_1$ y $V_2$ son voltajes en voltios (V) e $I_1$ e $I_2$ son corrientes en amperios (A). Ejemplo: si $V_1 = 200$ V, $I_1 = 2$ A y $V_2 = 100$ V, la potencia de entrada es $200 \\times 2 = 400$ W. Igualando $400 = 100 \\times I_2$ se obtiene $I_2 = 400 \\div 100 = 4$ A en la salida."
+        },
+        {
+          "texto": "Despeje de $I_2$: $I_2 = \\frac{V_1 \\times I_1}{V_2}$.",
+          "explicacion": "Fórmula inicial: $V_1 \\times I_1 = V_2 \\times I_2$. Variable a encontrar: $I_2$. Datos ilustrativos: $V_1 = 220$ V, $I_1 = 3$ A y $V_2 = 110$ V. Paso de despeje: dividimos ambos lados entre $V_2$ para dejar sola a $I_2$, obteniendo $I_2 = \\frac{V_1 \\times I_1}{V_2}$. Sustitución: $I_2 = \\frac{220 \\times 3}{110}$. Operaciones: $220 \\times 3 = 660$, y $660 \\div 110 = 6$. Resultado: $I_2 = 6$ A, que es la corriente en la bobina secundaria."
+        },
+        {
+          "texto": "Despeje de $V_2$: $V_2 = \\frac{V_1 \\times I_1}{I_2}$.",
+          "explicacion": "Fórmula inicial: $V_1 \\times I_1 = V_2 \\times I_2$. Variable a encontrar: $V_2$. Datos ilustrativos: $V_1 = 100$ V, $I_1 = 4$ A e $I_2 = 2$ A. Paso de despeje: dividimos ambos lados entre $I_2$ para aislar $V_2$, logrando $V_2 = \\frac{V_1 \\times I_1}{I_2}$. Sustitución: $V_2 = \\frac{100 \\times 4}{2}$. Operaciones: $100 \\times 4 = 400$, y $400 \\div 2 = 200$. Resultado: $V_2 = 200$ V, que es el voltaje en la bobina secundaria."
+        },
+        {
+          "texto": "Despeje de $I_1$: $I_1 = \\frac{V_2 \\times I_2}{V_1}$.",
+          "explicacion": "Fórmula inicial: $V_1 \\times I_1 = V_2 \\times I_2$. Variable a encontrar: $I_1$. Datos ilustrativos: $V_2 = 50$ V, $I_2 = 6$ A y $V_1 = 150$ V. Paso de despeje: dividimos ambos lados entre $V_1$ para aislar $I_1$, quedando $I_1 = \\frac{V_2 \\times I_2}{V_1}$. Sustitución: $I_1 = \\frac{50 \\times 6}{150}$. Operaciones: $50 \\times 6 = 300$, y $300 \\div 150 = 2$. Resultado: $I_1 = 2$ A, que es la corriente absorbida por la bobina primaria."
+        },
+        {
+          "texto": "Despeje de $V_1$: $V_1 = \\frac{V_2 \\times I_2}{I_1}$.",
+          "explicacion": "Fórmula inicial: $V_1 \\times I_1 = V_2 \\times I_2$. Variable a encontrar: $V_1$. Datos ilustrativos: $V_2 = 24$ V, $I_2 = 5$ A e $I_1 = 1$ A. Paso de despeje: dividimos ambos lados entre $I_1$ para aislar $V_1$, resultando $V_1 = \\frac{V_2 \\times I_2}{I_1}$. Sustitución: $V_1 = \\frac{24 \\times 5}{1}$. Operaciones: $24 \\times 5 = 120$, y $120 \\div 1 = 120$. Resultado: $V_1 = 120$ V, que es el voltaje aplicado a la bobina primaria."
+        },
+        {
+          "texto": "La «relación de transformación» se define como $a = \\frac{N_1}{N_2}$.",
+          "explicacion": "Indica cuántas veces es mayor el número de espiras de la bobina primaria ($N_1$) respecto a la secundaria ($N_2$), y en el modelo ideal coincide con $\\frac{V_1}{V_2}$. Ejemplo: si $N_1 = 1000$ espiras y $N_2 = 200$ espiras, entonces $a = 1000 \\div 200 = 5$, lo cual muestra que el voltaje de entrada es cinco veces el de salida."
+        },
+        {
+          "texto": "El voltaje es proporcional a las espiras: $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$.",
+          "explicacion": "A mayor cantidad de espiras en una bobina, mayor es el voltaje inducido en ella por el mismo flujo magnético. Ejemplo: si $N_1 = 800$, $N_2 = 200$ y $V_1 = 220$ V, entonces $\\frac{220}{V_2} = \\frac{800}{200} = 4$, de donde $V_2 = 220 \\div 4 = 55$ V en la salida."
+        },
+        {
+          "texto": "Despeje de $V_2$: $V_2 = \\frac{V_1 \\times N_2}{N_1}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$. Variable a encontrar: $V_2$. Datos ilustrativos: $V_1 = 240$ V, $N_1 = 600$ espiras y $N_2 = 150$ espiras. Paso de despeje: multiplicamos ambos lados por $V_2$ y por $N_2$ para obtener $V_1 \\times N_2 = V_2 \\times N_1$, luego dividimos ambos lados entre $N_1$, dando $V_2 = \\frac{V_1 \\times N_2}{N_1}$. Sustitución: $V_2 = \\frac{240 \\times 150}{600}$. Operaciones: $240 \\times 150 = 36000$, y $36000 \\div 600 = 60$. Resultado: $V_2 = 60$ V en la bobina secundaria."
+        },
+        {
+          "texto": "Despeje de $N_2$: $N_2 = \\frac{N_1 \\times V_2}{V_1}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$. Variable a encontrar: $N_2$. Datos ilustrativos: $N_1 = 500$ espiras, $V_1 = 200$ V y $V_2 = 40$ V. Paso de despeje: multiplicamos ambos lados por $V_2$ y por $N_2$ para tener $V_1 \\times N_2 = V_2 \\times N_1$, y dividimos ambos lados entre $V_1$, logrando $N_2 = \\frac{N_1 \\times V_2}{V_1}$. Sustitución: $N_2 = \\frac{500 \\times 40}{200}$. Operaciones: $500 \\times 40 = 20000$, y $20000 \\div 200 = 100$. Resultado: $N_2 = 100$ espiras en la bobina secundaria."
+        },
+        {
+          "texto": "Despeje de $V_1$: $V_1 = \\frac{V_2 \\times N_1}{N_2}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$. Variable a encontrar: $V_1$. Datos ilustrativos: $V_2 = 30$ V, $N_1 = 400$ espiras y $N_2 = 100$ espiras. Paso de despeje: multiplicamos ambos lados por $V_2$ para aislar $V_1$, obteniendo $V_1 = \\frac{V_2 \\times N_1}{N_2}$. Sustitución: $V_1 = \\frac{30 \\times 400}{100}$. Operaciones: $30 \\times 400 = 12000$, y $12000 \\div 100 = 120$. Resultado: $V_1 = 120$ V en la bobina primaria."
+        },
+        {
+          "texto": "Despeje de $N_1$: $N_1 = \\frac{N_2 \\times V_1}{V_2}$.",
+          "explicacion": "Fórmula inicial: $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$. Variable a encontrar: $N_1$. Datos ilustrativos: $N_2 = 120$ espiras, $V_1 = 180$ V y $V_2 = 60$ V. Paso de despeje: multiplicamos ambos lados por $N_2$ para dejar sola a $N_1$, quedando $N_1 = \\frac{N_2 \\times V_1}{V_2}$. Sustitución: $N_1 = \\frac{120 \\times 180}{60}$. Operaciones: $120 \\times 180 = 21600$, y $21600 \\div 60 = 360$. Resultado: $N_1 = 360$ espiras en la bobina primaria."
+        },
+        {
+          "texto": "La corriente es inversamente proporcional a las espiras: $\\frac{I_1}{I_2} = \\frac{N_2}{N_1}$.",
+          "explicacion": "Cuando el voltaje sube al aumentar el número de espiras, la corriente disminuye en la misma proporción para mantener constante la potencia ideal. Ejemplo: si $N_1 = 200$, $N_2 = 800$ e $I_1 = 8$ A, entonces $\\frac{8}{I_2} = \\frac{800}{200} = 4$, por lo que $I_2 = 8 \\div 4 = 2$ A en la salida."
+        },
+        {
+          "texto": "Despeje de $I_2$: $I_2 = \\frac{I_1 \\times N_1}{N_2}$.",
+          "explicacion": "Fórmula inicial: $\\frac{I_1}{I_2} = \\frac{N_2}{N_1}$. Variable a encontrar: $I_2$. Datos ilustrativos: $I_1 = 10$ A, $N_1 = 300$ espiras y $N_2 = 600$ espiras. Paso de despeje: multiplicamos ambos lados por $I_2$ y por $N_1$ para tener $I_1 \\times N_1 = I_2 \\times N_2$, luego dividimos entre $N_2$, quedando $I_2 = \\frac{I_1 \\times N_1}{N_2}$. Sustitución: $I_2 = \\frac{10 \\times 300}{600}$. Operaciones: $10 \\times 300 = 3000$, y $3000 \\div 600 = 5$. Resultado: $I_2 = 5$ A en la bobina secundaria."
+        },
+        {
+          "texto": "Despeje de $I_1$: $I_1 = \\frac{I_2 \\times N_2}{N_1}$.",
+          "explicacion": "Fórmula inicial: $\\frac{I_1}{I_2} = \\frac{N_2}{N_1}$. Variable a encontrar: $I_1$. Datos ilustrativos: $I_2 = 4$ A, $N_2 = 100$ espiras y $N_1 = 200$ espiras. Paso de despeje: multiplicamos ambos lados por $I_2$ para aislar $I_1$, resultando $I_1 = \\frac{I_2 \\times N_2}{N_1}$. Sustitución: $I_1 = \\frac{4 \\times 100}{200}$. Operaciones: $4 \\times 100 = 400$, y $400 \\div 200 = 2$. Resultado: $I_1 = 2$ A en la bobina primaria."
+        },
+        {
+          "texto": "Al elevar el voltaje, la «corriente» disminuye para conservar potencia.",
+          "explicacion": "Porque en el modelo ideal el producto $V \\times I$ permanece igual en ambos lados; si una magnitud se multiplica por un factor, la otra debe dividirse por ese mismo factor."
+        }
+      ]
+    },
+    {
+      "titulo": "Transformador real y rendimiento",
+      "puntos": [
+        {
+          "texto": "El «transformador real» presenta pérdidas internas en forma de calor.",
+          "explicacion": "A diferencia del modelo ideal, los materiales reales oponen resistencia al paso de la corriente y a la variación magnética, reduciendo la potencia útil que llega a la carga."
+        },
+        {
+          "texto": "Las pérdidas en el cobre ocurren por «efecto Joule»: $P = I^2 \\times R$.",
+          "explicacion": "Los conductores de ambas bobinas tienen resistencia eléctrica $R$ en ohmios ($\\Omega$) y disipan calor según la corriente $I$ en amperios (A). Ejemplo: si $I = 2$ A y $R = 5$ $\\Omega$, entonces $P = 2^2 \\times 5 = 4 \\times 5 = 20$ W perdidos en calor."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{P}{I^2}$.",
+          "explicacion": "Fórmula inicial: $P = I^2 \\times R$. Variable a encontrar: $R$. Datos ilustrativos: $P = 45$ W e $I = 3$ A. Paso de despeje: dividimos ambos lados entre $I^2$ para aislar $R$, logrando $R = \\frac{P}{I^2}$. Sustitución: $R = \\frac{45}{3^2}$. Operaciones: $3^2 = 9$, y $45 \\div 9 = 5$. Resultado: $R = 5$ $\\Omega$, que es la resistencia del devanado."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\sqrt{\\frac{P}{R}}$.",
+          "explicacion": "Fórmula inicial: $P = I^2 \\times R$. Variable a encontrar: $I$. Datos ilustrativos: $P = 32$ W y $R = 2$ $\\Omega$. Paso de despeje: dividimos ambos lados entre $R$ para tener $I^2 = \\frac{P}{R}$, luego extraemos la raíz cuadrada a ambos lados; algebraicamente surgen dos signos, pero se toma el valor positivo por ser magnitud de corriente. Sustitución: $I = \\sqrt{\\frac{32}{2}}$. Operaciones: $32 \\div 2 = 16$, y $\\sqrt{16} = 4$. Resultado: $I = 4$ A en el devanado."
+        },
+        {
+          "texto": "Las pérdidas en el núcleo incluyen «corrientes parásitas» e histéresis.",
+          "explicacion": "El campo magnético variable induce corrientes internas en el metal del núcleo y además consume energía durante cada ciclo de imantación, lo que contribuye al calentamiento del transformador."
+        },
+        {
+          "texto": "Las láminas en el núcleo reducen las «corrientes parásitas».",
+          "explicacion": "Construir el núcleo con láminas aisladas aumenta la resistencia eléctrica al paso de esas corrientes indeseadas, limitando el calor disipado sin impedir el flujo magnético."
+        },
+        {
+          "texto": "El balance de potencia cumple $P_{\\text{entrada}} = P_{\\text{salida}} + P_{\\text{pérdidas}}$.",
+          "explicacion": "Toda la potencia absorbida en vatios (W) se divide entre la potencia útil entregada a la carga y las pérdidas internas. Ejemplo: si $P_{\\text{salida}} = 950$ W y $P_{\\text{pérdidas}} = 50$ W, entonces $P_{\\text{entrada}} = 950 + 50 = 1000$ W."
+        },
+        {
+          "texto": "Despeje de $P_{\\text{pérdidas}}$: $P_{\\text{pérdidas}} = P_{\\text{entrada}} - P_{\\text{salida}}$.",
+          "explicacion": "Fórmula inicial: $P_{\\text{entrada}} = P_{\\text{salida}} + P_{\\text{pérdidas}}$. Variable a encontrar: $P_{\\text{pérdidas}}$. Datos ilustrativos: $P_{\\text{entrada}} = 800$ W y $P_{\\text{salida}} = 760$ W. Paso de despeje: restamos $P_{\\text{salida}}$ a ambos lados para aislar $P_{\\text{pérdidas}}$. Sustitución: $P_{\\text{pérdidas}} = 800 - 760$. Operaciones: $800 - 760 = 40$. Resultado: $P_{\\text{pérdidas}} = 40$ W disipados en el interior."
+        },
+        {
+          "texto": "Despeje de $P_{\\text{salida}}$: $P_{\\text{salida}} = P_{\\text{entrada}} - P_{\\text{pérdidas}}$.",
+          "explicacion": "Fórmula inicial: $P_{\\text{entrada}} = P_{\\text{salida}} + P_{\\text{pérdidas}}$. Variable a encontrar: $P_{\\text{salida}}$. Datos ilustrativos: $P_{\\text{entrada}} = 500$ W y $P_{\\text{pérdidas}} = 25$ W. Paso de despeje: restamos $P_{\\text{pérdidas}}$ a ambos lados para dejar sola a $P_{\\text{salida}}$. Sustitución: $P_{\\text{salida}} = 500 - 25$. Operaciones: $500 - 25 = 475$. Resultado: $P_{\\text{salida}} = 475$ W útiles entregados a la carga."
+        },
+        {
+          "texto": "El «rendimiento» se calcula como $\\eta = \\frac{P_{\\text{salida}}}{P_{\\text{entrada}}} \\times 100\\text{\\%}$.",
+          "explicacion": "Mide qué porcentaje de la potencia absorbida llega como potencia útil; en un transformador real siempre es menor al 100 % debido a las pérdidas. Ejemplo: si $P_{\\text{salida}} = 950$ W y $P_{\\text{entrada}} = 1000$ W, entonces $\\eta = \\frac{950}{1000} \\times 100 = 0,95 \\times 100 = 95$ %."
+        },
+        {
+          "texto": "Despeje de $P_{\\text{salida}}$: $P_{\\text{salida}} = \\frac{\\eta \\times P_{\\text{entrada}}}{100}$.",
+          "explicacion": "Fórmula inicial: $\\eta = \\frac{P_{\\text{salida}}}{P_{\\text{entrada}}} \\times 100$. Variable a encontrar: $P_{\\text{salida}}$. Datos ilustrativos: $\\eta = 90$ % y $P_{\\text{entrada}} = 600$ W. Paso de despeje: multiplicamos ambos lados por $P_{\\text{entrada}}$ y dividimos ambos lados entre 100 para aislar $P_{\\text{salida}}$. Sustitución: $P_{\\text{salida}} = \\frac{90 \\times 600}{100}$. Operaciones: $90 \\times 600 = 54000$, y $54000 \\div 100 = 540$. Resultado: $P_{\\text{salida}} = 540$ W de potencia útil."
+        },
+        {
+          "texto": "Despeje de $P_{\\text{entrada}}$: $P_{\\text{entrada}} = \\frac{P_{\\text{salida}} \\times 100}{\\eta}$.",
+          "explicacion": "Fórmula inicial: $\\eta = \\frac{P_{\\text{salida}}}{P_{\\text{entrada}}} \\times 100$. Variable a encontrar: $P_{\\text{entrada}}$. Datos ilustrativos: $P_{\\text{salida}} = 400$ W y $\\eta = 80$ %. Paso de despeje: multiplicamos ambos lados por $P_{\\text{entrada}}$ y luego dividimos ambos lados entre $\\eta$ para aislar $P_{\\text{entrada}}$. Sustitución: $P_{\\text{entrada}} = \\frac{400 \\times 100}{80}$. Operaciones: $400 \\times 100 = 40000$, y $40000 \\div 80 = 500$. Resultado: $P_{\\text{entrada}} = 500$ W absorbidos en la entrada."
+        }
+      ]
+    },
+    {
+      "titulo": "Concepto del generador eléctrico",
+      "puntos": [
+        {
+          "texto": "El «generador eléctrico» transforma energía mecánica en energía eléctrica.",
+          "explicacion": "Es una máquina rotativa que aprovecha el giro continuo de sus bobinas dentro de un campo magnético para producir una corriente eléctrica utilizable."
+        },
+        {
+          "texto": "El generador opera mediante «inducción electromagnética» al girar bobinas.",
+          "explicacion": "De acuerdo con la ley de Faraday, el giro hace variar continuamente el ángulo entre el campo magnético y el plano de la espira, cambiando el flujo magnético e induciendo voltaje."
+        },
+        {
+          "texto": "El generador es una máquina «reversible» y puede ser motor.",
+          "explicacion": "Mientras como generador recibe energía mecánica y entrega energía eléctrica, si se invierte el proceso y se alimenta con electricidad puede operar como motor eléctrico entregando movimiento."
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de generador eléctrico",
+      "puntos": [
+        {
+          "texto": "El «alternador» produce corriente alterna utilizando anillos rozantes.",
+          "explicacion": "La corriente generada en sus bobinas cambia de sentido de manera periódica al girar. Los anillos rozantes mantienen esa conexión hacia el exterior conservando la naturaleza alterna de la señal."
+        },
+        {
+          "texto": "La «dínamo» produce corriente continua utilizando un colector de láminas.",
+          "explicacion": "A diferencia del alternador, entrega corriente eléctrica en un solo sentido hacia el circuito exterior gracias a la acción del colector de láminas aisladas que rectifica el sentido del giro."
+        }
+      ]
+    },
+    {
+      "titulo": "Partes del generador eléctrico",
+      "puntos": [
+        {
+          "texto": "El «estátor» es la parte fija exterior del generador.",
+          "explicacion": "Sirve de soporte estructural y aloja el núcleo o los polos inductores encargados de establecer el marco magnético fijo dentro del cual se produce el giro."
+        },
+        {
+          "texto": "El «rotor» es la parte móvil impulsada por energía mecánica.",
+          "explicacion": "Gira dentro del estátor acoplado a una máquina motriz externa, permitiendo que el ángulo respecto al campo magnético varíe en el tiempo."
+        },
+        {
+          "texto": "Los «anillos de rozamiento» conectan el rotor en los alternadores.",
+          "explicacion": "Permiten extraer o conducir la corriente desde la parte giratoria hacia el circuito exterior sin interrumpir el contacto eléctrico ni invertir su polaridad alterna."
+        },
+        {
+          "texto": "El «colector» convierte corriente alterna en continua con láminas aisladas.",
+          "explicacion": "Al girar junto con el eje, cada lámina aislada conecta las bobinas de modo que la corriente entregada al circuito exterior mantenga siempre un mismo sentido."
+        }
+      ]
+    },
+    {
+      "titulo": "Fuerza electromotriz inducida",
+      "puntos": [
+        {
+          "texto": "La fuerza electromotriz (fem) varía «sinusoidalmente» durante el giro.",
+          "explicacion": "Es una magnitud escalar medida en voltios (V) cuya intensidad oscila entre valores positivos, cero y negativos según la posición angular instantánea de la bobina."
+        },
+        {
+          "texto": "La fem instantánea es $\\varepsilon = N \\times B \\times A \\times \\omega \\times \\text{sen}(\\omega t)$.",
+          "explicacion": "Aquí $N$ es el número de espiras, $B$ el campo magnético en teslas (T), $A$ el área en $\\text{m}^2$, $\\omega$ la velocidad angular en rad/s y $t$ el tiempo en segundos. Ejemplo: con $N = 10$, $B = 0,5$ T, $A = 0,2$ $\\text{m}^2$, $\\omega = 4$ rad/s y $\\text{sen}(\\omega t) = 0,5$, se calcula $\\varepsilon = 10 \\times 0,5 \\times 0,2 \\times 4 \\times 0,5 = 2$ V."
+        },
+        {
+          "texto": "La «fem máxima» se calcula con $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$.",
+          "explicacion": "Se alcanza cuando $\\text{sen}(\\omega t) = \\pm 1$. Ejemplo: si $N = 20$ espiras, $B = 0,5$ T, $A = 0,1$ $\\text{m}^2$ y $\\omega = 10$ rad/s, entonces $\\varepsilon_{\\text{máx}} = 20 \\times 0,5 \\times 0,1 \\times 10 = 10$ V como valor pico generado."
+        },
+        {
+          "texto": "Despeje de $N$: $N = \\frac{\\varepsilon_{\\text{máx}}}{B \\times A \\times \\omega}$.",
+          "explicacion": "Fórmula inicial: $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$. Variable a encontrar: $N$. Datos ilustrativos: $\\varepsilon_{\\text{máx}} = 24$ V, $B = 0,4$ T, $A = 0,5$ $\\text{m}^2$ y $\\omega = 2$ rad/s. Paso de despeje: dividimos ambos lados entre $B \\times A \\times \\omega$ para aislar $N$. Sustitución: $N = \\frac{24}{0,4 \\times 0,5 \\times 2}$. Operaciones: $0,4 \\times 0,5 \\times 2 = 0,4$, y $24 \\div 0,4 = 60$. Resultado: $N = 60$ espiras en la bobina."
+        },
+        {
+          "texto": "Despeje de $B$: $B = \\frac{\\varepsilon_{\\text{máx}}}{N \\times A \\times \\omega}$.",
+          "explicacion": "Fórmula inicial: $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$. Variable a encontrar: $B$. Datos ilustrativos: $\\varepsilon_{\\text{máx}} = 12$ V, $N = 10$ espiras, $A = 0,3$ $\\text{m}^2$ y $\\omega = 5$ rad/s. Paso de despeje: dividimos ambos lados entre $N \\times A \\times \\omega$ para aislar $B$. Sustitución: $B = \\frac{12}{10 \\times 0,3 \\times 5}$. Operaciones: $10 \\times 0,3 \\times 5 = 15$, y $12 \\div 15 = 0,8$. Resultado: $B = 0,8$ T de campo magnético."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{\\varepsilon_{\\text{máx}}}{N \\times B \\times \\omega}$.",
+          "explicacion": "Fórmula inicial: $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$. Variable a encontrar: $A$. Datos ilustrativos: $\\varepsilon_{\\text{máx}} = 30$ V, $N = 20$ espiras, $B = 0,5$ T y $\\omega = 15$ rad/s. Paso de despeje: dividimos ambos lados entre $N \\times B \\times \\omega$ para aislar $A$. Sustitución: $A = \\frac{30}{20 \\times 0,5 \\times 15}$. Operaciones: $20 \\times 0,5 \\times 15 = 150$, y $30 \\div 150 = 0,2$. Resultado: $A = 0,2$ $\\text{m}^2$ de área de cada espira."
+        },
+        {
+          "texto": "Despeje de $\\omega$: $\\omega = \\frac{\\varepsilon_{\\text{máx}}}{N \\times B \\times A}$.",
+          "explicacion": "Fórmula inicial: $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$. Variable a encontrar: $\\omega$. Datos ilustrativos: $\\varepsilon_{\\text{máx}} = 16$ V, $N = 10$ espiras, $B = 0,4$ T y $A = 0,5$ $\\text{m}^2$. Paso de despeje: dividimos ambos lados entre $N \\times B \\times A$ para aislar $\\omega$. Sustitución: $\\omega = \\frac{16}{10 \\times 0,4 \\times 0,5}$. Operaciones: $10 \\times 0,4 \\times 0,5 = 2$, y $16 \\div 2 = 8$. Resultado: $\\omega = 8$ rad/s de velocidad angular."
+        },
+        {
+          "texto": "La fem máxima ocurre con la espira «paralela» al campo magnético.",
+          "explicacion": "En esa orientación el flujo magnético instantáneo es nulo, pero su rapidez de cambio alcanza el mayor valor posible durante la rotación."
+        },
+        {
+          "texto": "La fem es «nula» cuando el flujo es máximo o mínimo.",
+          "explicacion": "En el instante en que la bobina atraviesa la posición de mayor flujo magnético, la variación momentánea del flujo se detiene y no se induce voltaje."
+        }
+      ]
+    },
+    {
+      "titulo": "Valores eficaces",
+      "puntos": [
+        {
+          "texto": "El «valor eficaz» (RMS) produce igual efecto térmico que corriente continua.",
+          "explicacion": "Sus siglas RMS significan raíz media cuadrática. Permite expresar el voltaje o corriente alterna mediante un valor constante equivalente en potencia térmica sobre una carga resistiva."
+        },
+        {
+          "texto": "Las fórmulas con $\\sqrt{2}$ valen solo para ondas «sinusoidales» puras.",
+          "explicacion": "Esta relación proviene del promedio de una función seno al cuadrado durante un ciclo completo; si la señal no es sinusoidal pura, la división entre $\\sqrt{2}$ no aplica."
+        },
+        {
+          "texto": "El voltaje eficaz es $V_{\\text{eficaz}} = \\frac{V_{\\text{máx}}}{\\sqrt{2}}$.",
+          "explicacion": "Equivale aproximadamente a $0,707 \\times V_{\\text{máx}}$. Ejemplo: si una fuente alterna tiene voltaje máximo $V_{\\text{máx}} = 100$ V, entonces $V_{\\text{eficaz}} = 100 \\times 0,707 = 70,7$ V eficaces."
+        },
+        {
+          "texto": "Despeje de $V_{\\text{máx}}$: $V_{\\text{máx}} = V_{\\text{eficaz}} \\times \\sqrt{2}$.",
+          "explicacion": "Fórmula inicial: $V_{\\text{eficaz}} = \\frac{V_{\\text{máx}}}{\\sqrt{2}}$. Variable a encontrar: $V_{\\text{máx}}$. Datos ilustrativos: $V_{\\text{eficaz}} = 220$ V. Paso de despeje: multiplicamos ambos lados por $\\sqrt{2}$ para aislar $V_{\\text{máx}}$, logrando $V_{\\text{máx}} = V_{\\text{eficaz}} \\times \\sqrt{2}$. Sustitución: $V_{\\text{máx}} = 220 \\times 1,414$. Operaciones: $220 \\times 1,414 = 311,08$. Resultado: $V_{\\text{máx}} \\approx 311,1$ V de voltaje pico."
+        },
+        {
+          "texto": "La corriente eficaz es $I_{\\text{eficaz}} = \\frac{I_{\\text{máx}}}{\\sqrt{2}}$.",
+          "explicacion": "También equivale aproximadamente a $0,707 \\times I_{\\text{máx}}$. Ejemplo: si una corriente alterna alcanza un valor pico $I_{\\text{máx}} = 10$ A, su valor eficaz es $I_{\\text{eficaz}} = 10 \\times 0,707 = 7,07$ A."
+        },
+        {
+          "texto": "Despeje de $I_{\\text{máx}}$: $I_{\\text{máx}} = I_{\\text{eficaz}} \\times \\sqrt{2}$.",
+          "explicacion": "Fórmula inicial: $I_{\\text{eficaz}} = \\frac{I_{\\text{máx}}}{\\sqrt{2}}$. Variable a encontrar: $I_{\\text{máx}}$. Datos ilustrativos: $I_{\\text{eficaz}} = 5$ A. Paso de despeje: multiplicamos ambos lados por $\\sqrt{2}$ para aislar $I_{\\text{máx}}$. Sustitución: $I_{\\text{máx}} = 5 \\times 1,414$. Operaciones: $5 \\times 1,414 = 7,07$. Resultado: $I_{\\text{máx}} = 7,07$ A de corriente máxima."
+        },
+        {
+          "texto": "El voltaje domiciliario de «220 V» es un valor eficaz.",
+          "explicacion": "Indica que la red eléctrica alterna de casa produce el mismo efecto térmico que una fuente continua de 220 V, aunque su valor pico alcance un nivel mayor durante cada ciclo."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico observa que dos bobinas sin contacto eléctrico modifican el voltaje entre entrada y salida al variar el flujo magnético. El principio físico responsable es la",
+      "opts": [
+        "inducción electromagnética",
+        "conducción directa",
+        "conversión térmica",
+        "polarización eléctrica",
+        "descarga estática"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia clave es la modificación del voltaje sin contacto eléctrico mediante flujo magnético variable. Esto corresponde a la inducción electromagnética, base del transformador. Los demás mecanismos requieren contacto físico, calor o procesos distintos no descritos en la teoría."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio dispone de cuatro fuentes para probar un transformador y busca obtener un voltaje inducido sostenido en el secundario. La única fuente compatible es la de",
+      "opts": [
+        "corriente continua estable",
+        "tensión constante positiva",
+        "corriente alterna",
+        "carga estática acumulada",
+        "batería de valor fijo"
+      ],
+      "correct": 2,
+      "explicacion": "El transformador requiere un flujo magnético variable para inducir voltaje. Solo la corriente alterna cambia de magnitud y sentido periódicamente, generando esa variación. Las demás fuentes producen flujos constantes o nulos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conecta una batería de corriente continua a la bobina primaria de un transformador y se mide el secundario en régimen estable. Respecto al voltaje inducido, se concluye que",
+      "opts": [
+        "aumenta según las espiras",
+        "mantiene valor constante",
+        "duplica la entrada",
+        "cambia de sentido",
+        "resulta nulo"
+      ],
+      "correct": 4,
+      "explicacion": "La corriente continua mantiene un flujo magnético constante en el tiempo. Sin variación de flujo, no se induce voltaje en la bobina secundaria, por lo que la lectura resulta nula. Las demás opciones suponen inducción inexistente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al dejar conectada una fuente de corriente continua al primario de un transformador sin flujo variable, la energía eléctrica de entrada provoca principalmente que la bobina primaria",
+      "opts": [
+        "transfiera potencia útil",
+        "se sobrecaliente",
+        "genere frecuencia mayor",
+        "invierta el flujo",
+        "reduzca su resistencia"
+      ],
+      "correct": 1,
+      "explicacion": "Al no existir flujo magnético variable que transfiera energía hacia el secundario, la corriente continua circula por el conductor primario disipando energía en calor y provocando su sobrecalentamiento. No hay transferencia útil ni cambio de frecuencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo eléctrico está diseñado para transferir energía mediante un campo magnético variable entre un circuito de entrada y uno de salida. Sobre sus componentes básicos:\nI. Incluye dos bobinas.\nII. Incorpora un núcleo magnético.\nIII. Requiere contacto eléctrico directo entre bobinas.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "El transformador consta de dos bobinas y un núcleo magnético que trabajan juntos para transferir energía mediante campo magnético variable. No requiere contacto eléctrico directo entre bobinas, por lo que III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el esquema de un transformador conectado a la red, el devanado que recibe directamente el voltaje inicial y produce el campo magnético variable es la",
+      "opts": [
+        "bobina secundaria",
+        "bobina primaria",
+        "carga externa",
+        "lámina aislada",
+        "pieza del estátor"
+      ],
+      "correct": 1,
+      "explicacion": "El enunciado identifica el devanado conectado a la fuente inicial que genera el campo magnético variable. Esa función corresponde a la bobina primaria. La secundaria entrega la salida y el estátor pertenece al generador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al alimentar una lámpara mediante un transformador, el elemento encargado de entregar el voltaje ya transformado hacia esa carga es la",
+      "opts": [
+        "bobina primaria",
+        "fuente alterna",
+        "espira del rotor",
+        "bobina secundaria",
+        "culata externa"
+      ],
+      "correct": 3,
+      "explicacion": "El voltaje inducido por el flujo magnético variable aparece en la bobina secundaria, que se conecta hacia la carga para entregar el valor transformado. La primaria recibe el voltaje desde la fuente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero compara dos diseños de transformador: uno con las bobinas en el aire y otro con un núcleo magnético entre ellas. La ventaja principal del núcleo es que",
+      "opts": [
+        "concentra el flujo magnético",
+        "convierte alterna en continua",
+        "aumenta la frecuencia eléctrica",
+        "elimina las espiras secundarias",
+        "impide toda inducción"
+      ],
+      "correct": 0,
+      "explicacion": "El núcleo magnético guía las líneas de campo desde la bobina primaria hacia la secundaria, concentrando el flujo y reduciendo su dispersión. No cambia la frecuencia ni convierte el tipo de corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una central necesita aumentar el voltaje para transmitir energía eléctrica a larga distancia usando un transformador. Según el número de espiras de sus bobinas, debe elegir un transformador",
+      "opts": [
+        "reductor con $N_2 > N_1$",
+        "elevador con $N_2 < N_1$",
+        "elevador con $N_2 > N_1$",
+        "de aislamiento con $N_2 = N_1$",
+        "reductor con $N_2 = N_1$"
+      ],
+      "correct": 2,
+      "explicacion": "Para aumentar el voltaje de salida en la transmisión eléctrica a distancia se requiere un transformador elevador, el cual posee más espiras en el secundario ($N_2$) que en el primario ($N_1$). Las otras opciones contradicen esa relación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo de consumo final requiere recibir un voltaje menor al de la red de distribución. Respecto al transformador adecuado:\nI. Es de tipo reductor.\nII. Cumple la condición $N_2 < N_1$.\nIII. Aumenta el voltaje de salida.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I, II y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "Para disminuir el voltaje en distribución y consumo final se usa un transformador reductor, que tiene menos espiras en el secundario que en el primario ($N_2 < N_1$). La afirmación III es incorrecta porque el reductor disminuye el voltaje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taller instala un transformador cuya bobina primaria y secundaria tienen la misma cantidad de espiras ($N_2 = N_1$) para mejorar la seguridad eléctrica. El voltaje de salida",
+      "opts": [
+        "duplica al de entrada",
+        "baja a la mitad",
+        "iguala al de entrada",
+        "se vuelve continuo",
+        "se anula por completo"
+      ],
+      "correct": 2,
+      "explicacion": "Cuando $N_2 = N_1$, se trata de un transformador de aislamiento. Este tipo conserva el mismo nivel de voltaje entre entrada y salida y se emplea para brindar protección y seguridad eléctrica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el análisis teórico de un transformador ideal conectado a una fuente alterna, la relación entre la energía recibida en el primario y la transferida al secundario implica que",
+      "opts": [
+        "parte se pierde como calor",
+        "la potencia útil disminuye",
+        "la dispersión supera la entrada",
+        "la resistencia domina el flujo",
+        "se transfiere íntegramente"
+      ],
+      "correct": 4,
+      "explicacion": "El transformador ideal es un modelo sin pérdidas por calor ni dispersión de flujo, por lo que toda la energía entregada a la bobina primaria se transfiere íntegramente a la secundaria."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal recibe corriente alterna con una frecuencia de 60 Hz en su bobina primaria y reduce el voltaje a la mitad en el secundario. La frecuencia de salida es",
+      "opts": [
+        "15 Hz",
+        "60 Hz",
+        "30 Hz",
+        "90 Hz",
+        "120 Hz"
+      ],
+      "correct": 1,
+      "explicacion": "En un transformador ideal el flujo magnético varía al mismo ritmo en ambas bobinas, de modo que la frecuencia se mantiene constante ($f_1 = f_2$). Por tanto, la frecuencia de salida sigue siendo 60 Hz."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal opera con un voltaje primario de 200 V y una corriente primaria de 3 A. La potencia eléctrica transferida hacia el circuito secundario vale",
+      "opts": [
+        "200 W",
+        "300 W",
+        "400 W",
+        "600 W",
+        "900 W"
+      ],
+      "correct": 3,
+      "explicacion": "En el modelo ideal se cumple $V_1 \\times I_1 = V_2 \\times I_2$. La potencia de entrada es $200 \\text{ V} \\times 3 \\text{ A} = 600 \\text{ W}$, valor que se transfiere íntegramente al secundario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal recibe 220 V y 4 A en su bobina primaria, mientras entrega 110 V en la secundaria. La intensidad de corriente en la bobina secundaria es",
+      "opts": [
+        "8 A",
+        "4 A",
+        "6 A",
+        "2 A",
+        "11 A"
+      ],
+      "correct": 0,
+      "explicacion": "De $V_1 \\times I_1 = V_2 \\times I_2$, despejamos $I_2 = \\frac{V_1 \\times I_1}{V_2}$. Sustituyendo: $I_2 = \\frac{220 \\times 4}{110} = \\frac{880}{110} = 8 \\text{ A}$. Al bajar el voltaje a la mitad, la corriente se duplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por la bobina primaria de un transformador ideal ingresan 120 V y 5 A. Si la carga del secundario demanda una corriente de 2 A, el voltaje secundario es",
+      "opts": [
+        "48 V",
+        "150 V",
+        "240 V",
+        "300 V",
+        "600 V"
+      ],
+      "correct": 3,
+      "explicacion": "De $V_1 \\times I_1 = V_2 \\times I_2$, despejamos $V_2 = \\frac{V_1 \\times I_1}{I_2}$. Sustituyendo: $V_2 = \\frac{120 \\times 5}{2} = \\frac{600}{2} = 300 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El secundario de un transformador ideal entrega 60 V y 5 A a una carga. Si el voltaje aplicado al primario es de 150 V, la corriente primaria resulta",
+      "opts": [
+        "2 A",
+        "1 A",
+        "3 A",
+        "4 A",
+        "5 A"
+      ],
+      "correct": 0,
+      "explicacion": "De $V_1 \\times I_1 = V_2 \\times I_2$, despejamos $I_1 = \\frac{V_2 \\times I_2}{V_1}$. Sustituyendo: $I_1 = \\frac{60 \\times 5}{150} = \\frac{300}{150} = 2 \\text{ A}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La bobina secundaria de un transformador ideal suministra 36 V y 5 A. Si la corriente que absorbe el primario es de 2 A, el voltaje en la fuente primaria es",
+      "opts": [
+        "72 V",
+        "120 V",
+        "90 V",
+        "144 V",
+        "180 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $V_1 \\times I_1 = V_2 \\times I_2$, despejamos $V_1 = \\frac{V_2 \\times I_2}{I_1}$. Sustituyendo: $V_1 = \\frac{36 \\times 5}{2} = \\frac{180}{2} = 90 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal tiene 1200 espiras en el devanado primario y 300 espiras en el secundario. El valor de la relación de transformación $a$ es",
+      "opts": [
+        "0,25",
+        "2",
+        "9",
+        "6",
+        "4"
+      ],
+      "correct": 4,
+      "explicacion": "La relación de transformación se define como $a = \\frac{N_1}{N_2}$. Sustituyendo: $a = \\frac{1200}{300} = 4$. Esto indica que el primario tiene cuatro veces más espiras que el secundario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la relación entre el voltaje y el número de espiras en un transformador ideal:\nI. El voltaje es directamente proporcional a las espiras.\nII. Si $N_2$ supera a $N_1$, entonces $V_2$ supera a $V_1$.\nIII. Se cumple la igualdad $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 1,
+      "explicacion": "En el transformador ideal el voltaje inducido es directamente proporcional al número de espiras, cumpliéndose $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$. Por tanto, si $N_2 > N_1$, también $V_2 > V_1$. Las tres proposiciones son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal posee 600 espiras en el primario y 150 espiras en el secundario. Si se conecta a una fuente alterna de 240 V, el voltaje en el secundario es",
+      "opts": [
+        "30 V",
+        "960 V",
+        "120 V",
+        "480 V",
+        "60 V"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$, despejamos $V_2 = \\frac{V_1 \\times N_2}{N_1}$. Sustituyendo: $V_2 = \\frac{240 \\times 150}{600} = \\frac{36000}{600} = 60 \\text{ V}$. Como $N_2$ es la cuarta parte de $N_1$, el voltaje también se divide entre cuatro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador necesita reducir 200 V de entrada a 40 V de salida en un transformador ideal cuyo primario tiene 500 espiras. El número de espiras en el secundario debe ser",
+      "opts": [
+        "50",
+        "100",
+        "80",
+        "200",
+        "2500"
+      ],
+      "correct": 1,
+      "explicacion": "De $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$, despejamos $N_2 = \\frac{N_1 \\times V_2}{V_1}$. Sustituyendo: $N_2 = \\frac{500 \\times 40}{200} = \\frac{20000}{200} = 100$ espiras. Las otras opciones surgen de invertir la proporción o multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal con 400 espiras primarias y 100 espiras secundarias entrega 30 V en la salida. El voltaje alterno aplicado a la bobina primaria es",
+      "opts": [
+        "7,5 V",
+        "60 V",
+        "150 V",
+        "120 V",
+        "240 V"
+      ],
+      "correct": 3,
+      "explicacion": "De $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$, despejamos $V_1 = \\frac{V_2 \\times N_1}{N_2}$. Sustituyendo: $V_1 = \\frac{30 \\times 400}{100} = \\frac{12000}{100} = 120 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al conectar 180 V al primario de un transformador ideal se obtienen 60 V en un secundario de 120 espiras. La cantidad de espiras en el devanado primario es",
+      "opts": [
+        "360",
+        "180",
+        "240",
+        "40",
+        "480"
+      ],
+      "correct": 0,
+      "explicacion": "De $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$, despejamos $N_1 = \\frac{N_2 \\times V_1}{V_2}$. Sustituyendo: $N_1 = \\frac{120 \\times 180}{60} = \\frac{21600}{60} = 360$ espiras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un transformador ideal elevador ($N_2 > N_1$), al comparar las corrientes de ambos devanados se cumple que",
+      "opts": [
+        "$I_1$ es menor que $I_2$",
+        "$I_1$ iguala siempre a $I_2$",
+        "$I_1$ es mayor que $I_2$",
+        "ambas corrientes se anulan",
+        "la relación es directa"
+      ],
+      "correct": 2,
+      "explicacion": "La corriente es inversamente proporcional al número de espiras: $\\frac{I_1}{I_2} = \\frac{N_2}{N_1}$. Como $N_2 > N_1$, entonces $I_1 > I_2$, es decir, la corriente primaria es mayor que la secundaria."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal tiene 300 espiras en el primario y 600 en el secundario. Si por la bobina primaria circulan 10 A, la corriente en la bobina secundaria es",
+      "opts": [
+        "5 A",
+        "2,5 A",
+        "10 A",
+        "15 A",
+        "20 A"
+      ],
+      "correct": 0,
+      "explicacion": "De $\\frac{I_1}{I_2} = \\frac{N_2}{N_1}$, despejamos $I_2 = \\frac{I_1 \\times N_1}{N_2}$. Sustituyendo: $I_2 = \\frac{10 \\times 300}{600} = \\frac{3000}{600} = 5 \\text{ A}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un transformador ideal de 200 espiras primarias y 100 espiras secundarias circulan 6 A por la bobina secundaria. La intensidad de corriente en la primaria es",
+      "opts": [
+        "1,5 A",
+        "6 A",
+        "3 A",
+        "9 A",
+        "12 A"
+      ],
+      "correct": 2,
+      "explicacion": "De $\\frac{I_1}{I_2} = \\frac{N_2}{N_1}$, despejamos $I_1 = \\frac{I_2 \\times N_2}{N_1}$. Sustituyendo: $I_1 = \\frac{6 \\times 100}{200} = \\frac{600}{200} = 3 \\text{ A}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que al elevar el voltaje cinco veces en un transformador ideal, la corriente también se multiplica por cinco. Para corregir esta idea debe recordarse que la corriente disminuye porque",
+      "opts": [
+        "cambia la frecuencia inicial",
+        "las espiras se restan",
+        "el núcleo pierde calor",
+        "el flujo es constante",
+        "la potencia se conserva"
+      ],
+      "correct": 4,
+      "explicacion": "En el modelo ideal el producto $V \\times I$ debe permanecer constante. Por ello, si el voltaje se multiplica por un factor, la corriente necesariamente se divide por ese mismo factor para conservar la potencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al tocar la carcasa de un transformador real en funcionamiento se nota que está tibia. Respecto al modelo ideal, esta evidencia indica que",
+      "opts": [
+        "no existe flujo magnético",
+        "existen pérdidas como calor",
+        "el rendimiento supera 100 %",
+        "opera con corriente continua",
+        "las espiras son iguales"
+      ],
+      "correct": 1,
+      "explicacion": "En un transformador real los materiales oponen resistencia a la corriente y a la variación magnética, generando pérdidas internas en forma de calor que reducen la potencia útil."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un devanado de cobre de $4\\ \\Omega$ de resistencia circula una corriente de 3 A. La potencia perdida en forma de calor por efecto Joule es",
+      "opts": [
+        "12 W",
+        "24 W",
+        "48 W",
+        "36 W",
+        "72 W"
+      ],
+      "correct": 3,
+      "explicacion": "Las pérdidas en el cobre cumplen $P = I^2 \\times R$. Sustituyendo $I = 3 \\text{ A}$ y $R = 4\\ \\Omega$: $P = 3^2 \\times 4 = 9 \\times 4 = 36 \\text{ W}$. Las otras opciones omiten elevar la corriente al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el devanado de un transformador real se disipan 80 W por efecto Joule cuando circula una corriente de 4 A. La resistencia eléctrica de ese devanado es",
+      "opts": [
+        "2 $\\Omega$",
+        "5 $\\Omega$",
+        "10 $\\Omega$",
+        "20 $\\Omega$",
+        "32 $\\Omega$"
+      ],
+      "correct": 1,
+      "explicacion": "De $P = I^2 \\times R$, despejamos $R = \\frac{P}{I^2}$. Sustituyendo: $R = \\frac{80}{4^2} = \\frac{80}{16} = 5\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un devanado con resistencia de $2\\ \\Omega$ disipa 50 W por efecto Joule durante la operación. La magnitud de la corriente que circula por él es",
+      "opts": [
+        "2 A",
+        "4 A",
+        "10 A",
+        "5 A",
+        "25 A"
+      ],
+      "correct": 3,
+      "explicacion": "De $P = I^2 \\times R$, despejamos $I = \\sqrt{\\frac{P}{R}}$. Sustituyendo: $I = \\sqrt{\\frac{50}{2}} = \\sqrt{25} = 5 \\text{ A}$, tomando el valor positivo por tratarse de una magnitud de corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a las pérdidas que ocurren en el núcleo metálico de un transformador real:\nI. Incluyen corrientes parásitas inducidas en el metal.\nII. Comprenden pérdidas magnéticas por histéresis.\nIII. Se producen únicamente por efecto Joule en el cobre.\nSon correctas",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "Solo I",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 0,
+      "explicacion": "Las pérdidas en el núcleo incluyen las corrientes parásitas inducidas por el flujo variable y la histéresis durante los ciclos de imantación. El efecto Joule en el cobre corresponde a los devanados, no al núcleo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al desarmar el núcleo de un transformador real se observa que está formado por láminas aisladas entre sí en vez de un bloque macizo. El propósito principal es",
+      "opts": [
+        "aumentar la corriente continua",
+        "elevar la resistencia del cobre",
+        "reducir las corrientes parásitas",
+        "duplicar la frecuencia alterna",
+        "eliminar toda bobina primaria"
+      ],
+      "correct": 2,
+      "explicacion": "Las láminas aisladas aumentan la resistencia eléctrica frente a las corrientes parásitas indeseadas, limitando el calor disipado sin impedir el paso del flujo magnético."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador real entrega 880 W de potencia útil a una carga mientras disipa 120 W en pérdidas internas. La potencia que absorbe en la entrada es",
+      "opts": [
+        "760 W",
+        "880 W",
+        "940 W",
+        "1120 W",
+        "1000 W"
+      ],
+      "correct": 4,
+      "explicacion": "Por el balance de potencia: $P_{\\text{entrada}} = P_{\\text{salida}} + P_{\\text{pérdidas}}$. Sustituyendo: $P_{\\text{entrada}} = 880 + 120 = 1000 \\text{ W}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se mide una potencia de entrada de 600 W en un transformador real y una salida útil de 540 W en la carga. La potencia perdida internamente es",
+      "opts": [
+        "30 W",
+        "40 W",
+        "60 W",
+        "90 W",
+        "120 W"
+      ],
+      "correct": 2,
+      "explicacion": "Del balance de potencia despejamos $P_{\\text{pérdidas}} = P_{\\text{entrada}} - P_{\\text{salida}}$. Sustituyendo: $P_{\\text{pérdidas}} = 600 - 540 = 60 \\text{ W}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador real absorbe 1200 W en su entrada y presenta 90 W de pérdidas totales entre cobre y núcleo. La potencia útil entregada a la carga es",
+      "opts": [
+        "1080 W",
+        "1100 W",
+        "1290 W",
+        "1200 W",
+        "1110 W"
+      ],
+      "correct": 4,
+      "explicacion": "Del balance de potencia despejamos $P_{\\text{salida}} = P_{\\text{entrada}} - P_{\\text{pérdidas}}$. Sustituyendo: $P_{\\text{salida}} = 1200 - 90 = 1110 \\text{ W}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador real recibe 500 W en su entrada y entrega 460 W útiles en el secundario. El rendimiento porcentual de este equipo es",
+      "opts": [
+        "84 %",
+        "92 %",
+        "90 %",
+        "88 %",
+        "96 %"
+      ],
+      "correct": 1,
+      "explicacion": "El rendimiento se calcula con $\\eta = \\frac{P_{\\text{salida}}}{P_{\\text{entrada}}} \\times 100$. Sustituyendo: $\\eta = \\frac{460}{500} \\times 100 = 0,92 \\times 100 = 92\\text{ \\%}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador con rendimiento del 85 % absorbe 400 W de potencia en su entrada. La potencia útil que entrega hacia la carga es",
+      "opts": [
+        "300 W",
+        "320 W",
+        "360 W",
+        "340 W",
+        "380 W"
+      ],
+      "correct": 3,
+      "explicacion": "De la fórmula del rendimiento despejamos $P_{\\text{salida}} = \\frac{\\eta \\times P_{\\text{entrada}}}{100}$. Sustituyendo: $P_{\\text{salida}} = \\frac{85 \\times 400}{100} = \\frac{34000}{100} = 340 \\text{ W}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para alimentar un equipo que requiere 720 W útiles se emplea un transformador con 90 % de rendimiento. La potencia eléctrica que debe absorber en la entrada es",
+      "opts": [
+        "800 W",
+        "720 W",
+        "780 W",
+        "648 W",
+        "900 W"
+      ],
+      "correct": 0,
+      "explicacion": "De la fórmula del rendimiento despejamos $P_{\\text{entrada}} = \\frac{P_{\\text{salida}} \\times 100}{\\eta}$. Sustituyendo: $P_{\\text{entrada}} = \\frac{720 \\times 100}{90} = \\frac{72000}{90} = 800 \\text{ W}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una turbina hace girar el eje de una máquina rotativa conectada a una red de iluminación que se enciende al iniciar el movimiento. La transformación energética realizada por el generador es de",
+      "opts": [
+        "eléctrica a mecánica",
+        "magnética a mecánica",
+        "térmica a continua",
+        "mecánica a eléctrica",
+        "eléctrica a térmica"
+      ],
+      "correct": 3,
+      "explicacion": "El generador eléctrico es una máquina rotativa que recibe movimiento (energía mecánica) en su eje y entrega energía eléctrica utilizable al circuito conectado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de un generador eléctrico, el giro continuo de las bobinas en presencia de un campo magnético produce voltaje porque",
+      "opts": [
+        "varía el ángulo con el campo",
+        "anula toda resistencia interna",
+        "mantiene el flujo constante",
+        "elimina las corrientes alternas",
+        "detiene el rotor periódicamente"
+      ],
+      "correct": 0,
+      "explicacion": "Según la ley de Faraday, el giro cambia continuamente el ángulo entre el campo magnético y el plano de la espira, haciendo variar el flujo magnético e induciendo voltaje por inducción electromagnética."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico conecta una fuente eléctrica a una máquina rotativa diseñada como generador y observa que su eje comienza a girar. Esta observación demuestra que el generador",
+      "opts": [
+        "solo opera con corriente alterna",
+        "carece de núcleo magnético",
+        "es una máquina reversible",
+        "requiere anillos de aislamiento",
+        "solo funciona como reductor"
+      ],
+      "correct": 2,
+      "explicacion": "La capacidad de recibir energía eléctrica y entregar movimiento demuestra que el generador eléctrico es una máquina reversible: puede operar también como motor eléctrico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al examinar un generador rotativo se observa que su bobina giratoria se conecta al circuito exterior mediante anillos rozantes y entrega corriente de sentido cambiante. Se trata de",
+      "opts": [
+        "una dínamo",
+        "un núcleo laminado",
+        "un transformador elevador",
+        "un transformador reductor",
+        "un alternador"
+      ],
+      "correct": 4,
+      "explicacion": "El alternador genera corriente alterna que cambia de sentido periódicamente y utiliza anillos rozantes para mantener la conexión hacia el exterior conservando esa polaridad alterna."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la dínamo:\nI. Entrega corriente continua de sentido único.\nII. Utiliza un colector de láminas aisladas.\nIII. Emplea anillos rozantes para invertir la salida.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "La dínamo produce corriente continua en un solo sentido y utiliza un colector de láminas aisladas para rectificar la señal generada. Los anillos rozantes corresponden al alternador."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el corte estructural de un generador, la carcasa exterior inmóvil que aloja el núcleo o los polos inductores se denomina",
+      "opts": [
+        "rotor",
+        "colector",
+        "bobina secundaria",
+        "anillo rozante",
+        "estátor"
+      ],
+      "correct": 4,
+      "explicacion": "El estátor es la parte fija exterior del generador que sirve de soporte estructural y establece el marco magnético fijo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La pieza móvil acoplada a la máquina motriz que gira dentro del generador para variar el ángulo frente al campo magnético es el",
+      "opts": [
+        "estátor",
+        "rotor",
+        "núcleo fijo",
+        "aislante externo",
+        "yugo exterior"
+      ],
+      "correct": 1,
+      "explicacion": "El rotor es la parte móvil giratoria impulsada por una fuente mecánica externa que gira dentro del estátor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un alternador, la función específica de los anillos de rozamiento consiste en",
+      "opts": [
+        "convertir alterna en continua",
+        "aumentar la resistencia interna",
+        "fijar los polos inductores",
+        "conectar el rotor giratorio",
+        "detener el flujo magnético"
+      ],
+      "correct": 3,
+      "explicacion": "Los anillos de rozamiento conectan la parte giratoria (rotor) con el circuito exterior sin interrumpir el contacto eléctrico ni cambiar la naturaleza alterna de la corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una dínamo, el elemento cilíndrico de láminas aisladas que gira con el eje y hace que la corriente externa conserve un solo sentido es el",
+      "opts": [
+        "colector",
+        "núcleo laminado",
+        "estátor",
+        "transformador",
+        "anillo rozante"
+      ],
+      "correct": 0,
+      "explicacion": "El colector está formado por láminas aisladas que convierten la corriente alterna generada internamente en corriente continua hacia el circuito exterior."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un osciloscopio conectado a un alternador en rotación uniforme registra una fuerza electromotriz (fem) que oscila entre valores positivos, cero y negativos con forma suave. Esta variación es",
+      "opts": [
+        "lineal constante",
+        "nula en todo giro",
+        "sinusoidal",
+        "siempre positiva",
+        "independiente del ángulo"
+      ],
+      "correct": 2,
+      "explicacion": "Durante el giro uniforme de la bobina dentro de un campo magnético, la fuerza electromotriz (fem) varía sinusoidalmente con el tiempo, siendo una magnitud escalar medida en voltios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina de 20 espiras y área 0,1 $\\text{m}^2$ gira con $\\omega = 5$ rad/s en un campo magnético de 0,4 T. Cuando $\\text{sen}(\\omega t) = 0,5$, la fem instantánea inducida es",
+      "opts": [
+        "2 V",
+        "1 V",
+        "4 V",
+        "8 V",
+        "10 V"
+      ],
+      "correct": 0,
+      "explicacion": "Usamos $\\varepsilon = N \\times B \\times A \\times \\omega \\times \\text{sen}(\\omega t)$. Sustituyendo: $\\varepsilon = 20 \\times 0,4 \\times 0,1 \\times 5 \\times 0,5 = 4 \\times 0,5 = 2 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alternador tiene una bobina de 50 espiras con área 0,2 $\\text{m}^2$ que gira a 4 rad/s dentro de un campo uniforme de 0,5 T. La fem máxima generada vale",
+      "opts": [
+        "5 V",
+        "10 V",
+        "20 V",
+        "15 V",
+        "40 V"
+      ],
+      "correct": 2,
+      "explicacion": "La fem máxima ocurre cuando $\\text{sen}(\\omega t) = \\pm 1$: $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$. Sustituyendo: $50 \\times 0,5 \\times 0,2 \\times 4 = 20 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para generar una fem máxima de 24 V con $B = 0,4$ T, $A = 0,5\\ \\text{m}^2$ y $\\omega = 3$ rad/s, el número de espiras que debe tener la bobina es",
+      "opts": [
+        "20",
+        "30",
+        "80",
+        "60",
+        "40"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$, despejamos $N = \\frac{\\varepsilon_{\\text{máx}}}{B \\times A \\times \\omega}$. Sustituyendo: $N = \\frac{24}{0,4 \\times 0,5 \\times 3} = \\frac{24}{0,6} = 40$ espiras."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un generador de 25 espiras de área 0,2 $\\text{m}^2$ gira a 4 rad/s produciendo una fem máxima de 16 V. La intensidad del campo magnético uniforme es",
+      "opts": [
+        "0,4 T",
+        "0,8 T",
+        "0,6 T",
+        "1,2 T",
+        "1,6 T"
+      ],
+      "correct": 1,
+      "explicacion": "De $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$, despejamos $B = \\frac{\\varepsilon_{\\text{máx}}}{N \\times A \\times \\omega}$. Sustituyendo: $B = \\frac{16}{25 \\times 0,2 \\times 4} = \\frac{16}{20} = 0,8 \\text{ T}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una bobina de 20 espiras gira a 10 rad/s en un campo de 0,5 T y alcanza una fem máxima de 30 V. El área de cada espira mide",
+      "opts": [
+        "0,1 m²",
+        "0,2 m²",
+        "0,4 m²",
+        "0,3 m²",
+        "0,5 m²"
+      ],
+      "correct": 3,
+      "explicacion": "De $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$, despejamos $A = \\frac{\\varepsilon_{\\text{máx}}}{N \\times B \\times \\omega}$. Sustituyendo: $A = \\frac{30}{20 \\times 0,5 \\times 10} = \\frac{30}{100} = 0,3 \\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un generador con 15 espiras, área 0,4 $\\text{m}^2$ y campo magnético de 0,5 T alcanza una fem máxima de 18 V. La velocidad angular de giro es",
+      "opts": [
+        "3 rad/s",
+        "6 rad/s",
+        "4 rad/s",
+        "9 rad/s",
+        "12 rad/s"
+      ],
+      "correct": 1,
+      "explicacion": "De $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega$, despejamos $\\omega = \\frac{\\varepsilon_{\\text{máx}}}{N \\times B \\times A}$. Sustituyendo: $\\omega = \\frac{18}{15 \\times 0,4 \\times 0,5} = \\frac{18}{3} = 6 \\text{ rad/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante la rotación de una espira en un campo magnético uniforme, la fem alcanza su valor máximo en el instante en que el plano de la espira es",
+      "opts": [
+        "perpendicular al campo",
+        "sin cambio de ángulo",
+        "detenido fuera del campo",
+        "paralelo al campo",
+        "de flujo máximo"
+      ],
+      "correct": 3,
+      "explicacion": "Cuando el plano de la espira es paralelo al campo magnético, el flujo instantáneo es nulo, pero su rapidez de cambio alcanza el máximo valor posible, generando la fem máxima."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando la bobina giratoria de un alternador atraviesa la posición de flujo magnético máximo o mínimo, la fuerza electromotriz inducida en ese instante resulta",
+      "opts": [
+        "nula",
+        "máxima negativa",
+        "máxima positiva",
+        "igual al valor eficaz",
+        "duplicada"
+      ],
+      "correct": 0,
+      "explicacion": "En la posición de flujo máximo o mínimo, la variación instantánea del flujo se detiene momentáneamente, por lo que no se induce voltaje y la fem es nula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto al valor eficaz o raíz media cuadrática (RMS) en corriente alterna:\nI. Produce igual efecto térmico que su equivalente continuo.\nII. Sirve para comparar potencia sobre cargas resistivas.\nIII. Se obtiene sumando el valor pico con el nulo.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "El valor eficaz (RMS) representa el valor de corriente continua que produce el mismo efecto térmico en una carga resistiva. La afirmación III es incorrecta porque no es una simple suma."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico intenta dividir el voltaje pico entre $\\sqrt{2}$ para hallar el valor eficaz de una señal distorsionada no sinusoidal. La aplicación de esa fórmula es",
+      "opts": [
+        "válida siempre",
+        "válida solo en continuas",
+        "exacta al multiplicar por dos",
+        "obligatoria para toda señal",
+        "inválida porque no es sinusoidal"
+      ],
+      "correct": 4,
+      "explicacion": "La división entre $\\sqrt{2}$ proviene del promedio del seno al cuadrado en un ciclo y solo aplica a ondas sinusoidales puras. En señales que no sean sinusoidales puras no es válida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un generador alterno sinusoidal entrega un voltaje pico de 200 V. Usando $\\sqrt{2} \\approx 1,414$ (o $\\frac{1}{\\sqrt{2}} \\approx 0,707$), el voltaje eficaz es",
+      "opts": [
+        "100,0 V",
+        "160,0 V",
+        "141,4 V",
+        "200,0 V",
+        "282,8 V"
+      ],
+      "correct": 2,
+      "explicacion": "Aplicamos $V_{\\text{eficaz}} = \\frac{V_{\\text{máx}}}{\\sqrt{2}} \\approx 0,707 \\times V_{\\text{máx}}$. Sustituyendo: $200 \\times 0,707 = 141,4 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si una red de corriente alterna sinusoidal tiene un voltaje eficaz de 100 V, su valor máximo o pico aproximado (con $\\sqrt{2} \\approx 1,414$) es",
+      "opts": [
+        "70,7 V",
+        "100,0 V",
+        "120,0 V",
+        "200,0 V",
+        "141,4 V"
+      ],
+      "correct": 4,
+      "explicacion": "De $V_{\\text{eficaz}} = \\frac{V_{\\text{máx}}}{\\sqrt{2}}$, despejamos $V_{\\text{máx}} = V_{\\text{eficaz}} \\times \\sqrt{2}$. Sustituyendo: $100 \\times 1,414 = 141,4 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una corriente alterna sinusoidal alcanza un valor máximo de 20 A en un circuito. Su intensidad de corriente eficaz aproximada (con $0,707$) es",
+      "opts": [
+        "7,07 A",
+        "14,14 A",
+        "10,00 A",
+        "20,00 A",
+        "28,28 A"
+      ],
+      "correct": 1,
+      "explicacion": "Aplicamos $I_{\\text{eficaz}} = \\frac{I_{\\text{máx}}}{\\sqrt{2}} \\approx 0,707 \\times I_{\\text{máx}}$. Sustituyendo: $20 \\times 0,707 = 14,14 \\text{ A}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un amperímetro registra una corriente eficaz de 10 A en una línea de corriente alterna sinusoidal. La intensidad máxima (pico) aproximada es",
+      "opts": [
+        "5,00 A",
+        "7,07 A",
+        "10,00 A",
+        "14,14 A",
+        "20,00 A"
+      ],
+      "correct": 3,
+      "explicacion": "De $I_{\\text{eficaz}} = \\frac{I_{\\text{máx}}}{\\sqrt{2}}$, despejamos $I_{\\text{máx}} = I_{\\text{eficaz}} \\times \\sqrt{2}$. Sustituyendo: $10 \\times 1,414 = 14,14 \\text{ A}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En las viviendas se especifica que el suministro eléctrico es de 220 V alternos. Respecto al significado físico de esa cifra, se cumple que",
+      "opts": [
+        "equivale a 220 V continuos",
+        "es el valor pico máximo",
+        "no produce efecto térmico",
+        "vale solo para dínamos",
+        "corresponde a frecuencia nula"
+      ],
+      "correct": 0,
+      "explicacion": "El valor domiciliario de 220 V es un valor eficaz (RMS), lo que indica que produce el mismo efecto térmico en una resistencia que una fuente de corriente continua de 220 V, aunque su pico sea mayor."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal tiene $N_1 = 400$ espiras y $N_2 = 100$ espiras. Si su bobina primaria recibe 200 V y 2 A de corriente alterna, la corriente en la bobina secundaria es",
+      "opts": [
+        "0,5 A",
+        "2 A",
+        "4 A",
+        "8 A",
+        "16 A"
+      ],
+      "correct": 3,
+      "explicacion": "1. Integramos tipo de transformador y conservación ideal de potencia.\n2. Relación de voltajes: $V_2 = \\frac{V_1 \\times N_2}{N_1} = \\frac{200 \\times 100}{400} = 50 \\text{ V}$.\n3. Conservación de potencia: $I_2 = \\frac{V_1 \\times I_1}{V_2} = \\frac{200 \\times 2}{50} = 8 \\text{ A}$.\n4. Al ser reductor, el voltaje baja a la cuarta parte y la corriente sube cuatro veces."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico conecta una dínamo y un alternador a sendas turbinas idénticas para comparar su funcionamiento.",
+      "proposiciones": [
+        {
+          "texto": "La dínamo usa colector de láminas para entregar corriente continua.",
+          "correct": true
+        },
+        {
+          "texto": "El alternador usa anillos rozantes y puede alimentar un transformador.",
+          "correct": true
+        },
+        {
+          "texto": "La salida de la dínamo induce voltaje sostenido en un transformador.",
+          "correct": false
+        }
+      ],
+      "explicacion": "La dínamo convierte la corriente alterna interna en continua mediante un colector, por lo que no genera flujo magnético variable ni induce voltaje sostenido en un transformador. El alternador, con anillos rozantes, produce corriente alterna compatible con transformadores."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un transformador conectado a la red con $N_2 > N_1$ es de tipo ___1___ y en el modelo ideal hace que la corriente secundaria ___2___ respecto a la primaria.",
+      "opts": [
+        [
+          "reductor",
+          "aumente"
+        ],
+        [
+          "elevador",
+          "disminuya"
+        ],
+        [
+          "aislamiento",
+          "se duplique"
+        ],
+        [
+          "elevador",
+          "se mantenga"
+        ],
+        [
+          "reductor",
+          "disminuya"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "Cuando el secundario tiene más espiras que el primario ($N_2 > N_1$), el transformador eleva el voltaje (elevador). Para conservar la potencia ideal ($V_1 \\times I_1 = V_2 \\times I_2$), la corriente secundaria debe disminuir."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación física con su consecuencia directa según la teoría de transformadores y generadores.",
+      "columnaA": [
+        "1. Corriente continua en el primario",
+        "2. Núcleo formado por láminas aisladas",
+        "3. Espira paralela al campo magnético"
+      ],
+      "columnaB": [
+        "a) Reduce corrientes parásitas",
+        "b) Genera la fem máxima",
+        "c) No induce voltaje secundario"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "La corriente continua mantiene flujo constante y no induce voltaje secundario (1c). Las láminas aisladas del núcleo aumentan resistencia frente a corrientes parásitas (2a). Cuando el plano de la espira es paralelo al campo, la fem es máxima (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador ideal con relación de transformación $a = 5$ se conecta a una fuente de 250 V y 60 Hz. Respecto a la salida en el secundario:\nI. El voltaje de salida es 50 V.\nII. La frecuencia de salida es 12 Hz.\nIII. La corriente secundaria es cinco veces la primaria.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como $a = \\frac{N_1}{N_2} = \\frac{V_1}{V_2} = 5$, se obtiene $V_2 = \\frac{250}{5} = 50 \\text{ V}$ (I verdadera).\n2. La frecuencia no cambia en un transformador: $f_2 = f_1 = 60 \\text{ Hz}$ (II falsa).\n3. De $\\frac{I_1}{I_2} = \\frac{N_2}{N_1} = \\frac{1}{5}$, resulta $I_2 = 5 \\times I_1$ (III verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un transformador real conectado a una fuente alterna entrega 760 W útiles a una carga mientras absorbe 800 W en la entrada.",
+      "proposiciones": [
+        {
+          "texto": "Las pérdidas totales entre cobre y núcleo suman 40 W.",
+          "correct": true
+        },
+        {
+          "texto": "El rendimiento del transformador es exactamente 95 %.",
+          "correct": true
+        },
+        {
+          "texto": "El cobre disipa menos calor si se duplica su corriente.",
+          "correct": false
+        },
+        {
+          "texto": "El rendimiento real es siempre menor al 100 %.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Balance de potencia: $P_{\\text{pérdidas}} = 800 - 760 = 40 \\text{ W}$ (verdadera).\n2. Rendimiento: $\\eta = \\frac{760}{800} \\times 100 = 95\\text{ \\%}$ (verdadera).\n3. Por efecto Joule ($P = I^2 \\times R$), duplicar la corriente cuadruplica la pérdida térmica, no la reduce (falsa).\n4. Por pérdidas internas, el rendimiento real es menor al 100 % (verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador real de 80 % de rendimiento recibe 500 W en el primario. Si el secundario alimenta una carga con 100 V eficaces, la corriente eficaz entregada a la carga es",
+      "opts": [
+        "2 A",
+        "4 A",
+        "5 A",
+        "8 A",
+        "10 A"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallamos la potencia útil de salida: $P_{\\text{salida}} = \\frac{\\eta \\times P_{\\text{entrada}}}{100} = \\frac{80 \\times 500}{100} = 400 \\text{ W}$.\n2. Usando $P_{\\text{salida}} = V_2 \\times I_2$, despejamos $I_2 = \\frac{400}{100} = 4 \\text{ A}$.\n3. El rendimiento reduce primero la potencia disponible antes de hallar la corriente."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Un generador eléctrico es una máquina ___1___ cuya bobina giratoria se aloja en el ___2___ y cuyo voltaje inducido es nulo cuando el flujo magnético resulta ___3___.",
+      "opts": [
+        [
+          "ideal",
+          "estátor",
+          "nulo"
+        ],
+        [
+          "reversible",
+          "rotor",
+          "máximo"
+        ],
+        [
+          "reductora",
+          "colector",
+          "constante"
+        ],
+        [
+          "reversible",
+          "estátor",
+          "mínimo"
+        ],
+        [
+          "continua",
+          "rotor",
+          "variable"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "El generador es una máquina reversible (puede actuar como motor). La parte móvil giratoria impulsada mecánicamente es el rotor, y la fem se anula en el instante de flujo máximo o mínimo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada elemento del transformador o generador con su función operativa correspondiente.",
+      "columnaA": [
+        "1. Colector de láminas aisladas",
+        "2. Bobina primaria del transformador",
+        "3. Anillos de rozamiento"
+      ],
+      "columnaB": [
+        "a) Recibe el voltaje de la fuente alterna",
+        "b) Conecta el rotor manteniendo salida alterna",
+        "c) Convierte corriente alterna en continua"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "El colector de la dínamo rectifica la corriente alterna a continua (1c). La bobina primaria recibe el voltaje de entrada (2a). Los anillos de rozamiento conectan el rotor del alternador conservando la corriente alterna (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alternador de 20 espiras, área 0,1 $\\text{m}^2$ y campo 0,5 T gira con $\\omega = 10$ rad/s. Con $\\sqrt{2} \\approx 1,414$, el voltaje eficaz aproximado que entrega es",
+      "opts": [
+        "5,00 V",
+        "7,07 V",
+        "10,00 V",
+        "14,14 V",
+        "20,00 V"
+      ],
+      "correct": 1,
+      "explicacion": "1. Calculamos la fem máxima: $\\varepsilon_{\\text{máx}} = N \\times B \\times A \\times \\omega = 20 \\times 0,5 \\times 0,1 \\times 10 = 10 \\text{ V}$.\n2. Hallamos el valor eficaz: $V_{\\text{eficaz}} = \\frac{V_{\\text{máx}}}{\\sqrt{2}} \\approx 10 \\times 0,707 = 7,07 \\text{ V}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alternador produce $\\varepsilon_{\\text{máx}} = 200$ V y se conecta al primario ($N_1 = 500$ espiras) de un transformador ideal con $N_2 = 100$ espiras. El voltaje eficaz en el secundario ($0,707 \\approx \\frac{1}{\\sqrt{2}}$) es",
+      "opts": [
+        "14,14 V",
+        "28,28 V",
+        "40,00 V",
+        "56,56 V",
+        "70,70 V"
+      ],
+      "correct": 1,
+      "explicacion": "1. Hallamos el voltaje pico secundario: $V_{2,\\text{máx}} = \\frac{V_{1,\\text{máx}} \\times N_2}{N_1} = \\frac{200 \\times 100}{500} = 40 \\text{ V}$.\n2. Convertimos a voltaje eficaz (onda sinusoidal pura): $V_{2,\\text{eficaz}} = \\frac{40}{\\sqrt{2}} \\approx 40 \\times 0,707 = 28,28 \\text{ V}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una planta eléctrica, un alternador sinusoidal de 100 V eficaces alimenta un transformador elevador ideal ($N_2 = 4N_1$) que entrega 2 A eficaces en el secundario.",
+      "proposiciones": [
+        {
+          "texto": "El voltaje pico entregado por el alternador ronda 141,4 V.",
+          "correct": true
+        },
+        {
+          "texto": "El voltaje eficaz en el secundario del transformador es 400 V.",
+          "correct": true
+        },
+        {
+          "texto": "La corriente eficaz absorbida por el primario es 0,5 A.",
+          "correct": false
+        },
+        {
+          "texto": "La potencia aparente ideal transferida equivale a 800 W.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. $V_{1,\\text{máx}} = 100 \\times 1,414 = 141,4 \\text{ V}$ (verdadera).\n2. $V_{2,\\text{eficaz}} = 4 \\times 100 = 400 \\text{ V}$ (verdadera).\n3. De $\\frac{I_1}{I_2} = \\frac{N_2}{N_1} = 4$, resulta $I_1 = 4 \\times 2 = 8 \\text{ A}$, no 0,5 A (falsa).\n4. $P = 400 \\times 2 = 800 \\text{ W}$ (verdadera)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador real tiene una resistencia de $2\\ \\Omega$ en su devanado primario por donde circulan 5 A y además pierde 30 W en el núcleo. Si entrega 420 W útiles, su rendimiento es",
+      "opts": [
+        "80 %",
+        "84 %",
+        "88 %",
+        "90 %",
+        "92 %"
+      ],
+      "correct": 1,
+      "explicacion": "1. Pérdidas en el cobre (efecto Joule): $P_{\\text{Cu}} = I^2 \\times R = 5^2 \\times 2 = 50 \\text{ W}$.\n2. Pérdidas totales: $P_{\\text{pérdidas}} = 50 + 30 = 80 \\text{ W}$.\n3. Potencia de entrada: $P_{\\text{entrada}} = 420 + 80 = 500 \\text{ W}$.\n4. Rendimiento: $\\eta = \\frac{420}{500} \\times 100 = 84\\text{ \\%}$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un transformador real, el calor del devanado surge por ___1___ según $I^2 \\times R$, el núcleo reduce sus ___2___ mediante láminas aisladas y el balance cumple $P_{\\text{entrada}} = P_{\\text{salida}} +$ ___3___.",
+      "opts": [
+        [
+          "histéresis",
+          "frecuencias",
+          "$P_{\\text{pérdidas}}$"
+        ],
+        [
+          "efecto Joule",
+          "corrientes parásitas",
+          "$P_{\\text{pérdidas}}$"
+        ],
+        [
+          "efecto Joule",
+          "bobinas",
+          "$V_1 \\times I_1$"
+        ],
+        [
+          "inducción",
+          "corrientes parásitas",
+          "$P_{\\text{núcleo}}$"
+        ],
+        [
+          "histéresis",
+          "espiras",
+          "$P_{\\text{pérdidas}}$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "Las pérdidas en el cobre siguen el efecto Joule ($I^2 \\times R$), las láminas aisladas en el núcleo reducen las corrientes parásitas y el balance de potencia establece $P_{\\text{entrada}} = P_{\\text{salida}} + P_{\\text{pérdidas}}$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada parámetro físico con la expresión o condición que lo determina en el estudio de máquinas eléctricas.",
+      "columnaA": [
+        "1. Fem máxima del generador",
+        "2. Rendimiento del transformador",
+        "3. Valor eficaz sinusoidal"
+      ],
+      "columnaB": [
+        "a) $\\frac{V_{\\text{máx}}}{\\sqrt{2}}$",
+        "b) $N \\times B \\times A \\times \\omega$",
+        "c) $\\frac{P_{\\text{salida}}}{P_{\\text{entrada}}} \\times 100\\text{\\%}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "La fem máxima se calcula como $N \\times B \\times A \\times \\omega$ (1b). El rendimiento es $\\frac{P_{\\text{salida}}}{P_{\\text{entrada}}} \\times 100\\text{\\%}$ (2c). El valor eficaz sinusoidal equivale a $\\frac{V_{\\text{máx}}}{\\sqrt{2}}$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se diseña un sistema con un generador de 50 espiras ($A = 0,2\\ \\text{m}^2$, $B = 0,4$ T, $\\omega = 10$ rad/s) conectado a un transformador elevador ideal con $N_1 = 100$ y $N_2 = 500$ espiras. Respecto a la salida del transformador:\nI. El voltaje pico en el primario es 40 V.\nII. El voltaje pico en el secundario es 200 V.\nIII. La corriente secundaria supera a la primaria.\nIV. La frecuencia de salida es igual a la de entrada.\nSon correctas",
+      "opts": [
+        "I y II",
+        "I, II y III",
+        "I, II y IV",
+        "II, III y IV",
+        "I, II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. Fem máxima del generador: $\\varepsilon_{\\text{máx}} = 50 \\times 0,4 \\times 0,2 \\times 10 = 40 \\text{ V}$ (I verdadera).\n2. Transformador elevador: $V_{2,\\text{máx}} = 40 \\times \\frac{500}{100} = 200 \\text{ V}$ (II verdadera).\n3. Al elevar voltaje cinco veces, la corriente baja cinco veces (III falsa).\n4. La frecuencia se mantiene constante (IV verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una línea eléctrica usa un transformador elevador ideal ($a = \\frac{1}{10}$) antes de transmitir energía por un cable largo de resistencia $R$. Comparando la transmisión antes y después de elevar el voltaje:",
+      "proposiciones": [
+        {
+          "texto": "La corriente por la línea se reduce a la décima parte.",
+          "correct": true
+        },
+        {
+          "texto": "El voltaje de salida es diez veces el de entrada.",
+          "correct": true
+        },
+        {
+          "texto": "Las pérdidas por efecto Joule ($I^2 \\times R$) se reducen cien veces.",
+          "correct": true
+        },
+        {
+          "texto": "La frecuencia eléctrica se multiplica por diez.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Con $a = \\frac{N_1}{N_2} = \\frac{1}{10}$, el voltaje sube diez veces (verdadera) y la corriente baja diez veces (verdadera).\n2. Al dividirse $I$ entre 10, la pérdida $I^2 \\times R$ se divide entre $10^2 = 100$ (verdadera).\n3. La frecuencia no cambia en un transformador (falsa)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un transformador real de 90 % de rendimiento alimenta en su secundario una carga de 360 W. Si en el devanado primario ($R = 1\\ \\Omega$) se disipan 25 W por efecto Joule, la corriente que circula por el primario es",
+      "opts": [
+        "2 A",
+        "4 A",
+        "5 A",
+        "8 A",
+        "10 A"
+      ],
+      "correct": 2,
+      "explicacion": "1. Potencia perdida por efecto Joule: $P_{\\text{Cu}} = I_1^2 \\times R$.\n2. Despejamos $I_1 = \\sqrt{\\frac{P_{\\text{Cu}}}{R}} = \\sqrt{\\frac{25}{1}} = 5 \\text{ A}$.\n3. Además, con 90 % de rendimiento, $P_{\\text{entrada}} = \\frac{360 \\times 100}{90} = 400 \\text{ W}$ (lo que deja 40 W de pérdidas totales: 25 W en el cobre y 15 W en el núcleo)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si se reemplaza un alternador por una dínamo conectada a un transformador, el primario recibirá corriente ___1___, su flujo magnético será ___2___ y el devanado secundario tendrá voltaje inducido ___3___.",
+      "opts": [
+        [
+          "alterna",
+          "variable",
+          "máximo"
+        ],
+        [
+          "continua",
+          "constante",
+          "nulo"
+        ],
+        [
+          "alterna",
+          "constante",
+          "nulo"
+        ],
+        [
+          "continua",
+          "variable",
+          "elevado"
+        ],
+        [
+          "sinusoidal",
+          "nulo",
+          "eficaz"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "La dínamo entrega corriente continua de sentido único. Al alimentarla al transformador, produce un flujo magnético constante que no varía en el tiempo y, por ello, no induce voltaje en el secundario (nulo)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un generador sinusoidal se conecta a un transformador real de 80 % de rendimiento. En la entrada del transformador se miden 200 V eficaces y 5 A eficaces. Si el voltaje secundario eficaz es 100 V, la corriente eficaz entregada a la carga es",
+      "opts": [
+        "4 A",
+        "6 A",
+        "8 A",
+        "10 A",
+        "12 A"
+      ],
+      "correct": 2,
+      "explicacion": "1. Potencia de entrada: $P_{\\text{entrada}} = 200 \\text{ V} \\times 5 \\text{ A} = 1000 \\text{ W}$.\n2. Potencia útil de salida (80 %): $P_{\\text{salida}} = \\frac{80 \\times 1000}{100} = 800 \\text{ W}$.\n3. Corriente secundaria eficaz: $I_2 = \\frac{P_{\\text{salida}}}{V_2} = \\frac{800}{100} = 8 \\text{ A}$."
+    }
+  ]
+}

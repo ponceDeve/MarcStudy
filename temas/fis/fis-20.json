@@ -1,0 +1,1525 @@
+{
+  "curso": "Física",
+  "tema": "Fluido ideal en movimiento, Caudal, Ecuación de continuidad y Ecuación de Bernoulli",
+  "glosario": {
+    "Hidrodinámica": "Rama física que estudia fluidos en movimiento.",
+    "Línea de corriente": "Trayectoria seguida por una partícula en flujo estable.",
+    "Tubo de flujo": "Conjunto formado por varias líneas de corriente.",
+    "Fluido no viscoso": "Fluido sin fricción interna ni disipación energética.",
+    "Fluido incompresible": "Fluido cuya densidad permanece constante en el tiempo.",
+    "Flujo estable": "Flujo con velocidad constante en cada punto.",
+    "Flujo irrotacional": "Flujo cuyas partículas no rotan en su centro.",
+    "Flujo laminar": "Movimiento regular en capas, sin remolinos.",
+    "Flujo turbulento": "Movimiento irregular con torbellinos a alta velocidad.",
+    "Caudal": "Volumen de fluido por unidad de tiempo.",
+    "Gasto másico": "Masa de fluido por unidad de tiempo.",
+    "Ecuación de continuidad": "Ley de caudal constante sin ramificaciones.",
+    "Presión estática": "Suma de presión y término gravitatorio.",
+    "Presión dinámica": "Término de presión asociado al movimiento.",
+    "Presión total": "Suma constante de presión estática y dinámica.",
+    "Efecto Venturi": "Estrechamiento que eleva rapidez y baja presión.",
+    "Teorema de Torricelli": "Rapidez de salida por orificio abierto.",
+    "Tubo de Pitot": "Dispositivo que mide presión total del flujo."
+  },
+  "theory": [
+    {
+      "titulo": "Fluido ideal en movimiento",
+      "puntos": [
+        {
+          "texto": "El «fluido ideal» es un modelo simplificado de la hidrodinámica.",
+          "explicacion": "La hidrodinámica usa este modelo porque permite analizar el movimiento de un fluido sin incluir fricción interna ni cambios de densidad."
+        },
+        {
+          "texto": "La «línea de corriente» describe la trayectoria en flujo estable.",
+          "explicacion": "Representa el camino que recorre una partícula del fluido mientras el flujo mantiene sus condiciones constantes en el tiempo."
+        },
+        {
+          "texto": "La velocidad siempre es «tangente» a la línea de corriente.",
+          "explicacion": "Como la partícula sigue exactamente esa trayectoria, la dirección de su movimiento en cada instante coincide con la recta tangente al camino."
+        },
+        {
+          "texto": "Dos «líneas de corriente» nunca se cruzan en flujo estable.",
+          "explicacion": "Si se cruzaran, una partícula en el punto de encuentro tendría dos velocidades posibles a la vez, lo cual contradice el flujo estable."
+        },
+        {
+          "texto": "El «tubo de flujo» reúne varias líneas de corriente.",
+          "explicacion": "Al agrupar líneas vecinas se forma una región imaginaria por la que avanza una porción del fluido siguiendo la dirección de esas trayectorias."
+        },
+        {
+          "texto": "El «fluido no viscoso» carece de fricción interna.",
+          "explicacion": "Al no existir rozamiento entre sus partes, el fluido se desplaza sin disipar energía mecánica durante su recorrido."
+        },
+        {
+          "texto": "El «fluido incompresible» mantiene su densidad constante.",
+          "explicacion": "El valor de la densidad no cambia ni con el tiempo ni al pasar por distintas secciones del conducto."
+        },
+        {
+          "texto": "El «flujo estable» conserva la velocidad en cada punto.",
+          "explicacion": "Aunque la rapidez puede cambiar de un lugar a otro del conducto, en un mismo punto permanece igual al transcurrir el tiempo."
+        },
+        {
+          "texto": "El «flujo irrotacional» impide la rotación de las partículas.",
+          "explicacion": "Las partículas avanzan sin girar alrededor de su propio centro y sin formar turbulencias."
+        },
+        {
+          "texto": "El «flujo laminar» avanza de forma regular en capas.",
+          "explicacion": "Las capas del fluido se desplazan ordenadamente, sin mezclarse en torbellinos ni remolinos."
+        },
+        {
+          "texto": "El «flujo turbulento» presenta remolinos al aumentar la velocidad.",
+          "explicacion": "Cuando la rapidez del fluido crece demasiado, el movimiento regular se rompe y aparece un desplazamiento irregular con remolinos."
+        }
+      ]
+    },
+    {
+      "titulo": "Caudal",
+      "puntos": [
+        {
+          "texto": "El «caudal» ($Q$) mide volumen por unidad de tiempo.",
+          "explicacion": "Indica cuánto volumen de fluido atraviesa la sección de un conducto en cada segundo o intervalo de tiempo."
+        },
+        {
+          "texto": "El caudal también se llama «gasto volumétrico».",
+          "explicacion": "Este nombre alternativo resalta que la magnitud mide específicamente el volumen que pasa por unidad de tiempo."
+        },
+        {
+          "texto": "El caudal también recibe el nombre de «flujo de volumen».",
+          "explicacion": "Ambos términos nombran la misma magnitud física que describe el volumen desplazado por cada unidad de tiempo."
+        },
+        {
+          "texto": "El caudal es una magnitud física «escalar».",
+          "explicacion": "Queda completamente determinado mediante un valor numérico y su unidad, ya que solo cuantifica el volumen que cruza una sección por segundo."
+        },
+        {
+          "texto": "El caudal por volumen es $Q = \\frac{V}{t}$.",
+          "explicacion": "Ejemplo numérico: si un volumen de agua $V = 6$ $\\text{m}^3$ cruza una tubería en un tiempo $t = 3$ s, se sustituyen los datos en $Q = \\frac{6}{3}$. Al dividir se obtiene $Q = 2$ $\\text{m}^3$/s, lo que indica que pasan 2 metros cúbicos por cada segundo."
+        },
+        {
+          "texto": "El despeje de $V$ en el caudal es $V = Q \\times t$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{V}{t}$. Se necesita encontrar el volumen $V$. Datos ilustrativos: $Q = 0,5$ $\\text{m}^3$/s y $t = 8$ s. Para aislar $V$, se multiplican ambos lados por $t$: $Q \\times t = \\frac{V}{t} \\times t$, quedando $V = Q \\times t$. Al sustituir: $V = 0,5 \\times 8 = 4$ $\\text{m}^3$. En 8 segundos atraviesan 4 metros cúbicos de fluido."
+        },
+        {
+          "texto": "El despeje de $t$ en el caudal es $t = \\frac{V}{Q}$.",
+          "explicacion": "Fórmula inicial: $Q = \\frac{V}{t}$. Se necesita encontrar el tiempo $t$. Datos ilustrativos: $V = 12$ $\\text{m}^3$ y $Q = 4$ $\\text{m}^3$/s. Se multiplican ambos lados por $t$: $Q \\times t = V$. Luego se dividen ambos lados entre $Q$: $t = \\frac{V}{Q}$. Al sustituir: $t = \\frac{12}{4} = 3$ s. El volumen tarda 3 segundos en pasar por la sección."
+        },
+        {
+          "texto": "El caudal por sección es $Q = A \\times v$.",
+          "explicacion": "Ejemplo numérico: si una tubería tiene área transversal $A = 0,2$ $\\text{m}^2$ y el fluido avanza con rapidez $v = 5$ m/s, se sustituye en $Q = 0,2 \\times 5$. El resultado es $Q = 1$ $\\text{m}^3$/s, es decir, un metro cúbico atraviesa la sección cada segundo."
+        },
+        {
+          "texto": "El despeje de $A$ en el caudal es $A = \\frac{Q}{v}$.",
+          "explicacion": "Fórmula inicial: $Q = A \\times v$. Se necesita encontrar el área $A$. Datos ilustrativos: $Q = 0,6$ $\\text{m}^3$/s y $v = 3$ m/s. Para aislar $A$, se dividen ambos lados entre $v$: $\\frac{Q}{v} = \\frac{A \\times v}{v}$, quedando $A = \\frac{Q}{v}$. Al sustituir: $A = \\frac{0,6}{3} = 0,2$ $\\text{m}^2$. La sección transversal mide 0,2 metros cuadrados."
+        },
+        {
+          "texto": "El despeje de $v$ en el caudal es $v = \\frac{Q}{A}$.",
+          "explicacion": "Fórmula inicial: $Q = A \\times v$. Se necesita encontrar la rapidez $v$. Datos ilustrativos: $Q = 1,5$ $\\text{m}^3$/s y $A = 0,5$ $\\text{m}^2$. Para aislar $v$, se dividen ambos lados entre $A$: $\\frac{Q}{A} = \\frac{A \\times v}{A}$, quedando $v = \\frac{Q}{A}$. Al sustituir: $v = \\frac{1,5}{0,5} = 3$ m/s. El fluido cruza esa sección con una rapidez de 3 metros por segundo."
+        },
+        {
+          "texto": "Las variables $V$ y $t$ se miden en $\\text{m}^3$ y s.",
+          "explicacion": "En el Sistema Internacional (SI), el volumen $V$ se expresa en metros cúbicos y el tiempo $t$ en segundos para mantener coherencia en las fórmulas."
+        },
+        {
+          "texto": "Las variables $A$ y $v$ se miden en $\\text{m}^2$ y m/s.",
+          "explicacion": "En el Sistema Internacional (SI), el área transversal $A$ va en metros cuadrados y la rapidez $v$ en metros por segundo; al multiplicarlas resultan $\\text{m}^3$/s."
+        },
+        {
+          "texto": "La unidad de caudal en el Sistema Internacional es «$\\text{m}^3$/s».",
+          "explicacion": "Proviene directamente de dividir metros cúbicos de volumen entre segundos de tiempo."
+        },
+        {
+          "texto": "El caudal también se expresa en «litros por segundo».",
+          "explicacion": "Esta unidad resulta práctica cuando se trabajan volúmenes más pequeños que un metro cúbico."
+        },
+        {
+          "texto": "El caudal también se mide en «litros por minuto».",
+          "explicacion": "Es otra unidad usual que relaciona litros de fluido con intervalos de un minuto."
+        },
+        {
+          "texto": "El «gasto másico» es $Q_m = \\rho \\times Q$.",
+          "explicacion": "Mide la masa de fluido que cruza una sección por unidad de tiempo. Ejemplo numérico: con densidad $\\rho = 1000$ kg/$\\text{m}^3$ y caudal $Q = 0,02$ $\\text{m}^3$/s, se sustituye en $Q_m = 1000 \\times 0,02 = 20$ kg/s. Pasan 20 kilogramos de fluido cada segundo."
+        },
+        {
+          "texto": "El despeje de $\\rho$ en el gasto másico es $\\rho = \\frac{Q_m}{Q}$.",
+          "explicacion": "Fórmula inicial: $Q_m = \\rho \\times Q$. Se necesita encontrar la densidad $\\rho$. Datos ilustrativos: $Q_m = 16$ kg/s y $Q = 0,02$ $\\text{m}^3$/s. Se dividen ambos lados entre $Q$ para aislar $\\rho$: $\\rho = \\frac{Q_m}{Q}$. Al sustituir: $\\rho = \\frac{16}{0,02} = 800$ kg/$\\text{m}^3$. El fluido tiene una densidad de 800 kilogramos por metro cúbico."
+        },
+        {
+          "texto": "El despeje de $Q$ en el gasto másico es $Q = \\frac{Q_m}{\\rho}$.",
+          "explicacion": "Fórmula inicial: $Q_m = \\rho \\times Q$. Se necesita encontrar el caudal $Q$. Datos ilustrativos: $Q_m = 50$ kg/s y $\\rho = 1000$ kg/$\\text{m}^3$. Se dividen ambos lados entre $\\rho$ para aislar $Q$: $Q = \\frac{Q_m}{\\rho}$. Al sustituir: $Q = \\frac{50}{1000} = 0,05$ $\\text{m}^3$/s. El volumen desplazado cada segundo es 0,05 metros cúbicos."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuación de continuidad",
+      "puntos": [
+        {
+          "texto": "La «ecuación de continuidad» indica caudal constante sin ramificaciones.",
+          "explicacion": "En una tubería continua y sin desvíos, el mismo caudal que entra por una sección debe salir por cualquier otra."
+        },
+        {
+          "texto": "Esta ecuación se basa en la «conservación de la masa».",
+          "explicacion": "Como la masa del fluido no se crea ni desaparece dentro del conducto, la cantidad que atraviesa una sección en un tiempo dado coincide con la que atraviesa otra."
+        },
+        {
+          "texto": "Para fluido incompresible se cumple $A_1 \\times v_1 = A_2 \\times v_2$.",
+          "explicacion": "Ejemplo numérico: en un conducto con $A_1 = 0,4$ $\\text{m}^2$ y $v_1 = 2$ m/s, el producto es $0,4 \\times 2 = 0,8$ $\\text{m}^3$/s. En una sección más angosta de $A_2 = 0,2$ $\\text{m}^2$ y $v_2 = 4$ m/s, el producto también es $0,2 \\times 4 = 0,8$ $\\text{m}^3$/s, verificando que el caudal se mantiene igual."
+        },
+        {
+          "texto": "El despeje de $v_2$ es $v_2 = \\frac{A_1 \\times v_1}{A_2}$.",
+          "explicacion": "Fórmula inicial: $A_1 \\times v_1 = A_2 \\times v_2$. Se necesita encontrar la rapidez $v_2$. Datos ilustrativos: $A_1 = 0,6$ $\\text{m}^2$, $v_1 = 2$ m/s y $A_2 = 0,3$ $\\text{m}^2$. Se dividen ambos lados entre $A_2$: $v_2 = \\frac{A_1 \\times v_1}{A_2}$. Al sustituir: $v_2 = \\frac{0,6 \\times 2}{0,3} = \\frac{1,2}{0,3} = 4$ m/s. Al reducirse el área a la mitad, la rapidez se duplica."
+        },
+        {
+          "texto": "El despeje de $A_2$ es $A_2 = \\frac{A_1 \\times v_1}{v_2}$.",
+          "explicacion": "Fórmula inicial: $A_1 \\times v_1 = A_2 \\times v_2$. Se necesita encontrar el área $A_2$. Datos ilustrativos: $A_1 = 0,5$ $\\text{m}^2$, $v_1 = 4$ m/s y $v_2 = 10$ m/s. Se dividen ambos lados entre $v_2$: $A_2 = \\frac{A_1 \\times v_1}{v_2}$. Al sustituir: $A_2 = \\frac{0,5 \\times 4}{10} = \\frac{2}{10} = 0,2$ $\\text{m}^2$. Para alcanzar esa rapidez, la sección debe estrecharse hasta 0,2 metros cuadrados."
+        },
+        {
+          "texto": "La ecuación exige flujo estable y «densidad constante».",
+          "explicacion": "Solo cuando la densidad no cambia entre las secciones 1 y 2 se cancela en ambos lados y se reduce a igualdad de caudales volumétricos."
+        },
+        {
+          "texto": "Si el área disminuye, la «rapidez aumenta» proporcionalmente.",
+          "explicacion": "Para sostener el mismo caudal cuando el espacio transversal se reduce, el fluido debe moverse más deprisa."
+        },
+        {
+          "texto": "Si el área aumenta, la «rapidez disminuye» proporcionalmente.",
+          "explicacion": "Al ensancharse el conducto, el fluido dispone de mayor sección transversal y necesita menor rapidez para mantener el mismo caudal."
+        },
+        {
+          "texto": "Con densidad variable vale $\\rho_1 \\times A_1 \\times v_1 = \\rho_2 \\times A_2 \\times v_2$.",
+          "explicacion": "Cuando la densidad cambia a lo largo del conducto, se iguala el gasto másico en ambas secciones. Ejemplo numérico: con $\\rho_1 = 2$ kg/$\\text{m}^3$, $A_1 = 0,3$ $\\text{m}^2$ y $v_1 = 5$ m/s, se obtiene $2 \\times 0,3 \\times 5 = 3$ kg/s; en otro punto con $\\rho_2 = 1$ kg/$\\text{m}^3$, $A_2 = 0,6$ $\\text{m}^2$ y $v_2 = 5$ m/s, se obtiene $1 \\times 0,6 \\times 5 = 3$ kg/s, conservando la masa por segundo."
+        },
+        {
+          "texto": "El despeje de $v_2$ con densidad variable es $v_2 = \\frac{\\rho_1 \\times A_1 \\times v_1}{\\rho_2 \\times A_2}$.",
+          "explicacion": "Fórmula inicial: $\\rho_1 \\times A_1 \\times v_1 = \\rho_2 \\times A_2 \\times v_2$. Se necesita encontrar la rapidez $v_2$. Datos ilustrativos: $\\rho_1 = 1,2$ kg/$\\text{m}^3$, $A_1 = 0,5$ $\\text{m}^2$, $v_1 = 4$ m/s, $\\rho_2 = 0,8$ kg/$\\text{m}^3$ y $A_2 = 0,5$ $\\text{m}^2$. Se dividen ambos lados entre $\\rho_2 \\times A_2$. Al sustituir: $v_2 = \\frac{1,2 \\times 0,5 \\times 4}{0,8 \\times 0,5} = \\frac{2,4}{0,4} = 6$ m/s. Al bajar la densidad en la misma área, la rapidez aumenta."
+        },
+        {
+          "texto": "Apretar una «manguera» acelera la salida del agua.",
+          "explicacion": "Al presionar el extremo se reduce el área transversal; como el agua mantiene caudal constante, su rapidez de salida aumenta de forma proporcional."
+        }
+      ]
+    },
+    {
+      "titulo": "Ecuación de Bernoulli",
+      "puntos": [
+        {
+          "texto": "La «ecuación de Bernoulli» relaciona presión, rapidez y altura.",
+          "explicacion": "Permite comparar el estado energético de un fluido ideal en movimiento entre dos puntos distintos de su recorrido."
+        },
+        {
+          "texto": "Esta ecuación expresa la «conservación de la energía».",
+          "explicacion": "Sin fricción interna ni bombas que agreguen o quiten energía, la suma de los términos de presión, altura y movimiento permanece constante."
+        },
+        {
+          "texto": "La fórmula es $P + \\rho \\times g \\times y + \\frac{1}{2} \\times \\rho \\times v^2 = C$.",
+          "explicacion": "Donde $C$ representa la constante de presión total. Ejemplo numérico: con $P = 100000$ Pa, $\\rho = 1000$ kg/$\\text{m}^3$, $g = 10$ m/$\\text{s}^2$, $y = 2$ m y $v = 4$ m/s, se sustituye en $100000 + (1000 \\times 10 \\times 2) + (0,5 \\times 1000 \\times 4^2)$. Al operar: $100000 + 20000 + 8000 = 128000$ Pa, que es el valor constante $C$."
+        },
+        {
+          "texto": "El despeje de $P$ es $P = C - \\rho \\times g \\times y - \\frac{1}{2} \\times \\rho \\times v^2$.",
+          "explicacion": "Fórmula inicial: $P + \\rho \\times g \\times y + \\frac{1}{2} \\times \\rho \\times v^2 = C$. Se necesita encontrar la presión $P$. Datos ilustrativos: $C = 150000$ Pa, $\\rho = 1000$ kg/$\\text{m}^3$, $g = 10$ m/$\\text{s}^2$, $y = 3$ m y $v = 6$ m/s. Se restan $\\rho \\times g \\times y$ y $\\frac{1}{2} \\times \\rho \\times v^2$ a ambos lados. Al sustituir: $P = 150000 - (1000 \\times 10 \\times 3) - (0,5 \\times 1000 \\times 6^2) = 150000 - 30000 - 18000 = 102000$ Pa."
+        },
+        {
+          "texto": "El despeje de $y$ es $y = \\frac{C - P - \\frac{1}{2} \\times \\rho \\times v^2}{\\rho \\times g}$.",
+          "explicacion": "Fórmula inicial: $P + \\rho \\times g \\times y + \\frac{1}{2} \\times \\rho \\times v^2 = C$. Se necesita encontrar la altura $y$. Datos ilustrativos: $C = 160000$ Pa, $P = 100000$ Pa, $\\rho = 1000$ kg/$\\text{m}^3$, $g = 10$ m/$\\text{s}^2$ y $v = 4$ m/s. Primero se restan $P$ y $\\frac{1}{2} \\times \\rho \\times v^2$ a ambos lados, y luego se dividen ambos lados entre $\\rho \\times g$. Al sustituir: $y = \\frac{160000 - 100000 - 8000}{10000} = \\frac{52000}{10000} = 5,2$ m."
+        },
+        {
+          "texto": "El despeje de $v$ es $v = \\sqrt{\\frac{2 \\times (C - P - \\rho \\times g \\times y)}{\\rho}}$.",
+          "explicacion": "Fórmula inicial: $P + \\rho \\times g \\times y + \\frac{1}{2} \\times \\rho \\times v^2 = C$. Se necesita encontrar la rapidez $v$. Datos ilustrativos: $C = 148000$ Pa, $P = 110000$ Pa, $\\rho = 1000$ kg/$\\text{m}^3$, $g = 10$ m/$\\text{s}^2$ y $y = 2$ m. Se restan $P$ y $\\rho \\times g \\times y$ a ambos lados, se multiplica por $2$, se divide entre $\\rho$ y se extrae raíz cuadrada (produce signo positivo y negativo, se toma el positivo por ser rapidez). Al sustituir: $v = \\sqrt{\\frac{2 \\times (148000 - 110000 - 20000)}{1000}} = \\sqrt{\\frac{36000}{1000}} = \\sqrt{36} = 6$ m/s."
+        },
+        {
+          "texto": "La presión $P$ se mide en «pascales» (Pa).",
+          "explicacion": "La densidad $\\rho$ se expresa en kilogramos por metro cúbico (kg/$\\text{m}^3$) para que cada término de la ecuación resulte en pascales."
+        },
+        {
+          "texto": "La gravedad $g$ y altura $y$ usan «m/$\\text{s}^2$» y m.",
+          "explicacion": "Estas unidades del Sistema Internacional (SI) garantizan que el producto $\\rho \\times g \\times y$ tenga dimensiones de presión en pascales."
+        },
+        {
+          "texto": "La «presión estática» suma $P$ y el término $\\rho \\times g \\times y$.",
+          "explicacion": "Reúne la presión del fluido junto con la contribución debida a la altura y a la gravedad."
+        },
+        {
+          "texto": "La «presión dinámica» corresponde al término $\\frac{1}{2} \\times \\rho \\times v^2$.",
+          "explicacion": "Este aporte aparece únicamente porque el fluido se encuentra en movimiento con rapidez $v$."
+        },
+        {
+          "texto": "La «presión total» suma presión estática y presión dinámica.",
+          "explicacion": "Esta suma coincide con el valor constante de la ecuación de Bernoulli a lo largo de la trayectoria."
+        },
+        {
+          "texto": "Bernoulli exige flujo «estable, no viscoso, incompresible» y sin bombas.",
+          "explicacion": "Si hubiera fricción interna, cambios de densidad o bombas externas, la energía total del fluido no se conservaría constante."
+        },
+        {
+          "texto": "A igual altura, mayor rapidez genera «menor presión».",
+          "explicacion": "Como el término $\\rho \\times g \\times y$ no varía y la suma total es constante, un aumento de presión dinámica exige una disminución equivalente en la presión $P$."
+        },
+        {
+          "texto": "Con fluido en reposo se recupera la «presión hidrostática».",
+          "explicacion": "Al anularse la rapidez ($v = 0$), desaparece la presión dinámica y solo quedan la presión $P$ y el término $\\rho \\times g \\times y$."
+        }
+      ]
+    },
+    {
+      "titulo": "Aplicaciones de Bernoulli",
+      "puntos": [
+        {
+          "texto": "Las «aplicaciones de Bernoulli» analizan variaciones de rapidez, altura y presión.",
+          "explicacion": "Describen casos reales donde la conservación de la energía del fluido explica cambios en su presión o rapidez de salida."
+        },
+        {
+          "texto": "El «efecto Venturi» reduce la presión en conductos estrechos.",
+          "explicacion": "Al angostarse el conducto aumenta la rapidez por continuidad; en consecuencia, a igual altura, la ecuación de Bernoulli indica que la presión disminuye."
+        },
+        {
+          "texto": "El «teorema de Torricelli» da $v = \\sqrt{2 \\times g \\times h}$.",
+          "explicacion": "Calcula la rapidez de salida de un líquido por un orificio ubicado a profundidad $h$. Ejemplo numérico: con $g = 10$ m/$\\text{s}^2$ y $h = 5$ m, se sustituye en $v = \\sqrt{2 \\times 10 \\times 5} = \\sqrt{100} = 10$ m/s. El líquido sale a 10 metros por segundo."
+        },
+        {
+          "texto": "El despeje de $h$ en Torricelli es $h = \\frac{v^2}{2 \\times g}$.",
+          "explicacion": "Fórmula inicial: $v = \\sqrt{2 \\times g \\times h}$. Se necesita encontrar la altura $h$. Datos ilustrativos: $v = 8$ m/s y $g = 10$ m/$\\text{s}^2$. Primero se elevan ambos lados al cuadrado: $v^2 = 2 \\times g \\times h$. Luego se dividen ambos lados entre $2 \\times g$: $h = \\frac{v^2}{2 \\times g}$. Al sustituir: $h = \\frac{8^2}{2 \\times 10} = \\frac{64}{20} = 3,2$ m. El orificio está 3,2 metros debajo de la superficie."
+        },
+        {
+          "texto": "Torricelli requiere «tanque abierto» y superficie superior en reposo.",
+          "explicacion": "Además no deben existir pérdidas por fricción, de modo que la ecuación de Bernoulli se simplifique exactamente hasta la raíz de $2 \\times g \\times h$."
+        },
+        {
+          "texto": "El «tubo de Pitot» mide la presión total del flujo.",
+          "explicacion": "Aprovecha la suma constante entre presión estática y presión dinámica en un fluido que se desplaza."
+        },
+        {
+          "texto": "En «alas de avión» el aire genera diferencias de presión.",
+          "explicacion": "El flujo de aire que envuelve el ala actúa con distintas rapideces, lo que origina las diferencias de presión asociadas a la ecuación de Bernoulli."
+        },
+        {
+          "texto": "Las «turbinas hidráulicas» convierten energía cinética en mecánica.",
+          "explicacion": "Aprovechan el movimiento del agua para transformar su energía de desplazamiento en trabajo mecánico."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero simula agua por una tubería ignorando la fricción interna y los cambios de densidad. Para simplificar el análisis, está empleando el modelo de",
+      "opts": [
+        "fluido ideal",
+        "flujo turbulento",
+        "fluido viscoso",
+        "fluido compresible",
+        "flujo rotacional"
+      ],
+      "correct": 0,
+      "explicacion": "El caso elimina fricción interna y variaciones de densidad. En hidrodinámica, esa simplificación define al fluido ideal. Los demás conceptos describen propiedades opuestas o condiciones de desorden."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al liberar un tinte ligero en un canal de agua con flujo estable, el trazo continuo que dibuja una partícula permite identificar una",
+      "opts": [
+        "sección transversal",
+        "línea de corriente",
+        "zona turbulenta",
+        "presión estática",
+        "superficie libre"
+      ],
+      "correct": 1,
+      "explicacion": "En flujo estable, la trayectoria seguida por una partícula define una línea de corriente. Las otras opciones nombran áreas, presiones o zonas sin definir esa trayectoria."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tubería curva con flujo estable, una partícula pasa por el punto M. Respecto a la línea de corriente que contiene a M, la velocidad de esa partícula es",
+      "opts": [
+        "perpendicular hacia afuera",
+        "paralela al radio",
+        "tangente en ese punto",
+        "opuesta al avance",
+        "normal al conducto"
+      ],
+      "correct": 2,
+      "explicacion": "En flujo estable, el vector velocidad siempre es tangente a la línea de corriente en cada instante. Las demás direcciones contradicen la trayectoria real de la partícula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante dibuja dos líneas de corriente que se cruzan en el centro de un canal con flujo estable. Ese esquema es incorrecto porque en el cruce",
+      "opts": [
+        "la densidad sería nula",
+        "la presión aumentaría indefinidamente",
+        "el área se duplicaría",
+        "habría dos velocidades simultáneas",
+        "el volumen desaparecería"
+      ],
+      "correct": 3,
+      "explicacion": "Si dos líneas de corriente se cruzaran, una partícula en el encuentro tendría dos direcciones posibles de velocidad a la vez, rompiendo la condición de flujo estable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un túnel de viento con flujo estable, los investigadores agrupan varias líneas de corriente vecinas que rodean un bloque. El conjunto imaginario formado se denomina",
+      "opts": [
+        "presión total",
+        "gasto másico",
+        "flujo turbulento",
+        "capa incompresible",
+        "tubo de flujo"
+      ],
+      "correct": 4,
+      "explicacion": "Un tubo de flujo es precisamente el conjunto formado por varias líneas de corriente agrupadas. Las demás opciones corresponden a magnitudes o regímenes distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido avanza por una tubería ideal sin experimentar rozamiento entre sus capas ni perder energía mecánica en el trayecto. Esta evidencia confirma que se trata de un fluido",
+      "opts": [
+        "no viscoso",
+        "turbulento",
+        "compresible",
+        "rotacional",
+        "estático"
+      ],
+      "correct": 0,
+      "explicacion": "La ausencia de fricción interna y de disipación de energía mecánica caracteriza al fluido no viscoso. Los otros términos describen densidad, movimiento irregular o reposo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido ingresa a una zona angosta y mantiene exactamente la misma masa por cada metro cúbico a lo largo del tiempo. Se deduce que el fluido es",
+      "opts": [
+        "viscoso",
+        "incompresible",
+        "turbulento",
+        "estacionario nulo",
+        "rotacional"
+      ],
+      "correct": 1,
+      "explicacion": "Mantener constante la densidad en el tiempo y al cambiar de sección define al fluido incompresible. Las demás opciones no expresan constancia de densidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sensor fijo en el punto A de un conducto registra 2 m/s durante diez minutos, aunque otro sensor en B registra 4 m/s constantes. Ese régimen corresponde a un",
+      "opts": [
+        "flujo turbulento",
+        "fluido en reposo",
+        "flujo estable",
+        "fluido compresible",
+        "gasto nulo"
+      ],
+      "correct": 2,
+      "explicacion": "En flujo estable, la velocidad puede variar de un punto a otro, pero permanece constante en el tiempo en cada punto fijo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una pequeña partícula trazadora avanza por un canal sin girar alrededor de su propio centro ni generar turbulencias. Este comportamiento permite clasificar el flujo como",
+      "opts": [
+        "viscoso",
+        "turbulento",
+        "compresible",
+        "irrotacional",
+        "estático"
+      ],
+      "correct": 3,
+      "explicacion": "El flujo irrotacional ocurre cuando las partículas se desplazan sin rotación respecto a su centro y sin turbulencias."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un tubo delgado circula agua lentamente formando capas ordenadas que no se mezclan entre sí. Respecto al tipo de flujo, se verifica las afirmaciones:\nI. Corresponde a un flujo laminar.\nII. Carece de remolinos y torbellinos.\nIII. Se produce al aumentar mucho la velocidad.",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "Solo II",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "El movimiento regular en capas sin remolinos define al flujo laminar (I y II correctas). La afirmación III corresponde al flujo turbulento, no al laminar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al abrir al máximo una válvula, la rapidez del agua crece bruscamente y aparecen remolinos irregulares dentro del canal. Este cambio indica la aparición de un",
+      "opts": [
+        "flujo turbulento",
+        "flujo laminar",
+        "fluido ideal",
+        "reposo hidrostático",
+        "tubo de Pitot"
+      ],
+      "correct": 0,
+      "explicacion": "Al aumentar excesivamente la velocidad, el flujo regular se rompe y da paso a un movimiento irregular con remolinos, propio del flujo turbulento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara dos mangueras que llenan recipientes idénticos; la primera entrega el doble de volumen en el mismo tiempo. Esta observación muestra que la primera posee mayor",
+      "opts": [
+        "densidad",
+        "caudal",
+        "presión estática",
+        "altura",
+        "viscosidad"
+      ],
+      "correct": 1,
+      "explicacion": "El caudal mide el volumen de fluido que atraviesa una sección por unidad de tiempo. Al entregar mayor volumen en igual tiempo, su caudal es mayor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el manual de una bomba hidráulica figura la magnitud que mide los metros cúbicos bombeados cada segundo. Esa magnitud también recibe el nombre de",
+      "opts": [
+        "gasto másico",
+        "presión dinámica",
+        "gasto volumétrico",
+        "flujo laminar",
+        "energía mecánica"
+      ],
+      "correct": 2,
+      "explicacion": "El caudal también se denomina gasto volumétrico porque cuantifica volumen por unidad de tiempo. El gasto másico mide masa, no volumen."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un informe técnico sobre riego, el responsable anota el caudal bajo otra denominación equivalente. ¿Cuál corresponde al mismo concepto físico?",
+      "opts": [
+        "Gasto másico",
+        "Presión total",
+        "Densidad constante",
+        "Flujo de volumen",
+        "Rapidez media"
+      ],
+      "correct": 3,
+      "explicacion": "Flujo de volumen es otro nombre alternativo del caudal, ya que expresa el volumen desplazado por cada unidad de tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para registrar el caudal de un conducto horizontal, un operario solo anota el número y su unidad, sin indicar dirección ni sentido. Esta práctica es correcta porque el caudal es una magnitud",
+      "opts": [
+        "vectorial y constante",
+        "vectorial en flujo estable",
+        "adimensional del SI",
+        "exclusiva de gases",
+        "escalar"
+      ],
+      "correct": 4,
+      "explicacion": "El caudal es una magnitud física escalar: queda completamente definido con su valor numérico y unidad, sin requerir dirección ni sentido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un caño llena un depósito de $12\\text{ m}^3$ de capacidad en un tiempo de $4\\text{ s}$ con flujo constante. El caudal suministrado por el caño es",
+      "opts": [
+        "$3\\text{ m}^3$/s",
+        "$48\\text{ m}^3$/s",
+        "$0,33\\text{ m}^3$/s",
+        "$8\\text{ m}^3$/s",
+        "$16\\text{ m}^3$/s"
+      ],
+      "correct": 0,
+      "explicacion": "Se usa $Q = \\frac{V}{t}$. Sustituyendo $V = 12\\text{ m}^3$ y $t = 4\\text{ s}$ se obtiene $Q = \\frac{12}{4} = 3\\text{ m}^3$/s. Los distractores multiplican, invierten o suman."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por una tubería de drenaje circula agua con un caudal constante de $0,8\\text{ m}^3$/s durante $5\\text{ s}$. El volumen total descargado en ese intervalo es",
+      "opts": [
+        "$0,16\\text{ m}^3$",
+        "$4\\text{ m}^3$",
+        "$6,25\\text{ m}^3$",
+        "$13\\text{ m}^3$",
+        "$40\\text{ m}^3$"
+      ],
+      "correct": 1,
+      "explicacion": "Despejando de $Q = \\frac{V}{t}$, se obtiene $V = Q \\times t$. Sustituyendo $Q = 0,8\\text{ m}^3$/s y $t = 5\\text{ s}$ resulta $V = 4\\text{ m}^3$. Los demás valores provienen de dividir o errar la coma decimal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea llenar una cisterna de $18\\text{ m}^3$ utilizando una tubería con caudal constante de $3\\text{ m}^3$/s. El tiempo necesario para completar el llenado es",
+      "opts": [
+        "$0,17\\text{ s}$",
+        "$54\\text{ s}$",
+        "$6\\text{ s}$",
+        "$15\\text{ s}$",
+        "$21\\text{ s}$"
+      ],
+      "correct": 2,
+      "explicacion": "De $Q = \\frac{V}{t}$ se despeja $t = \\frac{V}{Q}$. Sustituyendo $V = 18\\text{ m}^3$ y $Q = 3\\text{ m}^3$/s se obtiene $t = \\frac{18}{3} = 6\\text{ s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un ducto de área transversal $0,25\\text{ m}^2$ avanza un líquido ideal con una rapidez uniforme de $8\\text{ m/s}$. El caudal en esa sección vale",
+      "opts": [
+        "$32\\text{ m}^3$/s",
+        "$0,03\\text{ m}^3$/s",
+        "$8,25\\text{ m}^3$/s",
+        "$2\\text{ m}^3$/s",
+        "$4\\text{ m}^3$/s"
+      ],
+      "correct": 3,
+      "explicacion": "Aplicando $Q = A \\times v$, se sustituyen $A = 0,25\\text{ m}^2$ y $v = 8\\text{ m/s}$ para obtener $Q = 2\\text{ m}^3$/s. Dividir o sumar genera los distractores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido ideal circula con caudal de $1,8\\text{ m}^3$/s a través de un tramo donde su rapidez es $6\\text{ m/s}$. El área de la sección transversal en ese tramo es",
+      "opts": [
+        "$10,8\\text{ m}^2$",
+        "$3,3\\text{ m}^2$",
+        "$7,8\\text{ m}^2$",
+        "$0,03\\text{ m}^2$",
+        "$0,3\\text{ m}^2$"
+      ],
+      "correct": 4,
+      "explicacion": "De $Q = A \\times v$ se despeja $A = \\frac{Q}{v}$. Sustituyendo $Q = 1,8\\text{ m}^3$/s y $v = 6\\text{ m/s}$ se halla $A = 0,3\\text{ m}^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El agua fluye con un caudal de $2,4\\text{ m}^3$/s por un canal cuya sección transversal mide $0,4\\text{ m}^2$. La rapidez del fluido en dicha sección es",
+      "opts": [
+        "$6\\text{ m/s}$",
+        "$0,96\\text{ m/s}$",
+        "$0,17\\text{ m/s}$",
+        "$2,8\\text{ m/s}$",
+        "$24\\text{ m/s}$"
+      ],
+      "correct": 0,
+      "explicacion": "De $Q = A \\times v$ se despeja $v = \\frac{Q}{A}$. Sustituyendo $Q = 2,4\\text{ m}^3$/s y $A = 0,4\\text{ m}^2$ se obtiene $v = 6\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante calcula el caudal usando $Q = \\frac{V}{t}$ en el Sistema Internacional. Para que el resultado resulte coherente en $\\text{m}^3$/s, debe verificar que",
+      "opts": [
+        "$V$ en litros y $t$ en minutos",
+        "$V$ en $\\text{m}^3$ y $t$ en s",
+        "$V$ en $\\text{m}^2$ y $t$ en s",
+        "$V$ en $\\text{m}^3$ y $t$ en min",
+        "$V$ en kg y $t$ en s"
+      ],
+      "correct": 1,
+      "explicacion": "En el Sistema Internacional, el volumen $V$ se mide en metros cúbicos y el tiempo $t$ en segundos para obtener directamente $\\text{m}^3$/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el caudal mediante $Q = A \\times v$ en el Sistema Internacional, ¿qué combinación de unidades garantiza obtener $\\text{m}^3$/s?",
+      "opts": [
+        "$\\text{m}^3$ y m/s",
+        "cm y m/s",
+        "$\\text{m}^2$ y m/s",
+        "$\\text{m}^2$ y m/$\\text{s}^2$",
+        "Pa y m/s"
+      ],
+      "correct": 2,
+      "explicacion": "El área transversal $A$ se expresa en $\\text{m}^2$ y la rapidez $v$ en m/s; al multiplicarse resultan $\\text{m}^3$/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ficha de laboratorio exige reportar el caudal de un río únicamente en la unidad del Sistema Internacional. El valor debe escribirse en",
+      "opts": [
+        "litros por minuto",
+        "kg por segundo",
+        "$\\text{m}^2$ por segundo",
+        "$\\text{m}^3$ por segundo",
+        "pascales por segundo"
+      ],
+      "correct": 3,
+      "explicacion": "En el Sistema Internacional, la unidad de caudal es el metro cúbico por segundo ($\\text{m}^3$/s), resultado de dividir volumen entre tiempo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para medir el flujo de agua en un grifo doméstico pequeño, los operarios prefieren una unidad usual más práctica que el $\\text{m}^3$/s. ¿Cuál de las siguientes se emplea para caudales pequeños?",
+      "opts": [
+        "kg/$\\text{m}^3$",
+        "Pa por segundo",
+        "m/$\\text{s}^2$",
+        "kg por hora",
+        "litros por segundo"
+      ],
+      "correct": 4,
+      "explicacion": "Litros por segundo es una unidad usual de caudal que facilita medir volúmenes menores que un metro cúbico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un registro de mantenimiento de una válvula reporta «60 litros por minuto». Respecto a esa anotación, es correcto afirmar que",
+      "opts": [
+        "expresa un caudal usual",
+        "corresponde a un gasto másico",
+        "mide presión estática",
+        "es la unidad del SI",
+        "mide volumen acumulado"
+      ],
+      "correct": 0,
+      "explicacion": "Litros por minuto relaciona litros de fluido con intervalos de un minuto, constituyendo una unidad usual para expresar caudal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aceite de densidad $900\\text{ kg/m}^3$ fluye con un caudal constante de $0,04\\text{ m}^3$/s por un conducto industrial. El gasto másico que atraviesa la tubería es",
+      "opts": [
+        "$22500\\text{ kg/s}$",
+        "$36\\text{ kg/s}$",
+        "$360\\text{ kg/s}$",
+        "$3,6\\text{ kg/s}$",
+        "$900\\text{ kg/s}$"
+      ],
+      "correct": 1,
+      "explicacion": "Aplicando $Q_m = \\rho \\times Q$, se sustituyen $\\rho = 900\\text{ kg/m}^3$ y $Q = 0,04\\text{ m}^3$/s para obtener $Q_m = 36\\text{ kg/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un ducto circula un líquido con gasto másico de $24\\text{ kg/s}$ y caudal volumétrico de $0,03\\text{ m}^3$/s. La densidad del líquido es",
+      "opts": [
+        "$0,72\\text{ kg/m}^3$",
+        "$720\\text{ kg/m}^3$",
+        "$800\\text{ kg/m}^3$",
+        "$80\\text{ kg/m}^3$",
+        "$1200\\text{ kg/m}^3$"
+      ],
+      "correct": 2,
+      "explicacion": "De $Q_m = \\rho \\times Q$ se despeja $\\rho = \\frac{Q_m}{Q}$. Sustituyendo $24$ y $0,03$ se obtiene $\\rho = 800\\text{ kg/m}^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un fluido de densidad $900\\text{ kg/m}^3$ se transporta con un gasto másico de $45\\text{ kg/s}$. El caudal volumétrico correspondiente es",
+      "opts": [
+        "$20\\text{ m}^3$/s",
+        "$40500\\text{ m}^3$/s",
+        "$0,5\\text{ m}^3$/s",
+        "$0,05\\text{ m}^3$/s",
+        "$5\\text{ m}^3$/s"
+      ],
+      "correct": 3,
+      "explicacion": "De $Q_m = \\rho \\times Q$ se despeja $Q = \\frac{Q_m}{\\rho}$. Sustituyendo $45$ y $900$ resulta $Q = 0,05\\text{ m}^3$/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una red de agua sin desvíos ni fugas, un medidor en la entrada y otro en la salida registran el mismo flujo de volumen. Ese resultado ejemplifica la",
+      "opts": [
+        "ecuación de Bernoulli",
+        "presión hidrostática",
+        "presión dinámica",
+        "turbulencia laminar",
+        "ecuación de continuidad"
+      ],
+      "correct": 4,
+      "explicacion": "La ecuación de continuidad establece que el caudal permanece constante a lo largo de una tubería continua sin ramificaciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno sostiene que si una tubería se estrecha, parte del fluido desaparece para no desbordar el conducto. Ese razonamiento falla porque la ecuación de continuidad se fundamenta en la",
+      "opts": [
+        "conservación de la masa",
+        "conservación de la altura",
+        "disipación por viscosidad",
+        "presencia de bombas",
+        "variación de gravedad"
+      ],
+      "correct": 0,
+      "explicacion": "La masa del fluido no se crea ni se pierde en el conducto; por ello el caudal que entra debe coincidir con el que sale."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un tubo horizontal fluye un fluido incompresible. En la sección 1 ($A_1 = 0,5\\text{ m}^2$) avanza a $3\\text{ m/s}$, y en la sección 2 ($A_2 = 0,25\\text{ m}^2$) se observa que la rapidez es $6\\text{ m/s}$. A partir de estos datos se confirma que",
+      "opts": [
+        "el caudal se duplica",
+        "se cumple $A_1 \\times v_1 = A_2 \\times v_2$",
+        "el flujo es turbulento",
+        "la densidad varió",
+        "la masa se redujo"
+      ],
+      "correct": 1,
+      "explicacion": "En la sección 1 el producto es $0,5 \\times 3 = 1,5\\text{ m}^3$/s y en la sección 2 es $0,25 \\times 6 = 1,5\\text{ m}^3$/s, verificando la igualdad $A_1 \\times v_1 = A_2 \\times v_2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una tubería incompresible, el agua ingresa por una sección de $0,6\\text{ m}^2$ con rapidez de $4\\text{ m/s}$ y pasa a un tramo más angosto de $0,2\\text{ m}^2$. La rapidez en el tramo angosto es",
+      "opts": [
+        "$1,33\\text{ m/s}$",
+        "$2,4\\text{ m/s}$",
+        "$12\\text{ m/s}$",
+        "$4,8\\text{ m/s}$",
+        "$30\\text{ m/s}$"
+      ],
+      "correct": 2,
+      "explicacion": "De $A_1 \\times v_1 = A_2 \\times v_2$ se despeja $v_2 = \\frac{A_1 \\times v_1}{A_2} = \\frac{0,6 \\times 4}{0,2} = \\frac{2,4}{0,2} = 12\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un líquido ideal fluye a $2\\text{ m/s}$ por una sección de $0,8\\text{ m}^2$. Si se desea acelerar el flujo hasta $8\\text{ m/s}$ sin cambiar el caudal, el área de salida debe ser",
+      "opts": [
+        "$3,2\\text{ m}^2$",
+        "$0,4\\text{ m}^2$",
+        "$1,6\\text{ m}^2$",
+        "$0,2\\text{ m}^2$",
+        "$0,1\\text{ m}^2$"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando $A_2 = \\frac{A_1 \\times v_1}{v_2}$, se sustituye $\\frac{0,8 \\times 2}{8} = \\frac{1,6}{8} = 0,2\\text{ m}^2$. Al cuadruplicar la rapidez, el área se divide entre cuatro."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la validez de la expresión $A_1 \\times v_1 = A_2 \\times v_2$, analice los enunciados:\nI. Exige un flujo estable.\nII. Requiere densidad constante.\nIII. Aplica incluso con densidad variable.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "Para cancelar la densidad en ambos lados y usar solo áreas y rapideces, se requiere flujo estable y densidad constante (I y II). III es incorrecto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando un río ideal pasa de un cauce amplio a un cañón muy estrecho sin perder agua, el cambio observado en la corriente es que",
+      "opts": [
+        "la rapidez aumenta proporcionalmente",
+        "la rapidez permanece constante",
+        "la rapidez disminuye proporcionalmente",
+        "la densidad se duplica",
+        "el caudal desaparece"
+      ],
+      "correct": 0,
+      "explicacion": "Al disminuir el área transversal en un fluido incompresible, la rapidez debe aumentar proporcionalmente para conservar el mismo caudal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El agua que sale de un tubo angosto desemboca en una tubería de mucho mayor área transversal. En consecuencia, su rapidez",
+      "opts": [
+        "aumenta al doble",
+        "disminuye proporcionalmente",
+        "se vuelve infinita",
+        "duplica su caudal",
+        "aumenta sin límite"
+      ],
+      "correct": 1,
+      "explicacion": "Al ensancharse el conducto, el fluido dispone de más sección transversal y su rapidez disminuye proporcionalmente para mantener el caudal constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un gas circula por un ducto cambiando su densidad entre dos puntos: en 1 tiene $\\rho_1 = 1,5\\text{ kg/m}^3$, $A_1 = 0,4\\text{ m}^2$ y $v_1 = 4\\text{ m/s}$; en 2 tiene $\\rho_2 = 1,2\\text{ kg/m}^3$, $A_2 = 0,5\\text{ m}^2$ y $v_2 = 4\\text{ m/s}$. Estos valores verifican que",
+      "opts": [
+        "el volumen es idéntico",
+        "el flujo es nulo",
+        "se conserva el gasto másico",
+        "el área es constante",
+        "la presión no varía"
+      ],
+      "correct": 2,
+      "explicacion": "El producto $\\rho_1 A_1 v_1 = 1,5 \\times 0,4 \\times 4 = 2,4\\text{ kg/s}$ coincide con $\\rho_2 A_2 v_2 = 1,2 \\times 0,5 \\times 4 = 2,4\\text{ kg/s}$, conservando el gasto másico."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un gas pasa por un tubo de sección variable: en 1 tiene $\\rho_1 = 2\\text{ kg/m}^3$, $A_1 = 0,3\\text{ m}^2$ y $v_1 = 5\\text{ m/s}$; en 2 tiene $\\rho_2 = 1\\text{ kg/m}^3$ y $A_2 = 0,6\\text{ m}^2$. Su rapidez $v_2$ es",
+      "opts": [
+        "$2,5\\text{ m/s}$",
+        "$10\\text{ m/s}$",
+        "$1\\text{ m/s}$",
+        "$5\\text{ m/s}$",
+        "$6\\text{ m/s}$"
+      ],
+      "correct": 3,
+      "explicacion": "Usando $v_2 = \\frac{\\rho_1 \\times A_1 \\times v_1}{\\rho_2 \\times A_2}$, se sustituye $\\frac{2 \\times 0,3 \\times 5}{1 \\times 0,6} = \\frac{3}{0,6} = 5\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al regar un jardín, una persona aprieta ligeramente la boquilla de la manguera con el dedo y observa que el chorro sale más veloz. Esto ocurre porque al apretar se",
+      "opts": [
+        "aumenta la densidad",
+        "detiene el flujo estable",
+        "reduce la gravedad",
+        "duplica el caudal",
+        "reduce el área transversal"
+      ],
+      "correct": 4,
+      "explicacion": "Presionar la salida disminuye el área transversal; como el caudal se conserva, la rapidez del agua aumenta proporcionalmente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador de tuberías necesita vincular al mismo tiempo los cambios de presión, rapidez y elevación de un fluido ideal entre dos pisos. Para ello debe emplear la",
+      "opts": [
+        "ecuación de Bernoulli",
+        "ley de continuidad",
+        "fórmula de gasto másico",
+        "presión hidrostática sola",
+        "definición de caudal"
+      ],
+      "correct": 0,
+      "explicacion": "La ecuación de Bernoulli relaciona simultáneamente presión, rapidez y altura entre dos puntos de un fluido ideal en movimiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al pasar de una zona baja y lenta a una alta y veloz en un tubo ideal sin bombas ni fricción, la suma de los términos de Bernoulli permanece constante porque expresa la",
+      "opts": [
+        "conservación de la masa",
+        "conservación de la energía",
+        "ley de caudal variable",
+        "rotación de las partículas",
+        "compresibilidad del gas"
+      ],
+      "correct": 1,
+      "explicacion": "Sin fricción interna ni bombas externas que agreguen o quiten energía, la ecuación de Bernoulli expresa la conservación de la energía del fluido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En cierto punto de una tubería fluye agua ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) con $P = 120000\\text{ Pa}$, altura $y = 3\\text{ m}$ y rapidez $v = 6\\text{ m/s}$. El valor de la constante $C$ de Bernoulli es",
+      "opts": [
+        "$150000\\text{ Pa}$",
+        "$138000\\text{ Pa}$",
+        "$168000\\text{ Pa}$",
+        "$186000\\text{ Pa}$",
+        "$156000\\text{ Pa}$"
+      ],
+      "correct": 2,
+      "explicacion": "En $P + \\rho g y + \\frac{1}{2}\\rho v^2 = C$: $\\rho g y = 1000 \\times 10 \\times 3 = 30000\\text{ Pa}$ y $\\frac{1}{2}\\rho v^2 = 0,5 \\times 1000 \\times 36 = 18000\\text{ Pa}$. Sumando: $120000 + 30000 + 18000 = 168000\\text{ Pa}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una corriente de agua ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) con constante $C = 170000\\text{ Pa}$, un punto situado a $y = 2\\text{ m}$ tiene rapidez $v = 4\\text{ m/s}$. Su presión $P$ es",
+      "opts": [
+        "$150000\\text{ Pa}$",
+        "$162000\\text{ Pa}$",
+        "$126000\\text{ Pa}$",
+        "$142000\\text{ Pa}$",
+        "$198000\\text{ Pa}$"
+      ],
+      "correct": 3,
+      "explicacion": "Despejando $P = C - \\rho g y - \\frac{1}{2}\\rho v^2$: $P = 170000 - (1000 \\times 10 \\times 2) - (0,5 \\times 1000 \\times 16) = 170000 - 20000 - 8000 = 142000\\text{ Pa}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el agua ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) en una tubería con $C = 158000\\text{ Pa}$, cierto punto registra $P = 110000\\text{ Pa}$ y $v = 4\\text{ m/s}$. La altura $y$ en ese punto es",
+      "opts": [
+        "$4,8\\text{ m}$",
+        "$5,6\\text{ m}$",
+        "$0,8\\text{ m}$",
+        "$2\\text{ m}$",
+        "$4\\text{ m}$"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando $y = \\frac{C - P - \\frac{1}{2}\\rho v^2}{\\rho g}$: el numerador es $158000 - 110000 - 8000 = 40000\\text{ Pa}$, y $\\rho g = 10000$. Dividiendo: $y = 4\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una corriente de agua ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) con constante $C = 162000\\text{ Pa}$, un punto a $y = 2\\text{ m}$ soporta $P = 110000\\text{ Pa}$. La rapidez $v$ del agua es",
+      "opts": [
+        "$8\\text{ m/s}$",
+        "$6\\text{ m/s}$",
+        "$32\\text{ m/s}$",
+        "$10\\text{ m/s}$",
+        "$4\\text{ m/s}$"
+      ],
+      "correct": 0,
+      "explicacion": "Usando $v = \\sqrt{\\frac{2(C - P - \\rho g y)}{\\rho}}$: $C - P - \\rho g y = 162000 - 110000 - 20000 = 32000\\text{ Pa}$. Luego $\\frac{2 \\times 32000}{1000} = 64$, cuya raíz positiva es $8\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico verifica que todos los términos de la ecuación de Bernoulli tengan unidades compatibles en el Sistema Internacional. La presión $P$ debe expresarse en",
+      "opts": [
+        "kg/$\\text{m}^3$",
+        "pascales (Pa)",
+        "$\\text{m}^3$/s",
+        "m/$\\text{s}^2$",
+        "litros/s"
+      ],
+      "correct": 1,
+      "explicacion": "En el Sistema Internacional, la presión $P$ se mide en pascales (Pa), unidad compatible con los demás términos cuando $\\rho$ está en kg/$\\text{m}^3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para que el término $\\rho \\times g \\times y$ tenga dimensiones de presión en pascales dentro de la ecuación de Bernoulli, las magnitudes $g$ y $y$ deben medirse en",
+      "opts": [
+        "m/s y cm",
+        "kg y m",
+        "m/$\\text{s}^2$ y m",
+        "Pa y m",
+        "m/$\\text{s}^2$ y $\\text{m}^2$"
+      ],
+      "correct": 2,
+      "explicacion": "En el Sistema Internacional, $g$ se mide en m/$\\text{s}^2$ y $y$ en m, garantizando que el producto con $\\rho$ (kg/$\\text{m}^3$) resulte en pascales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el análisis de una tubería elevada se suman la presión $P$ del fluido y el término gravitatorio $\\rho \\times g \\times y$. Esa suma recibe el nombre de",
+      "opts": [
+        "presión dinámica",
+        "caudal total",
+        "gasto másico",
+        "presión estática",
+        "presión nula"
+      ],
+      "correct": 3,
+      "explicacion": "La presión estática corresponde exactamente a la suma de $P$ y el término $\\rho \\times g \\times y$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dentro de la ecuación de Bernoulli, un estudiante señala el término $\\frac{1}{2} \\times \\rho \\times v^2$ y afirma que aparece únicamente porque el fluido está en movimiento. Ese término se denomina",
+      "opts": [
+        "presión estática",
+        "presión hidrostática",
+        "presión total",
+        "gasto volumétrico",
+        "presión dinámica"
+      ],
+      "correct": 4,
+      "explicacion": "El término $\\frac{1}{2} \\times \\rho \\times v^2$ es la presión dinámica, asociada directamente al movimiento del fluido con rapidez $v$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sumar la presión estática con la presión dinámica en un fluido ideal en movimiento, se obtiene un valor que no cambia a lo largo del recorrido llamado",
+      "opts": [
+        "presión total",
+        "densidad relativa",
+        "flujo laminar",
+        "presión atmosférica",
+        "caudal másico"
+      ],
+      "correct": 0,
+      "explicacion": "La presión total es la suma constante de la presión estática y la presión dinámica en la ecuación de Bernoulli."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sobre las condiciones necesarias para aplicar la ecuación de Bernoulli, evalúe las proposiciones:\nI. Flujo estable y no viscoso.\nII. Fluido incompresible.\nIII. Presencia obligatoria de bombas.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 1,
+      "explicacion": "Bernoulli requiere flujo estable, no viscoso, incompresible y ausencia de bombas (I y II correctas). Las bombas aportan energía externa e invalidan la igualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por una tubería horizontal fluye agua ideal. Si en una sección la rapidez del agua se duplica respecto a la anterior, entonces la presión $P$ en esa sección",
+      "opts": [
+        "permanece igual",
+        "aumenta al doble",
+        "disminuye",
+        "se vuelve cero",
+        "se cuadruplica"
+      ],
+      "correct": 2,
+      "explicacion": "A igual altura, el término gravitatorio no cambia; si la rapidez aumenta, sube la presión dinámica y, para mantener constante la suma, la presión $P$ disminuye."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando el fluido ideal contenido en un recipiente deja de moverse ($v = 0$), el término de presión dinámica se anula y la ecuación de Bernoulli se reduce a la relación de",
+      "opts": [
+        "gasto másico",
+        "efecto Venturi",
+        "flujo turbulento",
+        "presión hidrostática",
+        "teorema de Torricelli"
+      ],
+      "correct": 3,
+      "explicacion": "Con rapidez nula desaparece $\\frac{1}{2} \\times \\rho \\times v^2$, quedando únicamente $P$ y $\\rho \\times g \\times y$, que es la relación de presión hidrostática."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un ingeniero usa el teorema de Torricelli, el efecto Venturi y el tubo de Pitot en el estudio de redes hidráulicas. Todas estas herramientas tienen en común que analizan variaciones de",
+      "opts": [
+        "viscosidad, masa y tiempo",
+        "temperatura, masa y volumen",
+        "área, tiempo y densidad",
+        "calor, rapidez y altura",
+        "rapidez, altura y presión"
+      ],
+      "correct": 4,
+      "explicacion": "Las aplicaciones de la ecuación de Bernoulli analizan casos reales donde varían la rapidez, la altura y la presión de un fluido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un conducto horizontal con un estrechamiento central, el manómetro colocado en la parte más angosta marca menos que en la parte ancha. Este fenómeno se conoce como",
+      "opts": [
+        "efecto Venturi",
+        "flujo turbulento",
+        "gasto másico",
+        "presión estática nula",
+        "reposo hidrostático"
+      ],
+      "correct": 0,
+      "explicacion": "En el efecto Venturi, al estrecharse el conducto aumenta la rapidez y, por Bernoulli a igual altura, la presión disminuye."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tanque abierto contiene agua hasta una altura de $1,8\\text{ m}$ sobre un pequeño orificio lateral ($g = 10\\text{ m/s}^2$). Despreciando pérdidas, la rapidez de salida del agua es",
+      "opts": [
+        "$3,6\\text{ m/s}$",
+        "$6\\text{ m/s}$",
+        "$18\\text{ m/s}$",
+        "$36\\text{ m/s}$",
+        "$9\\text{ m/s}$"
+      ],
+      "correct": 1,
+      "explicacion": "Por el teorema de Torricelli: $v = \\sqrt{2 \\times g \\times h} = \\sqrt{2 \\times 10 \\times 1,8} = \\sqrt{36} = 6\\text{ m/s}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El agua brota horizontalmente por el orificio de un tanque abierto con rapidez de $10\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). La profundidad $h$ del orificio bajo la superficie es",
+      "opts": [
+        "$0,5\\text{ m}$",
+        "$10\\text{ m}$",
+        "$5\\text{ m}$",
+        "$2\\text{ m}$",
+        "$20\\text{ m}$"
+      ],
+      "correct": 2,
+      "explicacion": "Despejando de $v = \\sqrt{2 g h}$, se eleva al cuadrado y divide entre $2 g$: $h = \\frac{v^2}{2 g} = \\frac{100}{20} = 5\\text{ m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a las condiciones que permiten aplicar el teorema de Torricelli, indique cuáles son correctas:\nI. El tanque debe estar abierto.\nII. La superficie superior está en reposo.\nIII. Existen grandes pérdidas por fricción.",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Torricelli exige tanque abierto, superficie superior en reposo y ausencia de pérdidas por fricción (I y II correctas)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un piloto revisa un instrumento conectado en la parte externa del avión que aprovecha la suma entre presión estática y dinámica del aire. El tubo de Pitot mide específicamente la",
+      "opts": [
+        "densidad del fluido",
+        "rapidez nula",
+        "altura máxima",
+        "viscosidad del aire",
+        "presión total del flujo"
+      ],
+      "correct": 4,
+      "explicacion": "El tubo de Pitot aprovecha la suma constante de presión estática y presión dinámica para medir la presión total del flujo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al desplazarse un avión por el aire, el flujo envuelve sus alas con distintas rapideces en la parte superior e inferior. Esto genera",
+      "opts": [
+        "diferencias de presión",
+        "gasto másico nulo",
+        "fluido compresible rígido",
+        "reposo hidrostático",
+        "cancelación del caudal"
+      ],
+      "correct": 0,
+      "explicacion": "Según la ecuación de Bernoulli, las distintas rapideces del aire sobre las superficies del ala originan diferencias de presión."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una central hidráulica, una corriente veloz de agua golpea los álabes de un equipo y produce giro mecánico. Ese funcionamiento corresponde a las",
+      "opts": [
+        "líneas de corriente",
+        "turbinas hidráulicas",
+        "secciones constantes",
+        "presiones estáticas",
+        "líneas turbulentas"
+      ],
+      "correct": 1,
+      "explicacion": "Las turbinas hidráulicas convierten la energía cinética del agua en movimiento en energía mecánica."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un flujo ideal incompresible entra a una tubería horizontal de área $0,4\\text{ m}^2$ con rapidez de $3\\text{ m/s}$ y luego cruza un estrechamiento de área $0,2\\text{ m}^2$. Si el agua tiene densidad $1000\\text{ kg/m}^3$, la rapidez en la parte angosta y el gasto másico son, respectivamente, $v_2$ y $Q_m$. El valor de $Q_m$ es",
+      "opts": [
+        "$600\\text{ kg/s}$",
+        "$1200\\text{ kg/s}$",
+        "$2400\\text{ kg/s}$",
+        "$120\\text{ kg/s}$",
+        "$6\\text{ kg/s}$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se halla el caudal con $Q = A_1 \\times v_1 = 0,4 \\times 3 = 1,2\\text{ m}^3$/s.\n2. Por continuidad, $v_2 = \\frac{1,2}{0,2} = 6\\text{ m/s}$.\n3. El gasto másico es $Q_m = \\rho \\times Q = 1000 \\times 1,2 = 1200\\text{ kg/s}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En una tubería horizontal sin ramificaciones circula agua ideal; al llegar a un estrechamiento se instala un manómetro.",
+      "proposiciones": [
+        {
+          "texto": "El caudal en el estrechamiento permanece igual.",
+          "correct": true
+        },
+        {
+          "texto": "La rapidez del agua disminuye en la zona angosta.",
+          "correct": false
+        },
+        {
+          "texto": "La presión marcada en el estrechamiento es menor.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Por continuidad, sin ramificaciones el caudal se mantiene constante y al reducirse el área la rapidez aumenta. Luego, por Bernoulli a igual altura, mayor rapidez produce menor presión (efecto Venturi)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al presionar el extremo de una manguera disminuye su ___1___, por lo que según la ecuación de continuidad la rapidez ___2___ y a igual altura la presión ___3___.",
+      "opts": [
+        [
+          "área",
+          "aumenta",
+          "disminuye"
+        ],
+        [
+          "área",
+          "disminuye",
+          "aumenta"
+        ],
+        [
+          "densidad",
+          "aumenta",
+          "disminuye"
+        ],
+        [
+          "presión",
+          "disminuye",
+          "aumenta"
+        ],
+        [
+          "área",
+          "permanece igual",
+          "aumenta"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Apretar la boquilla reduce el área transversal. Para conservar el caudal, la rapidez aumenta proporcionalmente. Por Bernoulli a igual altura, al crecer la rapidez la presión disminuye."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada principio o magnitud con su fundamento o característica:",
+      "columnaA": [
+        "1. Ecuación de continuidad",
+        "2. Ecuación de Bernoulli",
+        "3. Caudal volumétrico"
+      ],
+      "columnaB": [
+        "a) Magnitud escalar en $\\text{m}^3$/s",
+        "b) Conservación de la energía",
+        "c) Conservación de la masa"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "La ecuación de continuidad proviene de la conservación de la masa (1c); la ecuación de Bernoulli expresa conservación de la energía (2b); el caudal es una magnitud escalar medida en $\\text{m}^3$/s (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tanque abierto lleno de agua ($g = 10\\text{ m/s}^2$) tiene un pequeño orificio de área $0,05\\text{ m}^2$ ubicado a $3,2\\text{ m}$ bajo la superficie en reposo. El caudal que brota por el orificio es",
+      "opts": [
+        "$0,2\\text{ m}^3$/s",
+        "$0,8\\text{ m}^3$/s",
+        "$0,4\\text{ m}^3$/s",
+        "$1,6\\text{ m}^3$/s",
+        "$4\\text{ m}^3$/s"
+      ],
+      "correct": 2,
+      "explicacion": "1. Por Torricelli: $v = \\sqrt{2 \\times g \\times h} = \\sqrt{2 \\times 10 \\times 3,2} = \\sqrt{64} = 8\\text{ m/s}$.\n2. Usando caudal por sección: $Q = A \\times v = 0,05 \\times 8 = 0,4\\text{ m}^3$/s."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza un fluido que circula con densidad constante por un tubo de flujo estable y sin fricción interna.",
+      "proposiciones": [
+        {
+          "texto": "El fluido cumple las condiciones de no viscoso e incompresible.",
+          "correct": true
+        },
+        {
+          "texto": "Dos líneas de corriente del tubo pueden cruzarse.",
+          "correct": false
+        },
+        {
+          "texto": "La presión total suma presión estática y dinámica.",
+          "correct": true
+        },
+        {
+          "texto": "Al detenerse el fluido, la presión dinámica permanece igual.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Sin fricción y con densidad constante es no viscoso e incompresible. En flujo estable las líneas nunca se cruzan. La presión total suma estática y dinámica, y esta última se anula cuando el fluido está en reposo ($v = 0$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un tramo horizontal de una tubería fluye agua ideal ($\\rho = 1000\\text{ kg/m}^3$) con $P_1 = 150000\\text{ Pa}$ y $v_1 = 2\\text{ m/s}$. Luego el conducto se estrecha hasta que la rapidez llega a $v_2 = 4\\text{ m/s}$. La presión $P_2$ en el estrechamiento es",
+      "opts": [
+        "$156000\\text{ Pa}$",
+        "$142000\\text{ Pa}$",
+        "$138000\\text{ Pa}$",
+        "$144000\\text{ Pa}$",
+        "$148000\\text{ Pa}$"
+      ],
+      "correct": 3,
+      "explicacion": "1. A igual altura, Bernoulli se simplifica a $P_1 + \\frac{1}{2}\\rho v_1^2 = P_2 + \\frac{1}{2}\\rho v_2^2$.\n2. $P_1 - P_2 = \\frac{1}{2}(1000)(4^2 - 2^2) = 500 \\times 12 = 6000\\text{ Pa}$.\n3. $P_2 = 150000 - 6000 = 144000\\text{ Pa}$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un tanque abierto con superficie en reposo, el teorema de ___1___ halla la rapidez de salida usando ___2___, siempre que no existan pérdidas por ___3___.",
+      "opts": [
+        [
+          "Venturi",
+          "continuidad",
+          "presión"
+        ],
+        [
+          "Pitot",
+          "gasto másico",
+          "viscosidad"
+        ],
+        [
+          "Torricelli",
+          "la altura h",
+          "fricción"
+        ],
+        [
+          "Bernoulli",
+          "el área A",
+          "densidad"
+        ],
+        [
+          "Torricelli",
+          "la presión P",
+          "gravedad"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "Torricelli calcula $v = \\sqrt{2gh}$ empleando la profundidad $h$ en un tanque abierto con superficie superior en reposo y sin pérdidas por fricción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conducto horizontal de agua ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) tiene en el punto A altura $y = 4\\text{ m}$, presión $P = 120000\\text{ Pa}$ y rapidez $v = 4\\text{ m/s}$. Analice los enunciados:\nI. La presión estática es $160000\\text{ Pa}$.\nII. La presión dinámica es $8000\\text{ Pa}$.\nIII. La presión total medida por un tubo de Pitot es $168000\\text{ Pa}$.",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Presión estática: $P + \\rho g y = 120000 + (1000 \\times 10 \\times 4) = 160000\\text{ Pa}$ (I correcta).\n2. Presión dinámica: $0,5 \\times 1000 \\times 4^2 = 8000\\text{ Pa}$ (II correcta).\n3. Presión total: $160000 + 8000 = 168000\\text{ Pa}$ (III correcta)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación física con el concepto o aplicación que mejor la explica:",
+      "columnaA": [
+        "1. Líneas de corriente paralelas en capas",
+        "2. Aparición de remolinos a alta rapidez",
+        "3. Caída de presión en una zona angosta"
+      ],
+      "columnaB": [
+        "a) Efecto Venturi",
+        "b) Flujo laminar",
+        "c) Flujo turbulento"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "El movimiento ordenado en capas define al flujo laminar (1b); los remolinos a alta velocidad definen al flujo turbulento (2c); la reducción de presión al estrecharse el conducto es el efecto Venturi (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un tubo horizontal entra agua ideal ($\\rho = 1000\\text{ kg/m}^3$) por una sección $A_1 = 0,5\\text{ m}^2$ a $v_1 = 2\\text{ m/s}$ y sale por $A_2 = 0,2\\text{ m}^2$. Respecto al tramo de salida, indique lo correcto:\nI. El caudal sigue siendo $1\\text{ m}^3$/s.\nII. La rapidez sube a $5\\text{ m/s}$.\nIII. El gasto másico disminuye a $400\\text{ kg/s}$.",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "II y III",
+        "I y II",
+        "Solo II"
+      ],
+      "correct": 3,
+      "explicacion": "1. $Q = 0,5 \\times 2 = 1\\text{ m}^3$/s (I correcta).\n2. $v_2 = \\frac{1}{0,2} = 5\\text{ m/s}$ (II correcta).\n3. $Q_m = 1000 \\times 1 = 1000\\text{ kg/s}$, no $400\\text{ kg/s}$ (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se evalúa un tanque abierto lleno de agua cuya superficie superior permanece prácticamente en reposo y posee un orificio lateral pequeño sin pérdidas.",
+      "proposiciones": [
+        {
+          "texto": "Si el orificio se coloca más profundo, la rapidez de salida aumenta.",
+          "correct": true
+        },
+        {
+          "texto": "Si el agua sale a $12\\text{ m/s}$ ($g = 10\\text{ m/s}^2$), la profundidad es $7,2\\text{ m}$.",
+          "correct": true
+        },
+        {
+          "texto": "Si se duplica el área del orificio manteniendo $h$, se duplica la rapidez.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Por $v = \\sqrt{2gh}$, mayor profundidad implica mayor rapidez. Con $v = 12\\text{ m/s}$: $h = \\frac{144}{20} = 7,2\\text{ m}$. El área no cambia la rapidez de salida, solo incrementa el caudal $Q = A \\times v$."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cuando se instala una ___1___ externa en una tubería, ya no se cumple la ecuación de ___2___ porque se altera la ___3___ del fluido.",
+      "opts": [
+        [
+          "bomba",
+          "Bernoulli",
+          "energía total"
+        ],
+        [
+          "válvula",
+          "continuidad",
+          "densidad"
+        ],
+        [
+          "sección",
+          "Torricelli",
+          "gravedad"
+        ],
+        [
+          "bomba",
+          "Torricelli",
+          "viscosidad"
+        ],
+        [
+          "turbina",
+          "continuidad",
+          "masa"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "La ecuación de Bernoulli requiere flujo estable, no viscoso, incompresible y ausencia de bombas. Al agregar una bomba se suministra energía externa y la suma ya no es constante."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tubería transporta un gas cuya densidad disminuye al pasar del tramo 1 al tramo 2, mientras el área transversal se mantiene constante ($A_1 = A_2$). Para conservar el gasto másico se cumple que",
+      "opts": [
+        "la rapidez en 2 disminuye",
+        "el caudal volumétrico no cambia",
+        "la rapidez en 2 aumenta",
+        "el gasto másico se duplica",
+        "la presión permanece igual"
+      ],
+      "correct": 2,
+      "explicacion": "De $\\rho_1 A_1 v_1 = \\rho_2 A_2 v_2$ con $A_1 = A_2$, se reduce a $\\rho_1 v_1 = \\rho_2 v_2$. Si $\\rho_2$ baja, $v_2$ debe aumentar para mantener el gasto másico."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada condición o modificación con la consecuencia física correcta:",
+      "columnaA": [
+        "1. Fluido ideal en reposo ($v = 0$)",
+        "2. Mayor rapidez a igual altura",
+        "3. Fluido con fricción interna"
+      ],
+      "columnaB": [
+        "a) Menor presión del fluido",
+        "b) Disipación de energía mecánica",
+        "c) Se recupera presión hidrostática"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "En reposo se anula el término dinámico y queda presión hidrostática (1c). A igual altura, más rapidez implica menos presión por Bernoulli (2a). La fricción interna disipa energía mecánica (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una prueba hidráulica, un tanque abierto descarga agua ($g = 10\\text{ m/s}^2$) por un orificio a profundidad $h$, y el chorro cae en un depósito de $8\\text{ m}^3$ llenándolo en $10\\text{ s}$. Si el área del orificio es $0,1\\text{ m}^2$, la profundidad $h$ es",
+      "opts": [
+        "$1,6\\text{ m}$",
+        "$6,4\\text{ m}$",
+        "$3,2\\text{ m}$",
+        "$0,8\\text{ m}$",
+        "$5\\text{ m}$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Caudal: $Q = \\frac{V}{t} = \\frac{8}{10} = 0,8\\text{ m}^3$/s.\n2. Rapidez de salida: $v = \\frac{Q}{A} = \\frac{0,8}{0,1} = 8\\text{ m/s}$.\n3. Profundidad por Torricelli: $h = \\frac{v^2}{2g} = \\frac{64}{20} = 3,2\\text{ m}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan dos aplicaciones de la ecuación de Bernoulli: el tubo de Pitot en un flujo uniforme y el paso del aire alrededor del ala de un avión.",
+      "proposiciones": [
+        {
+          "texto": "El tubo de Pitot permite conocer la presión total del flujo.",
+          "correct": true
+        },
+        {
+          "texto": "En el ala del avión, distintas rapideces originan diferencias de presión.",
+          "correct": true
+        },
+        {
+          "texto": "Ambos casos requieren que las líneas de corriente se crucen.",
+          "correct": false
+        },
+        {
+          "texto": "Una turbina hidráulica transforma energía cinética del agua en mecánica.",
+          "correct": true
+        }
+      ],
+      "explicacion": "Pitot mide presión total; en el ala las distintas rapideces producen diferencias de presión; las turbinas transforman energía cinética en mecánica. En flujo estable, las líneas de corriente nunca se cruzan."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al usar la ecuación de Bernoulli en el SI, la presión $P$ se mide en ___1___, la densidad en ___2___ y si la altura $y$ no cambia, un aumento en la rapidez incrementa la presión ___3___.",
+      "opts": [
+        [
+          "pascales",
+          "kg/$\\text{m}^3$",
+          "dinámica"
+        ],
+        [
+          "pascales",
+          "$\\text{m}^3$/s",
+          "estática"
+        ],
+        [
+          "kg/s",
+          "kg/$\\text{m}^3$",
+          "estática"
+        ],
+        [
+          "pascales",
+          "kg/$\\text{m}^3$",
+          "hidrostática"
+        ],
+        [
+          "m/$\\text{s}^2$",
+          "kg/$\\text{m}^3$",
+          "dinámica"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "En el Sistema Internacional, $P$ va en pascales y $\\rho$ en kg/$\\text{m}^3$. Si $y$ es constante, un incremento de rapidez eleva el término $\\frac{1}{2}\\rho v^2$, es decir, la presión dinámica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conducto horizontal de agua ideal ($\\rho = 1000\\text{ kg/m}^3$) pasa de un área $A_1 = 0,4\\text{ m}^2$ a $A_2 = 0,2\\text{ m}^2$. Respecto al comportamiento conjunto en 1 y 2, indique lo correcto:\nI. El caudal es el mismo en 1 y 2.\nII. En 2 la rapidez es el doble que en 1.\nIII. La presión en 2 es mayor que en 1.\nIV. El gasto másico se conserva.",
+      "opts": [
+        "I y II",
+        "Solo III",
+        "I, II y IV",
+        "II, III y IV",
+        "I y III"
+      ],
+      "correct": 2,
+      "explicacion": "Por continuidad con área a la mitad, el caudal se conserva (I) y la rapidez se duplica (II), conservándose también el gasto másico (IV). Por Bernoulli a igual altura, mayor rapidez produce menor presión en 2 (III falsa)."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada estrategia de cálculo con el paso algebraico adecuado para hallar la variable pedida:",
+      "columnaA": [
+        "1. Hallar $v$ desde $P + \\rho g y + \\frac{1}{2}\\rho v^2 = C$",
+        "2. Hallar $h$ desde $v = \\sqrt{2gh}$",
+        "3. Hallar $A_2$ desde $A_1 v_1 = A_2 v_2$"
+      ],
+      "columnaB": [
+        "a) Elevar al cuadrado y dividir entre $2g$",
+        "b) Restar términos, multiplicar por 2, dividir entre $\\rho$ y sacar raíz",
+        "c) Dividir el producto $A_1 v_1$ entre $v_2$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "Para despejar $v$ en Bernoulli se restan los otros términos, se multiplica por 2, se divide entre $\\rho$ y se extrae raíz cuadrada (1b). En Torricelli se eleva al cuadrado y divide entre $2g$ (2a). En continuidad se divide $A_1 v_1$ entre $v_2$ (3c)."
+    }
+  ]
+}

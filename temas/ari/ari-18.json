@@ -1,0 +1,811 @@
+{
+  "curso": "Aritmética",
+  "tema": "MCD y MCM de fracciones",
+  "glosario": {
+    "Máximo común divisor": "Mayor cantidad que divide exactamente a otras.",
+    "Mínimo común múltiplo": "Menor cantidad positiva divisible entre otras.",
+    "Fracción irreductible": "Fracción cuyos términos son primos entre sí.",
+    "Primos entre sí": "Números sin divisores comunes distintos de uno.",
+    "Numerador": "Término superior de una fracción.",
+    "Denominador": "Término inferior de una fracción.",
+    "Desfase": "Diferencia inicial entre los tiempos de dos ciclos."
+  },
+  "theory": [
+    {
+      "titulo": "MCD de fracciones",
+      "puntos": [
+        {
+          "texto": "El «máximo común divisor (MCD)» divide exactamente a todas.",
+          "explicacion": "Esta sigla corresponde al mayor valor fraccionario capaz de dividir sin residuo a cada fracción del conjunto. Al exigir que todas sean divididas por la misma medida, garantiza que no sobre nada al repartir."
+        },
+        {
+          "texto": "La fórmula es $\\text{MCD}(a/b, c/d, e/f) = \\text{MCD}(a, c, e) \\div \\text{MCM}(b, d, f)$.",
+          "explicacion": "Se toma el máximo común divisor en la parte superior y el mínimo común múltiplo en la inferior para obtener la fracción más grande posible que sea divisor exacto de cada término. Esta regla se aplica únicamente cuando todas las fracciones ya están reducidas y son positivas."
+        },
+        {
+          "texto": "Dividir cada fracción entre el MCD produce un entero positivo.",
+          "explicacion": "Este resultado confirma que el valor hallado realmente cabe una cantidad exacta de veces en cada fracción original. Si algún cociente resultara fraccionario o negativo, el valor no cumpliría la definición."
+        },
+        {
+          "texto": "El MCD sirve para repartir cantidades en partes iguales máximas.",
+          "explicacion": "Funciona porque busca el mayor divisor común posible entre los numeradores mientras unifica los denominadores con su menor múltiplo común. En situaciones de cortes o repartos de medidas fraccionarias, determina el tamaño máximo de cada porción."
+        }
+      ]
+    },
+    {
+      "titulo": "MCM de fracciones",
+      "puntos": [
+        {
+          "texto": "El «mínimo común múltiplo (MCM)» es divisible entre todas.",
+          "explicacion": "Esta sigla identifica al menor entero o fracción positiva que contiene exactamente a cada fracción del grupo. Al ser el valor más pequeño con esa propiedad, permite hallar el primer punto común de coincidencia."
+        },
+        {
+          "texto": "La fórmula es $\\text{MCM}(a/b, c/d, e/f) = \\text{MCM}(a, c, e) \\div \\text{MCD}(b, d, f)$.",
+          "explicacion": "Coloca el mínimo común múltiplo en los numeradores y el máximo común divisor en los denominadores para mantener el resultado lo más pequeño posible sin perder divisibilidad exacta. Solo es válida si las fracciones de partida son irreductibles y positivas."
+        },
+        {
+          "texto": "El MCM de fracciones puede resultar un número entero.",
+          "explicacion": "A diferencia del máximo común divisor fraccionario, el mínimo común múltiplo no siempre queda expresado como fracción. Cuando el máximo común divisor de los denominadores coincide con los factores necesarios o vale uno, el resultado se simplifica hasta ser entero."
+        },
+        {
+          "texto": "El MCM determina cuándo coinciden ciclos con periodos fraccionarios.",
+          "explicacion": "Se usa en eventos repetitivos cuyas duraciones están expresadas como fracciones, porque entrega el primer instante positivo que es múltiplo simultáneo de todos los periodos. Si los eventos no arrancan juntos, conviene considerar primero el desfase inicial."
+        },
+        {
+          "texto": "Con ciclos desfasados se comprueba primero el «desfase» inicial.",
+          "explicacion": "La coincidencia obtenida directamente con el mínimo común múltiplo supone un punto de partida común. Cuando cada ciclo inicia en un momento distinto, esa diferencia debe verificarse antes de aplicar la regla."
+        }
+      ]
+    },
+    {
+      "titulo": "Condición de irreductibilidad",
+      "puntos": [
+        {
+          "texto": "Cada fracción debe simplificarse a «fracción irreductible» antes de calcular.",
+          "explicacion": "Sin reducir previamente los términos, los numeradores y denominadores conservan factores comunes innecesarios que alteran las fórmulas del máximo común divisor y del mínimo común múltiplo. Reducir garantiza resultados únicos y correctos."
+        },
+        {
+          "texto": "En una fracción irreductible los términos son «primos entre sí».",
+          "explicacion": "Esto significa que el numerador y el denominador no comparten ningún divisor común mayor que uno. Cuando se cumple esta condición, la fracción ya no admite simplificaciones adicionales."
+        },
+        {
+          "texto": "Se reduce dividiendo ambos términos entre su MCD.",
+          "explicacion": "Dividir el numerador y el denominador por su máximo común divisor elimina de una sola vez todos los factores comunes. Así la fracción mantiene su valor original, pero queda lista para operar."
+        },
+        {
+          "texto": "Solo se admiten fracciones positivas en estas reglas.",
+          "explicacion": "El cero queda excluido como mínimo común múltiplo aunque pueda dividirse entre otras cantidades. Trabajar únicamente con valores positivos asegura que la mayor fracción divisora y el menor múltiplo común estén bien definidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Números decimales",
+      "puntos": [
+        {
+          "texto": "Todo número «decimal» se convierte primero a fracción irreductible.",
+          "explicacion": "Las fórmulas de máximo común divisor y mínimo común múltiplo operan con numeradores y denominadores enteros. Transformar cada decimal en una fracción reducida permite aplicar el mismo criterio sin cambiar las propiedades."
+        },
+        {
+          "texto": "Después se aplican las fórmulas de numeradores y denominadores.",
+          "explicacion": "Una vez expresados todos los datos como fracciones irreductibles positivas, los decimales dejan de requerir un método aparte. Se calcula el resultado exactamente igual que con cualquier otro grupo de fracciones."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedad del producto",
+      "puntos": [
+        {
+          "texto": "Para dos cantidades positivas el producto «MCD × MCM» iguala su multiplicación.",
+          "explicacion": "Esta igualdad vincula directamente al máximo común divisor y al mínimo común múltiplo cuando se comparan exactamente dos valores. Sirve para comprobar resultados o hallar uno de los dos términos conociendo el otro."
+        },
+        {
+          "texto": "Con tres o más cantidades esa igualdad no se cumple.",
+          "explicacion": "La relación del producto es exclusiva para parejas de valores positivos. Al intentar aplicarla a grupos de tres o más fracciones, se obtiene un resultado erróneo."
+        },
+        {
+          "texto": "El MCM siempre es divisible exactamente entre el MCD.",
+          "explicacion": "Como el mínimo común múltiplo contiene todos los factores necesarios de los datos y el máximo común divisor reúne únicamente los comunes, la división entre ambos siempre resulta exacta. Esta propiedad permite verificar la coherencia entre ambos resultados."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un carpintero tiene dos listones de 2/3 m y 4/9 m y desea obtener una medida común que divida exactamente a ambos sin dejar residuo. La mayor medida posible que cumple esa condición es",
+      "opts": [
+        "4/9 m",
+        "2/3 m",
+        "2/9 m",
+        "1/3 m",
+        "4/3 m"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 2/3 m y 4/9 m, ambas irreductibles y positivas. 2. Relación: la mayor fracción que divide exactamente a ambas es su máximo común divisor (MCD). 3. Operación: MCD(2, 4) = 2 y MCM(3, 9) = 9, dando 2/9 m. 4. Validez: (2/3) ÷ (2/9) = 3 y (4/9) ÷ (2/9) = 2, ambos enteros positivos. 5. Errores: 4/9 m y 2/3 m no dividen exactamente a la otra; 1/3 m no divide a 4/9 m; 4/3 m es mayor que ambos listones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se analizan tres medidas irreductibles: 3/4 m, 9/10 m y 6/5 m. Aplicando la regla de numeradores y denominadores para hallar el máximo común divisor de las tres medidas, el valor correcto es",
+      "opts": [
+        "3/20 m",
+        "18/2 m",
+        "3/10 m",
+        "9/20 m",
+        "6/20 m"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: numeradores 3, 9 y 6; denominadores 4, 10 y 5. 2. Procedimiento: MCD = MCD(3, 9, 6) ÷ MCM(4, 10, 5). 3. Operaciones: MCD(3, 9, 6) = 3 y MCM(4, 10, 5) = 20, resultando 3/20 m. 4. Validez: las tres fracciones ya son irreductibles y 3/20 m divide exactamente a todas. 5. Errores: 18/2 m invierte la fórmula (calcula el MCM); 3/10 m falla en el MCM de 4, 10 y 5; 9/20 m y 6/20 m no toman el MCD correcto de los numeradores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos depósitos contienen 6/7 L y 9/14 L de agua. Si se trasvasan ambos usando una misma jarra cuyo volumen es el MCD de esas dos cantidades, el par de cocientes obtenidos al vaciar cada depósito respectivamente es",
+      "opts": [
+        "2 y 3",
+        "3 y 4",
+        "6 y 9",
+        "2 y 7",
+        "4 y 3"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: 6/7 L y 9/14 L. 2. Procedimiento: primero se halla el MCD = MCD(6, 9) ÷ MCM(7, 14) = 3/14 L. 3. Operaciones: (6/7) ÷ (3/14) = 4 y (9/14) ÷ (3/14) = 3. 4. Validez: al dividir cada fracción entre su MCD se obtienen enteros positivos. 5. Errores: 3 y 4 invierte el orden; 2 y 3 confunde los cocientes al no convertir 6/7 a catorceavos; 6 y 9 omite dividir entre 3; 2 y 7 no divide correctamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea cortar dos cuerdas irreductibles de 3/2 m y 9/4 m en trozos iguales de la mayor longitud posible sin desperdiciar material.\nI. La longitud de cada trozo es 3/4 m.\nII. Se obtienen 5 trozos en total.\nIII. Se obtienen 3 trozos de la primera cuerda.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: 3/2 m y 9/4 m. 2. Relación: el tamaño máximo de corte es el MCD(3/2, 9/4) = MCD(3, 9) ÷ MCM(2, 4) = 3/4 m (I verdadera). 3. Operaciones: (3/2) ÷ (3/4) = 2 trozos y (9/4) ÷ (3/4) = 3 trozos, sumando 5 trozos en total (II verdadera). 4. Validez: de la primera cuerda salen 2 trozos, no 3 (III falsa). 5. Errores: las opciones con III confunden la cantidad de trozos de la primera cuerda con la segunda."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos válvulas vierten dosis de 2/3 L y 4/5 L en cada pulso. El menor volumen positivo que es simultáneamente un múltiplo exacto de ambas dosis individuales corresponde a",
+      "opts": [
+        "2/15 L",
+        "4/15 L",
+        "8/15 L",
+        "4 L",
+        "2 L"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: 2/3 L y 4/5 L, irreductibles y positivas. 2. Relación: el menor valor divisible exactamente entre ambas es su mínimo común múltiplo (MCM). 3. Operaciones: MCM(2, 4) = 4 y MCD(3, 5) = 1, resultando 4 ÷ 1 = 4 L. 4. Validez: 4 ÷ (2/3) = 6 y 4 ÷ (4/5) = 5, ambos enteros positivos. 5. Errores: 2/15 L es el MCD; 4/15 L y 8/15 L mezclan denominadores sin dividir entre el MCD; 2 L no es divisible entre 4/5 L."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres señales periódicas se activan cada 3/4 h, 9/8 h y 6/5 h. Aplicando la fórmula de MCM para fracciones irreductibles, el menor tiempo positivo en que coinciden las tres señales desde un inicio común es",
+      "opts": [
+        "3/40 h",
+        "18/40 h",
+        "18 h",
+        "9 h",
+        "36 h"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: numeradores 3, 9 y 6; denominadores 4, 8 y 5. 2. Procedimiento: MCM = MCM(3, 9, 6) ÷ MCD(4, 8, 5). 3. Operaciones: MCM(3, 9, 6) = 18 y MCD(4, 8, 5) = 1, resultando 18 h. 4. Validez: las tres fracciones son irreductibles y 18 es divisible exactamente entre las tres. 5. Errores: 3/40 h es el MCD; 18/40 h usa el MCM en los denominadores; 9 h no es múltiplo entero de 6/5 h; 36 h es múltiplo común pero no el menor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el MCM de las fracciones irreductibles 4/3 y 2/5, se obtiene un resultado cuya naturaleza numérica se clasifica correctamente como",
+      "opts": [
+        "un número entero positivo",
+        "una fracción propia irreductible",
+        "una fracción impropia no entera",
+        "el número cero",
+        "una cantidad negativa"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 4/3 y 2/5. 2. Procedimiento: MCM(4/3, 2/5) = MCM(4, 2) ÷ MCD(3, 5). 3. Operaciones: MCM(4, 2) = 4 y MCD(3, 5) = 1, dando 4. 4. Validez: el MCM de fracciones puede resultar un número entero, a diferencia del MCD fraccionario. 5. Errores: el cero queda excluido; no es fracción propia ni negativa ni impropia no entera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos luces parpadean simultáneamente cada 3/2 s y 5/4 s partiendo juntas en el instante cero.\nI. El MCM de los periodos es 15/2 s.\nII. El resultado mide el primer reencuentro positivo.\nIII. Se aplica el MCD porque son ciclos.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: periodos 3/2 s y 5/4 s con inicio simultáneo. 2. Procedimiento: los ciclos coincidentes se resuelven con MCM = MCM(3, 5) ÷ MCD(2, 4) = 15/2 s (I verdadera). 3. Validez: representa el primer instante positivo en que vuelven a coincidir (II verdadera). 4. Error en III: usar MCD sirve para repartir en partes máximas, no para coincidencias. 5. Opciones descartadas: las que incluyen III aplican mal el concepto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un timbre suena cada 3/2 h y otro cada 5/4 h, pero el segundo empezó a sonar 1/4 h después del primero. Antes de aplicar la fórmula del MCM para hallar su coincidencia, la decisión correcta es",
+      "opts": [
+        "ignorar la diferencia inicial",
+        "comprobar primero el desfase",
+        "calcular primero el MCD",
+        "restar ambos periodos entre sí",
+        "convertir el desfase a cero"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: periodos fraccionarios con inicio no simultáneo (desfase de 1/4 h). 2. Relación: la coincidencia directa mediante MCM supone un punto de partida común. 3. Decisión: si los ciclos inician desfasados, primero se debe comprobar el desfase. 4. Validez: garantiza que el periodo común se cuente desde una referencia correcta. 5. Errores: ignorar el desfase o convertirlo a cero altera la coincidencia real; calcular MCD o restar periodos no resuelve el desfase."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante necesita hallar el MCD de 4/6 y 6/9 sin equivocarse. La acción obligatoria que debe realizar antes de aplicar la fórmula de numeradores y denominadores es",
+      "opts": [
+        "multiplicar ambas fracciones",
+        "invertir los denominadores",
+        "sumar los numeradores",
+        "simplificar cada fracción",
+        "igualar los numeradores"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: 4/6 y 6/9 son fracciones reductibles. 2. Condición: cada fracción debe simplificarse a fracción irreductible antes de calcular. 3. Operaciones: 4/6 = 2/3 y 6/9 = 2/3, por lo que su MCD real es 2/3. 4. Validez: sin simplificar antes se obtiene MCD(4, 6) ÷ MCM(6, 9) = 2/18 = 1/9, resultado erróneo. 5. Errores: las demás acciones no cumplen la condición previa de irreductibilidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar si la fracción 14/21 cumple la condición necesaria antes de calcular un MCD o MCM fraccionario, se concluye que no la cumple porque sus términos",
+      "opts": [
+        "no son primos entre sí",
+        "son números enteros positivos",
+        "tienen un numerador par",
+        "tienen un denominador impar",
+        "forman una fracción propia"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: 14 y 21. 2. Relación: una fracción es irreductible solo cuando numerador y denominador son primos entre sí. 3. Verificación: ambos comparten el divisor 7, por lo que no son primos entre sí. 4. Validez: se debe reducir antes de aplicar las fórmulas. 5. Errores: ser positivos, par, impar o fracción propia no impide la irreductibilidad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para llevar la fracción 18/24 a su forma irreductible en un solo paso antes de calcular el MCM con otra fracción:\nI. El MCD de 18 y 24 es 6.\nII. Se divide solo el numerador entre 6.\nIII. La fracción reducida es 3/4.\nSon correctos:",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: 18 y 24. 2. Procedimiento: se divide tanto el numerador como el denominador entre su MCD. 3. Operaciones: MCD(18, 24) = 6 (I verdadera); luego 18 ÷ 6 = 3 y 24 ÷ 6 = 4, obteniendo 3/4 (III verdadera). 4. Error en II: dividir solo el numerador cambia el valor de la fracción. 5. Opciones descartadas: las que incluyen II aplican mal la reducción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al proponer un conjunto de fracciones para hallar su MCM, se incluye el número cero junto a 1/2 y 3/4. La razón por la que se descarta el cero en estas reglas es que",
+      "opts": [
+        "el cero es fracción irreductible",
+        "el cero siempre es el MCD",
+        "no existen fracciones positivas",
+        "el cero divide a cualquier entero",
+        "no se admite como MCM"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: conjunto con el cero y fracciones positivas. 2. Condición: las reglas admiten únicamente fracciones positivas. 3. Justificación: el cero queda excluido como mínimo común múltiplo aunque pueda dividirse entre otras cantidades. 4. Validez: trabajar con valores positivos asegura que tanto el MCD como el MCM estén bien definidos. 5. Errores: las otras afirmaciones contradicen las condiciones de validez."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se pide hallar el MCD de las cantidades 0,6 y 0,9. El primer paso necesario para usar la regla de fracciones es transformarlas respectivamente en",
+      "opts": [
+        "6/10 y 9/10",
+        "3/5 y 9/10",
+        "6/9 y 9/6",
+        "3/5 y 3/10",
+        "1/6 y 1/9"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: 0,6 y 0,9. 2. Condición: todo número decimal se convierte primero a fracción irreductible. 3. Operaciones: 0,6 = 6/10 = 3/5 y 0,9 = 9/10 (ya irreductible). 4. Validez: 3 y 5 son primos entre sí, igual que 9 y 10. 5. Errores: 6/10 no está reducida; 6/9 y 9/6 deforman los decimales; 3/10 no equivale a 0,9; 1/6 y 1/9 son inversos incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Después de convertir 0,4; 0,6 y 1,2 a las fracciones irreductibles 2/5, 3/5 y 6/5, el valor del MCM de las tres cantidades originales es",
+      "opts": [
+        "1/5",
+        "6/25",
+        "12/5",
+        "6/5",
+        "2/5"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: 2/5, 3/5 y 6/5. 2. Procedimiento: MCM = MCM(2, 3, 6) ÷ MCD(5, 5, 5). 3. Operaciones: MCM(2, 3, 6) = 6 y MCD(5, 5, 5) = 5, resultando 6/5. 4. Validez: una vez convertidos los decimales a fracciones irreductibles, se aplican las mismas fórmulas. 5. Errores: 1/5 es el MCD; 6/25 toma MCM en el denominador; 12/5 no es el menor múltiplo; 2/5 no es divisible entre 3/5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dos fracciones positivas irreductibles cuyo MCD es 2/9 y cuyo MCM es 4/3, el producto exacto de ambas fracciones originales debe ser igual a",
+      "opts": [
+        "8/9",
+        "2/3",
+        "8/27",
+        "4/27",
+        "6/12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: exactamente dos cantidades positivas con MCD = 2/9 y MCM = 4/3. 2. Relación: para dos cantidades positivas, MCD × MCM iguala su producto. 3. Operaciones: (2/9) × (4/3) = 8/27. 4. Validez: se cumple exactamente para la pareja 2/3 y 4/9 cuyo producto también es 8/27. 5. Errores: 8/9 y 4/27 omiten un factor en el numerador o denominador; 2/3 y 6/12 no provienen de la multiplicación correcta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se consideran tres fracciones irreductibles positivas: 2/3, 4/9 y 8/15.\nI. El producto de las tres fracciones es 64/405.\nII. El producto MCD × MCM es 64/405.\nIII. La igualdad del producto no vale para tres cantidades.\nSon correctos:",
+      "opts": [
+        "I y III",
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: tres fracciones positivas 2/3, 4/9 y 8/15. 2. Operaciones: (2/3) × (4/9) × (8/15) = 64/405 (I verdadera). 3. Verificación: MCD = 2/45 y MCM = 8/3, cuyo producto es 16/135, distinto de 64/405 (II falsa). 4. Relación: con tres o más cantidades la igualdad del producto no se cumple (III verdadera). 5. Errores: las opciones con II asumen erróneamente la propiedad de pareja para tres datos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se sabe que el MCD de dos fracciones irreductibles es 3/20 y su MCM es 9/2. Al dividir el MCM entre el MCD para verificar la coherencia entre ambos resultados, el cociente exacto que se obtiene es",
+      "opts": [
+        "10",
+        "15",
+        "20",
+        "45",
+        "30"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: MCM = 9/2 y MCD = 3/20. 2. Relación: el MCM siempre es divisible exactamente entre el MCD. 3. Operaciones: (9/2) ÷ (3/20) = (9 × 20) ÷ (2 × 3) = 180 ÷ 6 = 30. 4. Validez: el resultado es un entero exacto, lo que confirma la coherencia entre ambos valores. 5. Errores: 10, 15, 20 y 45 provienen de simplificar mal los factores 9/3 o 20/2."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos recipientes contienen 0,75 L y 1,25 L de líquido. Tras convertir ambas cantidades a fracciones irreductibles, hallar su MCD y su MCM, el valor del cociente que resulta de dividir el MCM entre el MCD es",
+      "opts": [
+        "12",
+        "15",
+        "10",
+        "18",
+        "20"
+      ],
+      "correct": 1,
+      "explicacion": "1. Se convierten los decimales a fracciones irreductibles: 0,75 = 3/4 y 1,25 = 5/4. 2. Se calcula el MCD: MCD(3, 5) ÷ MCM(4, 4) = 1/4. 3. Se calcula el MCM: MCM(3, 5) ÷ MCD(4, 4) = 15/4. 4. Se divide MCM ÷ MCD = (15/4) ÷ (1/4) = 15. 5. Verificación: el cociente es entero exacto."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante intenta calcular el MCD de 4/6 y 6/9 sin simplificarlos previamente, y luego repite el cálculo después de reducirlos.",
+      "proposiciones": [
+        {
+          "texto": "Ambas fracciones son inicialmente reductibles.",
+          "correct": true
+        },
+        {
+          "texto": "Sin simplificar, la fórmula da 1/9.",
+          "correct": true
+        },
+        {
+          "texto": "Después de simplificar, el MCD real es 1/9.",
+          "correct": false
+        },
+        {
+          "texto": "Cada fracción reducida tiene términos primos entre sí.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. 4/6 y 6/9 comparten factores (2 y 3), por lo que son reductibles (verdadera). 2. Sin simplificar, MCD(4, 6) ÷ MCM(6, 9) = 2/18 = 1/9 (verdadera). 3. Al reducir, 4/6 = 2/3 y 6/9 = 2/3, cuyo MCD real es 2/3, no 1/9 (falsa). 4. En 2/3, los términos 2 y 3 son primos entre sí (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para cortar dos listones de 1,5 m y 2,25 m en trozos iguales máximos, primero se expresan como ___1___ y 9/4; el MCD vale ___2___ m y en total se obtienen ___3___ trozos.",
+      "opts": [
+        [
+          "3/2",
+          "3/4",
+          "5"
+        ],
+        [
+          "3/4",
+          "3/2",
+          "5"
+        ],
+        [
+          "3/2",
+          "9/4",
+          "3"
+        ],
+        [
+          "5/2",
+          "3/4",
+          "6"
+        ],
+        [
+          "3/2",
+          "1/4",
+          "15"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Se convierten los decimales a fracciones irreductibles: 1,5 = 3/2 y 2,25 = 9/4. 2. El tamaño máximo de trozo es MCD(3/2, 9/4) = MCD(3, 9) ÷ MCM(2, 4) = 3/4 m. 3. Total de trozos: (3/2) ÷ (3/4) = 2 y (9/4) ÷ (3/4) = 3, sumando 2 + 3 = 5 trozos."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada operación aplicada a las fracciones irreductibles 3/8 y 9/16 con su resultado exacto.",
+      "columnaA": [
+        "1. MCD(3/8, 9/16)",
+        "2. MCM(3/8, 9/16)",
+        "3. MCD × MCM"
+      ],
+      "columnaB": [
+        "a) 27/128",
+        "b) 3/16",
+        "c) 9/8"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. MCD(3/8, 9/16) = MCD(3, 9) ÷ MCM(8, 16) = 3/16 (1b). 2. MCM(3/8, 9/16) = MCM(3, 9) ÷ MCD(8, 16) = 9/8 (2c). 3. Para dos cantidades positivas, MCD × MCM = (3/8) × (9/16) = 27/128 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres cuerdas miden 1,2 m, 1,8 m y 2,4 m. Si se cortan todas en trozos iguales de la mayor longitud posible sin sobrantes, la cantidad total de trozos obtenidos es",
+      "opts": [
+        "6",
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Conversión a fracciones irreductibles: 6/5, 9/5 y 12/5. 2. MCD = MCD(6, 9, 12) ÷ MCM(5, 5, 5) = 3/5 m. 3. Cocientes: (6/5) ÷ (3/5) = 2; (9/5) ÷ (3/5) = 3; (12/5) ÷ (3/5) = 4. 4. Total de trozos: 2 + 3 + 4 = 9."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Tres luces de un tablero se encienden cada 1/2 s, 2/3 s y 3/4 s partiendo juntas en el instante inicial.",
+      "proposiciones": [
+        {
+          "texto": "El MCM de los tres periodos es un número entero.",
+          "correct": true
+        },
+        {
+          "texto": "El primer reencuentro ocurre a los 6 s.",
+          "correct": true
+        },
+        {
+          "texto": "El producto de las tres fracciones iguala MCD × MCM.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. MCM(1, 2, 3) ÷ MCD(2, 3, 4) = 6 ÷ 1 = 6 s, que es entero (primera verdadera y segunda verdadera). 2. La igualdad del producto MCD × MCM solo vale para dos cantidades, no para tres (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para las cantidades 0,8 y 1,2 expresadas en forma irreductible como 4/5 y 6/5, su MCD es ___1___, su MCM es ___2___ y la división MCM ÷ MCD resulta ___3___.",
+      "opts": [
+        [
+          "2/5",
+          "6",
+          "12/5"
+        ],
+        [
+          "12/5",
+          "2/5",
+          "6"
+        ],
+        [
+          "2/5",
+          "12/5",
+          "3"
+        ],
+        [
+          "2/5",
+          "12/5",
+          "6"
+        ],
+        [
+          "4/5",
+          "12/5",
+          "3"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. 0,8 = 4/5 y 1,2 = 6/5. 2. MCD = MCD(4, 6) ÷ MCM(5, 5) = 2/5. 3. MCM = MCM(4, 6) ÷ MCD(5, 5) = 12/5. 4. MCM ÷ MCD = (12/5) ÷ (2/5) = 6."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación con la regla de cálculo adecuada según la teoría.",
+      "columnaA": [
+        "1. Cortar dos cintas de 0,6 m y 0,9 m en trozos máximos iguales",
+        "2. Hallar cuándo coinciden dos alarmas cada 3/2 h y 5/4 h iniciando juntas",
+        "3. Comprobar dos resultados conociendo el producto de dos fracciones"
+      ],
+      "columnaB": [
+        "a) Usar MCD × MCM igual al producto",
+        "b) Convertir a irreductibles y aplicar MCD",
+        "c) Aplicar MCM de numeradores entre MCD de denominadores"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1. Repartir o cortar decimales en partes iguales máximas exige convertir a irreductibles y aplicar MCD (1b). 2. Coincidencia de ciclos fraccionarios desde inicio común usa MCM (2c). 3. Para exactamente dos fracciones positivas se verifica MCD × MCM = producto (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para las fracciones irreductibles 2/5, 4/15 y 8/9, al hallar primero su MCD y su MCM, el valor numérico exacto del cociente MCM ÷ MCD es",
+      "opts": [
+        "90",
+        "120",
+        "160",
+        "240",
+        "180"
+      ],
+      "correct": 4,
+      "explicacion": "1. MCD = MCD(2, 4, 8) ÷ MCM(5, 15, 9) = 2/45. 2. MCM = MCM(2, 4, 8) ÷ MCD(5, 15, 9) = 8 ÷ 1 = 8. 3. Cociente: 8 ÷ (2/45) = (8 × 45) ÷ 2 = 180. 4. Verificación: el resultado es entero exacto."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan los decimales 0,5 y 0,75 después de expresarlos como fracciones irreductibles.",
+      "proposiciones": [
+        {
+          "texto": "Sus formas irreductibles son 1/2 y 3/4.",
+          "correct": true
+        },
+        {
+          "texto": "El MCD obtenido es 1/4.",
+          "correct": true
+        },
+        {
+          "texto": "El MCM obtenido es 3/2.",
+          "correct": true
+        },
+        {
+          "texto": "El producto MCD × MCM difiere de 0,5 × 0,75.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. 0,5 = 1/2 y 0,75 = 3/4 (verdadera). 2. MCD(1, 3) ÷ MCM(2, 4) = 1/4 (verdadera). 3. MCM(1, 3) ÷ MCD(2, 4) = 3/2 (verdadera). 4. Al ser dos cantidades positivas, MCD × MCM = (1/4) × (3/2) = 3/8, que sí iguala a (1/2) × (3/4) = 3/8 (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular correctamente con 6/8, 9/12 y 12/16, se dividen sus términos entre ___1___, ___2___ y 4 respectivamente, quedando todas iguales a 3/4, cuyo MCD es ___3___.",
+      "opts": [
+        [
+          "3",
+          "2",
+          "3/4"
+        ],
+        [
+          "2",
+          "3",
+          "3/4"
+        ],
+        [
+          "2",
+          "3",
+          "1/4"
+        ],
+        [
+          "4",
+          "3",
+          "3/4"
+        ],
+        [
+          "2",
+          "4",
+          "3/4"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. MCD(6, 8) = 2, por lo que 6/8 se reduce a 3/4. 2. MCD(9, 12) = 3, por lo que 9/12 se reduce a 3/4. 3. MCD(12, 16) = 4, por lo que 12/16 se reduce a 3/4. 4. El MCD de tres fracciones iguales a 3/4 es 3/4."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada error de procedimiento con la consecuencia que produce al calcular MCD o MCM de fracciones.",
+      "columnaA": [
+        "1. Omitir simplificar 10/15 y 14/21 antes del MCD",
+        "2. Usar MCD × MCM igual al producto con tres fracciones",
+        "3. Aplicar MCM sin revisar un desfase inicial"
+      ],
+      "columnaB": [
+        "a) No se cumple la igualdad del producto",
+        "b) El periodo no coincide con el reencuentro real",
+        "c) Se obtiene 2/105 en lugar del valor real 2/3"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Sin simplificar 10/15 y 14/21, MCD(10, 14) ÷ MCM(15, 21) = 2/105 en vez de 2/3 (1c). 2. La igualdad del producto es exclusiva de dos cantidades (2a). 3. El MCM directo supone inicio común, por lo que un desfase altera la coincidencia (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con los decimales 0,25; 0,5 y 0,75 convertidos primero a fracciones irreductibles, al dividir el MCM entre el MCD de las tres cantidades se obtiene",
+      "opts": [
+        "6",
+        "3",
+        "4",
+        "8",
+        "12"
+      ],
+      "correct": 0,
+      "explicacion": "1. Conversión: 0,25 = 1/4; 0,5 = 1/2; 0,75 = 3/4. 2. MCD = MCD(1, 1, 3) ÷ MCM(4, 2, 4) = 1/4. 3. MCM = MCM(1, 1, 3) ÷ MCD(4, 2, 4) = 3/2. 4. Cociente: (3/2) ÷ (1/4) = 6."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un técnico trabaja con dos fracciones positivas irreductibles: 5/6 y 10/9.",
+      "proposiciones": [
+        {
+          "texto": "Su MCD es 5/18.",
+          "correct": true
+        },
+        {
+          "texto": "Su MCM es 10/3.",
+          "correct": true
+        },
+        {
+          "texto": "La división MCM ÷ MCD no es exacta.",
+          "correct": false
+        },
+        {
+          "texto": "Dividir 5/6 entre el MCD da el entero 3.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. MCD = MCD(5, 10) ÷ MCM(6, 9) = 5/18 (verdadera). 2. MCM = MCM(5, 10) ÷ MCD(6, 9) = 10/3 (verdadera). 3. (10/3) ÷ (5/18) = 12, que sí es división exacta (falsa). 4. (5/6) ÷ (5/18) = 3, entero positivo (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para las fracciones irreductibles 4/9 y 8/15, el MCD es ___1___, el MCM es ___2___ y su producto iguala ___3___, coincidiendo con (4/9) × (8/15).",
+      "opts": [
+        [
+          "8/3",
+          "4/45",
+          "32/135"
+        ],
+        [
+          "4/45",
+          "32/135",
+          "8/3"
+        ],
+        [
+          "4/45",
+          "8/3",
+          "32/135"
+        ],
+        [
+          "4/15",
+          "8/3",
+          "32/45"
+        ],
+        [
+          "4/45",
+          "8/9",
+          "32/405"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. MCD = MCD(4, 8) ÷ MCM(9, 15) = 4/45. 2. MCM = MCM(4, 8) ÷ MCD(9, 15) = 8/3. 3. Producto: (4/45) × (8/3) = 32/135, que coincide exactamente con (4/9) × (8/15) = 32/135."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación sobre validez y propiedades con su verificación correcta.",
+      "columnaA": [
+        "1. Incluir el cero al calcular MCM",
+        "2. Comprobar que el resultado es MCD de varias fracciones",
+        "3. Verificar coherencia entre MCM y MCD obtenidos"
+      ],
+      "columnaB": [
+        "a) Revisar que MCM ÷ MCD sea división exacta",
+        "b) Descartarlo porque solo se admiten fracciones positivas",
+        "c) Dividir cada fracción entre el valor y obtener enteros positivos"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. El cero no se admite como MCM porque solo se usan fracciones positivas (1b). 2. Al dividir cada fracción entre el MCD resulta un entero positivo (2c). 3. El MCM siempre es divisible exactamente entre el MCD (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Con dos fracciones irreductibles equivalentes a 0,4 y 0,6, si primero se calcula su MCD, luego su MCM y finalmente se divide el MCM entre el MCD, el entero resultante es",
+      "opts": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "12"
+      ],
+      "correct": 3,
+      "explicacion": "1. Conversión: 0,4 = 2/5 y 0,6 = 3/5. 2. MCD = MCD(2, 3) ÷ MCM(5, 5) = 1/5. 3. MCM = MCM(2, 3) ÷ MCD(5, 5) = 6/5. 4. Cociente: (6/5) ÷ (1/5) = 6."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dadas las tres fracciones irreductibles positivas 2/3, 3/4 y 5/6, se calcula su MCD, su MCM y sus relaciones.",
+      "proposiciones": [
+        {
+          "texto": "El MCD de las tres es 1/12.",
+          "correct": true
+        },
+        {
+          "texto": "El MCM de las tres es un entero igual a 30.",
+          "correct": true
+        },
+        {
+          "texto": "El cociente MCM ÷ MCD vale 360.",
+          "correct": true
+        },
+        {
+          "texto": "El producto de las tres iguala MCD × MCM.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. MCD = MCD(2, 3, 5) ÷ MCM(3, 4, 6) = 1/12 (verdadera). 2. MCM = MCM(2, 3, 5) ÷ MCD(3, 4, 6) = 30 ÷ 1 = 30 (verdadera). 3. 30 ÷ (1/12) = 360 (verdadera). 4. Para tres cantidades no se cumple MCD × MCM = producto (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Cuando se busca la suma del MCD y el MCM de las fracciones irreductibles 4/5 y 6/7, el MCD es ___1___, el MCM es ___2___ y su suma resulta ___3___.",
+      "opts": [
+        [
+          "2/35",
+          "12",
+          "422/35"
+        ],
+        [
+          "12",
+          "2/35",
+          "422/35"
+        ],
+        [
+          "2/35",
+          "6",
+          "212/35"
+        ],
+        [
+          "2/7",
+          "12",
+          "86/7"
+        ],
+        [
+          "1/35",
+          "12",
+          "421/35"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. MCD = MCD(4, 6) ÷ MCM(5, 7) = 2/35. 2. MCM = MCM(4, 6) ÷ MCD(5, 7) = 12 ÷ 1 = 12. 3. Suma: (2/35) + 12 = (2 + 420) ÷ 35 = 422/35."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada conjunto de datos con la conclusión correcta al aplicar las reglas de MCD y MCM de fracciones.",
+      "columnaA": [
+        "1. 4/3 y 2/5 al hallar su MCM",
+        "2. 2/3, 4/9 y 8/15 al comparar MCD × MCM con su producto",
+        "3. 0,6 y 0,9 antes de usar las fórmulas"
+      ],
+      "columnaB": [
+        "a) Convertir primero a 3/5 y 9/10",
+        "b) Se obtiene un número entero positivo",
+        "c) La igualdad no se cumple por ser tres datos"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 4,
+      "explicacion": "1. MCM(4/3, 2/5) = 4 ÷ 1 = 4, número entero positivo (1b). 2. Con tres o más cantidades la igualdad del producto no se cumple (2c). 3. Los decimales se convierten primero a fracciones irreductibles 3/5 y 9/10 (3a)."
+    }
+  ]
+}

@@ -1,0 +1,1089 @@
+{
+  "curso": "Álgebra",
+  "tema": "Binomio de Newton",
+  "glosario": {
+    "factorial": "Producto de enteros positivos consecutivos hasta un número.",
+    "número combinatorio": "Cuenta grupos de elementos tomados sin repetición.",
+    "binomio": "Expresión algebraica formada por dos sumandos.",
+    "término general": "Fórmula que halla un término aislado del desarrollo.",
+    "término central": "Término ubicado exactamente a mitad del desarrollo.",
+    "término independiente": "Término donde la variable tiene exponente cero.",
+    "triángulo de Pascal": "Arreglo cuyas filas coinciden con coeficientes binomiales.",
+    "coeficiente": "Factor numérico que multiplica a las variables."
+  },
+  "theory": [
+    {
+      "titulo": "Factorial",
+      "puntos": [
+        {
+          "texto": "Los valores base del «factorial» son $0! = 1$ y $1! = 1$.",
+          "explicacion": "Esta convención permite que las fórmulas del «número combinatorio» funcionen también en los extremos del desarrollo, cuando el índice inferior vale cero o coincide con el índice superior."
+        }
+      ]
+    },
+    {
+      "titulo": "Número combinatorio",
+      "puntos": [
+        {
+          "texto": "El «número combinatorio» cuenta grupos de k elementos tomados entre n.",
+          "explicacion": "En el desarrollo binomial actúa como coeficiente numérico de cada término, indicando cuántas combinaciones de potencias producen la misma parte literal."
+        },
+        {
+          "texto": "La fórmula es $C(n, k) = \\frac{n!}{(n - k)! \\times k!}$.",
+          "explicacion": "Relaciona el «factorial» del índice superior con los factoriales de las dos partes en que se divide el grupo total, evitando contar repeticiones en el orden."
+        },
+        {
+          "texto": "El índice n es entero no negativo con $0 \\leq k \\leq n$.",
+          "explicacion": "Esta restricción delimita la fórmula finita del «número combinatorio» porque no es posible elegir una cantidad negativa ni mayor que el total de elementos disponibles."
+        },
+        {
+          "texto": "Dos «combinatorios complementarios» cumplen que $C(n, k) = C(n, n - k)$.",
+          "explicacion": "Elegir k elementos entre n equivale exactamente a dejar fuera los n menos k restantes, razón por la cual ambos valores coinciden y generan simetría en los coeficientes."
+        },
+        {
+          "texto": "La «suma combinatoria» cumple $C(n, k) + C(n, k + 1) = C(n + 1, k + 1)$.",
+          "explicacion": "Se aplica cuando dos términos combinatorios comparten índice superior y sus índices inferiores difieren en una unidad, permitiendo condensar ambos en un único término del siguiente nivel."
+        },
+        {
+          "texto": "La suma total de una fila vale $2^n$.",
+          "explicacion": "Al reunir todos los coeficientes combinatorios de un mismo exponente n, desde k igual a cero hasta n, se obtiene la misma potencia de dos que arroja la suma de coeficientes del binomio."
+        },
+        {
+          "texto": "La «degradación» descompone un combinatorio en otro con índice anterior.",
+          "explicacion": "Resulta útil cuando se requiere simplificar expresiones con índices consecutivos o reducir el tamaño del índice superior e inferior para operar con factoriales más pequeños."
+        }
+      ]
+    },
+    {
+      "titulo": "Desarrollo binomial natural",
+      "puntos": [
+        {
+          "texto": "El «binomio de Newton» desarrolla $(a + b)^n$ sin multiplicar repetidamente.",
+          "explicacion": "Aplica cuando el exponente n es un entero no negativo y generaliza los productos notables, transformando una potencia en una suma ordenada de términos independientes entre sí."
+        },
+        {
+          "texto": "La expansión suma $C(n, k) \\times a^{n-k} \\times b^k$ desde k = 0 hasta n.",
+          "explicacion": "Cada valor de k fija simultáneamente el coeficiente combinatorio y las potencias de los dos sumandos, cubriendo todas las combinaciones posibles de exponentes."
+        },
+        {
+          "texto": "El «número de términos» del desarrollo completo es siempre $n + 1$.",
+          "explicacion": "Ocurre porque el índice k comienza en cero y termina en n, sumando una posición adicional al valor del exponente antes de reducir posibles términos semejantes."
+        },
+        {
+          "texto": "El exponente de a disminuye de uno en uno hasta cero.",
+          "explicacion": "Parte de la potencia total n en el primer término y cede una unidad en cada paso sucesivo hasta desaparecer en el último término del desarrollo."
+        },
+        {
+          "texto": "El exponente de b aumenta de uno en uno desde cero.",
+          "explicacion": "Comienza ausente en el primer término y gana una unidad por cada avance del índice k hasta concentrar todo el exponente n en el último término."
+        },
+        {
+          "texto": "En cada término, los exponentes de a y b suman n.",
+          "explicacion": "La disminución de a se compensa exactamente con el aumento de b, de modo que la suma $(n - k) + k$ se mantiene constante en todo el desarrollo."
+        },
+        {
+          "texto": "Los coeficientes coinciden con la fila n del «triángulo de Pascal».",
+          "explicacion": "Cada fila de ese arreglo numérico reproduce los valores del «número combinatorio» para un exponente n dado, ofreciendo una lectura directa de la secuencia de coeficientes."
+        }
+      ]
+    },
+    {
+      "titulo": "Signos del desarrollo",
+      "puntos": [
+        {
+          "texto": "En una resta $(a - b)^n$, el signo negativo acompaña a b.",
+          "explicacion": "Al tratar el segundo término como negativo dentro de su potencia $b^k$, los exponentes pares conservan el signo positivo mientras que los exponentes impares generan signo negativo."
+        },
+        {
+          "texto": "La resta alterna signos empezando siempre por positivo.",
+          "explicacion": "Como el primer término tiene k igual a cero, la potencia cero resulta positiva y luego el signo cambia en cada término conforme k alterna entre impar y par."
+        },
+        {
+          "texto": "Con ambos sumandos negativos y n par, todos son positivos.",
+          "explicacion": "La suma de los exponentes de ambos términos siempre es n; al ser par, el efecto conjunto de los signos negativos se anula en cada término."
+        },
+        {
+          "texto": "Con ambos sumandos negativos y n impar, todos son negativos.",
+          "explicacion": "Como los exponentes suman un número impar en cada término, siempre queda un factor negativo sin emparejar, manteniendo todos los términos con signo menos."
+        }
+      ]
+    },
+    {
+      "titulo": "Término general",
+      "puntos": [
+        {
+          "texto": "El «término general» halla un término aislado de lugar k + 1.",
+          "explicacion": "Aplica cuando se solicita una posición específica del desarrollo y permite calcularla directamente sin escribir los demás términos de la potencia."
+        },
+        {
+          "texto": "Desde la izquierda se aplica $T(k + 1) = C(n, k) \\times a^{n-k} \\times b^k$.",
+          "explicacion": "El primer sumando a recibe el exponente complementario $n - k$ y el segundo sumando b recibe k, siguiendo el orden natural de la expansión."
+        },
+        {
+          "texto": "El índice k equivale a la posición buscada menos uno.",
+          "explicacion": "Funciona así porque la numeración de los términos arranca con k igual a cero para el primer lugar, desplazando en una unidad la relación entre índice y posición."
+        }
+      ]
+    },
+    {
+      "titulo": "Posiciones del desarrollo",
+      "puntos": [
+        {
+          "texto": "Desde la derecha se aplica $T(k + 1) = C(n, k) \\times b^{n-k} \\times a^k$.",
+          "explicacion": "Al invertir el sentido del conteo se intercambian las bases a y b en la fórmula del «término general», manteniendo intacta la estructura del «número combinatorio»."
+        },
+        {
+          "texto": "Los «coeficientes equidistantes» de los extremos tienen el mismo valor.",
+          "explicacion": "Es consecuencia directa de los «combinatorios complementarios», pues dos términos situados a igual distancia de ambos extremos comparten índices inferiores que suman n."
+        }
+      ]
+    },
+    {
+      "titulo": "Término central",
+      "puntos": [
+        {
+          "texto": "El «término central» ocupa exactamente la mitad del desarrollo binomial.",
+          "explicacion": "Su existencia como término único o pareja depende exclusivamente de la paridad del exponente n, ya que el total de términos es $n + 1$."
+        },
+        {
+          "texto": "Si n es par, existe un único «término central» en $k = \\frac{n}{2}$.",
+          "explicacion": "Al ser n par, el número total de términos $n + 1$ resulta impar, dejando exactamente un término equidistante de ambos extremos en el índice mitad."
+        },
+        {
+          "texto": "Si n es impar, existen dos términos centrales en el desarrollo.",
+          "explicacion": "Con exponente impar, el total de términos $n + 1$ es par, por lo que no hay un solo centro y se toman $k = \\frac{n - 1}{2}$ y $k = \\frac{n + 1}{2}$."
+        },
+        {
+          "texto": "En $(x + a)^n$, el «término central» posee el «coeficiente máximo».",
+          "explicacion": "Los coeficientes crecen hacia el centro y luego disminuyen de forma simétrica, alcanzando su mayor valor en el único centro cuando n es par o en ambos cuando es impar."
+        }
+      ]
+    },
+    {
+      "titulo": "Término independiente",
+      "puntos": [
+        {
+          "texto": "El «término independiente» tiene exponente final de variable igual a cero.",
+          "explicacion": "Aplica cuando el binomio combina potencias positivas y negativas de una misma variable; igualar el exponente resultante a cero determina el valor de k que la elimina."
+        }
+      ]
+    },
+    {
+      "titulo": "Suma de coeficientes",
+      "puntos": [
+        {
+          "texto": "La «suma de coeficientes» se obtiene reemplazando cada variable por uno.",
+          "explicacion": "Sustituir todas las variables por uno convierte cada potencia literal en la unidad, dejando únicamente el aporte numérico de cada término al resultado total."
+        },
+        {
+          "texto": "En $(x + y)^n$, la «suma de coeficientes» vale siempre $2^n$.",
+          "explicacion": "Al reemplazar x e y por uno, el binomio se transforma en $(1 + 1)^n$, lo que coincide con la suma de toda la fila n del «número combinatorio»."
+        }
+      ]
+    },
+    {
+      "titulo": "Exponente no natural",
+      "puntos": [
+        {
+          "texto": "El «desarrollo infinito» extiende $(a + b)^n$ para exponente negativo o fraccionario.",
+          "explicacion": "Se aplica cuando el valor absoluto de b es menor que el de a, condición necesaria para que la serie infinita resultante tenga validez matemática."
+        },
+        {
+          "texto": "Tiene infinitos términos y carece de un último término.",
+          "explicacion": "A diferencia del caso con exponente natural, no existe un punto donde el exponente de a llegue a cero y corte la expansión."
+        },
+        {
+          "texto": "El exponente de a disminuye en uno y el de b aumenta.",
+          "explicacion": "Conserva la misma regla de variación progresiva de exponentes entre términos consecutivos, aunque el proceso continúa indefinidamente sin detenerse."
+        },
+        {
+          "texto": "No admite la fórmula finita de combinatorios con n natural.",
+          "explicacion": "El «número combinatorio» clásico exige que n sea entero no negativo y k esté entre cero y n, restricciones que dejan de cumplirse para exponentes negativos o fraccionarios."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el borde de una expansión binomial aparecen los extremos $C(5, 0)$ y $C(5, 5)$. Para evaluarlos con la regla factorial se requiere el valor de $0! + 1!$, cuyo resultado correcto es",
+      "opts": [
+        "2",
+        "1",
+        "0",
+        "3",
+        "5"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: extremos $0!$ y $1!$. Relación: los valores base del factorial son $0! = 1$ y $1! = 1$. Operación: $1 + 1 = 2$. La respuesta 2 es válida porque ambos factoriales valen uno en los extremos. Distractores: 0 confunde $0!$ con cero; 1 ignora uno de los sumandos; 3 y 5 confunden el factorial con el índice del combinatorio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un comité debe seleccionar 2 delegados distintos entre 6 candidatos disponibles para una actividad académica. Si no importa el orden en que se elijan, la cantidad de grupos posibles que representa esta situación equivale a",
+      "opts": [
+        "$C(2, 6)$",
+        "$C(6, 2)$",
+        "$6!$",
+        "$2!$",
+        "$6 \\times 2$"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: 6 candidatos en total y grupos de 2. Relación: el número combinatorio cuenta grupos de k elementos tomados entre n. Como n es el total y k el tamaño del grupo, corresponde $C(6, 2)$. Distractores: $C(2, 6)$ invierte los índices; $6!$ y $2!$ ignoran la selección parcial; $6 \\times 2$ multiplica en lugar de combinar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular el coeficiente del tercer término de una expansión con $n = 6$ y $k = 2$, el estudiante aplica $C(6, 2) = \\frac{6!}{(6 - 2)! \\times 2!}$. El valor numérico correcto que obtiene es",
+      "opts": [
+        "12",
+        "30",
+        "15",
+        "10",
+        "20"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $n = 6$ y $k = 2$. Operación: $C(6, 2) = \\frac{6!}{4! \\times 2!} = \\frac{6 \\times 5}{2} = 15$. Es válido porque se cancelan los factores comunes de $4!$ y se divide entre $2!$. Distractores: 30 omite dividir entre $2!$; 12 multiplica $6 \\times 2$; 10 y 20 corresponden a otros índices combinatorios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúa los siguientes combinatorios según la restricción del índice en la fórmula finita:\nI. $C(5, 0)$\nII. $C(4, 6)$\nIII. $C(5, 5)$\nIV. $C(-2, 1)$\n¿Cuáles cumplen las condiciones válidas de existencia?",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "II y IV",
+        "I y III",
+        "II, III y IV"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: cuatro expresiones combinatorias. Relación: la fórmula finita exige n entero no negativo y $0 \\leq k \\leq n$. En I se cumple $0 \\leq 0 \\leq 5$ y en III se cumple $0 \\leq 5 \\leq 5$. En II falla porque $k > n$, y en IV falla porque n es negativo. Distractores: incluyen expresiones que violan alguna restricción."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en una fila binomial se conoce que $C(8, 3) = 56$, para determinar directamente el valor de $C(8, 5)$ sin desarrollar factoriales se aprovecha la propiedad de combinatorios complementarios, obteniendo",
+      "opts": [
+        "28",
+        "35",
+        "112",
+        "64",
+        "56"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: $C(8, 3) = 56$ y se pide $C(8, 5)$. Relación: $C(n, k) = C(n, n - k)$. Como $8 - 3 = 5$, elegir 3 elementos equivale a dejar 5 fuera, así que $C(8, 5) = 56$. Distractores: 28 divide entre dos; 112 duplica; 64 y 35 provienen de otras operaciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al simplificar la expresión $C(6, 2) + C(6, 3)$ mediante la suma combinatoria para reducirla a un único combinatorio del siguiente nivel, el resultado equivalente es",
+      "opts": [
+        "$C(7, 3)$",
+        "$C(7, 2)$",
+        "$C(12, 5)$",
+        "$C(7, 5)$",
+        "$C(6, 5)$"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: $C(6, 2) + C(6, 3)$. Relación: $C(n, k) + C(n, k + 1) = C(n + 1, k + 1)$. Con $n = 6$ y $k = 2$, el índice superior sube a 7 y el inferior toma el mayor (3), dando $C(7, 3)$. Distractores: $C(12, 5)$ suma ambos índices; $C(7, 2)$ toma el menor; $C(6, 5)$ mantiene n; $C(7, 5)$ suma los inferiores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fila de coeficientes binomiales se suman todos los valores desde $C(7, 0)$ hasta $C(7, 7)$. El total exacto de esa suma es",
+      "opts": [
+        "64",
+        "128",
+        "14",
+        "256",
+        "49"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: fila completa con $n = 7$. Relación: la suma total de una fila combinatoria desde $k = 0$ hasta n vale $2^n$. Operación: $2^7 = 128$. Distractores: 64 corresponde a $2^6$; 256 a $2^8$; 14 multiplica $2 \\times 7$; 49 calcula $7^2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando una ecuación algebraica relaciona dos combinatorios consecutivos como $C(9, 4)$ y $C(8, 3)$, la estrategia directa para expresarlos en función de un mismo índice anterior consiste en",
+      "opts": [
+        "Sumar ambos índices superiores",
+        "Invertir el signo del menor",
+        "Aplicar la degradación combinatoria",
+        "Elevar al cuadrado el mayor",
+        "Multiplicar por cero el factorial"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: relación entre $C(9, 4)$ y $C(8, 3)$. Relación: la degradación descompone un combinatorio en otro con índice anterior, permitiendo operar y simplificar expresiones con índices consecutivos. Distractores: las demás acciones no conservan la equivalencia combinatoria."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea expandir $(x + 2)^n$ sin multiplicar el binomio por sí mismo varias veces. Esta técnica generaliza los productos notables únicamente cuando el exponente n es",
+      "opts": [
+        "Cualquier número negativo",
+        "Un decimal periódico",
+        "Una fracción positiva",
+        "Un entero no negativo",
+        "Cualquier número impar"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: desarrollo finito de $(x + 2)^n$. Relación: el binomio de Newton finito aplica cuando n es un entero no negativo y generaliza los productos notables. Distractores: negativos, fracciones o decimales requieren desarrollo infinito; restringirlo solo a impares excluye los exponentes pares válidos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expansión de $(a + b)^5$, el término que corresponde a $k = 2$ se forma aplicando $C(n, k) \\times a^{n-k} \\times b^k$. La expresión obtenida para ese término es",
+      "opts": [
+        "$10a^4b^1$",
+        "$10a^2b^3$",
+        "$5a^3b^2$",
+        "$15a^3b^2$",
+        "$10a^3b^2$"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: $n = 5$ y $k = 2$. Operación: $C(5, 2) = 10$, exponente de a es $5 - 2 = 3$, exponente de b es 2, resultando $10a^3b^2$. Distractores: $10a^2b^3$ intercambia exponentes; $5a^3b^2$ y $15a^3b^2$ usan mal el combinatorio; $10a^4b^1$ calcula mal $n - k$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante desarrolla completamente la potencia $(3x + 2y)^9$ antes de reducir posibles términos semejantes. La cantidad total de términos que obtiene es",
+      "opts": [
+        "10",
+        "9",
+        "8",
+        "11",
+        "18"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: exponente $n = 9$. Relación: el número de términos del desarrollo completo es siempre $n + 1$. Operación: $9 + 1 = 10$ porque k va desde 0 hasta 9. Distractores: 9 confunde el exponente con la cantidad; 8 resta uno; 11 suma dos; 18 duplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al ordenar el desarrollo de $(a + b)^6$ de izquierda a derecha, si en un término el exponente de a es 4, el exponente de a en el término inmediatamente siguiente es",
+      "opts": [
+        "5",
+        "3",
+        "2",
+        "6",
+        "4"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: exponente actual de a igual a 4. Relación: en el desarrollo ordenado, el exponente de a disminuye de uno en uno hasta cero. Operación: $4 - 1 = 3$. Distractores: 5 aumenta en vez de disminuir; 2 resta dos; 4 lo deja constante; 6 es el total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo ordenado de $(x + y)^7$ de izquierda a derecha, el exponente de y varía entre los extremos",
+      "opts": [
+        "De 7 hasta 0",
+        "De 1 hasta 7",
+        "De 0 hasta 7",
+        "De 0 hasta 6",
+        "De 1 hasta 8"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: segundo sumando y con $n = 7$. Relación: el exponente de b aumenta de uno en uno desde cero hasta n. Por ello recorre de 0 hasta 7. Distractores: de 7 hasta 0 corresponde a x; los demás omiten el cero o exceden el exponente n."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En cierto término del desarrollo de $(a + b)^{12}$, el exponente de a es 7. Si los exponentes deben cumplir la invarianza del desarrollo, el exponente de b en ese mismo término vale",
+      "opts": [
+        "4",
+        "7",
+        "6",
+        "5",
+        "8"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: $n = 12$ y exponente de a igual a 7. Relación: en cada término los exponentes de a y b suman n. Operación: $12 - 7 = 5$. Distractores: 4, 6 y 8 resultan de errores al restar; 7 asume exponentes iguales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Observa las siguientes afirmaciones sobre los coeficientes de $(a + b)^4$:\nI. Coinciden con la fila 4 del triángulo de Pascal.\nII. Son idénticos a los valores de $C(4, k)$.\nIII. Suman exactamente 16.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: binomio con $n = 4$. Relación: los coeficientes coinciden con la fila n del triángulo de Pascal y con $C(4, k)$ desde $k = 0$ hasta 4; además su suma es $2^4 = 16$. Las tres afirmaciones son correctas. Distractores: excluyen al menos una afirmación verdadera."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al expandir la diferencia $(x - y)^5$ tomando el segundo sumando con su signo negativo, el término donde $k = 3$ presenta signo",
+      "opts": [
+        "Negativo por exponente impar",
+        "Positivo por exponente impar",
+        "Negativo por exponente par",
+        "Positivo por suma par",
+        "Neutro igual a cero"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: resta $(x - y)^5$ y $k = 3$. Relación: el signo negativo acompaña a b dentro de $b^k$. Como $k = 3$ es impar, $(-y)^3$ mantiene el signo negativo. Distractores: invierten la regla de paridad de potencias negativas o suponen anulación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante afirma que en $(a - b)^6$ los siete términos alternan signos comenzando con negativo. La corrección correcta respecto al primer término es que",
+      "opts": [
+        "Todos resultan negativos siempre",
+        "Inicia con signo positivo",
+        "Todos resultan positivos siempre",
+        "Alterna solo términos centrales",
+        "Depende del primer sumando"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: resta $(a - b)^6$. Relación: la resta alterna signos empezando siempre por positivo porque el primer término tiene $k = 0$, cuya potencia resulta positiva. Distractores: niegan la alternancia o atribuyen incorrectamente el signo inicial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se desarrolla la expresión $(-x - y)^8$ con ambos sumandos negativos y exponente par, el signo de todos los términos del desarrollo es",
+      "opts": [
+        "Alternado empezando positivo",
+        "Negativo en su totalidad",
+        "Positivo en su totalidad",
+        "Alternado empezando negativo",
+        "Negativo solo en extremos"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $(-x - y)^8$, ambos sumandos negativos y $n = 8$ par. Relación: con ambos sumandos negativos y n par, todos los términos son positivos porque la suma de exponentes es par y anula el signo menos. Distractores: confunden con el caso de resta o de n impar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúa el signo del desarrollo de $(-x - y)^7$ considerando la paridad de su exponente:\nI. El primer término es negativo.\nII. Todos los términos resultan negativos.\nIII. Los signos se alternan.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: $(-x - y)^7$, ambos sumandos negativos y $n = 7$ impar. Relación: con ambos negativos y n impar, todos los términos son negativos, incluido el primero. Por eso I y II son correctas, mientras III es falsa porque no alternan. Distractores: incluyen III o descartan I o II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una expansión de grado 12 solo se necesita hallar el término que ocupa el lugar 8 sin escribir los doce restantes. La herramienta adecuada que evita desarrollar toda la potencia es",
+      "opts": [
+        "La suma combinatoria",
+        "El desarrollo infinito",
+        "El triángulo de Pascal",
+        "La suma de coeficientes",
+        "El término general"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: se pide únicamente la posición 8 en una potencia de grado 12. Relación: el término general halla un término aislado de lugar $k + 1$ sin expandir los demás términos. Distractores: los demás conceptos no aíslan un término específico de forma directa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $(x + 2)^6$, el cuarto término contado desde la izquierda se obtiene aplicando $T(k + 1) = C(n, k) \\times a^{n-k} \\times b^k$. Su valor es",
+      "opts": [
+        "$160x^3$",
+        "$120x^3$",
+        "$240x^2$",
+        "$80x^3$",
+        "$160x^4$"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: $n = 6$, lugar 4 implica $k = 3$. Operación: $T_4 = C(6, 3) \\times x^{6-3} \\times 2^3 = 20 \\times x^3 \\times 8 = 160x^3$. Distractores: $240x^2$ usa $k = 4$; $120x^3$ y $80x^3$ erran el coeficiente; $160x^4$ erra el exponente de x."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar el noveno término de $(a + b)^{15}$ mediante la fórmula del término general $T(k + 1)$, el valor exacto que debe asignarse al índice k es",
+      "opts": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: posición buscada igual a 9. Relación: el índice k equivale a la posición buscada menos uno porque el primer término corresponde a $k = 0$. Operación: $k = 9 - 1 = 8$. Distractores: 9 confunde posición con k; 10 suma uno; 7 y 6 restan de más."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $(a + b)^5$, el segundo término contado desde la derecha se calcula aplicando $T(k + 1) = C(n, k) \\times b^{n-k} \\times a^k$. El resultado correcto es",
+      "opts": [
+        "$5a^4b$",
+        "$10a^2b^3$",
+        "$5ab^4$",
+        "$10a^3b^2$",
+        "$b^5$"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $n = 5$, segundo lugar desde la derecha implica $k = 1$. Operación: $T_2 = C(5, 1) \\times b^{5-1} \\times a^1 = 5ab^4$. Distractores: $5a^4b$ cuenta desde la izquierda; $10a^2b^3$ y $10a^3b^2$ usan otro k; $b^5$ usa $k = 0$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de $(x + y)^{10}$, el tercer término desde la izquierda y el tercer término desde la derecha cumplen que sus coeficientes son",
+      "opts": [
+        "Opuestos en signo",
+        "El doble uno del otro",
+        "La mitad uno del otro",
+        "Iguales entre sí",
+        "Consecutivos en la fila"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: tercer término desde cada extremo con $n = 10$. Relación: los coeficientes equidistantes de los extremos tienen el mismo valor por ser combinatorios complementarios ($C(10, 2) = C(10, 8)$). Distractores: no existe cambio de signo ni razón doble."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a la ubicación del término central en $(a + b)^n$, analiza:\nI. Depende de la paridad de n.\nII. Si n es par hay un único centro.\nIII. Si n es impar hay dos centros.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: desarrollo de $(a + b)^n$ con $n + 1$ términos. Relación: el término central ocupa la mitad exacta; si n es par hay $n + 1$ impar (un centro) y si n es impar hay $n + 1$ par (dos centros). Todas son correctas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la expansión de $(x + y)^8$, el término central único ocupa el índice k y posee el coeficiente combinatorio iguales respectivamente a",
+      "opts": [
+        "$k = 4$ y $70$",
+        "$k = 5$ y $56$",
+        "$k = 4$ y $56$",
+        "$k = 3$ y $56$",
+        "$k = 4$ y $28$"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: $n = 8$ (par). Relación: con n par, el único término central se ubica en $k = \\frac{n}{2}$. Operación: $k = \\frac{8}{2} = 4$ y $C(8, 4) = 70$. Distractores: $k = 5$ confunde índice con posición; 56 y 28 usan otro k."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de $(x + y)^7$, al ser el exponente impar existen dos términos centrales. Los índices k donde se ubican son",
+      "opts": [
+        "$k = 2$ y $k = 3$",
+        "$k = 3$ y $k = 4$",
+        "$k = 4$ y $k = 5$",
+        "$k = 3$ y $k = 5$",
+        "$k = 2$ y $k = 4$"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: $n = 7$ (impar). Relación: los dos centros se ubican en $k = \\frac{n - 1}{2}$ y $k = \\frac{n + 1}{2}$. Operación: $\\frac{7 - 1}{2} = 3$ y $\\frac{7 + 1}{2} = 4$. Distractores: desplazan uno o ambos índices por error en la fórmula."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si en $(x + a)^6$ se comparan todos los coeficientes numéricos de sus siete términos, el mayor valor absoluto se alcanza en",
+      "opts": [
+        "El primer término",
+        "El último término",
+        "El cuarto término",
+        "El segundo término",
+        "El sexto término"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: $n = 6$ (par), siete términos. Relación: en $(x + a)^n$, el término central posee el coeficiente máximo. Como $k = \\frac{6}{2} = 3$, el término central ocupa la posición $k + 1 = 4$ (cuarto término). Distractores: extremos y vecinos tienen coeficientes menores."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En el desarrollo de $(x^2 + x^{-1})^6$, el término independiente es aquel donde el exponente final de x vale cero. Su valor numérico es",
+      "opts": [
+        "6",
+        "12",
+        "20",
+        "15",
+        "1"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: exponente de x en $T(k + 1)$ es $2(6 - k) - k = 12 - 3k$. Relación: igualamos a cero para eliminar la variable: $12 - 3k = 0$, luego $k = 4$. Operación: $C(6, 4) = 15$. Distractores: 20 usa $k = 3$; 6 usa $k = 5$; 12 y 1 confunden índices."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para obtener rápidamente la suma de coeficientes del desarrollo de $(3x - y)^4$ sin expandir la potencia, se reemplazan las variables x e y por uno, resultando",
+      "opts": [
+        "8",
+        "4",
+        "24",
+        "81",
+        "16"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: $(3x - y)^4$. Relación: la suma de coeficientes se obtiene reemplazando cada variable por uno. Operación: $(3(1) - 1)^4 = 2^4 = 16$. Distractores: 81 omite restar uno; 8 calcula $2^3$; 4 confunde con el exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si el desarrollo de $(x + y)^n$ tiene una suma de coeficientes igual a 256, el valor del exponente n del binomio es",
+      "opts": [
+        "8",
+        "7",
+        "6",
+        "9",
+        "16"
+      ],
+      "correct": 0,
+      "explicacion": "Datos: suma de coeficientes igual a 256. Relación: en $(x + y)^n$, la suma de coeficientes vale siempre $2^n$. Operación: $2^n = 256 = 2^8$, por lo que $n = 8$. Distractores: 6 da 64; 7 da 128; 9 da 512; 16 confunde con raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El desarrollo infinito extiende $(a + b)^n$ para un exponente n negativo o fraccionario. Para que esta serie infinita sea válida se requiere que",
+      "opts": [
+        "$|a| < |b|$ siempre",
+        "$|b| < |a|$ siempre",
+        "$a = b$ siempre",
+        "$b = 0$ siempre",
+        "$n > 0$ siempre"
+      ],
+      "correct": 1,
+      "explicacion": "Datos: extensión de $(a + b)^n$ a exponente no natural. Relación: la condición necesaria es que el valor absoluto de b sea menor que el de a ($|b| < |a|$). Distractores: las demás desigualdades o igualdades no garantizan la validez del desarrollo infinito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al comparar el desarrollo de $(1 + x)^{-2}$ con el de $(1 + x)^2$, una característica exclusiva del primero es que",
+      "opts": [
+        "Posee exactamente tres términos",
+        "Tiene coeficiente inicial cero",
+        "Carece de último término",
+        "Termina cuando x vale cero",
+        "Usa fila dos de Pascal"
+      ],
+      "correct": 2,
+      "explicacion": "Datos: exponente negativo $-2$ frente a exponente natural 2. Relación: el desarrollo con exponente negativo o fraccionario tiene infinitos términos y carece de un último término. Distractores: los demás rasgos pertenecen al caso finito o son falsos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza el comportamiento de los exponentes en el desarrollo infinito de $(a + b)^{-3}$:\nI. El exponente de a disminuye en uno cada término.\nII. El exponente de b aumenta en uno cada término.\nIII. El proceso se detiene cuando el exponente de a es cero.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Datos: desarrollo infinito de $(a + b)^{-3}$. Relación: el exponente de a disminuye en uno y el de b aumenta en uno en cada término consecutivo, pero no se detiene nunca. Por eso I y II son correctas y III es falsa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante intenta calcular los coeficientes de $(a + b)^{-4}$ aplicando la fórmula finita $C(n, k) = \\frac{n!}{(n - k)! \\times k!}$. Este procedimiento es inválido porque",
+      "opts": [
+        "Falta el signo de resta",
+        "El segundo sumando es positivo",
+        "Los exponentes suman cero",
+        "No existen potencias negativas",
+        "La fórmula exige n natural"
+      ],
+      "correct": 4,
+      "explicacion": "Datos: intento de aplicar combinatorio clásico con $n = -4$. Relación: la fórmula finita de combinatorios exige que n sea entero no negativo y k esté entre cero y n. Con exponente negativo o fraccionario deja de aplicarse. Distractores: no impiden la expansión."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un binomio $(x + y)^n$ tiene exactamente 9 términos en su desarrollo completo. Considerando el exponente n obtenido, la suma de los coeficientes de dicho desarrollo es",
+      "opts": [
+        "256",
+        "128",
+        "512",
+        "64",
+        "16"
+      ],
+      "correct": 0,
+      "explicacion": "1. Número de términos: $n + 1 = 9$, luego $n = 8$.\n2. Suma de coeficientes: en $(x + y)^n$ vale $2^n$.\n3. Sustitución: $2^8 = 256$.\nError común: usar $n = 9$ y obtener 512."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sobre el desarrollo completo del binomio $(a - b)^6$:",
+      "proposiciones": [
+        {
+          "texto": "Su desarrollo posee exactamente 7 términos.",
+          "correct": true
+        },
+        {
+          "texto": "El primer término del desarrollo tiene signo negativo.",
+          "correct": false
+        },
+        {
+          "texto": "Su único término central corresponde a $k = 3$.",
+          "correct": true
+        },
+        {
+          "texto": "Los coeficientes de los términos extremos son distintos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "Con $n = 6$ (par): hay $6 + 1 = 7$ términos (V). La resta inicia con signo positivo (F). El único centro está en $k = \\frac{6}{2} = 3$ (V). Por combinatorios complementarios, los extremos valen ambos $C(6, 0) = C(6, 6) = 1$ (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $(x + y)^7$ existen ___1___ términos en total, sus coeficientes suman ___2___ y se ubican dos términos centrales en $k = 3$ y ___3___.",
+      "opts": [
+        [
+          "7",
+          "128",
+          "$k = 4$"
+        ],
+        [
+          "8",
+          "128",
+          "$k = 4$"
+        ],
+        [
+          "8",
+          "64",
+          "$k = 4$"
+        ],
+        [
+          "8",
+          "128",
+          "$k = 5$"
+        ],
+        [
+          "7",
+          "256",
+          "$k = 3$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Total de términos: $n + 1 = 7 + 1 = 8$.\n2. Suma de coeficientes: $2^7 = 128$.\n3. Con $n = 7$ impar, los dos términos centrales se ubican en $k = \\frac{7 - 1}{2} = 3$ y $k = \\frac{7 + 1}{2} = 4$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada expresión binomial con el resultado que se deduce de sus propiedades:",
+      "columnaA": [
+        "1. Suma de coeficientes de $(x + y)^5$",
+        "2. Número de términos de $(a + b)^8$",
+        "3. Índice k del centro único en $(x + y)^{10}$"
+      ],
+      "columnaB": [
+        "a) 5",
+        "b) 32",
+        "c) 9"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. En $(x + y)^5$, la suma de coeficientes es $2^5 = 32$ (b).\n2. En $(a + b)^8$, el total de términos es $8 + 1 = 9$ (c).\n3. En $(x + y)^{10}$, $n$ es par y su centro está en $k = \\frac{10}{2} = 5$ (a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La suma combinatoria $C(6, 2) + C(6, 3)$ equivale a $C(n, k)$. El valor numérico del término central único de $(x + y)^n$ con el $n$ hallado resulta",
+      "opts": [
+        "20",
+        "56",
+        "70",
+        "35",
+        "15"
+      ],
+      "correct": 3,
+      "explicacion": "1. Por suma combinatoria: $C(6, 2) + C(6, 3) = C(7, 3)$, luego $n = 7$ y $k = 3$.\n2. Los centros de $(x + y)^7$ están en $k = 3$ y $k = 4$ (ambos valen $C(7, 3) = C(7, 4) = 35$).\nError común: confundir $C(6, 2) = 15$ o usar $n = 8$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una caja contiene 6 fichas y se forman comités donde el total de maneras posibles de elegir grupos de 0 hasta 6 fichas coincide con la suma de coeficientes de $(x + y)^n$. El producto de n por el número de términos del desarrollo es",
+      "opts": [
+        "36",
+        "48",
+        "49",
+        "30",
+        "42"
+      ],
+      "correct": 4,
+      "explicacion": "1. Al elegir entre 6 fichas, $n = 6$.\n2. La suma de toda la fila vale $2^6 = 64$, coherente con la suma de coeficientes.\n3. El número de términos es $n + 1 = 7$.\n4. Producto pedido: $6 \\times 7 = 42$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En el diseño de un modelo algebraico se utiliza el binomio $(x^2 + x^{-1})^6$:",
+      "proposiciones": [
+        {
+          "texto": "Su desarrollo completo tiene 7 términos.",
+          "correct": true
+        },
+        {
+          "texto": "El término independiente se ubica en $k = 4$.",
+          "correct": true
+        },
+        {
+          "texto": "El coeficiente del término independiente es 20.",
+          "correct": false
+        },
+        {
+          "texto": "El término central coincide con el término independiente.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Total de términos: $6 + 1 = 7$ (V).\n2. Exponente de x: $2(6 - k) - k = 12 - 3k = 0$, luego $k = 4$ (V).\n3. Coeficiente: $C(6, 4) = 15$, no 20 (F).\n4. El centro está en $k = 3$, distinto de $k = 4$ (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al expandir $(3x - y)^4$, reemplazar variables por uno da una suma de coeficientes de ___1___; además el primer término es ___2___ y su desarrollo total posee ___3___ términos.",
+      "opts": [
+        [
+          "16",
+          "positivo",
+          "5"
+        ],
+        [
+          "81",
+          "positivo",
+          "5"
+        ],
+        [
+          "16",
+          "negativo",
+          "5"
+        ],
+        [
+          "16",
+          "positivo",
+          "4"
+        ],
+        [
+          "8",
+          "negativo",
+          "4"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Reemplazando $x = 1, y = 1$: $(3 - 1)^4 = 2^4 = 16$.\n2. En toda resta, el desarrollo alterna signos iniciando con positivo.\n3. El número de términos es $4 + 1 = 5$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de conteo o posición en $(2x - y)^6$ con su valor correspondiente:",
+      "columnaA": [
+        "1. Suma de coeficientes",
+        "2. Valor de k del término central",
+        "3. Cantidad de términos del desarrollo"
+      ],
+      "columnaB": [
+        "a) 3",
+        "b) 7",
+        "c) 1"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Con $x = 1, y = 1$: $(2 - 1)^6 = 1^6 = 1$ (c).\n2. Como $n = 6$ es par, el centro único está en $k = \\frac{6}{2} = 3$ (a).\n3. Número de términos: $6 + 1 = 7$ (b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un análisis de costos se modela una variación mediante $(2x + 1)^5$. Si se resta la suma de coeficientes obtenida al reemplazar x por uno menos el coeficiente del término con $k = 1$, el resultado es",
+      "opts": [
+        "233",
+        "243",
+        "163",
+        "223",
+        "153"
+      ],
+      "correct": 2,
+      "explicacion": "1. Suma de coeficientes ($x = 1$): $(2 + 1)^5 = 3^5 = 243$.\n2. Término con $k = 1$: $C(5, 1) \\times (2x)^4 \\times 1^1 = 5 \\times 16 x^4 = 80x^4$.\n3. Diferencia: $243 - 80 = 163$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para el binomio $(x + 2)^6$ se compara el valor del coeficiente del término central con la suma de coeficientes al evaluar $x = 1$. La diferencia entre dicha suma y el coeficiente central es",
+      "opts": [
+        "589",
+        "649",
+        "489",
+        "569",
+        "709"
+      ],
+      "correct": 3,
+      "explicacion": "1. Suma de coeficientes ($x = 1$): $(1 + 2)^6 = 3^6 = 729$.\n2. Como $n = 6$ es par, el término central se ubica en $k = \\frac{6}{2} = 3$.\n3. Coeficiente central: $C(6, 3) \\times 2^3 = 20 \\times 8 = 160$.\n4. Diferencia: $729 - 160 = 569$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza el binomio $(x^3 + 2x^{-1})^8$ antes de expandir:",
+      "proposiciones": [
+        {
+          "texto": "Posee un único término central en la posición 5.",
+          "correct": true
+        },
+        {
+          "texto": "Su término independiente se obtiene cuando $k = 6$.",
+          "correct": true
+        },
+        {
+          "texto": "El coeficiente del término independiente es $28 \\times 64$.",
+          "correct": true
+        },
+        {
+          "texto": "Su término independiente tiene signo negativo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Con $n = 8$ par, centro en $k = 4$, es decir posición $k + 1 = 5$ (V).\n2. Exponente de x: $3(8 - k) - k = 24 - 4k = 0$, luego $k = 6$ (V).\n3. Coeficiente: $C(8, 6) \\times 2^6 = 28 \\times 64 = 1792$ (V).\n4. Ambos sumandos son positivos, luego el término es positivo (F)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $(2x^2 - x^{-2})^6$, el exponente final de x se anula en $k =$ ___1___, lugar que coincide con el término ___2___ y cuyo coeficiente vale ___3___.",
+      "opts": [
+        [
+          "2",
+          "central",
+          "120"
+        ],
+        [
+          "3",
+          "central",
+          "160"
+        ],
+        [
+          "4",
+          "central",
+          "-160"
+        ],
+        [
+          "3",
+          "primero",
+          "-160"
+        ],
+        [
+          "3",
+          "central",
+          "-160"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Exponente de x: $2(6 - k) - 2k = 12 - 4k = 0$, luego $k = 3$.\n2. Como $n = 6$ es par, $k = \\frac{6}{2} = 3$ corresponde al término central.\n3. Coeficiente: $C(6, 3) \\times 2^3 \\times (-1)^3 = 20 \\times 8 \\times (-1) = -160$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada condición algebraica con el resultado correcto del desarrollo correspondiente:",
+      "columnaA": [
+        "1. Coeficiente de $T_4$ desde la derecha en $(x + y)^5$",
+        "2. Suma de todos los combinatorios de fila 6",
+        "3. Lugar del término independiente en $(x^2 + x^{-1})^6$"
+      ],
+      "columnaB": [
+        "a) 5",
+        "b) 10",
+        "c) 64"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. $T_4$ desde la derecha en $(x + y)^5$: $k = 3$, coeficiente $C(5, 3) = 10$ (b).\n2. Suma de fila 6: $2^6 = 64$ (c).\n3. En $(x^2 + x^{-1})^6$: $12 - 3k = 0$ da $k = 4$, es decir lugar $k + 1 = 5$ (a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $(x + y)^9$, si a la suma de los coeficientes de sus dos términos centrales se le resta el número total de términos del desarrollo, se obtiene",
+      "opts": [
+        "252",
+        "242",
+        "116",
+        "243",
+        "232"
+      ],
+      "correct": 1,
+      "explicacion": "1. Con $n = 9$ impar, los dos centros están en $k = 4$ y $k = 5$.\n2. Sus coeficientes valen $C(9, 4) = 126$ y $C(9, 5) = 126$, cuya suma es $252$.\n3. El número total de términos es $9 + 1 = 10$.\n4. Diferencia: $252 - 10 = 242$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $(x^2 + 3x^{-1})^9$ se busca verificar si su término independiente coincide con alguno de sus términos centrales. El número combinatorio del término independiente resulta",
+      "opts": [
+        "70",
+        "126",
+        "84",
+        "56",
+        "36"
+      ],
+      "correct": 2,
+      "explicacion": "1. Exponente de x: $2(9 - k) - k = 18 - 3k = 0$, luego $k = 6$.\n2. Los centros de $n = 9$ están en $k = 4$ y $k = 5$, por lo que no coincide con el independiente.\n3. Número combinatorio: $C(9, 6) = C(9, 3) = 84$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se comparan dos desarrollos distintos: $A = (-x - y)^6$ y $B = (1 + x)^{-2}$:",
+      "proposiciones": [
+        {
+          "texto": "Todos los términos de A tienen signo positivo.",
+          "correct": true
+        },
+        {
+          "texto": "B posee un único término central en $k = -1$.",
+          "correct": false
+        },
+        {
+          "texto": "En A se aplica la fórmula finita de combinatorios.",
+          "correct": true
+        },
+        {
+          "texto": "B requiere que $|x| < 1$ para su validez.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. En A, ambos sumandos son negativos y $n = 6$ es par: todos son positivos (V).\n2. B tiene infinitos términos y carece de último término, luego no tiene centro (F).\n3. A tiene n natural y sí admite combinatorios finitos (V).\n4. B es exponente negativo y exige $|b| < |a|$, es decir $|x| < 1$ (V)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $(x + x^{-1})^8$, el término independiente ocurre en $k =$ ___1___, coincide con el término ___2___ y su coeficiente máximo vale ___3___.",
+      "opts": [
+        [
+          "4",
+          "último",
+          "70"
+        ],
+        [
+          "4",
+          "central",
+          "56"
+        ],
+        [
+          "3",
+          "central",
+          "70"
+        ],
+        [
+          "4",
+          "central",
+          "70"
+        ],
+        [
+          "5",
+          "central",
+          "56"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Exponente de x: $(8 - k) - k = 8 - 2k = 0$, luego $k = 4$.\n2. Con $n = 8$ par, $k = \\frac{8}{2} = 4$ es también el término central.\n3. Su coeficiente es $C(8, 4) = 70$, que además es el coeficiente máximo."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada afirmación analítica sobre un desarrollo binomial con la conclusión correcta que se deduce de ella:",
+      "columnaA": [
+        "1. Desarrollo de $(-a - b)^9$",
+        "2. Desarrollo de $(a + b)^{-5}$ con $|b| < |a|$",
+        "3. Desarrollo de $(a - b)^8$"
+      ],
+      "columnaB": [
+        "a) Tiene infinitos términos sin último término",
+        "b) Alterna signos empezando con positivo",
+        "c) Todos sus términos tienen signo negativo"
+      ],
+      "opts": [
+        "1b - 2a - 3c",
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. Ambos sumandos negativos y $n = 9$ impar: todos los términos resultan negativos (c).\n2. Exponente negativo con $|b| < |a|$: desarrollo infinito sin último término (a).\n3. Resta con exponente natural: alterna signos iniciando con positivo (b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si la suma combinatoria $C(7, 2) + C(7, 3) = C(n, k)$ define el exponente n de $(x + y)^n$, la suma de coeficientes de dicho binomio menos el valor del término central único da",
+      "opts": [
+        "186",
+        "256",
+        "70",
+        "196",
+        "176"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por suma combinatoria: $C(7, 2) + C(7, 3) = C(8, 3)$, luego $n = 8$.\n2. Suma de coeficientes: $2^8 = 256$.\n3. Término central único ($n = 8$ par): $k = 4$, coeficiente $C(8, 4) = 70$.\n4. Diferencia: $256 - 70 = 186$."
+    }
+  ]
+}

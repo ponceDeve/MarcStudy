@@ -1,0 +1,1349 @@
+{
+  "curso": "Física",
+  "tema": "Resistores, Resistores en serie y Resistores en paralelo",
+  "glosario": {
+    "resistor": "Componente que ofrece una resistencia eléctrica determinada.",
+    "resistencia eléctrica": "Oposición de un conductor al paso de corriente.",
+    "ohmio": "Unidad de resistencia eléctrica en el Sistema Internacional.",
+    "óhmetro": "Instrumento usado para medir la resistencia eléctrica.",
+    "resistividad": "Propiedad del material que mide su oposición eléctrica.",
+    "conductividad": "Propiedad inversa de la resistividad en un material.",
+    "resistencia equivalente": "Resistor único que reemplaza a un conjunto conectado.",
+    "nodo": "Punto de unión donde se conectan varias ramas.",
+    "asociación mixta": "Combinación de resistores en serie y en paralelo.",
+    "cortocircuito": "Conexión directa mediante un cable de resistencia despreciable."
+  },
+  "theory": [
+    {
+      "titulo": "Resistor",
+      "puntos": [
+        {
+          "texto": "Un «resistor» ofrece una resistencia eléctrica determinada.",
+          "explicacion": "Es un componente fabricado específicamente para limitar o controlar el paso de la corriente dentro de un circuito eléctrico según el valor de oposición que se necesite."
+        }
+      ]
+    },
+    {
+      "titulo": "Resistencia eléctrica",
+      "puntos": [
+        {
+          "texto": "La «resistencia eléctrica» se opone al paso de la corriente.",
+          "explicacion": "Mide qué tanto dificulta un material conductor el desplazamiento ordenado de las cargas eléctricas a través de él."
+        },
+        {
+          "texto": "Los electrones chocan contra los «átomos» del conductor.",
+          "explicacion": "Esos choques continuos frenan el avance de los electrones y explican físicamente por qué todo conductor ofrece cierta oposición al paso de la corriente."
+        },
+        {
+          "texto": "La resistencia es una «magnitud escalar».",
+          "explicacion": "Queda completamente determinada por un número y su unidad de medida, sin necesidad de indicar dirección ni sentido en el espacio."
+        },
+        {
+          "texto": "La resistencia se mide en «ohmios» ($\\Omega$).",
+          "explicacion": "El ohmio ($\\Omega$) es la unidad de resistencia eléctrica en el Sistema Internacional y permite comparar cuantitativamente la oposición de distintos componentes."
+        },
+        {
+          "texto": "El «óhmetro» mide el valor de la resistencia eléctrica.",
+          "explicacion": "Este instrumento entrega directamente la lectura en ohmios al conectarse a los extremos de un resistor o conductor."
+        }
+      ]
+    },
+    {
+      "titulo": "Ley de Pouillet",
+      "puntos": [
+        {
+          "texto": "La «Ley de Pouillet» es $R = \\frac{\\rho \\times L}{A}$.",
+          "explicacion": "Se aplica a un conductor uniforme a temperatura constante. Si un conductor tiene resistividad $\\rho = 1{,}7 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, longitud $L = 20\\ \\text{m}$ y área transversal $A = 1{,}7 \\times 10^{-6}\\ \\text{m}^2$, se sustituye: $R = \\frac{(1{,}7 \\times 10^{-8}) \\times 20}{1{,}7 \\times 10^{-6}}$. Al simplificar $1{,}7$ queda $R = \\frac{20 \\times 10^{-8}}{10^{-6}} = 20 \\times 10^{-2} = 0{,}2\\ \\Omega$. Ese resultado indica una oposición muy baja al paso de corriente."
+        },
+        {
+          "texto": "Despeje de $\\rho$: $\\rho = \\frac{R \\times A}{L}$.",
+          "explicacion": "Fórmula inicial: $R = \\frac{\\rho \\times L}{A}$. Variable a encontrar: resistividad ($\\rho$). Datos ilustrativos: $R = 0{,}5\\ \\Omega$, $A = 2 \\times 10^{-6}\\ \\text{m}^2$ y $L = 10\\ \\text{m}$. Primero se multiplica ambos lados por $A$ para eliminar el denominador: $R \\times A = \\rho \\times L$. Luego se divide ambos lados entre $L$ para aislar $\\rho$: $\\rho = \\frac{R \\times A}{L}$. Sustituyendo: $\\rho = \\frac{0{,}5 \\times (2 \\times 10^{-6})}{10} = \\frac{1 \\times 10^{-6}}{10} = 1 \\times 10^{-7}\\ \\Omega\\cdot\\text{m}$. Este valor identifica la oposición propia del material."
+        },
+        {
+          "texto": "Despeje de $L$: $L = \\frac{R \\times A}{\\rho}$.",
+          "explicacion": "Fórmula inicial: $R = \\frac{\\rho \\times L}{A}$. Variable a encontrar: longitud ($L$). Datos ilustrativos: $R = 4\\ \\Omega$, $A = 1 \\times 10^{-6}\\ \\text{m}^2$ y $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. Primero se multiplica ambos lados por $A$ para quitar el divisor: $R \\times A = \\rho \\times L$. Luego se divide ambos lados entre $\\rho$ para despejar $L$: $L = \\frac{R \\times A}{\\rho}$. Sustituyendo: $L = \\frac{4 \\times (1 \\times 10^{-6})}{2 \\times 10^{-8}} = \\frac{4}{2} \\times 10^{2} = 200\\ \\text{m}$. Esa es la longitud que produce la resistencia dada."
+        },
+        {
+          "texto": "Despeje de $A$: $A = \\frac{\\rho \\times L}{R}$.",
+          "explicacion": "Fórmula inicial: $R = \\frac{\\rho \\times L}{A}$. Variable a encontrar: área transversal ($A$). Datos ilustrativos: $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, $L = 50\\ \\text{m}$ y $R = 0{,}5\\ \\Omega$. Primero se multiplica ambos lados por $A$ para sacarla del denominador: $R \\times A = \\rho \\times L$. Luego se divide ambos lados entre $R$ para aislar $A$: $A = \\frac{\\rho \\times L}{R}$. Sustituyendo: $A = \\frac{(2 \\times 10^{-8}) \\times 50}{0{,}5} = \\frac{100 \\times 10^{-8}}{0{,}5} = 200 \\times 10^{-8} = 2 \\times 10^{-6}\\ \\text{m}^2$. Representa la sección mínima necesaria del conductor."
+        },
+        {
+          "texto": "La «resistividad» ($\\rho$) se mide en $\\Omega\\cdot\\text{m}$.",
+          "explicacion": "Depende únicamente de la naturaleza del material y de la temperatura, no de la forma ni del tamaño del cable."
+        },
+        {
+          "texto": "La «longitud» ($L$) del conductor se mide en metros (m).",
+          "explicacion": "Representa el camino total que deben recorrer las cargas eléctricas desde un extremo hasta el otro del conductor."
+        },
+        {
+          "texto": "El «área transversal» ($A$) se mide en metros cuadrados ($\\text{m}^2$).",
+          "explicacion": "Indica qué tan gruesa es la sección perpendicular por donde atraviesa la corriente eléctrica."
+        },
+        {
+          "texto": "Mayor longitud genera más choques y «aumenta la resistencia».",
+          "explicacion": "Al alargar el conductor, los electrones recorren una mayor distancia y tienen más encuentros con los átomos del material, elevando la oposición."
+        },
+        {
+          "texto": "Mayor área transversal ofrece más espacio y «reduce la resistencia».",
+          "explicacion": "Una sección más ancha permite que las cargas se desplacen con menos obstrucción, disminuyendo la resistencia total del cable."
+        },
+        {
+          "texto": "La «conductividad» es $\\sigma = \\frac{1}{\\rho}$.",
+          "explicacion": "Se expresa en $\\Omega^{-1}\\cdot\\text{m}^{-1}$ y mide la inversa de la resistividad. Si un material tiene $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, se sustituye: $\\sigma = \\frac{1}{2 \\times 10^{-8}} = 0{,}5 \\times 10^{8} = 5 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$. Un valor alto indica gran facilidad para conducir corriente."
+        },
+        {
+          "texto": "Despeje de $\\rho$: $\\rho = \\frac{1}{\\sigma}$.",
+          "explicacion": "Fórmula inicial: $\\sigma = \\frac{1}{\\rho}$. Variable a encontrar: resistividad ($\\rho$). Datos ilustrativos: $\\sigma = 4 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$. Primero se multiplica ambos lados por $\\rho$: $\\sigma \\times \\rho = 1$. Luego se divide ambos lados entre $\\sigma$ para aislar $\\rho$: $\\rho = \\frac{1}{\\sigma}$. Sustituyendo: $\\rho = \\frac{1}{4 \\times 10^{7}} = 0{,}25 \\times 10^{-7} = 2{,}5 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. Así se obtiene la resistividad conociendo la conductividad del material."
+        },
+        {
+          "texto": "La resistividad y la resistencia dependen de la «temperatura».",
+          "explicacion": "Al cambiar la temperatura del material también cambia su resistividad, por lo que la resistencia del conductor varía aunque conserve sus dimensiones."
+        }
+      ]
+    },
+    {
+      "titulo": "Resistencia equivalente",
+      "puntos": [
+        {
+          "texto": "La «resistencia equivalente» reemplaza a un conjunto de resistores.",
+          "explicacion": "Es un único resistor cuyo efecto eléctrico global sustituye al grupo conectado entre dos terminales sin alterar el comportamiento externo del circuito."
+        },
+        {
+          "texto": "La equivalente conserva la relación entre «voltaje» y «corriente».",
+          "explicacion": "Si se aplica la misma diferencia de potencial, la corriente total que circula por la resistencia equivalente es exactamente la misma que en el arreglo original."
+        },
+        {
+          "texto": "Las asociaciones principales son en serie, paralelo y «mixta».",
+          "explicacion": "Estas tres formas permiten clasificar y analizar cómo se conectan los resistores dentro de un circuito eléctrico."
+        }
+      ]
+    },
+    {
+      "titulo": "Resistores en serie",
+      "puntos": [
+        {
+          "texto": "En «serie», los resistores forman una sola trayectoria sucesiva.",
+          "explicacion": "Cada resistor se conecta a continuación del anterior sin dejar ramificaciones entre ellos, obligando a las cargas a recorrerlos uno tras otro."
+        },
+        {
+          "texto": "La misma «corriente» atraviesa cada resistor en serie.",
+          "explicacion": "Al no existir bifurcaciones ni nodos intermedios, la intensidad eléctrica no tiene por dónde dividirse y mantiene el mismo valor en todo el tramo."
+        },
+        {
+          "texto": "El voltaje total es $V = V_1 + V_2 + \\dots + V_n$.",
+          "explicacion": "Cada resistor consume una parte de la diferencia de potencial total. Si tres resistores en serie presentan caídas de $V_1 = 6\\ \\text{V}$, $V_2 = 10\\ \\text{V}$ y $V_3 = 24\\ \\text{V}$, la suma es $V = 6 + 10 + 24 = 40\\ \\text{V}$, que corresponde al voltaje total aplicado al grupo."
+        },
+        {
+          "texto": "La equivalente en serie es $R_s = R_1 + R_2 + \\dots + R_n$.",
+          "explicacion": "Las resistencias individuales se suman directamente porque la corriente atraviesa cada oposición de forma sucesiva. Con $R_1 = 3\\ \\Omega$, $R_2 = 5\\ \\Omega$ y $R_3 = 12\\ \\Omega$, se obtiene $R_s = 3 + 5 + 12 = 20\\ \\Omega$, equivalente a un solo resistor de ese valor."
+        },
+        {
+          "texto": "La equivalente supera a cualquier «resistor individual» positivo.",
+          "explicacion": "Como todos los valores positivos se suman, el resultado final siempre es estrictamente mayor que cualquiera de las resistencias que forman la serie."
+        },
+        {
+          "texto": "Agregar resistores en serie reduce la «corriente» del circuito.",
+          "explicacion": "Cada nuevo resistor suma oposición adicional al único camino existente, lo que disminuye la intensidad para un mismo voltaje aplicado."
+        },
+        {
+          "texto": "Con $n$ resistores iguales, $R_s = n \\times R$.",
+          "explicacion": "Sumar $n$ veces el mismo valor equivale a multiplicarlo por $n$. Si se conectan $n = 4$ resistores de $R = 15\\ \\Omega$, se calcula $R_s = 4 \\times 15 = 60\\ \\Omega$. Es una simplificación directa de la suma en serie."
+        },
+        {
+          "texto": "Despeje de $n$: $n = \\frac{R_s}{R}$.",
+          "explicacion": "Fórmula inicial: $R_s = n \\times R$. Variable a encontrar: cantidad de resistores ($n$). Datos ilustrativos: $R_s = 90\\ \\Omega$ y $R = 18\\ \\Omega$. Se divide ambos lados entre $R$ para aislar $n$: $n = \\frac{R_s}{R}$. Sustituyendo: $n = \\frac{90}{18} = 5$. Se necesitan 5 resistores iguales en serie para alcanzar $90\\ \\Omega$."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{R_s}{n}$.",
+          "explicacion": "Fórmula inicial: $R_s = n \\times R$. Variable a encontrar: resistencia de cada uno ($R$). Datos ilustrativos: $R_s = 120\\ \\Omega$ y $n = 6$. Se divide ambos lados entre $n$ para aislar $R$: $R = \\frac{R_s}{n}$. Sustituyendo: $R = \\frac{120}{6} = 20\\ \\Omega$. Cada uno de los 6 resistores idénticos tiene un valor de $20\\ \\Omega$."
+        },
+        {
+          "texto": "La serie se usa en «juegos de luces».",
+          "explicacion": "También se emplea en dispositivos de alto consumo energético donde los elementos se disponen uno detrás de otro en la misma línea."
+        },
+        {
+          "texto": "Una avería en serie «interrumpe» todo el circuito.",
+          "explicacion": "Si un solo resistor se abre o falla, se corta la única trayectoria disponible y la corriente deja de circular por todos los demás."
+        }
+      ]
+    },
+    {
+      "titulo": "Resistores en paralelo",
+      "puntos": [
+        {
+          "texto": "En «paralelo», los resistores comparten dos nodos comunes.",
+          "explicacion": "Todos los extremos iniciales se unen en un mismo nodo y los extremos finales en otro nodo común, formando varias ramas independientes."
+        },
+        {
+          "texto": "Cada resistor en paralelo recibe el mismo «voltaje».",
+          "explicacion": "Como todas las ramas están conectadas directamente entre el mismo par de nodos, la diferencia de potencial entre sus extremos es idéntica."
+        },
+        {
+          "texto": "La corriente total es $I = I_1 + I_2 + \\dots + I_n$.",
+          "explicacion": "Al llegar al nodo común, la corriente se reparte entre las ramas disponibles. Si tres ramas conducen $I_1 = 2\\ \\text{A}$, $I_2 = 3\\ \\text{A}$ e $I_3 = 5\\ \\text{A}$, la corriente total que entra y sale del conjunto es $I = 2 + 3 + 5 = 10\\ \\text{A}$."
+        },
+        {
+          "texto": "En paralelo se cumple $\\frac{1}{R_p} = \\frac{1}{R_1} + \\dots + \\frac{1}{R_n}$.",
+          "explicacion": "Se suman los inversos porque la corriente se reparte entre varias ramas. Con $R_1 = 6\\ \\Omega$, $R_2 = 3\\ \\Omega$ y $R_3 = 2\\ \\Omega$: $\\frac{1}{R_p} = \\frac{1}{6} + \\frac{1}{3} + \\frac{1}{2} = \\frac{1 + 2 + 3}{6} = \\frac{6}{6} = 1$. Al invertir ambos lados resulta $R_p = 1\\ \\Omega$."
+        },
+        {
+          "texto": "La equivalente es menor que el «menor resistor» individual.",
+          "explicacion": "Al existir varios caminos alternativos, la oposición total del conjunto cae por debajo del valor de la rama de menor resistencia."
+        },
+        {
+          "texto": "Añadir caminos paralelos «facilita» el flujo de corriente.",
+          "explicacion": "Cada nueva rama ofrece una ruta adicional para el paso de las cargas, lo que disminuye la oposición global del circuito."
+        },
+        {
+          "texto": "Para dos resistores en paralelo, $R_p = \\frac{R_1 \\times R_2}{R_1 + R_2}$.",
+          "explicacion": "Esta fórmula abreviada funciona únicamente para dos resistores. Con $R_1 = 6\\ \\Omega$ y $R_2 = 3\\ \\Omega$, se calcula $R_p = \\frac{6 \\times 3}{6 + 3} = \\frac{18}{9} = 2\\ \\Omega$. El resultado es menor que $3\\ \\Omega$, lo cual confirma la regla del paralelo."
+        },
+        {
+          "texto": "Con $n$ resistores iguales, $R_p = \\frac{R}{n}$.",
+          "explicacion": "Dividir la misma resistencia entre $n$ caminos idénticos reduce la oposición en ese factor. Con $n = 4$ resistores de $R = 60\\ \\Omega$, se obtiene $R_p = \\frac{60}{4} = 15\\ \\Omega$."
+        },
+        {
+          "texto": "Despeje de $R$: $R = n \\times R_p$.",
+          "explicacion": "Fórmula inicial: $R_p = \\frac{R}{n}$. Variable a encontrar: resistencia de cada resistor ($R$). Datos ilustrativos: $n = 5$ y $R_p = 8\\ \\Omega$. Se multiplica ambos lados por $n$ para aislar $R$: $R = n \\times R_p$. Sustituyendo: $R = 5 \\times 8 = 40\\ \\Omega$. Cada resistor del grupo paralelo mide $40\\ \\Omega$."
+        },
+        {
+          "texto": "Despeje de $n$: $n = \\frac{R}{R_p}$.",
+          "explicacion": "Fórmula inicial: $R_p = \\frac{R}{n}$. Variable a encontrar: cantidad de resistores ($n$). Datos ilustrativos: $R = 100\\ \\Omega$ y $R_p = 25\\ \\Omega$. Primero se multiplica ambos lados por $n$: $n \\times R_p = R$. Luego se divide ambos lados entre $R_p$: $n = \\frac{R}{R_p}$. Sustituyendo: $n = \\frac{100}{25} = 4$. Se conectaron 4 resistores iguales en paralelo."
+        },
+        {
+          "texto": "Las «instalaciones domiciliarias» se conectan en paralelo.",
+          "explicacion": "Permite que cada aparato reciba el mismo voltaje y pueda encenderse o apagarse de forma independiente sin depender de los demás."
+        },
+        {
+          "texto": "Si una rama falla, las demás «siguen funcionando».",
+          "explicacion": "Aunque se corte una de las trayectorias en paralelo, la corriente continúa circulando por los otros caminos que siguen conectados entre los nodos."
+        }
+      ]
+    },
+    {
+      "titulo": "Asociación mixta",
+      "puntos": [
+        {
+          "texto": "Una «asociación mixta» combina conexiones en serie y paralelo.",
+          "explicacion": "En estos circuitos coexisten tramos consecutivos sin ramificaciones junto con ramas que comparten dos nodos comunes."
+        },
+        {
+          "texto": "Primero se identifican «nodos comunes» y trayectorias únicas.",
+          "explicacion": "Reconocer qué resistores comparten dos nodos y cuáles siguen un único camino evita mezclar erróneamente las fórmulas de serie y paralelo."
+        },
+        {
+          "texto": "Luego se reducen por partes los grupos «identificables».",
+          "explicacion": "Cada bloque en serie o paralelo se reemplaza por su equivalente; por ejemplo, si $4\\ \\Omega$ está en serie con el paralelo de $6\\ \\Omega$ y $3\\ \\Omega$, primero se reduce el paralelo a $\\frac{6 \\times 3}{6 + 3} = 2\\ \\Omega$ y luego se suma la serie: $4 + 2 = 6\\ \\Omega$."
+        },
+        {
+          "texto": "El proceso se repite hasta obtener una «sola equivalente».",
+          "explicacion": "Cada simplificación produce un circuito más sencillo que el anterior hasta que todo el arreglo queda representado por una única resistencia equivalente."
+        }
+      ]
+    },
+    {
+      "titulo": "Cortocircuito",
+      "puntos": [
+        {
+          "texto": "Un «cortocircuito» une terminales con un cable de resistencia despreciable.",
+          "explicacion": "Esta conexión directa crea una ruta paralela casi sin oposición eléctrica entre los dos puntos conectados."
+        },
+        {
+          "texto": "La corriente eléctrica busca siempre la «menor resistencia» posible.",
+          "explicacion": "Cuando existen dos caminos alternativos y uno prácticamente no opone resistencia, la corriente se desvía por ese camino fácil."
+        },
+        {
+          "texto": "Al cortocircuitar un resistor, la corriente «evita pasar» por él.",
+          "explicacion": "Como el cable unido a sus extremos ofrece una resistencia despreciable, la corriente atraviesa el cable y anula el efecto del resistor en el circuito."
+        },
+        {
+          "texto": "Un cortocircuito en la fuente baja la resistencia al «cable».",
+          "explicacion": "Si los terminales de la fuente quedan unidos directamente entre sí, la oposición total del circuito se reduce únicamente a la resistencia del cable de conexión."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico arma un circuito y necesita limitar el flujo de corriente a un valor específico en una rama. Para lograr esa oposición controlada, incorpora un componente diseñado especialmente con ese fin. El elemento más adecuado para cumplir esa función es",
+      "opts": [
+        "un resistor de valor determinado.",
+        "un cable de resistencia despreciable.",
+        "un óhmetro conectado en serie.",
+        "un nodo común entre ramas.",
+        "un conductor a máxima temperatura."
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia pide un componente fabricado para ofrecer una oposición eléctrica específica. El resistor cumple exactamente esa función dentro del circuito. El cable de resistencia despreciable provoca un cortocircuito; el óhmetro mide resistencia pero no la impone; el nodo es un punto de unión; y elevar la temperatura no es un componente diseñado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al conectar dos varillas distintas al mismo voltaje, la varilla X permite mayor paso de corriente que la varilla Y. A partir de esta observación experimental, se puede inferir que",
+      "opts": [
+        "la varilla Y tiene menor resistencia eléctrica.",
+        "la varilla X tiene menor resistencia eléctrica.",
+        "ambas varillas presentan la misma oposición eléctrica.",
+        "la varilla X carece de átomos conductores.",
+        "la varilla Y facilita el flujo eléctrico."
+      ],
+      "correct": 1,
+      "explicacion": "La resistencia eléctrica mide la oposición al paso de la corriente. Como X deja pasar más corriente bajo el mismo voltaje, opone menos dificultad que Y. Por eso Y tiene mayor resistencia, no menor; ambas no pueden ser iguales; todo material conductor posee átomos; e Y no facilita el flujo respecto a X."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante el paso de corriente por un alambre metálico, los electrones libres experimentan un frenado continuo al desplazarse de un extremo al otro. El mecanismo microscópico que origina esa oposición es",
+      "opts": [
+        "la unión directa entre dos nodos.",
+        "la ausencia de área transversal uniforme.",
+        "el choque de electrones contra átomos.",
+        "el cambio de signo de corriente.",
+        "la división del voltaje en ramas."
+      ],
+      "correct": 2,
+      "explicacion": "En la teoría recibida, la oposición eléctrica aparece porque los electrones en movimiento chocan contra los átomos del material conductor. Esos choques frenan su avance. Las demás opciones describen arreglos de circuitos o propiedades geométricas, no el mecanismo interno que frena a los electrones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una práctica de laboratorio, un estudiante gira un resistor de $10\\ \\Omega$ noventa grados y luego lo invierte sobre la mesa sin alterar su temperatura ni su estructura. Respecto al valor medido de su resistencia, se concluye que",
+      "opts": [
+        "cambia de signo al invertir extremos.",
+        "se reduce al girar noventa grados.",
+        "se duplica por cambio de orientación.",
+        "permanece igual por ser magnitud escalar.",
+        "requiere indicar una dirección espacial exacta."
+      ],
+      "correct": 3,
+      "explicacion": "La resistencia eléctrica es una magnitud escalar: queda definida solo por un número y su unidad, sin dirección ni sentido. Por ello, girar o invertir el resistor no modifica su valor de $10\\ \\Omega$. Las demás opciones le atribuyen erróneamente comportamiento direccional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un catálogo técnico reporta la resistencia de un componente comercial sin escribir el nombre completo de su unidad en el Sistema Internacional. Para que el dato sea correcto y coherente con el Sistema Internacional, el símbolo que debe acompañar al valor es",
+      "opts": [
+        "A",
+        "V",
+        "m",
+        "S",
+        "$\\Omega$"
+      ],
+      "correct": 4,
+      "explicacion": "La resistencia eléctrica se mide en ohmios, cuyo símbolo en el Sistema Internacional es $\\Omega$. Las letras A y V corresponden a corriente y voltaje, m es la unidad de longitud y S no es la unidad de resistencia usada en la teoría recibida."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un electricista tiene un lote de resistores borrosos y necesita conocer directamente la oposición eléctrica en ohmios de cada pieza antes de instalarla. El instrumento que debe conectar a los extremos de cada componente es el",
+      "opts": [
+        "nodo divisor.",
+        "óhmetro.",
+        "resistor patrón.",
+        "conductor uniforme.",
+        "cable puente."
+      ],
+      "correct": 1,
+      "explicacion": "El óhmetro es el instrumento diseñado para medir directamente el valor de la resistencia eléctrica en ohmios al conectarse a los extremos de un resistor. Los demás términos no corresponden a instrumentos de medición de resistencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre uniforme a temperatura constante tiene resistividad $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, longitud $L = 30\\ \\text{m}$ y área transversal $A = 1{,}5 \\times 10^{-6}\\ \\text{m}^2$. La resistencia eléctrica del alambre es",
+      "opts": [
+        "0,1 $\\Omega$",
+        "0,2 $\\Omega$",
+        "0,4 $\\Omega$",
+        "0,8 $\\Omega$",
+        "4,0 $\\Omega$"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica la Ley de Pouillet: $R = \\frac{\\rho \\times L}{A}$. Sustituyendo: $R = \\frac{(2 \\times 10^{-8}) \\times 30}{1{,}5 \\times 10^{-6}} = \\frac{60 \\times 10^{-8}}{1{,}5 \\times 10^{-6}} = 40 \\times 10^{-2} = 0{,}4\\ \\Omega$. Verificación: $0{,}4 \\times 1{,}5 \\times 10^{-6} = 0{,}6 \\times 10^{-6} = 60 \\times 10^{-8}$. Los distractores surgen de errores de potencia de diez o división."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conductor uniforme de longitud $L = 20\\ \\text{m}$ y área transversal $A = 2 \\times 10^{-6}\\ \\text{m}^2$ presenta una resistencia de $R = 0{,}5\\ \\Omega$ a temperatura constante. La resistividad del material es",
+      "opts": [
+        "$1 \\times 10^{-7}\\ \\Omega\\cdot\\text{m}$",
+        "$2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$",
+        "$5 \\times 10^{-7}\\ \\Omega\\cdot\\text{m}$",
+        "$5 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$",
+        "$2{,}5 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$"
+      ],
+      "correct": 3,
+      "explicacion": "De $R = \\frac{\\rho \\times L}{A}$ se despeja $\\rho = \\frac{R \\times A}{L}$. Sustituyendo: $\\rho = \\frac{0{,}5 \\times (2 \\times 10^{-6})}{20} = \\frac{1 \\times 10^{-6}}{20} = 0{,}05 \\times 10^{-6} = 5 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. Los distractores provienen de omitir el factor 0,5 o errar el exponente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea fabricar un resistor de $R = 6\\ \\Omega$ usando un alambre de resistividad $\\rho = 3 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ y sección $A = 1 \\times 10^{-6}\\ \\text{m}^2$. La longitud necesaria del alambre es",
+      "opts": [
+        "50 m",
+        "100 m",
+        "150 m",
+        "300 m",
+        "200 m"
+      ],
+      "correct": 4,
+      "explicacion": "De $R = \\frac{\\rho \\times L}{A}$ se despeja $L = \\frac{R \\times A}{\\rho}$. Sustituyendo: $L = \\frac{6 \\times (1 \\times 10^{-6})}{3 \\times 10^{-8}} = 2 \\times 10^{2} = 200\\ \\text{m}$. Verificación: $R = \\frac{3 \\times 10^{-8} \\times 200}{1 \\times 10^{-6}} = 6\\ \\Omega$. Los otros valores resultan de multiplicar mal o invertir $\\frac{R}{\\rho}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un cable de resistividad $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ y longitud $L = 40\\ \\text{m}$ debe ofrecer una resistencia de $R = 0{,}4\\ \\Omega$ a temperatura constante. El área transversal requerida es",
+      "opts": [
+        "$2 \\times 10^{-6}\\ \\text{m}^2$",
+        "$1 \\times 10^{-6}\\ \\text{m}^2$",
+        "$4 \\times 10^{-6}\\ \\text{m}^2$",
+        "$8 \\times 10^{-6}\\ \\text{m}^2$",
+        "$2 \\times 10^{-5}\\ \\text{m}^2$"
+      ],
+      "correct": 0,
+      "explicacion": "De $R = \\frac{\\rho \\times L}{A}$ se despeja $A = \\frac{\\rho \\times L}{R}$. Sustituyendo: $A = \\frac{(2 \\times 10^{-8}) \\times 40}{0{,}4} = \\frac{80 \\times 10^{-8}}{0{,}4} = 200 \\times 10^{-8} = 2 \\times 10^{-6}\\ \\text{m}^2$. Verificación: $\\frac{80 \\times 10^{-8}}{2 \\times 10^{-6}} = 0{,}4\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cilindros hechos del mismo metal y a la misma temperatura tienen longitudes y áreas distintas. Respecto a la resistividad ($\\rho$) de ambos cilindros, se afirma que:\nI. Su valor depende del área transversal.\nII. Su unidad es $\\Omega\\cdot\\text{m}$.\nIII. Es idéntica en ambos cilindros.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 2,
+      "explicacion": "La resistividad ($\\rho$) depende únicamente del material y la temperatura, no del tamaño ni forma del cable, por lo que I es falsa y III es verdadera. Su unidad en el Sistema Internacional es $\\Omega\\cdot\\text{m}$, por lo que II es verdadera. La respuesta correcta es II y III."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al aplicar la Ley de Pouillet para calcular la resistencia de una varilla metálica uniforme, un estudiante registra su longitud $L$ en centímetros. Antes de sustituir en la fórmula del Sistema Internacional, debe convertir $L$ a",
+      "opts": [
+        "metros cuadrados.",
+        "ohmios.",
+        "amperios.",
+        "metros.",
+        "ohmios por metro."
+      ],
+      "correct": 3,
+      "explicacion": "En la Ley de Pouillet con unidades del Sistema Internacional, la longitud $L$ se expresa en metros (m), mientras $A$ va en $\\text{m}^2$ y $\\rho$ en $\\Omega\\cdot\\text{m}$. Las demás unidades corresponden a otras magnitudes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para dimensionar correctamente un cable en la Ley de Pouillet, se necesita registrar el grosor perpendicular por donde atraviesa la corriente. La magnitud física y su unidad en el Sistema Internacional que deben anotarse son",
+      "opts": [
+        "longitud en metros cuadrados.",
+        "resistividad en metros cuadrados.",
+        "conductividad en metros cuadrados.",
+        "área transversal en metros.",
+        "área transversal en metros cuadrados."
+      ],
+      "correct": 4,
+      "explicacion": "El área transversal $A$ mide la sección perpendicular al flujo de corriente y su unidad en el Sistema Internacional es el metro cuadrado ($\\text{m}^2$). Las demás combinaciones mezclan magnitudes y unidades incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico sustituye un cable de cobre de 10 m por otro del mismo material y misma sección transversal, pero de 30 m de longitud, a temperatura constante. Respecto a la nueva resistencia, se espera que",
+      "opts": [
+        "se triplique por más choques.",
+        "permanezca exactamente igual que antes.",
+        "disminuya a la tercera parte.",
+        "se reduzca por menos choques.",
+        "dependa solo de su área."
+      ],
+      "correct": 0,
+      "explicacion": "Mayor longitud genera más choques de los electrones con los átomos del material y aumenta proporcionalmente la resistencia. Al triplicarse $L$ manteniendo $\\rho$ y $A$, la resistencia se triplica. Las otras opciones contradicen la relación directa entre $R$ y $L$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para disminuir la oposición eléctrica de un tramo de línea sin cambiar su longitud ni el material, un ingeniero opta por reemplazar el cable por uno de mayor área transversal. Esta decisión funciona porque el cable más grueso",
+      "opts": [
+        "aumenta la resistividad del metal.",
+        "ofrece más espacio a cargas.",
+        "reduce el número de átomos.",
+        "convierte la resistencia en vectorial.",
+        "anula totalmente la temperatura local."
+      ],
+      "correct": 1,
+      "explicacion": "Un área transversal mayor ofrece más espacio para el desplazamiento de las cargas eléctricas, lo que reduce la oposición al paso de corriente. No cambia la resistividad del material ni el carácter escalar de la resistencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un material conductor utilizado en cables presenta una resistividad de $\\rho = 4 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ a temperatura ambiente. El valor de su conductividad eléctrica ($\\sigma$) es",
+      "opts": [
+        "$5{,}0 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$",
+        "$4{,}0 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$",
+        "$2{,}5 \\times 10^{8}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$",
+        "$2{,}5 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$",
+        "$4{,}0 \\times 10^{-8}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$"
+      ],
+      "correct": 3,
+      "explicacion": "La conductividad es la inversa de la resistividad: $\\sigma = \\frac{1}{\\rho}$. Sustituyendo: $\\sigma = \\frac{1}{4 \\times 10^{-8}} = 0{,}25 \\times 10^{8} = 2{,}5 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$. Los distractores resultan de errores de exponente o de no invertir el coeficiente 4."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una ficha técnica indica que cierta aleación posee una conductividad de $\\sigma = 5 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$. La resistividad eléctrica ($\\rho$) de dicha aleación es",
+      "opts": [
+        "$5 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$",
+        "$2 \\times 10^{-7}\\ \\Omega\\cdot\\text{m}$",
+        "$1 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$",
+        "$4 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$",
+        "$2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$"
+      ],
+      "correct": 4,
+      "explicacion": "De $\\sigma = \\frac{1}{\\rho}$ se despeja $\\rho = \\frac{1}{\\sigma}$. Sustituyendo: $\\rho = \\frac{1}{5 \\times 10^{7}} = 0{,}2 \\times 10^{-7} = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$. Verificación: $\\frac{1}{2 \\times 10^{-8}} = 5 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alambre conserva exactamente su longitud y su área transversal, pero se calienta considerablemente durante el funcionamiento de un equipo. Respecto a las propiedades eléctricas del alambre, se puede afirmar que",
+      "opts": [
+        "su resistencia cambia con la temperatura.",
+        "su resistividad permanece siempre constante.",
+        "solo varía su área transversal.",
+        "la Ley de Pouillet pierde validez.",
+        "la conductividad no sufre ningún cambio."
+      ],
+      "correct": 0,
+      "explicacion": "Tanto la resistividad como la resistencia dependen del material y de la temperatura. Al calentarse el alambre, cambia su resistividad y por ello también varía su resistencia eléctrica, aunque conserve sus dimensiones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para simplificar un tablero con cinco resistores conectados entre los terminales A y B, un estudiante desea sustituir todo el conjunto por una sola pieza sin alterar el resto del circuito. Ese reemplazo se denomina",
+      "opts": [
+        "cortocircuito directo.",
+        "resistencia equivalente.",
+        "conductividad total.",
+        "resistividad media.",
+        "óhmetro ideal."
+      ],
+      "correct": 1,
+      "explicacion": "La resistencia equivalente es el resistor único capaz de reemplazar a un conjunto conectado entre dos terminales produciendo el mismo efecto eléctrico global en el circuito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al sustituir un arreglo de resistores por su resistencia equivalente entre dos puntos, el circuito externo no nota diferencia alguna. La razón física de esta equivalencia es que el resistor único",
+      "opts": [
+        "conserva igual número de nodos internos.",
+        "iguala la masa del arreglo original.",
+        "mantiene la relación voltaje y corriente.",
+        "elimina todos los choques entre átomos.",
+        "mantiene constante la temperatura del cable."
+      ],
+      "correct": 2,
+      "explicacion": "Para que una resistencia equivalente sea válida, debe producir la misma relación entre voltaje y corriente del circuito que el conjunto original al aplicarse la misma diferencia de potencial."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico observa tres esquemas distintos de conexión de resistores en un manual. Respecto a las formas principales de asociación, evalúe:\nI. Serie.\nII. Paralelo.\nIII. Mixta.\nIV. Cortocircuitada.\nSon asociaciones principales",
+      "opts": [
+        "Solo I y II",
+        "Solo II y III",
+        "II, III y IV",
+        "I, III y IV",
+        "I, II y III"
+      ],
+      "correct": 4,
+      "explicacion": "Las tres asociaciones principales de resistores son en serie, en paralelo y mixta. El cortocircuito es una conexión accidental o directa mediante un cable de resistencia despreciable, no una de las tres asociaciones principales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres resistores se unen formando una cadena donde el extremo final del primero se conecta únicamente al inicio del segundo y así sucesivamente sin ramificaciones. Esta configuración corresponde a una conexión",
+      "opts": [
+        "en serie.",
+        "en paralelo.",
+        "mixta.",
+        "en cortocircuito.",
+        "por nodos dobles."
+      ],
+      "correct": 0,
+      "explicacion": "La conexión en serie ocurre cuando los resistores se unen sucesivamente formando una sola trayectoria sin ramificaciones entre uno y el siguiente. En paralelo comparten dos nodos comunes formando varias ramas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un tramo en serie con resistores de $4\\ \\Omega$, $8\\ \\Omega$ y $12\\ \\Omega$ ingresa una corriente de 2 A. La intensidad de corriente que atraviesa el resistor de $12\\ \\Omega$ es",
+      "opts": [
+        "0,5 A",
+        "2,0 A",
+        "1,0 A",
+        "4,0 A",
+        "6,0 A"
+      ],
+      "correct": 1,
+      "explicacion": "En una conexión en serie no existen ramificaciones ni nodos intermedios, por lo que la misma intensidad de corriente atraviesa cada resistor conectado. Si ingresan 2 A, por el resistor de $12\\ \\Omega$ pasan exactamente 2,0 A."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres resistores conectados en serie presentan caídas de voltaje individuales de $V_1 = 4\\ \\text{V}$, $V_2 = 9\\ \\text{V}$ y $V_3 = 11\\ \\text{V}$. El voltaje total aplicado al conjunto en serie es",
+      "opts": [
+        "4 V",
+        "11 V",
+        "24 V",
+        "20 V",
+        "13 V"
+      ],
+      "correct": 2,
+      "explicacion": "En serie el voltaje total se reparte y equivale a la suma de las caídas individuales: $V = V_1 + V_2 + V_3$. Sustituyendo: $V = 4 + 9 + 11 = 24\\ \\text{V}$. Los distractores son solo una caída individual o sumas parciales."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una línea de prueba se conectan en serie tres resistores de $R_1 = 5\\ \\Omega$, $R_2 = 7\\ \\Omega$ y $R_3 = 18\\ \\Omega$. La resistencia equivalente del tramo es",
+      "opts": [
+        "12 $\\Omega$",
+        "18 $\\Omega$",
+        "25 $\\Omega$",
+        "30 $\\Omega$",
+        "35 $\\Omega$"
+      ],
+      "correct": 3,
+      "explicacion": "En serie las resistencias se suman directamente: $R_s = R_1 + R_2 + R_3$. Sustituyendo: $R_s = 5 + 7 + 18 = 30\\ \\Omega$. El resultado supera a cada valor individual, como exige una serie de valores positivos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante calcula la resistencia equivalente de dos resistores en serie de $14\\ \\Omega$ y $26\\ \\Omega$ y obtiene $9{,}1\\ \\Omega$. Sin repetir la operación, se sabe que su resultado es erróneo porque en serie la equivalente",
+      "opts": [
+        "supera a cualquier resistor individual.",
+        "debe ser menor que el menor.",
+        "siempre equivale al promedio simple.",
+        "solo depende del primer resistor.",
+        "debe resultar siempre un valor nulo."
+      ],
+      "correct": 0,
+      "explicacion": "En serie con valores positivos, $R_s$ se obtiene sumando todas las resistencias, por lo que siempre supera a cualquier resistor individual ($> 26\\ \\Omega$). El valor $9{,}1\\ \\Omega$ corresponde erróneamente a una fórmula de paralelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "A un circuito alimentado por una fuente de voltaje fijo se le agrega un nuevo resistor en serie con los ya existentes. Como consecuencia directa de esta modificación, se observa que",
+      "opts": [
+        "la resistencia baja y corriente sube.",
+        "la resistencia sube y corriente baja.",
+        "ambas magnitudes aumentan al mismo tiempo.",
+        "la corriente total permanece sin cambio.",
+        "el voltaje total se vuelve cero."
+      ],
+      "correct": 1,
+      "explicacion": "Agregar un resistor en serie aumenta la resistencia total del único camino disponible. Al aumentar la oposición bajo el mismo voltaje aplicado, la intensidad de corriente del circuito disminuye."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico une en serie $n = 6$ resistores idénticos, cada uno de $R = 12\\ \\Omega$. La resistencia equivalente total de la cadena es",
+      "opts": [
+        "2 $\\Omega$",
+        "18 $\\Omega$",
+        "72 $\\Omega$",
+        "60 $\\Omega$",
+        "84 $\\Omega$"
+      ],
+      "correct": 2,
+      "explicacion": "Para $n$ resistores iguales en serie se aplica $R_s = n \\times R$. Sustituyendo: $R_s = 6 \\times 12 = 72\\ \\Omega$. El valor $2\\ \\Omega$ corresponde al error de aplicar la fórmula del paralelo ($R/n$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se cuenta con resistores idénticos de $R = 15\\ \\Omega$ y se desea obtener una resistencia equivalente de $R_s = 105\\ \\Omega$ conectándolos en serie. La cantidad de resistores necesarios es",
+      "opts": [
+        "5 resistores",
+        "6 resistores",
+        "8 resistores",
+        "7 resistores",
+        "9 resistores"
+      ],
+      "correct": 3,
+      "explicacion": "De $R_s = n \\times R$ se despeja $n = \\frac{R_s}{R}$. Sustituyendo: $n = \\frac{105}{15} = 7$. Verificación: $7 \\times 15 = 105\\ \\Omega$. Los demás valores no satisfacen el producto exacto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco resistores idénticos conectados en serie dan una resistencia equivalente total de $R_s = 125\\ \\Omega$. El valor de cada resistor individual es",
+      "opts": [
+        "5 $\\Omega$",
+        "20 $\\Omega$",
+        "50 $\\Omega$",
+        "30 $\\Omega$",
+        "25 $\\Omega$"
+      ],
+      "correct": 4,
+      "explicacion": "De $R_s = n \\times R$ se despeja $R = \\frac{R_s}{n}$. Sustituyendo: $R = \\frac{125}{5} = 25\\ \\Omega$. Verificación: $5 \\times 25 = 125\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diseñador escoge una conexión en serie para una instalación sencilla donde todos los elementos quedan dispuestos uno detrás de otro en una misma línea. Una aplicación típica mencionada en la teoría para esta conexión es",
+      "opts": [
+        "instalaciones domiciliarias independientes.",
+        "juegos de luces decorativas.",
+        "protección por cortocircuito directo.",
+        "derivación de corriente en nodos.",
+        "reducción de resistencia total."
+      ],
+      "correct": 1,
+      "explicacion": "La conexión en serie se usa en juegos de luces y dispositivos de alto consumo energético donde los elementos van en una sola línea. Las instalaciones domiciliarias requieren control independiente y se conectan en paralelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una guirnalda de cinco focos conectados en serie, uno de ellos se quema y abre el circuito en ese punto. Respecto a los cuatro focos restantes, ocurre que",
+      "opts": [
+        "continúan encendidos con mayor intensidad.",
+        "reciben toda la corriente del circuito.",
+        "dejan de funcionar al interrumpirse paso.",
+        "aumentan el voltaje en sus nodos.",
+        "se transforman en conexión en paralelo."
+      ],
+      "correct": 2,
+      "explicacion": "En serie existe una sola trayectoria para la corriente. Si un resistor se avería y se abre el camino, se interrumpe el paso de corriente en todo el circuito y los demás dejan de funcionar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos técnicos observan tres resistores conectados en un tablero e intentan decidir si están en paralelo. La condición geométrica y eléctrica que confirma inequívocamente una conexión en paralelo es que los resistores",
+      "opts": [
+        "tengan el mismo valor en ohmios.",
+        "formen una sola trayectoria continua.",
+        "reciban exactamente la misma corriente.",
+        "compartan dos mismos nodos comunes.",
+        "se ubiquen dibujados en línea recta."
+      ],
+      "correct": 3,
+      "explicacion": "Dos o más resistores están en paralelo cuando sus extremos están unidos a los mismos dos nodos comunes, formando varias ramas. No necesitan tener igual valor ni la misma corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres resistores de $6\\ \\Omega$, $12\\ \\Omega$ y $24\\ \\Omega$ se conectan en paralelo a una fuente de 12 V. La diferencia de potencial entre los extremos del resistor de $24\\ \\Omega$ es",
+      "opts": [
+        "2 V",
+        "4 V",
+        "6 V",
+        "24 V",
+        "12 V"
+      ],
+      "correct": 4,
+      "explicacion": "En una conexión en paralelo todos los resistores comparten el mismo par de nodos, por lo que cada uno recibe exactamente la misma diferencia de potencial que la fuente: 12 V, sin importar su valor resistivo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un arreglo en paralelo de tres ramas circulan corrientes de $I_1 = 1{,}5\\ \\text{A}$, $I_2 = 2{,}5\\ \\text{A}$ e $I_3 = 4\\ \\text{A}$. La corriente total que ingresa al nodo principal es",
+      "opts": [
+        "8,0 A",
+        "6,5 A",
+        "4,0 A",
+        "10,0 A",
+        "15,0 A"
+      ],
+      "correct": 0,
+      "explicacion": "En paralelo la corriente total se reparte entre las ramas: $I = I_1 + I_2 + I_3$. Sustituyendo: $I = 1{,}5 + 2{,}5 + 4 = 8{,}0\\ \\text{A}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres resistores de $R_1 = 12\\ \\Omega$, $R_2 = 6\\ \\Omega$ y $R_3 = 4\\ \\Omega$ se conectan en paralelo entre dos nodos comunes. La resistencia equivalente del arreglo es",
+      "opts": [
+        "1 $\\Omega$",
+        "3 $\\Omega$",
+        "2 $\\Omega$",
+        "4 $\\Omega$",
+        "22 $\\Omega$"
+      ],
+      "correct": 2,
+      "explicacion": "Se usa $\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$. Sustituyendo: $\\frac{1}{R_p} = \\frac{1}{12} + \\frac{1}{6} + \\frac{1}{4} = \\frac{1 + 2 + 3}{12} = \\frac{6}{12} = \\frac{1}{2}$. Invirtiendo resulta $R_p = 2\\ \\Omega$. Verificación: $2\\ \\Omega < 4\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conectan en paralelo tres resistores de $10\\ \\Omega$, $20\\ \\Omega$ y $50\\ \\Omega$. Antes de realizar el cálculo exacto, se puede asegurar que su resistencia equivalente será",
+      "opts": [
+        "mayor que $50\\ \\Omega$.",
+        "igual a $80\\ \\Omega$.",
+        "comprendida entre $20$ y $50\\ \\Omega$.",
+        "menor que $10\\ \\Omega$.",
+        "exactamente igual a $20\\ \\Omega$."
+      ],
+      "correct": 3,
+      "explicacion": "En paralelo, la resistencia equivalente es siempre menor que el menor resistor individual del grupo. Como el menor mide $10\\ \\Omega$, la equivalente debe ser menor que $10\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un circuito en paralelo alimentado por voltaje constante se añade una nueva rama con un resistor adicional. El efecto físico que produce agregar este camino paralelo es",
+      "opts": [
+        "aumentar la oposición total del circuito.",
+        "dividir el voltaje entre las ramas.",
+        "interrumpir el paso en otras ramas.",
+        "igualar todas las corrientes de rama.",
+        "facilitar el flujo y reducir oposición."
+      ],
+      "correct": 4,
+      "explicacion": "Añadir un camino paralelo ofrece una ruta adicional para el desplazamiento de las cargas, lo cual facilita el flujo de corriente y reduce la resistencia equivalente del conjunto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos resistores de $R_1 = 12\\ \\Omega$ y $R_2 = 4\\ \\Omega$ se conectan en paralelo entre los terminales A y B. Usando la fórmula para dos resistores, la resistencia equivalente es",
+      "opts": [
+        "3 $\\Omega$",
+        "2 $\\Omega$",
+        "4 $\\Omega$",
+        "8 $\\Omega$",
+        "16 $\\Omega$"
+      ],
+      "correct": 0,
+      "explicacion": "Para dos resistores en paralelo se aplica $R_p = \\frac{R_1 \\times R_2}{R_1 + R_2}$. Sustituyendo: $R_p = \\frac{12 \\times 4}{12 + 4} = \\frac{48}{16} = 3\\ \\Omega$. Verificación: $3\\ \\Omega < 4\\ \\Omega$. El valor $16\\ \\Omega$ corresponde erróneamente a una serie."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cinco resistores idénticos de $R = 45\\ \\Omega$ se conectan en paralelo entre dos nodos comunes. La resistencia equivalente del conjunto es",
+      "opts": [
+        "5 $\\Omega$",
+        "9 $\\Omega$",
+        "15 $\\Omega$",
+        "45 $\\Omega$",
+        "225 $\\Omega$"
+      ],
+      "correct": 1,
+      "explicacion": "Para $n$ resistores iguales en paralelo se usa $R_p = \\frac{R}{n}$. Sustituyendo: $R_p = \\frac{45}{5} = 9\\ \\Omega$. El valor $225\\ \\Omega$ corresponde al error de aplicar la fórmula de serie ($n \\times R$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un conjunto de $n = 4$ resistores iguales conectados en paralelo presenta una resistencia equivalente de $R_p = 7\\ \\Omega$. El valor de cada resistor individual es",
+      "opts": [
+        "1,75 $\\Omega$",
+        "11 $\\Omega$",
+        "14 $\\Omega$",
+        "28 $\\Omega$",
+        "56 $\\Omega$"
+      ],
+      "correct": 3,
+      "explicacion": "De $R_p = \\frac{R}{n}$ se despeja $R = n \\times R_p$. Sustituyendo: $R = 4 \\times 7 = 28\\ \\Omega$. Verificación: $\\frac{28}{4} = 7\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se dispone de resistores idénticos de $R = 80\\ \\Omega$ y se necesita obtener una resistencia equivalente de $R_p = 16\\ \\Omega$ conectándolos en paralelo. La cantidad de resistores requeridos es",
+      "opts": [
+        "3 resistores",
+        "4 resistores",
+        "8 resistores",
+        "6 resistores",
+        "5 resistores"
+      ],
+      "correct": 4,
+      "explicacion": "De $R_p = \\frac{R}{n}$ se despeja $n = \\frac{R}{R_p}$. Sustituyendo: $n = \\frac{80}{16} = 5$. Verificación: $\\frac{80}{5} = 16\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una vivienda se necesita que cada lámpara y electrodoméstico funcione con el mismo voltaje y pueda encenderse o apagarse de manera independiente. La conexión adecuada para cumplir este requisito es",
+      "opts": [
+        "en paralelo entre nodos.",
+        "en cortocircuito directo.",
+        "en serie sucesiva.",
+        "con un óhmetro fijo.",
+        "sin diferencia de potencial."
+      ],
+      "correct": 0,
+      "explicacion": "Las instalaciones domiciliarias se conectan en paralelo porque todos los aparatos reciben la misma diferencia de potencial y pueden controlarse de manera independiente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una sala con cuatro luminarias en paralelo, una de ellas se quema y su rama queda abierta. Respecto a las otras tres luminarias, se puede afirmar que",
+      "opts": [
+        "se apagan todas de inmediato.",
+        "siguen funcionando con normalidad.",
+        "pierden todo su voltaje aplicado.",
+        "se conectan en serie automáticamente.",
+        "provocan un cortocircuito general."
+      ],
+      "correct": 1,
+      "explicacion": "En una conexión en paralelo existen varias trayectorias independientes entre los mismos nodos. Si una rama falla, la corriente sigue circulando por las demás ramas intactas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito contiene dos resistores en paralelo conectados a continuación en serie con un tercer resistor. Esta configuración recibe el nombre de",
+      "opts": [
+        "conexión en serie.",
+        "conexión en paralelo.",
+        "asociación mixta.",
+        "cortocircuito parcial.",
+        "resistencia nula."
+      ],
+      "correct": 2,
+      "explicacion": "Una asociación mixta es aquella que combina dentro de un mismo circuito conexiones en serie y en paralelo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar una red compleja con varios resistores antes de aplicar cualquier fórmula de reducción, el primer paso recomendado para no confundir conexiones es",
+      "opts": [
+        "sumar todos los resistores directamente.",
+        "dividir el mayor entre dos.",
+        "calcular la resistividad del cable.",
+        "cortocircuitar la fuente de voltaje.",
+        "identificar nodos comunes y trayectorias."
+      ],
+      "correct": 4,
+      "explicacion": "Primero se deben identificar los nodos comunes (para reconocer paralelos) y las trayectorias únicas (para reconocer series), evitando aplicar fórmulas erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una asociación mixta, un resistor de $5\\ \\Omega$ está en serie con el paralelo de $12\\ \\Omega$ y $4\\ \\Omega$. Tras reducir primero el grupo en paralelo y luego la serie, la equivalente obtenida es",
+      "opts": [
+        "8 $\\Omega$",
+        "5 $\\Omega$",
+        "3 $\\Omega$",
+        "9 $\\Omega$",
+        "21 $\\Omega$"
+      ],
+      "correct": 0,
+      "explicacion": "Primero se reduce el paralelo identificable: $R_p = \\frac{12 \\times 4}{12 + 4} = \\frac{48}{16} = 3\\ \\Omega$. Luego se suma en serie con el resistor de $5\\ \\Omega$: $R_{eq} = 5 + 3 = 8\\ \\Omega$. Los distractores provienen de dejar solo el paralelo o sumar todo como serie ($21\\ \\Omega$)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Después de reducir un bloque en paralelo dentro de un circuito mixto, aún quedan dos resistores en serie y otro bloque paralelo. El procedimiento correcto para concluir el cálculo consiste en",
+      "opts": [
+        "detenerse al reducir primer bloque.",
+        "repetir reducciones hasta una equivalente.",
+        "sumar los inversos sin invertir.",
+        "multiplicar todos los valores finales.",
+        "descartar los resistores más pequeños."
+      ],
+      "correct": 1,
+      "explicacion": "El proceso de reducción por partes se repite sucesivamente en cada circuito simplificado hasta que todo el arreglo queda representado por una sola resistencia equivalente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico accidentalmente une los dos extremos de un resistor de $10\\ \\Omega$ con un alambre grueso cuya resistencia es prácticamente cero. Este fenómeno eléctrico recibe el nombre de",
+      "opts": [
+        "asociación en serie.",
+        "conexión mixta estable.",
+        "cortocircuito.",
+        "resistencia equivalente.",
+        "conductividad inversa."
+      ],
+      "correct": 2,
+      "explicacion": "Un cortocircuito consiste en conectar directamente dos terminales mediante un conductor de resistencia despreciable, creando un camino casi sin oposición eléctrica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando una corriente llega a un nodo donde existen dos rutas paralelas, una con un resistor de gran oposición y otra con un cable de resistencia despreciable, la corriente se desvía por el cable porque",
+      "opts": [
+        "busca siempre la mayor resistencia.",
+        "aumenta la longitud del recorrido.",
+        "requiere siempre igual corriente en ramas.",
+        "busca siempre la menor resistencia.",
+        "evita pasar por nodos comunes."
+      ],
+      "correct": 3,
+      "explicacion": "La corriente eléctrica siempre circula buscando el camino más fácil, es decir, la trayectoria que ofrece la menor resistencia posible."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una cadena en serie de $6\\ \\Omega$, $8\\ \\Omega$ y $10\\ \\Omega$, se conecta un cable de resistencia despreciable entre los extremos del resistor de $8\\ \\Omega$. La resistencia equivalente resultante del tramo es",
+      "opts": [
+        "16 $\\Omega$",
+        "8 $\\Omega$",
+        "14 $\\Omega$",
+        "0 $\\Omega$",
+        "24 $\\Omega$"
+      ],
+      "correct": 0,
+      "explicacion": "Al cortocircuitar el resistor de $8\\ \\Omega$, la corriente evita pasar por él y atraviesa el cable de resistencia despreciable. Solo quedan activos $6\\ \\Omega$ y $10\\ \\Omega$ en serie: $R_s = 6 + 10 = 16\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Evalúe las siguientes afirmaciones sobre un cortocircuito aplicado directamente entre los terminales de una fuente:\nI. La resistencia del circuito baja al cable.\nII. La corriente evita la menor resistencia.\nIII. Se unen terminales sin oposición apreciable.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I y III",
+        "I y II",
+        "Solo II",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "Si un cortocircuito une directamente los terminales de la fuente mediante un cable de resistencia despreciable (III), la oposición total del circuito baja únicamente a la resistencia del cable (I). La afirmación II es falsa porque la corriente busca la menor resistencia, no la evita."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos alambres del mismo material ($\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$) y sección ($A = 1 \\times 10^{-6}\\ \\text{m}^2$) tienen longitudes $L_1 = 25\\ \\text{m}$ y $L_2 = 75\\ \\text{m}$. Si ambos se conectan en serie a temperatura constante, la resistencia equivalente del conjunto es",
+      "opts": [
+        "2,0 $\\Omega$",
+        "1,0 $\\Omega$",
+        "1,5 $\\Omega$",
+        "0,5 $\\Omega$",
+        "4,0 $\\Omega$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Por Ley de Pouillet para el primer alambre: $R_1 = \\frac{(2 \\times 10^{-8}) \\times 25}{1 \\times 10^{-6}} = 0{,}5\\ \\Omega$.\n2. Para el segundo alambre: $R_2 = \\frac{(2 \\times 10^{-8}) \\times 75}{1 \\times 10^{-6}} = 1{,}5\\ \\Omega$.\n3. En serie se suman: $R_s = 0{,}5 + 1{,}5 = 2{,}0\\ \\Omega$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un alambre uniforme de longitud $L = 10\\ \\text{m}$ y área $A = 2 \\times 10^{-6}\\ \\text{m}^2$ está hecho de un material con conductividad $\\sigma = 5 \\times 10^{7}\\ \\Omega^{-1}\\cdot\\text{m}^{-1}$. Respecto a este conductor, evalúe las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La resistividad del material es $2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$.",
+          "correct": true
+        },
+        {
+          "texto": "La resistencia del alambre resulta $0{,}1\\ \\Omega$.",
+          "correct": true
+        },
+        {
+          "texto": "Si se duplica su longitud, la conductividad se duplica.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. De $\\rho = \\frac{1}{\\sigma} = \\frac{1}{5 \\times 10^{7}} = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ (verdadero).\n2. Por Pouillet: $R = \\frac{(2 \\times 10^{-8}) \\times 10}{2 \\times 10^{-6}} = 0{,}1\\ \\Omega$ (verdadero).\n3. La conductividad depende del material y la temperatura, no de la longitud (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos resistores idénticos de $20\\ \\Omega$ dan ___1___ al conectarse en serie y ___2___ al conectarse en paralelo.",
+      "opts": [
+        [
+          "10 $\\Omega$",
+          "40 $\\Omega$"
+        ],
+        [
+          "40 $\\Omega$",
+          "10 $\\Omega$"
+        ],
+        [
+          "20 $\\Omega$",
+          "10 $\\Omega$"
+        ],
+        [
+          "40 $\\Omega$",
+          "20 $\\Omega$"
+        ],
+        [
+          "30 $\\Omega$",
+          "10 $\\Omega$"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. En serie con $n = 2$ resistores iguales: $R_s = 2 \\times 20 = 40\\ \\Omega$.\n2. En paralelo con $n = 2$ resistores iguales: $R_p = \\frac{20}{2} = 10\\ \\Omega$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada situación física con la consecuencia o propiedad correspondiente:",
+      "columnaA": [
+        "1. Unir extremos de un resistor con cable sin oposición.",
+        "2. Duplicar el número de resistores iguales en paralelo.",
+        "3. Agregar un resistor más en una cadena en serie."
+      ],
+      "columnaB": [
+        "a) La resistencia equivalente disminuye a la mitad.",
+        "b) La corriente evita pasar por ese resistor.",
+        "c) Aumenta la oposición y disminuye la corriente."
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Cable sin oposición produce un cortocircuito y la corriente evita el resistor (1b).\n2. En paralelo $R_p = R/n$; al duplicar $n$, $R_p$ baja a la mitad (2a).\n3. En serie cada resistor extra suma resistencia y reduce la corriente (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito tiene dos resistores iguales de $12\\ \\Omega$. El técnico prueba primero conectarlos en serie y luego en paralelo. Evalúe:\nI. En serie la equivalente supera $12\\ \\Omega$.\nII. En paralelo ambos comparten la misma corriente.\nIII. En paralelo la equivalente es $6\\ \\Omega$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. En serie: $R_s = 12 + 12 = 24\\ \\Omega > 12\\ \\Omega$ (I es correcta).\n2. En paralelo comparten el mismo voltaje, no necesariamente corriente (II es falsa).\n3. En paralelo: $R_p = 12/2 = 6\\ \\Omega$ (III es correcta)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un circuito mixto, un paralelo de $6\\ \\Omega$ y $3\\ \\Omega$ se conecta en serie con otro resistor de $4\\ \\Omega$ y con un segundo paralelo de dos resistores iguales de $8\\ \\Omega$. La resistencia equivalente total es",
+      "opts": [
+        "6 $\\Omega$",
+        "8 $\\Omega$",
+        "14 $\\Omega$",
+        "12 $\\Omega$",
+        "10 $\\Omega$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Primer paralelo: $R_{p1} = \\frac{6 \\times 3}{6 + 3} = 2\\ \\Omega$.\n2. Segundo paralelo (dos iguales): $R_{p2} = \\frac{8}{2} = 4\\ \\Omega$.\n3. Serie total: $R_{eq} = 2 + 4 + 4 = 10\\ \\Omega$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Tres resistores de $5\\ \\Omega$, $10\\ \\Omega$ y $15\\ \\Omega$ están en serie. Luego se une mediante un cable de resistencia despreciable los extremos del resistor de $10\\ \\Omega$. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "Antes del cable, la equivalente era $30\\ \\Omega$.",
+          "correct": true
+        },
+        {
+          "texto": "Con el cable, la corriente evita el de $10\\ \\Omega$.",
+          "correct": true
+        },
+        {
+          "texto": "Con el cable, la equivalente baja a $15\\ \\Omega$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En serie inicial: $5 + 10 + 15 = 30\\ \\Omega$ (verdadero).\n2. El cortocircuito desvía la corriente fuera del resistor de $10\\ \\Omega$ (verdadero).\n3. Quedan $5\\ \\Omega$ y $15\\ \\Omega$ en serie: $5 + 15 = 20\\ \\Omega$, no $15\\ \\Omega$ (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al elevar la longitud de un conductor uniforme su resistencia ___1___, mientras que si aumenta su área transversal su resistencia ___2___; además, la conductividad es la inversa de la ___3___.",
+      "opts": [
+        [
+          "aumenta",
+          "disminuye",
+          "temperatura"
+        ],
+        [
+          "aumenta",
+          "disminuye",
+          "resistividad"
+        ],
+        [
+          "aumenta",
+          "aumenta",
+          "longitud"
+        ],
+        [
+          "disminuye",
+          "aumenta",
+          "resistividad"
+        ],
+        [
+          "disminuye",
+          "disminuye",
+          "resistividad"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Mayor longitud genera más choques y aumenta la resistencia.\n2. Mayor área ofrece más espacio y disminuye la resistencia.\n3. Por definición $\\sigma = 1/\\rho$, la conductividad es la inversa de la resistividad."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada modificación realizada en un sistema resistivo con su efecto físico:",
+      "columnaA": [
+        "1. Unir $n$ resistores iguales en serie.",
+        "2. Cortar una rama en una instalación domiciliaria.",
+        "3. Aumentar la temperatura de un alambre uniforme."
+      ],
+      "columnaB": [
+        "a) Las demás ramas siguen funcionando normalmente.",
+        "b) Varía tanto la resistividad como la resistencia.",
+        "c) La equivalente se multiplica por $n$."
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. En serie de iguales: $R_s = n \\times R$ (1c).\n2. Las casas usan paralelo, donde fallar una rama no apaga las demás (2a).\n3. Resistividad y resistencia dependen de la temperatura (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se fabrica un alambre de $\\rho = 3 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$, $L = 100\\ \\text{m}$ y $A = 1{,}5 \\times 10^{-6}\\ \\text{m}^2$. Luego se corta en dos partes iguales y ambas mitades se conectan en paralelo. La resistencia equivalente final es",
+      "opts": [
+        "2,0 $\\Omega$",
+        "1,0 $\\Omega$",
+        "1,5 $\\Omega$",
+        "0,5 $\\Omega$",
+        "4,0 $\\Omega$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Resistencia total inicial: $R = \\frac{(3 \\times 10^{-8}) \\times 100}{1{,}5 \\times 10^{-6}} = 2\\ \\Omega$.\n2. Al cortarlo en dos mitades iguales ($L = 50\\ \\text{m}$), cada mitad tiene $R_m = 1\\ \\Omega$.\n3. En paralelo: $R_p = \\frac{1}{2} = 0{,}5\\ \\Omega$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un circuito mixto tiene $R_1 = 3\\ \\Omega$ en serie con el paralelo de $R_2 = 6\\ \\Omega$ y $R_3 = 12\\ \\Omega$. Sobre este circuito, evalúe:\nI. La equivalente inicial supera los $3\\ \\Omega$.\nII. El paralelo de $R_2$ y $R_3$ mide $4\\ \\Omega$.\nIII. Si se cortocircuita $R_1$, la equivalente es $4\\ \\Omega$.\nIV. Si se cortocircuita $R_2$, la equivalente es $3\\ \\Omega$.\nSon correctas",
+      "opts": [
+        "Solo I y II",
+        "I, II y III",
+        "I, II y IV",
+        "II, III y IV",
+        "Todas"
+      ],
+      "correct": 4,
+      "explicacion": "1. Paralelo $R_2$ y $R_3$: $\\frac{6 \\times 12}{6 + 12} = \\frac{72}{18} = 4\\ \\Omega$ (II verdadera).\n2. Inicial: $3 + 4 = 7\\ \\Omega > 3\\ \\Omega$ (I verdadera).\n3. Cortocircuitar $R_1$ deja solo el paralelo: $4\\ \\Omega$ (III verdadera).\n4. Cortocircuitar $R_2$ cortocircuita también a $R_3$ (mismos nodos) y deja solo $R_1 = 3\\ \\Omega$ (IV verdadera)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante afirma que la resistencia equivalente de un arreglo siempre reemplaza a las piezas conservando la relación entre voltaje y corriente. Evalúe los siguientes casos:",
+      "proposiciones": [
+        {
+          "texto": "En serie, el voltaje total suma las caídas individuales.",
+          "correct": true
+        },
+        {
+          "texto": "En paralelo, la corriente total suma corrientes de rama.",
+          "correct": true
+        },
+        {
+          "texto": "En paralelo, el voltaje se divide entre las ramas.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. En serie $V = V_1 + V_2 + \\dots + V_n$ (verdadero).\n2. En paralelo $I = I_1 + I_2 + \\dots + I_n$ (verdadero).\n3. En paralelo todos reciben el mismo voltaje por compartir dos nodos (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al reducir una asociación mixta, primero se identifican ___1___ comunes; el paralelo de $10\\ \\Omega$ y $10\\ \\Omega$ da ___2___ y si va en serie con $7\\ \\Omega$ resulta ___3___.",
+      "opts": [
+        [
+          "nodos",
+          "5 $\\Omega$",
+          "12 $\\Omega$"
+        ],
+        [
+          "cables",
+          "20 $\\Omega$",
+          "27 $\\Omega$"
+        ],
+        [
+          "nodos",
+          "20 $\\Omega$",
+          "12 $\\Omega$"
+        ],
+        [
+          "átomos",
+          "5 $\\Omega$",
+          "14 $\\Omega$"
+        ],
+        [
+          "nodos",
+          "5 $\\Omega$",
+          "2 $\\Omega$"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Primero se identifican los nodos comunes para reconocer ramas en paralelo.\n2. Dos iguales de $10\\ \\Omega$ en paralelo dan $10/2 = 5\\ \\Omega$.\n3. En serie con $7\\ \\Omega$: $5 + 7 = 12\\ \\Omega$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada cálculo o relación con el resultado numérico correcto:",
+      "columnaA": [
+        "1. Resistencia equivalente de 3 iguales de $18\\ \\Omega$ en paralelo.",
+        "2. Resistencia equivalente de $12\\ \\Omega$ y $6\\ \\Omega$ en paralelo.",
+        "3. Resistencia equivalente de $3\\ \\Omega$ y $5\\ \\Omega$ en serie."
+      ],
+      "columnaB": [
+        "a) $4\\ \\Omega$",
+        "b) $6\\ \\Omega$",
+        "c) $8\\ \\Omega$"
+      ],
+      "opts": [
+        "1c - 2a - 3b",
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Tres iguales en paralelo: $18/3 = 6\\ \\Omega$ (1b).\n2. Dos en paralelo: $(12 \\times 6)/(12 + 6) = 72/18 = 4\\ \\Omega$ (2a).\n3. En serie: $3 + 5 = 8\\ \\Omega$ (3c)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conectan en serie $n = 4$ varillas idénticas de $\\rho = 2 \\times 10^{-8}\\ \\Omega\\cdot\\text{m}$ y $A = 1 \\times 10^{-6}\\ \\text{m}^2$, logrando una resistencia equivalente total de $R_s = 1{,}6\\ \\Omega$. La longitud de cada varilla es",
+      "opts": [
+        "5 m",
+        "10 m",
+        "40 m",
+        "20 m",
+        "80 m"
+      ],
+      "correct": 3,
+      "explicacion": "1. De $R_s = n \\times R$ se despeja $R = \\frac{1{,}6}{4} = 0{,}4\\ \\Omega$ por varilla.\n2. De Pouillet se despeja $L = \\frac{R \\times A}{\\rho}$.\n3. Sustituyendo: $L = \\frac{0{,}4 \\times (1 \\times 10^{-6})}{2 \\times 10^{-8}} = 0{,}2 \\times 10^{2} = 20\\ \\text{m}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara dos conductores cilíndricos del mismo material a igual temperatura. El conductor X tiene el doble de longitud y el doble de área transversal que el conductor Y. Evalúe:\nI. Ambos tienen la misma resistividad.\nII. Ambos tienen la misma conductividad.\nIII. La resistencia de X duplica a la de Y.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. Al ser del mismo material y temperatura, comparten resistividad $\\rho$ y conductividad $\\sigma = 1/\\rho$ (I y II correctas).\n2. Para X: $R_X = \\frac{\\rho (2L)}{2A} = \\frac{\\rho L}{A} = R_Y$, no la duplica (III falsa)."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una fuente se conecta a una asociación mixta formada por $R_1 = 10\\ \\Omega$ en serie con tres resistores iguales de $12\\ \\Omega$ en paralelo. Evalúe las afirmaciones:",
+      "proposiciones": [
+        {
+          "texto": "El paralelo de los tres resistores mide $4\\ \\Omega$.",
+          "correct": true
+        },
+        {
+          "texto": "La resistencia equivalente total mide $14\\ \\Omega$.",
+          "correct": true
+        },
+        {
+          "texto": "Al cortocircuitar $R_1$, la equivalente sube a $16\\ \\Omega$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Tres iguales de $12\\ \\Omega$ en paralelo: $12/3 = 4\\ \\Omega$ (verdadero).\n2. En serie con $10\\ \\Omega$: $10 + 4 = 14\\ \\Omega$ (verdadero).\n3. Al cortocircuitar $R_1$, solo queda el paralelo de $4\\ \\Omega$; no sube a $16\\ \\Omega$ (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si falla un componente en una conexión en ___1___ se interrumpe todo el circuito; en cambio, en ___2___ las demás ramas siguen activas porque comparten dos ___3___ comunes.",
+      "opts": [
+        [
+          "serie",
+          "paralelo",
+          "nodos"
+        ],
+        [
+          "paralelo",
+          "serie",
+          "nodos"
+        ],
+        [
+          "serie",
+          "cortocircuito",
+          "átomos"
+        ],
+        [
+          "mixta",
+          "paralelo",
+          "cables"
+        ],
+        [
+          "serie",
+          "paralelo",
+          "óhmetros"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. En serie hay una sola trayectoria y una avería abre todo el circuito.\n2. En paralelo existen varias ramas entre dos nodos comunes, así que las demás siguen funcionando."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada problema de despeje con la expresión algebraica correcta:",
+      "columnaA": [
+        "1. Hallar el área $A$ desde la Ley de Pouillet.",
+        "2. Hallar la cantidad $n$ de iguales en paralelo.",
+        "3. Hallar la resistividad $\\rho$ desde la conductividad."
+      ],
+      "columnaB": [
+        "a) $n = R \\div R_p$",
+        "b) $\\rho = 1 \\div \\sigma$",
+        "c) $A = (\\rho \\times L) \\div R$"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1. De $R = \\rho L/A$ se despeja $A = (\\rho \\times L)/R$ (1c).\n2. De $R_p = R/n$ se despeja $n = R/R_p$ (2a).\n3. De $\\sigma = 1/\\rho$ se despeja $\\rho = 1/\\sigma$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se arma un circuito mixto con $n$ resistores iguales de $24\\ \\Omega$ en paralelo, conectados en serie con el paralelo de $6\\ \\Omega$ y $3\\ \\Omega$. Si un óhmetro mide una resistencia equivalente total de $10\\ \\Omega$ entre los extremos, el valor de $n$ es",
+      "opts": [
+        "2",
+        "6",
+        "4",
+        "3",
+        "8"
+      ],
+      "correct": 3,
+      "explicacion": "1. Paralelo conocido: $R_{p2} = \\frac{6 \\times 3}{6 + 3} = 2\\ \\Omega$.\n2. En serie con el grupo de $n$ iguales: $R_{p1} + 2 = 10\\ \\Omega$, luego $R_{p1} = 8\\ \\Omega$.\n3. De $R_{p1} = \\frac{R}{n}$ se despeja $n = \\frac{24}{8} = 3$."
+    }
+  ]
+}

@@ -1,0 +1,1440 @@
+{
+  "curso": "Física",
+  "tema": "Potencia eléctrica",
+  "glosario": {
+    "potencia eléctrica": "Energía entregada o consumida por unidad de tiempo",
+    "magnitud escalar": "Cantidad física definida solo por valor y unidad",
+    "vatio": "Unidad de potencia equivalente a joule por segundo",
+    "watt": "Nombre alternativo del vatio en el Sistema Internacional",
+    "kilovatio": "Múltiplo equivalente a mil vatios de potencia",
+    "megavatio": "Múltiplo equivalente a un millón de vatios",
+    "corriente continua": "Flujo eléctrico constante evaluado con voltaje e intensidad",
+    "resistor": "Elemento que cumple la ley de Ohm",
+    "energía eléctrica": "Trabajo total realizado por una corriente eléctrica",
+    "joule": "Unidad de energía equivalente a vatio por segundo",
+    "kilovatio-hora": "Energía de un kilovatio durante una hora",
+    "efecto Joule": "Transformación de energía eléctrica en calor al circular",
+    "ley de Joule": "Relación que calcula el calor disipado en conductores",
+    "potencia nominal": "Consumo eléctrico en condiciones normales de diseño"
+  },
+  "theory": [
+    {
+      "titulo": "Definición",
+      "puntos": [
+        {
+          "texto": "La «potencia eléctrica» mide la energía transferida por segundo.",
+          "explicacion": "Expresa la cantidad de energía eléctrica que un dispositivo entrega o consume en cada unidad de tiempo. Por eso permite saber qué tan rápido actúa un aparato en un circuito."
+        },
+        {
+          "texto": "La potencia eléctrica indica rapidez de trabajo eléctrico.",
+          "explicacion": "Mientras más energía consume o entrega un dispositivo en un mismo intervalo, mayor es su rapidez para realizar trabajo eléctrico y más elevada resulta su potencia."
+        },
+        {
+          "texto": "La potencia eléctrica es una «magnitud escalar».",
+          "explicacion": "Tiene carácter escalar porque deriva de dos magnitudes escalares: el trabajo eléctrico y el tiempo. Por esta razón queda completamente definida con un número y su unidad."
+        },
+        {
+          "texto": "La fórmula general es $P = \\frac{W}{t}$.",
+          "explicacion": "Donde $P$ es la potencia eléctrica en vatios, $W$ es el trabajo eléctrico en joules y $t$ es el tiempo en segundos. Ejemplo: si un aparato realiza 600 J de trabajo en 20 s, se sustituye $P = \\frac{600}{20}$ y se divide 600 entre 20, obteniendo 30 W. Esto significa que consume 30 J de energía cada segundo."
+        },
+        {
+          "texto": "Despeje de $W$: $W = P \\times t$.",
+          "explicacion": "Fórmula inicial: $P = \\frac{W}{t}$. Variable por hallar: el trabajo eléctrico $W$. Datos: potencia $P = 40$ W y tiempo $t = 15$ s. Para aislar $W$, se multiplica ambos lados por $t$ y resulta $P \\times t = W$. Sustituyendo valores, $W = 40 \\times 15$. Al multiplicar 40 por 15 se obtiene $W = 600$ J, que es el trabajo total realizado en ese intervalo."
+        },
+        {
+          "texto": "Despeje de $t$: $t = \\frac{W}{P}$.",
+          "explicacion": "Fórmula inicial: $P = \\frac{W}{t}$. Variable por hallar: el tiempo $t$. Datos: trabajo $W = 900$ J y potencia $P = 30$ W. Primero se multiplica ambos lados por $t$ para obtener $P \\times t = W$. Luego se divide ambos lados entre $P$, quedando $t = \\frac{W}{P}$. Sustituyendo valores, $t = \\frac{900}{30}$, lo que da $t = 30$ s necesarios para realizar ese trabajo."
+        },
+        {
+          "texto": "La potencia representa energía usada cada segundo.",
+          "explicacion": "En el funcionamiento cotidiano de un aparato eléctrico, su valor de potencia resume cuánta energía eléctrica transforma por cada segundo que permanece operando."
+        }
+      ]
+    },
+    {
+      "titulo": "Unidades",
+      "puntos": [
+        {
+          "texto": "El «vatio» es la unidad del Sistema Internacional (SI).",
+          "explicacion": "El Sistema Internacional (SI) establece el vatio, simbolizado como W, para expresar la potencia eléctrica de manera uniforme en cálculos físicos y técnicos."
+        },
+        {
+          "texto": "El «watt» es el nombre alternativo del vatio.",
+          "explicacion": "Ambos términos designan exactamente la misma unidad del Sistema Internacional (SI) y comparten el símbolo W, por lo que pueden usarse indistintamente en los enunciados."
+        },
+        {
+          "texto": "Un vatio equivale a un joule por segundo.",
+          "explicacion": "Esta equivalencia ($1\\text{ W} = 1\\text{ J/s}$) proviene directamente de la definición $P = \\frac{W}{t}$, al dividir la unidad de trabajo (joule) entre la unidad de tiempo (segundo)."
+        },
+        {
+          "texto": "Un vatio equivale a un voltio por amperio.",
+          "explicacion": "Al multiplicar la unidad de diferencia de potencial (voltio, V) por la unidad de intensidad de corriente (amperio, A) se obtiene la potencia en vatios ($1\\text{ W} = 1\\text{ V} \\times 1\\text{ A}$)."
+        },
+        {
+          "texto": "El «kilovatio» equivale a mil vatios.",
+          "explicacion": "El kilovatio (kW) es un múltiplo del vatio usado para expresar potencias mayores de forma compacta, cumpliendo que $1\\text{ kW} = 1000\\text{ W}$."
+        },
+        {
+          "texto": "El «megavatio» equivale a un millón de vatios.",
+          "explicacion": "El megavatio (MW) se emplea para potencias muy elevadas y equivale exactamente a $1\\,000\\,000\\text{ W}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Fórmulas de cálculo",
+      "puntos": [
+        {
+          "texto": "Las fórmulas relacionan potencia, voltaje, corriente y resistencia.",
+          "explicacion": "Permiten calcular la potencia eléctrica a partir de las dos magnitudes eléctricas que se conozcan en un circuito, evitando hallar primero el trabajo y el tiempo por separado."
+        },
+        {
+          "texto": "En «corriente continua» se cumple $P = V \\times I$.",
+          "explicacion": "Donde $P$ es la potencia en vatios (W), $V$ es el voltaje o diferencia de potencial en voltios (V) e $I$ es la intensidad de corriente en amperios (A). Esta expresión vale para todo dispositivo en corriente continua. Ejemplo: si un aparato opera con $V = 12$ V y $I = 2$ A, se sustituye $P = 12 \\times 2$, multiplicando ambos valores para obtener $P = 24$ W de potencia desarrollada."
+        },
+        {
+          "texto": "Despeje de $V$: $V = \\frac{P}{I}$.",
+          "explicacion": "Fórmula inicial: $P = V \\times I$. Variable por hallar: el voltaje $V$. Datos: potencia $P = 60$ W e intensidad de corriente $I = 3$ A. Se divide ambos lados entre $I$ para aislar $V$, quedando $\\frac{P}{I} = V$. Sustituyendo valores, $V = \\frac{60}{3}$. Al dividir 60 entre 3 resulta $V = 20$ V, que es la diferencia de potencial aplicada al dispositivo."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\frac{P}{V}$.",
+          "explicacion": "Fórmula inicial: $P = V \\times I$. Variable por hallar: la intensidad de corriente $I$. Datos: potencia $P = 100$ W y voltaje $V = 20$ V. Se divide ambos lados entre $V$ para despejar $I$, obteniendo $I = \\frac{P}{V}$. Sustituyendo valores, $I = \\frac{100}{20}$. Al dividir 100 entre 20 resulta $I = 5$ A, que es la corriente que circula por el aparato."
+        },
+        {
+          "texto": "En un «resistor» la ley de Ohm sustituye variables.",
+          "explicacion": "Solo cuando el elemento es resistivo y cumple la ley de Ohm (mencionada aquí como relación entre voltaje, corriente y resistencia) es válido reemplazar $V$ o $I$ en $P = V \\times I$ para obtener fórmulas que incluyen la resistencia $R$ en ohmios."
+        },
+        {
+          "texto": "Con corriente y resistencia se usa $P = I^2 \\times R$.",
+          "explicacion": "Válida para elementos resistivos que cumplen la ley de Ohm. Aquí $I$ es la corriente en amperios (A) y $R$ la resistencia en ohmios. Ejemplo: con $I = 3$ A y $R = 10$ ohmios, se sustituye $P = 3^2 \\times 10$. Primero se eleva al cuadrado ($3^2 = 9$) y luego se multiplica $9 \\times 10$, obteniendo $P = 90$ W disipados en el resistor."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\sqrt{\\frac{P}{R}}$.",
+          "explicacion": "Fórmula inicial: $P = I^2 \\times R$. Variable por hallar: la intensidad $I$. Datos: potencia $P = 80$ W y resistencia $R = 5$ ohmios. Primero se divide ambos lados entre $R$, obteniendo $\\frac{P}{R} = I^2$. Luego se extrae la raíz cuadrada en ambos lados: algebraicamente aparecen dos valores opuestos ($+$ y $-$), pero para la magnitud de la corriente se toma el valor positivo $I = \\sqrt{\\frac{P}{R}}$. Sustituyendo valores, $I = \\sqrt{\\frac{80}{5}} = \\sqrt{16} = 4$ A."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{P}{I^2}$.",
+          "explicacion": "Fórmula inicial: $P = I^2 \\times R$. Variable por hallar: la resistencia $R$. Datos: potencia $P = 180$ W e intensidad $I = 6$ A. Se divide ambos lados entre $I^2$ para aislar $R$, quedando $R = \\frac{P}{I^2}$. Sustituyendo valores, $R = \\frac{180}{6^2}$. Primero se calcula $6^2 = 36$ y luego se divide 180 entre 36, obteniendo $R = 5$ ohmios para el resistor."
+        },
+        {
+          "texto": "Con voltaje y resistencia se usa $P = \\frac{V^2}{R}$.",
+          "explicacion": "Válida para elementos resistivos que cumplen la ley de Ohm. Aquí $V$ es el voltaje en voltios (V) y $R$ la resistencia en ohmios. Ejemplo: con $V = 20$ V y $R = 10$ ohmios, se sustituye $P = \\frac{20^2}{10}$. Primero se eleva al cuadrado ($20^2 = 400$) y luego se divide 400 entre 10, obteniendo $P = 40$ W."
+        },
+        {
+          "texto": "Despeje de $V$: $V = \\sqrt{P \\times R}$.",
+          "explicacion": "Fórmula inicial: $P = \\frac{V^2}{R}$. Variable por hallar: el voltaje $V$. Datos: potencia $P = 45$ W y resistencia $R = 20$ ohmios. Primero se multiplica ambos lados por $R$ para obtener $P \\times R = V^2$. Luego se extrae la raíz cuadrada en ambos lados: algebraicamente existen dos raíces opuestas ($+$ y $-$), pero para la magnitud de voltaje se usa la positiva $V = \\sqrt{P \\times R}$. Sustituyendo valores, $V = \\sqrt{45 \\times 20} = \\sqrt{900} = 30$ V."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{V^2}{P}$.",
+          "explicacion": "Fórmula inicial: $P = \\frac{V^2}{R}$. Variable por hallar: la resistencia $R$. Datos: voltaje $V = 100$ V y potencia $P = 50$ W. Primero se multiplica ambos lados por $R$ quedando $P \\times R = V^2$. Después se divide ambos lados entre $P$, resultando $R = \\frac{V^2}{P}$. Sustituyendo valores, $R = \\frac{100^2}{50}$. Se eleva $100^2 = 10\\,000$ y se divide entre 50, obteniendo $R = 200$ ohmios."
+        }
+      ]
+    },
+    {
+      "titulo": "Energía eléctrica",
+      "puntos": [
+        {
+          "texto": "La «energía eléctrica» es el trabajo de una corriente.",
+          "explicacion": "Corresponde al total de trabajo realizado por la corriente eléctrica mientras un dispositivo permanece en funcionamiento durante un intervalo de tiempo determinado."
+        },
+        {
+          "texto": "La energía resulta de multiplicar potencia por tiempo.",
+          "explicacion": "Como la potencia mide la energía utilizada cada segundo, acumular ese gasto durante todo el tiempo de uso entrega la energía total consumida por el aparato."
+        },
+        {
+          "texto": "La fórmula de energía es $E = P \\times t$.",
+          "explicacion": "Aquí $E$ es la energía eléctrica en joules (J), $P$ es la potencia en vatios (W) y $t$ es el tiempo en segundos (s). Ejemplo: si un equipo de 100 W funciona durante 30 s, se sustituye $E = 100 \\times 30$. Multiplicando ambos valores se obtiene $E = 3000$ J de energía consumida."
+        },
+        {
+          "texto": "Despeje de $P$: $P = \\frac{E}{t}$.",
+          "explicacion": "Fórmula inicial: $E = P \\times t$. Variable por hallar: la potencia $P$. Datos: energía $E = 2400$ J y tiempo $t = 60$ s. Se divide ambos lados entre $t$ para aislar $P$, quedando $P = \\frac{E}{t}$. Sustituyendo valores, $P = \\frac{2400}{60}$. Al dividir 2400 entre 60 se obtiene $P = 40$ W."
+        },
+        {
+          "texto": "Despeje de $t$: $t = \\frac{E}{P}$.",
+          "explicacion": "Fórmula inicial: $E = P \\times t$. Variable por hallar: el tiempo $t$. Datos: energía $E = 1800$ J y potencia $P = 90$ W. Se divide ambos lados entre $P$ para aislar $t$, resultando $t = \\frac{E}{P}$. Sustituyendo valores, $t = \\frac{1800}{90}$. Al dividir 1800 entre 90 se obtiene $t = 20$ s de operación."
+        },
+        {
+          "texto": "El «joule» es la unidad de energía del SI.",
+          "explicacion": "En el Sistema Internacional (SI), la energía eléctrica se expresa en joules (J), manteniendo coherencia con el trabajo mecánico y el resto de formas de energía."
+        },
+        {
+          "texto": "Un joule equivale a un vatio por segundo.",
+          "explicacion": "Esta igualdad ($1\\text{ J} = 1\\text{ W} \\times 1\\text{ s}$) surge directamente de $E = P \\times t$ al emplear las unidades base del Sistema Internacional (SI)."
+        },
+        {
+          "texto": "El «kilovatio-hora» mide consumos eléctricos domésticos.",
+          "explicacion": "Su símbolo es kWh y resulta práctico en casa porque los electrodomésticos operan durante horas y generan cantidades muy grandes de joules."
+        },
+        {
+          "texto": "Un kilovatio-hora es un kilovatio durante una hora.",
+          "explicacion": "Representa la energía total consumida cuando una potencia constante de 1 kW actúa de manera continua durante 1 hora completa."
+        },
+        {
+          "texto": "Un kilovatio-hora equivale a $3\\,600\\,000$ joules.",
+          "explicacion": "Como $1\\text{ kW} = 1000\\text{ W}$ y $1\\text{ h} = 3600\\text{ s}$, al multiplicar $1000 \\times 3600$ resulta $3\\,600\\,000\\text{ J}$, lo que también se escribe como $3,6 \\times 10^6\\text{ J}$."
+        }
+      ]
+    },
+    {
+      "titulo": "Efecto Joule",
+      "puntos": [
+        {
+          "texto": "El «efecto Joule» convierte energía eléctrica en calor.",
+          "explicacion": "Ocurre siempre que una corriente eléctrica circula por un conductor, haciendo que parte de la energía eléctrica se disipe al medio en forma de calor."
+        },
+        {
+          "texto": "Los electrones chocan con las moléculas del conductor.",
+          "explicacion": "Durante el paso de la corriente, el movimiento de los electrones no es completamente libre, sino que se producen constantes colisiones microscópicas con las moléculas del material."
+        },
+        {
+          "texto": "Esos choques ceden energía cinética y elevan temperatura.",
+          "explicacion": "Al chocar, los electrones pierden parte de su energía cinética y la transfieren al conductor, lo que incrementa la temperatura del material."
+        },
+        {
+          "texto": "La «ley de Joule» cuantifica el calor disipado.",
+          "explicacion": "Relaciona la cantidad de calor liberado en un conductor con el cuadrado de la intensidad de corriente, el valor de la resistencia y el tiempo de circulación."
+        },
+        {
+          "texto": "En joules, el calor es $Q = I^2 \\times R \\times t$.",
+          "explicacion": "Aquí $Q$ es el calor disipado en joules (J), $I$ la corriente en amperios (A), $R$ la resistencia en ohmios y $t$ el tiempo en segundos (s). Ejemplo: con $I = 2$ A, $R = 10$ ohmios y $t = 5$ s, se sustituye $Q = 2^2 \\times 10 \\times 5$. Calculando $2^2 = 4$, luego $4 \\times 10 = 40$ y $40 \\times 5 = 200$ J de calor liberado."
+        },
+        {
+          "texto": "Despeje de $I$: $I = \\sqrt{\\frac{Q}{R \\times t}}$.",
+          "explicacion": "Fórmula inicial: $Q = I^2 \\times R \\times t$. Variable por hallar: la corriente $I$. Datos: calor $Q = 400$ J, resistencia $R = 4$ ohmios y tiempo $t = 4$ s. Se divide ambos lados entre $(R \\times t)$ para obtener $\\frac{Q}{R \\times t} = I^2$. Al extraer raíz cuadrada aparecen dos valores opuestos ($+$ y $-$), pero para la magnitud se toma el positivo $I = \\sqrt{\\frac{Q}{R \\times t}}$. Sustituyendo, $I = \\sqrt{\\frac{400}{4 \\times 4}} = \\sqrt{\\frac{400}{16}} = \\sqrt{25} = 5$ A."
+        },
+        {
+          "texto": "Despeje de $R$: $R = \\frac{Q}{I^2 \\times t}$.",
+          "explicacion": "Fórmula inicial: $Q = I^2 \\times R \\times t$. Variable por hallar: la resistencia $R$. Datos: calor $Q = 360$ J, corriente $I = 3$ A y tiempo $t = 8$ s. Se divide ambos lados entre $(I^2 \\times t)$ para aislar $R$, quedando $R = \\frac{Q}{I^2 \\times t}$. Sustituyendo, $R = \\frac{360}{3^2 \\times 8}$. Calculando $3^2 = 9$ y $9 \\times 8 = 72$, se divide $360$ entre $72$ y resulta $R = 5$ ohmios."
+        },
+        {
+          "texto": "Despeje de $t$: $t = \\frac{Q}{I^2 \\times R}$.",
+          "explicacion": "Fórmula inicial: $Q = I^2 \\times R \\times t$. Variable por hallar: el tiempo $t$. Datos: calor $Q = 720$ J, corriente $I = 2$ A y resistencia $R = 15$ ohmios. Se divide ambos lados entre $(I^2 \\times R)$ para aislar $t$, resultando $t = \\frac{Q}{I^2 \\times R}$. Sustituyendo, $t = \\frac{720}{2^2 \\times 15}$. Calculando $2^2 = 4$ y $4 \\times 15 = 60$, se divide $720$ entre $60$ y resulta $t = 12$ s."
+        },
+        {
+          "texto": "En calorías, el calor es $Q = 0,24 \\times I^2 \\times R \\times t$.",
+          "explicacion": "Expresa el calor disipado en calorías (cal) cuando $I$ está en amperios (A), $R$ en ohmios y $t$ en segundos (s). Ejemplo: con $I = 5$ A, $R = 10$ ohmios y $t = 4$ s, se sustituye $Q = 0,24 \\times 5^2 \\times 10 \\times 4$. Primero $5^2 = 25$; luego $25 \\times 10 = 250$; después $250 \\times 4 = 1000$; finalmente $0,24 \\times 1000 = 240$ cal."
+        },
+        {
+          "texto": "Despeje de $I$ en calorías: $I = \\sqrt{\\frac{Q}{0,24 \\times R \\times t}}$.",
+          "explicacion": "Fórmula inicial: $Q = 0,24 \\times I^2 \\times R \\times t$. Variable por hallar: la corriente $I$. Datos: calor $Q = 120$ cal, resistencia $R = 5$ ohmios y tiempo $t = 4$ s. Se divide ambos lados entre $(0,24 \\times R \\times t)$ para obtener $I^2$. Al extraer raíz cuadrada existen dos signos opuestos ($+$ y $-$), tomándose el valor positivo para la magnitud. Sustituyendo, $I = \\sqrt{\\frac{120}{0,24 \\times 5 \\times 4}}$. Calculando $5 \\times 4 = 20$ y $0,24 \\times 20 = 4,8$, luego $\\frac{120}{4,8} = 25$, y finalmente $\\sqrt{25} = 5$ A."
+        },
+        {
+          "texto": "Despeje de $R$ en calorías: $R = \\frac{Q}{0,24 \\times I^2 \\times t}$.",
+          "explicacion": "Fórmula inicial: $Q = 0,24 \\times I^2 \\times R \\times t$. Variable por hallar: la resistencia $R$. Datos: calor $Q = 216$ cal, corriente $I = 3$ A y tiempo $t = 10$ s. Se divide ambos lados entre $(0,24 \\times I^2 \\times t)$ para aislar $R$. Sustituyendo, $R = \\frac{216}{0,24 \\times 3^2 \\times 10}$. Calculando $3^2 = 9$, luego $9 \\times 10 = 90$, después $0,24 \\times 90 = 21,6$, y al dividir $216$ entre $21,6$ resulta $R = 10$ ohmios."
+        },
+        {
+          "texto": "Despeje de $t$ en calorías: $t = \\frac{Q}{0,24 \\times I^2 \\times R}$.",
+          "explicacion": "Fórmula inicial: $Q = 0,24 \\times I^2 \\times R \\times t$. Variable por hallar: el tiempo $t$. Datos: calor $Q = 192$ cal, corriente $I = 4$ A y resistencia $R = 5$ ohmios. Se divide ambos lados entre $(0,24 \\times I^2 \\times R)$ para aislar $t$. Sustituyendo, $t = \\frac{192}{0,24 \\times 4^2 \\times 5}$. Calculando $4^2 = 16$, luego $16 \\times 5 = 80$, después $0,24 \\times 80 = 19,2$, y dividiendo $192$ entre $19,2$ se obtiene $t = 10$ s."
+        },
+        {
+          "texto": "El factor 0,24 proviene de convertir joules a calorías.",
+          "explicacion": "Una caloría equivale a 4,18 J, por lo que al dividir 1 entre 4,18 se obtiene aproximadamente 0,24 cal por cada joule disipado."
+        },
+        {
+          "texto": "Las fórmulas exigen amperios, ohmios y segundos.",
+          "explicacion": "Para que las ecuaciones de calor disipado den valores correctos, la corriente $I$ debe estar en amperios (A), la resistencia $R$ en ohmios y el tiempo $t$ en segundos (s)."
+        },
+        {
+          "texto": "El efecto Joule se aplica en «hornos» eléctricos.",
+          "explicacion": "En los hornos eléctricos, el efecto útil buscado es justamente el calor que libera la resistencia al ser atravesada por la corriente."
+        },
+        {
+          "texto": "El efecto Joule se aplica en «tostadoras».",
+          "explicacion": "Estas emplean el calentamiento de un conductor resistivo por el paso de la corriente para cumplir su función térmica."
+        },
+        {
+          "texto": "El efecto Joule se aplica en «calentadores».",
+          "explicacion": "Aprovechan directamente la transformación de energía eléctrica en calor provocada por los choques electrónicos dentro de la resistencia."
+        },
+        {
+          "texto": "El efecto Joule se aplica en «duchas eléctricas».",
+          "explicacion": "El paso de corriente a través de una resistencia interna libera el calor necesario para elevar la temperatura."
+        },
+        {
+          "texto": "El efecto Joule se aplica en «soldadoras».",
+          "explicacion": "A nivel industrial, estos equipos aprovechan la gran cantidad de calor desprendida por el paso de corriente eléctrica."
+        }
+      ]
+    },
+    {
+      "titulo": "Aplicaciones en artefactos",
+      "puntos": [
+        {
+          "texto": "Los artefactos convierten energía eléctrica en otras formas.",
+          "explicacion": "Según el tipo de dispositivo, la energía recibida de la red se transforma principalmente en luz, calor o movimiento útil."
+        },
+        {
+          "texto": "La «potencia nominal» indica consumo en condiciones normales.",
+          "explicacion": "Especifica la energía por segundo que un aparato eléctrico fue diseñado para consumir cuando se conecta al voltaje correcto."
+        },
+        {
+          "texto": "En una «bombilla incandescente», mayor potencia produce más brillo.",
+          "explicacion": "Una bombilla de mayor potencia transforma más energía por segundo, lo que genera un brillo más intenso acompañado de un mayor consumo eléctrico."
+        },
+        {
+          "texto": "Con voltaje fijo, un resistor usa $P = \\frac{V^2}{R}$.",
+          "explicacion": "Cuando un artefacto puramente resistivo se conecta a una tensión constante, esta expresión permite evaluar su potencia a partir del voltaje fijo y su resistencia eléctrica."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un laboratorio se prueban dos lámparas idénticas en apariencia. La lámpara X transforma 120 J en 4 s, mientras que la lámpara Y transforma 180 J en 9 s. A partir de estos datos, se concluye que",
+      "opts": [
+        "X tiene mayor potencia eléctrica",
+        "Y tiene mayor potencia eléctrica",
+        "ambas poseen la misma potencia",
+        "Y transfiere más energía por segundo",
+        "X consume menos energía cada segundo"
+      ],
+      "correct": 0,
+      "explicacion": "La evidencia clave es la energía transferida por cada segundo. Aplicando la definición de potencia eléctrica, X transfiere 120 J ÷ 4 s = 30 W e Y transfiere 180 J ÷ 9 s = 20 W. Por tanto, X presenta mayor potencia eléctrica. Los distractores confunden energía total con potencia o invierten la comparación entre X e Y."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos motores eléctricos realizan exactamente 600 J de trabajo eléctrico cada uno. El motor A completa la tarea en 10 s y el motor B en 15 s. Al comparar su desempeño, se afirma que",
+      "opts": [
+        "B realiza trabajo con mayor rapidez",
+        "A desarrolla mayor rapidez de trabajo",
+        "ambos desarrollan igual rapidez de trabajo",
+        "A requiere menor potencia para operar",
+        "B entrega más trabajo por segundo"
+      ],
+      "correct": 1,
+      "explicacion": "Como ambos realizan el mismo trabajo (600 J), el que tarda menos tiempo trabaja con mayor rapidez. Para A se obtiene 600 ÷ 10 = 60 W y para B, 600 ÷ 15 = 40 W. Por eso A desarrolla mayor rapidez de trabajo eléctrico. Los demás casos invierten el efecto del tiempo o igualan potencias distintas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza la potencia eléctrica de tres equipos conectados en distintas orientaciones de un taller:\nI. La potencia queda definida con número y unidad.\nII. Su valor depende de la dirección del cable.\nIII. Se obtiene combinando dos magnitudes escalares.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "La potencia eléctrica es una magnitud escalar porque deriva del trabajo y el tiempo, que son escalares. Por eso queda definida solo con valor numérico y unidad (I y III correctos). El enunciado II es falso porque una magnitud escalar no depende de la dirección espacial. Por ello se descartan las combinaciones que incluyen II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un dispositivo realiza un trabajo eléctrico de 800 J durante 20 s de funcionamiento continuo. El valor de la potencia eléctrica desarrollada por este dispositivo es",
+      "opts": [
+        "20 W",
+        "30 W",
+        "40 W",
+        "80 W",
+        "160 W"
+      ],
+      "correct": 2,
+      "explicacion": "Se aplica la fórmula general $P = \\frac{W}{t}$, donde $W = 800$ J y $t = 20$ s. Sustituyendo y dividiendo: $P = \\frac{800}{20} = 40$ W. Los distractores provienen de dividir erróneamente (por ejemplo, 800 ÷ 40 = 20 o 800 ÷ 10 = 80) o de confundir el factor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámpara opera con una potencia constante de 50 W durante 12 s. Si se necesita determinar el trabajo eléctrico total realizado en ese intervalo, el resultado es",
+      "opts": [
+        "4,2 J",
+        "62 J",
+        "300 J",
+        "500 J",
+        "600 J"
+      ],
+      "correct": 4,
+      "explicacion": "Partiendo de $P = \\frac{W}{t}$, se despeja $W$ multiplicando ambos lados por $t$: $W = P \\times t$. Sustituyendo $P = 50$ W y $t = 12$ s, resulta $W = 50 \\times 12 = 600$ J. Los distractores surgen de dividir en lugar de multiplicar, sumar 50 + 12 o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo cuya potencia eléctrica es de 45 W debe completar un trabajo total de 900 J. El tiempo que requiere para cumplir esa tarea es",
+      "opts": [
+        "15 s",
+        "20 s",
+        "25 s",
+        "30 s",
+        "45 s"
+      ],
+      "correct": 1,
+      "explicacion": "A partir de $P = \\frac{W}{t}$, se despeja $t$ obteniendo $t = \\frac{W}{P}$. Sustituyendo $W = 900$ J y $P = 45$ W, se divide $900 \\div 45 = 20$ s. Los distractores corresponden a cocientes incorrectos o confusión con el valor numérico de la potencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La etiqueta de un ventilador indica 60 W. Al interpretarla durante un funcionamiento normal, se puede afirmar que el aparato",
+      "opts": [
+        "gasta 60 J cada minuto",
+        "acumula 60 J de carga",
+        "transforma 60 J cada segundo",
+        "consume 1 J cada 60 s",
+        "opera con 60 J totales"
+      ],
+      "correct": 2,
+      "explicacion": "En la práctica, la potencia eléctrica representa la energía utilizada cada segundo por un aparato. Un valor de 60 W significa exactamente 60 J transformados en cada segundo de uso. Los distractores alteran la unidad de tiempo (minuto), confunden energía con carga o invierten la razón 60 J/s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un informe técnico se requiere expresar la potencia de un motor usando exclusivamente la unidad del Sistema Internacional (SI). La unidad correcta que debe figurar es el",
+      "opts": [
+        "joule",
+        "vatio",
+        "voltio",
+        "amperio",
+        "kilovatio-hora"
+      ],
+      "correct": 1,
+      "explicacion": "El Sistema Internacional (SI) establece el vatio (símbolo W) como unidad de potencia eléctrica. Los distractores corresponden a otras magnitudes del SI (energía en joule, voltaje en voltio, corriente en amperio) o a una unidad práctica de energía doméstica (kilovatio-hora)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante compara una ficha en español que indica 100 vatios y otra en inglés que indica 100 watts. Sobre ambas especificaciones se deduce que",
+      "opts": [
+        "la segunda indica mayor potencia",
+        "corresponden a unidades de energía distintas",
+        "la primera equivale a 1000 watts",
+        "representan exactamente la misma potencia",
+        "requieren un factor de conversión"
+      ],
+      "correct": 3,
+      "explicacion": "Vatio y watt son nombres distintos para la misma unidad del Sistema Internacional (SI), simbolizada con W. Por tanto, 100 vatios y 100 watts expresan exactamente la misma potencia sin necesidad de conversión. Las otras opciones introducen factores falsos o confunden magnitudes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una placa aparece la expresión $30\\text{ J/s}$ como rapidez de consumo energético de una fuente. Expresada en la unidad de potencia del SI, dicha lectura equivale a",
+      "opts": [
+        "6 W",
+        "15 W",
+        "30 W",
+        "60 W",
+        "150 W"
+      ],
+      "correct": 2,
+      "explicacion": "Dado que $1\\text{ W} = 1\\text{ J/s}$, la relación numérica se conserva directamente: $30\\text{ J/s} = 30\\text{ W}$. Los distractores aplican multiplicaciones o divisiones innecesarias que no corresponden a la equivalencia directa entre joule por segundo y vatio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al revisar un catálogo de fuentes eléctricas, se observa una etiqueta marcada como $15\\text{ V} \\times \\text{A}$. Considerando las equivalencias del Sistema Internacional, esto indica una potencia de",
+      "opts": [
+        "15 W",
+        "10 W",
+        "5 W",
+        "30 W",
+        "45 W"
+      ],
+      "correct": 0,
+      "explicacion": "En el Sistema Internacional se cumple que $1\\text{ W} = 1\\text{ V} \\times 1\\text{ A}$. Por ello, el producto $15\\text{ V} \\times \\text{A}$ corresponde directamente a 15 W. Las demás alternativas introducen factores numéricos inexistentes en la equivalencia de unidades."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un calentador doméstico presenta una especificación de $2,5\\text{ kW}$. Para realizar un cálculo en el Sistema Internacional, este valor debe expresarse como",
+      "opts": [
+        "25 W",
+        "250 W",
+        "2500 W",
+        "25 000 W",
+        "250 000 W"
+      ],
+      "correct": 2,
+      "explicacion": "Como un kilovatio (kW) equivale a 1000 W, se multiplica $2,5 \\times 1000 = 2500$ W. Los distractores provienen de desplazar mal la coma decimal al multiplicar por potencias de diez distintas de mil."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una planta eléctrica informa una salida de $3\\text{ MW}$ durante una prueba. Al convertir esta potencia a kilovatios y vatios:\nI. Equivale a 3000 kW.\nII. Equivale a $3\\,000\\,000$ W.\nIII. Equivale a 300 000 W.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "Un megavatio (MW) equivale a $1\\,000\\,000$ W, por lo que $3\\text{ MW} = 3\\,000\\,000$ W (II correcto). Dividiendo entre 1000 W por kW se obtiene 3000 kW (I correcto). El enunciado III omite un cero y es falso. Así, la combinación correcta es I y II."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para hallar la potencia eléctrica en un circuito sin medir el tiempo ni el trabajo total, un estudiante puede combinar",
+      "opts": [
+        "carga, masa y temperatura",
+        "voltaje, corriente y resistencia",
+        "calor, tiempo y densidad",
+        "energía, área y longitud",
+        "voltaje, rapidez y masa"
+      ],
+      "correct": 1,
+      "explicacion": "Las fórmulas de cálculo de potencia eléctrica relacionan directamente la potencia con el voltaje, la intensidad de corriente y la resistencia eléctrica. Las otras opciones incluyen magnitudes ajenas a dichas expresiones (masa, densidad, área o rapidez)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fuente de corriente continua aplica 24 V a un equipo por el cual circula una corriente de 3 A. La potencia eléctrica desarrollada por el equipo es",
+      "opts": [
+        "8 W",
+        "27 W",
+        "48 W",
+        "72 W",
+        "96 W"
+      ],
+      "correct": 3,
+      "explicacion": "En corriente continua se aplica $P = V \\times I$. Sustituyendo $V = 24$ V e $I = 3$ A, resulta $P = 24 \\times 3 = 72$ W. Los distractores provienen de dividir (24 ÷ 3 = 8), sumar (24 + 3 = 27) o multiplicar por un factor distinto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un motor de corriente continua consume 120 W cuando circula por él una intensidad de 4 A. La diferencia de potencial aplicada en sus terminales es",
+      "opts": [
+        "15 V",
+        "24 V",
+        "30 V",
+        "40 V",
+        "480 V"
+      ],
+      "correct": 2,
+      "explicacion": "De $P = V \\times I$ se despeja $V = \\frac{P}{I}$. Sustituyendo $P = 120$ W e $I = 4$ A, se obtiene $V = \\frac{120}{4} = 30$ V. El distractor 480 V surge de multiplicar en lugar de dividir; los otros resultan de cocientes erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un artefacto en corriente continua opera a 36 V y desarrolla una potencia de 180 W. La intensidad de corriente que atraviesa dicho artefacto es",
+      "opts": [
+        "5 A",
+        "4 A",
+        "3 A",
+        "6 A",
+        "9 A"
+      ],
+      "correct": 0,
+      "explicacion": "Partiendo de $P = V \\times I$, se despeja $I = \\frac{P}{V}$. Sustituyendo $P = 180$ W y $V = 36$ V, se calcula $I = \\frac{180}{36} = 5$ A. Los distractores corresponden a cocientes cercanos pero incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno intenta calcular la potencia usando $P = I^2 \\times R$ en lugar de $P = V \\times I$. Para que esta sustitución sea válida, el elemento del circuito debe",
+      "opts": [
+        "tener voltaje nulo",
+        "cumplir la ley de Ohm",
+        "operar solo con megavatios",
+        "carecer de resistencia eléctrica",
+        "medirse en kilovatios-hora"
+      ],
+      "correct": 1,
+      "explicacion": "Las expresiones con resistencia ($P = I^2 \\times R$ y $P = \\frac{V^2}{R}$) provienen de sustituir variables mediante la ley de Ohm en un resistor. Por ello, su validez exige que el componente sea resistivo y cumpla dicha ley."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un resistor de 5 ohmios circula una corriente constante de 4 A. La potencia eléctrica disipada en el elemento resistivo es",
+      "opts": [
+        "20 W",
+        "40 W",
+        "60 W",
+        "80 W",
+        "100 W"
+      ],
+      "correct": 3,
+      "explicacion": "Aplicando $P = I^2 \\times R$, con $I = 4$ A y $R = 5$ ohmios: primero $4^2 = 16$, luego $P = 16 \\times 5 = 80$ W. El distractor 20 W aparece si se olvida elevar la corriente al cuadrado (4 × 5)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor de 5 ohmios disipa una potencia de 125 W al ser conectado a una fuente. La magnitud de la corriente que circula por el resistor es",
+      "opts": [
+        "4 A",
+        "5 A",
+        "10 A",
+        "15 A",
+        "25 A"
+      ],
+      "correct": 1,
+      "explicacion": "De $P = I^2 \\times R$ se despeja $I = \\sqrt{\\frac{P}{R}}$. Sustituyendo $P = 125$ W y $R = 5$ ohmios: $I = \\sqrt{\\frac{125}{5}} = \\sqrt{25} = 5$ A. El distractor 25 A corresponde a olvidar extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Cuando circula una corriente de 4 A por una resistencia eléctrica, esta disipa 144 W. El valor de dicha resistencia eléctrica es",
+      "opts": [
+        "6 ohmios",
+        "9 ohmios",
+        "12 ohmios",
+        "18 ohmios",
+        "36 ohmios"
+      ],
+      "correct": 1,
+      "explicacion": "A partir de $P = I^2 \\times R$ se despeja $R = \\frac{P}{I^2}$. Sustituyendo $P = 144$ W e $I = 4$ A: primero $4^2 = 16$, luego $R = \\frac{144}{16} = 9$ ohmios. El distractor 36 ohmios proviene de dividir 144 entre 4 sin elevar al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor de 15 ohmios se conecta a una diferencia de potencial de 30 V. La potencia eléctrica que consume el resistor es",
+      "opts": [
+        "2 W",
+        "30 W",
+        "45 W",
+        "60 W",
+        "90 W"
+      ],
+      "correct": 3,
+      "explicacion": "Se aplica $P = \\frac{V^2}{R}$, sustituyendo $V = 30$ V y $R = 15$ ohmios. Primero $30^2 = 900$, luego $P = \\frac{900}{15} = 60$ W. El distractor 2 W resulta de no elevar el voltaje al cuadrado (30 ÷ 15)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una resistencia de 8 ohmios consume 50 W durante su operación normal. La magnitud de la diferencia de potencial aplicada en sus extremos es",
+      "opts": [
+        "10 V",
+        "15 V",
+        "400 V",
+        "25 V",
+        "20 V"
+      ],
+      "correct": 4,
+      "explicacion": "De $P = \\frac{V^2}{R}$ se despeja $V = \\sqrt{P \\times R}$. Sustituyendo $P = 50$ W y $R = 8$ ohmios: $V = \\sqrt{50 \\times 8} = \\sqrt{400} = 20$ V. El distractor 400 V aparece cuando se omite extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un artefacto resistivo funciona con 60 V y desarrolla una potencia de 90 W. El valor de su resistencia eléctrica es",
+      "opts": [
+        "20 ohmios",
+        "30 ohmios",
+        "40 ohmios",
+        "60 ohmios",
+        "90 ohmios"
+      ],
+      "correct": 2,
+      "explicacion": "A partir de $P = \\frac{V^2}{R}$, se despeja $R = \\frac{V^2}{P}$. Sustituyendo $V = 60$ V y $P = 90$ W: primero $60^2 = 3600$, luego $R = \\frac{3600}{90} = 40$ ohmios. Los otros valores surgen de operaciones o simplificaciones erróneas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto a un aparato conectado durante media hora a una fuente, se presentan las siguientes afirmaciones:\nI. La energía eléctrica es el trabajo total realizado por la corriente.\nII. Su valor no depende de la duración del uso.\nIII. Se mide en las mismas unidades que el trabajo.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 3,
+      "explicacion": "La energía eléctrica es el trabajo total realizado por la corriente mientras el aparato opera, por lo que comparte la unidad del trabajo (I y III correctos). El enunciado II es falso porque sí depende directamente del tiempo de funcionamiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos planchas eléctricas operan simultáneamente. La plancha 1 tiene el doble de potencia que la plancha 2, pero funciona durante la mitad del tiempo. Respecto a la energía eléctrica consumida, se concluye que",
+      "opts": [
+        "la plancha 1 consume el doble",
+        "la plancha 2 consume el doble",
+        "no puede compararse sin voltaje",
+        "la plancha 1 consume el cuádruple",
+        "ambas consumen la misma energía"
+      ],
+      "correct": 4,
+      "explicacion": "Como la energía resulta de multiplicar potencia por tiempo ($E = P \\times t$), al duplicar $P$ y reducir $t$ a la mitad el producto $(2P)(t/2) = P \\times t$ permanece constante. Por tanto, ambas consumen exactamente la misma energía."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un foco de 80 W permanece encendido durante 25 s en un ensayo de laboratorio. La energía eléctrica consumida en ese intervalo es",
+      "opts": [
+        "320 J",
+        "1050 J",
+        "1600 J",
+        "2000 J",
+        "2500 J"
+      ],
+      "correct": 3,
+      "explicacion": "Aplicando $E = P \\times t$, con $P = 80$ W y $t = 25$ s, se obtiene $E = 80 \\times 25 = 2000$ J. Los distractores provienen de errores aritméticos al multiplicar o de operar con uno de los datos alterado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante 90 s de operación continua, un equipo eléctrico consume un total de 3600 J de energía. La potencia media desarrollada por el equipo es",
+      "opts": [
+        "40 W",
+        "30 W",
+        "20 W",
+        "45 W",
+        "60 W"
+      ],
+      "correct": 0,
+      "explicacion": "De $E = P \\times t$ se despeja $P = \\frac{E}{t}$. Sustituyendo $E = 3600$ J y $t = 90$ s, se obtiene $P = \\frac{3600}{90} = 40$ W. Los distractores surgen de divisiones incorrectas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un tostador de 150 W opera hasta consumir exactamente 4500 J de energía eléctrica. El tiempo que permaneció encendido fue",
+      "opts": [
+        "15 s",
+        "25 s",
+        "45 s",
+        "30 s",
+        "60 s"
+      ],
+      "correct": 3,
+      "explicacion": "De $E = P \\times t$ se despeja $t = \\frac{E}{P}$. Sustituyendo $E = 4500$ J y $P = 150$ W, se divide $4500 \\div 150 = 30$ s. Los distractores corresponden a cocientes erróneos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante entrega una tabla de energía eléctrica consumida por tres aparatos. Para cumplir estrictamente con el Sistema Internacional (SI), los valores numéricos deben acompañarse de",
+      "opts": [
+        "watts",
+        "joules",
+        "amperios",
+        "voltios",
+        "kilovatios-hora"
+      ],
+      "correct": 1,
+      "explicacion": "En el Sistema Internacional (SI), la energía eléctrica se mide en joules (J). Watt mide potencia, amperio mide corriente, voltio mide diferencia de potencial y kilovatio-hora es una unidad práctica doméstica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un medidor digital registra un consumo equivalente a $45\\text{ W} \\times \\text{s}$. En unidades base de energía del Sistema Internacional, ese registro es",
+      "opts": [
+        "4,5 J",
+        "15 J",
+        "450 J",
+        "90 J",
+        "45 J"
+      ],
+      "correct": 4,
+      "explicacion": "Como $1\\text{ J} = 1\\text{ W} \\times 1\\text{ s}$, la lectura $45\\text{ W} \\times \\text{s}$ equivale directamente a 45 J. Las demás alternativas introducen factores numéricos incorrectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En los recibos de luz residencial, la energía consumida durante el mes no suele indicarse en joules sino en kilovatios-hora (kWh). La razón principal es que",
+      "opts": [
+        "el joule mide solo potencia",
+        "el consumo doméstico genera muchísimos joules",
+        "el voltio no existe en casas",
+        "el kWh mide solo corriente continua",
+        "los electrodomésticos no usan tiempo"
+      ],
+      "correct": 1,
+      "explicacion": "Los artefactos domésticos operan durante horas, generando cantidades muy grandes de joules. El kilovatio-hora (kWh) agrupa grandes cantidades de energía en números pequeños y prácticos para el registro domiciliario."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un equipo cuya potencia es de 2 kW funciona de manera ininterrumpida durante 3 horas. La energía eléctrica consumida expresada en kilovatios-hora es",
+      "opts": [
+        "6 kWh",
+        "5 kWh",
+        "1,5 kWh",
+        "8 kWh",
+        "12 kWh"
+      ],
+      "correct": 0,
+      "explicacion": "Como 1 kWh corresponde a 1 kW durante 1 hora, se multiplica la potencia en kW por el tiempo en horas: $2\\text{ kW} \\times 3\\text{ h} = 6\\text{ kWh}$. El distractor 5 kWh resulta de sumar en vez de multiplicar."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una lámpara consume exactamente $0,5\\text{ kWh}$ durante la noche. Expresando ese consumo en joules, se obtiene",
+      "opts": [
+        "180 000 J",
+        "360 000 J",
+        "7 200 000 J",
+        "3 600 000 J",
+        "1 800 000 J"
+      ],
+      "correct": 4,
+      "explicacion": "Puesto que $1\\text{ kWh} = 3\\,600\\,000\\text{ J}$, para $0,5\\text{ kWh}$ se multiplica $0,5 \\times 3\\,600\\,000 = 1\\,800\\,000\\text{ J}$. Los distractores corresponden a errores de orden de magnitud o al doble del valor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al conectar un conductor resistivo a una fuente, se nota que su temperatura aumenta notablemente mientras circula corriente. Este fenómeno corresponde al efecto Joule porque",
+      "opts": [
+        "el calor se convierte en voltaje",
+        "la resistencia anula la corriente",
+        "la carga eléctrica desaparece por fricción",
+        "el tiempo reduce la energía cinética",
+        "la energía eléctrica se transforma en calor"
+      ],
+      "correct": 4,
+      "explicacion": "El efecto Joule consiste exactamente en la transformación de energía eléctrica en calor cuando circula corriente por un conductor. Los distractores invierten la transformación o introducen ideas falsas sobre carga y voltaje."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "¿Cuál es la causa microscópica por la cual un conductor se calienta cuando pasa corriente eléctrica a través de él?",
+      "opts": [
+        "La desaparición de electrones libres",
+        "Los choques de electrones con moléculas",
+        "La fusión nuclear dentro del cable",
+        "La reducción del voltaje a cero",
+        "El aumento del tamaño del amperio"
+      ],
+      "correct": 1,
+      "explicacion": "A nivel microscópico, los electrones en movimiento no viajan libres sino que chocan constantemente con las moléculas del conductor. Los distractores proponen mecanismos ajenos a la teoría del efecto Joule."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante los choques entre los electrones de la corriente y las moléculas del conductor, se producen las siguientes consecuencias:\nI. Los electrones ceden parte de su energía cinética.\nII. La temperatura del material conductor aumenta.\nIII. La resistencia se vuelve estrictamente cero.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "En cada choque, los electrones pierden parte de su energía cinética y la transfieren al material, elevando su temperatura (I y II correctos). El enunciado III es falso porque la resistencia sigue presente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si se duplica la intensidad de corriente que circula por un mismo conductor durante el mismo tiempo, según la ley de Joule el calor disipado",
+      "opts": [
+        "se mantiene exactamente igual",
+        "se reduce a la mitad",
+        "se duplica directamente",
+        "se cuadruplica",
+        "se multiplica por ocho"
+      ],
+      "correct": 3,
+      "explicacion": "La ley de Joule establece que el calor es proporcional al cuadrado de la corriente ($I^2$), a la resistencia y al tiempo. Al duplicar $I$, $(2I)^2 = 4I^2$, de modo que el calor disipado se cuadruplica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una resistencia de 8 ohmios es atravesada por una corriente de 3 A durante 5 s. El calor disipado por efecto Joule en joules es",
+      "opts": [
+        "120 J",
+        "180 J",
+        "240 J",
+        "360 J",
+        "480 J"
+      ],
+      "correct": 3,
+      "explicacion": "Aplicando $Q = I^2 \\times R \\times t$, con $I = 3$ A, $R = 8$ ohmios y $t = 5$ s: primero $3^2 = 9$; luego $9 \\times 8 = 72$; finalmente $72 \\times 5 = 360$ J. El distractor 120 J omite elevar la corriente al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor de 10 ohmios libera 360 J de calor durante 4 s de funcionamiento. La magnitud de la corriente que circula por él es",
+      "opts": [
+        "3 A",
+        "2 A",
+        "4 A",
+        "6 A",
+        "9 A"
+      ],
+      "correct": 0,
+      "explicacion": "De $Q = I^2 \\times R \\times t$ se despeja $I = \\sqrt{\\frac{Q}{R \\times t}}$. Sustituyendo $Q = 360$ J, $R = 10$ ohmios y $t = 4$ s: $I = \\sqrt{\\frac{360}{40}} = \\sqrt{9} = 3$ A. El distractor 9 A olvida extraer la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por un conductor circula una corriente de 2 A durante 10 s y libera 400 J de calor. El valor de su resistencia eléctrica es",
+      "opts": [
+        "5 ohmios",
+        "10 ohmios",
+        "15 ohmios",
+        "20 ohmios",
+        "40 ohmios"
+      ],
+      "correct": 1,
+      "explicacion": "A partir de $Q = I^2 \\times R \\times t$, se despeja $R = \\frac{Q}{I^2 \\times t}$. Sustituyendo $Q = 400$ J, $I = 2$ A y $t = 10$ s: $R = \\frac{400}{4 \\times 10} = \\frac{400}{40} = 10$ ohmios. El distractor 20 ohmios no eleva $I$ al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un calefactor de 4 ohmios conduce 5 A y produce 600 J de calor. El tiempo durante el cual circuló la corriente es",
+      "opts": [
+        "6 s",
+        "4 s",
+        "10 s",
+        "15 s",
+        "30 s"
+      ],
+      "correct": 0,
+      "explicacion": "De $Q = I^2 \\times R \\times t$ se despeja $t = \\frac{Q}{I^2 \\times R}$. Sustituyendo $Q = 600$ J, $I = 5$ A y $R = 4$ ohmios: $t = \\frac{600}{25 \\times 4} = \\frac{600}{100} = 6$ s. El distractor 30 s omite elevar la corriente al cuadrado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por una resistencia de 25 ohmios circula una corriente de 2 A durante 5 s. La cantidad de calor liberada en calorías es",
+      "opts": [
+        "60 cal",
+        "96 cal",
+        "500 cal",
+        "240 cal",
+        "120 cal"
+      ],
+      "correct": 4,
+      "explicacion": "Se usa $Q = 0,24 \\times I^2 \\times R \\times t$. Sustituyendo $I = 2$ A, $R = 25$ ohmios y $t = 5$ s: $2^2 = 4$, luego $4 \\times 25 = 100$, después $100 \\times 5 = 500$ J; finalmente $0,24 \\times 500 = 120$ cal. El distractor 500 cal olvida el factor 0,24."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una resistencia de 10 ohmios disipa 96 cal durante 10 s. La magnitud de la intensidad de corriente eléctrica es",
+      "opts": [
+        "2 A",
+        "1 A",
+        "3 A",
+        "4 A",
+        "5 A"
+      ],
+      "correct": 0,
+      "explicacion": "Despejando $I$ de $Q = 0,24 \\times I^2 \\times R \\times t$: $I = \\sqrt{\\frac{Q}{0,24 \\times R \\times t}}$. Sustituyendo $Q = 96$ cal, $R = 10$ ohmios y $t = 10$ s: $0,24 \\times 10 \\times 10 = 24$, $\\frac{96}{24} = 4$, y $\\sqrt{4} = 2$ A. El distractor 4 A olvida la raíz cuadrada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al circular 5 A durante 8 s por un conductor, se disipan 240 cal. El valor de la resistencia del conductor es",
+      "opts": [
+        "3 ohmios",
+        "4 ohmios",
+        "10 ohmios",
+        "8 ohmios",
+        "5 ohmios"
+      ],
+      "correct": 4,
+      "explicacion": "De $Q = 0,24 \\times I^2 \\times R \\times t$ se despeja $R = \\frac{Q}{0,24 \\times I^2 \\times t}$. Sustituyendo: $5^2 = 25$, $25 \\times 8 = 200$, $0,24 \\times 200 = 48$, y $R = \\frac{240}{48} = 5$ ohmios."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor de 15 ohmios conduce 2 A hasta disipar exactamente 144 cal. El tiempo transcurrido en este proceso es",
+      "opts": [
+        "5 s",
+        "8 s",
+        "20 s",
+        "12 s",
+        "10 s"
+      ],
+      "correct": 4,
+      "explicacion": "Despejando $t$: $t = \\frac{Q}{0,24 \\times I^2 \\times R}$. Sustituyendo $Q = 144$ cal, $I = 2$ A y $R = 15$ ohmios: $2^2 = 4$, $4 \\times 15 = 60$, $0,24 \\times 60 = 14,4$, y $t = \\frac{144}{14,4} = 10$ s."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante pregunta por qué la fórmula del calor en calorías lleva el coeficiente 0,24 en lugar de 1. La explicación correcta es que",
+      "opts": [
+        "1 joule equivale a 4,18 calorías",
+        "1 caloría equivale a 4,18 joules",
+        "el tiempo se mide en minutos",
+        "la resistencia se divide entre 4",
+        "la potencia se multiplica por 0,24"
+      ],
+      "correct": 1,
+      "explicacion": "Como 1 caloría equivale a 4,18 joules, cada joule disipado equivale aproximadamente a $1 \\div 4,18 = 0,24$ calorías. Las demás opciones invierten la equivalencia o confunden unidades."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al calcular calor por efecto Joule, un estudiante reemplaza la corriente en amperios, la resistencia en ohmios y el tiempo en minutos. Su resultado saldrá erróneo porque",
+      "opts": [
+        "la resistencia debe ir en vatios",
+        "el tiempo debe ir en segundos",
+        "la corriente debe ir en voltios",
+        "el calor se calcula sin tiempo",
+        "el factor 0,24 requiere horas"
+      ],
+      "correct": 1,
+      "explicacion": "Tanto $Q = I^2 \\times R \\times t$ como $Q = 0,24 \\times I^2 \\times R \\times t$ exigen corriente en amperios, resistencia en ohmios y tiempo en segundos. Usar minutos multiplica erróneamente el resultado."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una cocina industrial se selecciona un equipo cuyo objetivo útil es calentar alimentos mediante el paso de corriente por una resistencia. El artefacto que aprovecha el efecto Joule es",
+      "opts": [
+        "un horno eléctrico",
+        "un cable de prueba frío",
+        "una pila sin circuito",
+        "un voltímetro ideal",
+        "un imán permanente"
+      ],
+      "correct": 0,
+      "explicacion": "El horno eléctrico es una aplicación directa del efecto Joule, pues busca aprovechar el calor que desprende una resistencia al ser atravesada por corriente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un aparato doméstico emplea el enrojecimiento de un conductor resistivo al circular corriente para dorar pan en pocos segundos. Dicho dispositivo ejemplifica el efecto Joule en",
+      "opts": [
+        "tostadoras",
+        "brújulas",
+        "balanzas",
+        "relojes mecánicos",
+        "termómetros de vidrio"
+      ],
+      "correct": 0,
+      "explicacion": "Las tostadoras aprovechan específicamente el calentamiento de un conductor resistivo debido al paso de corriente eléctrica (efecto Joule)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Durante el invierno se instala un equipo en una habitación cuya resistencia transforma directamente la energía eléctrica en calor ambiental:\nI. Es una aplicación del efecto Joule.\nII. Aprovecha los choques de electrones con moléculas.\nIII. Transforma calor en energía eléctrica.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Los calentadores eléctricos aplican el efecto Joule (I correcto), aprovechando los choques electrónicos que ceden energía cinética y elevan la temperatura (II correcto). El enunciado III invierte la transformación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un hogar se requiere elevar rápidamente la temperatura del agua utilizando una resistencia interna energizada. El artefacto que cumple esa función por efecto Joule es",
+      "opts": [
+        "un interruptor",
+        "un cable desconectado",
+        "una cinta aislante",
+        "un enchufe plástico",
+        "una ducha eléctrica"
+      ],
+      "correct": 4,
+      "explicacion": "Las duchas eléctricas contienen una resistencia que libera calor al paso de la corriente por efecto Joule, elevando la temperatura del agua."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller metalúrgico se necesita un equipo industrial que genere gran cantidad de calor mediante el paso de corriente eléctrica. La aplicación correspondiente del efecto Joule es",
+      "opts": [
+        "las soldadoras",
+        "las escuadras",
+        "los calibradores",
+        "los niveles de agua",
+        "las prensas manuales"
+      ],
+      "correct": 0,
+      "explicacion": "Las soldadoras son equipos industriales que aprovechan la elevada cantidad de calor producida por el efecto Joule cuando circula corriente eléctrica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una vivienda operan un foco, un calentador y un ventilador. Según el comportamiento energético de los artefactos eléctricos, se afirma que",
+      "opts": [
+        "solo producen calor útil",
+        "destruyen la energía recibida",
+        "transforman energía en luz, calor o movimiento",
+        "funcionan sin consumir energía eléctrica",
+        "convierten toda corriente en voltaje"
+      ],
+      "correct": 2,
+      "explicacion": "Según el tipo de dispositivo, los artefactos convierten la energía eléctrica recibida en luz, calor o movimiento útil. Los distractores restringen falsamente la transformación o contradicen la conservación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una plancha muestra en su placa la inscripción 1100 W. Esta «potencia nominal» indica específicamente",
+      "opts": [
+        "la resistencia máxima del cable",
+        "la energía acumulada en un mes",
+        "el consumo en condiciones normales de diseño",
+        "la corriente mínima de arranque",
+        "el calor perdido cuando está apagada"
+      ],
+      "correct": 2,
+      "explicacion": "La potencia nominal especifica la energía por segundo que un aparato eléctrico fue diseñado para consumir cuando se conecta al voltaje adecuado (condiciones normales de diseño)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se comparan dos bombillas incandescentes diseñadas para el mismo voltaje: la bombilla A indica 100 W y la bombilla B indica 40 W. Respecto a su desempeño, se concluye que",
+      "opts": [
+        "B brilla más y consume más",
+        "ambas producen el mismo brillo",
+        "A brilla más y consume más",
+        "A brilla menos y consume más",
+        "B brilla más y consume menos"
+      ],
+      "correct": 2,
+      "explicacion": "En una bombilla incandescente, una mayor potencia implica transformar más energía por segundo, generando tanto un brillo más intenso como un mayor consumo eléctrico. Por ello A supera a B en ambos aspectos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un calentador puramente resistivo de 110 ohmios se conecta a una toma doméstica de voltaje fijo igual a 220 V. La potencia eléctrica que desarrolla es",
+      "opts": [
+        "220 W",
+        "330 W",
+        "440 W",
+        "550 W",
+        "880 W"
+      ],
+      "correct": 2,
+      "explicacion": "Con voltaje fijo, un resistor usa $P = \\frac{V^2}{R}$. Sustituyendo $V = 220$ V y $R = 110$ ohmios: $P = \\frac{220^2}{110} = \\frac{48\\,400}{110} = 440$ W. Los distractores provienen de simplificaciones erróneas (como 220 ÷ 110 × 110)."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un taladro eléctrico especifica una potencia de $1,5\\text{ kW}$. Si opera de manera continua durante 10 s, la cantidad total de trabajo eléctrico realizado en joules es",
+      "opts": [
+        "1500 J",
+        "7500 J",
+        "15 000 J",
+        "25 000 J",
+        "150 000 J"
+      ],
+      "correct": 2,
+      "explicacion": "1) Se convierte la potencia de kW a vatios: $1,5\\text{ kW} = 1,5 \\times 1000 = 1500\\text{ W}$. 2) De la definición $P = \\frac{W}{t}$ se despeja $W = P \\times t$. 3) Sustituyendo $P = 1500\\text{ W}$ y $t = 10\\text{ s}$: $W = 1500 \\times 10 = 15\\,000\\text{ J}$. 4) Se verifica que $1\\text{ W} \\times 1\\text{ s} = 1\\text{ J}$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Una lámpara de corriente continua opera a 20 V con una corriente de 5 A durante 6 s. Evalúa las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La potencia desarrollada es 100 W.",
+          "correct": true
+        },
+        {
+          "texto": "Equivale a $0,1\\text{ kW}$.",
+          "correct": true
+        },
+        {
+          "texto": "La energía consumida en 6 s es 25 J.",
+          "correct": false
+        },
+        {
+          "texto": "Cada segundo transforma 100 J de energía.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1) Con $P = V \\times I = 20 \\times 5 = 100\\text{ W}$ (proposición 1 verdadera). 2) Dividiendo entre 1000: $100\\text{ W} = 0,1\\text{ kW}$ (proposición 2 verdadera). 3) La energía es $E = P \\times t = 100 \\times 6 = 600\\text{ J}$, no 25 J (proposición 3 falsa). 4) Por definición, 100 W equivalen a 100 J/s (proposición 4 verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En un resistor que cumple la ley de Ohm, al duplicar la corriente manteniendo fija la resistencia, la potencia aumenta ___1___ veces y el calor disipado en un mismo tiempo aumenta ___2___ veces.",
+      "opts": [
+        [
+          "dos",
+          "dos"
+        ],
+        [
+          "dos",
+          "cuatro"
+        ],
+        [
+          "cuatro",
+          "cuatro"
+        ],
+        [
+          "cuatro",
+          "dos"
+        ],
+        [
+          "ocho",
+          "cuatro"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1) La potencia en un resistor cumple $P = I^2 \\times R$; si $I$ se duplica, $(2I)^2 R = 4I^2 R$, aumentando cuatro veces. 2) El calor por efecto Joule es $Q = I^2 \\times R \\times t$; al depender también de $I^2$, en igual tiempo $t$ igualmente aumenta cuatro veces."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada magnitud o dispositivo de la columna A con su expresión o aplicación correspondiente de la columna B:",
+      "columnaA": [
+        "1. Kilovatio-hora (kWh)",
+        "2. Ducha eléctrica",
+        "3. Potencia nominal de una bombilla"
+      ],
+      "columnaB": [
+        "a) Energía de 1 kW durante 1 hora",
+        "b) Mayor valor genera más brillo",
+        "c) Aplica efecto Joule para calentar"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 1,
+      "explicacion": "1) El kilovatio-hora equivale a la energía de 1 kW actuando 1 hora (1a). 2) La ducha eléctrica transforma energía eléctrica en calor mediante efecto Joule (2c). 3) En una bombilla incandescente, mayor potencia nominal produce más brillo (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante analiza un circuito de corriente continua con un resistor conectado a una batería.\nI. La potencia es una magnitud escalar.\nII. Si el elemento cumple la ley de Ohm, puede usarse $P = \\frac{V^2}{R}$.\nIII. El calor disipado depende linealmente de la corriente $I$.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1) La potencia eléctrica es escalar porque deriva de trabajo y tiempo (I correcto). 2) Para un resistor que cumple la ley de Ohm es válida $P = \\frac{V^2}{R}$ (II correcto). 3) Según la ley de Joule, el calor depende de $I^2$, no linealmente de $I$ (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor conectado a una fuente de corriente continua consume 100 W cuando circula una corriente de 5 A. A partir de esta información, la resistencia eléctrica del elemento es",
+      "opts": [
+        "2 ohmios",
+        "4 ohmios",
+        "5 ohmios",
+        "10 ohmios",
+        "20 ohmios"
+      ],
+      "correct": 1,
+      "explicacion": "1) De $P = V \\times I$ se despeja $V = \\frac{P}{I} = \\frac{100}{5} = 20\\text{ V}$. 2) Alternativamente, de $P = I^2 \\times R$ se despeja $R = \\frac{P}{I^2} = \\frac{100}{5^2} = \\frac{100}{25} = 4$ ohmios. 3) Verificando con $V^2 ÷ P$: $20^2 ÷ 100 = 400 ÷ 100 = 4$ ohmios."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un horno eléctrico de 2000 W funciona durante 2 horas continuas. Analiza las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Su potencia equivale a 2 kW.",
+          "correct": true
+        },
+        {
+          "texto": "El consumo total es de 4 kWh.",
+          "correct": true
+        },
+        {
+          "texto": "La energía equivale a $7\\,200\\,000$ J.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1) Convirtiendo a kilovatios: $2000 ÷ 1000 = 2\\text{ kW}$ (verdadera). 2) Multiplicando potencia por tiempo en horas: $2\\text{ kW} \\times 2\\text{ h} = 4\\text{ kWh}$ (verdadera). 3) En joules: $4 \\times 3\\,600\\,000 = 14\\,400\\,000\\text{ J}$, no $7\\,200\\,000$ J (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular el calor disipado en calorías mediante $Q = 0,24 \\times I^2 \\times R \\times t$, la corriente se expresa en ___1___, el tiempo en ___2___ y el factor 0,24 surge de que 1 cal equivale a ___3___ J.",
+      "opts": [
+        [
+          "voltios",
+          "segundos",
+          "4,18"
+        ],
+        [
+          "amperios",
+          "minutos",
+          "4,18"
+        ],
+        [
+          "amperios",
+          "segundos",
+          "4,18"
+        ],
+        [
+          "amperios",
+          "segundos",
+          "0,24"
+        ],
+        [
+          "ohmios",
+          "segundos",
+          "4,18"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1) En la ley de Joule, la corriente $I$ debe ir en amperios. 2) El tiempo $t$ debe expresarse en segundos. 3) El factor 0,24 cal/J resulta de que $1\\text{ cal} = 4,18\\text{ J}$, por lo que $1 \\div 4,18 \\approx 0,24$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación de cálculo eléctrico de la columna A con la expresión más directa de la columna B:",
+      "columnaA": [
+        "1. Hallar voltaje desde potencia y resistencia",
+        "2. Hallar corriente desde potencia y voltaje",
+        "3. Hallar resistencia desde potencia y corriente"
+      ],
+      "columnaB": [
+        "a) $I = \\frac{P}{V}$",
+        "b) $R = \\frac{P}{I^2}$",
+        "c) $V = \\sqrt{P \\times R}$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1) De $P = \\frac{V^2}{R}$ se despeja $V = \\sqrt{P \\times R}$ (1c). 2) De $P = V \\times I$ se despeja $I = \\frac{P}{V}$ (2a). 3) De $P = I^2 \\times R$ se despeja $R = \\frac{P}{I^2}$ (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un resistor de 50 ohmios se conecta a una fuente de voltaje fijo de 100 V durante 30 s. La energía eléctrica total consumida por el resistor en joules es",
+      "opts": [
+        "600 J",
+        "3000 J",
+        "4500 J",
+        "6000 J",
+        "9000 J"
+      ],
+      "correct": 3,
+      "explicacion": "1) Primero se halla la potencia con $P = \\frac{V^2}{R} = \\frac{100^2}{50} = \\frac{10\\,000}{50} = 200\\text{ W}$. 2) Luego se calcula la energía eléctrica mediante $E = P \\times t = 200 \\times 30 = 6000\\text{ J}$. 3) Se verifica que la unidad $\\text{W} \\times \\text{s}$ equivale a J."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Por una tostadora de 10 ohmios circula una corriente de 2 A durante 5 s.\nI. La potencia disipada es 40 W.\nII. El calor liberado es 200 J.\nIII. El calor liberado equivale a 48 cal.\nIV. La energía consumida es 200 W.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "I y II",
+        "II y III",
+        "I, II y III",
+        "I, III y IV",
+        "II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1) Potencia: $P = I^2 \\times R = 2^2 \\times 10 = 40\\text{ W}$ (I correcto). 2) Calor en joules: $Q = P \\times t = 40 \\times 5 = 200\\text{ J}$ (II correcto). 3) En calorías: $Q = 0,24 \\times 200 = 48\\text{ cal}$ (III correcto). 4) IV es falso porque la energía se mide en joules, no en vatios."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Dos bombillas incandescentes se conectan por separado a una misma red fija de 200 V. La bombilla X tiene 40 ohmios de resistencia y la bombilla Y tiene 80 ohmios. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "La bombilla X desarrolla 1000 W.",
+          "correct": true
+        },
+        {
+          "texto": "La bombilla Y desarrolla 500 W.",
+          "correct": true
+        },
+        {
+          "texto": "La bombilla Y produce más brillo.",
+          "correct": false
+        },
+        {
+          "texto": "La bombilla X consume más energía por segundo.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1) Para X: $P_X = \\frac{200^2}{40} = 1000\\text{ W}$ (verdadera). 2) Para Y: $P_Y = \\frac{200^2}{80} = 500\\text{ W}$ (verdadera). 3) Como mayor potencia genera más brillo, X brilla más que Y (proposición 3 falsa). 4) Al tener mayor potencia, X transforma más energía por segundo (verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el efecto Joule, los electrones ___1___ con las moléculas del conductor, cediendo energía cinética que eleva su ___2___; esto transforma energía eléctrica en ___3___.",
+      "opts": [
+        [
+          "chocan",
+          "temperatura",
+          "calor"
+        ],
+        [
+          "chocan",
+          "resistencia",
+          "voltaje"
+        ],
+        [
+          "giran",
+          "temperatura",
+          "calor"
+        ],
+        [
+          "chocan",
+          "temperatura",
+          "corriente"
+        ],
+        [
+          "oscilan",
+          "potencia",
+          "calor"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "El mecanismo microscópico del efecto Joule consiste en que los electrones chocan con las moléculas del conductor, transfieren energía cinética elevando la temperatura del material y transforman energía eléctrica en calor."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada situación física de la columna A con la unidad que corresponde al resultado pedido en la columna B:",
+      "columnaA": [
+        "1. Rapidez con que una lámpara usa energía",
+        "2. Energía registrada mensualmente en casa",
+        "3. Calor disipado usando el factor 0,24"
+      ],
+      "columnaB": [
+        "a) calorías (cal)",
+        "b) kilovatio-hora (kWh)",
+        "c) vatios (W)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1) La rapidez de consumo energético es potencia eléctrica, medida en vatios (1c). 2) El consumo doméstico se registra en kilovatios-hora (2b). 3) La ley de Joule con factor 0,24 entrega el calor en calorías (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un calentador eléctrico de 10 ohmios disipa 240 cal durante 4 s de uso continuo. Con esta evidencia, la potencia eléctrica que desarrolla el calentador es",
+      "opts": [
+        "60 W",
+        "100 W",
+        "150 W",
+        "250 W",
+        "500 W"
+      ],
+      "correct": 3,
+      "explicacion": "1) De $Q = 0,24 \\times I^2 \\times R \\times t$, se despeja $I = \\sqrt{\\frac{Q}{0,24 \\times R \\times t}}$. 2) Sustituyendo $Q = 240$ cal, $R = 10$ ohmios y $t = 4$ s: $I = \\sqrt{\\frac{240}{9,6}} = \\sqrt{25} = 5\\text{ A}$. 3) Calculando la potencia: $P = I^2 \\times R = 5^2 \\times 10 = 250\\text{ W}$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un artefacto de $1,2\\text{ kW}$ funciona conectado a 240 V en corriente continua durante 50 s.\nI. Su potencia equivale a 1200 W.\nII. La corriente que circula es 5 A.\nIII. La energía total consumida es 60 000 J.\nIV. Su potencia equivale a $1,2\\text{ MW}$.\n¿Cuáles son correctas?",
+      "opts": [
+        "Solo I y II",
+        "Solo II y III",
+        "I, II y III",
+        "I, III y IV",
+        "II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1) $1,2\\text{ kW} = 1200\\text{ W}$ (I correcto). 2) $I = \\frac{P}{V} = \\frac{1200}{240} = 5\\text{ A}$ (II correcto). 3) $E = P \\times t = 1200 \\times 50 = 60\\,000\\text{ J}$ (III correcto). 4) IV es falso porque $1,2\\text{ MW}$ son $1\\,200\\,000$ W."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un equipo resistivo de 300 W opera a 30 V en corriente continua durante 10 s. Evalúa las proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "Circula una corriente de 10 A.",
+          "correct": true
+        },
+        {
+          "texto": "Su resistencia eléctrica es de 3 ohmios.",
+          "correct": true
+        },
+        {
+          "texto": "El calor liberado equivale a 720 cal.",
+          "correct": true
+        },
+        {
+          "texto": "En 10 s realiza 30 J de trabajo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1) $I = \\frac{P}{V} = \\frac{300}{30} = 10\\text{ A}$ (verdadera). 2) $R = \\frac{P}{I^2} = \\frac{300}{100} = 3$ ohmios (verdadera). 3) Energía $E = 300 \\times 10 = 3000\\text{ J}$; calor $Q = 0,24 \\times 3000 = 720\\text{ cal}$ (verdadera). 4) El trabajo es 3000 J, no 30 J (falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Si dos bombillas incandescentes se diseñan para el mismo voltaje fijo, la que tiene ___1___ resistencia disipa mayor potencia según $P = \\frac{V^2}{R}$, produciendo más ___2___ y mayor ___3___.",
+      "opts": [
+        [
+          "menor",
+          "brillo",
+          "consumo"
+        ],
+        [
+          "mayor",
+          "brillo",
+          "consumo"
+        ],
+        [
+          "menor",
+          "calor",
+          "voltaje"
+        ],
+        [
+          "mayor",
+          "tiempo",
+          "consumo"
+        ],
+        [
+          "menor",
+          "corriente",
+          "brillo"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "Según $P = \\frac{V^2}{R}$, a voltaje fijo la potencia es inversamente proporcional a la resistencia. Por ello, menor resistencia produce mayor potencia, lo que en una bombilla incandescente genera más brillo y mayor consumo eléctrico."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada cambio en un resistor de la columna A con la consecuencia correcta en la columna B:",
+      "columnaA": [
+        "1. Reducir el tiempo de uso a la mitad",
+        "2. Duplicar el voltaje con resistencia fija",
+        "3. Pasar de vatios a kilovatios"
+      ],
+      "columnaB": [
+        "a) Dividir el valor entre 1000",
+        "b) La energía consumida se reduce a la mitad",
+        "c) La potencia se cuadruplica"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2c - 3b",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2b - 3c"
+      ],
+      "correct": 0,
+      "explicacion": "1) Como $E = P \\times t$, al reducir $t$ a la mitad la energía se reduce a la mitad (1b). 2) De $P = \\frac{V^2}{R}$, duplicar $V$ eleva $V^2$ por 4, cuadruplicando la potencia (2c). 3) Como $1\\text{ kW} = 1000\\text{ W}$, convertir a kW exige dividir entre 1000 (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una resistencia conectada a 100 V fijos consume $0,01\\text{ kWh}$ durante 180 s de funcionamiento continuo. El valor de la resistencia eléctrica del dispositivo es",
+      "opts": [
+        "20 ohmios",
+        "40 ohmios",
+        "50 ohmios",
+        "100 ohmios",
+        "200 ohmios"
+      ],
+      "correct": 2,
+      "explicacion": "1) Se convierte la energía a joules: $0,01 \\times 3\\,600\\,000 = 36\\,000\\text{ J}$. 2) Se obtiene la potencia: $P = \\frac{E}{t} = \\frac{36\\,000}{180} = 200\\text{ W}$. 3) Con voltaje fijo, se despeja $R$ de $P = \\frac{V^2}{R}$: $R = \\frac{100^2}{200} = \\frac{10\\,000}{200} = 50$ ohmios."
+    }
+  ]
+}

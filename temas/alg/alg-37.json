@@ -1,0 +1,972 @@
+{
+  "curso": "Álgebra",
+  "tema": "Inecuaciones logarítmicas",
+  "glosario": {
+    "inecuación logarítmica": "Desigualdad con incógnita en argumento o base.",
+    "argumento": "Expresión positiva a la que aplica logaritmo.",
+    "base": "Número positivo distinto de uno del logaritmo.",
+    "conjunto solución": "Intersección del dominio con la desigualdad obtenida.",
+    "logaritmo decimal": "Logaritmo cuya base es el número diez.",
+    "logaritmo neperiano": "Logaritmo cuya base es el número e.",
+    "base variable": "Base logarítmica que contiene la incógnita.",
+    "cambio de variable": "Sustitución auxiliar para simplificar una expresión."
+  },
+  "theory": [
+    {
+      "titulo": "Definición",
+      "puntos": [
+        {
+          "texto": "La «inecuación logarítmica» ubica la incógnita en el argumento o base.",
+          "explicacion": "Esta ubicación distingue este tipo de desigualdad frente a otras expresiones algebraicas, porque obliga a considerar las restricciones propias de los logaritmos antes de determinar los valores válidos."
+        }
+      ]
+    },
+    {
+      "titulo": "Condiciones de existencia",
+      "puntos": [
+        {
+          "texto": "Todo «argumento» debe ser estrictamente positivo en los reales.",
+          "explicacion": "Esta condición define el dominio válido de la expresión y se plantea siempre sobre la inecuación original para evitar valores donde el logaritmo carezca de sentido real."
+        },
+        {
+          "texto": "Toda «base» debe ser positiva y distinta de uno.",
+          "explicacion": "Junto con la positividad del argumento, garantiza que la operación logarítmica esté definida correctamente dentro del conjunto de los números reales."
+        },
+        {
+          "texto": "Los logaritmos de números negativos o cero no existen.",
+          "explicacion": "Por esta razón, cualquier valor que anule o vuelva negativo al argumento queda descartado aunque satisfaga la desigualdad algebraica obtenida después."
+        },
+        {
+          "texto": "El «conjunto solución» intersecta el dominio con la desigualdad obtenida.",
+          "explicacion": "La intersección resulta necesaria porque un intervalo puede cumplir la relación algebraica resultante pero quedar fuera de las restricciones de existencia planteadas para la incógnita."
+        }
+      ]
+    },
+    {
+      "titulo": "Base mayor que uno",
+      "puntos": [
+        {
+          "texto": "Con $b > 1$, $\\log_b(f(x)) < \\log_b(g(x))$ equivale a $f(x) < g(x)$.",
+          "explicacion": "Se aplica cuando ambos miembros presentan logaritmos de la misma base mayor que uno; al retirar los logaritmos, los argumentos conservan el sentido de la desigualdad original."
+        },
+        {
+          "texto": "Con $b > 1$, la función logarítmica crece y conserva el sentido.",
+          "explicacion": "Ese comportamiento creciente explica por qué eliminar el operador logarítmico no altera la dirección de la desigualdad al comparar dos argumentos positivos."
+        },
+        {
+          "texto": "La comparación exige $f(x) > 0$ y $g(x) > 0$ simultáneamente.",
+          "explicacion": "Aunque la desigualdad principal indique cuál expresión es mayor, el argumento menor también debe mantenerse positivo para asegurar la existencia de ambos logaritmos."
+        }
+      ]
+    },
+    {
+      "titulo": "Base entre 0 y 1",
+      "puntos": [
+        {
+          "texto": "Con $0 < b < 1$, $\\log_b(f(x)) < \\log_b(g(x))$ equivale a $f(x) > g(x)$.",
+          "explicacion": "Se aplica cuando ambos lados comparten una base entre cero y uno; al eliminar los logaritmos, el sentido de la desigualdad se invierte para mantener la equivalencia."
+        },
+        {
+          "texto": "Con $0 < b < 1$, la función logarítmica decrece e invierte sentido.",
+          "explicacion": "Al ser decreciente, a un mayor valor del logaritmo le corresponde un argumento menor, lo cual sustenta el cambio obligatorio de dirección al comparar argumentos."
+        },
+        {
+          "texto": "La comparación exige $f(x) > 0$ y $g(x) > 0$ simultáneamente.",
+          "explicacion": "Aunque el sentido de la desigualdad cambie, ningún argumento puede ser cero ni negativo, por lo que ambas restricciones de existencia se intersectan con el resultado."
+        }
+      ]
+    },
+    {
+      "titulo": "Comparación con número real",
+      "puntos": [
+        {
+          "texto": "Con $b > 1$, $\\log_b(f(x)) < c$ equivale a $f(x) < b^c$.",
+          "explicacion": "Se aplica cuando un logaritmo se compara con una constante real $c$; al despejar con una base mayor que uno, la desigualdad conserva su sentido original."
+        },
+        {
+          "texto": "Con $0 < b < 1$, $\\log_b(f(x)) < c$ equivale a $f(x) > b^c$.",
+          "explicacion": "El despeje frente a la constante real $c$ invierte el sentido de la desigualdad porque una base entre cero y uno produce un comportamiento decreciente."
+        },
+        {
+          "texto": "El despeje ante un número real exige siempre $f(x) > 0$.",
+          "explicacion": "Como la potencia $b^c$ solo establece una cota de comparación, añadir la positividad del argumento evita admitir valores nulos o negativos."
+        },
+        {
+          "texto": "El despeje usa la relación inversa con la potenciación.",
+          "explicacion": "Esta relación permite pasar de una desigualdad con logaritmo a una comparación directa entre el argumento y la potencia formada por la base y la constante."
+        },
+        {
+          "texto": "El «logaritmo decimal» tiene base 10 en los reales.",
+          "explicacion": "Como su base diez es mayor que uno, mantiene el sentido de la desigualdad al compararlo con un número real o con otro logaritmo decimal."
+        },
+        {
+          "texto": "El «logaritmo neperiano» tiene base $e$ en los reales.",
+          "explicacion": "Reconocer su base permite ubicarlo dentro de las reglas de comparación correspondientes antes de despejar el argumento o aplicar la relación inversa."
+        },
+        {
+          "texto": "Con $b > 1$, un logaritmo positivo exige argumento mayor que uno.",
+          "explicacion": "Este caso límite aparece al comparar la expresión logarítmica con cero, ya que cualquier base positiva elevada a cero da uno."
+        }
+      ]
+    },
+    {
+      "titulo": "Incógnita en la base",
+      "puntos": [
+        {
+          "texto": "La «base variable» obliga a separar en dos casos independientes.",
+          "explicacion": "Se aplica cuando la incógnita figura en la base y no se sabe de antemano si el logaritmo presenta un comportamiento creciente o decreciente."
+        },
+        {
+          "texto": "En el primer caso, $b > 1$ mantiene el sentido.",
+          "explicacion": "Se analiza bajo la suposición de que la base supera uno, conservando la dirección original de la desigualdad entre argumentos o potencias."
+        },
+        {
+          "texto": "En el segundo caso, $0 < b < 1$ invierte el sentido.",
+          "explicacion": "Se analiza suponiendo que la base se halla entre cero y uno, lo cual obliga a invertir la dirección de la desigualdad al retirar los logaritmos."
+        },
+        {
+          "texto": "Cada caso se intersecta con los argumentos estrictamente positivos.",
+          "explicacion": "Solo se conservan los valores que satisfacen simultáneamente la condición de la base elegida en ese caso y la positividad de todos los argumentos."
+        }
+      ]
+    },
+    {
+      "titulo": "Cambio de variable",
+      "puntos": [
+        {
+          "texto": "Un «cambio de variable» $t = \\log_b(x)$ transforma la expresión.",
+          "explicacion": "Se aplica cuando el mismo logaritmo aparece repetido o afectado por exponentes, facilitando su manipulación sin modificar las restricciones originales de la incógnita."
+        },
+        {
+          "texto": "La sustitución convierte la expresión en desigualdad lineal o cuadrática.",
+          "explicacion": "Funciona porque reemplaza la parte logarítmica por una incógnita auxiliar que permite resolverla como una inecuación algebraica conocida."
+        }
+      ]
+    },
+    {
+      "titulo": "Propiedades de simplificación",
+      "puntos": [
+        {
+          "texto": "Las propiedades de producto, cociente y potencia simplifican logaritmos.",
+          "explicacion": "Se utilizan para agrupar varios términos logarítmicos o reducir su estructura hasta obtener una forma comparable según el valor de la base."
+        },
+        {
+          "texto": "Las restricciones de existencia se plantean sobre la expresión original.",
+          "explicacion": "Aplicar propiedades puede alterar el dominio aparente de la expresión, por lo que las condiciones de positividad deben fijarse antes de simplificar la desigualdad."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un estudiante clasifica expresiones antes de resolverlas y observa las desigualdades $\\log_2(3) + x > 5$, $x^2 - 4 < 0$, $\\log_x(9) \\ge 2$ y $2^x > 8$. La expresión que corresponde a una inecuación logarítmica es",
+      "opts": [
+        "$\\log_x(9) \\ge 2$",
+        "$\\log_2(3) + x > 5$",
+        "$2^x > 8$",
+        "$x^2 - 4 < 0$",
+        "ninguna de las anteriores"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: se comparan cuatro desigualdades distintas. 2. Relación: una inecuación logarítmica ubica la incógnita dentro del argumento o en la base del logaritmo. 3. Análisis: en $\\log_x(9) \\ge 2$, la variable $x$ está en la base, por lo que sí es logarítmica. 4. Descarte: en $\\log_2(3) + x > 5$, el logaritmo es solo una constante numérica; $2^x > 8$ es exponencial y $x^2 - 4 < 0$ es cuadrática. 5. Errores: elegir $\\log_2(3) + x > 5$ confunde la presencia del símbolo con que afecte a la variable."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para estudiar la concentración de una solución se plantea la expresión $\\log_3(2x - 6) < 4$. El conjunto de valores de $x$ que garantiza la existencia real del argumento es",
+      "opts": [
+        "$x \\ge 3$",
+        "$x > 3$",
+        "$x > 6$",
+        "$x < 3$",
+        "$x \\ne 3$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: el argumento del logaritmo es $2x - 6$. 2. Relación: todo argumento debe ser estrictamente positivo ($> 0$) en los reales. 3. Operación: $2x - 6 > 0$, entonces $2x > 6$ y $x > 3$. 4. Validez: para $x > 3$ el argumento es positivo. 5. Errores: $x \\ge 3$ incluye al cero; $x > 6$ omite dividir entre 2; $x < 3$ invierte el signo; $x \\ne 3$ permite valores negativos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al modelar un índice de crecimiento mediante $\\log_{x-2}(16) > 2$, el conjunto de valores reales que puede tomar $x$ para que la base sea válida es",
+      "opts": [
+        "$x > 2$",
+        "$x > 2$ y $x \\ne 2$",
+        "$x > 2$ y $x \\ne 3$",
+        "$x \\ge 2$ y $x \\ne 3$",
+        "$x > 0$ y $x \\ne 1$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: la base del logaritmo es $x - 2$. 2. Relación: toda base debe ser positiva y distinta de uno. 3. Operaciones: $x - 2 > 0$ da $x > 2$; además $x - 2 \\ne 1$ da $x \\ne 3$. 4. Validez: con $x > 2$ y $x \\ne 3$ la base es válida. 5. Errores: $x > 2$ olvida excluir la base uno; $x \\ge 2$ admite base cero; $x > 0$ y $x \\ne 1$ aplica la restricción sin restar 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras operar una inecuación logarítmica cuyo argumento es $x - 5$, se obtiene preliminarmente el intervalo $\\langle 1; 9 \\rangle$. Al evaluar las posibles respuestas $x = 2$, $x = 5$ y $x = 7$, la decisión correcta sobre dichos valores es",
+      "opts": [
+        "aceptar los tres valores reales",
+        "descartar únicamente el valor dos",
+        "aceptar cinco y también siete",
+        "aceptar únicamente el valor siete",
+        "descartar los tres valores reales"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: argumento $x - 5$ y candidatos $2$, $5$ y $7$. 2. Relación: los logaritmos de números negativos o cero no existen. 3. Evaluación: para $x = 2$, el argumento es $-3$; para $x = 5$, es $0$; para $x = 7$, es $2$. 4. Validez: solo $x = 7$ produce un argumento positivo. 5. Errores: aceptar cinco admite el logaritmo de cero; aceptar dos admite un argumento negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver una inecuación logarítmica se halló que el dominio de existencia es $\\langle 2; +\\infty \\rangle$ y la desigualdad resultante da $\\langle -\\infty; 6]$. Respecto al conjunto solución, analice:\nI. Incluye el valor $x = 0$.\nII. Se obtiene con $\\langle 2; +\\infty \\rangle \\cap \\langle -\\infty; 6]$.\nIII. Es el intervalo $\\langle 2; 6]$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "II y III"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: dominio $\\langle 2; +\\infty \\rangle$ y desigualdad $\\langle -\\infty; 6]$. 2. Relación: el conjunto solución intersecta el dominio con la desigualdad obtenida. 3. Operación: $\\langle 2; +\\infty \\rangle \\cap \\langle -\\infty; 6] = \\langle 2; 6]$. 4. Evaluación: I es falsa porque $0$ no pertenece al dominio; II y III son verdaderas. 5. Errores: incluir I confunde intersección con unión o ignora el dominio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para comparar dos niveles de intensidad sonora se tiene $\\log_5(2x + 1) < \\log_5(x + 7)$. Considerando la propiedad de igual base mayor que uno, la desigualdad directa entre los argumentos es",
+      "opts": [
+        "$2x + 1 < x + 7$",
+        "$2x + 1 > x + 7$",
+        "$2x + 1 = x + 7$",
+        "$2x + 1 \\le x + 7$",
+        "$2x + 1 < -(x + 7)$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: ambos logaritmos tienen base $b = 5 > 1$. 2. Relación: con $b > 1$, $\\log_b(f(x)) < \\log_b(g(x))$ equivale a $f(x) < g(x)$. 3. Aplicación: se retiran los logaritmos manteniendo el signo menor que, resultando $2x + 1 < x + 7$. 4. Validez: se conserva el sentido estricto. 5. Errores: invertir a $>$ aplica la regla de base entre 0 y 1; usar $\\le$ cambia desigualdad estricta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico compara dos muestras $A$ y $B$ positivas con la misma base $b = 10$ y confirma que $\\log_{10}(A) > \\log_{10}(B)$. La conclusión válida sobre ambas muestras es",
+      "opts": [
+        "la muestra $B$ es mayor",
+        "la muestra $A$ es mayor",
+        "ambas muestras son iguales",
+        "la muestra $A$ es negativa",
+        "no puede determinarse la relación"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: base $b = 10 > 1$ y $\\log_{10}(A) > \\log_{10}(B)$ con $A, B > 0$. 2. Relación: cuando $b > 1$, la función logarítmica crece y conserva el sentido. 3. Conclusión: al ser creciente, $A > B$. 4. Validez: un mayor logaritmo en base 10 corresponde a un mayor argumento. 5. Errores: concluir que $B$ es mayor aplica el comportamiento decreciente de $0 < b < 1$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al plantear $\\log_2(x - 3) < \\log_2(x + 1)$, un estudiante elimina los logaritmos y analiza las condiciones:\nI. Exigir solo $x + 1 > 0$.\nII. Exigir $x - 3 > 0$ y $x + 1 > 0$.\nIII. Usar $x > 3$ como dominio común.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: argumentos $x - 3$ y $x + 1$ con base $2 > 1$. 2. Relación: la comparación exige $f(x) > 0$ y $g(x) > 0$ simultáneamente. 3. Operación: $x - 3 > 0$ da $x > 3$ y $x + 1 > 0$ da $x > -1$; su intersección es $x > 3$. 4. Evaluación: I es falsa porque permite $x = 0$, donde $x - 3 = -3$; II y III son correctas. 5. Errores: exigir solo el mayor argumento deja indefinido al menor."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un análisis de decaimiento se obtiene $\\log_{1/3}(x + 2) < \\log_{1/3}(2x - 1)$. Al retirar los logaritmos respetando el valor de la base, la desigualdad equivalente entre argumentos es",
+      "opts": [
+        "$x + 2 < 2x - 1$",
+        "$x + 2 \\ge 2x - 1$",
+        "$x + 2 = 2x - 1$",
+        "$x + 2 > 2x - 1$",
+        "$-(x + 2) < 2x - 1$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: ambos logaritmos tienen base $b = 1/3$, que cumple $0 < b < 1$. 2. Relación: con $0 < b < 1$, $\\log_b(f(x)) < \\log_b(g(x))$ equivale a $f(x) > g(x)$. 3. Operación: se invierte el sentido de $<$ a $>$, obteniendo $x + 2 > 2x - 1$. 4. Validez: se mantiene la desigualdad estricta. 5. Errores: mantener $<$ aplica la regla de $b > 1$; usar $\\ge$ añade igualdad inexistente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos cantidades positivas $M$ y $N$ satisfacen $\\log_{0,5}(M) \\le \\log_{0,5}(N)$. Por el comportamiento de la base entre cero y uno, se cumple necesariamente que",
+      "opts": [
+        "$M < N$",
+        "$M \\le N$",
+        "$M$ es negativo",
+        "$M$ y $N$ son opuestos",
+        "$M \\ge N$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: base $b = 0,5$, es decir $0 < b < 1$, y $\\log_{0,5}(M) \\le \\log_{0,5}(N)$. 2. Relación: con $0 < b < 1$, la función logarítmica decrece e invierte sentido. 3. Conclusión: al retirar el logaritmo, $\\le$ cambia a $\\ge$, resultando $M \\ge N$. 4. Validez: conserva la posibilidad de igualdad. 5. Errores: $M \\le N$ no invierte el signo; $M < N$ cambia además el tipo de desigualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $\\log_{1/2}(4 - x) < \\log_{1/2}(x - 1)$, la intersección de las restricciones de existencia que garantiza ambos logaritmos en los reales es",
+      "opts": [
+        "$1 < x < 4$",
+        "$x > 1$",
+        "$x < 4$",
+        "$x \\ge 1$ y $x \\le 4$",
+        "$x < 1$ o $x > 4$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: argumentos $4 - x$ y $x - 1$. 2. Relación: la comparación exige $f(x) > 0$ y $g(x) > 0$ simultáneamente. 3. Operaciones: $4 - x > 0$ da $x < 4$; $x - 1 > 0$ da $x > 1$. Intersectando ambos se obtiene $1 < x < 4$. 4. Validez: en ese intervalo ambos argumentos son positivos. 5. Errores: dejar solo $x > 1$ o solo $x < 4$ omite una de las restricciones; incluir igualdad admite logaritmo de cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El tiempo $t$ en horas de cierto proceso cumple $\\log_3(t - 1) < 2$. Al despejar el argumento usando la base mayor que uno, la cota superior obtenida para $t$ es",
+      "opts": [
+        "$t < 7$",
+        "$t < 10$",
+        "$t < 9$",
+        "$t > 10$",
+        "$t < 6$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: base $b = 3 > 1$ y constante $c = 2$. 2. Relación: con $b > 1$, $\\log_b(f(x)) < c$ equivale a $f(x) < b^c$. 3. Operaciones: $t - 1 < 3^2 = 9$, luego $t < 10$. 4. Validez: al mantener el sentido se obtiene la cota superior $10$. 5. Errores: $t < 7$ calcula $3 \\times 2 + 1$; $t < 9$ olvida sumar $1$; $t > 10$ invierte el sentido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un parámetro $x$ satisface $\\log_{1/2}(x) < 3$. Aplicando la regla de despeje para una base entre cero y uno, la desigualdad resultante para $x$ es",
+      "opts": [
+        "$x < 1/8$",
+        "$x > 8$",
+        "$x > 1/8$",
+        "$x < 8$",
+        "$x > 1/6$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: base $b = 1/2$ ($0 < b < 1$) y constante $c = 3$. 2. Relación: con $0 < b < 1$, $\\log_b(f(x)) < c$ equivale a $f(x) > b^c$. 3. Operaciones: $x > (1/2)^3 = 1/8$. 4. Validez: como $1/8 > 0$, la restricción $x > 0$ queda contenida. 5. Errores: $x < 1/8$ no invierte el sentido; $x > 8$ usa exponente $-3$; $x > 1/6$ multiplica $2 \\times 3$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la inecuación $\\log_2(x - 4) < 3$ se despeja $x - 4 < 8$, resultando $x < 12$. Analice las siguientes afirmaciones:\nI. El conjunto solución es $\\langle -\\infty; 12 \\rangle$.\nII. Falta imponer la restricción $x - 4 > 0$.\nIII. El conjunto solución real es $\\langle 4; 12 \\rangle$.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: $\\log_2(x - 4) < 3$ y despeje $x < 12$. 2. Relación: el despeje ante un número real exige siempre $f(x) > 0$. 3. Operación: $x - 4 > 0$ da $x > 4$; intersectando con $x < 12$ se obtiene $\\langle 4; 12 \\rangle$. 4. Evaluación: I es falsa porque omite el dominio; II y III son correctas. 5. Errores: elegir $\\langle -\\infty; 12 \\rangle$ incluye valores donde el logaritmo no existe."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para pasar de $\\log_4(x) \\ge 2$ a una desigualdad algebraica directa entre $x$ y una potencia, la operación que fundamenta ese paso es",
+      "opts": [
+        "multiplicar $x$ por la base cuatro",
+        "dividir la constante dos entre cuatro",
+        "sumar la base con la constante",
+        "elevar el argumento al exponente dos",
+        "aplicar potenciación inversa con base cuatro"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: $\\log_4(x) \\ge 2$ con base $4 > 1$. 2. Relación: el despeje usa la relación inversa con la potenciación. 3. Operación: se escribe $x \\ge 4^2$, es decir $x \\ge 16$. 4. Validez: al ser $4 > 1$, se conserva el sentido. 5. Errores: las otras opciones confunden potenciación inversa con operaciones aritméticas o elevan el argumento en lugar de la base."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La intensidad de una señal cumple $\\log(x) \\le 2$, donde el logaritmo es decimal. El intervalo válido de valores reales para $x$ es",
+      "opts": [
+        "$0 < x \\le 100$",
+        "$0 < x \\le 20$",
+        "$x \\le 100$",
+        "$0 < x \\le 1024$",
+        "$0 < x \\le 2$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: logaritmo decimal, cuya base es $b = 10 > 1$. 2. Relación: con $b > 1$, $\\log_{10}(x) \\le 2$ equivale a $x \\le 10^2$ con $x > 0$. 3. Operación: $10^2 = 100$, por lo que $0 < x \\le 100$. 4. Validez: incluye el extremo $100$ y excluye al $0$. 5. Errores: $x \\le 100$ omite $x > 0$; $20$ multiplica $10 \\times 2$; $1024$ usa base $2$."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un modelo de enfriamiento plantea la condición $\\ln(x) < 1$ en los números reales. Identificando la base del logaritmo neperiano, la cota superior exacta para $x$ es",
+      "opts": [
+        "$10$",
+        "$e$",
+        "$1$",
+        "$2$",
+        "$e^2$"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: $\\ln(x) < 1$. 2. Relación: el logaritmo neperiano tiene base $e$, que es mayor que uno. 3. Operación: aplicando la relación inversa con potenciación, $x < e^1 = e$, junto con $x > 0$. 4. Validez: la cota superior exacta es $e$. 5. Errores: $10$ confunde neperiano con decimal; $1$ olvida la base; $e^2$ eleva al cuadrado indebidamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El indicador financiero de una empresa requiere que $\\log_3(2x - 5) > 0$. Usando directamente la condición para un logaritmo positivo con base mayor que uno, se obtiene",
+      "opts": [
+        "$x > 5/2$",
+        "$x > 2$",
+        "$x > 3$",
+        "$x < 3$",
+        "$x \\ge 3$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: base $3 > 1$ y logaritmo estrictamente positivo ($> 0$). 2. Relación: con $b > 1$, un logaritmo positivo exige argumento mayor que uno. 3. Operación: $2x - 5 > 1$, luego $2x > 6$ y $x > 3$. 4. Validez: para $x > 3$, el argumento supera a $1$ y es positivo. 5. Errores: $x > 5/2$ compara con cero en lugar de uno; $x \\ge 3$ incluye el caso igual a cero."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un alumno debe resolver $\\log_{x-1}(x + 4) > 1$ y nota que la incógnita está en la base. Respecto al planteamiento inicial, evalúe:\nI. Basta suponer que la base supera uno.\nII. Debe separarse en dos casos independientes.\nIII. La base debe ser positiva distinta de uno.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: la base es $x - 1$ (variable). 2. Relación: la base variable obliga a separar en dos casos independientes ($b > 1$ y $0 < b < 1$), respetando base positiva y distinta de uno. 3. Evaluación: I es falsa porque omite el caso $0 < x - 1 < 1$; II y III son correctas. 4. Validez: al desconocer el rango de $x$, ambos comportamientos son posibles."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar el primer caso ($b > 1$) de la inecuación $\\log_x(2x + 3) < 2$, se supone $x > 1$. La desigualdad algebraica que resulta al despejar el logaritmo es",
+      "opts": [
+        "$2x + 3 > x^2$",
+        "$2x + 3 = x^2$",
+        "$2x + 3 < 2x$",
+        "$2x + 3 \\le x^2$",
+        "$2x + 3 < x^2$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: caso $x > 1$ en $\\log_x(2x + 3) < 2$. 2. Relación: en el primer caso, $b > 1$ mantiene el sentido de la desigualdad. 3. Operación: despejando con base $x > 1$, se obtiene $2x + 3 < x^2$. 4. Validez: conserva el sentido estricto $<$. 5. Errores: $2x + 3 > x^2$ invierte el signo como si $0 < x < 1$; $2x$ confunde potencia con producto."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar el segundo caso ($0 < b < 1$) de $\\log_x(4) < 2$, se trabaja en el intervalo $0 < x < 1$. La desigualdad resultante al eliminar el logaritmo es",
+      "opts": [
+        "$4 > x^2$",
+        "$4 < x^2$",
+        "$4 > 2x$",
+        "$4 \\ge x^2$",
+        "$4 = x^2$"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: caso $0 < x < 1$ en $\\log_x(4) < 2$. 2. Relación: en el segundo caso, $0 < b < 1$ invierte el sentido de la desigualdad. 3. Operación: el signo $<$ cambia a $>$, resultando $4 > x^2$. 4. Validez: en $0 < x < 1$, $x^2$ siempre es menor que $1$, por lo que $4 > x^2$ se cumple. 5. Errores: $4 < x^2$ olvida invertir el sentido; $2x$ no aplica potenciación."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $\\log_x(x - 2) > 0$, se obtiene $x - 2 > 1$ en el caso $x > 1$ y $x - 2 < 1$ en el caso $0 < x < 1$. Sobre el segundo caso, analice:\nI. El argumento exige $x > 2$.\nII. No hay valores que cumplan ambos.\nIII. La solución del segundo caso es vacía.\nSon correctas",
+      "opts": [
+        "Solo I",
+        "I, II y III",
+        "Solo II",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos: segundo caso $0 < x < 1$ con argumento $x - 2$. 2. Relación: cada caso se intersecta con los argumentos estrictamente positivos. 3. Operación: $x - 2 > 0$ da $x > 2$; intersectando $0 < x < 1$ con $x > 2$ resulta conjunto vacío. 4. Evaluación: I, II y III son correctas. 5. Errores: descartar I o III admite valores entre $0$ y $1$ donde el argumento es negativo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $(\\log_2(x))^2 - 3\\log_2(x) + 2 < 0$, el cambio de variable adecuado para simplificar la desigualdad a una forma algebraica conocida es",
+      "opts": [
+        "$t = x^2$",
+        "$t = 2^x$",
+        "$t = \\log_2(x)$",
+        "$t = \\log_2(x^2)$",
+        "$t = 3x$"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos: la expresión repite $\\log_2(x)$ elevado al cuadrado y lineal. 2. Relación: un cambio de variable $t = \\log_b(x)$ transforma la expresión. 3. Sustitución: con $t = \\log_2(x)$ se obtiene $t^2 - 3t + 2 < 0$. 4. Validez: reduce directamente la expresión repetida. 5. Errores: $t = \\log_2(x^2)$ equivale a $2\\log_2(x)$, no al cuadrado del logaritmo; $t = 2^x$ es la función inversa."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tras aplicar $t = \\log_3(x)$ en la inecuación $(\\log_3(x))^2 - 4\\log_3(x) + 3 \\ge 0$, la desigualdad algebraica equivalente en función de $t$ es",
+      "opts": [
+        "$t^2 - 4t + 3 < 0$",
+        "$t - 4t + 3 \\ge 0$",
+        "$3t^2 - 4t + 1 \\ge 0$",
+        "$t^2 - 4t + 3 \\ge 0$",
+        "$2t - 4t + 3 \\ge 0$"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos: sustitución $t = \\log_3(x)$ en $(\\log_3(x))^2 - 4\\log_3(x) + 3 \\ge 0$. 2. Relación: la sustitución convierte la expresión en una desigualdad lineal o cuadrática. 3. Operación: reemplazando $\\log_3(x)$ por $t$, resulta la cuadrática $t^2 - 4t + 3 \\ge 0$. 4. Validez: mantiene todos los coeficientes y el sentido $\\ge$. 5. Errores: $2t$ confunde cuadrado con producto por $2$; cambiar $\\ge$ a $<$ altera la desigualdad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para llevar $\\log_2(x) + \\log_2(x - 2) < 3$ a una sola expresión logarítmica antes de despejar con la base $2$, la forma agrupada correcta es",
+      "opts": [
+        "$\\log_2(2x - 2) < 3$",
+        "$\\log_2(x / (x - 2)) < 3$",
+        "$\\log_2(x) \\cdot \\log_2(x - 2) < 3$",
+        "$\\log_4(x(x - 2)) < 3$",
+        "$\\log_2(x(x - 2)) < 3$"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos: suma de dos logaritmos de igual base $2$. 2. Relación: las propiedades de producto, cociente y potencia simplifican logaritmos. 3. Aplicación: la suma se agrupa como el logaritmo del producto, dando $\\log_2(x(x - 2)) < 3$. 4. Validez: conserva la misma base $2$. 5. Errores: $\\log_2(2x - 2)$ suma argumentos en vez de multiplicarlos; cociente corresponde a una resta; $\\log_4$ suma las bases indebidamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $\\log_5(x) + \\log_5(x - 1) > 0$, se agrupa como $\\log_5(x(x - 1)) > 0$. Sobre el dominio válido, analice:\nI. Exigir $x(x - 1) > 0$ permite valores negativos.\nII. Se debe exigir $x > 0$ y $x - 1 > 0$.\nIII. Las restricciones salen de la expresión original.\nSon correctas",
+      "opts": [
+        "I, II y III",
+        "Solo II",
+        "Solo III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos: expresión original $\\log_5(x) + \\log_5(x - 1) > 0$ y forma agrupada $\\log_5(x(x - 1)) > 0$. 2. Relación: las restricciones de existencia se plantean sobre la expresión original. 3. Análisis: $x(x - 1) > 0$ permitiría $x < 0$, donde los logaritmos originales no existen; por eso se exige $x > 0$ y $x - 1 > 0$ ($x > 1$). 4. Evaluación: I, II y III son verdaderas."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la inecuación $\\log_2(x - 1) < \\log_2(5 - x)$, la cantidad de valores enteros de $x$ que pertenecen al conjunto solución es",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 0,
+      "explicacion": "1. Restricciones de existencia: $x - 1 > 0$ implica $x > 1$, y $5 - x > 0$ implica $x < 5$; el dominio es $1 < x < 5$.\n2. Base mayor que uno ($b = 2 > 1$): se mantiene el sentido, así que $x - 1 < 5 - x$.\n3. Despeje: $2x < 6$, entonces $x < 3$.\n4. Intersección: $1 < x < 5$ con $x < 3$ da $1 < x < 3$.\n5. Conteo entero: el único entero en $\\langle 1; 3 \\rangle$ es $2$, por lo que hay $1$ valor entero."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere la inecuación $\\log_{1/2}(x - 3) \\ge -2$ en los números reales. Evalúe las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La condición de existencia del argumento exige $x > 3$.",
+          "correct": true
+        },
+        {
+          "texto": "Al despejar con base $1/2$, se mantiene el sentido $\\ge$.",
+          "correct": false
+        },
+        {
+          "texto": "El despeje correcto produce $x - 3 \\le 4$, es decir $x \\le 7$.",
+          "correct": true
+        },
+        {
+          "texto": "El mayor valor entero del conjunto solución es $6$.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Existencia: $x - 3 > 0$, por lo tanto $x > 3$ (primera verdadera).\n2. Base $b = 1/2$ ($0 < b < 1$): invierte el sentido de $\\ge$ a $\\le$ (segunda falsa).\n3. Despeje: $x - 3 \\le (1/2)^{-2} = 4$, así que $x \\le 7$ (tercera verdadera).\n4. Intersección: $3 < x \\le 7$; el mayor entero es $7$, no $6$ (cuarta falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $\\log_3(x + 2) < 1$, el argumento exige $x >$ ___1___; como la base es mayor que uno, el despeje mantiene sentido y da $x <$ ___2___; luego la solución es el intervalo $\\langle$ ___3___; ___4___ $\\rangle$.",
+      "opts": [
+        [
+          "-2",
+          "1",
+          "-2",
+          "1"
+        ],
+        [
+          "2",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "-2",
+          "3",
+          "-2",
+          "3"
+        ],
+        [
+          "-2",
+          "-1",
+          "-2",
+          "-1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Existencia: $x + 2 > 0$, por lo que $x > -2$.\n2. Despeje con base $3 > 1$: $x + 2 < 3^1 = 3$, entonces $x < 1$.\n3. Intersección: $-2 < x < 1$, es decir $\\langle -2; 1 \\rangle$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada inecuación logarítmica con la desigualdad equivalente que resulta al despejar el argumento.",
+      "columnaA": [
+        "1. $\\log_2(x) < 3$",
+        "2. $\\log_{1/3}(x) < 1$",
+        "3. $\\log(x) > 1$"
+      ],
+      "columnaB": [
+        "a) $x > 10$",
+        "b) $0 < x < 8$",
+        "c) $x > 1/3$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. En $\\log_2(x) < 3$, base $2 > 1$: $0 < x < 2^3$, es decir $0 < x < 8$ (1b).\n2. En $\\log_{1/3}(x) < 1$, base $1/3$ entre 0 y 1 invierte el sentido: $x > (1/3)^1 = 1/3$ (2c).\n3. En $\\log(x) > 1$, logaritmo decimal tiene base $10 > 1$: $x > 10^1 = 10$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En la inecuación $\\log_2(x) + \\log_2(4) < 3$, el mayor valor entero que pertenece al conjunto solución es",
+      "opts": [
+        "0",
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explicacion": "1. Existencia: del argumento original $x$ se exige $x > 0$.\n2. Propiedad del producto: $\\log_2(4x) < 3$.\n3. Despeje con base $2 > 1$: $4x < 2^3 = 8$, entonces $x < 2$.\n4. Intersección: $0 < x < 2$.\n5. Mayor entero: el único entero en $\\langle 0; 2 \\rangle$ es $1$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "El nivel de ruido en una planta industrial depende de la intensidad $x$ y debe cumplir $\\log(x - 10) < 2$. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "La base del logaritmo empleado es $10$.",
+          "correct": true
+        },
+        {
+          "texto": "La intensidad $x = 10$ es un valor permitido.",
+          "correct": false
+        },
+        {
+          "texto": "La cota superior de $x$ al despejar es $110$.",
+          "correct": true
+        },
+        {
+          "texto": "Si $x = 120$, la condición se sigue cumpliendo.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Logaritmo decimal: tiene base $10 > 1$ (primera verdadera).\n2. Existencia: $x - 10 > 0$, luego $x > 10$; $10$ está excluido (segunda falsa).\n3. Despeje: $x - 10 < 10^2 = 100$, entonces $x < 110$ (tercera verdadera).\n4. Verificación: $x = 120$ supera $110$ y da $\\log(110) > 2$ (cuarta falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "La eficiencia $x$ de un sistema cumple $\\log_5(2x - 4) > 0$. Como la base es ___1___ que uno, un logaritmo positivo exige $2x - 4 >$ ___2___; al despejar se obtiene $x >$ ___3___, valor que ya garantiza la positividad del argumento.",
+      "opts": [
+        [
+          "menor",
+          "0",
+          "2"
+        ],
+        [
+          "mayor",
+          "0",
+          "2"
+        ],
+        [
+          "mayor",
+          "1",
+          "3"
+        ],
+        [
+          "mayor",
+          "1",
+          "2.5"
+        ],
+        [
+          "menor",
+          "1",
+          "2.5"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. Base $5$: es mayor que uno.\n2. Logaritmo positivo con $b > 1$: exige argumento mayor que uno, es decir $2x - 4 > 1$.\n3. Despeje: $2x > 5$, entonces $x > 2.5$.\n4. Existencia: $2x - 4 > 1 > 0$, ya queda garantizada."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En el modelado de procesos físicos, relacione cada condición logarítmica con la estrategia de resolución que le corresponde.",
+      "columnaA": [
+        "1. $\\ln(t) < 2$",
+        "2. $\\log_x(5) > 1$",
+        "3. $(\\log_2(t))^2 - 4 < 0$"
+      ],
+      "columnaB": [
+        "a) Separar en $x > 1$ y $0 < x < 1$",
+        "b) Aplicar cambio de variable auxiliar",
+        "c) Despejar usando potenciación de base $e$"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 4,
+      "explicacion": "1. $\\ln(t) < 2$ es un logaritmo neperiano de base $e$, se despeja con $e^2$ (1c).\n2. $\\log_x(5) > 1$ tiene base variable, obliga a separar en $x > 1$ y $0 < x < 1$ (2a).\n3. $(\\log_2(t))^2 - 4 < 0$ repite $\\log_2(t)$ al cuadrado, requiere cambio de variable (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un laboratorio controla una variable $x$ mediante $(\\log_2(x))^2 - 2\\log_2(x) \\le 0$. La suma del mínimo y el máximo valor real de $x$ en el conjunto solución es",
+      "opts": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "6"
+      ],
+      "correct": 0,
+      "explicacion": "1. Existencia: $x > 0$.\n2. Cambio de variable: sea $t = \\log_2(x)$, resulta $t^2 - 2t \\le 0$, es decir $t(t - 2) \\le 0$.\n3. Intervalo para $t$: $0 \\le t \\le 2$, entonces $0 \\le \\log_2(x) \\le 2$.\n4. Despeje con base $2 > 1$: $2^0 \\le x \\le 2^2$, es decir $1 \\le x \\le 4$.\n5. Suma de extremos: $1 + 4 = 5$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "La rentabilidad $x$ de una inversión cumple $\\log_3(x) + \\log_3(x - 2) \\le 1$. Evalúe las proposiciones sobre su resolución:",
+      "proposiciones": [
+        {
+          "texto": "La condición original de existencia exige $x > 2$.",
+          "correct": true
+        },
+        {
+          "texto": "Al agrupar los logaritmos se obtiene $\\log_3(x(x - 2)) \\le 1$.",
+          "correct": true
+        },
+        {
+          "texto": "El despeje con base $3$ produce $x^2 - 2x - 3 \\le 0$.",
+          "correct": true
+        },
+        {
+          "texto": "El valor $x = -1$ pertenece al conjunto solución.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Existencia original: $x > 0$ y $x - 2 > 0$, cuya intersección es $x > 2$ (primera verdadera).\n2. Propiedad del producto: suma de logaritmos equivale a $\\log_3(x(x - 2)) \\le 1$ (segunda verdadera).\n3. Despeje con base $3 > 1$: $x(x - 2) \\le 3^1 = 3$, entonces $x^2 - 2x - 3 \\le 0$ (tercera verdadera).\n4. Intersección: $(x - 3)(x + 1) \\le 0$ da $-1 \\le x \\le 3$; intersectando con $x > 2$ queda $2 < x \\le 3$. Por tanto, $x = -1$ no pertenece (cuarta falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para resolver $\\log_2(x + 4) - \\log_2(x) < 1$, primero se plantea el dominio $x >$ ___1___; luego se agrupa con propiedad de cociente $\\log_2((x+4)/x) < 1$; después, como la base supera uno, se obtiene $(x+4)/x <$ ___2___, resultando $x >$ ___3___.",
+      "opts": [
+        [
+          "-4",
+          "2",
+          "4"
+        ],
+        [
+          "0",
+          "2",
+          "4"
+        ],
+        [
+          "0",
+          "1",
+          "4"
+        ],
+        [
+          "0",
+          "2",
+          "2"
+        ],
+        [
+          "-4",
+          "1",
+          "2"
+        ]
+      ],
+      "correct": 1,
+      "explicacion": "1. Existencia original: $x + 4 > 0$ ($x > -4$) y $x > 0$; la intersección es $x > 0$.\n2. Despeje con base $2 > 1$: $(x + 4)/x < 2^1 = 2$.\n3. Operación (con $x > 0$): $x + 4 < 2x$, luego $x > 4$.\n4. Intersección: $x > 4$ cumple $x > 0$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Analice el procedimiento de tres estudiantes y relacione cada acción con su fundamento o consecuencia.",
+      "columnaA": [
+        "1. Plantear $x(x-1) > 0$ tras agrupar",
+        "2. Invertir el signo con base $0,2$",
+        "3. Usar $t = \\log_3(x)$ en cuadrática"
+      ],
+      "columnaB": [
+        "a) Permite hallar raíces algebraicas antes de despejar",
+        "b) Puede incluir negativos ausentes en el dominio original",
+        "c) Respeta el comportamiento decreciente del logaritmo"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a"
+      ],
+      "correct": 2,
+      "explicacion": "1. Agrupar antes de restringir puede admitir valores negativos que anulan o vuelven negativos los argumentos originales (1b).\n2. Una base $0,2$ está entre $0$ y $1$, por lo que es decreciente e invierte el sentido (2c).\n3. El cambio $t = \\log_3(x)$ transforma la expresión en una cuadrática en $t$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al resolver $(\\log_{1/2}(x))^2 - 3\\log_{1/2}(x) + 2 \\le 0$ mediante cambio de variable y despeje según la base, el producto del menor y el mayor valor real de $x$ en la solución es",
+      "opts": [
+        "1/4",
+        "1/2",
+        "1/6",
+        "1/8",
+        "1/16"
+      ],
+      "correct": 3,
+      "explicacion": "1. Existencia: $x > 0$.\n2. Cambio de variable: sea $t = \\log_{1/2}(x)$, entonces $t^2 - 3t + 2 \\le 0$, factorizando $(t - 1)(t - 2) \\le 0$.\n3. Intervalo para $t$: $1 \\le t \\le 2$, es decir $1 \\le \\log_{1/2}(x) \\le 2$.\n4. Despeje con base $1/2$ ($0 < b < 1$): se invierten los sentidos, $(1/2)^2 \\le x \\le (1/2)^1$, dando $1/4 \\le x \\le 1/2$.\n5. Producto de extremos: $(1/4) \\times (1/2) = 1/8$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante analiza la inecuación $\\log_{x}(2x - 1) \\ge 1$ dividiendo en dos casos según la base variable. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "El argumento exige $x > 1/2$ antes de separar casos.",
+          "correct": true
+        },
+        {
+          "texto": "En el caso $x > 1$, se cumple $2x - 1 \\ge x$ y da $x \\ge 1$.",
+          "correct": true
+        },
+        {
+          "texto": "El valor $x = 1$ es parte de la solución final.",
+          "correct": false
+        },
+        {
+          "texto": "En el caso $1/2 < x < 1$, se cumple $2x - 1 \\le x$ y resulta válido.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Existencia: argumento $2x - 1 > 0$ da $x > 1/2$; base $x > 0$ y $x \\ne 1$ (primera verdadera).\n2. Caso $x > 1$: mantiene sentido, $2x - 1 \\ge x$ da $x \\ge 1$; intersectando con $x > 1$ resulta $x > 1$ (segunda verdadera).\n3. Base $x = 1$: no existe logaritmo en base $1$, por eso se excluye (tercera falsa).\n4. Caso $1/2 < x < 1$: invierte sentido, $2x - 1 \\le x$ da $x \\le 1$; intersectando queda $1/2 < x < 1$ (cuarta verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al resolver $\\log_2(x^2) < 4$, la existencia exige $x \\ne$ ___1___; usando la propiedad de potencia y base mayor que uno queda $|x| <$ ___2___, es decir $-4 < x < 4$ excluyendo el ___3___.",
+      "opts": [
+        [
+          "0",
+          "2",
+          "4"
+        ],
+        [
+          "4",
+          "4",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "1"
+        ],
+        [
+          "1",
+          "4",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Existencia: $x^2 > 0$ se cumple para todo real excepto $x = 0$.\n2. Despeje con base $2 > 1$: $x^2 < 2^4 = 16$, luego $-4 < x < 4$.\n3. Equivalencia: $|x| < 4$ excluyendo el $0$."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada inecuación con la verificación correcta de su conjunto solución.",
+      "columnaA": [
+        "1. $\\log_3(x) < 0$",
+        "2. $\\log_{1/3}(x) < 0$",
+        "3. $\\log_3(x) > 0$"
+      ],
+      "columnaB": [
+        "a) $x > 1$, cumple porque base supera uno",
+        "b) $0 < x < 1$, el argumento queda positivo",
+        "c) $x > 1$, al invertir el sentido con base menor"
+      ],
+      "opts": [
+        "1b - 2c - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. $\\log_3(x) < 0$: base $3 > 1$, despeja $x < 3^0 = 1$, intersectando $x > 0$ queda $0 < x < 1$ (1b).\n2. $\\log_{1/3}(x) < 0$: base $1/3$ entre 0 y 1 invierte a $x > (1/3)^0 = 1$ (2c).\n3. $\\log_3(x) > 0$: base $3 > 1$ y logaritmo positivo exige $x > 1$ (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En $\\log_2(x - 2) + \\log_2(x - 4) \\le 3$, la suma de todos los valores enteros de $x$ que satisfacen la inecuación es",
+      "opts": [
+        "5",
+        "11",
+        "6",
+        "10",
+        "9"
+      ],
+      "correct": 1,
+      "explicacion": "1. Existencia original: $x - 2 > 0$ ($x > 2$) y $x - 4 > 0$ ($x > 4$); dominio común $x > 4$.\n2. Propiedad del producto: $\\log_2((x - 2)(x - 4)) \\le 3$.\n3. Despeje con base $2 > 1$: $x^2 - 6x + 8 \\le 8$, entonces $x(x - 6) \\le 0$, dando $0 \\le x \\le 6$.\n4. Intersección: $4 < x \\le 6$.\n5. Valores enteros: $5$ y $6$; su suma es $5 + 6 = 11$."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Compare las inecuaciones $A: \\log_2(x - 1) < 2$ y $B: \\log_{1/2}(x - 1) < 2$ sobre el mismo argumento $x - 1$. Evalúe:",
+      "proposiciones": [
+        {
+          "texto": "Ambas inecuaciones comparten el mismo dominio $x > 1$.",
+          "correct": true
+        },
+        {
+          "texto": "En $A$, la solución es el intervalo acotado $\\langle 1; 5 \\rangle$.",
+          "correct": true
+        },
+        {
+          "texto": "En $B$, la solución es $x > 5/4$.",
+          "correct": true
+        },
+        {
+          "texto": "La intersección de las soluciones de $A$ y $B$ es vacía.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Existencia: en ambas el argumento es $x - 1 > 0$, luego $x > 1$ (primera verdadera).\n2. Solución de $A$: base $2 > 1$ da $x - 1 < 4$, luego $x < 5$; intersectando da $\\langle 1; 5 \\rangle$ (segunda verdadera).\n3. Solución de $B$: base $1/2$ invierte a $x - 1 > (1/2)^2 = 1/4$, entonces $x > 5/4$ (tercera verdadera).\n4. Intersección: $\\langle 1; 5 \\rangle \\cap \\langle 5/4; +\\infty \\rangle = \\langle 5/4; 5 \\rangle$, que no es vacía (cuarta falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En $\\log_{x-1}(3) > 1$, la base válida cumple $x > 1$ y $x \\ne$ ___1___; si $x > 2$, el despeje da $x <$ ___2___; si $1 < x < 2$, se obtiene $3 < x - 1$, lo cual genera solución ___3___ en ese segundo caso.",
+      "opts": [
+        [
+          "1",
+          "4",
+          "vacía"
+        ],
+        [
+          "2",
+          "3",
+          "vacía"
+        ],
+        [
+          "2",
+          "4",
+          "vacía"
+        ],
+        [
+          "2",
+          "4",
+          "total"
+        ],
+        [
+          "1",
+          "3",
+          "total"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Base válida: $x - 1 > 0$ ($x > 1$) y $x - 1 \\ne 1$ ($x \\ne 2$).\n2. Caso $x - 1 > 1$ ($x > 2$): mantiene sentido, $3 > x - 1$, luego $x < 4$, dando $\\langle 2; 4 \\rangle$.\n3. Caso $0 < x - 1 < 1$ ($1 < x < 2$): invierte sentido, $3 < x - 1$, luego $x > 4$; no intersecta con $1 < x < 2$, solución vacía."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Verifique cada afirmación sobre el conjunto solución de una inecuación logarítmica y relaciónela con la razón que la justifica.",
+      "columnaA": [
+        "1. Un valor satisface $x < b^c$ pero no es solución",
+        "2. En $0 < b < 1$, un argumento mayor tiene logaritmo menor",
+        "3. Dos casos de base variable se unen al final"
+      ],
+      "columnaB": [
+        "a) Cada caso evalúa un rango distinto de la base",
+        "b) Viola la restricción original $f(x) > 0$",
+        "c) La función logarítmica es decreciente"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a"
+      ],
+      "correct": 3,
+      "explicacion": "1. Cumplir la cota $x < b^c$ no garantiza que el argumento sea positivo; si es nulo o negativo se descarta (1b).\n2. Cuando $0 < b < 1$, la función decrece, por eso a mayor argumento corresponde menor logaritmo (2c).\n3. Los casos $b > 1$ y $0 < b < 1$ cubren valores disjuntos válidos de la base y luego se unen (3a)."
+    }
+  ]
+}

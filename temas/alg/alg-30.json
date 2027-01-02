@@ -1,0 +1,991 @@
+{
+  "curso": "Álgebra",
+  "tema": "Funciones inyectivas y sobreyectivas",
+  "glosario": {
+    "Función inyectiva": "Asigna imágenes distintas a elementos distintos del dominio.",
+    "Función sobreyectiva": "Cubre todos los elementos del conjunto de llegada.",
+    "Función biyectiva": "Es inyectiva y sobreyectiva al mismo tiempo.",
+    "Preimagen": "Elemento del dominio que produce una imagen.",
+    "Imagen": "Valor obtenido en el conjunto de llegada.",
+    "Codominio": "Conjunto de llegada definido para una función.",
+    "Rango": "Conjunto de todas las imágenes realmente obtenidas.",
+    "Dominio": "Conjunto de valores de entrada de la función.",
+    "Función par": "Función simétrica que iguala imágenes de opuestos.",
+    "Función inversa": "Función que recupera la entrada desde cada salida."
+  },
+  "theory": [
+    {
+      "titulo": "Función inyectiva",
+      "puntos": [
+        {
+          "texto": "La «función inyectiva» asigna imágenes distintas a elementos distintos.",
+          "explicacion": "Esto impide que dos valores diferentes del dominio produzcan el mismo resultado en el conjunto de llegada."
+        },
+        {
+          "texto": "La función inyectiva también recibe el nombre de «univalente».",
+          "explicacion": "Esta denominación resalta que cada imagen corresponde a un solo valor de entrada."
+        },
+        {
+          "texto": "La función inyectiva también se denomina «uno a uno».",
+          "explicacion": "El término expresa que la correspondencia desde las entradas hacia las imágenes no agrupa elementos distintos."
+        },
+        {
+          "texto": "Cada elemento de llegada tiene como máximo una «preimagen».",
+          "explicacion": "Esta condición descarta repeticiones de salida, pero permite que algunos elementos del conjunto de llegada queden sin pareja."
+        },
+        {
+          "texto": "La inyectividad no exige cubrir todo el «conjunto de llegada».",
+          "explicacion": "Basta con que las imágenes obtenidas no se repitan, aunque sobren elementos sin asociar en la llegada."
+        },
+        {
+          "texto": "La «prueba algebraica» exige que si f(a) = f(b), entonces a = b.",
+          "explicacion": "Se aplica cuando la función viene dada por una fórmula; funciona porque descarta que dos entradas diferentes generen la misma salida."
+        },
+        {
+          "texto": "El «criterio de la recta horizontal» evalúa gráficas en el plano.",
+          "explicacion": "Se aplica sobre la representación visual de la función para detectar si alguna imagen se repite en distintos puntos."
+        },
+        {
+          "texto": "Toda «recta horizontal» corta la gráfica en máximo un punto.",
+          "explicacion": "Si una recta paralela al eje horizontal cortara dos puntos, existirían dos entradas distintas con la misma imagen."
+        },
+        {
+          "texto": "Una función «estrictamente creciente» siempre es inyectiva.",
+          "explicacion": "Funciona porque sus imágenes nunca retroceden ni se repiten al avanzar en el dominio."
+        },
+        {
+          "texto": "Una función «estrictamente decreciente» siempre es inyectiva.",
+          "explicacion": "Funciona porque sus imágenes nunca retroceden ni se repiten al tomar valores distintos."
+        },
+        {
+          "texto": "Una «función par» no es inyectiva si tiene valores opuestos.",
+          "explicacion": "Cuando su dominio incluye números opuestos distintos, ambos producen la misma salida e incumplen la unicidad de preimagen."
+        },
+        {
+          "texto": "La función par cumple la igualdad «f(x) = f(-x)».",
+          "explicacion": "Esta simetría provoca que cada valor y su opuesto compartan exactamente la misma imagen."
+        },
+        {
+          "texto": "La composición de dos funciones inyectivas resulta «inyectiva».",
+          "explicacion": "Al encadenar dos correspondencias que no repiten imágenes, las entradas distintas conservan salidas distintas."
+        }
+      ]
+    },
+    {
+      "titulo": "Función sobreyectiva",
+      "puntos": [
+        {
+          "texto": "La «función sobreyectiva» cubre todo el conjunto de llegada.",
+          "explicacion": "Ningún elemento del codominio queda sin recibir correspondencia desde el dominio."
+        },
+        {
+          "texto": "La función sobreyectiva también se llama «suryectiva».",
+          "explicacion": "Es una denominación equivalente usada para indicar que la cobertura del conjunto de llegada es total."
+        },
+        {
+          "texto": "La función sobreyectiva también se llama «suprayectiva».",
+          "explicacion": "Designa la misma propiedad de ocupar por completo todos los elementos disponibles en la llegada."
+        },
+        {
+          "texto": "La función sobreyectiva también se llama «epiyectiva».",
+          "explicacion": "Se emplea como sinónimo para referirse a funciones sin elementos sobrantes en el codominio."
+        },
+        {
+          "texto": "La función sobreyectiva también se llama «exhaustiva».",
+          "explicacion": "El término destaca que la función agota todos los elementos del conjunto de llegada."
+        },
+        {
+          "texto": "Cada elemento del «codominio» tiene al menos una preimagen.",
+          "explicacion": "La condición permite que un mismo valor de llegada provenga de una o más entradas del dominio."
+        },
+        {
+          "texto": "La sobreyectividad permite que varios elementos compartan una «imagen».",
+          "explicacion": "A diferencia de la inyectividad, repetir salidas no afecta la cobertura total del codominio."
+        },
+        {
+          "texto": "La «condición de sobreyectividad» exige que el rango iguale al codominio.",
+          "explicacion": "Se aplica calculando el rango y comparándolo con el codominio dado, lo que garantiza que ningún elemento de llegada quede libre."
+        },
+        {
+          "texto": "Toda función es sobreyectiva si se restringe sobre su «rango».",
+          "explicacion": "Al tomar como conjunto de llegada únicamente los valores obtenidos, desaparecen los elementos sin preimagen."
+        },
+        {
+          "texto": "Con llegada real, la función sobreyectiva tiene «rango real».",
+          "explicacion": "Si el codominio abarca todos los números reales, las imágenes deben cubrir también todo ese conjunto sin huecos."
+        },
+        {
+          "texto": "La composición de dos funciones sobreyectivas resulta «sobreyectiva».",
+          "explicacion": "Cuando cada función cubre completamente su propio conjunto de llegada, el encadenamiento final no deja elementos libres."
+        }
+      ]
+    },
+    {
+      "titulo": "Función biyectiva",
+      "puntos": [
+        {
+          "texto": "La «función biyectiva» es inyectiva y sobreyectiva simultáneamente.",
+          "explicacion": "Combina la no repetición de imágenes con la cobertura completa del conjunto de llegada."
+        },
+        {
+          "texto": "En una biyectiva, cada codominio tiene una «única preimagen».",
+          "explicacion": "Al exigir al menos una por ser sobreyectiva y máximo una por ser inyectiva, resulta exactamente una entrada por cada salida."
+        },
+        {
+          "texto": "En conjuntos finitos biyectivos, dominio y codominio tienen «igual cantidad».",
+          "explicacion": "Como cada entrada se empareja con una salida distinta sin sobrantes, ambos conjuntos poseen el mismo número de elementos."
+        },
+        {
+          "texto": "La «condición de invertibilidad» exige que la función sea biyectiva.",
+          "explicacion": "Se aplica al verificar si existe la función inversa, porque cada salida debe recuperar una única entrada sin sobrantes."
+        },
+        {
+          "texto": "La composición de dos funciones biyectivas resulta «biyectiva».",
+          "explicacion": "Al conservar tanto la inyectividad como la sobreyectividad en el encadenamiento, la función resultante mantiene ambas propiedades."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una empresa asigna códigos numéricos a sus empleados mediante f(1) = 4, f(2) = 7 y f(3) = k. Si la asignación debe ser inyectiva para evitar duplicados, el valor que no puede tomar k es",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "correct": 0,
+      "explicacion": "Los datos indican que los códigos ya asignados son 4 y 7. Por definición, una función inyectiva asigna imágenes distintas a elementos distintos del dominio. Si k = 4, entonces f(1) = f(3) = 4, repitiendo una imagen y rompiendo la inyectividad. Los valores 5, 6, 8 y 9 son distintos de 4 y 7, por lo que sí mantienen la inyectividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un sistema de registro de placas se modela mediante f = {(1; 5), (2; 8), (a; 5)}. Para que el sistema pueda clasificarse como una función univalente, el único valor admisible para a es",
+      "opts": [
+        "2",
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explicacion": "Una función univalente es sinónimo de función inyectiva, por lo que cada imagen corresponde a un solo valor de entrada. Como la imagen 5 ya está asociada a la entrada 1, el par (a; 5) solo es válido si a = 1 (siendo el mismo par). Elegir 2 genera conflicto porque f(2) = 8; elegir 3, 4 o 5 repetiría la imagen 5 con una entrada distinta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una plataforma empareja cada número de pedido x con un código de entrega f(x). Si se requiere una correspondencia uno a uno hacia las imágenes obtenidas, ¿qué situación invalida este requisito?",
+      "opts": [
+        "Pedidos distintos generan códigos diferentes",
+        "Un código no recibe ningún pedido",
+        "Dos pedidos distintos comparten un código",
+        "Cada código tiene una sola entrada",
+        "Tres pedidos obtienen tres códigos distintos"
+      ],
+      "correct": 2,
+      "explicacion": "La correspondencia uno a uno significa que la función es inyectiva y no agrupa entradas distintas bajo una misma imagen. Si dos pedidos distintos comparten un mismo código, se incumple la condición. Que un código no reciba pedido no invalida la inyectividad; las demás opciones cumplen la definición."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función g = {(1; 2), (2; 4), (3; m), (4; 6)} con conjunto de llegada B = {2; 4; 6; 8; 10}, analice los siguientes enunciados:\nI. Si m = 8, cada elemento de B tiene máximo una preimagen.\nII. Si m = 4, el elemento 4 tiene dos preimágenes.\nIII. Si m = 10, g deja de ser inyectiva.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "En g, las imágenes ya ocupadas son 2, 4 y 6. En I, si m = 8, las imágenes son 2, 4, 6 y 8 (todas distintas), por lo que cada elemento de B tiene máximo una preimagen (correcto). En II, si m = 4, tanto 2 como 3 tienen imagen 4, dando dos preimágenes a 4 (correcto). En III, si m = 10, todas las imágenes son distintas y g sí es inyectiva (falso). Por tanto, I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se define la función f de A = {1; 2; 3} en B = {10; 20; 30; 40; 50} mediante f(x) = 10x. Considerando que 40 y 50 no reciben flecha, se concluye que f",
+      "opts": [
+        "No es inyectiva porque sobran elementos",
+        "Deja de ser función por sobrantes",
+        "Solo es inyectiva si alcanza 40",
+        "Requiere cubrir todo el conjunto B",
+        "Es inyectiva aunque sobren elementos"
+      ],
+      "correct": 4,
+      "explicacion": "Las imágenes obtenidas son f(1) = 10, f(2) = 20 y f(3) = 30, todas diferentes. La inyectividad no exige cubrir todo el conjunto de llegada; basta con no repetir imágenes. Los distractores confunden inyectividad con cobertura total del codominio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para verificar algebraicamente si la función f(x) = 3x - 5 es inyectiva, se igualan f(a) = f(b). Al reducir la ecuación obtenida 3a - 5 = 3b - 5, la conclusión correcta es que",
+      "opts": [
+        "a = b, sí es inyectiva",
+        "a = -b, no es inyectiva",
+        "a = b + 5, es inyectiva",
+        "a = 3b, no es inyectiva",
+        "a² = b², no es inyectiva"
+      ],
+      "correct": 0,
+      "explicacion": "La prueba algebraica exige que f(a) = f(b) lleve obligatoriamente a a = b. De 3a - 5 = 3b - 5, sumando 5 se obtiene 3a = 3b, y dividiendo entre 3 queda a = b. Esto descarta dos entradas diferentes con igual salida. Los distractores surgen de errores de despeje o signo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un analista desea comprobar visualmente en el plano cartesiano si la gráfica de una función real de costos repite alguna misma imagen para distintos niveles de producción. La herramienta gráfica adecuada es",
+      "opts": [
+        "Evaluar puntos solo en el origen",
+        "Trazar rectas horizontales sobre la gráfica",
+        "Trazar una recta vertical en x",
+        "Calcular la pendiente en un vértice",
+        "Medir la distancia entre dos ejes"
+      ],
+      "correct": 1,
+      "explicacion": "El criterio de la recta horizontal se aplica sobre la gráfica en el plano para detectar visualmente si alguna imagen se repite en distintos puntos. La recta vertical sirve para ver si es función, no si es inyectiva; los demás procedimientos no evalúan repetición de imágenes."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al trazar la recta horizontal y = 9 sobre la gráfica de la función h(x) = x² en todos los reales, dicha recta interseca a la curva en los puntos (-3; 9) y (3; 9). Analice:\nI. La recta horizontal corta en dos puntos.\nII. h es inyectiva en todos los reales.\nIII. Las entradas -3 y 3 comparten imagen.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I y III"
+      ],
+      "correct": 4,
+      "explicacion": "El criterio exige que toda recta horizontal corte la gráfica en máximo un punto. Aquí y = 9 corta en (-3; 9) y (3; 9), que son dos puntos (I verdadero) y corresponden a entradas distintas -3 y 3 con igual imagen 9 (III verdadero). Por ello h no es inyectiva (II falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La tarifa total f(x) de un servicio aumenta estrictamente cada vez que el tiempo x crece en el intervalo [1; 10]. Sin necesidad de probar con pares concretos, se asegura que f es inyectiva porque",
+      "opts": [
+        "Todas sus imágenes son números pares",
+        "Su gráfica es simétrica al eje",
+        "Sus imágenes nunca retroceden ni repiten",
+        "Cubre siempre todos los números reales",
+        "Su dominio tiene solo valores enteros"
+      ],
+      "correct": 2,
+      "explicacion": "Una función estrictamente creciente siempre es inyectiva porque, al avanzar en el dominio, sus imágenes solo aumentan: nunca retroceden ni se repiten. Los distractores confunden monotonía con paridad, sobreyectividad o características irrelevantes del dominio."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "El nivel de agua g(t) de un tanque disminuye de forma estricta durante cada minuto t en el intervalo [0; 15]. Si dos momentos t1 y t2 de ese intervalo registran exactamente el mismo nivel, se deduce que",
+      "opts": [
+        "t1 es el doble de t2",
+        "g dejó de ser estrictamente decreciente",
+        "g es una función par",
+        "t1 y t2 son necesariamente iguales",
+        "El nivel inicial fue cero"
+      ],
+      "correct": 3,
+      "explicacion": "Al ser estrictamente decreciente, g es inyectiva porque sus imágenes nunca retroceden ni se repiten para entradas distintas. Por tanto, si g(t1) = g(t2), necesariamente t1 = t2. Las otras alternativas contradicen la condición dada o introducen propiedades ajenas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un modelo de temperatura es una función par definida en el dominio [-5; 5]. Al evaluar su inyectividad sobre dicho dominio completo, la afirmación correcta es que",
+      "opts": [
+        "No es inyectiva por valores opuestos",
+        "Es inyectiva por tener dominio cerrado",
+        "Es inyectiva si evita el cero",
+        "No es inyectiva solo en cero",
+        "Es inyectiva al ser simétrica"
+      ],
+      "correct": 0,
+      "explicacion": "Una función par no es inyectiva cuando su dominio incluye valores opuestos distintos. En [-5; 5] existen opuestos como -2 y 2, que generan la misma salida e incumplen la unicidad de preimagen. Restringir solo el cero no elimina los pares de opuestos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sabiendo que f es una función par con dominio [-4; 4] y que f(3) = 11, el valor de f(-3) y la consecuencia sobre la inyectividad de f son",
+      "opts": [
+        "f(-3) = -11, es inyectiva",
+        "f(-3) = 11, no es inyectiva",
+        "f(-3) = 11, es inyectiva",
+        "f(-3) = -11, no es inyectiva",
+        "f(-3) = 0, es inyectiva"
+      ],
+      "correct": 1,
+      "explicacion": "Por definición de función par, f(x) = f(-x). Al sustituir x = 3 se obtiene f(-3) = f(3) = 11. Como 3 y -3 son entradas distintas con la misma imagen 11, f no es inyectiva. Los distractores cambian el signo del valor o interpretan mal la consecuencia."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se tienen las funciones f(x) = 2x + 1 y g(x) = x - 3, ambas inyectivas en los reales. Al analizar la composición (f o g)(x) = 2(x - 3) + 1 = 2x - 5:\nI. La composición resulta ser inyectiva.\nII. Si 2a - 5 = 2b - 5, entonces a = b.\nIII. La composición repite imágenes para opuestos.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "Solo III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "La composición de dos funciones inyectivas resulta inyectiva (I verdadero), pues encadena correspondencias sin repetir imágenes. Algebraicamente, 2a - 5 = 2b - 5 lleva a 2a = 2b y a = b (II verdadero). No repite imágenes para opuestos porque no es par (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una fábrica asigna a cada operario del grupo A = {1; 2; 3; 4} una máquina del conjunto B = {10; 20; 30} mediante f(1) = 10, f(2) = 20, f(3) = 20 y f(4) = 30. Respecto a si f es sobreyectiva, se afirma que",
+      "opts": [
+        "No lo es porque repite 20",
+        "No lo es porque falta 40",
+        "Sí lo es porque cubre B",
+        "No lo es por tener cuatro",
+        "Solo lo es si hay tres"
+      ],
+      "correct": 2,
+      "explicacion": "La función sobreyectiva cubre todo el conjunto de llegada. El conjunto B = {10; 20; 30} y las imágenes obtenidas son {10; 20; 30}, por lo que ningún elemento de B queda sin correspondencia. Que 20 se repita no impide la sobreyectividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Sea f de A = {1; 2; 3} en B = {4; 5} definida por f(1) = 4, f(2) = 5 y f(3) = 5. Si un problema pide clasificarla como función suryectiva, el resultado correcto es",
+      "opts": [
+        "No es suryectiva por repetir 5",
+        "No es suryectiva por tamaño distinto",
+        "Solo es suryectiva en los reales",
+        "Sí es suryectiva por cubrir B",
+        "No cumple definición de una función"
+      ],
+      "correct": 3,
+      "explicacion": "Suryectiva es un nombre equivalente a sobreyectiva. Como el rango obtenido es {4; 5}, igual al conjunto de llegada B, la cobertura es total y f sí es suryectiva. Repetir el 5 no afecta esta propiedad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función g va de [0; 2] hacia [0; 4] con regla g(x) = 2x. Si se desea saber si g es suprayectiva en ese codominio, basta comprobar que",
+      "opts": [
+        "El rango ocupe todo [0; 4]",
+        "El dominio sea mayor que llegada",
+        "La gráfica no tenga cortes horizontales",
+        "El valor g(0) resulte siempre negativo",
+        "Cada imagen sea siempre un entero"
+      ],
+      "correct": 0,
+      "explicacion": "Suprayectiva designa la propiedad de cubrir por completo todos los elementos del conjunto de llegada. Para g(x) = 2x en [0; 2], el rango es [0; 4], igual al codominio, lo que confirma que g es suprayectiva. La recta horizontal evalúa inyectividad, no suprayectividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se define h de {a; b; c} en {1; 2; 3} tal que h(a) = 1, h(b) = 1 y h(c) = 2. Para que h pase a ser una función epiyectiva, el ajuste necesario es",
+      "opts": [
+        "Cambiar h(b) = 2 para evitar 1",
+        "Cambiar h(b) = 3 para cubrir 3",
+        "Eliminar el elemento c del dominio",
+        "Agregar el elemento 4 al codominio",
+        "Dejar el codominio como {1; 2; 3; 4}"
+      ],
+      "correct": 1,
+      "explicacion": "Epiyectiva es sinónimo de sobreyectiva: no pueden quedar elementos sobrantes en el codominio. Actualmente el rango es {1; 2} y falta cubrir 3. Al cambiar h(b) = 3, el rango pasa a ser {1; 2; 3} sin dejar sobrantes. Las otras opciones siguen dejando elementos libres en la llegada."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función p va de A = {1; 2; 3; 4} en B = {m; n; r} y tiene rango {m; n}. Analice:\nI. El elemento r del codominio queda sin usar.\nII. La función p es exhaustiva.\nIII. La función p agota todo B.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo II",
+        "Solo III",
+        "Solo I",
+        "I y II",
+        "I y III"
+      ],
+      "correct": 2,
+      "explicacion": "Exhaustiva destaca que la función agota todos los elementos del conjunto de llegada. Como el rango es {m; n} y B es {m; n; r}, el elemento r queda sin usar (I verdadero). Por ello p no es exhaustiva (II falso) ni agota todo B (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una función sobreyectiva f de A en B, se toma un elemento cualquiera y que pertenece a B. Respecto a las preimágenes de y en A, siempre se cumple que",
+      "opts": [
+        "No tiene ninguna preimagen en A",
+        "Tiene exactamente cero o una preimagen",
+        "Tiene siempre tres preimágenes en A",
+        "Tiene al menos una preimagen en A",
+        "Solo tiene preimagen si y > 0"
+      ],
+      "correct": 3,
+      "explicacion": "En una función sobreyectiva, cada elemento del codominio tiene al menos una preimagen en el dominio. Puede tener una o varias, pero nunca cero. Las demás opciones contradicen esa exigencia o agregan condiciones ajenas."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al repartir 5 proyectos entre 3 equipos distintos, cada equipo recibe al menos un proyecto y un equipo recibe dos. Esta asignación puede ser sobreyectiva porque",
+      "opts": [
+        "Solo permite un proyecto por equipo",
+        "Deja siempre un equipo sin trabajo",
+        "Obliga a usar solo números negativos",
+        "Exige que dominio iguale al codominio",
+        "Permite repetir imágenes sin afectar cobertura"
+      ],
+      "correct": 4,
+      "explicacion": "La sobreyectividad permite que varios elementos del dominio compartan una misma imagen. Mientras los 3 equipos (codominio) reciban al menos un proyecto, la cobertura es total aunque un equipo aparezca dos veces."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función f de [1; 5] en [3; b] con regla f(x) = 2x + 1 debe ser sobreyectiva. Aplicando la condición de igualdad entre rango y codominio, el valor de b es",
+      "opts": [
+        "11",
+        "9",
+        "10",
+        "12",
+        "13"
+      ],
+      "correct": 0,
+      "explicacion": "La condición de sobreyectividad exige que el rango iguale al codominio. Como x está en [1; 5], al multiplicar por 2 y sumar 1, 2x + 1 varía desde 2(1) + 1 = 3 hasta 2(5) + 1 = 11. Así, el rango es [3; 11], que debe igualar a [3; b], por lo que b = 11."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada f(x) = x² definida de los reales en los reales, se verifica que su rango es [0; +∞). Para convertirla en una función sobreyectiva sin alterar su regla ni su dominio, basta",
+      "opts": [
+        "Cambiar su regla por x + 1",
+        "Restringir su codominio a [0; +∞)",
+        "Restringir su codominio a [-1; +∞)",
+        "Ampliar el dominio a números complejos",
+        "Eliminar el cero de su dominio"
+      ],
+      "correct": 1,
+      "explicacion": "Toda función es sobreyectiva si se restringe sobre su propio rango. Como el rango real de f(x) = x² es [0; +∞), al fijar el codominio igual a [0; +∞) desaparecen los elementos sin preimagen (los negativos) y se cumple la sobreyectividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analice las siguientes funciones reales definidas con codominio en todos los números reales:\nI. f(x) = x² + 1 tiene rango [1; +∞).\nII. g(x) = 2x - 3 tiene rango real.\nIII. f(x) = x² + 1 es sobreyectiva.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "Con llegada en todos los números reales, una función es sobreyectiva solo si su rango es también todo el conjunto real. En I, x² ≥ 0 hace que x² + 1 ≥ 1, rango [1; +∞) (verdadero). En II, 2x - 3 toma cualquier valor real (verdadero). En III, como [1; +∞) no cubre todo el conjunto real, f no es sobreyectiva (falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dadas dos funciones sobreyectivas g de A en B y f de B en C, la composición f o g de A en C necesariamente cumple que",
+      "opts": [
+        "Siempre deja elementos libres en C",
+        "Solo es sobreyectiva si es par",
+        "Pierde la sobreyectividad al encadenarse",
+        "Resulta también una función sobreyectiva",
+        "Solo cubre la mitad de C"
+      ],
+      "correct": 3,
+      "explicacion": "La composición de dos funciones sobreyectivas resulta sobreyectiva. Como g cubre completamente B y f cubre completamente C, ningún elemento de C queda libre al aplicar el encadenamiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una función f va de A = {1; 2; 3} en B = {4; 5; 6} con f(1) = 5, f(2) = 6 y f(3) = 4. Se clasifica como biyectiva porque",
+      "opts": [
+        "Solo repite el elemento 5",
+        "Deja el elemento 4 sin preimagen",
+        "Tiene menos elementos en el dominio",
+        "No cumple ninguna de las dos",
+        "Es inyectiva y sobreyectiva simultáneamente"
+      ],
+      "correct": 4,
+      "explicacion": "Las imágenes {5; 6; 4} son todas distintas (inyectiva) y cubren por completo B = {4; 5; 6} (sobreyectiva). Por definición, al cumplir ambas condiciones simultáneamente, la función es biyectiva."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una correspondencia biyectiva entre códigos de usuario y correos electrónicos, cada correo del codominio debe estar vinculado con",
+      "opts": [
+        "Exactamente un único código",
+        "Ningún código del dominio dado",
+        "Al menos dos códigos distintos",
+        "Cero o un código cualquiera",
+        "Todos los códigos del dominio"
+      ],
+      "correct": 0,
+      "explicacion": "En una función biyectiva, cada elemento del codominio tiene una única preimagen: al menos una por ser sobreyectiva y máximo una por ser inyectiva. Esto produce exactamente un código por cada correo."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se desea formar una función biyectiva desde el conjunto finito A con 7 elementos hacia el conjunto finito B con (2k - 1) elementos. El valor que debe tomar k es",
+      "opts": [
+        "2",
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct": 1,
+      "explicacion": "En conjuntos finitos biyectivos, dominio y codominio tienen igual cantidad de elementos. Igualando 2k - 1 = 7, se suma 1 para obtener 2k = 8 y se divide entre 2, resultando k = 4. Los distractores provienen de no sumar 1 o dividir erróneamente."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un técnico verifica si una función real f admite función inversa. Analice:\nI. Requiere que f sea inyectiva.\nII. Requiere que f sea sobreyectiva.\nIII. Basta que sea solo sobreyectiva.\n¿Cuáles son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo III",
+        "I y II",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 2,
+      "explicacion": "La condición de invertibilidad exige que la función sea biyectiva, es decir, inyectiva (I verdadero) y sobreyectiva (II verdadero). Ser solo sobreyectiva no basta porque podrían repetirse imágenes y no se recuperaría una única entrada (III falso)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Si f y g son dos funciones biyectivas tales que existe la composición f o g, ¿qué se puede afirmar con certeza sobre f o g?",
+      "opts": [
+        "Es inyectiva pero no sobreyectiva",
+        "Es sobreyectiva pero no inyectiva",
+        "No admite nunca función inversa",
+        "Es biyectiva porque conserva ambas",
+        "Solo es biyectiva para pares"
+      ],
+      "correct": 3,
+      "explicacion": "La composición de dos funciones biyectivas resulta biyectiva porque conserva tanto la inyectividad como la sobreyectividad a lo largo del encadenamiento. Por lo mismo, también cumple la condición de invertibilidad."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función f de [2; a] en [5; b] definida por f(x) = 3x - 1 es biyectiva. Como es estrictamente creciente e inyectiva, alcanza su mínimo en x = 2 y su máximo en x = a. Si se conoce que a = 6, el valor de b - a es",
+      "opts": [
+        "9",
+        "11",
+        "13",
+        "15",
+        "17"
+      ],
+      "correct": 1,
+      "explicacion": "1. Como f es biyectiva, es sobreyectiva y su rango debe igualar al codominio [5; b].\n2. Al ser estrictamente creciente, el mínimo está en x = 2: f(2) = 3(2) - 1 = 5 (coincide con el extremo dado).\n3. El máximo está en x = a = 6: f(6) = 3(6) - 1 = 17, por lo que b = 17.\n4. Calculamos b - a = 17 - 6 = 11.\n5. Verificación: el rango es [5; 17], igual al codominio [5; 17], confirmando sobreyectividad e inyectividad."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se define la función f = {(1; 4), (2; 6), (3; 8)} con conjunto de llegada B = {4; 6; 8; 10}. Determine la validez de las proposiciones.",
+      "proposiciones": [
+        {
+          "texto": "La función f es inyectiva.",
+          "correct": true
+        },
+        {
+          "texto": "La función f es sobreyectiva en B.",
+          "correct": false
+        },
+        {
+          "texto": "La función f admite inversa hacia B.",
+          "correct": false
+        },
+        {
+          "texto": "Si se restringe B a {4; 6; 8}, resulta biyectiva.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Las imágenes son 4, 6 y 8, todas distintas, por lo que f es inyectiva (verdadero).\n2. El rango {4; 6; 8} no iguala al codominio B = {4; 6; 8; 10} porque falta 10, así que no es sobreyectiva (falso).\n3. Como la invertibilidad exige ser biyectiva y no es sobreyectiva, no admite inversa hacia B (falso).\n4. Al restringir B a su rango {4; 6; 8}, pasa a ser sobreyectiva; sumado a que es inyectiva, se vuelve biyectiva (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Una función f de A en B es invertible únicamente cuando resulta ___1___, lo que exige que cada elemento de B tenga una ___2___ preimagen y que el rango sea igual al ___3___.",
+      "opts": [
+        [
+          "biyectiva",
+          "única",
+          "codominio"
+        ],
+        [
+          "inyectiva",
+          "única",
+          "dominio"
+        ],
+        [
+          "sobreyectiva",
+          "doble",
+          "codominio"
+        ],
+        [
+          "biyectiva",
+          "doble",
+          "dominio"
+        ],
+        [
+          "par",
+          "única",
+          "codominio"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. La condición de invertibilidad exige que f sea biyectiva.\n2. Por ser inyectiva y sobreyectiva a la vez, cada elemento de B tiene una única preimagen.\n3. La sobreyectividad exige que el rango sea igual al codominio."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relacione cada función definida de los reales en los reales (o conjunto indicado) con la propiedad que la distingue.",
+      "columnaA": [
+        "1. f(x) = x², con dominio [-2; 2] y llegada real",
+        "2. g(x) = 3x + 2, de los reales en los reales",
+        "3. h = {(1; 5), (2; 7)}, con llegada {5; 7; 9}"
+      ],
+      "columnaB": [
+        "a) Inyectiva pero no sobreyectiva",
+        "b) Ni inyectiva ni sobreyectiva",
+        "c) Biyectiva y por tanto invertible"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. f(x) = x² es par en [-2; 2] (no inyectiva) y su rango [0; 4] no cubre todos los reales (no sobreyectiva): corresponde b).\n2. g(x) = 3x + 2 es estrictamente creciente (inyectiva) y su rango es real (sobreyectiva), luego es biyectiva e invertible: corresponde c).\n3. h tiene imágenes distintas 5 y 7 (inyectiva) pero no cubre 9 (no sobreyectiva): corresponde a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función biyectiva f de A en B, el dominio A posee (3n + 1) elementos y el codominio B posee (n + 9) elementos. Si además se construye otra función g inyectiva desde A hacia un conjunto C con el mínimo número posible de elementos, la suma de n más el cardinal mínimo de C es",
+      "opts": [
+        "13",
+        "15",
+        "17",
+        "19",
+        "21"
+      ],
+      "correct": 2,
+      "explicacion": "1. Como f es biyectiva entre conjuntos finitos, igualamos cantidades: 3n + 1 = n + 9.\n2. Despejando: 2n = 8, por lo que n = 4.\n3. Hallamos el cardinal de A: 3(4) + 1 = 13 elementos.\n4. Para que g de A en C sea inyectiva, C debe tener al menos tantos elementos como A; el mínimo es 13.\n5. Sumamos n + 13 = 4 + 13 = 17."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un almacén asigna a cada código de producto x del intervalo [1; 4] un precio p(x) = 5x + 10 soles, tomando como codominio el intervalo [15; 35]. Evalúe las proposiciones.",
+      "proposiciones": [
+        {
+          "texto": "La función p es estrictamente creciente e inyectiva.",
+          "correct": true
+        },
+        {
+          "texto": "El rango de p es [15; 30] soles.",
+          "correct": true
+        },
+        {
+          "texto": "La función p es sobreyectiva en [15; 35].",
+          "correct": false
+        },
+        {
+          "texto": "La función p admite inversa hacia [15; 35].",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Al aumentar x en [1; 4], 5x + 10 aumenta estrictamente, así que es inyectiva (verdadero).\n2. Evaluando extremos: p(1) = 5(1) + 10 = 15 y p(4) = 5(4) + 10 = 30; el rango es [15; 30] (verdadero).\n3. Como [15; 30] no iguala a [15; 35], no es sobreyectiva (falso).\n4. Al fallar la sobreyectividad, no es biyectiva y no admite inversa hacia [15; 35] (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En el registro de un torneo, si la función de puntaje es par en [-3; 3], entonces ___1___ es inyectiva porque cumple f(x) = ___2___; para hacerla sobreyectiva en general basta restringir el codominio a su ___3___.",
+      "opts": [
+        [
+          "sí",
+          "f(-x)",
+          "dominio"
+        ],
+        [
+          "no",
+          "f(x)",
+          "rango"
+        ],
+        [
+          "no",
+          "f(-x)",
+          "rango"
+        ],
+        [
+          "sí",
+          "-f(x)",
+          "codominio"
+        ],
+        [
+          "no",
+          "-f(x)",
+          "rango"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. Una función par con valores opuestos no es inyectiva.\n2. Por definición cumple la simetría f(x) = f(-x).\n3. Toda función se vuelve sobreyectiva si se restringe sobre su propio rango."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En una empresa, las funciones modelan asignaciones entre áreas. Relacione cada situación con su conclusión lógica.",
+      "columnaA": [
+        "1. Dos turnos distintos reciben igual código de acceso",
+        "2. Todas las oficinas tienen al menos un responsable asignado",
+        "3. Cada empleado tiene un único escritorio y no sobran escritorios"
+      ],
+      "columnaB": [
+        "a) La asignación es sobreyectiva",
+        "b) La asignación es biyectiva",
+        "c) La asignación no es inyectiva"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. Si dos turnos distintos comparten imagen, no es inyectiva: corresponde c).\n2. Si todas las oficinas reciben al menos una preimagen, el rango cubre el codominio (sobreyectiva): corresponde a).\n3. Si no se repiten ni sobran escritorios, es inyectiva y sobreyectiva a la vez (biyectiva): corresponde b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una tarifa de envío se modela por T(d) = 4d + 2 para distancias d en [1; m], con codominio [6; 26]. Para que T sea invertible y no queden tarifas sin usar ni repetidas, el valor de 2m - 1 es",
+      "opts": [
+        "9",
+        "12",
+        "13",
+        "15",
+        "11"
+      ],
+      "correct": 4,
+      "explicacion": "1. Para ser invertible, T debe ser biyectiva (inyectiva y sobreyectiva).\n2. Como T(d) = 4d + 2 es estrictamente creciente, ya es inyectiva y alcanza su máximo en d = m.\n3. Por sobreyectividad, el rango [6; 4m + 2] debe igualar a [6; 26].\n4. Igualamos 4m + 2 = 26, de donde 4m = 24 y m = 6.\n5. Calculamos 2m - 1 = 2(6) - 1 = 11."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un sistema procesa pedidos mediante dos etapas sucesivas: primero g (biyectiva) de A en B y luego f (sobreyectiva pero no inyectiva) de B en C. Evalúe las proposiciones sobre f o g.",
+      "proposiciones": [
+        {
+          "texto": "La composición f o g es sobreyectiva.",
+          "correct": true
+        },
+        {
+          "texto": "La composición f o g es biyectiva.",
+          "correct": false
+        },
+        {
+          "texto": "Todo elemento de C tiene al menos una preimagen en A.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como g es biyectiva, también es sobreyectiva; la composición de dos sobreyectivas resulta sobreyectiva (verdadero).\n2. Al no ser f inyectiva, dos elementos distintos de B comparten imagen en C; como g es sobreyectiva, ambos provienen de elementos distintos en A, rompiendo la inyectividad y la biyectividad (falso).\n3. Ser sobreyectiva significa exactamente que cada elemento de C tiene al menos una preimagen en A (verdadero)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para demostrar que f(x) = 2x - 7 es invertible en los reales, primero se iguala f(a) = f(b) y se obtiene ___1___ para probar inyectividad; luego se verifica que su rango es ___2___ para probar sobreyectividad; así resulta ___3___.",
+      "opts": [
+        [
+          "a = -b",
+          "real",
+          "biyectiva"
+        ],
+        [
+          "a = b",
+          "positivo",
+          "inyectiva"
+        ],
+        [
+          "a = b",
+          "real",
+          "biyectiva"
+        ],
+        [
+          "a = 7b",
+          "real",
+          "sobreyectiva"
+        ],
+        [
+          "a = b",
+          "positivo",
+          "biyectiva"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. La prueba algebraica de inyectividad exige llegar a a = b.\n2. Con llegada real, la sobreyectividad exige que el rango sea real.\n3. Cumplir ambas condiciones simultáneamente la hace biyectiva y, por tanto, invertible."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Un estudiante analizó la función h(x) = x² + 2 definida de los reales en los reales. Relacione cada verificación realizada con su hallazgo correcto.",
+      "columnaA": [
+        "1. Evaluar h(-2) y h(2)",
+        "2. Comparar el rango [2; +∞) con el codominio real",
+        "3. Aplicar el criterio de la recta horizontal y = 6"
+      ],
+      "columnaB": [
+        "a) Corta la gráfica en dos puntos",
+        "b) Confirma que no es sobreyectiva",
+        "c) Evidencia simetría de función par"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a"
+      ],
+      "correct": 0,
+      "explicacion": "1. h(-2) = 6 y h(2) = 6 verifican h(x) = h(-x), simetría de función par: corresponde c).\n2. El rango [2; +∞) no coincide con todos los reales, confirmando falta de sobreyectividad: corresponde b).\n3. La recta horizontal y = 6 interseca en (-2; 6) y (2; 6), dos puntos: corresponde a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dada la función biyectiva f de [a; b] en [1; 13] definida por f(x) = 2x - 3, un analista afirma que es estrictamente creciente y calcula los extremos a y b para determinar si es invertible. El valor de a + b obtenido correctamente es",
+      "opts": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct": 2,
+      "explicacion": "1. Al ser biyectiva, es sobreyectiva y el rango iguala al codominio [1; 13].\n2. Por ser estrictamente creciente, el mínimo está en x = a y el máximo en x = b.\n3. Planteamos f(a) = 1: 2a - 3 = 1, luego 2a = 4 y a = 2.\n4. Planteamos f(b) = 13: 2b - 3 = 13, luego 2b = 16 y b = 8.\n5. Calculamos a + b = 2 + 8 = 10.\n6. Verificación: para x en [2; 8], 2x - 3 recorre [1; 13] sin repetir imágenes."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Sean f y g dos funciones con dominio y codominio en los reales dadas por f(x) = x + 4 y g(x) = 3x - 2. Se evalúa la composición h(x) = (f o g)(x) = 3x + 2.",
+      "proposiciones": [
+        {
+          "texto": "Si h(a) = h(b), se concluye que a = b.",
+          "correct": true
+        },
+        {
+          "texto": "El rango de h no cubre todos los números reales.",
+          "correct": false
+        },
+        {
+          "texto": "La composición h es invertible en los reales.",
+          "correct": true
+        },
+        {
+          "texto": "La recta y = 5 corta la gráfica de h en dos puntos.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. De 3a + 2 = 3b + 2 se obtiene 3a = 3b y a = b, confirmando inyectividad (verdadero).\n2. Como f y g son sobreyectivas, su composición h también lo es y cubre todos los reales (falso).\n3. Al ser inyectiva y sobreyectiva, h es biyectiva e invertible (verdadero).\n4. Por ser inyectiva, toda recta horizontal corta su gráfica en máximo un punto (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Al analizar una gráfica estrictamente decreciente en [1; 5], la recta horizontal la corta en ___1___ punto, lo que confirma que es ___2___; además, si su codominio coincide con [f(5); f(1)], entonces también resulta ___3___.",
+      "opts": [
+        [
+          "dos",
+          "inyectiva",
+          "biyectiva"
+        ],
+        [
+          "máximo un",
+          "par",
+          "sobreyectiva"
+        ],
+        [
+          "dos",
+          "sobreyectiva",
+          "inyectiva"
+        ],
+        [
+          "máximo un",
+          "inyectiva",
+          "sobreyectiva"
+        ],
+        [
+          "máximo un",
+          "inyectiva",
+          "par"
+        ]
+      ],
+      "correct": 3,
+      "explicacion": "1. El criterio de la recta horizontal verifica máximo un punto de corte.\n2. Eso confirma la propiedad de inyectividad.\n3. Como es decreciente, su rango va de f(5) a f(1); si el codominio es exactamente ese intervalo, resulta sobreyectiva."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Una función p de A en B debe cumplir requisitos específicos para un modelo. Relacione cada objetivo de diseño con la condición exacta que debe verificarse.",
+      "columnaA": [
+        "1. Asegurar que cada salida recupere una única entrada sin sobrantes",
+        "2. Evitar que dos valores opuestos del dominio repitan imagen",
+        "3. Garantizar que ningún elemento del codominio quede sin pareja"
+      ],
+      "columnaB": [
+        "a) Verificar que el rango iguale al codominio",
+        "b) Verificar que sea inyectiva y sobreyectiva a la vez",
+        "c) Evitar dominio con opuestos si la función es par"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1b - 2a - 3c",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Recuperar una única entrada sin sobrantes corresponde a la condición de invertibilidad (biyectiva): corresponde b).\n2. Las funciones pares cumplen f(x) = f(-x), así que se evita incluir opuestos si se quiere inyectividad: corresponde c).\n3. No dejar elementos libres en B equivale a exigir rango igual al codominio: corresponde a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La función f de [2; 7] en [c; d] con regla f(x) = 15 - 2x es biyectiva. Como es estrictamente decreciente, sus extremos se invierten respecto al dominio. Si se calcula el valor de c + d para verificar su rango, el resultado es",
+      "opts": [
+        "10",
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "correct": 4,
+      "explicacion": "1. Al ser estrictamente decreciente, f es inyectiva y alcanza su mínimo en x = 7 y su máximo en x = 2.\n2. Calculamos f(7) = 15 - 2(7) = 15 - 14 = 1, luego c = 1.\n3. Calculamos f(2) = 15 - 2(2) = 15 - 4 = 11, luego d = 11.\n4. Por ser sobreyectiva, el rango [1; 11] iguala al codominio [c; d].\n5. Sumamos c + d = 1 + 11 = 12."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Considere dos conjuntos finitos A (5 elementos) y B (5 elementos) con una función f de A en B y otra función g de B en C (4 elementos). Analice las inferencias.",
+      "proposiciones": [
+        {
+          "texto": "Si f es inyectiva, necesariamente también es sobreyectiva.",
+          "correct": true
+        },
+        {
+          "texto": "La función g puede ser inyectiva de B en C.",
+          "correct": false
+        },
+        {
+          "texto": "Si f es biyectiva y g es sobreyectiva, g o f es sobreyectiva.",
+          "correct": true
+        },
+        {
+          "texto": "La función g puede ser biyectiva de B en C.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Si f es inyectiva, sus 5 elementos de A producen 5 imágenes distintas en B; como B tiene exactamente 5 elementos, no sobra ninguno y f resulta sobreyectiva (verdadero).\n2. B tiene 5 elementos y C solo 4; al asignar imágenes en C, inevitablemente se repetirá al menos una, impidiendo inyectividad (falso).\n3. Como f es biyectiva (y por tanto sobreyectiva) y g es sobreyectiva, su composición resulta sobreyectiva (verdadero).\n4. Para ser biyectiva entre conjuntos finitos, B y C deberían tener igual cantidad de elementos, pero 5 ≠ 4 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Entre dos conjuntos finitos A y B, una función f solo puede ser biyectiva si ambos tienen ___1___ cantidad de elementos; en ese caso, la función ___2___ una única entrada desde cada salida y el rango coincide con el ___3___.",
+      "opts": [
+        [
+          "distinta",
+          "recupera",
+          "dominio"
+        ],
+        [
+          "igual",
+          "oculta",
+          "codominio"
+        ],
+        [
+          "igual",
+          "recupera",
+          "dominio"
+        ],
+        [
+          "distinta",
+          "oculta",
+          "codominio"
+        ],
+        [
+          "igual",
+          "recupera",
+          "codominio"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. En conjuntos finitos biyectivos, dominio y codominio tienen igual cantidad de elementos.\n2. Al ser invertible por ser biyectiva, recupera una única entrada desde cada salida.\n3. Por ser sobreyectiva, el rango coincide con el codominio."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Compare tres situaciones sobre funciones reales para inferir la propiedad o restricción incumplida en cada caso.",
+      "columnaA": [
+        "1. f(x) = x² de los reales en [0; +∞)",
+        "2. g(x) = 3x + 1 de [0; 2] en los reales",
+        "3. h = {(1; 2), (2; 4), (3; 4)} en {2; 4}"
+      ],
+      "columnaB": [
+        "a) Sobreyectiva, pero no invertible por ser par",
+        "b) Sobreyectiva, pero incumple unicidad de preimagen",
+        "c) Inyectiva y estrictamente creciente, pero no sobreyectiva"
+      ],
+      "opts": [
+        "1a - 2c - 3b",
+        "1b - 2a - 3c",
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. f(x) = x² tiene rango [0; +∞), igual a su codominio (sobreyectiva), pero es par con opuestos en los reales, luego no es inyectiva ni invertible: corresponde a).\n2. g(x) = 3x + 1 es estrictamente creciente (inyectiva), pero su rango [1; 7] no cubre todos los reales (no sobreyectiva): corresponde c).\n3. h cubre {2; 4} (sobreyectiva), pero 2 y 3 comparten la imagen 4, incumpliendo unicidad de preimagen: corresponde b)."
+    }
+  ]
+}

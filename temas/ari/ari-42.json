@@ -1,0 +1,832 @@
+{
+  "curso": "Aritmética",
+  "tema": "Probabilidad total",
+  "glosario": {
+    "partición": "Eventos excluyentes que dividen todo el espacio muestral.",
+    "mutuamente excluyentes": "Eventos que no pueden ocurrir al mismo tiempo.",
+    "colectivamente exhaustivos": "Eventos cuya unión abarca todo el espacio muestral.",
+    "espacio muestral": "Conjunto de todos los resultados posibles del experimento.",
+    "intersección vacía": "Ausencia de resultados comunes entre dos eventos.",
+    "evento contrario": "Suceso que ocurre cuando no sucede el original.",
+    "diagrama de árbol": "Gráfico de ramas que ordena caminos y probabilidades.",
+    "probabilidad condicional": "Probabilidad de un evento dado otro escenario previo.",
+    "teorema de Bayes": "Regla que calcula probabilidad de causa previa."
+  },
+  "theory": [
+    {
+      "titulo": "Partición del espacio muestral",
+      "puntos": [
+        {
+          "texto": "Una «partición» divide todo el espacio muestral en eventos.",
+          "explicacion": "Es la condición previa para aplicar el teorema, porque permite separar un suceso global en escenarios más manejables sin dejar resultados fuera ni contar ninguno dos veces."
+        },
+        {
+          "texto": "Los eventos de una partición son «mutuamente excluyentes».",
+          "explicacion": "Significa que no pueden ocurrir de manera simultánea al realizar un mismo experimento, de modo que cada resultado posible pertenece como máximo a un solo evento."
+        },
+        {
+          "texto": "Dos eventos distintos de la partición tienen «intersección vacía».",
+          "explicacion": "Esta propiedad asegura que las probabilidades de los escenarios no se solapen, lo cual permite sumarlas después sin restar casos repetidos."
+        },
+        {
+          "texto": "Los eventos de una partición son «colectivamente exhaustivos».",
+          "explicacion": "Quiere decir que su unión cubre por completo todo el espacio muestral, garantizando que al ejecutar el experimento necesariamente ocurra alguno de estos escenarios."
+        },
+        {
+          "texto": "Las probabilidades de la partición suman igual a uno.",
+          "explicacion": "Como los eventos son excluyentes y cubren todo el espacio muestral, al reunir sus probabilidades se obtiene la certeza total de que alguno sucederá."
+        },
+        {
+          "texto": "Cada evento de la partición tiene probabilidad positiva.",
+          "explicacion": "Este requisito es indispensable cuando se trabaja con probabilidades condicionales, porque no se puede condicionar un evento respecto a un escenario con probabilidad nula."
+        }
+      ]
+    },
+    {
+      "titulo": "Teorema de probabilidad total",
+      "puntos": [
+        {
+          "texto": "La fórmula general es P(B) = ∑ P(Aᵢ) × P(B | Aᵢ).",
+          "explicacion": "Combina la probabilidad de que ocurra cada escenario previo Aᵢ con la probabilidad de que ocurra B dentro de ese escenario, para obtener la probabilidad global de B."
+        },
+        {
+          "texto": "Cada término P(Aᵢ) × P(B | Aᵢ) equivale a P(B ∩ Aᵢ).",
+          "explicacion": "El producto pondera la probabilidad condicional de B dado Aᵢ por el peso del escenario Aᵢ, generando la probabilidad conjunta de que ambos sucedan a la vez."
+        },
+        {
+          "texto": "El teorema aplica cuando B ocurre por caminos excluyentes.",
+          "explicacion": "Se usa cuando no es directo hallar la probabilidad global de B, pero sí se conoce cómo se comporta B en cada escenario separado de la partición."
+        },
+        {
+          "texto": "El teorema descompone B en partes ajenas y las suma.",
+          "explicacion": "Funciona porque las intersecciones de B con cada evento de la partición no se cruzan entre sí y juntas reconstruyen todo el evento B."
+        },
+        {
+          "texto": "Si P(Aᵢ) = 0, entonces P(B ∩ Aᵢ) = 0.",
+          "explicacion": "Un escenario imposible no puede contribuir con casos favorables al evento B, por lo que ese término se anula y no altera la suma total."
+        },
+        {
+          "texto": "El teorema se apoya en la «probabilidad condicional».",
+          "explicacion": "Necesita conocer la probabilidad de B restringida a cada evento previo Aᵢ para luego ponderar todos esos escenarios y calcular el valor total."
+        }
+      ]
+    },
+    {
+      "titulo": "Evento contrario",
+      "puntos": [
+        {
+          "texto": "Un evento A y su contrario Aᶜ forman una partición.",
+          "explicacion": "Son mutuamente excluyentes porque no pueden ocurrir juntos y exhaustivos porque siempre sucede uno u otro, cumpliendo así los dos requisitos para dividir el espacio muestral."
+        },
+        {
+          "texto": "Para el «evento contrario» se cumple P(B) = 1 − P(Bᶜ).",
+          "explicacion": "Cuando resulta más directo calcular la probabilidad de que el evento no ocurra, basta restarla de la certeza total para hallar la probabilidad buscada."
+        }
+      ]
+    },
+    {
+      "titulo": "Diagrama de árbol",
+      "puntos": [
+        {
+          "texto": "El «diagrama de árbol» grafica caminos para hallar probabilidad total.",
+          "explicacion": "Sirve como herramienta visual equivalente a la fórmula del teorema cuando un experimento se divide en etapas sucesivas con varios escenarios posibles."
+        },
+        {
+          "texto": "El árbol ubica primero la partición y luego B.",
+          "explicacion": "Ordenar los eventos de lo previo a lo posterior permite identificar cada camino completo que conduce al resultado buscado sin omitir ninguna combinación."
+        },
+        {
+          "texto": "El diagrama ordena visualmente multiplicaciones y sumas del teorema.",
+          "explicacion": "Convierte la sumatoria algebraica en recorridos gráficos, facilitando verificar que cada escenario de la partición y su probabilidad condicional queden correctamente emparejados."
+        },
+        {
+          "texto": "En una misma rama, las probabilidades se «multiplican».",
+          "explicacion": "Recorrer una rama completa representa la ocurrencia consecutiva de un escenario Aᵢ y del evento B dado Aᵢ, lo que equivale al producto P(Aᵢ) × P(B | Aᵢ)."
+        },
+        {
+          "texto": "Entre ramas distintas con igual final, las probabilidades se «suman».",
+          "explicacion": "Cada rama que termina en B constituye un camino excluyente distinto; al sumar los valores de todas esas ramas se obtiene la probabilidad global de B."
+        }
+      ]
+    },
+    {
+      "titulo": "Teoremas vecinos",
+      "puntos": [
+        {
+          "texto": "La probabilidad condicional evalúa B dentro de un único Aᵢ.",
+          "explicacion": "Se diferencia de la probabilidad total porque se conoce un solo escenario previo Aᵢ y el cálculo queda restringido únicamente a ese caso."
+        },
+        {
+          "texto": "La probabilidad total calcula la probabilidad global de B.",
+          "explicacion": "Parte de una partición previa completa y de las probabilidades condicionales P(B | Aᵢ) para reunir todos los caminos posibles que llevan a B."
+        },
+        {
+          "texto": "El «teorema de Bayes» busca una causa previa Aᵢ.",
+          "explicacion": "Funciona en sentido inverso a la probabilidad total, porque ya se conoce el resultado final B y se quiere determinar la probabilidad de que provenga de un escenario Aᵢ."
+        }
+      ]
+    }
+  ],
+  "examen": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una encuesta se clasifica a los asistentes en tres grupos: quienes solo trabajan, quienes solo estudian y quienes trabajan y estudian. Si además existe un grupo que no hace ninguna actividad, respecto de los tres primeros grupos como partición del total, se afirma que",
+      "opts": [
+        "No forman partición porque faltan resultados",
+        "Forman partición porque son grupos distintos",
+        "Forman partición al cubrir mayoría del total",
+        "No forman partición porque tienen igual tamaño",
+        "Forman partición sin importar el cuarto grupo"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: existen cuatro categorías posibles, pero solo se consideran tres. 2. Relación: una partición debe dividir todo el espacio muestral en eventos. 3. Evaluación: al quedar fuera quienes no realizan ninguna actividad, no se cubre todo el espacio muestral. 4. Por qué es válida: falta una parte de los resultados posibles, así que no hay partición. 5. Distractores: ser distintos o ser mayoría no basta si faltan casos; el tamaño igual no es requisito."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al elegir una persona al azar de un club, se proponen los eventos A₁ (usa lentes) y A₂ (practica natación). Si hay socios que cumplen ambas características a la vez, la conclusión correcta sobre A₁ y A₂ como partición es que",
+      "opts": [
+        "Cumplen la partición al ser frecuentes",
+        "Fallan porque no son mutuamente excluyentes",
+        "Cumplen porque ambos tienen socios inscritos",
+        "Fallan porque sus tamaños son diferentes",
+        "Cumplen si se suman sus porcentajes"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: existen socios que pertenecen simultáneamente a A₁ y A₂. 2. Relación: los eventos de una partición deben ser mutuamente excluyentes. 3. Evaluación: al poder ocurrir juntos en una misma persona, incumplen esta condición. 4. Por qué es válida: se solapan y no dividen limpiamente el espacio muestral. 5. Distractores: la frecuencia, la existencia de socios, el tamaño diferente o sumar porcentajes no corrigen el solapamiento."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se divide un lote de piezas en tres turnos de producción: mañana, tarde y noche. Si se revisa la condición de intersección entre pares de turnos distintos para conformar una partición, se debe verificar que",
+      "opts": [
+        "La unión entre pares sea vacía",
+        "Cada turno tenga igual número de piezas",
+        "La intersección entre pares sea vacía",
+        "Solo el primer turno sea disjunto",
+        "La intersección iguale al total"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: tres turnos que pretenden formar una partición. 2. Relación: cualquier par de eventos distintos en una partición tiene intersección vacía. 3. Evaluación: ninguna pieza puede haberse fabricado en dos turnos distintos. 4. Por qué es válida: esto evita contar dos veces un mismo resultado. 5. Distractores: la unión no debe ser vacía sino completa; no se exige igual tamaño; la condición aplica a todos los pares."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una biblioteca los libros son de ciencias, letras o arte. Si un investigador considera los siguientes enunciados sobre A₁ (ciencias), A₂ (letras) y A₃ (arte):\nI. Su unión abarca todos los libros.\nII. Pueden faltar libros de arte en la unión.\nIII. Garantizan que todo libro elegido caiga en alguno.\n¿Cuáles corresponden a eventos colectivamente exhaustivos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y II",
+        "I y III",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tres categorías que cubren la totalidad de libros. 2. Relación: ser colectivamente exhaustivos exige que la unión iguale el espacio muestral. 3. Evaluación: I es verdadero porque cubre todos los libros; II es falso porque omitir arte deja resultados fuera; III es verdadero porque todo libro pertenece a alguno de los tres. 4. Por qué es válida: la combinación correcta es I y III. 5. Distractores: cualquier opción que incluya II o excluya I o III contradice la exhaustividad."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Las probabilidades de tres rutas exclusivas que cubren todo el reparto de pedidos son 0,35, 0,40 y p. Para que estas tres rutas formen una partición válida del espacio muestral, el valor de p debe ser",
+      "opts": [
+        "0,15",
+        "0,20",
+        "0,30",
+        "0,35",
+        "0,25"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: P(A₁) = 0,35; P(A₂) = 0,40; P(A₃) = p. 2. Relación: las probabilidades de una partición suman 1. 3. Operaciones: 0,35 + 0,40 + p = 1, luego 0,75 + p = 1, de donde p = 0,25. 4. Por qué es válida: 0,35 + 0,40 + 0,25 = 1. 5. Distractores: 0,15 resulta de restar a 0,90; 0,20 y 0,30 provienen de errores de suma decimal; 0,35 iguala erróneamente la primera ruta."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una partición {A₁, A₂, A₃} para un cálculo con probabilidades condicionales se reporta P(A₁) = 0,6, P(A₂) = 0,4 y P(A₃) = 0. Respecto del requisito para usar probabilidades condicionales sobre la partición, es correcto afirmar que",
+      "opts": [
+        "A₃ incumple tener probabilidad positiva",
+        "Todos cumplen porque suman uno",
+        "Solo A₁ debe ser positivo",
+        "A₂ debe ser mayor que A₁",
+        "Ningún evento puede superar cero coma cinco"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: P(A₁) = 0,6; P(A₂) = 0,4; P(A₃) = 0. 2. Relación: para trabajar con probabilidades condicionales, cada evento de la partición debe tener probabilidad positiva. 3. Evaluación: A₃ tiene probabilidad nula, por lo que no puede condicionarse respecto a él. 4. Por qué es válida: identifica exactamente el evento que incumple la condición. 5. Distractores: sumar 1 no basta si hay un evento nulo; no solo A₁ debe ser positivo; no hay límite de 0,5."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un taller, la máquina A₁ fabrica el 60% de las piezas (2% defectuosas) y la máquina A₂ fabrica el 40% (5% defectuosas). La probabilidad de que una pieza elegida al azar sea defectuosa es",
+      "opts": [
+        "0,030",
+        "0,032",
+        "0,035",
+        "0,038",
+        "0,070"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: P(A₁) = 0,60; P(B|A₁) = 0,02; P(A₂) = 0,40; P(B|A₂) = 0,05. 2. Relación: P(B) = P(A₁) × P(B|A₁) + P(A₂) × P(B|A₂). 3. Operaciones: 0,60 × 0,02 + 0,40 × 0,05 = 0,012 + 0,020 = 0,032. 4. Por qué es válida: pondera cada tasa por su proporción. 5. Distractores: 0,035 es el promedio simple de 0,02 y 0,05; 0,070 suma las condicionales sin ponderar; 0,030 y 0,038 salen de cruzar pesos o multiplicar mal."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una fábrica, el 30% de los envases proviene de la línea A₁ y, dado que proviene de A₁, la probabilidad de que tenga falla B es 0,10. El valor del término P(A₁) × P(B | A₁) y su significado son",
+      "opts": [
+        "0,40, probabilidad de A₁ o B",
+        "0,10, probabilidad solo de falla",
+        "0,03, probabilidad de B ∩ A₁",
+        "0,30, probabilidad de la línea A₁",
+        "0,03, probabilidad de B dado A₁"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: P(A₁) = 0,30 y P(B|A₁) = 0,10. 2. Relación: cada término P(Aᵢ) × P(B|Aᵢ) equivale a la probabilidad conjunta P(B ∩ Aᵢ). 3. Operaciones: 0,30 × 0,10 = 0,03. 4. Por qué es válida: da el valor exacto y lo identifica como intersección. 5. Distractores: 0,40 suma en vez de multiplicar; 0,10 y 0,30 son solo factores; el último confunde intersección con condicional."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Analiza en cuál de los siguientes casos es correcto aplicar directamente el teorema de la probabilidad total para hallar P(B):\nI. B ocurre a través de dos turnos que no se traslapan.\nII. B ocurre por tres proveedores exclusivos que cubren toda la compra.\nIII. B se mide en un solo grupo sin considerar los demás.\n¿Cuáles corresponden?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "II y III",
+        "I y II",
+        "I, II y III"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: tres situaciones de cálculo para B. 2. Relación: el teorema aplica cuando B ocurre mediante varios caminos excluyentes que forman partición. 3. Evaluación: I y II presentan escenarios excluyentes; III solo observa un grupo aislado. 4. Por qué es válida: I y II cumplen la condición. 5. Distractores: incluir III o excluir uno de los válidos contradice el uso del teorema."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un evento B se descompone mediante una partición {A₁, A₂, A₃} tal que P(B ∩ A₁) = 0,12, P(B ∩ A₂) = 0,18 y P(B ∩ A₃) = 0,09. Como estas partes son ajenas, el valor de P(B) es",
+      "opts": [
+        "0,13",
+        "0,21",
+        "0,30",
+        "0,27",
+        "0,39"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: P(B ∩ A₁) = 0,12; P(B ∩ A₂) = 0,18; P(B ∩ A₃) = 0,09. 2. Relación: al ser partes ajenas, P(B) es la suma directa de sus probabilidades. 3. Operaciones: 0,12 + 0,18 + 0,09 = 0,39. 4. Por qué es válida: reconstruye todo el evento B sin solapamientos. 5. Distractores: 0,13 divide entre 3; 0,21, 0,30 y 0,27 omiten una de las tres intersecciones."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al evaluar una partición {A₁, A₂, A₃} para hallar P(B), se sabe que P(B ∩ A₁) = 0,25, P(B ∩ A₂) = 0,15 y P(A₃) = 0. El aporte de A₃ y el valor de P(B) son",
+      "opts": [
+        "Aporte 0 y P(B) igual a 0,40",
+        "Aporte 0,10 y P(B) igual a 0,50",
+        "Aporte 0,40 y P(B) igual a 0,80",
+        "Aporte indeterminado y P(B) mayor que 0,40",
+        "Aporte negativo y P(B) menor que 0,40"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: P(B ∩ A₁) = 0,25; P(B ∩ A₂) = 0,15; P(A₃) = 0. 2. Relación: si P(Aᵢ) = 0, entonces P(B ∩ Aᵢ) = 0. 3. Operaciones: P(B ∩ A₃) = 0, luego P(B) = 0,25 + 0,15 + 0 = 0,40. 4. Por qué es válida: un escenario imposible no agrega probabilidad a B. 5. Distractores: asumir aporte positivo, indeterminado o negativo viola la propiedad básica."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conoce únicamente que P(A₁) = 0,55 y P(A₂) = 0,45 en una partición del espacio muestral. Para poder calcular P(B) mediante el teorema de la probabilidad total, el dato indispensable que falta es",
+      "opts": [
+        "La suma de A₁ y A₂",
+        "Las probabilidades condicionales de B dado Aᵢ",
+        "La diferencia entre A₁ y A₂",
+        "El número total de eventos contrarios",
+        "La probabilidad inversa de A₁ dado B"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: solo se conocen los pesos P(A₁) y P(A₂) de la partición. 2. Relación: el teorema requiere las probabilidades condicionales P(B|Aᵢ) para ponderar cada escenario. 3. Evaluación: sin P(B|A₁) y P(B|A₂) no se puede formar la suma ∑ P(Aᵢ) × P(B|Aᵢ). 4. Por qué es válida: señala exactamente el insumo faltante. 5. Distractores: la suma ya vale 1; la diferencia no aporta información de B; la probabilidad inversa corresponde a otro sentido."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Respecto de un evento A y su evento contrario Aᶜ dentro de un experimento aleatorio, evalúa:\nI. No pueden ocurrir simultáneamente.\nII. Su unión cubre todo el espacio muestral.\nIII. Forman una partición válida.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I, II y III",
+        "I y II",
+        "II y III"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: un evento A y su complemento Aᶜ. 2. Relación: A y Aᶜ forman una partición porque son excluyentes y exhaustivos. 3. Evaluación: I refleja exclusión, II refleja exhaustividad y III resume ambas condiciones. 4. Por qué es válida: los tres enunciados son verdaderos. 5. Distractores: las otras combinaciones omiten al menos una propiedad cierta de la pareja complementaria."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "La probabilidad de que ningún artículo de una muestra resulte defectuoso (evento Bᶜ) es 0,68. Aplicando la relación del evento contrario, la probabilidad de que ocurra el evento B es",
+      "opts": [
+        "0,16",
+        "0,22",
+        "0,34",
+        "0,32",
+        "0,68"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: P(Bᶜ) = 0,68. 2. Relación: P(B) = 1 − P(Bᶜ). 3. Operaciones: 1 − 0,68 = 0,32. 4. Por qué es válida: complementa a uno la probabilidad del evento contrario. 5. Distractores: 0,16 y 0,34 dividen por 2; 0,22 comete error de resta decimal; 0,68 repite el dato sin restar de 1."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un experimento tiene dos etapas sucesivas con varios escenarios posibles en la primera y dos resultados posibles en la segunda. La función principal de construir un diagrama de árbol en esta situación es",
+      "opts": [
+        "Reemplazar los valores por enteros iguales",
+        "Eliminar los escenarios de menor probabilidad",
+        "Sustituir las sumas por divisiones exactas",
+        "Reducir el espacio muestral a uno",
+        "Graficar todos los caminos hacia el evento"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: experimento en etapas sucesivas con escenarios posibles. 2. Relación: el diagrama de árbol grafica los caminos posibles para hallar la probabilidad total. 3. Evaluación: permite visualizar cada trayectoria completa que lleva al evento buscado. 4. Por qué es válida: refleja fielmente el propósito del gráfico. 5. Distractores: no convierte valores en enteros, no elimina escenarios, no usa divisiones ni reduce el espacio muestral a uno."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para representar un experimento donde primero se elige una urna (A₁ o A₂) y luego se extrae una bola de color (B o Bᶜ), el orden correcto de las ramas del diagrama de árbol es",
+      "opts": [
+        "Primero la partición y luego B",
+        "Primero B y luego la partición",
+        "Mezclar partición y evento en cada nodo",
+        "Solo graficar las ramas del evento B",
+        "Invertir ramas según el mayor porcentaje"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: selección previa de urna (partición) seguida de resultado (B o Bᶜ). 2. Relación: el árbol ubica primero la partición y luego B. 3. Evaluación: ese orden va de lo previo a lo posterior para mostrar caminos completos. 4. Por qué es válida: coincide con la secuencia lógica del experimento. 5. Distractores: poner B primero o mezclar niveles altera las condicionales; omitir la partición impide calcular la probabilidad total."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Al analizar la estructura de un diagrama de árbol que resuelve un problema de probabilidad total, evalúa:\nI. Facilita emparejar cada escenario con su condicional.\nII. Convierte la sumatoria en recorridos gráficos.\nIII. Obliga a ignorar las ramas intermedias.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "I y II",
+        "Solo III",
+        "II y III",
+        "I, II y III"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: tres afirmaciones sobre el funcionamiento del diagrama de árbol. 2. Relación: el diagrama ordena visualmente multiplicaciones y sumas del teorema. 3. Evaluación: I y II describen cómo empareja escenario y condicional en recorridos; III es falso porque ninguna rama se ignora. 4. Por qué es válida: I y II son correctos. 5. Distractores: las opciones que incluyen III o descartan I o II contradicen el método."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un diagrama de árbol, la primera rama tiene probabilidad 0,50 (escenario A₁) y la rama que sale de ella hacia el evento B tiene probabilidad 0,24. El valor que corresponde al final de ese recorrido es",
+      "opts": [
+        "0,74",
+        "0,26",
+        "0,12",
+        "0,48",
+        "0,06"
+      ],
+      "correct": 2,
+      "explicacion": "1. Datos relevantes: P(A₁) = 0,50 y P(B|A₁) = 0,24 en una misma rama. 2. Relación: a lo largo de una misma rama, las probabilidades se multiplican. 3. Operaciones: 0,50 × 0,24 = 0,12. 4. Por qué es válida: equivale a la probabilidad conjunta del recorrido. 5. Distractores: 0,74 suma los valores; 0,26 resta; 0,48 divide 0,24 entre 0,50; 0,06 divide erróneamente por 2."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un diagrama de árbol muestra dos caminos distintos que terminan en el evento B, con probabilidades finales de 0,18 y 0,27. Para obtener la probabilidad global de B, el procedimiento y resultado correctos son",
+      "opts": [
+        "Multiplicar ambas ramas y obtener 0,0486",
+        "Restar la menor y obtener 0,09",
+        "Promediar ambas ramas y obtener 0,225",
+        "Sumar ambas ramas y obtener 0,45",
+        "Tomar la mayor rama y obtener 0,27"
+      ],
+      "correct": 3,
+      "explicacion": "1. Datos relevantes: dos ramas finales hacia B con probabilidades 0,18 y 0,27. 2. Relación: entre ramas distintas con igual final, las probabilidades se suman. 3. Operaciones: 0,18 + 0,27 = 0,45. 4. Por qué es válida: reúne dos caminos excluyentes hacia B. 5. Distractores: multiplicar corresponde a una sola rama; restar, promediar o tomar la mayor no acumulan todos los caminos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una empresa se sabe con certeza que un empleado seleccionado pertenece al área de ventas (A₁), y se desea calcular la probabilidad de que cumpla su meta mensual (B). El concepto que corresponde a esta consulta es",
+      "opts": [
+        "Probabilidad total sobre todas las áreas",
+        "Teorema de Bayes en sentido inverso",
+        "Suma de eventos colectivamente exhaustivos",
+        "Diagrama de tres particiones independientes",
+        "Probabilidad condicional restringida al área A₁"
+      ],
+      "correct": 4,
+      "explicacion": "1. Datos relevantes: se conoce un único escenario previo A₁ y se pide B dentro de él. 2. Relación: la probabilidad condicional evalúa B dentro de un único Aᵢ. 3. Evaluación: no se combinan otras áreas ni se busca una causa a partir de B. 4. Por qué es válida: coincide exactamente con la definición operativa de condicional. 5. Distractores: probabilidad total reúne varios escenarios; Bayes busca la causa previa; los demás mezclan conceptos distintos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Se conocen los porcentajes de tres sucursales que abarcan toda la producción y la tasa de fallas en cada una. Si se pide la probabilidad de que un producto elegido al azar tenga falla, se busca",
+      "opts": [
+        "La probabilidad global mediante probabilidad total",
+        "La causa previa usando teorema de Bayes",
+        "La probabilidad de un solo escenario aislado",
+        "La intersección vacía entre las tres tasas",
+        "El evento contrario de las tres sucursales"
+      ],
+      "correct": 0,
+      "explicacion": "1. Datos relevantes: partición previa completa (tres sucursales) y condicionales de falla en cada una. 2. Relación: la probabilidad total calcula la probabilidad global de B. 3. Evaluación: combina todos los caminos hacia el resultado B. 4. Por qué es válida: el enunciado da las causas y pide el efecto global. 5. Distractores: Bayes invierte el problema; un escenario aislado es condicional; las otras opciones no corresponden."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un producto extraído al azar de una fábrica resultó defectuoso (evento B ya ocurrido). Si se pide la probabilidad de que haya sido fabricado por la máquina A₂, el enfoque que corresponde aplicar es",
+      "opts": [
+        "Solo el evento contrario de B",
+        "El teorema de Bayes por causa previa",
+        "Solo la suma simple de máquinas",
+        "Únicamente el producto de condicionales",
+        "La probabilidad total sin inversión"
+      ],
+      "correct": 1,
+      "explicacion": "1. Datos relevantes: se conoce el resultado final B y se pregunta por la causa previa A₂. 2. Relación: el teorema de Bayes busca una causa previa Aᵢ dado B. 3. Evaluación: opera en sentido inverso a la probabilidad total. 4. Por qué es válida: responde directamente a la consulta de origen. 5. Distractores: probabilidad total halla P(B), no P(A₂|B); las demás opciones omiten la lógica inversa."
+    }
+  ],
+  "ejercicios": [
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una ciudad hay solo dos rutas de transporte exclusivas: A₁ abarca el 70% de los pasajeros y A₂ el resto. Si la probabilidad de llegar tarde en A₁ es 0,10 y en A₂ es 0,20, la probabilidad de que un pasajero elegido al azar llegue tarde es",
+      "opts": [
+        "0,12",
+        "0,13",
+        "0,14",
+        "0,15",
+        "0,16"
+      ],
+      "correct": 1,
+      "explicacion": "1. Completamos la partición: como P(A₁) = 0,70 y las rutas son excluyentes y exhaustivas, P(A₂) = 1 − 0,70 = 0,30.\n2. Aplicamos la fórmula general: P(B) = P(A₁) × P(B|A₁) + P(A₂) × P(B|A₂).\n3. Sustituimos y operamos: 0,70 × 0,10 + 0,30 × 0,20 = 0,07 + 0,06 = 0,13.\n4. Verificación: 0,13 está entre 0,10 y 0,20, más cercano a 0,10 por el mayor peso de A₁."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Se analizan tres proveedores A₁, A₂ y A₃ que forman una partición del total de envíos: P(A₁) = 0,50, P(A₂) = 0,50 y P(A₃) = 0. Sea B el evento «envío retrasado», con P(B|A₁) = 0,04 y P(B|A₂) = 0,08. Evalúa las siguientes proposiciones:",
+      "proposiciones": [
+        {
+          "texto": "La intersección entre A₁ y A₂ es vacía.",
+          "correct": true
+        },
+        {
+          "texto": "El término P(B ∩ A₃) aporta un valor positivo a P(B).",
+          "correct": false
+        },
+        {
+          "texto": "La probabilidad global de retraso es 0,06.",
+          "correct": true
+        }
+      ],
+      "explicacion": "1. Como A₁, A₂ y A₃ forman partición, su intersección dos a dos es vacía (primera verdadera).\n2. Como P(A₃) = 0, el término P(B ∩ A₃) = 0, por lo que no aporta valor positivo (segunda falsa).\n3. Calculamos P(B) = 0,50 × 0,04 + 0,50 × 0,08 + 0 = 0,02 + 0,04 = 0,06 (tercera verdadera)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "En una prueba se divide el total entre aprobar (A) y no aprobar (Aᶜ). Como ambos eventos forman una ___1___, sus probabilidades suman ___2___. Si P(A) = 0,65, entonces P(Aᶜ) vale ___3___.",
+      "opts": [
+        [
+          "partición",
+          "1",
+          "0,35"
+        ],
+        [
+          "intersección",
+          "1",
+          "0,35"
+        ],
+        [
+          "partición",
+          "0",
+          "0,65"
+        ],
+        [
+          "condicional",
+          "1",
+          "0,35"
+        ],
+        [
+          "partición",
+          "1",
+          "0,45"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Un evento y su contrario son excluyentes y exhaustivos, por lo que forman una partición.\n2. Las probabilidades de toda partición suman 1.\n3. Aplicando P(Aᶜ) = 1 − P(A), obtenemos 1 − 0,65 = 0,35."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Relaciona cada operación o enfoque con la situación que le corresponde:",
+      "columnaA": [
+        "1. Multiplicar probabilidades en una rama",
+        "2. Sumar ramas con igual resultado final",
+        "3. Buscar causa previa dado resultado B"
+      ],
+      "columnaB": [
+        "a) Teorema de Bayes",
+        "b) Probabilidad conjunta P(B ∩ Aᵢ)",
+        "c) Probabilidad total P(B)"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2a - 3c",
+        "1b - 2c - 3a",
+        "1c - 2b - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 2,
+      "explicacion": "1. Multiplicar a lo largo de una misma rama equivale a P(Aᵢ) × P(B|Aᵢ) = P(B ∩ Aᵢ) (1b).\n2. Sumar todas las ramas distintas que acaban en B entrega la probabilidad total P(B) (2c).\n3. Conocer el resultado final B y buscar la causa previa Aᵢ corresponde al teorema de Bayes (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Dos turnos exclusivos cubren toda la atención: A₁ con 60% y A₂ con 40%. La probabilidad de reclamo B es 0,10 en A₁ y 0,25 en A₂. Analiza:\nI. P(B ∩ A₁) = 0,06.\nII. P(B ∩ A₂) = 0,10.\nIII. P(B) = 0,35.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I",
+        "Solo II",
+        "I y III",
+        "II y III",
+        "I y II"
+      ],
+      "correct": 4,
+      "explicacion": "1. I: P(B ∩ A₁) = 0,60 × 0,10 = 0,06 (verdadero).\n2. II: P(B ∩ A₂) = 0,40 × 0,25 = 0,10 (verdadero).\n3. III: P(B) = 0,06 + 0,10 = 0,16, no 0,35 que suma sin ponderar (falso).\nPor lo tanto, solo I y II son correctos."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Una librería recibe libros de dos imprentas exclusivas: A₁ aporta el 55% y A₂ el resto. Se sabe que el 96% de libros de A₁ y el 90% de A₂ salen sin fallas. La probabilidad de que un libro elegido al azar resulte defectuoso (evento B) es",
+      "opts": [
+        "0,067",
+        "0,073",
+        "0,062",
+        "0,058",
+        "0,070"
+      ],
+      "correct": 0,
+      "explicacion": "1. Hallamos la partición: P(A₁) = 0,55 y P(A₂) = 1 − 0,55 = 0,45.\n2. Usamos el evento contrario para cada tasa de falla: P(B|A₁) = 1 − 0,96 = 0,04 y P(B|A₂) = 1 − 0,90 = 0,10.\n3. Aplicamos probabilidad total: P(B) = 0,55 × 0,04 + 0,45 × 0,10 = 0,022 + 0,045 = 0,067.\n4. Verificación: 0,067 se ubica entre 0,04 y 0,10."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "En un diagrama de árbol se ubican primero tres escenarios A₁ (0,20), A₂ (0,50) y A₃ (0,30). Desde cada nodo salen dos ramas: éxito B y fallo Bᶜ. Se sabe P(B|A₁) = 0,80, P(B|A₂) = 0,60 y P(B|A₃) = 0,40. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "La probabilidad del camino A₂ hacia B es 0,30.",
+          "correct": true
+        },
+        {
+          "texto": "La probabilidad global de éxito P(B) es 0,58.",
+          "correct": true
+        },
+        {
+          "texto": "La probabilidad de fallo P(Bᶜ) es 0,32.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Camino A₂ hacia B: 0,50 × 0,60 = 0,30 (verdadero).\n2. Probabilidad total: P(B) = 0,20 × 0,80 + 0,50 × 0,60 + 0,30 × 0,40 = 0,16 + 0,30 + 0,12 = 0,58 (verdadero).\n3. Evento contrario: P(Bᶜ) = 1 − 0,58 = 0,42, no 0,32 (falso)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Para calcular P(B) en un árbol con dos escenarios A₁ (0,40) y A₂ (0,60), primero se ___1___ a lo largo de cada rama usando la probabilidad ___2___; luego se ___3___ los resultados finales. Si P(B|A₁) = 0,50 y P(B|A₂) = 0,20, el valor es 0,32.",
+      "opts": [
+        [
+          "suman",
+          "condicional",
+          "multiplican"
+        ],
+        [
+          "multiplican",
+          "contraria",
+          "suman"
+        ],
+        [
+          "multiplican",
+          "condicional",
+          "suman"
+        ],
+        [
+          "dividen",
+          "condicional",
+          "suman"
+        ],
+        [
+          "multiplican",
+          "condicional",
+          "restan"
+        ]
+      ],
+      "correct": 2,
+      "explicacion": "1. En una misma rama se multiplican la probabilidad de Aᵢ y la probabilidad condicional P(B|Aᵢ).\n2. Luego se suman los resultados de las ramas distintas que terminan en B.\n3. Comprobación: 0,40 × 0,50 + 0,60 × 0,20 = 0,20 + 0,12 = 0,32."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En una partición {A₁, A₂} con P(A₁) = 0,30, P(A₂) = 0,70, P(B|A₁) = 0,40 y P(B|A₂) = 0,20, relaciona cada expresión con su valor:",
+      "columnaA": [
+        "1. P(B ∩ A₁)",
+        "2. P(B)",
+        "3. P(Bᶜ)"
+      ],
+      "columnaB": [
+        "a) 0,26",
+        "b) 0,74",
+        "c) 0,12"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1c - 2b - 3a",
+        "1b - 2c - 3a",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 3,
+      "explicacion": "1. P(B ∩ A₁) = 0,30 × 0,40 = 0,12 (1c).\n2. P(B) = 0,12 + 0,70 × 0,20 = 0,12 + 0,14 = 0,26 (2a).\n3. P(Bᶜ) = 1 − 0,26 = 0,74 (3b)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Un almacén tiene tres secciones exclusivas: A₁ (40%), A₂ (35%) y A₃ (25%). La probabilidad de inventario correcto Bᶜ es 0,90 en A₁, 0,80 en A₂ y 0,60 en A₃. La probabilidad de encontrar un error de inventario (B) al elegir un registro al azar es",
+      "opts": [
+        "0,19",
+        "0,20",
+        "0,22",
+        "0,24",
+        "0,21"
+      ],
+      "correct": 4,
+      "explicacion": "1. Calculamos P(B|Aᵢ) = 1 − P(Bᶜ|Aᵢ): 0,10 para A₁, 0,20 para A₂ y 0,40 para A₃.\n2. Aplicamos probabilidad total: P(B) = 0,40 × 0,10 + 0,35 × 0,20 + 0,25 × 0,40.\n3. Operamos: 0,04 + 0,07 + 0,10 = 0,21.\n4. Verificación: P(Bᶜ) = 0,40 × 0,90 + 0,35 × 0,80 + 0,25 × 0,60 = 0,36 + 0,28 + 0,15 = 0,79, y 0,21 + 0,79 = 1."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un estudiante calcula P(B) a partir de dos eventos A₁ y A₂ donde P(A₁) = 0,60 y P(A₂) = 0,60 porque hay personas que pertenecen a ambos. Además toma P(B|A₁) = 0,50 y P(B|A₂) = 0,50. Evalúa su procedimiento:",
+      "proposiciones": [
+        {
+          "texto": "A₁ y A₂ forman una partición válida del espacio muestral.",
+          "correct": false
+        },
+        {
+          "texto": "La intersección entre A₁ y A₂ no es vacía.",
+          "correct": true
+        },
+        {
+          "texto": "Sumar 0,60 × 0,50 + 0,60 × 0,50 duplica casos comunes.",
+          "correct": true
+        },
+        {
+          "texto": "El teorema de probabilidad total garantiza exactitud en este caso.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Sus probabilidades suman 1,20 y hay solapamiento, por lo que no forman partición (primera falsa, segunda verdadera).\n2. Al no ser excluyentes, sumar los productos cuenta dos veces los casos comunes (tercera verdadera).\n3. Sin partición válida no se puede aplicar el teorema con exactitud (cuarta falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dada una partición {A₁, A₂, A₃} con P(A₁) = 0,60, P(A₂) = 0,40 y P(A₃) = ___1___, el término P(B ∩ A₃) vale ___2___. Si P(B|A₁) = 0,50 y P(B|A₂) = 0,25, entonces P(B) = ___3___.",
+      "opts": [
+        [
+          "0",
+          "0",
+          "0,40"
+        ],
+        [
+          "0,10",
+          "0",
+          "0,40"
+        ],
+        [
+          "0",
+          "0,10",
+          "0,40"
+        ],
+        [
+          "0",
+          "0",
+          "0,50"
+        ],
+        [
+          "0",
+          "0",
+          "0,35"
+        ]
+      ],
+      "correct": 0,
+      "explicacion": "1. Como 0,60 + 0,40 = 1, necesariamente P(A₃) = 0.\n2. Si P(A₃) = 0, entonces P(B ∩ A₃) = 0.\n3. Calculamos P(B) = 0,60 × 0,50 + 0,40 × 0,25 + 0 = 0,30 + 0,10 = 0,40."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "Ante un caso de tres máquinas exclusivas que producen piezas (y posibles fallas B), relaciona cada enunciado con el concepto correspondiente:",
+      "columnaA": [
+        "1. Solo se analiza la primera máquina y sus fallas",
+        "2. Una pieza salió fallada y se pregunta su origen",
+        "3. Se combinan las tres máquinas para hallar falla global"
+      ],
+      "columnaB": [
+        "a) Probabilidad total",
+        "b) Probabilidad condicional",
+        "c) Teorema de Bayes"
+      ],
+      "opts": [
+        "1a - 2b - 3c",
+        "1b - 2c - 3a",
+        "1b - 2a - 3c",
+        "1c - 2a - 3b",
+        "1a - 2c - 3b"
+      ],
+      "correct": 1,
+      "explicacion": "1. Restringirse a una sola máquina A₁ corresponde a probabilidad condicional (1b).\n2. Conocer el resultado final B y buscar la causa previa corresponde al teorema de Bayes (2c).\n3. Combinar las tres máquinas para hallar P(B) corresponde a probabilidad total (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Para una partición {A₁, A₂} con P(A₁) = 0,25, P(B|A₁) = 0,40 y P(B|A₂) = 0,20, un estudiante afirma:\nI. P(A₂) debe ser 0,75.\nII. El término P(B ∩ A₁) es 0,10.\nIII. P(B) = 0,40 + 0,20 = 0,60.\nIV. P(Bᶜ) es 0,75.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I y III",
+        "Solo II y IV",
+        "I, II y IV",
+        "I, II y III",
+        "II, III y IV"
+      ],
+      "correct": 2,
+      "explicacion": "1. I: P(A₂) = 1 − 0,25 = 0,75 (verdadero).\n2. II: P(B ∩ A₁) = 0,25 × 0,40 = 0,10 (verdadero).\n3. III: sumar solo las condicionales sin ponderar es incorrecto; P(B) = 0,10 + 0,75 × 0,20 = 0,10 + 0,15 = 0,25 (falso).\n4. IV: P(Bᶜ) = 1 − 0,25 = 0,75 (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En una partición {A₁, A₂} se sabe que P(A₁) = 0,40, P(B|A₁) = 0,50 y que la probabilidad total P(B) es 0,38. El valor de la probabilidad condicional P(B|A₂) es",
+      "opts": [
+        "0,20",
+        "0,25",
+        "0,28",
+        "0,30",
+        "0,35"
+      ],
+      "correct": 3,
+      "explicacion": "1. Completamos la partición: P(A₂) = 1 − 0,40 = 0,60.\n2. Planteamos el teorema: 0,38 = 0,40 × 0,50 + 0,60 × P(B|A₂).\n3. Operamos: 0,38 = 0,20 + 0,60 × P(B|A₂), luego 0,18 = 0,60 × P(B|A₂), por lo que P(B|A₂) = 0,30.\n4. Verificación: 0,40 × 0,50 + 0,60 × 0,30 = 0,20 + 0,18 = 0,38."
+    },
+    {
+      "tipo": "verdadero_falso",
+      "q": "Un evento B ocurre a través de tres caminos excluyentes y exhaustivos A₁, A₂ y A₃, con P(B ∩ A₁) = 0,15, P(B ∩ A₂) = 0,25 y P(B ∩ A₃) = 0,10. Evalúa:",
+      "proposiciones": [
+        {
+          "texto": "La probabilidad global P(B) equivale a 0,50.",
+          "correct": true
+        },
+        {
+          "texto": "El evento contrario Bᶜ tiene probabilidad 0,50.",
+          "correct": true
+        },
+        {
+          "texto": "Si se omite A₃, P(B) sigue siendo 0,50.",
+          "correct": false
+        }
+      ],
+      "explicacion": "1. Como las intersecciones son ajenas, P(B) = 0,15 + 0,25 + 0,10 = 0,50 (primera verdadera).\n2. Evento contrario: P(Bᶜ) = 1 − 0,50 = 0,50 (segunda verdadera).\n3. Omitir A₃ reduce la suma a 0,40 porque P(B ∩ A₃) = 0,10 no es cero (tercera falsa)."
+    },
+    {
+      "tipo": "completar",
+      "q": "",
+      "textoConEspacios": "Dos rutas exclusivas A₁ y A₂ forman partición con P(B|A₁) = 0,60 y P(B|A₂) = 0,20. Si P(A₁) = p, entonces P(A₂) = ___1___. Cuando P(B) = 0,44, se cumple p = ___2___ y P(Bᶜ) = ___3___.",
+      "opts": [
+        [
+          "1 − p",
+          "0,50",
+          "0,56"
+        ],
+        [
+          "1 + p",
+          "0,60",
+          "0,56"
+        ],
+        [
+          "1 − p",
+          "0,60",
+          "0,44"
+        ],
+        [
+          "1 − p",
+          "0,40",
+          "0,56"
+        ],
+        [
+          "1 − p",
+          "0,60",
+          "0,56"
+        ]
+      ],
+      "correct": 4,
+      "explicacion": "1. Como ambas rutas forman partición, P(A₂) = 1 − p.\n2. Planteamos: 0,44 = 0,60p + 0,20(1 − p) = 0,20 + 0,40p, luego 0,24 = 0,40p y p = 0,60.\n3. Evento contrario: P(Bᶜ) = 1 − 0,44 = 0,56."
+    },
+    {
+      "tipo": "relacionar",
+      "q": "En una partición {A₁, A₂} con P(A₁) = 0,80, P(A₂) = 0,20, P(B|A₁) = 0,10 y P(B|A₂) = 0,50, relaciona cada comparación con su conclusión:",
+      "columnaA": [
+        "1. Comparación entre P(B ∩ A₁) y P(B ∩ A₂)",
+        "2. Valor de P(B) respecto a P(B|A₁)",
+        "3. Sentido de cálculo al pedir P(A₂|B)"
+      ],
+      "columnaB": [
+        "a) Inverso (teorema de Bayes)",
+        "b) Mayor que 0,10 y menor que 0,50",
+        "c) A₂ aporta más (0,10 frente a 0,08)"
+      ],
+      "opts": [
+        "1c - 2b - 3a",
+        "1a - 2b - 3c",
+        "1c - 2a - 3b",
+        "1b - 2c - 3a",
+        "1a - 2c - 3b"
+      ],
+      "correct": 0,
+      "explicacion": "1. P(B ∩ A₁) = 0,80 × 0,10 = 0,08 y P(B ∩ A₂) = 0,20 × 0,50 = 0,10, así que A₂ aporta más (1c).\n2. P(B) = 0,08 + 0,10 = 0,18, valor intermedio entre 0,10 y 0,50 (2b).\n3. Pedir P(A₂|B) invierte el sentido hacia una causa previa mediante Bayes (3a)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "En un diagrama de árbol, A₁ (0,50), A₂ (0,30) y A₃ (0,20) conducen al evento B con condicionales 0,20, 0,40 y 0,50. Analiza:\nI. El camino de A₁ a B vale 0,10.\nII. La suma de los tres caminos hacia B es 0,32.\nIII. La probabilidad de que no ocurra B es 0,68.\nIV. Hallar P(A₃|B) es una aplicación directa de Bayes.\n¿Cuáles enunciados son correctos?",
+      "opts": [
+        "Solo I y II",
+        "I, II, III y IV",
+        "I, II y III",
+        "II, III y IV",
+        "Solo I, III y IV"
+      ],
+      "correct": 1,
+      "explicacion": "1. I: 0,50 × 0,20 = 0,10 (verdadero).\n2. II: 0,10 + 0,30 × 0,40 + 0,20 × 0,50 = 0,10 + 0,12 + 0,10 = 0,32 (verdadero).\n3. III: P(Bᶜ) = 1 − 0,32 = 0,68 (verdadero).\n4. IV: pedir A₃ conocido B busca una causa previa, es decir, Bayes (verdadero)."
+    },
+    {
+      "tipo": "opcion_multiple",
+      "q": "Tres líneas exclusivas A₁ (50%), A₂ (30%) y A₃ (20%) cubren toda la producción. La probabilidad de aprobar calidad (Bᶜ) es 0,90 en A₁ y 0,80 en A₂. Si la probabilidad global de falla (B) es 0,17, el valor de P(B|A₃) es",
+      "opts": [
+        "0,20",
+        "0,25",
+        "0,30",
+        "0,35",
+        "0,40"
+      ],
+      "correct": 2,
+      "explicacion": "1. Hallamos P(B|A₁) = 1 − 0,90 = 0,10 y P(B|A₂) = 1 − 0,80 = 0,20.\n2. Planteamos probabilidad total: 0,17 = 0,50 × 0,10 + 0,30 × 0,20 + 0,20 × P(B|A₃).\n3. Operamos: 0,17 = 0,05 + 0,06 + 0,20 × P(B|A₃), luego 0,06 = 0,20 × P(B|A₃), de donde P(B|A₃) = 0,30.\n4. Verificación: 0,05 + 0,06 + 0,06 = 0,17."
+    }
+  ]
+}
